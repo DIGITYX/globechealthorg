@@ -1,0 +1,649 @@
+SUBJECT: Haemodialysis Procedure & Patient Care
+ALSO: Dialysis Procedures; Emergency Procedures in Dialysis
+
+=== Unit 1 – Vascular Access: Study Notes
+## What you will learn in this unit
+- The three types of vascular access: fistula, graft and central venous catheter
+- How a fistula is created and matures
+- Examining an access: look, listen, feel
+- Access complications: stenosis, thrombosis, infection, aneurysm, steal
+- Catheter care, dressing and locking
+
+> Why this matters to you: the vascular access is the haemodialysis patient's "lifeline". Without a working access there is no dialysis. Access problems are among the commonest reasons for hospital admission in dialysis patients, and catheter infections are a major cause of death. Careful daily care protects the lifeline.
+
+## 1. Types of vascular access
+| Access | What it is | Advantages | Disadvantages |
+|---|---|---|---|
+| **Arteriovenous fistula (AVF)** | Surgeon joins an artery directly to a vein (usually in the arm) | Longest lasting, fewest infections and clots – the **preferred access** | Needs weeks to mature; some fail to mature; needling can be painful |
+| **Arteriovenous graft (AVG)** | Synthetic tube (for example PTFE) joins an artery to a vein under the skin | Can be used sooner (some within days to 2–4 weeks); useful when veins are poor | More clotting and infection than fistulas; shorter life |
+| **Central venous catheter (CVC)** | Tube in a large central vein (internal jugular preferred; femoral; subclavian avoided because of stenosis) | Usable immediately | **Highest risk of infection**, clotting, central vein stenosis; lower blood flows; meant to be temporary when possible |
+- **Non-tunnelled** (temporary) catheters: for urgent dialysis, short-term use (days to about 2 weeks).
+- **Tunnelled cuffed** catheters: pass under the skin with a cuff that anchors them and reduces infection; for weeks to months.
+
+The KDOQI Vascular Access Guideline (2019) recommends a **patient-centred "ESKD Life-Plan"** – the right access for the right patient at the right time – with the aim of avoiding catheters where possible ("Fistula First, Catheter Last" was the earlier campaign).
+
+## 2. Fistula creation and maturation
+- Common sites: wrist (**radiocephalic**), elbow (**brachiocephalic**), or upper arm (**brachiobasilic**, often with transposition).
+- Created ideally **months before dialysis is needed**, in the non-dominant arm, with veins protected beforehand.
+- After creation, the high arterial flow makes the vein **enlarge and thicken** ("arterialisation").
+- **Maturation** usually takes **6–12 weeks** (sometimes longer). A widely quoted guide is the **"Rule of 6s"**: blood flow above about **600 ml/min**, diameter about **6 mm**, depth **less than 6 mm** below the skin, with a straight segment long enough for two needles, at about **6 weeks**.
+- **Arm exercises** (squeezing a soft ball) may help maturation as advised by the surgeon.
+- The first cannulations of a new fistula are done by the most experienced staff, often with smaller needles (for example 17G) and lower blood flows, increasing gradually.
+
+## 3. Examining the access – look, listen, feel
+Examine before **every** dialysis session and teach patients to check their own access **daily**.
+| Step | Normal fistula | Warning signs |
+|---|---|---|
+| **Look** | Skin intact, no redness, vein visible and even | Redness, swelling, pus, scabs not healing, shiny thin skin, **aneurysm** (large bulge), swelling of the whole arm, cold pale fingers |
+| **Listen** (stethoscope) | **Bruit**: continuous, low-pitched "whooshing" sound in both systole and diastole | High-pitched, only in systole ("pulsatile"), or absent – suggests stenosis or clot |
+| **Feel** | **Thrill**: a continuous soft buzz or vibration, strongest near the anastomosis; vein soft and collapses partly when the arm is raised | Strong "water-hammer" pulse (stenosis downstream), no thrill (clot), hard, warm, tender areas |
+
+> If the thrill and bruit are absent, **do not cannulate** – the access may be clotted. Inform the nurse or doctor urgently; early treatment (thrombectomy or angioplasty) can often save it.
+
+### 3.1 Protecting the access – patient teaching
+- **No blood pressure, blood tests, cannulas or injections** in the access arm.
+- No tight clothing, watches or bags on the arm; do not sleep on it.
+- Keep it clean; wash the arm with soap and water before dialysis.
+- Check the thrill daily (morning and evening) and report if absent.
+- Report redness, pain, swelling, fever or bleeding at once.
+
+## 4. Access complications
+| Complication | Signs | Action |
+|---|---|---|
+| **Stenosis** (narrowing) | Changing bruit (high-pitched, pulsatile), high venous pressure, prolonged bleeding after needle removal, poor blood flow, falling adequacy, arm swelling | Report; ultrasound or fistulogram; angioplasty |
+| **Thrombosis** (clotting) | No thrill or bruit, hard cord | Urgent referral – do not cannulate |
+| **Infection** | Redness, warmth, pus, pain, fever | Do not cannulate the infected area; swabs, blood cultures, antibiotics; graft infections are serious |
+| **Aneurysm / pseudoaneurysm** | Bulging segment; thin, shiny skin or ulceration over it | Avoid needling it; urgent surgical review if skin is thin, shiny or bleeding – **risk of rupture** |
+| **Steal syndrome** | Cold, pale, painful or numb hand, especially during dialysis | Report – blood is "stolen" from the hand; may need surgery |
+| **High-output heart failure** | Breathlessness in a patient with a very high-flow access | Medical review |
+| **Prolonged bleeding** after needle removal | Bleeding beyond about 10–15 minutes of pressure | Report – may indicate stenosis or excess anticoagulation |
+| **Infiltration** ("blown" needle) | Swelling and pain at the needle site | Stop the pump, remove or reposition needle as per protocol, apply pressure and cold compress |
+
+## 5. Catheter care
+Catheter-related bloodstream infection (CRBSI) is one of the leading causes of hospital admission and death in haemodialysis patients. International guidance (CDC "Core Interventions for Dialysis Bloodstream Infection Prevention", KDOQI) recommends:
+- **Only trained staff** connect, disconnect and dress catheters, using **aseptic technique**: hand hygiene, clean gloves (sterile as per policy), **mask for staff and patient** (or patient turns head away) when the catheter hub is open.
+- **Scrub the hubs** with an antiseptic (for example **chlorhexidine with alcohol**) and let it dry before connecting; never leave hubs open to air.
+- **Exit-site care** at each dressing change: inspect for redness, pus, tenderness; clean with **chlorhexidine > 0.5 % in alcohol** (povidone-iodine if chlorhexidine is not tolerated); apply a dry sterile gauze or transparent dressing; antibiotic ointment as per unit policy for non-tunnelled catheters.
+- **Locking**: after dialysis each lumen is filled with a **lock solution** (heparin, citrate or an antimicrobial lock as prescribed) of the **exact volume printed on the catheter**. Before the next use, the lock is **aspirated and discarded** (usually 2–5 ml) – it must not be flushed into the patient.
+- The catheter is **not used for other purposes** (IV medicines, blood tests) except in emergencies under medical direction.
+- Keep the catheter dry (no swimming; cover during bathing).
+- Clamp lumens when not in use; secure the catheter to prevent pulling.
+- Report **fever or rigors during dialysis**, especially shortly after connection – a classic sign of catheter infection.
+
+## Summary
+- AVF is the preferred access; AVG is second; catheters have the highest infection risk.
+- Fistulas mature in 6–12 weeks; remember the Rule of 6s.
+- Examine every access before every session: look, listen (continuous low-pitched bruit), feel (continuous thrill).
+- No thrill or bruit = possible clot – do not cannulate, report urgently.
+- Teach patients: no BP, blood tests or tight items on the access arm; check the thrill daily.
+- Catheter care: aseptic technique, masks, hub scrub, chlorhexidine-alcohol exit-site care, correct lock volume, aspirate the lock before use.
+
+## Check your understanding
+1. Compare a fistula, graft and catheter in terms of infection risk and lifespan.
+2. What is the "Rule of 6s"?
+3. Describe the normal findings when you look, listen and feel a fistula.
+4. What should you do if there is no thrill or bruit?
+5. List six patient instructions for protecting a fistula.
+6. What signs suggest steal syndrome?
+7. List six steps to prevent catheter-related bloodstream infection.
+
+## Answers
+1. Fistula: lowest infection, longest lifespan. Graft: more infection and clotting, shorter life. Catheter: highest infection risk, shortest life.
+2. Flow above about 600 ml/min, diameter about 6 mm, depth less than 6 mm, usable at about 6 weeks.
+3. Look: intact skin, no redness or swelling. Listen: continuous low-pitched bruit. Feel: continuous soft thrill; vein soft.
+4. Do not cannulate; inform the nurse or doctor urgently.
+5. Any six: no BP, blood tests or injections in that arm; no tight clothes, watches or bags; do not sleep on it; keep clean; wash before dialysis; check thrill daily; report redness, pain, swelling, fever or bleeding.
+6. Cold, pale, painful or numb hand, especially during dialysis.
+7. Any six: trained staff only; aseptic technique; masks; scrub hubs with chlorhexidine-alcohol; exit-site care and dressing; correct lock volume; aspirate lock before use; do not use for other purposes; keep dry; report fever.
+
+=== Unit 2 – The Haemodialysis Procedure: Study Notes
+## What you will learn in this unit
+- Pre-dialysis assessment
+- Dry weight and setting the ultrafiltration goal
+- Cannulation techniques: rope-ladder, area and buttonhole
+- Anticoagulation: heparin and heparin-free dialysis
+- Starting (connection) and ending (disconnection) dialysis
+- Documentation
+
+> Why this matters to you: a safe dialysis session follows the same careful steps every time. Skipping the pre-dialysis assessment, using the wrong weight or cannulating carelessly leads to complications that can be prevented.
+
+## 1. Pre-dialysis assessment
+Before every session (record on the treatment chart):
+| Check | Why |
+|---|---|
+| **Identity** (two identifiers) and **prescription** | Right patient, right treatment |
+| **Weight** (same scale, similar clothing, after removing shoes) | Calculates fluid gain and UF goal |
+| **BP** (sitting/lying and, if advised, standing), **pulse**, **temperature**, **respiration**, **SpO₂** | Baseline; detect infection, fluid overload, hypotension risk |
+| **Fluid status** | Swelling, breathlessness, crackles, raised neck veins – or signs of dehydration |
+| **Access** | Look, listen, feel (Unit 1); catheter exit site |
+| **General well-being** | Since last session: chest pain, breathlessness, falls, bleeding, diarrhoea, vomiting, fever, new medicines, missed sessions, surgery or procedures planned (affects heparin) |
+| **Blood glucose** | For people with diabetes, as per protocol |
+| **Laboratory results** | Potassium, Hb and others as scheduled |
+Report abnormal findings to the nurse/nephrologist **before** starting, for example: BP very high or low, temperature above 37.5–38 °C, breathlessness, chest pain, weight gain much higher than usual, bleeding, recent surgery.
+
+## 2. Dry weight and the UF goal
+- **Dry weight** (target weight) is the lowest weight a patient can tolerate after dialysis **without symptoms of low BP or cramps**, and without signs of fluid overload. It is set and reviewed by the nephrologist and changes with nutrition, illness and season.
+- **Interdialytic weight gain (IDWG)** = pre-dialysis weight − previous post-dialysis weight. A common target is **IDWG below about 2–2.5 kg** (or **below about 3–4 % of dry weight**) between sessions.
+- **UF goal** = pre-dialysis weight − dry weight + fluids given during dialysis (rinse-back saline, drinks, IV infusions).
+- Check the **UF rate** (Unit 1 of the Dialysis Principles subject): keep it below about **10–13 ml/kg/hour**; if higher, the nephrologist may lengthen the session or add an extra one.
+- Signs that dry weight is **too low**: cramps, low BP, dizziness after dialysis, fatigue. **Too high**: swelling, high BP, breathlessness.
+
+## 3. Cannulation
+### 3.1 Preparation
+- Patient washes the access arm with soap and water.
+- Staff: hand hygiene, PPE (gloves, apron, eye protection or face shield because of splash risk).
+- Examine the access; plan needle sites; apply a tourniquet if needed (for fistulas, not grafts).
+- **Skin antisepsis**: chlorhexidine-alcohol (or as per policy), allowed to dry; do not touch the site after cleaning (aseptic non-touch).
+- **Needles**: commonly 15–17 gauge AV fistula needles with back-eye; smaller for new fistulas.
+
+### 3.2 Needle placement (general principles)
+- The **arterial needle** (red) takes blood **towards the pump**; it is placed **at least about 3–5 cm from the anastomosis** (where artery joins vein), pointing either towards or away from the anastomosis (antegrade or retrograde) as per unit practice.
+- The **venous needle** (blue) returns blood and is placed **downstream** (towards the heart), pointing towards the heart, with **enough distance from the arterial needle (often about 5 cm or more)** to prevent recirculation.
+- Insert at about **20–35° for fistulas** (and about 45° for grafts), with the bevel up; watch for **flashback**; then lower the angle and advance gently.
+- Secure needles with tape in a recognised method (for example "butterfly" or "chevron" taping) so they cannot move; **keep needle sites visible**.
+
+### 3.3 Cannulation techniques
+| Technique | Description | Notes |
+|---|---|---|
+| **Rope-ladder** | Needle sites **rotated along the whole length** of the vein, moving a little each session | Recommended for most fistulas and all grafts; spreads wear, prevents aneurysms |
+| **Area (one-site)** | Repeated needling of the same small area | **Avoid** – causes aneurysms, stenosis and skin damage |
+| **Buttonhole** | Same site, same angle, same depth every time, forming a tunnel track; later blunt needles are used | For selected patients (for example difficult fistulas, self-cannulation); **higher risk of infection** – strict scab removal and antisepsis needed (KDOQI 2019 advises caution) |
+
+### 3.4 Catheter connection
+See Unit 1: masks, hub scrub, aspirate and discard the lock, check flow with a syringe (aspirate and flush with saline), connect lines aseptically.
+
+## 4. Anticoagulation
+Blood clots when it touches plastic and the membrane; anticoagulation keeps the circuit open.
+- **Unfractionated heparin** is most commonly used: a loading dose at the start and a continuous infusion or repeated doses, stopped about 30–60 minutes before the end (as prescribed). **Low-molecular-weight heparin** (single dose at the start) is used in many countries.
+- **Prescription is individual** – check it every session, and check with the nurse if the patient has had recent surgery, bleeding, a fall, a planned procedure, low platelets, or is on other blood thinners.
+- **Heparin-free dialysis** for patients at high risk of bleeding: frequent saline flushes (for example 100–200 ml every 15–30 minutes, as per protocol) or regional citrate anticoagulation, with higher blood flow, careful monitoring of venous pressure, TMP and dialyser colour; the UF goal includes the flush volume.
+- **Signs of clotting**: dark streaks or dark fibres in the dialyser, clots in the venous chamber, rising venous pressure and TMP, separation of blood in lines.
+- **Signs of excess anticoagulation**: prolonged bleeding from needle sites, bleeding gums, nose bleeds, blood in urine or stool.
+- Heparin-induced thrombocytopenia (HIT) – a rare immune reaction causing low platelets and clots – means heparin must never be used again.
+
+## 5. Starting dialysis (connection)
+1. Confirm the machine is primed, tested, at correct conductivity and temperature, with the prescription programmed (time, UF goal, blood flow, dialysate settings, heparin).
+2. Cannulate or prepare the catheter as above.
+3. Give the heparin loading dose if prescribed (or as per unit procedure).
+4. Connect the **arterial line** to the arterial needle/lumen; start the blood pump at a **low speed** (for example 100–150 ml/min); allow the priming saline to be displaced (either returned to the patient or run to waste, as per protocol and fluid status).
+5. When blood reaches the venous chamber, stop the pump (if running to waste), connect the **venous line** to the venous needle/lumen.
+6. Open clamps, restart the pump, **check there is no air**, and **increase blood flow gradually** to the prescription while watching arterial and venous pressures.
+7. Start dialysis/UF; set **alarm limits** close to running pressures as per policy.
+8. Check patient comfort, secure lines, keep the access visible; record start time and baseline readings.
+
+## 6. During dialysis
+Monitor at least **every 30–60 minutes** (more often if unstable, as per policy): BP, pulse, symptoms, blood flow, arterial and venous pressures, TMP, UF progress, heparin, access and needles, conductivity and temperature. Details are in Unit 3.
+
+## 7. Ending dialysis (disconnection – "rinse-back")
+1. Confirm the treatment time and UF goal are achieved (or the doctor has agreed to stop).
+2. Take post-dialysis blood samples if due (correct method).
+3. Reduce blood flow (for example 100–150 ml/min); stop UF.
+4. **Saline rinse-back**: clamp/disconnect the arterial side and return the blood in the circuit to the patient with saline (usually 200–300 ml), watching for air; **never use air to return blood** (risk of air embolism).
+5. Stop the pump, clamp the venous line and needle, and disconnect.
+6. **Needle removal**: remove needles one at a time at the same angle they were inserted; apply **gentle pressure with sterile gauze only after the needle is fully out**, enough to stop bleeding but not to stop flow in the fistula (the thrill should still be felt); usually **10 minutes** or until bleeding stops. Do not use tourniquets or clamps on a fistula.
+7. For catheters: flush each lumen with saline, then lock with the **exact prescribed volume**, clamp and cap aseptically.
+8. Apply dressings; check the **thrill** is still present after haemostasis.
+9. Post-dialysis **weight, BP (sitting and standing), pulse, temperature**; check for dizziness before the patient stands and walks.
+10. Dispose of sharps in a sharps container immediately and of blood-contaminated items as per biomedical waste rules; clean and disinfect the station and machine.
+
+## 8. Documentation
+Record on the treatment chart: date, machine number, dialyser and lines (and reuse number if applicable), prescription, pre-weight, dry weight, UF goal, post-weight, vital signs pre-, during and post-, access used and condition, needle sizes and sites, cannulation problems, heparin given, blood flow, pressures, UF achieved, complications and actions, medicines given (for example ESA, iron), blood samples taken, education given, and staff signatures.
+
+## Summary
+- Pre-dialysis assessment: identity, prescription, weight, vital signs, fluid status, access, well-being, glucose, results; report problems before starting.
+- Dry weight is set by the nephrologist; aim for IDWG below about 2–2.5 kg; UF rate below about 10–13 ml/kg/h.
+- Cannulate with aseptic technique; arterial needle at least 3–5 cm from the anastomosis, venous needle downstream; use rope-ladder; avoid one-site; buttonhole only with strict asepsis.
+- Anticoagulation is individual; know heparin-free methods and signs of clotting and over-anticoagulation.
+- Connect gradually, check for air, set alarm limits; rinse back with saline (never air); remove needles gently and check the thrill.
+- Document everything.
+
+## Check your understanding
+1. List eight parts of the pre-dialysis assessment.
+2. A patient's post-weight last session was 58.0 kg; today's pre-weight is 60.6 kg; dry weight 58.0 kg; rinse-back and drinks total 0.4 L. Calculate the IDWG and UF goal.
+3. Why should area (one-site) cannulation be avoided?
+4. Where should the arterial and venous needles be placed?
+5. What are the signs of a clotting circuit?
+6. Why must blood never be returned with air?
+7. How should pressure be applied after needle removal from a fistula?
+
+## Answers
+1. Any eight: identity, prescription, weight, BP, pulse, temperature, respiration, SpO₂, fluid status, access examination, well-being since last session, blood glucose, lab results.
+2. IDWG = 60.6 − 58.0 = 2.6 kg; UF goal = 2.6 + 0.4 = 3.0 L.
+3. It causes aneurysms, stenosis and skin damage.
+4. Arterial needle at least 3–5 cm from the anastomosis; venous needle downstream towards the heart, with enough distance (often 5 cm or more) from the arterial needle to prevent recirculation.
+5. Dark streaks in the dialyser, clots in the venous chamber, rising venous pressure and TMP, blood separation in lines.
+6. Air can enter the patient's circulation and cause a fatal air embolism.
+7. Gently with sterile gauze, only after the needle is fully out, firm enough to stop bleeding but not to stop flow (thrill still present), for about 10 minutes.
+
+=== Unit 3 – Intradialytic Monitoring and Complications: Study Notes
+## What you will learn in this unit
+- What to monitor during dialysis
+- Recognising and responding to intradialytic hypotension, cramps, nausea, headache and chest pain
+- Emergencies: air embolism, haemolysis, dialyser reactions, disequilibrium, blood loss and needle dislodgement
+- Cardiac arrest and other emergencies in the dialysis unit
+
+> Why this matters to you: complications during dialysis develop quickly. Intradialytic hypotension happens in about one in ten sessions; rarer events such as air embolism or haemolysis can kill within minutes. The person at the chairside – often the dialysis technician – must recognise them and act at once.
+
+## 1. Monitoring during dialysis
+| Monitor | How often (typical) | Look for |
+|---|---|---|
+| **BP and pulse** | Every 30–60 minutes and when symptomatic | Falling BP, rising pulse, irregular pulse |
+| **Symptoms** | Continuously | Yawning, dizziness, sweating, nausea, cramps, chest pain, breathlessness, headache, restlessness |
+| **Access and needles** | Every check (keep visible) | Needle position, tape, swelling, bleeding |
+| **Machine** | Every check | Blood flow, arterial and venous pressures, TMP, UF achieved vs. planned, heparin, conductivity, temperature, alarms |
+| **Circuit** | Every check | Dialyser colour, venous chamber level, clots, air |
+| **Temperature** | Start, end and if unwell | Fever or rigors (infection, contaminated water) |
+| **Blood glucose** | As per protocol in diabetes | Hypoglycaemia |
+
+## 2. Intradialytic hypotension (IDH)
+The **commonest complication** of haemodialysis.
+- **Causes**: fluid removed faster than the plasma refills (high UF rate, large weight gain), dry weight set too low, eating during dialysis (blood goes to the gut), BP medicines taken before dialysis, warm dialysate, heart disease, autonomic neuropathy (diabetes), anaemia, infection, bleeding.
+- **Early signs**: yawning, sighing, dizziness, nausea, sweating, cramps, restlessness, blurred vision, palpitations – then falling BP, fainting, loss of consciousness, fits.
+
+### 2.1 Immediate actions (follow unit protocol and call the nurse)
+1. **Stop or reduce ultrafiltration**.
+2. Lay the patient **flat with legs raised** (Trendelenburg or legs up) unless breathless.
+3. **Reduce blood flow** if advised.
+4. Give a **saline bolus** (commonly 100–250 ml) as per protocol/order.
+5. Give oxygen if SpO₂ is low.
+6. Check BP and pulse every few minutes; check blood glucose in people with diabetes.
+7. When recovered, restart UF at a lower rate as directed; inform the nephrologist if recurrent or severe.
+
+### 2.2 Prevention
+Limit IDWG (salt and fluid restriction), review dry weight, cool dialysate, avoid large meals during dialysis, review BP medicines timing, longer or extra sessions, UF profiling or blood volume monitoring, treat anaemia.
+
+## 3. Other common complications
+| Complication | Common causes | Actions |
+|---|---|---|
+| **Muscle cramps** (legs, feet, hands) | High UF rate, below dry weight, low sodium dialysate, low magnesium | Reduce/stop UF, saline bolus as ordered, stretch and massage the muscle, warm compress; review dry weight |
+| **Nausea and vomiting** | Hypotension, disequilibrium, uraemia, reactions, gastric problems | Check BP; treat hypotension; turn head to side to protect airway; anti-emetic as prescribed |
+| **Headache** | Hypotension, high BP, disequilibrium, caffeine withdrawal | Check BP; report; paracetamol as prescribed |
+| **Chest pain** | Angina (low BP, anaemia), heart attack, pericarditis, haemolysis, air embolism | Stop UF, lower blood flow, oxygen, ECG, call nurse/doctor urgently |
+| **Itching** | Uraemia, high phosphate, allergy | Report; skin care; treatment as prescribed |
+| **Fever and rigors** | Catheter infection, contaminated water/dialysate (pyrogenic reaction), other infection | Check temperature and BP; **blood cultures** (from the circuit and peripherally) as ordered; report immediately; do not ignore |
+| **Hypertension during dialysis** | Fluid overload, anxiety, medicines | Report; review dry weight |
+| **Arrhythmias** | Potassium shifts, heart disease, low potassium dialysate | Check pulse regularity; report palpitations or irregular pulse; ECG |
+
+## 4. Emergencies
+### 4.1 Air embolism
+- **Cause**: air entering the blood circuit and reaching the patient – loose or open connection on the arterial side, empty infusion bag, air detector disabled or failed, returning blood with air.
+- **Signs**: sudden breathlessness, coughing, chest tightness or pain, cyanosis, confusion, fits, loss of consciousness, cardiac arrest; foam in the venous line.
+- **Immediate actions**:
+  1. **Clamp the venous line and stop the blood pump** – do not return the blood.
+  2. Position the patient **on the left side with the head down** (left lateral Trendelenburg) – this traps air in the right side of the heart away from the lungs.
+  3. Give **100 % oxygen** by non-rebreather mask.
+  4. Call for emergency help; start CPR if needed; hyperbaric oxygen may be considered by doctors.
+- Prevention: secure connections, never disable the air detector, check for air before and during treatment, saline (never air) rinse-back.
+
+### 4.2 Haemolysis
+- **Cause**: destruction of red cells – **overheated dialysate**, **hypotonic dialysate** (wrong concentrate/too much water), **contaminated water** (chloramine, copper, nitrate), residual disinfectant, kinked lines or faulty blood pump damaging cells.
+- **Signs**: **blood in the venous line looks dark red, "port-wine" or translucent "cherry"**, chest pain, back pain, breathlessness, abdominal cramps, nausea; later high potassium (released from cells), which can cause cardiac arrest.
+- **Immediate actions**: **stop the blood pump and clamp lines – do NOT return the blood**; give oxygen; call the doctor; blood tests (potassium, Hb, haemolysis tests); check the water system, concentrate and machine; other patients on the same water system may also be at risk – check them and inform the in-charge.
+
+### 4.3 Dialyser reactions (hypersensitivity)
+- **Type A (anaphylactic)**: within the first 5–30 minutes – breathlessness, wheeze, burning or heat, urticaria, swelling, low BP, cardiac arrest. Linked to ethylene oxide, some membranes, heparin, iron or ACE inhibitors with some membranes. **Stop dialysis, do not return blood**, give adrenaline and emergency treatment as per anaphylaxis protocol, call doctor.
+- **Type B (non-specific)**: milder chest or back pain during the first hour – usually continue dialysis with monitoring and report.
+
+### 4.4 Dialysis disequilibrium syndrome
+- **Cause**: urea falls quickly in blood but slowly in the brain → water moves into brain cells → brain swelling. Most common in **new patients with very high urea**, children and older people, and after missed sessions.
+- **Signs**: headache, nausea, vomiting, restlessness, blurred vision, confusion, twitching, fits, coma.
+- **Prevention**: first sessions are **short and gentle** (for example 2 hours, lower blood flow, smaller dialyser), then gradually increased.
+- **Actions**: stop or slow dialysis, inform doctor; treatment as ordered.
+
+### 4.5 Blood loss and needle dislodgement
+- Causes: venous needle dislodgement, line separation, dialyser rupture, bleeding from access or other sites.
+- **Signs**: blood on the bed or floor, wet dressing, low venous pressure (may not alarm), falling BP, fast pulse, pallor.
+- **Immediate actions**: **stop the blood pump, clamp the lines**, **apply firm pressure on the bleeding site**, lay the patient flat, call for help, check BP and pulse, estimate blood loss, prepare for fluids/blood as ordered.
+- **Prevention**: secure taping, access and lines visible (not under blankets), patient education (do not move the arm suddenly; tell staff about any wetness), checks every 15–30 minutes, appropriate alarm limits, wetness detectors where available.
+
+### 4.6 Cardiac arrest in the dialysis unit
+- Dialysis units must have trained staff (BLS/ALS), an **emergency trolley, defibrillator (AED), oxygen and suction** checked daily.
+- Steps (adapted from international resuscitation guidance): call for help; **stop UF**; **stop the blood pump** (many protocols advise returning the blood quickly if it can be done without delaying CPR, otherwise clamp and disconnect); lay the patient flat (lower chair to flat); **start CPR** and attach the defibrillator; follow ALS algorithm; consider **hyperkalaemia** as a cause.
+- It is safe to defibrillate a patient connected to the dialysis machine (modern machines are protected), but follow the manufacturer's instructions; many units disconnect the patient first.
+
+### 4.7 Other emergencies
+- **Seizure**: stop the pump/UF, protect the patient from injury, protect the needles and lines, airway on the side, oxygen, check glucose, call doctor.
+- **Hypoglycaemia**: check glucose; give glucose as per protocol.
+- **Fire or power failure**: follow unit evacuation plan; return blood manually (hand-crank) or clamp and disconnect quickly in an emergency evacuation as trained.
+- **Water system failure**: stop new treatments; follow contingency plan.
+
+## Summary
+- Monitor BP, symptoms, access, machine and circuit every 30–60 minutes (more often if unstable); keep access visible.
+- IDH is the commonest complication: stop UF, legs up, reduce blood flow, saline bolus, oxygen, inform nurse; prevent with smaller weight gains and cool dialysate.
+- Cramps, nausea, headache, chest pain, fever and arrhythmias need prompt recognition and reporting.
+- Air embolism: clamp, stop pump, left side head-down, 100 % oxygen, help.
+- Haemolysis: stop, do not return blood, check water and concentrate, protect other patients.
+- Type A reactions: stop, do not return blood, treat anaphylaxis.
+- Disequilibrium: short, gentle first sessions.
+- Needle dislodgement: stop pump, clamp, firm pressure, call for help – prevent with visible, secure access.
+
+## Check your understanding
+1. List six early signs of intradialytic hypotension and the immediate actions.
+2. Give five ways to prevent intradialytic hypotension.
+3. Describe the signs of air embolism and the correct position for the patient.
+4. What does blood look like in haemolysis, and why must it not be returned?
+5. Who is most at risk of disequilibrium syndrome and how is it prevented?
+6. Why can venous needle dislodgement be missed, and what should you do if it happens?
+7. List the emergency equipment that must be available and checked daily in a dialysis unit.
+
+## Answers
+1. Any six: yawning, sighing, dizziness, nausea, sweating, cramps, restlessness, blurred vision, palpitations. Actions: stop/reduce UF, legs up, reduce blood flow, saline bolus as ordered, oxygen if needed, frequent BP checks, inform nurse.
+2. Any five: limit weight gain, review dry weight, cool dialysate, avoid eating during dialysis, review BP medicines, longer/extra sessions, UF profiling, treat anaemia.
+3. Sudden breathlessness, cough, chest pain, cyanosis, confusion, fits, collapse, foam in venous line; left side, head down.
+4. Dark red, port-wine or translucent cherry; it contains damaged cells and high potassium that could cause cardiac arrest.
+5. New patients with very high urea, children, older people, after missed sessions; prevent with short, gentle first sessions.
+6. The venous pressure may stay in range so no alarm sounds; stop the pump, clamp lines, apply firm pressure, lay flat, call for help, check BP and pulse.
+7. Emergency trolley with medicines, defibrillator/AED, oxygen, suction (and BLS-trained staff).
+
+=== Unit 4 – Infection Prevention and Control in Haemodialysis: Study Notes
+## What you will learn in this unit
+- Why dialysis patients are at high risk of infection
+- Preventing transmission of hepatitis B, hepatitis C and HIV
+- Isolation and dedicated machines for hepatitis B
+- Vaccination of patients and staff
+- Surveillance of infections and blood-borne viruses
+- Cleaning the station and machine between patients
+
+> Why this matters to you: dialysis units have caused outbreaks of hepatitis B and C worldwide when infection control slipped – through shared medication vials, contaminated surfaces, gloves not changed between patients, or machines not cleaned. Every outbreak investigation finds simple, preventable lapses.
+
+## 1. Why dialysis patients are at high risk
+- Reduced immunity from uraemia and malnutrition; diabetes.
+- Blood exposed outside the body for hours, three times a week.
+- Needles or catheters breaking the skin every session.
+- Many patients treated close together, sharing staff and equipment.
+- Frequent blood transfusions (in some settings) and hospital admissions.
+- Blood splashes and spills are common.
+
+## 2. Standard and dialysis-specific precautions
+Standard precautions (hand hygiene, PPE, safe injection practices, sharps safety, cleaning) apply to **every patient** (see the Infection Prevention subject). The **CDC Recommendations for Preventing Transmission of Infections among Chronic Hemodialysis Patients** add:
+- **Hand hygiene** and **new gloves** for every patient and every station; **change gloves and perform hand hygiene between patients and between "dirty" and "clean" tasks**, even at the same station.
+- Items taken to a patient's station (medication vials, tape, clamps, gauze) are **used only for that patient** or discarded – never returned to the common clean area.
+- **Clean area** for preparing and storing medicines and clean supplies **away from patient stations**; dirty area for used equipment and blood samples.
+- **Single-dose vials** where possible; if multi-dose vials are used, prepare doses in the clean area and take only individual doses to the station.
+- **No shared medication carts** moving between stations.
+- **Clean and disinfect each station** (chair, machine surfaces, tables, BP cuff) **after the patient leaves and before the next patient** is seated.
+- Clean up blood spills immediately with appropriate disinfectant.
+- **PPE**: gloves, gown or apron, and **face shield or goggles and mask** during cannulation, connection, disconnection and any activity with splash risk.
+
+> In 2016 the CDC issued a health alert after a rise in hepatitis C transmission in US dialysis clinics, all linked to breaches of these basic precautions. These rules apply everywhere.
+
+## 3. Hepatitis B (HBV)
+- HBV can survive on surfaces for **at least 7 days** and is highly infectious – tiny invisible amounts of blood can transmit it.
+- **Testing**: all patients are tested for **HBsAg, anti-HBc and anti-HBs** before starting dialysis (or on transfer).
+- **Susceptible patients** (no immunity): **monthly HBsAg** testing (CDC).
+- **Immune patients** (vaccinated with anti-HBs ≥ 10 mIU/mL): **annual anti-HBs**; booster if it falls below 10.
+- **HBsAg-positive patients**:
+  - Dialysed in a **separate isolation room** (or, if not possible, a separate area) with **dedicated machines, equipment, instruments, supplies and medicines**.
+  - **Dedicated staff** during the shift where possible – staff caring for them should not care for susceptible patients on the same shift (staff who are immune may care for both only if strictly necessary, per CDC).
+  - **No dialyser reuse**.
+  - Isolation machines are not used for HBsAg-negative patients.
+
+### 3.1 Vaccination
+- **All susceptible patients** should be vaccinated, ideally **before** dialysis starts (CKD stage 3–4), as the immune response is better.
+- Dialysis patients need **higher doses** (for example **40 µg** of recombinant vaccine at 0, 1, 2 and 6 months, or as per product), and response is checked with **anti-HBs 1–2 months after** the series. Non-responders get a repeat series.
+- **All staff** must be vaccinated and have their anti-HBs checked.
+
+## 4. Hepatitis C (HCV)
+- Transmitted mainly by blood through lapses in standard precautions (shared vials, contaminated hands, gloves, surfaces).
+- **Testing**: anti-HCV (and HCV RNA if positive or if recent exposure suspected) on starting dialysis and **every 6 months** (KDIGO 2022 HCV guideline); test **after any suspected exposure** or unexplained rise in liver enzymes.
+- **Isolation is not required** by CDC/KDIGO if standard precautions are strictly followed; however, many countries and units (including in South and Southeast Asia) use **dedicated machines or zones** for HCV-positive patients because of local outbreak experience – **follow your national and unit policy**.
+- **Treatment**: HCV is now **curable** with direct-acting antiviral tablets (8–12 weeks, over 95 % cure). KDIGO recommends treating all dialysis patients with HCV – which removes them as a source of infection.
+- No vaccine exists.
+
+## 5. HIV
+- HIV is less infectious than HBV and HCV and does not survive long on surfaces.
+- **Isolation is not required** (CDC); standard precautions are sufficient. Some national programmes still require dedicated machines – follow local policy.
+- Patients on effective antiretroviral therapy do well on dialysis.
+- Confidentiality must be protected.
+
+## 6. Other infections
+- **Bloodstream infections** (especially with catheters) – the leading infectious cause of death. Monitor with surveillance; use catheter bundles (Unit 1).
+- **Multidrug-resistant organisms** (MRSA, VRE, CRE) – contact precautions as per policy.
+- **Tuberculosis** – dialysis patients have a much higher risk; screen symptoms (cough over 2 weeks, fever, night sweats, weight loss); isolate suspected cases.
+- **Respiratory viruses** (influenza, COVID-19) – screening at entry, masks, separation of symptomatic patients, vaccination.
+
+## 7. Surveillance
+- Keep records of **blood-borne virus status** of every patient and test dates.
+- Investigate any **seroconversion** (a patient who becomes newly positive) – it may indicate transmission within the unit; inform the infection control team and public health authority.
+- Track **bloodstream infections, access infections and hospitalisations** (for example using the CDC National Healthcare Safety Network Dialysis Event definitions) and feed results back to staff.
+- Water and dialysate culture results (Dialysis Principles subject).
+
+## 8. Station and machine cleaning between patients
+1. After the patient leaves: remove all used items; discard single-use items (even unopened ones taken to the station).
+2. Dispose of sharps and blood-contaminated waste as per biomedical waste rules.
+3. Hand hygiene; new gloves.
+4. Clean then **disinfect all surfaces**: machine control panel, top and sides, pressure transducers and holders, chair (including arm rests and controls), bedside table, BP cuff, clamps, and anything touched.
+5. Respect the disinfectant **contact time**; allow surfaces to dry.
+6. Start internal disinfection of the machine as per schedule.
+7. Hand hygiene before preparing the next patient.
+
+> In India: haemodialysis standard operating procedures under the Pradhan Mantri National Dialysis Programme require screening of all patients for HBsAg, anti-HCV and HIV before dialysis, dedicated machines for positive patients, and hepatitis B vaccination of patients and staff.
+
+## Summary
+- Dialysis patients are at high risk of blood-borne and bloodstream infections.
+- Strict standard precautions: glove change and hand hygiene between patients and tasks; items taken to a station never returned; clean and dirty areas; safe injection practices; disinfect stations between patients.
+- HBV: monthly HBsAg for susceptible patients; isolation room with dedicated machines and staff for HBsAg-positive patients; vaccinate patients (40 µg doses) and staff.
+- HCV: test on entry and every 6 months; strict precautions; follow local policy on dedicated machines; treat with antivirals.
+- HIV: standard precautions; confidentiality.
+- Surveillance of seroconversions, bloodstream infections and water quality.
+
+## Check your understanding
+1. Why are dialysis patients at high risk of infection?
+2. List six dialysis-specific infection control practices.
+3. How often are susceptible patients tested for HBsAg?
+4. What arrangements are made for HBsAg-positive patients?
+5. What vaccine dose schedule is used for dialysis patients, and how is the response checked?
+6. How often are dialysis patients tested for HCV, and how is HCV treated?
+7. Describe how to clean a dialysis station between patients.
+
+## Answers
+1. Reduced immunity, blood outside the body for long periods, needles or catheters every session, many patients close together sharing staff and equipment, transfusions, frequent blood spills.
+2. Any six: glove change and hand hygiene between patients and tasks; items taken to a station used only for that patient or discarded; separate clean and dirty areas; single-dose vials; no shared medication carts; disinfect stations between patients; immediate spill cleaning; PPE with face protection.
+3. Monthly.
+4. Separate isolation room or area, dedicated machines, equipment, supplies and medicines, dedicated staff on that shift where possible, no dialyser reuse.
+5. Higher dose (for example 40 µg) at 0, 1, 2 and 6 months (or as per product); anti-HBs checked 1–2 months after the series (protective ≥ 10 mIU/mL).
+6. On starting dialysis and every 6 months (and after exposure); treated with direct-acting antiviral tablets for 8–12 weeks.
+7. Remove and discard used items; dispose of sharps and waste; hand hygiene and new gloves; clean then disinfect all touched surfaces; respect contact time; start machine disinfection; hand hygiene.
+
+=== Unit 5 – Other Dialysis Therapies (Awareness): Study Notes
+## What you will learn in this unit
+- Peritoneal dialysis: CAPD and APD, and recognising peritonitis
+- Continuous kidney replacement therapy (CRRT) and SLED in intensive care
+- Dialysis in children
+- Home haemodialysis
+
+> Why this matters to you: patients often move between treatments – from haemodialysis to PD, from PD back to HD, or to CRRT when admitted to intensive care. Knowing the basics of each helps you answer questions, recognise complications and support patients through changes. Full details are in the Peritoneal Dialysis & Special Dialysis Situations subject.
+
+## 1. Peritoneal dialysis (PD)
+- A soft **PD catheter** is placed through the abdominal wall into the peritoneal cavity.
+- **Dialysis fluid** (containing glucose or icodextrin) is run in, **dwells** for some hours while waste and water move across the peritoneum (diffusion and osmosis), then is drained out and replaced – an **exchange**.
+- **CAPD** (continuous ambulatory PD): usually **3–5 manual exchanges a day**, each taking about 30–40 minutes.
+- **APD** (automated PD): a **cycler machine** performs exchanges overnight while the patient sleeps.
+- Advantages: done at home, no needles, gentle continuous treatment, more freedom to travel and work, better preservation of remaining kidney function.
+- Requirements: a clean home routine, training, storage space for supplies, motivation (patient or carer).
+
+### 1.1 Recognising peritonitis
+The most important PD complication – infection of the peritoneum.
+- **Signs**: **cloudy drained fluid** (the earliest and commonest sign), abdominal pain or tenderness, fever, nausea, vomiting, diarrhoea.
+- **Action**: the patient must **contact the PD unit immediately** and bring the cloudy bag. Fluid is sent for cell count (white cells above 100/µL with more than 50 % neutrophils after a dwell of at least 2 hours suggests peritonitis – ISPD 2022) and culture. Antibiotics are usually given **into the PD fluid** (intraperitoneal).
+- **Prevention**: hand hygiene, mask, careful connection technique, exit-site care, regular re-training.
+
+## 2. Dialysis in intensive care – CRRT and SLED
+- Critically ill patients with AKI often have **low BP** and cannot tolerate standard 4-hour haemodialysis.
+- **Continuous kidney replacement therapy (CRRT)** runs **24 hours a day**, slowly removing fluid and waste. Types: **CVVH** (continuous veno-venous haemofiltration – convection), **CVVHD** (haemodialysis – diffusion), **CVVHDF** (both).
+- KDIGO (2012) recommends a delivered effluent dose of **20–25 ml/kg/hour** for CRRT in AKI.
+- Anticoagulation: often **regional citrate** (with calcium replacement and monitoring) or heparin.
+- **SLED** (sustained low-efficiency dialysis): a standard HD machine run for **6–12 hours** with low blood and dialysate flows – a "hybrid" used where CRRT is not available or affordable.
+- Managed by ICU nurses and dialysis staff; dialysis technicians may set up and monitor circuits.
+
+## 3. Dialysis in children
+- Kidney failure in children is uncommon; causes include congenital abnormalities of the kidneys and urinary tract (CAKUT), glomerular diseases and inherited conditions.
+- **PD is often preferred for infants and young children** (gentle, no needles, home-based, allows school).
+- HD in children needs **small dialysers and lines**, small priming volumes (blood priming may be needed in infants), and careful control of fluid removal by body weight.
+- Growth, nutrition, schooling and family support are essential; transplantation is the best option for most.
+- Care is provided in specialised paediatric centres.
+
+## 4. Home haemodialysis (HHD)
+- Patients (with a carer if needed) are trained to perform HD at home, including self-cannulation (often buttonhole or rope-ladder), machine set-up and alarm management.
+- Allows **longer or more frequent sessions** (for example short daily or nocturnal dialysis), which give better BP, fluid and phosphate control, fewer diet restrictions and better quality of life.
+- Requires suitable water supply and treatment (often a portable RO or a machine using pre-made bags), electricity, space, training and technical support.
+- Widely used in Australia and New Zealand, and growing in other countries.
+
+## Summary
+- PD uses the peritoneum as the filter; CAPD is manual, APD uses a night-time cycler.
+- Cloudy PD fluid means peritonitis until proven otherwise – contact the unit immediately and bring the bag.
+- CRRT (24-hour, dose 20–25 ml/kg/h) and SLED (6–12 hours) are used for unstable ICU patients.
+- Children are often treated with PD; care is specialised.
+- Home HD allows longer and more frequent sessions with better outcomes.
+
+## Check your understanding
+1. What is the difference between CAPD and APD?
+2. What is the earliest sign of PD peritonitis and what should the patient do?
+3. Why can unstable ICU patients not have standard haemodialysis?
+4. What is the recommended CRRT dose in AKI?
+5. Why is PD often preferred for young children?
+6. Give three benefits of home haemodialysis.
+
+## Answers
+1. CAPD: 3–5 manual exchanges a day; APD: a machine (cycler) does exchanges overnight.
+2. Cloudy drained fluid; contact the PD unit immediately and bring the cloudy bag.
+3. Low blood pressure – rapid fluid and solute removal causes hypotension; continuous slow therapy is better tolerated.
+4. Delivered effluent dose of 20–25 ml/kg/hour (KDIGO).
+5. Gentle, no needles, home-based, allows school and normal family life.
+6. Any three: longer or more frequent sessions, better BP and fluid control, better phosphate control, fewer diet restrictions, better quality of life, flexible timing.
+
+=== Unit 6 – Patient Education, Communication and Support: Study Notes
+## What you will learn in this unit
+- Communicating with dialysis patients and families
+- Teaching the renal diet: protein, potassium, phosphate, salt
+- Teaching fluid restriction
+- Explaining common medicines: phosphate binders, ESA, iron
+- Psychosocial support and kidney transplantation preparation
+
+> Why this matters to you: a haemodialysis patient spends about **12 hours a week, 150 sessions a year** with the dialysis team. You will know them, and they will trust you. Good teaching and kind communication improve fluid control, diet, adherence and quality of life. Detailed nutrition is covered in the Renal Nutrition & Patient Support subject.
+
+## 1. Communication and the therapeutic relationship
+- Greet patients by name, introduce yourself, explain each step before you do it (especially cannulation).
+- **Listen**: ask how they have been since the last session; notice changes in mood, appetite, sleep, family situation.
+- Use **simple language** and check understanding with **"teach-back"** ("Can you tell me how you will check your fistula at home?").
+- Respect culture, religion and language; use interpreters where needed.
+- **Shared decision-making**: involve patients in choices about access, schedule, home therapies and transplant.
+- Be patient with distress, anger or non-adherence – they often reflect fear, depression or practical problems (transport, money, family duties). Report concerns to the nurse, social worker or counsellor.
+- Maintain **professional boundaries** and **confidentiality**.
+
+## 2. Teaching the renal diet (key messages)
+| Nutrient | Key message for haemodialysis patients | Practical tips |
+|---|---|---|
+| **Protein** | **Eat enough good-quality protein** (dialysis removes amino acids) – about **1.0–1.2 g/kg/day** (KDOQI 2020) | Eggs (white), fish, chicken, dal in planned amounts, paneer/milk within phosphate limits |
+| **Salt (sodium)** | **Less salt = less thirst = less fluid gain = better BP** – aim for under about 2 g sodium (about 5 g salt) a day | No added salt at the table; avoid pickles, papad, chips, processed and packaged foods, instant noodles, sauces |
+| **Potassium** | Too much can stop the heart | Limit high-potassium foods (bananas, coconut water, oranges, tomatoes, potatoes, dried fruits); **leach vegetables** (peel, cut small, soak and boil in plenty of water, discard water); **never use "low-sodium" salt substitutes** (they contain potassium chloride); avoid **star fruit** (toxic in kidney failure) |
+| **Phosphate** | Too much weakens bones and hardens blood vessels | Limit dairy, colas, processed meats and foods with phosphate additives ("phos" in ingredients); **take phosphate binders with meals** |
+| **Energy** | Enough calories to prevent muscle loss (about 30–35 kcal/kg/day) | Use healthy oils, cereals; diabetic patients follow combined advice |
+
+## 3. Teaching fluid restriction
+- Typical allowance: **about 500–750 ml plus the volume of urine passed in 24 hours** (as advised by the nephrologist/dietitian).
+- **All fluids count**: water, tea, milk, soups, dal water, juices, ice, ice cream, jelly, curd and watery foods.
+- **Tips**: reduce salt (the most important step); use small cups; spread fluids through the day; take medicines with meals instead of separate water where possible; suck ice cubes or frozen fruit pieces (from the allowance); chew gum or sour sweets (sugar-free if diabetic) for dry mouth; rinse mouth without swallowing; keep cool in hot weather; control blood sugar (high sugar causes thirst).
+- **Daily weighing** at home helps patients see their gains.
+- Explain **why**: large gains cause high BP, breathlessness, low BP and cramps during dialysis, and long-term heart damage.
+
+## 4. Explaining common medicines
+| Medicine | Purpose | Key teaching |
+|---|---|---|
+| **Phosphate binders** (calcium carbonate or acetate, sevelamer, lanthanum, ferric citrate) | Bind phosphate in food in the gut | **Take with meals** (start of meal); skip if the meal is skipped; never with iron tablets at the same time (separate by 2 hours) |
+| **ESA** (epoetin, darbepoetin) | Treat anaemia | Given by injection, often during dialysis; may raise BP; report headache or high BP |
+| **Iron** (IV during dialysis, or oral) | Iron for red cells | Oral iron causes dark stools and constipation; IV iron given slowly with monitoring for reactions |
+| **Active vitamin D** (calcitriol, alfacalcidol), **cinacalcet** | Bone health and PTH control | Take as prescribed; regular blood tests |
+| **Water-soluble vitamins** (B group, C) – "renal vitamins" | Replace vitamins removed by dialysis | Avoid unprescribed multivitamins with vitamin A and minerals |
+| **BP medicines** | BP control | Some patients omit the dose before dialysis on advice – follow the doctor's instructions |
+| **Medicines to avoid** | NSAIDs (ibuprofen, diclofenac), magnesium or aluminium antacids, phosphate enemas, unprescribed herbal products | Always ask the renal team before taking any new medicine, including over-the-counter and herbal products |
+
+## 5. Psychosocial support
+- **Depression** affects about one in four or more dialysis patients and is linked to poor adherence and survival. Signs: low mood, loss of interest, poor sleep and appetite, hopelessness, missed sessions. Screen (for example PHQ-9) and refer.
+- **Anxiety**, fear of needles, body image changes (fistula, catheter), loss of work and income, family strain, sexual problems.
+- **Support**: listen, involve family, refer to counsellor, social worker or psychologist; peer support groups; help with transport and financial schemes; encourage work, study and exercise where possible.
+- **Advance care planning**: some patients may wish to discuss future care and the option of stopping dialysis – refer to the nephrologist and palliative care team; respect their decisions.
+
+## 6. Kidney transplantation – preparation
+- A transplant offers **better survival and quality of life** than dialysis for most suitable patients.
+- **Living donors** (family members or, where allowed by law, others) or **deceased donors** (after brain death or circulatory death).
+- **Evaluation**: blood group and tissue typing (HLA), cross-match, heart, infection and cancer screening, dental check, psychological assessment.
+- **Your role**: encourage patients to stay healthy (diet, fluids, adherence), keep vaccinations up to date, attend evaluations, and keep contact details current for a deceased-donor call; explain that **organ buying and selling is illegal** in almost all countries (WHO Guiding Principles on Human Cell, Tissue and Organ Transplantation; Declaration of Istanbul).
+- After transplant, patients take **lifelong anti-rejection medicines** and need regular follow-up.
+
+> In India: living and deceased donation are regulated by the Transplantation of Human Organs and Tissues Act, 1994 (amended 2011) and Rules (2014), with national (NOTTO), regional and state organisations coordinating deceased donation; any commercial dealing in organs is a criminal offence.
+
+## Summary
+- Communicate with respect, explain each step, listen, use teach-back and involve patients in decisions.
+- Renal diet: enough protein (1.0–1.2 g/kg/day), low salt, controlled potassium (leach vegetables, no salt substitutes, no star fruit) and phosphate (binders with meals).
+- Fluid allowance is about 500–750 ml plus urine output; all fluids count; reducing salt reduces thirst.
+- Teach the purpose and correct use of binders, ESA, iron, vitamin D and vitamins; avoid NSAIDs and unprescribed products.
+- Screen and support depression and social problems; respect advance care plans.
+- Transplant is the best option for many; organ trade is illegal.
+
+## Check your understanding
+1. What is "teach-back" and why is it useful?
+2. Why is reducing salt the most important step in controlling fluid gain?
+3. Give six tips to help a patient keep to a fluid restriction.
+4. Why must dialysis patients avoid "low-sodium" salt substitutes and star fruit?
+5. When should phosphate binders be taken?
+6. List five signs of depression in a dialysis patient.
+7. Give three benefits of kidney transplantation over dialysis.
+
+## Answers
+1. Asking the patient to explain back in their own words what they have learned; it checks understanding and corrects mistakes.
+2. Salt causes thirst; less salt means less drinking, less weight gain and lower BP.
+3. Any six: reduce salt; small cups; spread fluids through the day; take medicines with meals; ice cubes or frozen fruit from the allowance; chewing gum or sour sweets; rinse without swallowing; keep cool; control blood sugar; weigh daily.
+4. Salt substitutes contain potassium chloride (risk of dangerous hyperkalaemia); star fruit contains a toxin that the failing kidney cannot remove (can cause confusion, fits and death).
+5. With meals (at the start of the meal); skip if the meal is skipped.
+6. Any five: low mood, loss of interest, poor sleep, poor appetite, hopelessness, withdrawal, missed sessions, poor adherence.
+7. Any three: better survival, better quality of life, freedom from dialysis sessions, fewer diet and fluid restrictions, better energy, ability to work.
+
+=== Practical Guide – Haemodialysis Procedure & Patient Care
+## How to use this guide
+Practise each skill on models in the skills lab, then under direct supervision of a qualified dialysis technologist or nurse in the dialysis unit. Your trainer signs each item when you perform it safely and correctly. Critical steps are marked ★.
+
+## 1. Pre-dialysis
+- ★ Confirms identity with two identifiers and checks the prescription.
+- Weighs the patient correctly and calculates IDWG and UF goal; checks the UF rate per kg.
+- Records pre-dialysis vital signs and reports abnormal findings before starting.
+- ★ Examines a fistula or graft by look, listen and feel; recognises absent thrill/bruit and reports it.
+- Inspects a catheter exit site and recognises signs of infection.
+
+## 2. Cannulation and connection
+- Prepares the access site with correct skin antisepsis and PPE.
+- ★ Demonstrates cannulation on a model: correct needle sites (rope-ladder), angle, flashback and secure taping.
+- ★ Demonstrates aseptic catheter connection: masks, hub scrub, aspirate and discard lock, check flow.
+- ★ Connects the patient to the machine, checks for air, increases blood flow gradually and sets alarm limits.
+- Gives heparin as prescribed (under supervision) and explains heparin-free dialysis.
+
+## 3. During dialysis
+- Completes an intradialytic monitoring chart correctly.
+- ★ Responds to a simulated intradialytic hypotension: stops UF, legs up, saline bolus as ordered, calls the nurse.
+- ★ Responds to simulated emergencies: air embolism, haemolysis, venous needle dislodgement, cardiac arrest (including emergency disconnection).
+- Recognises fever and rigors and reports immediately.
+
+## 4. Ending dialysis
+- ★ Performs saline rinse-back without introducing air.
+- Removes needles and applies correct pressure; checks the thrill afterwards.
+- Locks a catheter with the correct volume aseptically.
+- Records post-dialysis weight and vital signs; checks for postural dizziness.
+- Completes the treatment record.
+
+## 5. Infection control
+- ★ Changes gloves and performs hand hygiene between patients and tasks.
+- ★ Cleans and disinfects the station and machine between patients.
+- Explains HBV isolation arrangements and testing schedules.
+
+## 6. Patient education
+- Teaches a "patient" to protect and check their fistula.
+- Explains salt, fluid, potassium and phosphate advice using teach-back.
+- Explains when and how to take phosphate binders.
+- Demonstrates empathetic communication in a role-play with a distressed patient.
+
+## Self-check: am I ready?
+- I assess every patient and access carefully before dialysis and report problems.
+- I cannulate and connect safely and aseptically, and never let air enter the circuit.
+- I recognise and respond to complications and emergencies quickly.
+- I follow strict infection control between every patient.
+- I teach and support patients with kindness and clear, simple language.

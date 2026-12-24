@@ -1,0 +1,574 @@
+SUBJECT: Dialysis Principles, Water Treatment & Machines
+ALSO: Dialysis Equipment and Instruments
+
+=== Unit 1 – Principles of Dialysis: Study Notes
+## What you will learn in this unit
+- Diffusion, osmosis, ultrafiltration and convection
+- How solutes are cleared in haemodialysis and haemodiafiltration
+- What affects clearance
+- Measuring dialysis adequacy: URR and Kt/V
+
+> Why this matters to you: every setting on a dialysis machine – blood flow, dialysate flow, ultrafiltration goal, time – changes how much waste and fluid are removed. Knowing the science behind them helps you run safe, adequate treatments and explain them to patients.
+
+## 1. What is dialysis?
+**Dialysis** is the removal of waste products and excess water from the blood across a **semi-permeable membrane** – a thin sheet with tiny pores that lets water and small molecules pass but holds back blood cells and large proteins.
+- In **haemodialysis (HD)**, the membrane is inside a **dialyser** outside the body.
+- In **peritoneal dialysis (PD)**, the patient's own **peritoneum** is the membrane.
+In HD, blood flows on one side of the membrane and **dialysate** (a carefully prepared salt solution) flows on the other side, usually in the **opposite direction (counter-current flow)**, which keeps the concentration difference high along the whole length of the dialyser.
+
+## 2. The four physical principles
+| Principle | What moves | Driving force | In dialysis |
+|---|---|---|---|
+| **Diffusion** | Solutes (waste, salts) | Concentration difference – from high to low | Urea, creatinine and potassium move from blood (high) to dialysate (low); bicarbonate moves from dialysate to blood |
+| **Osmosis** | Water | Difference in solute concentration – water moves towards the higher concentration | Main fluid-removal method in PD (glucose in PD fluid draws water) |
+| **Ultrafiltration (UF)** | Water (with some dissolved solutes) | Pressure difference across the membrane | Main fluid-removal method in HD, controlled by the machine |
+| **Convection** | Solutes carried along with water ("solvent drag") | Movement of large volumes of water | Removes larger "middle molecules" (for example β2-microglobulin); used in haemofiltration and haemodiafiltration |
+
+### 2.1 Diffusion in more detail
+- **Small molecules** (urea – molecular weight 60 Da; potassium; creatinine – 113 Da) diffuse quickly.
+- **Middle molecules** (about 500–60,000 Da, for example β2-microglobulin – about 11,800 Da) diffuse poorly; they are removed better by high-flux membranes and convection.
+- **Large proteins** (albumin – about 66,000 Da) should not pass through.
+- Diffusion is faster when the concentration gradient is high, the membrane is thin and porous, the surface area is large, and blood and dialysate flows are high.
+
+### 2.2 Ultrafiltration in more detail
+- **Transmembrane pressure (TMP)** is the pressure difference between the blood side and the dialysate side.
+- The machine calculates the fluid to be removed per hour (the **UF rate**) from the **UF goal** (total fluid to remove) and the treatment time, and controls it precisely (Unit 4).
+- **Example**: a patient arrives 2.4 kg above dry weight; with 0.3 L for rinse-back and drinks during dialysis, the UF goal is about 2.7 L; over 4 hours, the UF rate is about 675 ml/hour.
+- **Safe UF rate**: many international guidelines and studies advise keeping the UF rate **below about 10–13 ml/kg/hour** – faster removal causes low blood pressure, cramps and heart strain. For a 60 kg patient, 13 ml/kg/h = 780 ml/hour.
+
+### 2.3 Haemodiafiltration (HDF)
+**Online HDF** combines diffusion and high-volume convection: large volumes of ultrapure dialysate are infused as replacement fluid and removed again by ultrafiltration. It removes middle molecules better; the CONVINCE trial (2023) showed lower death rates with high-volume HDF compared with high-flux HD. It needs ultrapure water (Unit 3) and suitable machines.
+
+## 3. Factors that affect clearance
+| Factor | Effect |
+|---|---|
+| **Blood flow rate (Qb)** | Higher Qb (typically 250–400 ml/min, often 200–300 ml/min in smaller patients and many Asian units) → more clearance |
+| **Dialysate flow rate (Qd)** | Usually 500 ml/min (300–800); higher Qd → modest increase in clearance |
+| **Time** | Longer and more frequent sessions → better removal of all solutes, gentler fluid removal |
+| **Dialyser** | Larger surface area and higher efficiency (KoA) → more clearance (Unit 2) |
+| **Access recirculation** | Cleaned blood re-enters the arterial needle → less clearance (needles too close, reversed lines, stenosis) |
+| **Clotting in the dialyser** | Reduces surface area and clearance |
+
+## 4. Dialysis adequacy
+"Adequate" dialysis removes enough waste to keep the patient well. Adequacy is more than numbers – it includes fluid control, BP, nutrition, potassium, phosphate, symptoms and quality of life – but two numbers are used worldwide.
+
+### 4.1 Urea reduction ratio (URR)
+**URR (%) = (pre-dialysis urea − post-dialysis urea) ÷ pre-dialysis urea × 100**
+- Example: pre-urea 120 mg/dl, post-urea 39 mg/dl → (120 − 39) ÷ 120 × 100 = **67.5 %**.
+- Target (KDOQI): **at least 65 %** for thrice-weekly HD (70 % or more is a common unit target).
+
+### 4.2 Kt/V
+- **K** = dialyser urea clearance; **t** = time; **V** = volume of distribution of urea (about the body water).
+- Kt/V describes the dose of dialysis relative to body size.
+- Target (KDOQI 2015) for thrice-weekly HD: **single-pool Kt/V (spKt/V) of 1.4 per session, with a minimum delivered of 1.2**.
+- Usually calculated by software from pre- and post-urea, time, UF and weight (Daugirdas formula).
+- Adequacy is checked at least **monthly** in most units.
+
+### 4.3 Correct post-dialysis sampling
+Urea rebounds after dialysis as it moves out of cells, and access recirculation can dilute samples. Follow the unit's standard method (for example: at the end of dialysis, turn off UF, slow the blood pump to about 100 ml/min for 15–30 seconds, then draw from the arterial sampling port) so URR and Kt/V are reliable.
+
+### 4.4 When adequacy is low – check
+- Was the full prescribed time delivered?
+- Was the blood flow lower than prescribed (poor access, alarms)?
+- Was the dialyser clotted?
+- Were the needles placed correctly (not reversed, not too close)?
+- Is there access recirculation or stenosis?
+- Was the sample taken correctly?
+
+## Summary
+- Dialysis removes waste and water across a semi-permeable membrane; HD uses a dialyser, PD the peritoneum.
+- Diffusion moves solutes down a concentration gradient; osmosis moves water; ultrafiltration removes water by pressure; convection drags solutes with water.
+- Keep UF rate below about 10–13 ml/kg/hour.
+- Clearance depends on blood flow, dialysate flow, time, dialyser, recirculation and clotting.
+- URR ≥ 65 % and spKt/V ≥ 1.2 (target 1.4) for thrice-weekly HD; take post-dialysis samples by the standard method.
+
+## Check your understanding
+1. Define diffusion, osmosis, ultrafiltration and convection.
+2. Why is counter-current flow used in a dialyser?
+3. Calculate the URR: pre-urea 140 mg/dl, post-urea 49 mg/dl. Is it adequate?
+4. A 70 kg patient has a UF goal of 3.5 L over 4 hours. What is the UF rate in ml/kg/hour, and is it safe?
+5. List five reasons for a low Kt/V.
+6. Why does HDF remove middle molecules better than standard HD?
+
+## Answers
+1. Diffusion: solutes move from high to low concentration. Osmosis: water moves towards higher solute concentration. Ultrafiltration: water moves across a membrane due to a pressure difference. Convection: solutes are carried along with moving water.
+2. It keeps a high concentration difference between blood and dialysate along the whole length of the dialyser, increasing diffusion.
+3. (140 − 49) ÷ 140 × 100 = 65 % – just adequate (minimum 65 %).
+4. 3500 ÷ 4 = 875 ml/h; 875 ÷ 70 = 12.5 ml/kg/h – at the upper limit; the team may consider longer time or an extra session, and the patient needs advice on fluid gains.
+5. Any five: shortened time, low blood flow, clotted dialyser, reversed or close needles, access recirculation or stenosis, wrong sampling, small dialyser.
+6. Convection carries larger molecules along with large volumes of water, which diffusion alone cannot do efficiently.
+
+=== Unit 2 – Dialysers and Dialysate: Study Notes
+## What you will learn in this unit
+- The structure of a hollow-fibre dialyser
+- Membrane types: cellulose and synthetic; low-flux and high-flux
+- Surface area, KoA and ultrafiltration coefficient
+- Dialysate composition and why each component matters
+- Bicarbonate and acid concentrates, temperature and flow
+
+> Why this matters to you: the dialyser and dialysate are the "medicine" of haemodialysis. A wrong concentrate, a wrong temperature or a wrongly mixed bicarbonate can harm or kill a patient within minutes.
+
+## 1. The hollow-fibre dialyser
+- A plastic cylinder containing **8,000–15,000 hollow fibres**, each thinner than a hair (internal diameter about 200 µm).
+- **Blood** flows **inside** the fibres (enters at the arterial/red end at the top, leaves at the venous/blue end).
+- **Dialysate** flows **outside** the fibres, in the opposite direction, through side ports.
+- The fibres are held in place at each end by **potting compound** (polyurethane), which also separates the blood and dialysate compartments.
+- **Priming volume** (blood side) is about 60–120 ml.
+- Sterilised by steam, gamma radiation or electron beam (ethylene oxide is now less common because of allergy).
+
+## 2. Membranes
+| Type | Examples | Features |
+|---|---|---|
+| **Unmodified cellulose** | Cuprophan (historical) | Thin, cheap, low flux; activated complement (reactions) – largely abandoned |
+| **Modified cellulose** | Cellulose triacetate | More biocompatible; available in high-flux forms |
+| **Synthetic** | Polysulfone, polyethersulfone, polyacrylonitrile (PAN/AN69), PMMA | Most widely used today; high biocompatibility; high flux; some adsorb proteins |
+
+**Biocompatibility** is how little the membrane activates the patient's immune and clotting systems. Poorly biocompatible membranes cause reactions (Unit 3 of the Haemodialysis subject).
+
+### 2.1 Low-flux and high-flux
+| Feature | Low-flux | High-flux |
+|---|---|---|
+| Ultrafiltration coefficient (KUf) | Below about 15 ml/h/mmHg | Above about 20 ml/h/mmHg |
+| Middle-molecule removal | Poor | Good (β2-microglobulin) |
+| Machine requirement | Any | Machine with volumetric UF control |
+| Water quality | Standard | Best with ultrapure dialysate because of back-filtration |
+High-flux membranes are now the standard in most countries (European Best Practice Guidelines; KDOQI).
+
+### 2.2 Size and efficiency
+- **Surface area**: about **1.3–2.5 m²**; larger patients and longer clearance needs use larger dialysers.
+- **KoA** (mass transfer area coefficient for urea): the dialyser's maximum urea clearance ability. Low efficiency: below 500 ml/min; high efficiency: above about 700 ml/min (often 1000–1600).
+- **KUf** (ultrafiltration coefficient): how much water passes per hour for each mmHg of TMP.
+- The nephrologist prescribes the dialyser; technicians must check the label (type, size, expiry) before setting up.
+
+## 3. Dialysate
+### 3.1 Typical composition
+| Component | Typical concentration | Why it matters |
+|---|---|---|
+| **Sodium** | 135–145 mmol/L (often 137–140) | Too high → thirst, weight gain, high BP; too low → cramps, hypotension, headache, haemolysis if very low |
+| **Potassium** | 1–4 mmol/L (commonly 2) | Removes excess potassium; too low a level (0–1) can cause arrhythmias, especially in patients on digoxin – individualised |
+| **Calcium** | 1.25–1.75 mmol/L (2.5–3.5 mEq/L) | Bone health and BP stability; high calcium adds to vascular calcification |
+| **Magnesium** | 0.25–0.75 mmol/L | Muscle and heart function |
+| **Chloride** | About 100–110 mmol/L | Balances charges |
+| **Bicarbonate** | 30–40 mmol/L (commonly 32–35) | Corrects metabolic acidosis |
+| **Acetate or citrate** | 3–4 mmol/L (acetate) or about 1 mmol/L citrate | Small amount of acid to stop calcium and magnesium precipitating with bicarbonate |
+| **Glucose** | 0–11 mmol/L (often 5.5 mmol/L = 100 mg/dl) | Prevents hypoglycaemia during dialysis, especially in people with diabetes |
+
+### 3.2 Concentrates
+Modern machines mix purified water with **two concentrates**:
+- **Acid concentrate ("A")** – contains sodium chloride, potassium, calcium, magnesium, acetic or citric acid and glucose. Comes in different formulations (for example "2K 2.5Ca") – **always check the prescribed formulation and label**.
+- **Bicarbonate concentrate ("B")** – sodium bicarbonate liquid or dry powder cartridge.
+- Typical mixing ratios are 1 : 1.83 : 34 (acid : bicarbonate : water) or 1 : 1.225 : 32.775 – the machine must be set for the concentrate type in use.
+- **Bicarbonate solution supports bacterial growth**: mix fresh, use within the time limit set by the manufacturer/unit (often the same day), never top up old containers, and keep jugs and containers clean and disinfected.
+- Store concentrates as per the label; mark the date and time of mixing; never mix "A" into a "B" container or connect the wrong concentrate.
+
+> Connecting the wrong concentrate or a wrongly mixed batch can cause dangerous sodium, potassium or calcium levels. Always check: label, formulation, expiry, conductivity on the machine, and independent conductivity/pH checks as per unit policy.
+
+### 3.3 Conductivity
+- Dialysate conducts electricity in proportion to its salt (mainly sodium) concentration.
+- Normal final dialysate conductivity is about **13.5–14.5 mS/cm** (depending on the prescription).
+- The machine continuously measures conductivity; if it goes out of range, the machine **bypasses** dialysate away from the dialyser and alarms (Unit 4).
+
+### 3.4 Temperature and flow
+- Temperature is usually set at **35.5–37 °C**. **Cool dialysate (about 0.5 °C below the patient's body temperature, often 35.5–36 °C)** reduces intradialytic hypotension (international evidence; widely used), though very cool settings cause shivering.
+- Dialysate **above about 42 °C** causes **haemolysis** – machines have over-temperature alarms and bypass.
+- **Dialysate flow** is usually 500 ml/min (adjustable 300–800, or auto-flow linked to blood flow).
+
+## Summary
+- Hollow-fibre dialysers have blood inside the fibres and dialysate outside, flowing counter-current.
+- Synthetic, high-flux membranes are now standard; they remove middle molecules and need volumetric UF control and very clean water.
+- Surface area, KoA and KUf describe dialyser size and efficiency – check the label against the prescription.
+- Dialysate typically contains sodium 137–140, potassium about 2, calcium 1.25–1.75, bicarbonate 32–35 mmol/L, a small amount of acid and often glucose.
+- Use the correct acid and bicarbonate concentrates; mix bicarbonate fresh; watch conductivity (about 13.5–14.5 mS/cm) and temperature (35.5–37 °C; never above about 42 °C).
+
+## Check your understanding
+1. Describe the flow of blood and dialysate in a hollow-fibre dialyser.
+2. Give three differences between low-flux and high-flux dialysers.
+3. What are KoA and KUf?
+4. List the main components of dialysate and one reason each is included.
+5. Why must bicarbonate concentrate be freshly mixed and containers kept clean?
+6. What happens if dialysate is too hot?
+7. What is the usual conductivity of final dialysate, and what does the machine do when it is out of range?
+
+## Answers
+1. Blood flows inside the fibres from the arterial to the venous end; dialysate flows outside the fibres in the opposite direction.
+2. High-flux: higher KUf (above about 20), removes middle molecules, needs volumetric UF control and very clean dialysate; low-flux: the opposite.
+3. KoA: the dialyser's urea transfer capacity (efficiency). KUf: millilitres of water ultrafiltered per hour per mmHg of TMP.
+4. Sodium (fluid and BP balance), potassium (removes excess), calcium (bone and BP), magnesium (muscle/heart), chloride (balance), bicarbonate (corrects acidosis), acetate/citrate (prevents precipitation), glucose (prevents hypoglycaemia).
+5. Bicarbonate supports bacterial growth, which can cause fever and reactions in patients.
+6. Haemolysis (destruction of red cells) – the machine should alarm and bypass above its limit.
+7. About 13.5–14.5 mS/cm; it alarms and bypasses dialysate away from the dialyser.
+
+=== Unit 3 – Water Treatment for Dialysis: Study Notes
+## What you will learn in this unit
+- Why dialysis water must be purer than drinking water
+- The water treatment chain: pre-treatment, softener, carbon, reverse osmosis
+- The distribution loop and preventing biofilm
+- Chemical, bacterial and endotoxin testing
+- ISO 23500 quality limits
+
+> Why this matters to you: a patient on thrice-weekly haemodialysis is exposed to about **300–600 litres of water a week** across a thin membrane – compared with about 14 litres of drinking water. Contaminants in the water go straight into the blood. Outbreaks of aluminium poisoning, chloramine haemolysis and bacterial infections in dialysis units around the world have killed patients. The water plant is a life-support system.
+
+## 1. Why ultrapure water is needed
+| Contaminant | Harm to dialysis patients |
+|---|---|
+| **Aluminium** | Bone disease, anaemia, dialysis dementia (encephalopathy) |
+| **Chloramine and chlorine** (added to municipal water) | Haemolysis and anaemia; methaemoglobinaemia |
+| **Fluoride** | Bone disease; acute poisoning (nausea, arrhythmia) |
+| **Copper, zinc** | Haemolysis, nausea, fever |
+| **Nitrates** | Methaemoglobinaemia |
+| **Lead, other heavy metals** | Toxicity |
+| **Calcium and magnesium** (hard water) | "Hard water syndrome" – nausea, vomiting, high BP, headache |
+| **Bacteria and endotoxins** | Fever, rigors, low BP, chronic inflammation, sepsis |
+The kidneys of healthy people remove such substances from drinking water; dialysis patients have no such protection, and the dialyser membrane lets small contaminants pass straight into the blood.
+
+## 2. The water treatment chain
+A typical dialysis water system, from tap to machine:
+| Step | Component | Purpose |
+|---|---|---|
+| 1 | **Feed water and backflow preventer** | Municipal, borewell or tanker water; prevents dialysis water flowing back into the supply |
+| 2 | **Tempering valve and booster pump** | Keeps water at a suitable temperature (RO works best at about 25 °C) and pressure |
+| 3 | **Sediment (multimedia) filter** | Removes particles, sand and rust |
+| 4 | **Softener** (ion exchange resin, regenerated with salt brine) | Removes calcium and magnesium (hardness), which would otherwise scale and damage the RO membrane |
+| 5 | **Carbon (activated charcoal) tanks** – usually **two in series** | Remove chlorine, chloramine and organic chemicals |
+| 6 | **Cartridge micron filter** (about 1–5 µm) | Protects the RO membrane from fine particles and carbon fines |
+| 7 | **Reverse osmosis (RO) unit** | The heart of the system – removes 90–99 % of dissolved salts, bacteria, endotoxins and most chemicals |
+| 8 | **Post-treatment** (optional) | Deionisation polisher, ultraviolet light, ultrafilters (endotoxin-retentive filters) |
+| 9 | **Distribution loop** | Delivers product water to each machine and returns unused water; no dead ends |
+
+### 2.1 Carbon tanks and chloramine
+- Chloramine is not removed well by RO – the carbon must remove it.
+- International standards (for example AAMI/ISO guidance) recommend a total **empty bed contact time (EBCT) of at least 10 minutes**, usually in two tanks (worker and polisher).
+- **Total chlorine is tested before each patient shift** (and often every 4 hours) from the sample port **between the two carbon tanks**: it must be **below 0.1 mg/L**. If chlorine is found after the first tank, the second tank protects patients while the first is replaced; if it is found after the second tank, **stop dialysis** and inform the in-charge.
+
+### 2.2 Reverse osmosis
+- **Osmosis** normally moves water from a dilute solution to a concentrated one. In **reverse osmosis**, high pressure forces water through a very fine membrane **from the concentrated side to the dilute side**, leaving salts and contaminants behind.
+- **Product (permeate) water** goes to the loop; **reject (concentrate) water** goes to drain (and sometimes is partly recycled).
+- Performance is monitored by:
+  - **Product water conductivity** (often below 10–20 µS/cm) and **% rejection** (should usually be above 90–95 %): % rejection = (feed conductivity − product conductivity) ÷ feed conductivity × 100.
+  - Feed and reject pressures, flow rates, temperature.
+- A rising product conductivity or falling % rejection suggests membrane damage or fouling – report.
+- **Double-pass RO** (product of the first RO feeds a second RO) is common in modern units and helps achieve ultrapure water.
+
+## 3. Distribution loop and biofilm
+- **Biofilm** is a slimy layer of bacteria that sticks to the inside of pipes and tanks. Once formed, it releases bacteria and endotoxins and is hard to remove.
+- Prevention: continuous flow at adequate velocity (often at least 0.9 m/s / 3 ft/s), **no dead ends**, smooth pipes of suitable material (for example PEX, PVDF, stainless steel), minimal storage, and **regular disinfection** (heat or chemical – for example peracetic acid) as per manufacturer and policy.
+- **Storage tanks** (if used): conical base, tight lid with bacterial air filter, included in disinfection.
+
+## 4. Testing and quality limits
+### 4.1 ISO 23500 limits (international standard for dialysis fluids)
+| Fluid | Bacteria (total viable count) | Endotoxin |
+|---|---|---|
+| **Dialysis water** | **Below 100 CFU/mL** (action level 50 CFU/mL) | **Below 0.25 EU/mL** (action level 0.125 EU/mL) |
+| **Standard dialysis fluid** | Below 100 CFU/mL | Below 0.5 EU/mL |
+| **Ultrapure dialysis fluid** (recommended for high-flux HD and required for HDF) | Below 0.1 CFU/mL | Below 0.03 EU/mL |
+**Action level** means: when results reach this level, corrective action (investigation, disinfection) must begin before the maximum limit is reached.
+
+### 4.2 Chemical limits (examples from ISO 23500)
+| Chemical | Maximum (mg/L) |
+|---|---|
+| Total chlorine | 0.1 |
+| Aluminium | 0.01 |
+| Fluoride | 0.2 |
+| Copper | 0.1 |
+| Nitrate (as N) | 2 |
+| Calcium | 2 |
+| Magnesium | 4 |
+| Lead | 0.005 |
+
+### 4.3 Testing schedule (typical; follow your unit policy)
+| Test | Frequency |
+|---|---|
+| Total chlorine after the first carbon tank | Before each shift (and every 4 hours) |
+| Hardness after the softener | Daily |
+| RO product conductivity, % rejection, pressures, flows, temperature | Daily (continuous monitoring with recording) |
+| Bacterial culture and endotoxin of water (and dialysate from machines on rotation) | Monthly (more often for new systems or after problems) |
+| Full chemical analysis | At least yearly, and when the source water changes |
+| Residual disinfectant after disinfection | Every time, before patients are connected |
+
+### 4.4 Sampling for culture and endotoxin
+- Take samples from the **sample ports** (after RO, at the start and end of the loop) and from **dialysate** of machines on a rotating schedule.
+- Use **aseptic technique**: hand hygiene, gloves, disinfect the port with alcohol and **let it dry** (never use disinfectant that remains in the sample), run water for 30–60 seconds, collect into sterile, endotoxin-free containers without touching the inside.
+- Label with location, date and time; send to the laboratory **within the time limit** (often within 4 hours or refrigerated for up to 24 hours); culture on low-nutrient media (for example TGEA or R2A) at 17–23 °C for 7 days as per ISO.
+- Record results in the water log; report results above the action level.
+
+> In India: national standard operating procedures for haemodialysis under the Pradhan Mantri National Dialysis Programme follow international water quality standards (ISO/AAMI), and NABH accreditation standards for dialysis units require water quality testing records.
+
+## Summary
+- Dialysis patients are exposed to hundreds of litres of water a week; contaminants pass straight into blood.
+- The chain: sediment filter → softener → two carbon tanks → micron filter → RO → (polishers, UV, ultrafilters) → distribution loop.
+- Test total chlorine between the carbon tanks before every shift (below 0.1 mg/L).
+- RO performance: product conductivity, % rejection, pressures and flows daily.
+- Prevent biofilm with continuous flow, no dead ends and regular disinfection.
+- ISO 23500: water below 100 CFU/mL and 0.25 EU/mL (action at 50 and 0.125); ultrapure below 0.1 CFU/mL and 0.03 EU/mL.
+
+## Check your understanding
+1. Why must dialysis water be purer than drinking water?
+2. Name five harmful contaminants and the harm each causes.
+3. List the components of a water treatment system in order.
+4. Where and when is total chlorine tested, and what is the limit?
+5. Calculate % rejection: feed conductivity 800 µS/cm, product 24 µS/cm.
+6. What is biofilm and how is it prevented?
+7. State the ISO 23500 limits and action levels for bacteria and endotoxin in dialysis water.
+
+## Answers
+1. Patients are exposed to 300–600 L a week across a thin membrane with no kidney protection; contaminants enter the blood directly.
+2. Any five: aluminium (bone disease, dementia), chloramine (haemolysis), fluoride (bone disease), copper (haemolysis), nitrates (methaemoglobinaemia), calcium/magnesium (hard water syndrome), bacteria/endotoxin (fever, inflammation, sepsis).
+3. Feed water and backflow preventer → tempering valve and pump → sediment filter → softener → carbon tanks → micron filter → RO → post-treatment → distribution loop.
+4. Between the first and second carbon tanks, before each shift (and every 4 hours); below 0.1 mg/L.
+5. (800 − 24) ÷ 800 × 100 = 97 %.
+6. A slimy layer of bacteria on pipe surfaces that releases bacteria and endotoxins; prevented by continuous flow, no dead ends, suitable pipes, minimal storage and regular disinfection.
+7. Bacteria below 100 CFU/mL (action level 50); endotoxin below 0.25 EU/mL (action level 0.125).
+
+=== Unit 4 – The Haemodialysis Machine: Study Notes
+## What you will learn in this unit
+- The extracorporeal blood circuit
+- The blood pump and pressure monitoring: arterial, venous and transmembrane pressure
+- The air detector and venous clamp
+- The dialysate circuit: mixing, heating, degassing, conductivity
+- Volumetric ultrafiltration control
+- Common alarms and what they mean
+
+> Why this matters to you: the machine is designed with many safety systems, but alarms only protect patients if staff understand them and respond correctly. Most dialysis accidents happen when alarms are ignored, silenced repeatedly or overridden.
+
+## 1. The extracorporeal blood circuit
+"Extracorporeal" means outside the body. Blood travels this path:
+1. **Arterial needle or catheter lumen** (red) – takes blood from the patient.
+2. **Arterial pressure monitor** (pre-pump).
+3. **Blood pump** – a roller pump that squeezes the pump segment of the tubing.
+4. **Heparin pump** (syringe) – adds anticoagulant (if prescribed).
+5. (Pre-dialyser pressure monitor on some machines.)
+6. **Dialyser** – blood enters at the arterial end.
+7. **Venous drip chamber (bubble trap)** with **venous pressure monitor**.
+8. **Air detector** and **venous line clamp**.
+9. **Venous needle or catheter lumen** (blue) – returns cleaned blood to the patient.
+The total volume of blood outside the body is about **150–250 ml**.
+
+## 2. Blood pump and pressures
+### 2.1 Blood pump
+- Set the **blood flow rate (Qb)** as prescribed (commonly 250–400 ml/min; start lower and increase as the access allows).
+- Pump segment must be correctly inserted; occlusion is set by the machine.
+- If the pump stops, blood in the circuit can clot within minutes – restart promptly or return blood.
+
+### 2.2 Arterial pressure (pre-pump)
+- Usually **negative** (suction) – typically **−80 to −200 mmHg**, depending on blood flow and needle size.
+- **More negative than usual** (alarm low) → the access cannot supply the blood flow: arterial needle against the vessel wall, poor needle position, kinked line, clamp closed, low BP, access stenosis or clotting.
+- **Less negative / positive** → disconnection or leak on the arterial side (air can enter!), or needle in a high-pressure graft.
+
+### 2.3 Venous pressure (post-dialyser)
+- Usually **positive** – typically **+50 to +250 mmHg**.
+- **High venous pressure** → resistance to return: kinked line, venous needle out of the vessel (infiltration), clot in venous chamber or needle, venous stenosis.
+- **Low venous pressure** → **disconnection or needle dislodgement** (blood loss!), clotted dialyser (less pressure after the dialyser), low blood flow.
+
+> **Venous needle dislodgement** is one of the most dangerous dialysis accidents: the patient can lose a large amount of blood within minutes, and the **venous pressure alarm may not trigger** because the pressure drop through the needle keeps the reading in range. Keep the access and lines **uncovered and visible**, secure needles and lines properly, check them frequently, and set alarm limits tightly as per unit policy (EDTNA/ERCA and ANNA guidance; blood-leak/wetness detectors where available).
+
+### 2.4 Transmembrane pressure (TMP)
+- The pressure difference across the dialyser membrane, calculated by the machine from blood-side and dialysate-side pressures.
+- **Rising TMP** during treatment usually means **the dialyser is clotting** – check for dark streaks in the dialyser, rising venous pressure, and the heparin pump.
+
+## 3. Air detector and venous clamp
+- An **ultrasonic air detector** surrounds the venous line below the venous drip chamber. If it detects air or micro-foam, it **stops the blood pump and closes the venous clamp** at once to prevent air embolism.
+- **Never bypass, disable or tape over the air detector**, and never remove the venous line from the clamp while connected to the patient.
+- Keep the venous drip chamber level correct (usually about two-thirds to three-quarters full).
+- Air commonly enters through: loose connections, empty saline bags, an open arterial infusion port, a broken line, or a very negative arterial pressure drawing air at the needle.
+
+## 4. The dialysate circuit
+1. **Water inlet** from the RO loop.
+2. **Heating** to the set temperature.
+3. **Degassing** – removes dissolved air (bubbles reduce dialyser efficiency and disturb measurements).
+4. **Proportioning/mixing** with acid and bicarbonate concentrates.
+5. **Conductivity and temperature monitoring** (two independent systems on many machines). If out of range → **bypass**: fresh dialysate goes directly to drain without passing the dialyser.
+6. **Dialyser** (dialysate side).
+7. **Blood leak detector** – an optical sensor on the used dialysate; detects red cells leaking through a broken fibre.
+8. **UF control system** and drain.
+
+## 5. Volumetric ultrafiltration control
+- Modern machines measure the dialysate going into and coming out of the dialyser with **balancing chambers** or **flow sensors**, keeping them exactly balanced, and remove the UF volume with a separate **UF pump**. This allows the **precise removal** of the prescribed fluid.
+- The nurse or technician programmes the **UF goal** and **time**; the machine calculates the **UF rate**.
+- Many machines offer **sodium and UF profiling** and **blood volume monitoring** (relative blood volume sensors) to help prevent hypotension – used as per the nephrologist's prescription.
+- **Isolated ultrafiltration** (UF without dialysate flow) can remove fluid with less hypotension in some situations.
+
+## 6. Common alarms and responses
+| Alarm | Common causes | First actions |
+|---|---|---|
+| **Arterial pressure low (too negative)** | Needle position, kinked line, clamp closed, poor access flow, hypotension | Check patient (BP, symptoms), check line and clamps, check needle position; reduce blood flow if needed; call the nurse |
+| **Arterial pressure high** | Disconnection or leak on the arterial side | Check connections immediately; risk of air entry |
+| **Venous pressure high** | Kinked line, infiltration (swelling at the venous needle), clotting, stenosis | Check line, look at the venous site for swelling, check venous chamber for clots; inform nurse |
+| **Venous pressure low** | Disconnection, needle dislodgement, clotted dialyser, low Qb | **Look at the access and venous line immediately** – stop the blood pump and clamp if dislodged; apply pressure to the site; call for help |
+| **TMP high** | Dialyser clotting, high UF rate | Check dialyser colour, heparin, venous pressure; inform nurse |
+| **Air detector** | Air or foam in the venous line | Pump stops and clamp closes; **do not reset until the source is found and all air removed** from the venous line (as per procedure); check patient for symptoms of air embolism |
+| **Blood leak** | Ruptured fibre (or false alarm from air/dirty sensor) | Check used dialysate for pink colour (test strip); if a true leak – stop, **do not return blood** (dialysate may have entered), inform nurse/doctor |
+| **Conductivity** | Wrong or empty concentrate, kinked concentrate line, water problem | Machine bypasses; check concentrate type and level and connections; never override |
+| **Temperature** | Heater fault, water supply problem | Machine bypasses; check; report |
+| **Power failure** | Mains failure | Battery backup on many machines; otherwise return blood using the **manual (hand-crank) method** as per training |
+
+> Golden rules: **look at the patient first, then the machine**; never silence and walk away; never repeatedly reset an alarm without finding the cause; never override safety systems.
+
+## Summary
+- The blood circuit runs from the arterial needle through the arterial pressure monitor, pump, heparin line, dialyser, venous chamber, air detector and clamp to the venous needle.
+- Arterial pressure is normally negative (about −80 to −200 mmHg); venous pressure positive (about +50 to +250 mmHg); rising TMP suggests clotting.
+- Venous needle dislodgement may not trigger an alarm – keep access visible.
+- The air detector stops the pump and clamps the venous line – never bypass it.
+- The dialysate circuit heats, degasses, mixes and monitors conductivity and temperature, bypassing when out of range; the blood leak detector watches the used dialysate.
+- Volumetric UF control removes the exact prescribed fluid.
+
+## Check your understanding
+1. List the parts of the extracorporeal circuit in order.
+2. Give three causes of a very negative arterial pressure.
+3. Why is venous needle dislodgement so dangerous, and how can it be prevented?
+4. What does a rising TMP usually indicate?
+5. What happens when the air detector alarms, and what must you not do?
+6. What is "bypass" in the dialysate circuit?
+7. What should you do if the blood leak detector alarms and the dialysate is pink?
+
+## Answers
+1. Arterial needle → arterial pressure monitor → blood pump → heparin line → dialyser → venous drip chamber and venous pressure monitor → air detector and venous clamp → venous needle.
+2. Any three: needle against the vessel wall or poorly positioned, kinked line or closed clamp, poor access flow or stenosis, hypotension, clotting.
+3. Large, rapid blood loss, and the venous pressure alarm may not trigger; prevent by keeping access and lines visible, securing them well, frequent checks and tight alarm limits.
+4. Clotting of the dialyser (or a very high UF rate).
+5. The pump stops and the venous clamp closes; you must not reset or bypass it until the source is found and air removed.
+6. Fresh dialysate is diverted directly to drain, without passing through the dialyser, when conductivity or temperature is out of range.
+7. Stop the treatment as per procedure, do not return the blood, and inform the nurse or doctor.
+
+=== Unit 5 – Machine Care, Disinfection and Safety: Study Notes
+## What you will learn in this unit
+- Priming and pre-treatment testing of the machine and circuit
+- Heat and chemical disinfection
+- Dialyser reprocessing (reuse): rules and risks
+- Preventive maintenance and fault finding
+- Equipment records
+
+> Why this matters to you: a poorly primed circuit can send air or residual disinfectant into a patient; a poorly disinfected machine can spread hepatitis and bacteria; skipped maintenance leads to failures during treatment. The technician's routine work keeps every session safe.
+
+## 1. Machine set-up and priming
+Follow the manufacturer's instructions and unit protocol. General steps:
+1. **Check the machine**: clean, disinfected (record), no residual disinfectant (test), passed self-test.
+2. **Check the prescription**: dialyser type and size, concentrate, sodium, potassium, calcium, bicarbonate, temperature, blood flow, dialysate flow, time, UF goal, anticoagulation.
+3. **Check the materials**: dialyser and lines (type, intact packaging, expiry), saline, heparin as prescribed, needles.
+4. **Hand hygiene and PPE**; aseptic technique when opening and connecting sterile parts.
+5. **Mount the lines and dialyser** (arterial end up during priming as per instructions); connect concentrates.
+6. **Prime** the blood circuit with **normal saline** (usually 1–2 litres including rinse, as per manufacturer) to remove air and any sterilant residues; tap the dialyser gently to remove air; fill the venous chamber to the correct level.
+7. **Connect the dialysate lines** to the dialyser and allow it to fill (dialysate side), then rotate as instructed.
+8. **Run the machine's pressure-holding/integrity tests** and **alarm tests** (conductivity, temperature, air detector, blood leak, pressures) as per the machine.
+9. Check **conductivity and temperature** are within prescription before connecting the patient.
+10. Keep the primed circuit for no longer than the time allowed by the unit (risk of contamination); if exceeded, re-prime with fresh saline or discard.
+
+## 2. Disinfection
+### 2.1 Machine exterior and station (between every patient)
+- Hand hygiene and gloves; clean then disinfect all **high-touch surfaces** – machine front and top, control panel, pressure transducer areas, chair, bedside table, BP cuff – with an approved disinfectant (for example 1:100 hypochlorite / 500–1,000 ppm available chlorine, or a hospital-approved product), respecting **contact time**.
+- **Transducer protectors** (filters on pressure lines) must stay dry. If blood or fluid wets the protector, **replace it**, and if fluid passed beyond it, the machine's internal side must be checked and disinfected by technical staff before the next patient (CDC guidance on hepatitis transmission).
+- Discard unused single-use items from the station; do not carry supplies back to the common store.
+
+### 2.2 Internal (fluid path) disinfection
+| Method | How | Notes |
+|---|---|---|
+| **Heat disinfection** | Hot water (often 80–95 °C) circulated through the fluid path, sometimes with citric acid ("heat-citric") | Effective, no chemical residue, also descales |
+| **Chemical disinfection** | Sodium hypochlorite, peracetic acid, citric acid or other agents per manufacturer | Must be **rinsed** and **tested for residual disinfectant** before patient use |
+| **Decalcification** | Acid (citric or acetic) | Removes calcium carbonate scale from bicarbonate use |
+- Disinfect **after every treatment** (or at least daily, as per manufacturer and policy), and after any blood leak or transducer breach.
+- Use only manufacturer-approved disinfectants and concentrations; never mix chemicals (for example hypochlorite with acid releases toxic chlorine gas).
+- Wear PPE (gloves, eye protection, apron) when handling disinfectants; store them safely and labelled.
+- **Residual tests**: for example starch-iodide paper or test strips for chlorine, peracetic acid test strips; result must be **negative** before connecting a patient. Record the result.
+
+## 3. Dialyser reprocessing (reuse)
+In some countries and units, dialysers are cleaned, tested and reused for the **same patient** to reduce cost and waste. It is declining worldwide but still practised.
+### 3.1 Rules (based on AAMI/ISO 23500 and national guidance)
+- **Same patient only** – each reprocessed dialyser is clearly labelled with the patient's name and number of uses, and **two staff check identity** before use.
+- Done in a dedicated, ventilated area with PPE.
+- Steps: rinse, clean (for example with hydrogen peroxide or bleach in approved concentrations), **test**, disinfect/sterilise (for example peracetic acid-based germicide or heat), store, then **rinse and test for residual germicide** before use.
+- **Tests after each reprocessing**: **total cell (fibre bundle) volume must be at least 80 %** of the original; pressure leak test; visual inspection (no clots, cracks or excessive discolouration).
+- Discard when the fibre volume falls below 80 %, when the maximum number of uses set by the unit is reached, or when the dialyser fails any test.
+- **Do not reuse** dialysers of patients with **hepatitis B (HBsAg positive)**; many guidelines also advise against reuse for HCV and HIV-positive patients, or only in strictly separate areas.
+### 3.2 Risks
+- Infection and outbreaks from poor technique, residual germicide reactions, reduced dialyser performance (lower clearance), and wrong-patient errors.
+- Formaldehyde (historically used) is now discouraged because of toxicity.
+
+> In India: the Pradhan Mantri National Dialysis Programme guidelines call for single-use dialysers and lines, and dedicated machines, for patients who are positive for blood-borne viruses such as hepatitis B; where reuse is allowed for other patients, it must follow written reprocessing standards like those described above.
+
+## 4. Preventive maintenance and fault finding
+### 4.1 Preventive maintenance (PM)
+- Performed by trained biomedical technicians at the intervals set by the manufacturer (for example every 6 months or after a set number of operating hours): replacement of seals, filters and worn parts, calibration of conductivity, temperature, pressure sensors, UF system and blood pump, electrical safety testing.
+- A machine **overdue for PM** or with a failed calibration should not be used.
+
+### 4.2 Fault finding – a systematic approach
+1. **Patient safety first**: if a fault occurs during treatment and cannot be corrected quickly, return the blood safely (or manually) and transfer the patient to another machine.
+2. **Read the alarm/fault code** and the manual.
+3. **Check the simple things**: power, water supply and pressure, drain, concentrate connections and levels, kinks, clamps, door and sensor seating.
+4. **Isolate**: does the fault follow the machine, the water point, the concentrate batch or the lines?
+5. **Tag the machine "Out of service – do not use"** if it cannot be fixed, and report to the biomedical team with a clear description.
+6. **Record** the fault and the action taken.
+
+## 5. Equipment records
+Keep clear, dated, signed records (paper or electronic) of:
+- Machine **identification** (serial number, location).
+- **Disinfection** after every treatment, with residual test results.
+- **Pre-treatment checks** and alarm tests.
+- **Water system logs** (Unit 3) – chlorine, hardness, RO parameters, culture and endotoxin results, disinfection.
+- **Preventive maintenance, calibration and repairs**.
+- **Dialyser reprocessing** records (if practised).
+- **Incidents** – faults during treatment, near misses, alarms that harmed or nearly harmed patients.
+These records are required by accreditation bodies and regulators in most countries, and are essential for tracing the source of infections or problems.
+
+## Summary
+- Prime with saline, remove all air, run the machine's tests, check conductivity and temperature, and follow the prescription before connecting.
+- Clean and disinfect the station and high-touch surfaces between every patient; replace wetted transducer protectors.
+- Disinfect the fluid path by heat or chemicals after every treatment; always test for residual disinfectant.
+- Dialyser reuse: same patient only, two-person identity check, fibre volume at least 80 %, no reuse for hepatitis B.
+- Follow preventive maintenance schedules; find faults systematically; tag and report faulty machines.
+- Keep complete records of disinfection, tests, water quality, maintenance and incidents.
+
+## Check your understanding
+1. List ten steps in setting up and priming a haemodialysis machine.
+2. Which surfaces must be cleaned between patients?
+3. What must you do if blood wets a transducer protector?
+4. Why must residual disinfectant be tested, and when?
+5. Give four rules for dialyser reprocessing.
+6. Describe a systematic approach to a machine fault during treatment.
+7. List six types of record a dialysis unit must keep.
+
+## Answers
+1. Check the machine is disinfected and passed self-test; check the prescription; check materials; hand hygiene and PPE; mount lines and dialyser; prime with saline removing air; connect dialysate; run integrity and alarm tests; check conductivity and temperature; observe time limit for primed circuit.
+2. Machine front and top, control panel, transducer areas, chair, bedside table, BP cuff and any other high-touch surfaces.
+3. Replace it; if fluid passed beyond it, the machine's internal side must be checked and disinfected by technical staff before the next patient.
+4. Residual chemical can enter the patient's blood and cause harm; test after every chemical disinfection, before connecting a patient.
+5. Any four: same patient only; labelled and identity checked by two staff; fibre volume at least 80 %; pressure leak test; residual germicide test before use; no reuse for hepatitis B; discard after maximum uses.
+6. Ensure patient safety (return blood if needed); read the alarm code; check simple causes; isolate the cause; tag out of service and report; record.
+7. Any six: machine identification, disinfection and residual tests, pre-treatment checks, water logs, maintenance and calibration, repairs, dialyser reprocessing, incidents.
+
+=== Practical Guide – Dialysis Principles, Water Treatment & Machines
+## How to use this guide
+Practise each skill in the dialysis unit under supervision of a qualified dialysis technologist or nurse. Your trainer signs each item when you perform it safely and correctly. Critical steps are marked ★.
+
+## 1. Water treatment plant
+- ★ Performs the total chlorine test between the carbon tanks before a shift and acts correctly on the result.
+- Checks softener hardness and records it.
+- Records RO feed and product conductivity, pressures, flows and temperature; calculates % rejection.
+- ★ Collects water and dialysate samples for culture and endotoxin aseptically, labels and sends them within the time limit.
+- Explains the disinfection schedule of the RO and distribution loop.
+
+## 2. Machine preparation
+- ★ Checks the prescription, dialyser, lines and concentrates against the patient's chart.
+- Prepares bicarbonate concentrate correctly (if liquid) with date and time.
+- ★ Sets up and primes the circuit, removing all air, and fills the venous chamber to the correct level.
+- Runs the machine's self-tests and alarm tests; confirms conductivity and temperature.
+
+## 3. During treatment
+- Explains arterial, venous and transmembrane pressures shown on the screen.
+- ★ Responds correctly to simulated alarms: arterial low, venous low, venous high, TMP high, air detector, blood leak, conductivity.
+- ★ Demonstrates manual blood return (hand-crank) in a simulated power failure.
+
+## 4. After treatment
+- ★ Cleans and disinfects the station and high-touch surfaces between patients.
+- Starts heat or chemical disinfection of the machine and ★ performs a residual disinfectant test.
+- Replaces a wetted transducer protector and reports it.
+
+## 5. Adequacy and records
+- ★ Calculates URR from pre- and post-urea values and identifies inadequate results.
+- Describes the post-dialysis sampling method.
+- Completes water, machine and disinfection logs accurately.
+- Tags a faulty machine and writes a clear fault report.
+
+## Self-check: am I ready?
+- I understand how dialysis removes waste and fluid, and what each machine setting does.
+- I keep the water system and machines safe, tested and documented.
+- I respond to every alarm by looking at the patient first and finding the cause.
+- I never bypass safety systems or connect a patient to an untested machine.

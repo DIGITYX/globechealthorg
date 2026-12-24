@@ -1,0 +1,480 @@
+SUBJECT: Renal Nutrition & Patient Support
+ALSO: Patient Care and Interaction
+
+=== Unit 1 – Nutrition in Chronic Kidney Disease: Study Notes
+## What you will learn in this unit
+- Why diet matters at every stage of CKD
+- Protein and energy needs before dialysis
+- Sodium (salt), potassium and phosphorus
+- Fluids before dialysis
+- Working with the dietitian
+
+> Why this matters to you: diet is one of the few treatments patients control themselves every day. The right diet can slow CKD, delay dialysis, prevent dangerous potassium levels and protect bones and heart. The wrong advice – such as telling everyone to "stop eating protein" – can cause malnutrition. Your role is to reinforce the dietitian's plan with accurate, simple messages.
+
+## 1. Principles
+- Renal diets are **individual**: they depend on CKD stage, dialysis type, blood results, diabetes, weight, appetite, culture and budget.
+- International guidance comes mainly from the **KDOQI Clinical Practice Guideline for Nutrition in CKD (2020 update)** and **KDIGO 2024 CKD guideline**.
+- Patients should be assessed by a **renal dietitian** (or trained nutritionist) where available, at least yearly in CKD stages 3–5 and more often on dialysis.
+- **Nutritional assessment** includes weight and BMI, weight change, appetite, diet history, muscle mass and strength (handgrip), blood tests (albumin, potassium, phosphate, bicarbonate, glucose/HbA1c) and a tool such as the **7-point Subjective Global Assessment (SGA)**.
+
+## 2. Protein
+Protein is needed for muscles, healing and immunity, but its breakdown produces urea and acid, which failing kidneys struggle to remove.
+| Stage | Protein recommendation (KDOQI 2020 / KDIGO 2024) |
+|---|---|
+| **CKD G3–G5, not on dialysis, metabolically stable** | KDIGO 2024 suggests about **0.8 g/kg/day** and avoiding high intake (above 1.3 g/kg/day). KDOQI 2020 suggests a **low-protein diet of 0.55–0.6 g/kg/day**, or a very low-protein diet (0.28–0.43 g/kg/day) with keto-acid analogues, **only under close dietitian supervision** |
+| **CKD with diabetes, not on dialysis** | About 0.6–0.8 g/kg/day |
+| **On haemodialysis or peritoneal dialysis** | **1.0–1.2 g/kg/day** – higher, because dialysis removes amino acids (PD also loses protein into the fluid) |
+- **Quality**: include high-biological-value protein (eggs, fish, poultry, milk in allowed amounts) and plant proteins (dals, legumes, soy) – plant-based diets are encouraged where potassium allows, and plant phosphorus is less absorbed.
+- **Never restrict protein without supervision** in older or malnourished patients – it can cause muscle wasting.
+
+## 3. Energy
+- **25–35 kcal/kg/day** (KDOQI 2020), adjusted for age, sex, activity, weight goals and illness.
+- Low energy intake makes the body burn its own muscle for fuel, increasing urea and weakness.
+- Energy sources: cereals (rice, wheat, millets in allowed amounts), healthy oils, sugar and jaggery in moderation (not in diabetes), fruits and vegetables within potassium limits.
+- Weight reduction for obese patients should be gradual and supervised.
+
+## 4. Sodium (salt)
+- Target: **sodium below 2 g/day** (KDIGO 2024 – about **5 g of salt**, a level teaspoon, from all sources) – most people eat 8–12 g of salt daily.
+- **Why**: less salt → lower BP, less fluid retention and swelling, less thirst, and better effect of BP medicines; it also reduces protein leakage.
+- **Hidden salt**: pickles, papad, chutneys, sauces, ketchup, soy sauce, processed and packaged snacks, chips, namkeen, instant noodles, bakery products (bread, biscuits – baking soda/powder), cheese, processed meats, restaurant and street food.
+- **Tips**: cook with less salt and add none at the table; use herbs, spices, lemon, garlic, ginger, tamarind (in allowed amounts), vinegar for flavour; read food labels; taste adapts in about 2–3 weeks.
+- **Never use "low-sodium salt" or salt substitutes** – they contain **potassium chloride** and can cause dangerous hyperkalaemia.
+
+## 5. Potassium
+- Potassium is needed for nerves and muscles, but in advanced CKD it can build up and stop the heart.
+- **Not every CKD patient needs to restrict potassium**: restriction is guided by **blood potassium** results (KDOQI 2020 and KDIGO 2024 encourage individualised advice, avoiding unnecessary restriction of healthy fruits and vegetables).
+- When potassium is high:
+  - Limit high-potassium foods: bananas, oranges, sweet lime, coconut water, dried fruits, nuts, potatoes and sweet potatoes, tomatoes, spinach and other leafy greens, pulses in large amounts, chocolate, fruit juices, instant coffee.
+  - Choose lower-potassium options: apples, pears, papaya (small portions), guava (small), cabbage, cauliflower, bottle gourd, ridge gourd, cucumber, onion, capsicum, rice.
+  - **Leaching** (reduces potassium in vegetables by up to about half): peel and cut into small pieces, soak in warm water for 1–2 hours (or boil), discard the water, then cook in fresh water and discard that water too ("double-boiling").
+  - Avoid salt substitutes and some herbal products.
+  - Other causes of high potassium must also be looked for: constipation, acidosis, medicines (ACE inhibitors, ARBs, spironolactone, NSAIDs), poor diabetes control.
+
+## 6. Phosphorus
+- High phosphate damages bones and blood vessels (CKD-MBD).
+- **Sources**: dairy (milk, curd, paneer, cheese), meat, fish, eggs (mainly in the yolk), nuts and seeds, whole grains, colas and many processed foods.
+- **Absorption differs**:
+| Source | Approximate absorption |
+|---|---|
+| **Phosphate additives** (in processed foods, colas, processed cheese, baking powder, some packaged meats) | **About 90–100 %** |
+| **Animal protein** | About 40–60 % |
+| **Plant foods** (dals, grains, nuts – as phytate) | About 20–50 % |
+- **Tips**: avoid colas and processed foods; look for "phos" in ingredient lists (for example sodium phosphate, phosphoric acid, E338–E343, E450–E452); choose egg whites; moderate dairy; **take phosphate binders with meals** if prescribed.
+- Typical target in CKD: phosphate intake about **800–1,000 mg/day**, adjusted to blood results (KDOQI 2020 advises adjusting intake to keep serum phosphate in the normal range).
+
+## 7. Fluids before dialysis
+- Most people with CKD stages 1–4 **do not need fluid restriction** – they may even be harmed by dehydration. Advice depends on urine output, swelling and heart failure.
+- Fluid restriction becomes important when urine output falls and swelling, BP or breathlessness develop, and on dialysis (Unit 2).
+- Patients with kidney stones are usually advised to drink more (unless restricted).
+
+## Summary
+- Renal diets are individual, guided by stage, blood results and a dietitian; use SGA and simple measures to assess nutrition.
+- Protein: about 0.8 g/kg/day (or supervised 0.55–0.6) before dialysis; 1.0–1.2 g/kg/day on dialysis.
+- Energy 25–35 kcal/kg/day to prevent muscle loss.
+- Sodium below 2 g/day (about 5 g salt); avoid hidden salt and never use potassium salt substitutes.
+- Restrict potassium only when blood levels are high; use leaching and lower-potassium choices.
+- Phosphate additives are almost fully absorbed – avoid processed foods and colas; binders with meals.
+- Most patients before dialysis do not need fluid restriction.
+
+## Check your understanding
+1. Why must renal diets be individual?
+2. Compare protein recommendations before and on dialysis.
+3. List eight sources of hidden salt.
+4. Why are salt substitutes dangerous for CKD patients?
+5. Describe how to leach potassium from vegetables.
+6. Why are phosphate additives more harmful than phosphorus in dal?
+7. Does every person with CKD need fluid restriction? Explain.
+
+## Answers
+1. Needs depend on CKD stage, dialysis type, blood results, diabetes, weight, appetite, culture and budget.
+2. Before dialysis about 0.8 g/kg/day (or a supervised low-protein diet of 0.55–0.6); on dialysis 1.0–1.2 g/kg/day because dialysis removes amino acids.
+3. Any eight: pickles, papad, chutneys, sauces, ketchup, soy sauce, chips, namkeen, instant noodles, bread and biscuits, cheese, processed meats, restaurant and street food.
+4. They contain potassium chloride, which can cause dangerous hyperkalaemia.
+5. Peel and cut into small pieces, soak in warm water 1–2 hours or boil, discard water, cook in fresh water and discard that water too.
+6. Additive phosphate is absorbed almost completely (90–100 %), while plant phosphorus (phytate) is only partly absorbed (20–50 %).
+7. No – most people in stages 1–4 do not need it and can be harmed by dehydration; restriction is needed when urine output falls and fluid builds up, and on dialysis.
+
+=== Unit 2 – Dialysis Diets: Study Notes
+## What you will learn in this unit
+- The haemodialysis diet
+- The peritoneal dialysis diet
+- Oral nutritional supplements and other nutrition support
+- Protein–energy wasting
+- Diabetic dialysis patients
+- Eating out, festivals and fasting
+
+> Why this matters to you: dialysis patients often get confused by long lists of "forbidden foods". Your job is to help them eat **enough** of the right foods – to stay strong – while keeping potassium, phosphate, salt and fluid under control.
+
+## 1. Haemodialysis diet – key points
+| Nutrient | Typical guidance (individualised by the dietitian) |
+|---|---|
+| **Protein** | **1.0–1.2 g/kg/day** – include a protein food at every meal |
+| **Energy** | **25–35 kcal/kg/day** |
+| **Sodium** | Below about 2 g sodium (about 5 g salt) per day |
+| **Potassium** | Often about **2–3 g/day** when blood potassium is high; guided by pre-dialysis potassium results |
+| **Phosphorus** | About **800–1,000 mg/day**, with binders at meals |
+| **Fluid** | **500–750 ml + previous day's urine output**; aim for interdialytic weight gain below about 2–2.5 kg |
+| **Vitamins** | Water-soluble vitamins (B complex, C) removed by dialysis – "renal" vitamin supplement as prescribed; avoid high-dose vitamin A and C supplements |
+- The **long gap** (for example Friday/Saturday to Monday) is the riskiest for high potassium and fluid overload – reinforce extra care over weekends.
+- **Eating during dialysis**: some units encourage a small protein snack early in the session for malnourished patients; it can cause hypotension in some – follow unit policy.
+
+## 2. Peritoneal dialysis diet – key differences
+| Point | PD |
+|---|---|
+| **Protein** | **1.0–1.2 g/kg/day** or more – **protein is lost into the PD fluid** (about 5–15 g/day, more during peritonitis) |
+| **Energy** | Glucose from PD fluid provides about **100–300 kcal/day** – count it in the energy plan; risk of weight gain and high triglycerides |
+| **Potassium** | Usually **less restricted** – PD removes potassium continuously, and **low potassium** is common; some patients need more potassium-rich foods |
+| **Fluid and salt** | Often more liberal than HD, depending on UF and urine output; salt restriction still helps BP and reduces the need for strong glucose bags |
+| **Phosphorus** | Similar restriction to HD; binders with meals |
+| **Fibre** | Important to **prevent constipation**, which causes poor drainage and peritonitis |
+| **Diabetes** | Glucose absorption may raise blood sugar – medicines may need adjustment; icodextrin can help |
+
+## 3. Supplements and nutrition support
+- **Oral nutritional supplements (ONS)**: renal-specific formulas (high protein, high energy, low potassium, low phosphate, low volume) are recommended by KDOQI 2020 for patients who cannot meet needs with food. Often taken during or after dialysis or between meals.
+- **Homemade options**: egg-white preparations, protein powders (renal-suitable), small calorie-dense snacks.
+- **Tube feeding** for patients unable to eat enough (for example after stroke).
+- **Intradialytic parenteral nutrition (IDPN)**: nutrients given into the dialysis circuit during HD, for selected malnourished patients.
+- **Treat causes of poor intake**: inadequate dialysis, depression, dental problems, nausea, gastroparesis, constipation, poverty, loneliness.
+
+## 4. Protein–energy wasting (PEW)
+- **Definition** (International Society of Renal Nutrition and Metabolism – ISRNM): loss of body protein and energy stores in CKD, diagnosed by changes in at least three of four categories: **blood chemistry** (low albumin, low cholesterol), **body mass** (low BMI, unintentional weight loss), **muscle mass** (wasting, low arm circumference) and **dietary intake** (low protein or energy intake).
+- **Causes**: poor appetite (uraemia, inflammation, depression), dietary restrictions, nutrient losses in dialysis, acidosis, hormonal changes, infections, hospital admissions.
+- **Consequences**: weakness, falls, infections, poor healing, more hospital admissions and higher death rates.
+- **Management**: adequate dialysis, correction of acidosis (bicarbonate), dietary counselling, supplements, exercise (strength training, intradialytic cycling), treatment of depression and infections, social support.
+
+## 5. Diabetic dialysis patients
+- Diabetes is the most common cause of kidney failure; diabetic patients on dialysis have higher risks of hypoglycaemia, infections, foot problems and heart disease.
+- **HbA1c can be misleading** in dialysis (anaemia, ESA treatment and transfusions affect it); glucose monitoring (fingerstick or continuous glucose monitors) is important.
+- **Hypoglycaemia risk**: insulin and some tablets are cleared by the kidney, so doses usually need to be **reduced**; glucose-free dialysate can cause low sugar during HD – most units use glucose-containing dialysate (Dialysis Principles subject).
+- **Diet**: combine renal and diabetic advice – regular meals, complex carbohydrates in controlled portions, avoid sugary drinks (also adds fluid), choose low-potassium fruits in small portions, protein at each meal.
+- **Foot care**: daily inspection, proper footwear, report wounds – dialysis patients with diabetes have a high amputation risk.
+- **Hypoglycaemia treatment**: 15–20 g fast-acting glucose (glucose tablets or gel, or sugar dissolved in a small amount of water) – **avoid orange juice and coconut water** (high potassium) and large fluid volumes.
+
+## 6. Eating out, festivals, travel and fasting
+- **Eating out**: choose grilled or tandoori items without extra salt, plain rice or roti, avoid soups, pickles, chutneys, gravies with high salt, fried snacks; ask for no added salt; watch portion and fluid sizes; take binders with you.
+- **Festivals and celebrations** (for example Diwali, Eid, Christmas, Durga Puja, weddings): plan ahead – choose small portions of sweets (diabetes permitting), avoid dried-fruit sweets and salty snacks, count drinks, do not miss dialysis sessions; enjoy the social occasion – food rules should not prevent participation.
+- **Travel**: arrange "holiday dialysis" sessions or PD supplies in advance, carry medicines, records and the unit's phone number.
+- **Religious fasting** (for example Ramadan, Navratri, Karva Chauth): discuss with the nephrologist and dietitian beforehand. Many dialysis patients are advised **not to fast**, or to modify fasting, because of risks of dehydration, hypoglycaemia, high potassium (dates, dried fruits) and fluid overload after breaking the fast. Religious exemptions for the sick exist in most faiths; respect the patient's decision and help plan safely.
+
+## Summary
+- HD diet: protein 1.0–1.2 g/kg/day, energy 25–35 kcal/kg/day, low salt, controlled potassium and phosphate, fluid 500–750 ml plus urine output; weekends are risky.
+- PD diet: higher protein (losses into fluid), count glucose calories, potassium often less restricted (low potassium common), fibre to prevent constipation.
+- Use renal supplements when food is not enough; treat causes of poor intake.
+- PEW is diagnosed using chemistry, body mass, muscle mass and intake; it predicts poor survival.
+- Diabetic dialysis patients: reduced medicine doses, hypoglycaemia risk, HbA1c may mislead, treat lows with glucose not juice, foot care.
+- Plan for eating out, festivals, travel and fasting with the renal team.
+
+## Check your understanding
+1. How does the protein recommendation on dialysis differ from before dialysis, and why?
+2. Give three differences between the HD and PD diets.
+3. What is the fluid allowance on HD?
+4. What are the four categories used to diagnose protein–energy wasting?
+5. Why is HbA1c less reliable in dialysis patients?
+6. How should hypoglycaemia be treated in a dialysis patient, and what should be avoided?
+7. Give four tips for eating out.
+
+## Answers
+1. Higher on dialysis (1.0–1.2 g/kg/day vs. about 0.8 or less before), because dialysis removes amino acids (and PD loses protein into the fluid).
+2. Any three: PD needs more protein; PD fluid provides glucose calories; potassium is usually less restricted in PD; fluid and salt are often more liberal in PD; fibre is especially important in PD.
+3. About 500–750 ml plus the previous day's urine output.
+4. Blood chemistry, body mass, muscle mass and dietary intake.
+5. Anaemia, ESA treatment and transfusions change red-cell lifespan and affect HbA1c.
+6. 15–20 g of fast-acting glucose (tablets, gel or sugar in a small amount of water); avoid orange juice, coconut water and large volumes of fluid.
+7. Any four: choose grilled items without extra salt; plain rice or roti; avoid soups, pickles, chutneys and salty gravies; avoid fried snacks; ask for no added salt; watch portions and drinks; take binders.
+
+=== Unit 3 – Medicines in Kidney Disease: Study Notes
+## What you will learn in this unit
+- Phosphate binders
+- Erythropoiesis-stimulating agents (ESAs)
+- Iron
+- Vitamin D and calcimimetics
+- Vitamin supplements
+- Medicines to avoid or adjust in CKD
+
+> Why this matters to you: dialysis patients often take **10 or more different medicines** a day. Missed binders, wrong timing, or a "harmless" painkiller from a pharmacy can cause serious harm. You can help patients understand why each medicine matters and spot problems early. Remember: only prescribers change medicines; your role is to educate, observe and report.
+
+## 1. Phosphate binders
+| Binder | Notes |
+|---|---|
+| **Calcium carbonate / calcium acetate** | Cheap and widely used; may raise calcium (risk of vascular calcification) – total calcium intake is limited |
+| **Sevelamer** (hydrochloride or carbonate) | Calcium-free; also lowers cholesterol; tablets are large; may cause bloating and constipation |
+| **Lanthanum carbonate** | Calcium-free; **must be chewed** thoroughly |
+| **Ferric citrate, sucroferric oxyhydroxide** | Iron-based; ferric citrate also provides some iron; dark stools |
+| **Aluminium hydroxide** | Effective but causes aluminium toxicity – **only short-term** if at all |
+**Teaching**:
+- Take **with meals** (just before or with the first bites), including large snacks; the dose matches the phosphate content of the meal.
+- **Skip the binder if the meal is skipped**.
+- Separate from iron tablets, thyroxine and some antibiotics (for example ciprofloxacin) by about 2 hours, as binders can block their absorption.
+- Report constipation (common) – it also raises potassium and causes PD drainage problems.
+
+## 2. Erythropoiesis-stimulating agents (ESAs)
+- **Examples**: epoetin alfa/beta (often 2–3 times a week), darbepoetin (weekly or fortnightly), methoxy polyethylene glycol-epoetin beta (monthly). Biosimilar epoetins are widely used.
+- Given **subcutaneously** or **intravenously** (often into the venous line at the end of HD).
+- **Target Hb** (KDIGO): usually **10–11.5 g/dl**; avoid deliberately exceeding 13 g/dl (higher risk of stroke, clots and access thrombosis).
+- **Side effects**: high BP, headache, access clotting, rarely pure red cell aplasia (sudden severe anaemia).
+- **Poor response** – check iron deficiency, infection, inflammation, inadequate dialysis, blood loss, high PTH, vitamin B12/folate deficiency, medication non-adherence.
+- **Storage**: refrigerate at **2–8 °C**, do not freeze, protect from light; maintain the cold chain when patients carry it home.
+- **HIF-PH inhibitors** (for example roxadustat, daprodustat) are oral alternatives approved in some countries.
+
+## 3. Iron
+- **Iron studies**: **ferritin** (iron stores) and **transferrin saturation (TSAT)** (iron available). Iron is usually given when TSAT is at or below about 30 % and ferritin at or below about 500 ng/ml (KDIGO), individualised.
+- **IV iron** (for example iron sucrose, ferric carboxymaltose, iron isomaltoside) is preferred in HD patients – given during dialysis; observe for **hypersensitivity reactions** (rare but serious): breathlessness, rash, low BP; have emergency medicines ready. The PIVOTAL trial (2019) supported proactive IV iron dosing in HD.
+- **Oral iron**: take on an empty stomach if tolerated (or as advised), separate from binders; causes dark stools, constipation, nausea.
+
+## 4. Vitamin D and calcimimetics (CKD-MBD)
+- **Nutritional vitamin D** (cholecalciferol) for deficiency.
+- **Active vitamin D** (calcitriol, alfacalcidol, paricalcitol): lowers PTH; may raise calcium and phosphate – monitor blood levels.
+- **Calcimimetics** (cinacalcet tablets; etelcalcetide IV during dialysis): lower PTH by making the parathyroid glands more sensitive to calcium; side effects: nausea, low calcium (tingling, cramps).
+- **Parathyroidectomy** for severe, uncontrolled hyperparathyroidism.
+
+## 5. Vitamin supplements
+- Dialysis removes **water-soluble vitamins**: B1 (thiamine), B6, B12, folic acid and vitamin C.
+- A **"renal vitamin"** (B complex with C and folic acid) is commonly prescribed.
+- **Avoid** over-the-counter multivitamins containing **vitamin A** (accumulates and is toxic in CKD), high-dose vitamin C (raises oxalate, which deposits in tissues), and minerals such as potassium, magnesium and phosphorus.
+
+## 6. Medicines to avoid or adjust in CKD
+| Medicine / product | Problem |
+|---|---|
+| **NSAIDs** (ibuprofen, diclofenac, naproxen, aceclofenac, high-dose aspirin) | Reduce kidney blood flow (AKI), destroy remaining kidney function, raise potassium, raise BP, cause gut bleeding – **avoid**; paracetamol is the usual safer painkiller |
+| **Magnesium-containing antacids and laxatives** (milk of magnesia) | Magnesium accumulates |
+| **Aluminium-containing antacids** | Aluminium toxicity |
+| **Phosphate enemas and bowel preparations** | Dangerous phosphate load (acute phosphate nephropathy) |
+| **Metformin** | Risk of lactic acidosis – reduce dose at eGFR 30–44, **stop below 30** and on dialysis |
+| **Some diabetes medicines and insulin** | Accumulate – hypoglycaemia; dose reduction |
+| **Some antibiotics** (aminoglycosides, vancomycin, nitrofurantoin) | Need dose adjustment or avoidance; levels monitored |
+| **Opioids such as morphine, pethidine, codeine, tramadol** | Toxic metabolites accumulate – drowsiness, breathing depression, fits; safer alternatives chosen by the doctor |
+| **Gabapentin and pregabalin** | Accumulate – drowsiness, confusion; low doses only |
+| **Digoxin** | Toxicity, worsened by low potassium |
+| **Iodinated contrast** (CT scans) | AKI in those with remaining function – precautions |
+| **Gadolinium contrast** (MRI) | Rare nephrogenic systemic fibrosis with some older agents in advanced CKD – precautions |
+| **Herbal and traditional remedies** (for example aristolochic acid-containing herbs, some ayurvedic or traditional preparations with heavy metals), **star fruit** | Kidney damage, heavy-metal toxicity, high potassium; star fruit is neurotoxic |
+| **Potassium supplements and salt substitutes** | Hyperkalaemia |
+**Key message for patients**: "**Ask your kidney team or pharmacist before taking ANY new medicine, supplement or herbal product** – and tell every doctor, dentist and pharmacist that you have kidney disease."
+
+> In India: many medicines are sold over the counter, and NSAIDs and unregulated herbal or "bhasma" preparations containing heavy metals are common causes of kidney harm. Generic renal medicines (binders, ESAs, iron, vitamins) are available at lower cost through Pradhan Mantri Bhartiya Janaushadhi Kendras.
+
+## Summary
+- Phosphate binders: with meals, skip with skipped meals, separate from iron and some other medicines.
+- ESAs: target Hb about 10–11.5 g/dl, not above 13; store at 2–8 °C; check iron and other causes of poor response.
+- IV iron during HD with observation for reactions; oral iron causes dark stools and constipation.
+- Active vitamin D and calcimimetics control PTH; monitor calcium and phosphate.
+- Renal vitamins replace water-soluble vitamins; avoid vitamin A and mineral supplements.
+- Avoid NSAIDs, magnesium and aluminium antacids, phosphate enemas, unregulated herbal remedies and star fruit; adjust metformin, insulin, antibiotics, opioids, gabapentinoids and digoxin.
+
+## Check your understanding
+1. When should phosphate binders be taken, and what should a patient do if they skip a meal?
+2. Which binder must be chewed?
+3. What is the target Hb with ESAs, and why not higher?
+4. How should ESAs be stored?
+5. Name four causes of poor response to ESAs.
+6. Why are NSAIDs dangerous in kidney disease?
+7. At what eGFR should metformin be stopped?
+8. Why should dialysis patients avoid ordinary multivitamins?
+
+## Answers
+1. With meals (just before or with the first bites); skip the binder if the meal is skipped.
+2. Lanthanum carbonate.
+3. About 10–11.5 g/dl; above 13 g/dl increases the risk of stroke, clots and access thrombosis.
+4. In a refrigerator at 2–8 °C, not frozen, protected from light, with the cold chain maintained.
+5. Any four: iron deficiency, infection or inflammation, inadequate dialysis, blood loss, high PTH, B12/folate deficiency, non-adherence.
+6. They reduce kidney blood flow, can cause AKI, destroy remaining function, raise potassium and BP, and cause gut bleeding.
+7. Below 30 ml/min/1.73 m² (and on dialysis).
+8. They often contain vitamin A (toxic in CKD) and minerals such as potassium, magnesium and phosphorus, and high-dose vitamin C raises oxalate.
+
+=== Unit 4 – Psychosocial Support: Study Notes
+## What you will learn in this unit
+- Coping with kidney failure and dialysis
+- Recognising and responding to depression and anxiety
+- Supporting families and carers
+- Work, education and finances
+- Quality of life
+- Advance care planning (awareness)
+
+> Why this matters to you: kidney failure changes every part of a person's life – body, routine, work, money, relationships and identity. Patients who feel supported adhere better, live longer and feel better. Everyone in the dialysis team, not only counsellors, provides psychosocial care through daily kindness and attention.
+
+## 1. Coping with kidney failure
+- Many patients go through stages similar to **grief**: shock and disbelief, anger, bargaining, sadness, and gradually acceptance and adaptation. Stages are not fixed – feelings come and go.
+- **Common losses**: health and energy, freedom of time (12+ hours a week on HD), food and drink choices, job or income, role in the family, body image (fistula, catheter, weight changes), sexual function, plans for the future.
+- **Coping strategies that help**: accurate information, involvement in decisions (shared decision-making), setting small goals, staying active and working where possible, spiritual and religious support, family and friends, peer support (meeting other patients), relaxation and hobbies.
+- **Your role**: be friendly and consistent; learn about the person (family, interests, work); listen without judging; explain things clearly; notice changes; involve the nurse, social worker, counsellor or doctor when needed.
+
+## 2. Depression and anxiety
+- **Depression** affects about **20–30 %** of dialysis patients (some studies more) – far more than the general population. It is linked to **missed sessions, poor diet and fluid adherence, more hospital admissions and higher mortality**.
+- **Signs**: persistent low mood, loss of interest or pleasure, tiredness (overlaps with uraemia and anaemia), poor sleep, poor appetite, feeling worthless or guilty, poor concentration, withdrawal, irritability, missed sessions, talk of stopping dialysis or of death.
+- **Screening tools**: **PHQ-2 / PHQ-9** for depression, **GAD-7** for anxiety – used by trained staff, with referral pathways.
+- **Treatment**: counselling and psychological therapies (for example cognitive behavioural therapy), exercise, social support, medicines (some antidepressants such as sertraline are commonly used in dialysis, with dose care), treating physical causes (anaemia, inadequate dialysis, pain, sleep problems).
+- **Suicide risk**: any talk of self-harm or suicide must be taken seriously – stay with the person, do not leave them alone if at immediate risk, and **inform the nurse/doctor immediately**. Note that a decision to **withdraw from dialysis** is not the same as suicide; it requires careful discussion (section 6).
+
+## 3. Family and carers
+- Families provide transport, cooking, emotional support, help with PD or home HD, and financial support. They may feel **anxious, exhausted, guilty or resentful**.
+- **Support**: include them (with the patient's consent) in education; acknowledge their role; give clear information; offer carer training and respite; connect them with carer support groups; watch for carer burnout (exhaustion, irritability, health problems).
+- **Children of patients** and **children who are patients** need age-appropriate explanations and school support.
+- Respect **confidentiality** – share information only with the patient's consent.
+
+## 4. Work, education and finances
+- Many people of working age stop working after starting dialysis, but **employment is linked to better well-being and income** – encourage patients who want to work.
+- Options: **evening or early-morning shifts**, nocturnal home HD, PD (overnight APD), talking with employers about reasonable adjustments; disability rights laws in many countries protect against discrimination.
+- **Students**: flexible dialysis timing, PD/APD, school or college liaison.
+- **Financial burden**: dialysis, medicines, transport and lost income can push families into poverty – **catastrophic health expenditure** is common where dialysis is not publicly funded. Social workers help patients access government schemes, insurance, charities and transport support.
+- **Transport**: long journeys three times a week are exhausting – help find nearer units or transport schemes.
+
+> In India: free dialysis for poor patients is provided under the Pradhan Mantri National Dialysis Programme in district hospitals; Ayushman Bharat PM-JAY and many state schemes cover dialysis, and the Rights of Persons with Disabilities Act, 2016 protects against discrimination at work.
+
+## 5. Quality of life
+- Quality of life is what matters most to many patients – often more than laboratory numbers. Common priorities: **feeling well enough to do daily activities, energy, sleep, freedom, family time, travel, work and fewer symptoms**.
+- **Measurement**: tools such as the **KDQOL-36** or **PROMs** (patient-reported outcome measures) are used in many units.
+- **Symptom burden**: fatigue, itching, pain, sleep problems, restless legs, cramps, sexual problems – ask about them; many can be treated.
+- **Exercise**: regular physical activity (walking, strength training, intradialytic cycling) improves strength, mood, BP and quality of life – encourage within the patient's ability.
+- **Patient-centred dialysis**: adjust schedules and treatments to fit the patient's goals (for example incremental dialysis, home therapies, time of day).
+
+## 6. Advance care planning (awareness)
+- **Advance care planning (ACP)** is an ongoing conversation about a person's values, goals and wishes for future care – including resuscitation, hospital admission, and the option of **conservative kidney management or withdrawing from dialysis**.
+- KDIGO (Supportive Care in CKD) and many national bodies recommend that ACP be offered to all patients with advanced CKD, especially older and frail patients.
+- **Withdrawal from dialysis** is a legitimate, legal choice in most countries for a person with capacity, or through proper legal processes for those without capacity; after withdrawal, life expectancy is usually days to a couple of weeks, and **palliative care** focuses on comfort (breathlessness, agitation, itching, pain).
+- **Your role**: notice when patients raise such topics ("I'm tired of this", "What happens if I stop?") and inform the nurse or nephrologist; listen respectfully; never give personal opinions or pressure the patient; respect cultural and religious values.
+
+> In India: advance directives ("living wills") are legally recognised following the Supreme Court judgment in Common Cause v. Union of India (2018), with simplified procedures issued in 2023.
+
+## Summary
+- Kidney failure brings many losses; coping is helped by information, involvement, goals, activity, faith, family and peers.
+- Depression affects 20–30 % of dialysis patients and worsens outcomes; screen with PHQ-9, refer and treat; take any suicide talk seriously.
+- Support families and carers and watch for burnout; respect confidentiality.
+- Encourage work and education with flexible therapies; connect patients with financial schemes.
+- Ask about symptoms and quality of life; encourage exercise; offer patient-centred dialysis.
+- Advance care planning, conservative management and withdrawal from dialysis are legitimate choices requiring respectful discussion and palliative care.
+
+## Check your understanding
+1. List six losses a person may experience when starting dialysis.
+2. List eight signs of depression.
+3. What should you do if a patient talks about ending their life?
+4. How can carers be supported?
+5. Give three ways to help a dialysis patient continue working.
+6. Name five symptoms that reduce quality of life in dialysis patients.
+7. What is advance care planning, and what is your role in it?
+
+## Answers
+1. Any six: health and energy, time, food and drink choices, job or income, family role, body image, sexual function, future plans.
+2. Any eight: low mood, loss of interest, tiredness, poor sleep, poor appetite, worthlessness or guilt, poor concentration, withdrawal, irritability, missed sessions, talk of death.
+3. Take it seriously, stay with them if at immediate risk, and inform the nurse/doctor immediately.
+4. Involve them in education (with consent), acknowledge their role, give clear information, offer training and respite, connect to support groups, watch for burnout.
+5. Any three: evening or early shifts, nocturnal home HD, overnight APD, talking with employers about adjustments, knowing legal rights.
+6. Any five: fatigue, itching, pain, sleep problems, restless legs, cramps, sexual problems, low mood.
+7. An ongoing conversation about values, goals and wishes for future care; notice when patients raise it, listen respectfully, inform the nurse or nephrologist, never pressure or give personal opinions.
+
+=== Unit 5 – Kidney Transplantation, Support Schemes and Patient Groups: Study Notes
+## What you will learn in this unit
+- Preparing for kidney transplantation
+- Living and deceased donation and the law
+- Health insurance and financial support for kidney patients
+- International principles on organ donation
+- Patient support groups
+
+> Why this matters to you: a successful transplant gives most patients a longer, freer life than dialysis. Yet in many countries far fewer people receive transplants than need them, often because of lack of information, delayed evaluation or financial barriers. Dialysis staff are well placed to inform and encourage patients.
+
+## 1. Who can have a transplant?
+- Most people with kidney failure **can be considered**, including many older people; age alone is not a barrier.
+- **Contraindications** (absolute or relative): active cancer, active infection, severe heart or lung disease that makes surgery unsafe, uncontrolled psychiatric illness or substance misuse, inability to take medicines reliably, very short life expectancy.
+- **Pre-emptive transplantation** (before dialysis starts) gives the best results – so referral should happen early (often when eGFR falls below about 20–30 ml/min/1.73 m², per national guidance).
+
+## 2. Preparing for transplantation (evaluation)
+| Area | Tests and steps |
+|---|---|
+| **Immunology** | Blood group (ABO), tissue typing (**HLA**), antibody screening (panel-reactive antibodies), **cross-match** with the donor |
+| **Heart and vessels** | ECG, echocardiogram, stress test or angiography as needed; leg vessel assessment |
+| **Infections** | Hepatitis B and C, HIV, CMV, EBV, TB (including latent TB), syphilis; vaccinations completed **before** transplant (live vaccines cannot be given after) |
+| **Cancer screening** | Age-appropriate (cervical, breast, bowel, prostate) |
+| **Dental** | Treat infections |
+| **Psychosocial** | Understanding, support, adherence, finances |
+| **Urology** | Bladder function; sometimes removal of large polycystic kidneys |
+| **Nutrition and fitness** | Weight optimisation, exercise |
+**Your role**: encourage patients to complete tests, keep vaccinations up to date, avoid unnecessary blood transfusions (they can create antibodies), keep phone numbers current (for deceased-donor calls), stay as fit as possible, and keep to dialysis, diet and medicines.
+
+## 3. Types of donation
+- **Living donation**: from a family member, spouse, or (where the law permits) an unrelated or altruistic donor. Advantages: planned surgery, better long-term results, shorter wait. Donors undergo careful medical and psychological assessment; the remaining kidney adapts. **Paired exchange (swap)** programmes allow incompatible donor–recipient pairs to exchange donors.
+- **Deceased donation**: from a person declared dead after **brain-stem death (brain death)** or, in some countries, **circulatory death**, with consent of the person (registered wish) and/or family. One deceased donor can save several lives (kidneys, liver, heart, lungs, pancreas, corneas and tissues).
+- **ABO-incompatible** and **HLA-incompatible** transplants are possible in specialised centres with desensitisation treatments.
+
+## 4. After transplantation – key facts for patients
+- **Lifelong immunosuppression** (for example tacrolimus, mycophenolate, steroids) – must never be missed; regular blood levels.
+- Risks: **rejection** (rising creatinine, reduced urine, fever, pain over the transplant), **infections**, diabetes after transplant, high BP, skin cancers (sun protection), other cancers.
+- Frequent clinic visits in the first months, then regular lifelong follow-up.
+- Average graft survival is many years (often 15–20 years for living-donor kidneys); some patients later return to dialysis or receive another transplant.
+
+## 5. International principles on organ donation
+- **WHO Guiding Principles on Human Cell, Tissue and Organ Transplantation** (2010): organs should be donated freely, without payment; allocation should be fair and transparent; donors must give informed, voluntary consent; safety, quality and traceability are required.
+- **Declaration of Istanbul on Organ Trafficking and Transplant Tourism** (2008, updated 2018): condemns organ trafficking and transplant commercialism; calls on countries to achieve self-sufficiency in organ donation.
+- **Organ buying and selling is illegal** in almost every country; healthcare workers must never facilitate it and must report suspicions.
+
+> In India: the Transplantation of Human Organs and Tissues Act, 1994 (amended 2011) and the Rules of 2014 regulate living and deceased donation, with authorisation committees for living donors and allocation through NOTTO (national), ROTTOs (regional) and SOTTOs (state organisations). Buying or selling organs is a criminal offence. Citizens can pledge organs online through the NOTTO website, and brain-stem death certification is mandatory in hospitals registered for transplantation.
+
+## 6. Insurance, schemes and financial support
+- Many countries fund dialysis and transplantation through national health systems or social insurance; in others, families pay out of pocket, often leading to financial hardship.
+- **Common forms of support** (vary by country): government dialysis programmes, national health insurance, employer insurance, disability benefits, transport support, subsidised medicines, charitable trusts and hospital assistance funds.
+- Social workers help patients understand eligibility, documents and processes.
+
+> In India: support includes the Pradhan Mantri National Dialysis Programme (free dialysis for below-poverty-line patients and support for PD), Ayushman Bharat PM-JAY (health cover for eligible families, including dialysis and transplant packages), state health schemes, the Rashtriya Arogya Nidhi and Health Minister's Discretionary Grant for financial assistance, and Janaushadhi Kendras for low-cost medicines.
+
+## 7. Patient support groups
+- Groups run by and for kidney patients and families provide **peer support, education, advocacy, help lines, social events and fundraising**.
+- Examples internationally: national kidney foundations and patient federations in many countries, the **International Society of Nephrology (ISN)** and **World Kidney Day** (second Thursday of March) campaigns, **World Kidney Forum** and patient-led organisations.
+- Encourage patients to join local groups – meeting others who live well with dialysis or a transplant reduces fear and isolation.
+
+## Summary
+- Most patients can be considered for transplant; pre-emptive transplant is best, so refer early.
+- Evaluation covers immunology (ABO, HLA, cross-match), heart, infections, cancer, dental, psychosocial, urology and fitness; vaccinate before transplant; avoid unnecessary transfusions.
+- Living donors (including paired exchange) and deceased donors (brain-stem or circulatory death); lifelong immunosuppression afterwards.
+- WHO Guiding Principles and the Declaration of Istanbul: no payment, fair allocation, no trafficking.
+- Connect patients with insurance, government schemes, social workers and support groups.
+
+## Check your understanding
+1. Why is pre-emptive transplantation preferred?
+2. List six parts of the transplant evaluation.
+3. Why should unnecessary blood transfusions be avoided in patients awaiting transplant?
+4. What is paired kidney exchange?
+5. List four risks after transplantation.
+6. State three principles from the WHO Guiding Principles on organ transplantation.
+7. What benefits do patient support groups offer?
+
+## Answers
+1. It gives the best results (better graft and patient survival) and avoids dialysis.
+2. Any six: blood group, HLA typing, antibody screening, cross-match, heart tests, infection screening, vaccination, cancer screening, dental check, psychosocial assessment, urology, nutrition and fitness.
+3. Transfusions can create antibodies against HLA, making it harder to find a compatible donor.
+4. An incompatible donor–recipient pair exchanges donors with another incompatible pair so both recipients receive compatible kidneys.
+5. Any four: rejection, infections, diabetes after transplant, high BP, skin and other cancers, medicine side effects.
+6. Any three: donation without payment; informed, voluntary consent; fair and transparent allocation; safety, quality and traceability.
+7. Peer support, education, advocacy, help lines, social events and fundraising; reduced fear and isolation.
+
+=== Practical Guide – Renal Nutrition & Patient Support
+## How to use this guide
+Practise each activity in the classroom and dialysis unit, ideally with a renal dietitian, nurse or social worker. Your trainer signs each item when you perform it correctly. Critical items are marked ★.
+
+## 1. Diet planning
+- ★ Prepares a one-day sample diet chart for a 60 kg haemodialysis patient (protein 1.0–1.2 g/kg, low salt, controlled potassium and phosphate) using local foods.
+- Prepares a one-day sample diet chart for a PD patient, counting glucose calories from PD fluid.
+- ★ Calculates a fluid allowance from urine output (500–750 ml + urine output) and lists the foods that count as fluid.
+- Reads food labels to identify salt and phosphate additives.
+
+## 2. Practical cooking and teaching
+- ★ Demonstrates the double-boiling (leaching) method for potatoes or other vegetables.
+- Demonstrates flavouring food without salt (herbs, spices, lemon).
+- Explains why salt substitutes and star fruit must be avoided.
+
+## 3. Medicines
+- ★ Teaches a "patient" when and how to take phosphate binders.
+- Explains ESA storage and the cold chain.
+- Lists ten medicines or products that dialysis patients should avoid or use only with advice.
+
+## 4. Psychosocial support
+- Uses PHQ-2 (under supervision) and explains the referral pathway.
+- ★ Responds appropriately in a role-play where a patient expresses hopelessness or talk of self-harm.
+- Conducts a counselling role-play with a patient and carer about coping with dialysis.
+
+## 5. Transplant and schemes
+- Explains transplant options and evaluation steps to a "patient" in simple language.
+- Lists the government schemes, insurance and support groups available locally, and how to refer patients to a social worker.
+
+## Self-check: am I ready?
+- I can give accurate, simple, individualised diet and fluid advice that follows the dietitian's plan.
+- I understand renal medicines and can teach their correct use.
+- I recognise depression and carer stress and know whom to inform.
+- I can explain transplantation, financial support and patient groups to patients and families.

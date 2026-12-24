@@ -1,0 +1,490 @@
+SUBJECT: Peritoneal Dialysis & Special Dialysis Situations
+
+=== Unit 1 – Principles of Peritoneal Dialysis: Study Notes
+## What you will learn in this unit
+- The peritoneal membrane and how it works as a dialyser
+- PD solutions: glucose, icodextrin and amino acids
+- Indications and contraindications for PD
+- The PD catheter
+- The peritoneal equilibration test (awareness)
+- Adequacy in PD
+
+> Why this matters to you: peritoneal dialysis is a home-based, needle-free treatment used by hundreds of thousands of people worldwide. It is the first-choice dialysis in some countries (for example Hong Kong and Thailand have "PD-first" policies) and is expanding in many others. Staff who understand PD can help more patients choose and succeed with it.
+
+## 1. The peritoneal membrane
+- The **peritoneum** is a thin membrane lining the abdominal wall (parietal peritoneum) and covering the abdominal organs (visceral peritoneum). Its surface area in adults is roughly **1–2 m²** – similar to a dialyser.
+- The space between the layers is the **peritoneal cavity**, which normally contains only a little fluid.
+- Blood flows through tiny capillaries in the peritoneum. When dialysis fluid is placed in the cavity, the capillary walls and the peritoneal tissue act as the **semi-permeable membrane**.
+- The **"three-pore model"** describes the capillary pores: large pores (let proteins through slowly), small pores (water and small solutes), and ultra-small pores called **aquaporins** (water only).
+
+## 2. How PD removes waste and water
+| Process | In PD |
+|---|---|
+| **Diffusion** | Urea, creatinine, potassium and phosphate move from the blood into the fluid; lactate or bicarbonate moves from the fluid into the blood (correcting acidosis) |
+| **Osmosis (osmotic ultrafiltration)** | **Glucose** in the fluid makes it more concentrated than blood, drawing water out of the blood into the cavity |
+| **Convection** | Solutes carried along with the water |
+| **Lymphatic absorption** | Some fluid is absorbed back from the cavity through lymph vessels – reduces net ultrafiltration |
+Over a dwell, waste levels in the fluid rise towards those in blood, and glucose is absorbed into the body, so the osmotic "pull" falls over time. This is why dwell length matters.
+
+## 3. PD solutions
+| Solution | Strengths / features | Use |
+|---|---|---|
+| **Glucose (dextrose)** | Commonly **1.36 %, 2.27 %, 3.86 % glucose** (labelled 1.5 %, 2.5 %, 4.25 % dextrose in some countries) – the stronger the solution, the more water removed | Standard exchanges; stronger bags only when more fluid removal is needed, because glucose damages the membrane over time and adds calories and sugar |
+| **Icodextrin** (7.5 %) | Glucose polymer – removes fluid steadily over long dwells (8–16 hours) | Long dwell (night in CAPD, day in APD); reduces glucose exposure. Can cause **falsely high glucose readings** on some glucometers (GDH-PQQ method) – use compatible meters |
+| **Amino-acid solution** | Provides protein | Malnourished patients, once a day |
+| **Low-GDP and bicarbonate/lactate buffered solutions** | Fewer glucose degradation products, more biocompatible | Preserve the membrane |
+Bags usually contain **2–2.5 litres** in adults (smaller volumes in children and when starting). They also contain sodium, calcium, magnesium and a buffer (lactate or bicarbonate); there is **no potassium**.
+
+## 4. Indications and contraindications
+### 4.1 Patients who may especially benefit from PD
+- Those who value **independence, work, school or travel**.
+- Those living **far from a dialysis unit**.
+- Those with **difficult vascular access** or heart disease that makes HD poorly tolerated.
+- Those with **remaining kidney function** (PD may help preserve it).
+- **Children**.
+- Those awaiting transplant (PD is a good bridge).
+
+### 4.2 Contraindications (absolute or relative)
+- Absolute: loss of peritoneal function or severe adhesions (scarring) from previous surgery; uncorrectable hernia or abdominal wall defects; inability to perform PD with no carer available.
+- Relative: recent major abdominal surgery, large abdominal hernias, stomas, severe obesity, severe lung disease (fluid in abdomen affects breathing), inflammatory bowel disease, very poor hygiene or unsuitable home conditions, severe malnutrition.
+Assessment by the PD team includes a home visit where possible.
+
+## 5. The PD catheter
+- A soft silicone tube with **one or two Dacron cuffs** placed by a surgeon or nephrologist (open surgery, laparoscopy or percutaneous technique).
+- **Intraperitoneal part** with side holes lies in the pelvis; the **cuffs** anchor it in the abdominal wall and form a barrier against infection; the **exit site** is where it leaves the skin, usually pointing **downwards** (to reduce infection).
+- After insertion, the catheter is ideally rested for about **2 weeks** before full-volume PD to allow healing (urgent-start PD uses small volumes lying down).
+- A **transfer set** (extension tube with a clamp or twist valve) connects the catheter to the bags; it is changed every few months by the PD nurse.
+
+## 6. Peritoneal equilibration test (PET) – awareness
+- Measures how fast solutes and water pass across the membrane (**transport status**).
+- A standard dwell of 2 litres of 2.27 % (or 3.86 %) glucose for 4 hours, with samples of fluid and blood; the **D/P creatinine ratio** (dialysate to plasma) at 4 hours classifies the membrane as **high, high-average, low-average or low transporter**.
+- **High (fast) transporters** clear waste well but lose glucose quickly and remove less fluid in long dwells – they do better with **short dwells (APD)** and icodextrin.
+- **Low (slow) transporters** remove water well but clear solutes slowly – they may need longer dwells or larger volumes.
+- Usually done 4–8 weeks after starting PD and when problems occur.
+
+## 7. Adequacy in PD
+- ISPD (2020 practice recommendation) emphasises **"high-quality, goal-directed PD"**: adequacy is about the patient's well-being – symptoms, fluid status, BP, nutrition, potassium, phosphate and acid–base – **not just numbers**.
+- **Weekly Kt/V urea** (from the PD fluid plus the kidneys) is still commonly measured; a total of **1.7 per week** has traditionally been used as a minimum target, though ISPD no longer insists on a fixed number for every patient.
+- **Residual kidney function** is very valuable – protect it (avoid NSAIDs, contrast where possible, dehydration; use ACE inhibitors/ARBs as advised).
+- **Fluid balance**: record drain volumes and ultrafiltration daily; monitor weight and BP.
+
+## Summary
+- The peritoneum (about 1–2 m²) acts as the dialysis membrane; diffusion removes waste, glucose-driven osmosis removes water.
+- Solutions: glucose 1.36/2.27/3.86 % (use the weakest that works), icodextrin for long dwells (beware glucometer errors), amino acids for nutrition; no potassium.
+- PD suits independent patients, those far from units, children and those with difficult vascular access; adhesions, hernias and inability to perform PD are contraindications.
+- The cuffed catheter has a downward-pointing exit site; rest about 2 weeks after insertion when possible.
+- PET classifies transport status; adequacy is goal-directed, and residual kidney function must be protected.
+
+## Check your understanding
+1. Describe how the peritoneum works as a dialysis membrane.
+2. How does glucose remove water in PD?
+3. Why should the weakest effective glucose concentration be used?
+4. What is icodextrin used for, and what precaution is needed with blood glucose testing?
+5. List four groups of patients who may especially benefit from PD.
+6. Give three absolute contraindications to PD.
+7. What is a "high transporter" and what type of PD suits them best?
+
+## Answers
+1. Blood in peritoneal capillaries is separated from dialysis fluid in the cavity by the capillary walls and peritoneal tissue; waste diffuses into the fluid and water moves by osmosis.
+2. Glucose makes the fluid more concentrated than blood, so water moves from blood into the cavity by osmosis.
+3. Glucose damages the peritoneal membrane over time and adds calories, weight gain and high blood sugar.
+4. Long dwells (night in CAPD, day in APD); it can cause falsely high readings on some glucometers (GDH-PQQ), so compatible meters must be used.
+5. Any four: people who value independence/work/travel, those far from units, those with difficult vascular access or poor tolerance of HD, those with residual kidney function, children, those awaiting transplant.
+6. Loss of peritoneal function or severe adhesions; uncorrectable hernia or abdominal wall defect; inability to perform PD with no carer.
+7. A membrane that clears solutes fast but loses glucose quickly and removes less fluid in long dwells; short dwells with APD (and icodextrin) suit them.
+
+=== Unit 2 – CAPD and APD: Study Notes
+## What you will learn in this unit
+- The steps of a CAPD exchange
+- APD cycler machines
+- Exit-site care
+- Training patients and carers
+- Hand hygiene and connection technique
+- PD records and fluid balance
+
+> Why this matters to you: most PD complications – especially peritonitis – come from small mistakes in technique. Teaching patients and families to do every exchange correctly, every time, is the key to long and successful PD.
+
+## 1. Preparing for an exchange
+- **Clean, well-lit, private area**: close windows and doors, switch off fans and air conditioners blowing towards the work area, keep pets out.
+- **Clean work surface** wiped with disinfectant.
+- **Check the bag**: correct strength (as prescribed), volume, expiry date, no leaks, clear fluid, ports and seals intact.
+- **Warm the bag** to body temperature using a dry heater or warming pad – **never a microwave or hot water** (uneven heating, contamination).
+- **Gather equipment**: bag, new cap (minicap), clamps if needed, mask, drain bag or container, scale, record book.
+- **Mask** on (patient and anyone nearby, as per training).
+- **Hand hygiene**: wash with soap and water for at least 40–60 seconds and dry with a clean towel, then alcohol hand rub (as per programme).
+
+## 2. A CAPD exchange – the "flush before fill" method
+Twin-bag systems are used worldwide; details vary by manufacturer – always follow the product training.
+1. **Connect**: remove the cap from the transfer set and connect it to the new twin-bag system using **no-touch technique** (do not touch the open ends).
+2. **Drain**: hang the fresh bag, place the drain bag low (on the floor in a clean basin), open the transfer set and **drain the used fluid** from the abdomen (about 15–20 minutes). Look at the fluid – it should be **clear** (you should be able to read newspaper print through the bag).
+3. **Flush**: close the transfer set; break the seal of the fresh bag and allow a small amount of fresh fluid to flow **directly into the drain bag** (about 5 seconds) – this flushes air and any contamination from the connection away from the patient.
+4. **Fill**: clamp the drain line, open the transfer set and let the fresh fluid flow **into the abdomen** (about 10 minutes).
+5. **Disconnect**: close the transfer set, disconnect, and put on a **new sterile cap** using no-touch technique.
+6. **Check and record**: weigh the drained fluid (drain volume minus fill volume = ultrafiltration for that exchange); note colour and clarity; dispose of fluid down the toilet and the bag as per local rules.
+Typical CAPD prescription: **3–5 exchanges a day** (for example 4 × 2 litres, with dwells of 4–6 hours during the day and a longer overnight dwell, often icodextrin).
+
+## 3. Automated PD (APD)
+- A **cycler** machine performs several exchanges (for example 4–6 cycles over 8–10 hours) while the patient sleeps.
+- The patient connects to the cycler at night using the same aseptic technique; the machine warms the fluid, measures volumes and alarms for problems (drain too slow, line kinked, empty bag).
+- The patient may have a **"last fill"** (a day dwell, often icodextrin) or a "dry day".
+- **Advantages**: free daytime, fewer connections, suits working people, children (parents do it at night) and high transporters.
+- Some cyclers allow **remote monitoring** of treatment data by the PD unit.
+- **Troubleshooting**: low drain alarms – change position, check kinks and clamps, check constipation; the machine must have a stable power supply (backup plan for power cuts).
+
+## 4. Exit-site care
+International guidance (ISPD 2023 catheter-related infection recommendations):
+- **Daily (or at least twice weekly) exit-site care** after showering: hand hygiene, inspect, clean with soap and water or an antiseptic as per unit, pat dry with clean gauze.
+- **Apply topical antibiotic cream** at the exit site daily (**mupirocin or gentamicin**) as prescribed – this reduces exit-site infections and peritonitis.
+- Keep the catheter **secured** (tape or belt) to avoid pulling and trauma.
+- **Showers** are generally fine (with the exit site covered or as per unit advice); **avoid baths, swimming in ponds, rivers or public pools** unless approved.
+- Do not use scissors near the catheter; do not pick crusts.
+- **Normal exit site**: skin colour normal or slightly darker, no pus, no swelling, no pain. Report redness, swelling, pain, pus or bleeding.
+
+## 5. Training patients and carers
+- Training usually takes **5–10 days** (sometimes longer) with a specialised PD nurse, in the unit or at home.
+- Includes: hand hygiene, aseptic technique, exchange or cycler procedure, exit-site care, recognising and responding to problems (cloudy fluid, poor drainage, leaks, fluid overload or dehydration), diet and fluid, medicines, ordering and storing supplies, records, when and how to contact the unit (24-hour number).
+- Use **teach-back and return demonstration** – the patient performs the exchange while the trainer observes.
+- **Retraining** after peritonitis, after a long hospital stay, when technique slips, and periodically (ISPD recommends regular re-assessment, for example home visits).
+- **Assisted PD**: where the patient cannot perform PD, a trained carer, family member or visiting nurse can do it – an option in many countries for older people.
+- **Supplies storage**: clean, dry place off the floor, away from sunlight and heat; rotate stock (use oldest first).
+
+## 6. Hand hygiene and connection technique
+- **Hand hygiene is the single most important step** – most peritonitis episodes from "touch contamination" come from hands.
+- Do not touch the open ends of the transfer set, bag connector or cap.
+- If an open end is touched or the cap falls off: **stop**, clamp, cover with a new cap, and **call the PD unit** – a transfer-set change and preventive antibiotics may be needed.
+- Wear a mask; avoid talking, coughing or sneezing over the connection.
+
+## 7. PD records and fluid balance
+Daily record (paper or app):
+| Record | Why |
+|---|---|
+| Date, time and strength of each bag | Check prescription followed |
+| Fill and drain volume (weigh bags) | Calculate ultrafiltration |
+| **Ultrafiltration** per exchange and per day | Fluid removal; low UF suggests membrane, catheter or adherence problems |
+| Appearance of drained fluid | Cloudy = possible peritonitis; pink = blood (sometimes during menstruation); fibrin strands |
+| **Weight** (daily, same time) | Fluid gain or loss |
+| **BP** | Fluid status |
+| Urine output (if any) | Residual kidney function |
+| Blood glucose (if diabetic) | Glucose absorption |
+| Exit-site condition | Infection |
+- **Fluid overload** signs: weight gain, swelling, high BP, breathlessness → may need a stronger bag as advised by the unit, less salt and fluid.
+- **Dehydration** signs: weight loss, dizziness, low BP, cramps → may need weaker bags or more fluid as advised.
+
+## Summary
+- Prepare: clean area, mask, hand hygiene, check the bag, warm it with a dry heater (never microwave).
+- CAPD exchange: connect → drain → flush → fill → disconnect with a new cap → record.
+- APD uses a night-time cycler; troubleshoot drain alarms with position, kinks and constipation checks.
+- Exit-site care daily with topical antibiotic (mupirocin or gentamicin); secure the catheter; avoid baths and swimming.
+- Train with return demonstration; retrain after peritonitis and periodically.
+- Touch contamination → stop, cap, call the unit.
+- Record fill and drain volumes, UF, fluid appearance, weight, BP, urine and glucose daily.
+
+## Check your understanding
+1. List six preparations before a CAPD exchange.
+2. Describe the five steps of a twin-bag exchange.
+3. Why is "flush before fill" done?
+4. How should a PD bag be warmed, and how should it not be?
+5. Describe daily exit-site care.
+6. What should a patient do if they touch the open end of the transfer set?
+7. Calculate the UF: fill 2,000 ml, drain 2,350 ml.
+
+## Answers
+1. Any six: clean private area; close windows and switch off fans; disinfect work surface; check bag strength, volume, expiry, leaks and clarity; warm the bag; gather equipment; mask; hand hygiene.
+2. Connect; drain used fluid; flush fresh fluid to drain; fill fresh fluid into abdomen; disconnect and apply new cap (then record).
+3. To flush air and any contamination from the connection into the drain bag instead of into the patient.
+4. With a dry heater or warming pad to body temperature; never in a microwave or hot water.
+5. Hand hygiene, inspect, clean with soap and water or antiseptic, pat dry, apply topical antibiotic cream as prescribed, secure the catheter.
+6. Stop, clamp, cover with a new cap and call the PD unit (transfer-set change and antibiotics may be needed).
+7. 2,350 − 2,000 = 350 ml ultrafiltration.
+
+=== Unit 3 – PD Complications: Study Notes
+## What you will learn in this unit
+- Peritonitis: recognition, sampling and treatment principles
+- Exit-site and tunnel infections
+- Fluid leaks and hernias
+- Catheter malfunction: poor drainage, migration, blockage
+- Other complications: fluid overload, membrane failure, metabolic effects
+
+> Why this matters to you: peritonitis is the main reason patients have to stop PD and transfer to haemodialysis, and severe peritonitis can be fatal. Fast recognition and treatment save both the patient and the membrane.
+
+## 1. Peritonitis
+### 1.1 Recognition
+ISPD (2022) diagnosis requires **at least two of**:
+1. **Clinical features**: abdominal pain and/or **cloudy dialysis effluent** (drained fluid).
+2. **Effluent white cell count above 100/µL** (or above 0.1 × 10⁹/L) with **more than 50 % neutrophils** (after a dwell of at least 2 hours).
+3. **Positive effluent culture**.
+Other signs: fever, nausea, vomiting, diarrhoea, abdominal tenderness. Some patients have cloudy fluid with little pain.
+
+> **Cloudy fluid = peritonitis until proven otherwise.** The patient must contact the PD unit **immediately**, keep the cloudy bag and bring it to the unit.
+
+### 1.2 Sampling and treatment principles
+- Send the effluent for **cell count, Gram stain and culture** (culture using **blood-culture bottles** inoculated with effluent – ISPD).
+- Start **empirical antibiotics promptly** (as soon as samples are taken), covering Gram-positive and Gram-negative organisms (for example a first-generation cephalosporin or vancomycin plus a third-generation cephalosporin or aminoglycoside, per local antibiogram).
+- **Intraperitoneal (IP) antibiotics** are preferred (added to the PD bag with strict aseptic technique) unless the patient is septic.
+- **Heparin** may be added to the bags to prevent fibrin blocking the catheter; pain relief; consider a temporary change in regimen.
+- Treatment usually lasts **2–3 weeks**, depending on the organism.
+- **Refractory peritonitis** (effluent not clearing after 5 days of appropriate antibiotics) → catheter removal (ISPD).
+- **Fungal peritonitis** → immediate catheter removal.
+- After each episode: **review technique and retrain**, find the cause (touch contamination, exit-site infection, constipation/bowel problem, procedure).
+
+### 1.3 Prevention
+- Careful patient selection and training; regular retraining.
+- Hand hygiene, mask, no-touch connection.
+- Exit-site care with topical antibiotics.
+- **Prophylactic antibiotics** after touch contamination, before dental or gynaecological/colon procedures (as per ISPD).
+- Treat constipation (bacteria can cross the bowel wall).
+- ISPD target: the **overall peritonitis rate should be no more than 0.4 episodes per patient-year at risk**.
+
+## 2. Exit-site and tunnel infections
+- **Exit-site infection**: **pus** at the exit site, with or without redness. (Redness alone may be irritation.)
+- **Tunnel infection**: redness, swelling, tenderness or pus along the **subcutaneous tunnel** (often shown by ultrasound).
+- Treatment: swab for culture; oral antibiotics (or as per organism) usually for at least 2–3 weeks; intensify exit-site care; avoid trauma.
+- Tunnel infections and exit-site infections that progress to peritonitis with the **same organism** often need **catheter removal**.
+
+## 3. Fluid leaks and hernias
+- **Leaks**: fluid escaping around the catheter (wet dressing at the exit site – test for glucose), into the abdominal wall (swelling, weight gain without UF), into the genitals (scrotal or labial swelling) or into the chest (**hydrothorax** – sudden breathlessness, usually right-sided).
+- **Risk factors**: starting full-volume PD too soon after catheter insertion, high intra-abdominal pressure, weak abdominal wall, multiple pregnancies, obesity.
+- Management: lower volumes, lying-down exchanges, temporary stop of PD (with temporary HD if needed), surgical repair.
+- **Hernias** (umbilical, inguinal, incisional) – raised pressure from PD fluid; report any new lump. Usually repaired surgically, then PD resumes with low volumes. A painful, tender, non-reducible hernia may be strangulated – emergency.
+
+## 4. Catheter malfunction
+| Problem | Signs | Common causes | Management |
+|---|---|---|---|
+| **Outflow failure** (poor drainage) | Slow or incomplete drain; fill may be normal | **Constipation** (the most common), catheter tip migration out of the pelvis, kinks, clamps closed, fibrin, omentum wrapping the catheter | Check clamps and kinks; change position (walk, lean, stand); **treat constipation** (laxatives); heparin in bags for fibrin; X-ray for position; surgical repositioning if needed |
+| **Two-way obstruction** (no fill, no drain) | Fluid will not flow in or out | Kink, clot or fibrin blockage | Check lines; flush as per unit protocol (trained staff only); urgent unit review |
+| **Pain on inflow or outflow** | Pain at start of fill or end of drain | Cold fluid, jet effect, catheter tip pressing on pelvic organs, acidic fluid | Warm fluid; slow fill; leave a little fluid in at end of drain ("tidal" APD); low-GDP solutions |
+| **Catheter damage** | Leaking tube, crack | Scissors, pulling | Clamp above damage, cover, contact unit urgently |
+
+## 5. Other complications
+- **Fluid overload**: weight gain, swelling, high BP, breathlessness – causes include poor adherence to salt and fluid limits, loss of residual urine, catheter problems, membrane changes. Act: report, review regimen (icodextrin, stronger bags, shorter dwells), salt and fluid restriction.
+- **Ultrafiltration failure / membrane failure**: after years of PD, the membrane may become a high transporter or scarred; poor UF despite strong bags – may need transfer to HD.
+- **Encapsulating peritoneal sclerosis (EPS)**: rare, serious thickening of the peritoneum after many years of PD; bowel obstruction symptoms (vomiting, weight loss, abdominal pain).
+- **Metabolic**: weight gain and high blood sugar from glucose absorption, high cholesterol and triglycerides, **low potassium** (PD fluid has no potassium – some patients need extra potassium in the diet), **protein loss** into the fluid (about 5–15 g/day) – needs adequate protein intake.
+- **Back pain**, early satiety, gastro-oesophageal reflux (fluid in the abdomen).
+
+## Summary
+- Peritonitis: cloudy fluid and/or pain, effluent WBC above 100/µL with > 50 % neutrophils, positive culture; call the unit, bring the bag, start IP antibiotics promptly.
+- Refractory (not clearing after 5 days) or fungal peritonitis → catheter removal; retrain after every episode; target rate ≤ 0.4 per patient-year.
+- Exit-site infection = pus; tunnel infection = signs along the tunnel; treat early.
+- Leaks, hydrothorax and hernias relate to raised abdominal pressure; low volumes or temporary HD.
+- Poor drainage: think constipation first, then position, kinks and fibrin.
+- Watch for fluid overload, UF failure, low potassium, protein loss and glucose effects.
+
+## Check your understanding
+1. State the ISPD criteria for diagnosing peritonitis.
+2. What must a patient do if their drained fluid is cloudy?
+3. How is effluent sent for culture according to ISPD?
+4. What is refractory peritonitis, and how is it managed?
+5. What is the most common cause of poor PD drainage, and how is it managed?
+6. What are the signs of a hydrothorax?
+7. Why do some PD patients develop low potassium?
+
+## Answers
+1. At least two of: abdominal pain and/or cloudy effluent; effluent WBC above 100/µL with more than 50 % neutrophils; positive effluent culture.
+2. Contact the PD unit immediately, keep the cloudy bag and bring it in.
+3. Effluent is inoculated into blood-culture bottles (plus cell count and Gram stain).
+4. Peritonitis where the effluent does not clear after 5 days of appropriate antibiotics; the catheter is removed.
+5. Constipation; treat with laxatives, plus position changes and checks for kinks and fibrin.
+6. Sudden breathlessness, usually right-sided reduced breath sounds, poor UF – fluid has leaked into the chest.
+7. PD fluid has no potassium and potassium is removed continuously; some patients also eat little.
+
+=== Unit 4 – Special Situations: Study Notes
+## What you will learn in this unit
+- Continuous kidney replacement therapy (CRRT) and SLED in intensive care
+- Dialysis in children
+- Dialysis in pregnancy
+- Emergency (urgent-start) dialysis
+- Therapeutic plasma exchange (awareness)
+
+> Why this matters to you: dialysis staff are often called to intensive care, paediatric wards and emergency departments. These patients are fragile; the treatments are adapted, and small errors in fluid balance or anticoagulation can have big consequences.
+
+## 1. CRRT in intensive care
+### 1.1 Why CRRT?
+Critically ill patients with acute kidney injury often have low BP, sepsis, heart failure or brain injury. **Slow, continuous** removal of fluid and waste over 24 hours is better tolerated than intermittent HD, and gives continuous control of fluid, potassium and acid.
+
+### 1.2 Modes
+| Mode | Main principle | Features |
+|---|---|---|
+| **SCUF** (slow continuous ultrafiltration) | Ultrafiltration only | Fluid removal without waste clearance |
+| **CVVH** (continuous veno-venous haemofiltration) | Convection | Replacement fluid given before (pre-dilution) or after (post-dilution) the filter |
+| **CVVHD** (haemodialysis) | Diffusion | Dialysate flows through the filter |
+| **CVVHDF** (haemodiafiltration) | Diffusion and convection | Both dialysate and replacement fluid |
+- Access: a **dual-lumen non-tunnelled catheter** in the internal jugular or femoral vein (right internal jugular is often preferred).
+- **Dose**: KDIGO recommends a delivered effluent volume of **20–25 ml/kg/hour** (prescribe somewhat higher, for example 25–30, to allow for interruptions).
+- **Anticoagulation**: **regional citrate anticoagulation** (KDIGO preferred where no contraindication) – citrate binds calcium in the circuit; calcium is replaced by a separate infusion; post-filter ionised calcium and patient ionised calcium are monitored. Heparin is the alternative. Citrate accumulation (in liver failure) causes high total-to-ionised calcium ratio and acidosis.
+- **Monitoring** (by ICU nurse/dialysis staff): hourly fluid balance (intake, output, UF), filter pressures, circuit clotting, electrolytes (potassium, phosphate, magnesium, calcium), acid–base, temperature (CRRT cools the blood), drug doses (antibiotics are removed – doses need adjusting).
+- **Filter life**: aim for at least 24–72 hours; frequent clotting reduces delivered dose – check access, anticoagulation and filtration fraction.
+
+### 1.3 SLED / PIRRT
+- **Sustained low-efficiency dialysis (SLED)** or prolonged intermittent kidney replacement therapy (PIRRT): a standard HD machine with low blood flow (for example 150–200 ml/min) and low dialysate flow (100–300 ml/min) for **6–12 hours**, often overnight.
+- Good haemodynamic tolerance, lower cost, uses existing machines and water – widely used in resource-limited settings.
+
+## 2. Dialysis in children
+- **Causes** of kidney failure: congenital anomalies of the kidney and urinary tract (CAKUT – for example posterior urethral valves, dysplasia), glomerular disease (steroid-resistant nephrotic syndrome), hereditary diseases (cystinosis, nephronophthisis), haemolytic uraemic syndrome.
+- **PD** is often first choice in infants and young children; volumes are prescribed by **body surface area** (for example about 800–1,400 ml/m² per fill).
+- **HD in children**: small dialysers and lines with **extracorporeal volume no more than about 8–10 % of the child's blood volume** (about 80 ml/kg); blood prime for infants; precise UF control; smaller needles or catheters; experienced paediatric staff.
+- **Growth and development**: nutrition (often tube feeding in infants), growth hormone, school attendance, play, psychological support, family support; transplantation as early as possible.
+- **CRRT and acute PD** are used for children with AKI in intensive care; acute PD is especially useful in low-resource settings (ISPD guidelines on PD for AKI and the "Saving Young Lives" programme).
+
+## 3. Dialysis in pregnancy
+- Pregnancy in women on dialysis is uncommon and high-risk, but outcomes have improved greatly with **intensive dialysis**.
+- **Key principle**: much **more dialysis** – evidence suggests **more than 20 hours per week**, with many centres aiming for **about 36 hours a week** (for example 6 sessions of 6 hours), which improves the chance of a live birth (Hladunewich et al., 2014, and later studies).
+- Keep pre-dialysis urea low (for example below about 15–17 mmol/L / 45–50 mg/dl as BUN in some protocols).
+- **Careful UF** – avoid hypotension, which reduces blood flow to the baby; adjust dry weight as pregnancy progresses (weight gain is expected).
+- Dialysate adjustments: higher potassium and lower bicarbonate may be needed with daily dialysis; extra calcium/phosphate attention.
+- **Anaemia**: higher ESA and iron doses; **folic acid** and water-soluble vitamins.
+- **BP control** with pregnancy-safe medicines; watch for pre-eclampsia.
+- Close joint care between nephrology and obstetrics; fetal monitoring may be done during dialysis in late pregnancy.
+- PD can continue in early pregnancy with smaller volumes, but many women switch to intensive HD later.
+
+## 4. Emergency (urgent-start) dialysis
+- Indications: see "AEIOU" – severe **A**cidosis, **E**lectrolytes (hyperkalaemia), **I**ntoxication with dialysable poisons (for example lithium, methanol, ethylene glycol, salicylates, metformin-associated lactic acidosis), fluid **O**verload/pulmonary oedema not responding to treatment, **U**raemic complications (pericarditis, encephalopathy, bleeding).
+- **Access**: non-tunnelled catheter (internal jugular preferred).
+- **First session**: short (about 2 hours), lower blood flow, smaller dialyser, to **prevent disequilibrium syndrome** in patients with very high urea.
+- **Urgent-start PD**: possible within days of catheter insertion using **small volumes with the patient lying down** – avoids a catheter in the neck and is used successfully in many countries.
+- **Poisoning**: high-efficiency dialysers, high blood flows and long sessions, as advised by the poisons centre and nephrologist.
+
+## 5. Therapeutic plasma exchange (awareness)
+- **Plasmapheresis / therapeutic plasma exchange (TPE)** removes the patient's **plasma** (containing harmful antibodies or proteins) and replaces it with **albumin solution or fresh frozen plasma**.
+- Uses (examples): Guillain–Barré syndrome, myasthenia gravis crisis, anti-GBM disease, thrombotic thrombocytopenic purpura (TTP – with fresh frozen plasma), some vasculitis, antibody-mediated transplant rejection, hyperviscosity.
+- Methods: **centrifugal** (cell separator) or **membrane plasma separation** (a plasma filter on a dialysis-type machine).
+- Indications are guided by the **American Society for Apheresis (ASFA)** guidelines.
+- Complications: low calcium from citrate (tingling around the mouth, cramps), low BP, allergic reactions (especially with plasma), bleeding (clotting factors removed with albumin replacement), infection, line problems.
+
+## Summary
+- CRRT (SCUF, CVVH, CVVHD, CVVHDF) runs 24 hours for unstable ICU patients; dose 20–25 ml/kg/h delivered; citrate anticoagulation preferred with calcium monitoring; monitor fluid hourly and adjust drug doses.
+- SLED/PIRRT uses standard machines for 6–12 hours – useful where CRRT is unavailable.
+- Children: PD often first; HD circuit volume ≤ about 8–10 % of blood volume; growth, nutrition, school and family support.
+- Pregnancy: intensive HD (more than 20, often about 36 hours a week), gentle UF, anaemia and BP control, joint obstetric care.
+- Emergency dialysis: AEIOU; short gentle first session; urgent-start PD is an option.
+- Plasma exchange removes plasma and replaces it with albumin or plasma; watch for low calcium and reactions.
+
+## Check your understanding
+1. Why is CRRT preferred for unstable ICU patients?
+2. Name the four CRRT modes and their main principle.
+3. What is the recommended delivered CRRT dose, and why is a slightly higher dose prescribed?
+4. What must be monitored with citrate anticoagulation?
+5. What is the maximum safe extracorporeal volume for a child on HD?
+6. How much dialysis is recommended in pregnancy, and why?
+7. List three dialysable poisons.
+8. What are the common complications of plasma exchange?
+
+## Answers
+1. Slow continuous removal of fluid and waste is better tolerated by patients with low BP and allows continuous control.
+2. SCUF – ultrafiltration; CVVH – convection; CVVHD – diffusion; CVVHDF – diffusion plus convection.
+3. 20–25 ml/kg/h delivered; prescribe higher to allow for interruptions such as filter changes and procedures.
+4. Post-filter ionised calcium, patient ionised calcium (with calcium replacement), total-to-ionised calcium ratio and acid–base (citrate accumulation).
+5. About 8–10 % of the child's blood volume (about 80 ml/kg).
+6. More than 20 hours a week, often about 36 hours; it improves the chance of a live birth and reduces complications.
+7. Any three: lithium, methanol, ethylene glycol, salicylates, metformin (lactic acidosis).
+8. Low calcium (tingling, cramps), low BP, allergic reactions, bleeding, infection, line problems.
+
+=== Unit 5 – Home Dialysis and Follow-up: Study Notes
+## What you will learn in this unit
+- Home haemodialysis (HHD)
+- Managing supplies at home
+- Record keeping for home therapies
+- Psychosocial support for home patients and carers
+- Clinic follow-up schedules and remote monitoring
+
+> Why this matters to you: home dialysis gives patients more freedom and often better health, but only if the home team provides good training, reliable supplies and regular follow-up. You may be part of training, home visits or the support phone line.
+
+## 1. Home haemodialysis
+- **Regimens**: conventional (3 × 4 hours), **short daily** (5–6 × 2–3 hours), **nocturnal** (3–6 nights × 6–8 hours while sleeping).
+- **Benefits** of more frequent or longer HD: better BP and fluid control (often fewer BP medicines), better phosphate control (fewer binders), fewer diet and fluid restrictions, better sleep and energy, flexibility for work and family, lower cost to the health system in some settings.
+- **Requirements**: motivated patient (and often a carer), suitable home (space, electricity, water supply and drainage), water treatment (portable RO or systems using pre-made bagged fluid), training (usually **4–8 weeks**), technical support and a 24-hour helpline.
+- **Safety at home**: self-cannulation (rope-ladder or buttonhole), secure taping and **wetness/blood-leak sensors** for nocturnal HD, emergency plans for power cuts, bleeding and air alarms; carers trained in emergency disconnection and basic life support.
+
+## 2. Supplies at home
+- Monthly (or regular) deliveries of PD fluid bags or HD consumables (dialysers, lines, needles, concentrates, saline, dressings, antiseptics).
+- **Storage**: clean, dry, cool area off the floor, away from sunlight and pests; boxes stacked safely (PD supplies can take up a whole room).
+- **Stock rotation**: first in, first out; check expiry dates.
+- **Ordering**: track stock and order on time; have a small emergency reserve; know who to call if a delivery fails.
+- **Waste**: used bags, lines and sharps disposed of as per local rules (sharps in puncture-proof containers returned to the unit or collected; PD fluid down the toilet).
+
+## 3. Record keeping
+- **PD**: daily exchange or cycler records, weight, BP, UF, fluid appearance, exit site, glucose (Unit 2).
+- **Home HD**: each treatment – pre- and post-weight, BP, pulse, UF goal and achieved, blood flow, pressures, alarms, problems, medicines (heparin, ESA), water system checks (chlorine/chloramine testing where tap water is used).
+- **Remote monitoring**: many modern cyclers and home HD machines send data to the unit electronically, allowing the team to spot problems (missed treatments, low UF, frequent alarms) early.
+- Patients bring records to every clinic visit; the team reviews and responds to trends.
+
+## 4. Psychosocial support
+- Home dialysis can be **empowering**, but also **isolating** and tiring for patients and carers.
+- **Carer burden**: carers (often spouses or adult children) may feel stressed, fear doing something wrong, lose work time and sleep. Offer respite (in-centre sessions or assisted PD), training, and support.
+- **Burnout** and loss of motivation over time → watch for missed treatments, poor records, low mood; offer counselling, peer support, and the option to change modality without blame.
+- **Practical support**: social workers for financial schemes, transport, employment rights; dietitian; pharmacist.
+- **Peer support**: meeting experienced home patients helps new patients choose and succeed.
+
+## 5. Clinic follow-up
+A typical schedule for stable home patients (varies by unit):
+| Timing | What happens |
+|---|---|
+| **First weeks after training** | Phone calls and home visit; check technique and environment |
+| **Monthly** | Clinic visit (or remote review): weight, BP, fluid status, symptoms, exit site/access, records, blood tests (Hb, urea, creatinine, electrolytes, bicarbonate, calcium, phosphate, albumin), medicines |
+| **Every 3 months** | PTH, ferritin, transferrin saturation, other tests; adequacy (Kt/V) |
+| **Every 6 months** | Hepatitis serology as per policy; PD: PET or adequacy review as needed |
+| **Yearly** | Retraining/technique review, home visit, vaccination review, transplant status update, advance care planning discussion where appropriate |
+- **Unscheduled contact**: patients must know when to call at once – cloudy PD fluid, fever, exit-site pus, bleeding, chest pain, breathlessness, access with no thrill, machine faults they cannot solve.
+
+> In India: the Pradhan Mantri National Dialysis Programme issued guidelines in 2019 for adding peritoneal dialysis services, so that eligible patients can receive home-based PD support through district hospitals.
+
+## Summary
+- Home HD can be conventional, short daily or nocturnal; longer and more frequent treatment improves BP, phosphate and quality of life.
+- Home therapies need suitable homes, training (4–8 weeks for HHD), water treatment, supplies, emergency plans and 24-hour support.
+- Store supplies safely, rotate stock and order on time; dispose of waste correctly.
+- Keep daily treatment records; remote monitoring helps detect problems early.
+- Support carers and watch for burnout; offer respite and peer support.
+- Follow a regular clinic schedule, and teach patients when to call immediately.
+
+## Check your understanding
+1. Name three home haemodialysis regimens.
+2. List five benefits of more frequent or longer haemodialysis.
+3. What safety measures are needed for nocturnal home HD?
+4. How should home dialysis supplies be stored?
+5. What signs of burnout might you see in a home patient?
+6. List six problems for which a home patient should contact the unit immediately.
+
+## Answers
+1. Conventional (3 × 4 h), short daily (5–6 × 2–3 h), nocturnal (3–6 nights × 6–8 h).
+2. Any five: better BP and fluid control, better phosphate control, fewer diet/fluid restrictions, better sleep and energy, flexibility, fewer medicines.
+3. Secure taping, wetness/blood-leak sensors, trained carer, emergency disconnection plan, power-cut plan, 24-hour helpline.
+4. Clean, dry, cool area off the floor, away from sunlight and pests, stacked safely, first in first out, with expiry checks.
+5. Missed treatments, poor or missing records, low mood, loss of interest, wanting to stop.
+6. Any six: cloudy PD fluid, fever, exit-site pus, bleeding, chest pain, breathlessness, no thrill in the access, machine faults they cannot solve.
+
+=== Practical Guide – Peritoneal Dialysis & Special Dialysis Situations
+## How to use this guide
+Practise each skill on a PD training model and in the PD clinic or ICU under supervision of a qualified PD nurse or dialysis technologist. Your trainer signs each item when you perform it safely and correctly. Critical steps are marked ★.
+
+## 1. CAPD and APD
+- ★ Prepares the environment and performs hand hygiene and masking correctly.
+- ★ Checks a PD bag (strength, volume, expiry, leaks, clarity) and warms it correctly.
+- ★ Performs a CAPD exchange on a model: connect, drain, flush, fill, disconnect with no-touch technique.
+- Calculates and records UF for each exchange and for the day.
+- Sets up an APD cycler (demonstration) and explains common alarms.
+
+## 2. Exit-site care
+- ★ Performs exit-site care with inspection, cleaning, topical antibiotic and catheter securing.
+- Recognises normal and infected exit sites from photographs.
+
+## 3. Complications
+- ★ Recognises cloudy effluent and explains the steps the patient and unit must take.
+- Explains how effluent is sent for culture (blood-culture bottles) and cell count.
+- Troubleshoots poor drainage (constipation, position, kinks, fibrin).
+- Recognises signs of leaks, hernias and hydrothorax.
+
+## 4. Training
+- ★ Conducts a patient-training session using teach-back and return demonstration.
+- Explains supply storage, stock rotation and when to call the unit.
+
+## 5. Special situations
+- Explains the CRRT modes and observes or assists with setting up a CRRT circuit (demonstration).
+- Records an hourly CRRT fluid balance chart correctly.
+- Explains the precautions for the first emergency dialysis session (disequilibrium prevention).
+- Explains the special needs of children and pregnant women on dialysis.
+
+## Self-check: am I ready?
+- I can perform and teach a PD exchange with perfect aseptic technique.
+- I recognise peritonitis, exit-site infections and catheter problems early.
+- I understand how CRRT, SLED, paediatric and pregnancy dialysis differ from routine HD.
+- I support home patients and carers with training, supplies, records and follow-up.

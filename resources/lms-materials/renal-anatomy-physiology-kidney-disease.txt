@@ -1,0 +1,631 @@
+SUBJECT: Renal Anatomy, Physiology & Kidney Disease
+ALSO: Introduction to Dialysis
+
+=== Unit 1 – Anatomy of the Urinary System: Study Notes
+## What you will learn in this unit
+- The position, size and structure of the kidneys
+- The nephron – the working unit of the kidney
+- The blood supply of the kidney
+- The ureters, bladder and urethra
+- The juxtaglomerular apparatus and why it matters
+
+> Why this matters to you: every dialysis treatment replaces work that the kidneys normally do. When you understand how a healthy kidney is built, you understand why patients with kidney failure develop swelling, high blood pressure, anaemia, bone disease and dangerous potassium levels – and what dialysis can and cannot replace.
+
+## 1. The urinary system at a glance
+The urinary system has four parts:
+| Part | Number | Main job |
+|---|---|---|
+| **Kidneys** | 2 | Filter the blood, make urine, keep water, salts and acids in balance, make hormones |
+| **Ureters** | 2 | Carry urine from each kidney to the bladder |
+| **Bladder** | 1 | Stores urine |
+| **Urethra** | 1 | Carries urine out of the body |
+
+## 2. The kidneys
+### 2.1 Position and size
+- The kidneys lie at the back of the abdomen, one on each side of the spine, roughly between the **12th thoracic and 3rd lumbar vertebrae**. They sit **behind** the peritoneum (the lining of the abdominal cavity) – they are "retroperitoneal".
+- The **right kidney is slightly lower** than the left because the liver lies above it.
+- Each adult kidney is about **10–12 cm long, 5–6 cm wide and 3 cm thick** and weighs about **120–170 g** – roughly the size of a closed fist.
+- They are protected by the lower ribs, the back muscles and a cushion of fat (perirenal fat), and are covered by a tough fibrous **capsule**.
+- An **adrenal gland** sits on top of each kidney (it makes hormones such as adrenaline and cortisol, but is not part of the urinary system).
+
+### 2.2 Inside the kidney
+If you cut a kidney in half from top to bottom you see:
+| Region | Description |
+|---|---|
+| **Cortex** | Outer layer; contains the glomeruli and most of the tubules |
+| **Medulla** | Inner layer arranged in 8–18 cone-shaped **renal pyramids**; contains the loops of Henle and collecting ducts |
+| **Renal papilla** | Tip of each pyramid, where urine drips out |
+| **Minor and major calyces** | Cup-shaped spaces that collect urine from the papillae |
+| **Renal pelvis** | Funnel that collects urine from the calyces and leads into the ureter |
+| **Hilum** | Notch on the inner side where the renal artery enters and the renal vein and ureter leave |
+
+## 3. The nephron
+Each kidney contains about **one million nephrons** (the number varies widely between people, from about 200,000 to more than two million). Nephrons cannot regenerate: once they are lost they are gone, and the remaining nephrons work harder.
+
+A nephron has two main parts:
+### 3.1 The renal corpuscle
+- **Glomerulus** – a tiny knot of capillaries. Blood enters through the **afferent arteriole** and leaves through the narrower **efferent arteriole**; this keeps pressure high inside the glomerulus and pushes fluid out.
+- **Bowman's capsule** – a cup that surrounds the glomerulus and collects the filtered fluid (the filtrate).
+- The **filtration barrier** has three layers: the capillary wall (with tiny pores), the basement membrane, and the podocytes (cells with foot-like processes). It lets water and small molecules through, but normally holds back blood cells and most proteins such as albumin. Protein or blood in the urine is therefore an early sign of glomerular damage.
+
+### 3.2 The tubule
+| Section | Main work |
+|---|---|
+| **Proximal convoluted tubule (PCT)** | Reabsorbs about two-thirds of the filtered water and sodium, and almost all glucose, amino acids and bicarbonate |
+| **Loop of Henle** (descending and ascending limbs) | Creates a salt gradient in the medulla that allows urine to be concentrated |
+| **Distal convoluted tubule (DCT)** | Fine-tunes sodium, potassium, calcium and acid |
+| **Collecting duct** | Final adjustment of water (under antidiuretic hormone) and sodium and potassium (under aldosterone); many nephrons drain into one duct |
+
+## 4. Blood supply
+- The kidneys receive about **20–25 % of the heart's output** – roughly **1–1.2 litres of blood every minute** – far more than their size would suggest, because their job is to clean the blood.
+- Pathway: aorta → **renal artery** → segmental → interlobar → arcuate → interlobular arteries → **afferent arteriole** → glomerulus → **efferent arteriole** → peritubular capillaries and vasa recta (around the tubules) → veins → **renal vein** → inferior vena cava.
+- Because the kidney needs high blood flow, **low blood pressure, dehydration, bleeding and shock quickly damage it** – an important cause of acute kidney injury.
+
+## 5. Ureters, bladder and urethra
+- **Ureters**: muscular tubes about 25–30 cm long. Waves of muscle contraction (peristalsis) push urine down. They enter the bladder at an angle, which acts as a valve and stops urine flowing back up. Stones often get stuck where the ureter narrows (where it leaves the kidney, where it crosses the pelvic brim, and where it enters the bladder).
+- **Bladder**: a muscular bag (detrusor muscle) in the pelvis. An adult bladder usually holds about **400–600 ml**; the urge to pass urine is usually felt at about 150–300 ml.
+- **Urethra**: about **4 cm in women** (which is why women get more urinary infections) and about **18–20 cm in men**, passing through the prostate gland. Enlargement of the prostate in older men can block urine flow and cause back-pressure damage to the kidneys.
+- **Sphincters**: the internal sphincter (involuntary) and the external sphincter (voluntary) control the release of urine.
+
+## 6. The juxtaglomerular apparatus
+Where the distal tubule touches its own afferent arteriole there is a special group of cells called the **juxtaglomerular apparatus (JGA)**:
+- **Macula densa** cells in the tubule sense how much salt is passing.
+- **Juxtaglomerular (granular) cells** in the arteriole wall release the hormone **renin** when blood pressure or salt delivery falls.
+Renin starts the **renin–angiotensin–aldosterone system**, which raises blood pressure (Unit 2). This explains why diseased kidneys often cause **high blood pressure**, and why many patients with kidney disease take medicines that block this system (ACE inhibitors and angiotensin-receptor blockers).
+
+## Summary
+- The urinary system is made of two kidneys, two ureters, one bladder and one urethra.
+- Kidneys lie behind the peritoneum at T12–L3; each has a cortex, medulla, pyramids, calyces and pelvis.
+- The nephron (about one million per kidney) has a glomerulus and Bowman's capsule, then the PCT, loop of Henle, DCT and collecting duct.
+- The kidneys receive 20–25 % of the cardiac output – low blood pressure harms them quickly.
+- The juxtaglomerular apparatus releases renin and links the kidneys to blood-pressure control.
+
+## Check your understanding
+1. Name the four parts of the urinary system and give the function of each.
+2. Why is the right kidney lower than the left?
+3. Name the parts of a nephron in order, from where filtration happens to where urine leaves.
+4. What does the filtration barrier normally hold back, and what does it mean if these appear in urine?
+5. Roughly what proportion of the heart's output goes to the kidneys, and why does this matter in shock?
+6. Why do women get urinary tract infections more often than men?
+7. What is the juxtaglomerular apparatus, and what hormone does it release?
+
+## Answers
+1. Kidneys – filter blood and make urine; ureters – carry urine to the bladder; bladder – stores urine; urethra – carries urine out of the body.
+2. Because the liver lies above it.
+3. Glomerulus and Bowman's capsule → proximal convoluted tubule → loop of Henle → distal convoluted tubule → collecting duct.
+4. Blood cells and most proteins such as albumin; protein or blood in the urine suggests glomerular damage.
+5. About 20–25 %; when blood pressure falls the kidneys lose their blood supply quickly and can be injured.
+6. The female urethra is much shorter (about 4 cm), so bacteria reach the bladder more easily.
+7. A group of cells where the distal tubule meets the afferent arteriole; it senses salt and pressure and releases renin.
+
+=== Unit 2 – Renal Physiology: Study Notes
+## What you will learn in this unit
+- Glomerular filtration and the glomerular filtration rate (GFR)
+- How the tubules reabsorb and secrete substances
+- How the kidney makes urine concentrated or dilute
+- How the bladder empties (micturition)
+- The hormonal work of the kidney: renin–angiotensin–aldosterone, erythropoietin and vitamin D
+
+> Why this matters to you: GFR is the number doctors use to stage kidney disease and to decide when dialysis is needed. The hormonal work of the kidney explains why dialysis patients still need injections for anaemia and tablets for bone health – the dialysis machine cannot make hormones.
+
+## 1. The main functions of the kidney
+An easy way to remember them is **"A WET BED"**:
+| Letter | Function |
+|---|---|
+| **A** | **A**cid–base balance |
+| **W** | **W**ater balance |
+| **E** | **E**lectrolyte balance (sodium, potassium, calcium, phosphate) |
+| **T** | **T**oxin and waste removal (urea, creatinine, uric acid, medicines) |
+| **B** | **B**lood-pressure control (renin) |
+| **E** | **E**rythropoietin – stimulates red blood cell production |
+| **D** | Vitamin **D** activation |
+
+Dialysis replaces only the first four (and only partly). Blood-pressure control, erythropoietin and vitamin D must be supported with diet, fluid control and medicines.
+
+## 2. Glomerular filtration
+- Blood pressure in the glomerulus pushes water and small solutes through the filtration barrier into Bowman's capsule.
+- The **glomerular filtration rate (GFR)** is the volume of filtrate made by both kidneys each minute. A healthy young adult has a GFR of roughly **90–120 ml/min/1.73 m²** – about **180 litres of filtrate a day**.
+- More than **99 %** of this filtrate is reabsorbed; only about **1–2 litres** leaves as urine.
+- GFR falls slowly with age (roughly 1 ml/min/year after about 40), and falls quickly in dehydration, shock and kidney disease.
+
+### 2.1 Measuring GFR in practice
+GFR is rarely measured directly. Instead laboratories estimate it (**eGFR**) from the blood **creatinine** level, age and sex using an equation – internationally the **CKD-EPI 2021** equation, which no longer uses race. Creatinine is a waste product of muscle; when the kidneys fail, it builds up in the blood. Because creatinine depends on muscle mass, eGFR can be misleading in very muscular, very thin, amputee or malnourished people; **cystatin C** is sometimes used as well.
+
+## 3. Tubular reabsorption and secretion
+- **Reabsorption**: substances move from the tubule back into the blood – water, sodium, glucose, amino acids, bicarbonate, potassium, calcium, phosphate.
+- **Secretion**: substances move from the blood into the tubule – potassium, hydrogen ions (acid), some medicines and toxins.
+- **Glucose**: normally all filtered glucose is reabsorbed. When blood glucose rises above about **10 mmol/L (180 mg/dl)** – the "renal threshold" – glucose spills into the urine (glycosuria), as in uncontrolled diabetes. Some diabetes medicines (SGLT2 inhibitors) deliberately block this reabsorption, and they also protect the kidneys.
+
+## 4. Concentrating and diluting urine
+- The loop of Henle creates a very salty area in the medulla.
+- When the body is short of water, the pituitary gland releases **antidiuretic hormone (ADH, vasopressin)**. ADH makes the collecting ducts permeable to water (through water channels called aquaporins), so water is drawn back into the salty medulla and the urine becomes **small in volume and concentrated** (dark).
+- When there is too much water, ADH falls, and a **large volume of dilute** (pale) urine is passed.
+- Damaged kidneys lose this ability early – patients with CKD often pass urine at night (**nocturia**) and cannot concentrate their urine.
+
+Normal urine:
+| Feature | Normal |
+|---|---|
+| Volume | About 0.8–2 litres per day in an adult (at least 0.5 ml/kg/hour) |
+| Colour | Pale straw to amber |
+| Specific gravity | 1.005–1.030 |
+| pH | 4.5–8 (usually about 6) |
+| Protein, glucose, blood | Absent or only traces |
+
+## 5. Micturition (passing urine)
+1. As the bladder fills, stretch receptors send signals to the spinal cord and brain.
+2. When it is convenient, the brain allows the **detrusor muscle to contract** and the **sphincters to relax**.
+3. Urine flows out through the urethra.
+Damage to the nerves (spinal injury, diabetes, stroke) can cause retention (urine stays in the bladder) or incontinence. Retention causes back-pressure on the kidneys and infection.
+
+## 6. Hormonal functions
+### 6.1 Renin–angiotensin–aldosterone system (RAAS)
+1. Low blood pressure or low salt → kidney releases **renin**.
+2. Renin converts angiotensinogen (from the liver) into **angiotensin I**.
+3. **Angiotensin-converting enzyme (ACE)**, mainly in the lungs, converts it to **angiotensin II**.
+4. Angiotensin II narrows blood vessels (raising BP) and stimulates the adrenal gland to release **aldosterone**.
+5. Aldosterone makes the kidney keep **sodium and water** and **excrete potassium**.
+This is why ACE inhibitors (for example ramipril) and angiotensin-receptor blockers (for example losartan) lower blood pressure and protein leakage – and why they can **raise potassium**.
+
+### 6.2 Erythropoietin (EPO)
+Cells in the kidney sense low oxygen and release **erythropoietin**, which tells the bone marrow to make red blood cells. Failing kidneys make too little EPO, so almost all people with advanced CKD develop **anaemia** – they are tired, breathless and pale. Treatment: iron and **erythropoiesis-stimulating agents (ESAs)** (Unit 5).
+
+### 6.3 Vitamin D activation
+Vitamin D from sunlight and food is changed in the liver and then **activated in the kidney** (to calcitriol). Active vitamin D helps the gut absorb calcium. Failing kidneys cannot activate vitamin D, leading to low calcium, high parathyroid hormone and bone disease (CKD–mineral and bone disorder – Unit 5).
+
+## Summary
+- Remember the kidney's functions with "A WET BED".
+- GFR (normally about 90–120 ml/min/1.73 m²) is estimated from creatinine using CKD-EPI 2021; about 180 L of filtrate is made each day but only 1–2 L of urine.
+- Tubules reabsorb what the body needs and secrete potassium, acid and some drugs.
+- ADH concentrates urine; damaged kidneys lose concentrating ability early.
+- The kidney makes renin and erythropoietin and activates vitamin D – dialysis does not replace these.
+
+## Check your understanding
+1. What does "A WET BED" stand for?
+2. Define GFR and give the normal range for a young adult.
+3. Why can eGFR be misleading in a very thin, older person?
+4. Explain how ADH changes the urine when a person is dehydrated.
+5. Describe the RAAS in five steps.
+6. Why do almost all people with advanced kidney disease become anaemic?
+7. Which kidney functions are not replaced by dialysis?
+
+## Answers
+1. Acid–base balance, Water balance, Electrolyte balance, Toxin removal, Blood-pressure control, Erythropoietin, vitamin D activation.
+2. The volume of filtrate formed by both kidneys per minute; about 90–120 ml/min/1.73 m².
+3. Creatinine comes from muscle; with little muscle, creatinine is low and eGFR overestimates kidney function.
+4. ADH rises, collecting ducts become permeable to water, water is reabsorbed and urine becomes small in volume and concentrated.
+5. Low BP → renin → angiotensin I → ACE makes angiotensin II → vessels narrow and aldosterone released → sodium and water kept, potassium excreted.
+6. The failing kidney makes too little erythropoietin, so the bone marrow makes fewer red cells.
+7. Hormonal functions: erythropoietin, vitamin D activation and renin (and only part of the other functions).
+
+=== Unit 3 – Fluid, Electrolyte and Acid–Base Balance: Study Notes
+## What you will learn in this unit
+- Body fluid compartments
+- Sodium and water balance, dehydration and overload
+- Potassium balance and the danger of hyperkalaemia
+- Calcium and phosphate
+- How the body regulates acid and base
+- A simple way to read an arterial blood gas
+
+> Why this matters to you: dialysis is, above all, the correction of fluid, salt, potassium and acid. A dialysis technician who understands these numbers can spot a life-threatening potassium level, explain why a patient must limit fluids, and recognise dangerous fluid overload before it becomes an emergency.
+
+## 1. Body fluid compartments
+About **60 % of an adult man's body weight** is water (about 50–55 % in women and older people, about 75 % in newborns). A 70 kg man contains about 42 litres:
+| Compartment | Share of body water | About (70 kg man) |
+|---|---|---|
+| **Intracellular fluid (ICF)** – inside cells | Two-thirds | 28 L |
+| **Extracellular fluid (ECF)** – outside cells | One-third | 14 L |
+| – interstitial fluid (between cells) | Three-quarters of ECF | 10.5 L |
+| – plasma (in blood vessels) | One-quarter of ECF | 3.5 L |
+
+Fluid removed during dialysis comes from the **plasma**, which must refill from the interstitial space. If fluid is removed faster than it can refill, blood pressure falls (intradialytic hypotension).
+
+## 2. Sodium and water
+- **Sodium** is the main salt of the ECF (normal blood sodium **135–145 mmol/L**). Where sodium goes, water follows. Too much salt → thirst → fluid gain → swelling and high blood pressure. That is why **salt restriction** is the key to fluid control in kidney failure.
+- **Dehydration** (fluid deficit): thirst, dry mouth, low urine output, dizziness on standing, fast pulse, low BP.
+- **Fluid overload**: swelling of ankles, legs, sacrum and face, rapid weight gain, high BP, breathlessness (especially lying flat), crackles in the lungs (pulmonary oedema) – an emergency in a dialysis patient.
+- **Hyponatraemia** (sodium below 135) – can cause confusion, fits; often from too much water intake. **Hypernatraemia** (above 145) – thirst, confusion; from water loss.
+
+## 3. Potassium – the most dangerous electrolyte in kidney failure
+- Normal blood potassium: **3.5–5.0 mmol/L** (some laboratories use up to 5.3).
+- About 98 % of potassium is inside cells. The kidneys remove most of the daily potassium intake; when they fail, potassium builds up.
+| Level (mmol/L) | Meaning |
+|---|---|
+| Below 3.5 | Hypokalaemia – weakness, cramps, irregular heartbeat |
+| 5.5–5.9 | Mild hyperkalaemia |
+| 6.0–6.4 | Moderate hyperkalaemia |
+| **6.5 or above** | **Severe hyperkalaemia – emergency** (UK Renal Association / international guidance) |
+
+**Why it is dangerous**: high potassium affects the electrical activity of the heart and can cause **sudden cardiac arrest** with very few warning symptoms. Signs, if any: muscle weakness, tingling, palpitations, slow or irregular pulse. ECG changes: tall peaked T waves, then wide QRS and arrhythmias.
+
+**Causes in kidney patients**: missed dialysis sessions, high-potassium foods, salt substitutes containing potassium chloride, certain medicines (ACE inhibitors, ARBs, spironolactone, NSAIDs), acidosis, tissue breakdown, a haemolysed (falsely high) blood sample.
+
+**Emergency treatment** (by doctors): ECG monitoring, **calcium gluconate** IV to protect the heart, **insulin with glucose** and **salbutamol** nebuliser to move potassium into cells, potassium binders, and urgent **dialysis** to remove it.
+
+> Report any potassium result of 6.0 mmol/L or more to the nurse or doctor at once. A patient who misses dialysis and complains of weakness or palpitations needs urgent assessment.
+
+## 4. Calcium and phosphate
+| Mineral | Normal blood level | Role |
+|---|---|---|
+| **Calcium** | 2.2–2.6 mmol/L (about 8.5–10.5 mg/dl) | Bones, teeth, muscle contraction, nerves, blood clotting |
+| **Phosphate** | 0.8–1.5 mmol/L (about 2.5–4.5 mg/dl) | Bones, energy, cell membranes |
+- Failing kidneys cannot excrete phosphate, so **phosphate rises**. They also cannot activate vitamin D, so **calcium falls**. The parathyroid glands respond by releasing more **parathyroid hormone (PTH)**, which takes calcium out of the bones – causing bone pain, fractures and calcium deposits in blood vessels and the heart (Unit 5).
+- Control: low-phosphate diet, **phosphate binders taken with meals**, active vitamin D, adequate dialysis.
+
+## 5. Acid–base balance
+- Normal blood **pH is 7.35–7.45** (slightly alkaline). Below 7.35 is **acidosis**; above 7.45 is **alkalosis**.
+- Three systems keep pH stable:
+  1. **Buffers** (mainly bicarbonate) – act within seconds.
+  2. **Lungs** – remove carbon dioxide (an acid); act within minutes (fast, deep breathing removes more acid).
+  3. **Kidneys** – excrete acid and make new bicarbonate; act over hours to days.
+- Failing kidneys cannot excrete acid, so most patients develop **metabolic acidosis**. Dialysate contains **bicarbonate** to correct it.
+
+### 5.1 Reading an arterial blood gas (ABG) – a simple approach
+Normal values: pH 7.35–7.45; **PaCO₂ 35–45 mmHg** (4.7–6.0 kPa); **HCO₃⁻ 22–26 mmol/L**.
+1. **Look at the pH** – acidosis or alkalosis?
+2. **Look at the PaCO₂** – if it explains the pH (high CO₂ with acidosis; low CO₂ with alkalosis), the problem is **respiratory**.
+3. **Look at the HCO₃⁻** – if it explains the pH (low HCO₃⁻ with acidosis; high with alkalosis), the problem is **metabolic**.
+4. **Look for compensation** – the other system moving in the same direction to bring pH back towards normal.
+| Disorder | pH | Primary change | Example causes |
+|---|---|---|---|
+| Metabolic acidosis | Low | HCO₃⁻ low | Kidney failure, diabetic ketoacidosis, severe diarrhoea, shock |
+| Metabolic alkalosis | High | HCO₃⁻ high | Vomiting, some diuretics |
+| Respiratory acidosis | Low | PaCO₂ high | COPD, over-sedation, weak breathing |
+| Respiratory alkalosis | High | PaCO₂ low | Anxiety, over-breathing, pain, early sepsis |
+
+Example: pH 7.25, PaCO₂ 30 mmHg, HCO₃⁻ 14 → acidosis; CO₂ is low (so not respiratory); HCO₃⁻ is low → **metabolic acidosis with respiratory compensation** – typical of untreated kidney failure (the patient breathes deeply – "Kussmaul breathing").
+
+## Summary
+- About 60 % of body weight is water: two-thirds inside cells, one-third outside; dialysis removes fluid from the plasma.
+- Sodium drives water; salt restriction is the key to fluid control.
+- Potassium 3.5–5.0 mmol/L; 6.5 or above is an emergency that can stop the heart – report 6.0 or more at once.
+- Kidney failure raises phosphate and lowers calcium, driving PTH up and damaging bones.
+- pH 7.35–7.45; kidney failure causes metabolic acidosis, corrected by bicarbonate in the dialysate.
+
+## Check your understanding
+1. In a 70 kg man, how much water is inside cells and how much in plasma?
+2. Why does fluid removal during dialysis sometimes cause low blood pressure?
+3. List five signs of fluid overload.
+4. What potassium level is a medical emergency, and why?
+5. List five causes of high potassium in a dialysis patient.
+6. Why does phosphate rise and calcium fall in kidney failure?
+7. Interpret: pH 7.28, PaCO₂ 32 mmHg, HCO₃⁻ 15 mmol/L.
+
+## Answers
+1. About 28 L inside cells and about 3.5 L in plasma.
+2. Fluid is removed from plasma faster than it can refill from the tissues, so blood volume and pressure fall.
+3. Any five: ankle/leg/sacral swelling, facial puffiness, rapid weight gain, high BP, breathlessness, breathlessness lying flat, crackles in the lungs.
+4. 6.5 mmol/L or above; it can cause dangerous heart rhythms and sudden cardiac arrest.
+5. Any five: missed dialysis, high-potassium foods, potassium salt substitutes, ACE inhibitors/ARBs/spironolactone/NSAIDs, acidosis, tissue breakdown, haemolysed sample.
+6. The kidneys cannot excrete phosphate and cannot activate vitamin D, so less calcium is absorbed from the gut.
+7. Metabolic acidosis with respiratory compensation.
+
+=== Unit 4 – Kidney Diseases: Study Notes
+## What you will learn in this unit
+- Acute kidney injury (AKI): definition, causes and stages
+- Chronic kidney disease (CKD): definition, causes and KDIGO staging
+- Diabetic and hypertensive kidney disease
+- Glomerulonephritis and nephrotic syndrome
+- Polycystic kidney disease, urinary infections and stones
+
+> Why this matters to you: kidney disease affects an estimated **850 million people worldwide** (International Society of Nephrology), and most do not know it. Diabetes and high blood pressure cause most cases. Knowing the causes helps you educate patients and families, and recognising AKI early can save kidneys.
+
+## 1. Acute kidney injury (AKI)
+**AKI** is a sudden fall in kidney function over hours or days. It is common in hospital (especially in intensive care) and is often **preventable and reversible**.
+
+### 1.1 KDIGO definition (2012)
+AKI is present if any one of these is found:
+- Serum creatinine rises by **0.3 mg/dl (26.5 µmol/L) or more within 48 hours**, or
+- Creatinine rises to **1.5 times baseline or more within 7 days**, or
+- Urine output is **below 0.5 ml/kg/hour for 6 hours**.
+| Stage | Creatinine | Urine output |
+|---|---|---|
+| 1 | 1.5–1.9 × baseline, or rise ≥ 0.3 mg/dl | < 0.5 ml/kg/h for 6–12 h |
+| 2 | 2.0–2.9 × baseline | < 0.5 ml/kg/h for ≥ 12 h |
+| 3 | 3 × baseline, or creatinine ≥ 4.0 mg/dl, or dialysis started | < 0.3 ml/kg/h for ≥ 24 h, or no urine for ≥ 12 h |
+
+### 1.2 Causes
+| Type | Problem | Examples |
+|---|---|---|
+| **Pre-renal** (most common) | Not enough blood reaching the kidneys | Dehydration, diarrhoea and vomiting, bleeding, heart failure, sepsis, low BP, NSAIDs plus ACE inhibitors |
+| **Renal (intrinsic)** | Damage to the kidney tissue | Acute tubular necrosis after prolonged shock, toxic medicines (some antibiotics, contrast dye), glomerulonephritis, snake bite, malaria, leptospirosis, muscle breakdown (rhabdomyolysis) |
+| **Post-renal** | Blockage of urine flow | Enlarged prostate, stones in both ureters, tumours, a blocked catheter |
+
+### 1.3 Prevention and care
+- Recognise patients at risk (older age, CKD, diabetes, heart failure, sepsis, recent surgery, contrast scans).
+- Keep them hydrated; monitor **urine output and fluid balance** accurately; report low output promptly.
+- Avoid nephrotoxic medicines where possible (the doctor reviews the medicine list – the "sick-day rules" pause some medicines during dehydrating illness).
+- Treat the cause; some patients need temporary dialysis. Many recover, but AKI increases the risk of later CKD.
+
+## 2. Chronic kidney disease (CKD)
+### 2.1 Definition
+KDIGO (2012, confirmed in the 2024 guideline): **abnormalities of kidney structure or function present for more than 3 months**, with implications for health – shown by **eGFR below 60 ml/min/1.73 m²** and/or markers of damage such as **albuminuria** (albumin in the urine), abnormal urine sediment, abnormal imaging or a kidney transplant.
+
+### 2.2 KDIGO staging – "G" and "A"
+CKD is staged by **cause, GFR (G) and albuminuria (A)**.
+| G stage | eGFR (ml/min/1.73 m²) | Description |
+|---|---|---|
+| G1 | 90 or more | Normal or high (with other signs of damage) |
+| G2 | 60–89 | Mildly decreased |
+| G3a | 45–59 | Mildly to moderately decreased |
+| G3b | 30–44 | Moderately to severely decreased |
+| G4 | 15–29 | Severely decreased |
+| **G5** | **Below 15** | **Kidney failure** – dialysis or transplant may be needed |
+
+| A stage | Urine albumin–creatinine ratio (ACR) | Description |
+|---|---|---|
+| A1 | Below 3 mg/mmol (below 30 mg/g) | Normal to mildly increased |
+| A2 | 3–30 mg/mmol (30–300 mg/g) | Moderately increased |
+| A3 | Above 30 mg/mmol (above 300 mg/g) | Severely increased |
+Example: "CKD G3b A2 due to diabetes". The lower the GFR and the higher the albumin, the higher the risk of kidney failure, heart attack and death.
+
+### 2.3 Causes of CKD
+- **Diabetes** – the leading cause worldwide.
+- **High blood pressure**.
+- Glomerulonephritis.
+- Polycystic kidney disease and other inherited conditions.
+- Long-term blockage (prostate, stones), repeated infections, reflux.
+- Long-term use of some medicines and herbal or heavy-metal-containing remedies; NSAID overuse.
+- **CKD of unknown cause (CKDu)** – clusters among young agricultural workers in hot regions (for example parts of Central America, Sri Lanka and South Asia), linked to heat stress, dehydration and possibly environmental toxins.
+
+> In India: CKD is estimated to affect about one in ten adults, and diabetes and hypertension are the main causes. A well-known CKDu hotspot is the Uddanam region of Andhra Pradesh. Screening for diabetes and hypertension at Ayushman Arogya Mandirs (health and wellness centres) under the NP-NCD programme helps find people at risk early.
+
+## 3. Diabetic and hypertensive kidney disease
+- **Diabetic kidney disease**: high blood sugar damages the glomeruli. Early sign: **albumin in the urine**; later, rising creatinine, swelling and high BP. Prevention: good control of blood sugar (HbA1c individualised, often about 7 %), BP, cholesterol, stopping smoking, and kidney-protective medicines (ACE inhibitor or ARB, SGLT2 inhibitor, and others as advised by guidelines such as KDIGO 2022 Diabetes in CKD).
+- **Hypertensive kidney disease**: long-standing high BP scars the small arteries of the kidney; the damaged kidney in turn raises BP – a vicious cycle. KDIGO 2021 suggests a systolic BP target below 120 mmHg (when tolerated and measured in a standardised way) for many adults with CKD; individual targets are set by the doctor.
+
+## 4. Glomerulonephritis and nephrotic syndrome
+- **Glomerulonephritis (GN)**: inflammation of the glomeruli, often immune-related (for example after a streptococcal throat or skin infection, IgA nephropathy, lupus). Features of the **nephritic syndrome**: blood in the urine (cola-coloured), some protein, high BP, swelling, reduced urine.
+- **Nephrotic syndrome**: the filter leaks large amounts of protein. Features: **heavy proteinuria (more than 3.5 g/day in adults), low blood albumin, marked swelling (oedema), high cholesterol**; frothy urine. Risks: infections and blood clots. Common in children (minimal change disease, usually responds to steroids).
+
+## 5. Polycystic kidney disease
+**Autosomal dominant polycystic kidney disease (ADPKD)** is the most common inherited kidney disease (about 1 in 1,000 people). Many fluid-filled cysts gradually enlarge the kidneys. Features: high BP, flank pain, blood in the urine, kidney stones, infections, and often kidney failure in middle age. Each child of an affected parent has a 50 % chance of inheriting it – family screening and genetic counselling are important.
+
+## 6. Urinary tract infections and stones
+- **UTI**: lower (cystitis – burning, frequency, urgency, lower abdominal pain) or upper (pyelonephritis – fever, rigors, loin pain, vomiting). Catheters, diabetes, pregnancy, blockage and older age increase risk. Pyelonephritis can damage the kidneys and cause sepsis.
+- **Kidney stones**: hard deposits (most are calcium oxalate). Severe colicky pain from the loin to the groin, blood in the urine, nausea. Risk factors: dehydration, hot climates, diet high in salt and animal protein, family history, gout. Prevention: drink enough fluid to pass about **2–2.5 litres of urine a day** (unless restricted), reduce salt.
+
+## Summary
+- AKI is a sudden fall in kidney function (KDIGO: creatinine rise ≥ 0.3 mg/dl in 48 h, ≥ 1.5 × in 7 days, or urine < 0.5 ml/kg/h for 6 h); causes are pre-renal, renal or post-renal; it is often preventable.
+- CKD is kidney abnormality for more than 3 months, staged by cause, GFR (G1–G5) and albuminuria (A1–A3); G5 (eGFR < 15) is kidney failure.
+- Diabetes and hypertension cause most CKD; CKDu affects agricultural workers in hot regions.
+- Nephritic: blood, BP, swelling; nephrotic: heavy protein, low albumin, oedema, high cholesterol.
+- ADPKD is the commonest inherited kidney disease; UTIs and stones can damage kidneys.
+
+## Check your understanding
+1. Give the three KDIGO criteria for AKI.
+2. Name the three types of AKI and give two causes of each.
+3. Define CKD.
+4. Stage this patient: eGFR 38, ACR 45 mg/mmol.
+5. What is the first sign of diabetic kidney disease, and how can it be detected?
+6. List the four main features of nephrotic syndrome.
+7. Give three ways to prevent kidney stones.
+
+## Answers
+1. Creatinine rise ≥ 0.3 mg/dl within 48 h; creatinine ≥ 1.5 × baseline within 7 days; urine output < 0.5 ml/kg/h for 6 h.
+2. Pre-renal: dehydration, bleeding, sepsis, heart failure. Renal: acute tubular necrosis, nephrotoxic drugs, contrast, rhabdomyolysis, snake bite. Post-renal: enlarged prostate, stones, tumours, blocked catheter.
+3. Abnormality of kidney structure or function present for more than 3 months with implications for health (eGFR < 60 and/or markers of damage such as albuminuria).
+4. CKD G3b A3.
+5. Albumin in the urine – detected with a urine albumin–creatinine ratio.
+6. Heavy proteinuria, low blood albumin, oedema, high cholesterol.
+7. Any three: drink enough to pass 2–2.5 L of urine a day, reduce salt, moderate animal protein, treat gout and other causes.
+
+=== Unit 5 – Complications of Chronic Kidney Disease: Study Notes
+## What you will learn in this unit
+- Anaemia of CKD and its treatment
+- CKD–mineral and bone disorder (CKD-MBD)
+- Fluid overload and hypertension
+- Uraemia – the "uraemic syndrome"
+- Cardiovascular disease – the leading cause of death in CKD
+- Malnutrition and protein–energy wasting
+
+> Why this matters to you: dialysis patients rarely die of "kidney failure" itself – they die of heart disease, infection and the complications listed in this unit. Many of these can be reduced by good dialysis, diet, medicines and the daily observations you make.
+
+## 1. Anaemia
+- **Cause**: low erythropoietin, plus iron deficiency, blood loss (dialysis lines, blood tests), inflammation and shorter red-cell life.
+- **Symptoms**: tiredness, breathlessness, pale skin, poor concentration, cold intolerance, chest pain in heart patients.
+- **Treatment** (KDIGO anaemia guideline):
+  - **Iron** first – oral or, usually in dialysis patients, **intravenous** iron (given during dialysis). Iron stores are checked with ferritin and transferrin saturation.
+  - **Erythropoiesis-stimulating agents (ESAs)** such as epoetin or darbepoetin, by injection. Haemoglobin is usually kept at about **10–11.5 g/dl**; targets above 13 g/dl increase the risk of stroke and clots, so ESAs are not used to reach "normal" levels.
+  - Newer tablets (HIF-PH inhibitors) are used in some countries.
+  - Blood transfusion only when necessary – it can make future kidney transplants harder (antibodies).
+
+## 2. CKD–mineral and bone disorder (CKD-MBD)
+Linked to Unit 3:
+1. Phosphate rises.
+2. Active vitamin D falls → calcium falls.
+3. Parathyroid glands make more **PTH** (secondary hyperparathyroidism).
+4. Result: **bone pain, fractures, itching, weak muscles**, and **calcium deposits in blood vessels and heart valves** (vascular calcification – a major cause of heart disease).
+- Monitoring: calcium, phosphate, PTH and alkaline phosphatase regularly.
+- Treatment: low-phosphate diet, **phosphate binders with meals**, active vitamin D (calcitriol, alfacalcidol), calcimimetics (cinacalcet), adequate dialysis, sometimes surgery to remove the parathyroid glands.
+
+## 3. Fluid overload and hypertension
+- Failing kidneys cannot remove salt and water → fluid builds up between dialysis sessions.
+- Signs: weight gain, swelling, high BP, breathlessness, **pulmonary oedema** (frothy sputum, cannot lie flat – emergency).
+- High BP in turn damages the heart and remaining kidney function.
+- Control: salt and fluid restriction, reaching the **"dry weight"** at dialysis (the weight at which the patient has no excess fluid but does not become hypotensive), BP medicines.
+
+## 4. Uraemia
+**Uraemia** is the illness caused by build-up of waste products when GFR falls very low (usually below about 10–15).
+| System | Signs and symptoms |
+|---|---|
+| General | Tiredness, weakness, feeling cold |
+| Digestive | Loss of appetite, nausea, vomiting, metallic taste, "ammonia" breath, hiccups |
+| Skin | Itching (pruritus), dry skin, yellow-grey colour; in extreme cases white "uraemic frost" |
+| Nervous system | Poor concentration, sleep problems, restless legs, tingling (neuropathy), confusion, fits, coma |
+| Heart | Pericarditis (chest pain, rub) – needs urgent dialysis |
+| Blood | Bleeding tendency (platelets work poorly) |
+| Sexual and mood | Loss of libido, menstrual problems, depression |
+Many of these improve with adequate dialysis; persistent uraemic symptoms are a sign the dialysis dose may be too low.
+
+## 5. Cardiovascular disease
+- People on dialysis have a far higher risk of heart attack, heart failure, stroke, irregular heart rhythm and **sudden cardiac death** than people of the same age without CKD. Cardiovascular disease is the **leading cause of death** in dialysis patients worldwide (USRDS, ERA Registry).
+- Causes: high BP, fluid overload, diabetes, vascular calcification, anaemia, high potassium, inflammation, left ventricular hypertrophy (thickened heart muscle).
+- Your role: accurate BP and weight records, reporting chest pain, palpitations or breathlessness, encouraging adherence to fluid, diet and dialysis schedules, and stopping smoking.
+
+## 6. Malnutrition and protein–energy wasting
+- Up to a third or more of dialysis patients are malnourished, especially in low-income settings.
+- Causes: poor appetite (uraemia), dietary restrictions, nutrient loss in dialysis (amino acids, water-soluble vitamins), inflammation, depression, poverty.
+- Signs: weight loss (dry weight falling), muscle wasting, low albumin, weakness, poor wound healing, infections.
+- Low albumin is one of the strongest predictors of death in dialysis patients. Dietitian review, adequate protein (Unit on renal nutrition) and adequate dialysis are essential.
+
+## 7. Other complications
+- **Infections**: reduced immunity plus access devices → bloodstream infections, especially with catheters; hepatitis B and C risk (vaccination and infection control – see the Haemodialysis subject).
+- **Depression and anxiety** – common and treatable; screen and refer.
+- **Sleep problems, restless legs, sexual dysfunction**.
+- **Medicine toxicity** – many medicines need lower doses in CKD.
+
+## Summary
+- Anaemia: iron first, then ESAs; keep Hb about 10–11.5 g/dl, not normal.
+- CKD-MBD: high phosphate, low calcium, high PTH → bone disease and vascular calcification; binders with meals and vitamin D.
+- Fluid overload causes high BP and pulmonary oedema; reach the dry weight and restrict salt and fluid.
+- Uraemia affects every system; pericarditis needs urgent dialysis.
+- Cardiovascular disease is the leading cause of death on dialysis.
+- Malnutrition and low albumin predict poor survival.
+
+## Check your understanding
+1. Why do dialysis patients become anaemic, and why is Hb not raised to normal with ESAs?
+2. Explain in four steps how CKD leads to bone disease.
+3. What is "dry weight"?
+4. List eight symptoms of uraemia.
+5. What is the leading cause of death in dialysis patients, and give four contributing factors?
+6. List four signs of protein–energy wasting.
+
+## Answers
+1. Low erythropoietin, iron deficiency, blood loss, inflammation; raising Hb above about 13 g/dl with ESAs increases stroke and clot risk.
+2. Phosphate rises; vitamin D activation falls so calcium falls; PTH rises; calcium is taken from bone and deposited in vessels.
+3. The weight at which the patient has no excess fluid but does not develop low blood pressure or cramps.
+4. Any eight: tiredness, poor appetite, nausea, vomiting, metallic taste, hiccups, itching, dry skin, poor concentration, sleep problems, restless legs, neuropathy, confusion, fits, pericarditis, bleeding, low libido, depression.
+5. Cardiovascular disease; any four: high BP, fluid overload, diabetes, vascular calcification, anaemia, high potassium, inflammation, left ventricular hypertrophy, smoking.
+6. Any four: weight loss, muscle wasting, low albumin, weakness, poor wound healing, frequent infections.
+
+=== Unit 6 – Kidney Investigations and Treatment Options: Study Notes
+## What you will learn in this unit
+- Blood tests: urea, creatinine, eGFR, electrolytes
+- Urine tests: urinalysis and albumin–creatinine ratio
+- Imaging and biopsy (awareness)
+- Conservative management of CKD
+- When dialysis is started, the types of dialysis, and kidney transplantation
+
+> Why this matters to you: dialysis units take blood and urine samples routinely, and you will often be the person who collects them, labels them and files the results. Understanding the numbers helps you notice dangerous results and explain the treatment journey to patients.
+
+## 1. Blood tests
+| Test | Typical adult reference range* | What it shows |
+|---|---|---|
+| **Urea** | 2.5–7.8 mmol/L (about 15–45 mg/dl as urea) | Waste from protein; rises with kidney failure, dehydration, bleeding into the gut, high protein intake |
+| **Blood urea nitrogen (BUN)** (used in some countries) | 7–20 mg/dl | Urea expressed as nitrogen (urea in mg/dl ÷ 2.14 = BUN) |
+| **Creatinine** | Men about 0.7–1.3 mg/dl (60–110 µmol/L); women about 0.6–1.1 mg/dl (45–90 µmol/L) | Waste from muscle; used to estimate GFR |
+| **eGFR** | 90 or more ml/min/1.73 m² | Kidney function estimate (CKD-EPI 2021) |
+| **Sodium** | 135–145 mmol/L | Water balance |
+| **Potassium** | 3.5–5.0 mmol/L | Heart safety – Unit 3 |
+| **Bicarbonate** | 22–29 mmol/L | Acid–base status |
+| **Calcium / phosphate / PTH** | See Unit 3 | Bone health |
+| **Haemoglobin** | Men 13–17, women 12–15 g/dl | Anaemia |
+| **Albumin** | 35–50 g/L | Nutrition and inflammation |
+*Ranges vary between laboratories – always use the range printed on the report.
+
+**Sample handling tips**:
+- Label at the bedside with two identifiers.
+- Avoid **haemolysis** (rough handling, small needles, shaking, delays) – it falsely raises potassium.
+- **Pre-dialysis** samples are taken before heparin is given and before dialysis starts; **post-dialysis** samples are taken using the correct method (for example slowing the blood pump for a short time before sampling, as per unit protocol) – this matters for calculating dialysis adequacy (URR).
+- Never take blood from the arm with a fistula except through the dialysis needle during treatment, and never take BP on that arm.
+
+## 2. Urine tests
+- **Dipstick urinalysis**: protein, blood, glucose, leucocytes, nitrites, pH, specific gravity – a quick screening test.
+- **Urine albumin–creatinine ratio (ACR)** on a spot (preferably early-morning) sample – the international standard for detecting and staging albuminuria (A1–A3).
+- **Urine microscopy and culture** – red cell casts suggest glomerulonephritis; culture identifies infection.
+- **24-hour urine** (volume, protein, creatinine clearance) – used less now, but still for some purposes; collection method is in the Advanced Nursing Skills subject.
+
+## 3. Imaging and biopsy (awareness)
+- **Ultrasound** – the first imaging test: kidney size (small, shrunken kidneys suggest long-standing CKD), cysts, stones, blockage (hydronephrosis), bladder emptying.
+- **CT and MRI** – stones, tumours, vessels; contrast dyes may harm kidneys and need special precautions.
+- **Doppler ultrasound** – blood flow in renal arteries and in fistulas.
+- **Kidney biopsy** – a small sample taken with a needle under ultrasound guidance to diagnose glomerular diseases; afterwards the patient lies flat and is observed for bleeding (pulse, BP, urine colour, pain).
+
+## 4. Conservative management of CKD
+Aims: slow progression, prevent complications, prepare for the future.
+- **Control BP** (often with an ACE inhibitor or ARB) and **blood sugar**.
+- **Kidney-protective medicines** where indicated, for example SGLT2 inhibitors (KDIGO 2024).
+- **Reduce albuminuria**; treat cholesterol (statins); stop smoking; healthy weight; physical activity.
+- **Diet**: salt restriction, appropriate protein, potassium and phosphate control as advised.
+- **Avoid nephrotoxins**: NSAIDs (ibuprofen, diclofenac), unnecessary contrast, unregulated herbal or heavy-metal remedies; dose-adjust medicines.
+- **Vaccinate**: hepatitis B (before dialysis, as the response is better), influenza, pneumococcal, COVID-19 as per national schedule.
+- **Protect veins** in the non-dominant arm for future fistula creation ("save the vein" – avoid cannulas and blood tests there).
+- **Education and shared decision-making** about future treatment.
+- **Conservative kidney management (CKM)** – for some older or very frail people, a planned path **without dialysis**, focused on symptom control and quality of life, is a valid choice (KDIGO, ISN).
+
+## 5. When is dialysis started?
+There is no single eGFR number. Dialysis is usually started when eGFR is around **5–10 ml/min/1.73 m²** **plus** symptoms or complications that cannot be managed otherwise (IDEAL trial and KDIGO guidance), such as:
+- Uraemic symptoms (nausea, vomiting, poor appetite, itching, confusion), pericarditis.
+- Fluid overload or pulmonary oedema not responding to diuretics.
+- Severe hyperkalaemia or acidosis not responding to treatment.
+- Malnutrition from uraemia.
+In AKI, the urgent indications are often remembered as **"AEIOU"**: **A**cidosis, **E**lectrolytes (high potassium), **I**ntoxication (some poisons), **O**verload (fluid), **U**raemia (complications such as pericarditis or encephalopathy).
+
+## 6. Kidney replacement therapy options
+| Option | How it works | Where | Key points |
+|---|---|---|---|
+| **Haemodialysis (HD)** | Blood passes through a dialyser (artificial kidney) via a fistula, graft or catheter | Usually a dialysis unit, 3 sessions of about 4 hours a week; also at home | Most common worldwide |
+| **Peritoneal dialysis (PD)** | The peritoneum acts as the filter; fluid is run into and out of the abdomen | At home – manual (CAPD) or overnight machine (APD) | Independence, needle-free, gentle; needs a clean home routine |
+| **Kidney transplantation** | A kidney from a living or deceased donor is placed in the lower abdomen | Transplant centre | Best survival and quality of life for suitable patients; lifelong anti-rejection medicines |
+| **Conservative kidney management** | No dialysis; symptom-focused care | Home and clinic | Appropriate for some older, frail patients by informed choice |
+
+> In India: the Pradhan Mantri National Dialysis Programme (PMNDP, launched 2016) provides free haemodialysis for poor patients in district hospitals and has been extended to peritoneal dialysis; Ayushman Bharat PM-JAY covers dialysis and transplantation in empanelled hospitals. Organ donation and transplantation are governed by the Transplantation of Human Organs and Tissues Act (THOTA), coordinated by NOTTO.
+
+## Summary
+- Key blood tests: urea, creatinine, eGFR, electrolytes (especially potassium), bicarbonate, calcium, phosphate, PTH, Hb, albumin – use the lab's own ranges.
+- Avoid haemolysis; take pre- and post-dialysis samples correctly; never use the fistula arm for routine blood or BP.
+- ACR is the standard urine test for albuminuria; ultrasound is the first imaging test.
+- Conservative management: BP and sugar control, kidney-protective medicines, diet, avoiding nephrotoxins, vaccination, saving veins.
+- Dialysis starts on symptoms and complications, usually at eGFR around 5–10; options are HD, PD, transplant or conservative care.
+
+## Check your understanding
+1. Name six blood tests commonly done for dialysis patients.
+2. Why must haemolysis of blood samples be avoided?
+3. Why should the non-dominant arm veins be protected in CKD?
+4. What do the letters AEIOU stand for in urgent dialysis?
+5. Compare haemodialysis and peritoneal dialysis in two ways.
+6. What is conservative kidney management, and for whom might it be appropriate?
+
+## Answers
+1. Any six: urea, creatinine, eGFR, sodium, potassium, bicarbonate, calcium, phosphate, PTH, haemoglobin, albumin, ferritin.
+2. It falsely raises potassium and can lead to wrong treatment.
+3. To keep them healthy for creation of a future fistula.
+4. Acidosis, Electrolytes (high potassium), Intoxication, Overload, Uraemia.
+5. HD filters blood through a dialyser via vascular access, usually in a unit 3 times a week; PD uses the peritoneum, fluid in the abdomen, usually daily at home.
+6. Planned care without dialysis, focused on symptom control and quality of life; for some older or frail patients who choose it after informed discussion.
+
+=== Practical Guide – Renal Anatomy, Physiology & Kidney Disease
+## How to use this guide
+Work through each activity with your trainer in the classroom, skills lab and dialysis unit. Your trainer signs each item when you perform it correctly. Critical items are marked ★.
+
+## 1. Anatomy and physiology
+- Labels a diagram of the urinary system and a nephron.
+- Explains the "A WET BED" functions and which ones dialysis does not replace.
+- Traces the blood supply of the kidney from aorta to vena cava.
+
+## 2. Reading results
+- ★ Reads a renal function report and identifies abnormal urea, creatinine, eGFR and potassium values using the laboratory's ranges.
+- ★ Recognises a potassium of 6.0 mmol/L or more as urgent and states whom to inform.
+- Stages CKD from an eGFR and ACR result (G and A stage).
+- Interprets three simple ABG examples (metabolic acidosis, respiratory acidosis, respiratory alkalosis).
+
+## 3. Samples
+- ★ Collects, labels and sends pre-dialysis blood samples correctly, avoiding haemolysis.
+- Describes the post-dialysis sampling method used in the unit.
+- Performs dipstick urinalysis and records the result.
+- Explains how to collect a spot urine for ACR.
+
+## 4. Recognising complications
+- ★ Lists the signs of fluid overload and pulmonary oedema and responds correctly in a scenario.
+- Recognises the signs of uraemia in a case study.
+- Explains anaemia and bone disease to a "patient" in simple words.
+
+## 5. Patient education
+- Explains the treatment options (HD, PD, transplant, conservative care) in simple words in a role-play.
+- Teaches a "patient" with CKD to protect the veins of the non-dominant arm.
+
+## Self-check: am I ready?
+- I can explain how the kidney works and what happens when it fails.
+- I can read common kidney blood tests and recognise dangerous results.
+- I collect samples correctly and report urgent results at once.
+- I can explain kidney disease and treatment options to patients and families in simple language.

@@ -209,6 +209,9 @@ SUBJECT: Research Methodology, Evidence-Based Medicine & Professionalism
 |---|---|---|
 | **Test positive** | a (true positive) | b (false positive) |
 | **Test negative** | c (false negative) | d (true negative) |
+
+From this table:
+
 | Measure | Formula | Interpretation |
 |---|---|---|
 | **Sensitivity** | a ÷ (a + c) | Proportion of diseased correctly identified – **SnNout**: a highly **s**e**n**sitive test, when **n**egative, rules **out** disease |
@@ -228,6 +231,9 @@ SUBJECT: Research Methodology, Evidence-Based Medicine & Professionalism
 |---|---|---|---|
 | **Treatment / exposed** | a | b | a + b |
 | **Control / unexposed** | c | d | c + d |
+
+From this table:
+
 | Measure | Formula | Meaning |
 |---|---|---|
 | **Experimental event rate (EER)** | a ÷ (a + b) | Risk in treated group |

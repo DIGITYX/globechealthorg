@@ -439,7 +439,7 @@ def main():
                     '-metadata', f'title={title}', '-metadata', f"album={plain(plan['subject'])}", '-metadata', f"artist={plan['org']}",
                     os.path.join(out, 'audio.mp3')], check=True)
     subprocess.run(['ffmpeg', *q, '-f', 'concat', '-safe', '0', '-i', os.path.join(out, 'slides.txt'), '-i', allwav,
-                    '-c:v', 'libx264', '-preset', 'veryfast', '-tune', 'stillimage', '-crf', '30', '-pix_fmt', 'yuv420p',
+                    '-threads', '2', '-c:v', 'libx264', '-preset', 'veryfast', '-tune', 'stillimage', '-crf', '30', '-pix_fmt', 'yuv420p',
                     '-r', '5', '-g', '50', '-c:a', 'aac', '-b:a', '64k', '-ac', '1', '-shortest', '-movflags', '+faststart',
                     '-metadata', f'title={title}', os.path.join(out, 'video.mp4')], check=True)
     Image.open(os.path.join(out, 's001.png')).convert('RGB').save(os.path.join(out, 'poster.jpg'), quality=82)

@@ -1,0 +1,996 @@
+SUBJECT: Microbiology, Parasitology & Serology
+
+=== Unit 1 – General Microbiology: Study Notes
+## What you will learn in this unit
+- Classification of microorganisms
+- Bacterial structure and growth
+- Sterilisation and disinfection
+- Biosafety in the microbiology laboratory
+- Specimen collection and transport
+
+> Why this matters to you: the microbiology laboratory tells the doctor which organism is causing an infection and which medicine will kill it. That answer is only as good as the specimen you collect and the safety with which you work. A badly collected swab gives a wrong answer; an unsafe technique infects you.
+
+## 1. Classification of microorganisms
+- **Microorganisms** – organisms too small to be seen with the naked eye (generally below about **0.1 mm**); studied with **microscopes**.
+- **Main groups**:
+
+| Group | Cell type | Size (typical) | Examples | Treatment |
+|---|---|---|---|---|
+| **Bacteria** | **Prokaryote** (no true nucleus) | **0.2–10 µm** | *Staphylococcus aureus*, *Escherichia coli*, *Mycobacterium tuberculosis* | **Antibiotics** |
+| **Fungi** | **Eukaryote** (yeasts and moulds) | 3–100 µm | *Candida albicans*, *Aspergillus*, dermatophytes | **Antifungals** |
+| **Parasites** | Eukaryote (protozoa, helminths) | 1 µm–metres | *Plasmodium*, *Entamoeba histolytica*, *Ascaris* | **Antiparasitics** |
+| **Viruses** | **Not cells** – nucleic acid in a protein coat, **obligate intracellular** | **20–300 nm** | HIV, hepatitis B, dengue, SARS-CoV-2 | **Antivirals** (limited); vaccines |
+| **Prions** | Infectious **proteins** only | — | Creutzfeldt–Jakob disease | None; resist normal sterilisation |
+
+- **Bacterial classification**:
+  - **Shape** – **cocci** (round – in **clusters** = staphylococci, **chains** = streptococci, **pairs** = diplococci), **bacilli** (rods), **coccobacilli**, **vibrios** (comma-shaped), **spirilla/spirochaetes** (spiral).
+  - **Gram stain reaction** – **Gram-positive** (purple – thick peptidoglycan) and **Gram-negative** (pink – thin peptidoglycan with an outer membrane containing **endotoxin/LPS**).
+  - **Oxygen requirement** – **obligate aerobes**, **obligate anaerobes** (e.g. *Clostridium*, *Bacteroides*), **facultative anaerobes** (most pathogens, e.g. *E. coli*), **microaerophilic** (e.g. *Campylobacter*), **capnophilic** (need CO₂, e.g. *Haemophilus*).
+  - **Other features** – **spore formation** (*Bacillus*, *Clostridium* – highly resistant), **capsule** (*Klebsiella*, pneumococcus), **motility** (flagella), **acid-fastness** (mycobacteria).
+- **Binomial nomenclature** – **Genus species**, with genus capitalised and the whole name **italicised** or underlined (e.g. *Staphylococcus aureus*, abbreviated *S. aureus* after first use).
+- **Normal flora (microbiota)** – organisms normally living on skin, mouth, gut, vagina – useful (prevent colonisation by pathogens, make vitamin K); may cause infection when they move to the wrong site or when immunity falls (**opportunistic infection**).
+- **Pathogenicity terms** – **pathogen** (causes disease), **virulence** (degree of pathogenicity), **infective dose**, **commensal**, **carrier** (harbours the organism without illness), **colonisation** vs **infection**, **contamination** (organism present by accident, e.g. from skin during collection).
+
+## 2. Bacterial structure and growth
+- **Bacterial cell structure**:
+
+| Structure | Function / importance |
+|---|---|
+| **Cell wall (peptidoglycan)** | Shape and protection; target of **penicillins**; basis of the **Gram stain** |
+| **Cytoplasmic membrane** | Selective permeability, transport, energy production |
+| **Capsule (polysaccharide)** | **Anti-phagocytic** – virulence factor; basis of some vaccines |
+| **Flagella** | Motility; **H antigen** |
+| **Pili/fimbriae** | **Adhesion** to host cells; **sex pilus** transfers plasmids |
+| **Nucleoid** | Single circular **chromosome** (no nuclear membrane) |
+| **Plasmids** | Extra DNA carrying **antibiotic resistance** and toxin genes – transferable |
+| **Ribosomes (70S)** | Protein synthesis; target of many antibiotics |
+| **Endospore** | Dormant, highly resistant form (heat, chemicals, drying) – *Bacillus*, *Clostridium* |
+| **Mycolic acid layer** | In **mycobacteria** – causes **acid-fastness** and resistance to drying/disinfectants |
+
+- **Growth requirements** – **nutrients** (carbon, nitrogen, minerals, growth factors), **water**, suitable **temperature** (most pathogens grow best at **35–37 °C**), **pH** (around **7.2–7.4** for most), **gas** (O₂/CO₂), **osmotic** conditions.
+- **Bacterial multiplication** – **binary fission**; **generation (doubling) time** varies – *E. coli* about **20 minutes**, *Mycobacterium tuberculosis* about **15–20 hours** (why TB cultures take **weeks**).
+- **Growth curve** – **lag phase** (adaptation), **log/exponential phase** (rapid division – most susceptible to antibiotics, best for staining), **stationary phase** (nutrients fall, toxins accumulate), **decline/death phase**.
+- **Culture terms** – **colony** (a visible mass of bacteria grown from one cell – a **colony-forming unit, CFU**), **colony morphology** (size, shape, edge, elevation, colour, **haemolysis**), **pure culture**, **mixed growth**, **significant growth** (e.g. **≥ 10⁵ CFU/mL** in a clean-catch urine).
+- **Haemolysis on blood agar** – **alpha** (partial, green – *Streptococcus pneumoniae*, viridans streptococci), **beta** (complete clearing – *S. pyogenes*, *S. aureus*), **gamma** (none).
+
+## 3. Sterilisation and disinfection
+- **Definitions**:
+
+| Term | Meaning |
+|---|---|
+| **Sterilisation** | Complete **killing or removal of all microorganisms, including spores** |
+| **Disinfection** | Killing of most pathogenic organisms (usually **not spores**) on **inanimate objects** |
+| **Antisepsis** | Reducing organisms on **living tissue** (skin, mucosa) |
+| **Decontamination** | Making an item safe to handle |
+| **Cleaning** | Physical removal of soil and organic matter – **must precede** disinfection/sterilisation |
+| **Asepsis** | Practices that prevent contamination with microorganisms |
+
+- **Physical methods**:
+  - **Moist heat (autoclave)** – **121 °C at 15 psi for 15–20 minutes** (or **134 °C for 3–4 minutes**) – the method of choice for media, instruments, linen, discard material; kills **spores**. **Monitoring** – **physical** (temperature, pressure, time charts), **chemical** (autoclave tape, **Bowie–Dick** test for vacuum autoclaves), **biological** (**spore strips of *Geobacillus stearothermophilus***).
+  - **Dry heat (hot-air oven)** – **160 °C for 2 hours** (or 170 °C for 1 hour) – for glassware, powders, oils; biological indicator – *Bacillus atrophaeus*.
+  - **Boiling** – 100 °C for 10–20 minutes – **disinfection only** (does not reliably kill spores).
+  - **Pasteurisation** – 63 °C/30 min (holder) or **72 °C/15–20 s** (flash) – milk.
+  - **Filtration** – **0.22 µm membrane filters** for heat-labile fluids (serum, antibiotics); **HEPA filters** in biosafety cabinets.
+  - **Radiation** – **UV** (surface/air disinfection – does not penetrate; harmful to eyes and skin), **gamma** (industrial sterilisation of disposables).
+  - **Incineration** – for anatomical waste and contaminated disposables.
+- **Chemical methods (disinfectants)**:
+
+| Agent | Typical use | Notes |
+|---|---|---|
+| **Sodium hypochlorite (bleach)** | **1 % (10,000 ppm)** for blood spills; **0.5 %** for general lab surfaces and discard jars; 0.1 % for clean surfaces | **Corrosive**; inactivated by **organic matter**; make **fresh daily**; **never mix with acids or ammonia** (toxic chlorine gas) |
+| **70 % alcohol (ethanol/isopropanol)** | Skin antisepsis, small surfaces, thermometers | Needs **contact time**; **flammable**; not sporicidal |
+| **2 % glutaraldehyde** | High-level disinfection of endoscopes | Irritant – needs ventilation and PPE |
+| **Phenolics** | Floors, surfaces | Not for food contact surfaces or neonatal areas |
+| **Quaternary ammonium compounds** | Non-critical surfaces | Narrow spectrum |
+| **Povidone-iodine, chlorhexidine** | **Antiseptics** on skin | For patients, not equipment |
+| **Hydrogen peroxide / peracetic acid** | Surfaces, vaporised room decontamination | Good sporicidal activity |
+
+- **Spaulding classification** – **critical** items (enter sterile tissue – **sterilise**), **semi-critical** (touch mucous membranes – **high-level disinfection**), **non-critical** (intact skin – low-level disinfection).
+- **Key rules** – **clean first**, follow the correct **dilution and contact time**, do not top up partly used solutions, label with date made, protect yourself with **PPE**.
+
+## 4. Biosafety in microbiology
+- **Risk groups (WHO Laboratory Biosafety Manual, 4th edition, 2020)**:
+
+| Risk group | Risk | Examples |
+|---|---|---|
+| **1** | No or low individual and community risk | Non-pathogenic *E. coli* K12, *Bacillus subtilis* |
+| **2** | Moderate individual, low community risk; treatment available | *Salmonella*, *S. aureus*, hepatitis B, HIV, most routine pathogens |
+| **3** | High individual, low community risk | *Mycobacterium tuberculosis* (cultures), *Brucella*, SARS-CoV-2 cultures |
+| **4** | High individual and community risk; no treatment | Ebola, Marburg, Nipah (handled only in specialised labs) |
+
+- **Biosafety levels (BSL-1 to BSL-4)** – combinations of **practices**, **safety equipment (primary barriers)** and **facility design (secondary barriers)**; most district laboratories are **BSL-2**; TB **culture** work needs **BSL-3** (but **sputum smear microscopy** can be done safely in BSL-2 with good practice).
+- **Biological safety cabinets (BSC)**:
+  - **Class I** – protects the worker, not the sample.
+  - **Class II** (A2 is the commonest) – protects **worker, sample and environment**; HEPA-filtered laminar airflow; use for aerosol-generating work.
+  - **Class III** – fully enclosed glove box (BSL-4).
+  - Do not confuse with a **laminar flow (clean air) bench**, which blows air **at the worker** and gives **no personal protection**.
+- **Standard precautions in the laboratory** – treat **all specimens as infectious**:
+  - **Hand hygiene** – before and after work, after glove removal, before leaving the lab.
+  - **PPE** – **laboratory coat** (buttoned, long sleeves) used only in the lab, **gloves**, **eye protection/face shield** for splash risk, masks (**N95/FFP2** for TB aerosol work).
+  - **No eating, drinking, smoking, chewing, applying cosmetics or storing food** in the lab; no mouth pipetting – use **bulbs/pipettors**.
+  - Keep **long hair tied**, wear **closed footwear**, cover cuts with waterproof dressings.
+  - Work to **minimise aerosols** – open specimen containers inside a BSC where required, avoid vigorous shaking, allow centrifuges to stop on their own, use **sealed centrifuge buckets**, flame loops carefully (or use **disposable loops**/electric incinerators).
+  - **Disinfect work surfaces** before and after each session and immediately after spills.
+  - Keep **clean and dirty** areas separate; label all specimens and cultures.
+- **Sharps safety** – never **recap** needles; dispose immediately into a **puncture-proof container**; fill only to **three-quarters**.
+- **Spill management (blood/culture)** – alert others, wear PPE, cover with absorbent material, pour **1 % hypochlorite** from the edge inwards, leave the correct **contact time (about 10–30 minutes, per protocol)**, remove with forceps/scoop into biohazard waste, clean and re-disinfect, wash hands, **report and record** the incident.
+- **Exposure (needlestick/splash)** – wash with soap and water (**do not squeeze or use bleach on skin**), irrigate mucous membranes/eyes with water or saline, **report immediately**, attend for risk assessment, baseline tests and **post-exposure prophylaxis** (HIV PEP within hours; hepatitis B vaccine/immunoglobulin).
+- **Waste** – segregate as per **Bio-Medical Waste Management Rules**; **autoclave** cultures and plates before disposal; use **yellow** bags for laboratory waste/cultures as per rules; sharps in **white translucent** puncture-proof containers; liquid culture waste disinfected before discharge.
+- **Vaccination** – **hepatitis B** vaccination for all laboratory staff; tetanus; influenza as advised.
+
+> In India: laboratory biosafety and waste handling follow the **Bio-Medical Waste Management Rules 2016 (and amendments)** and CPCB guidelines; TB laboratories work to **NTEP (National TB Elimination Programme)** standards with **certification of smear microscopy centres**; the **National Accreditation Board for Testing and Calibration Laboratories (NABL)** accredits laboratories to **ISO 15189**.
+
+## 5. Specimen collection and transport
+- **Golden rules** – collect the **right specimen**, from the **right site**, in the **right container**, at the **right time** (ideally **before antibiotics**), in **adequate quantity**, with **correct labelling**, and transport **promptly** in a leak-proof, closed container.
+- **Labelling and request form** – patient name and ID, age/sex, specimen type and site, **date and time of collection**, clinical details and provisional diagnosis, **antibiotics already given**, requesting doctor, collector's name.
+- **Common specimens**:
+
+| Specimen | Collection points | Transport |
+|---|---|---|
+| **Blood culture** | **Before antibiotics**; disinfect skin with **70 % alcohol then 2 % chlorhexidine/povidone-iodine**, allow to dry; **2 sets from separate sites** where possible; adult **8–10 mL per bottle**, children by weight; disinfect bottle tops | **Immediately to the incubator at 35–37 °C**; **never refrigerate** |
+| **Urine** | **Midstream clean-catch**, first morning sample best; catheter sample from the **sampling port** (never the bag); suprapubic for infants if ordered | Within **2 hours**, or refrigerate at **4 °C up to 24 h**, or use **boric acid** container |
+| **Sputum (for TB and bacteria)** | **Early morning, deep cough**, not saliva; **2 samples** for TB (spot and morning per NTEP); in a **well-ventilated area or outdoors**, away from others | Cool, within 1–2 hours; TB samples may be kept cool for up to a few days |
+| **Stool** | Fresh, in a clean wide-mouth container; "rice-water" stool for cholera; **3 samples on alternate days** for parasites | Within **1 hour** for trophozoites (or use **PVA/formalin** preservative); refrigerate for culture |
+| **Throat swab** | Swab both tonsils and posterior pharynx, **avoid the tongue** and saliva | Transport medium (**Amies/Stuart**) if delay |
+| **Pus/wound swab** | Clean the surface first; sample the **deep part or edge** of the wound; **aspirated pus in a syringe** is better than a swab | Promptly; anaerobic transport if anaerobes suspected |
+| **CSF** | Collected by the doctor by **lumbar puncture** into 3 sterile tubes; **urgent** | **Immediately, at room temperature (35–37 °C)** – **never refrigerate** (meningococci and pneumococci die) |
+| **Genital swabs** | As per protocol; *N. gonorrhoeae* is very delicate | Immediate plating or special transport medium |
+
+- **Transport media** – **Stuart's/Amies** (general swabs), **Cary–Blair** (stool pathogens), **VTM/UTM** (viruses), **Kelly's/Thayer–Martin** for gonococci; **boric acid** for urine.
+- **Triple packaging** (for transport outside the laboratory) – **primary** leak-proof container, **secondary** watertight packaging with absorbent material, **outer rigid** packaging with the **biohazard label** and documentation; follow **Category A/B (UN3373)** rules for infectious substances.
+- **Rejection criteria** – unlabelled or mislabelled specimens, leaking containers, wrong container or preservative, insufficient quantity, excessive delay, saliva instead of sputum, dried swabs, duplicate requests within a short interval; **document and inform** the ward, and request a **repeat** – never guess.
+- **Cold chain** – keep specimens that need it (e.g. viral samples, some serology) at **2–8 °C**; **blood cultures and CSF must not be refrigerated**.
+
+## Summary
+- Microorganisms include bacteria (prokaryotes), fungi, parasites, viruses (obligate intracellular, 20–300 nm) and prions; bacteria are classified by shape, Gram reaction, oxygen requirement, spores, capsule, motility and acid-fastness, named by binomial nomenclature, and include normal flora that may cause opportunistic infection.
+- Bacterial structures (cell wall, capsule, pili, plasmids carrying resistance, endospores, mycolic acid) explain virulence, staining and treatment; bacteria divide by binary fission with doubling times from 20 minutes (*E. coli*) to 15–20 hours (TB), passing through lag, log, stationary and death phases, and are identified by colony morphology and haemolysis.
+- Sterilisation kills all organisms including spores (autoclave 121 °C/15 psi/15–20 min, hot air 160 °C/2 h, filtration, radiation, incineration, with physical, chemical and spore-strip monitoring) while disinfection (hypochlorite, 70 % alcohol, glutaraldehyde, phenolics, peroxides) spares spores; items are classified as critical, semi-critical or non-critical, and cleaning must come first.
+- Biosafety uses risk groups 1–4 and biosafety levels 1–4, class II cabinets for aerosol work (not laminar flow benches), standard precautions treating all specimens as infectious, aerosol minimisation, sharps rules, spill management with 1 % hypochlorite, immediate exposure reporting with PEP, BMW-compliant waste handling and hepatitis B vaccination.
+- Specimens must be the right type, site, container, time (before antibiotics) and volume, correctly labelled and promptly transported; blood cultures and CSF are never refrigerated, urine goes to the lab within 2 hours or is refrigerated or boric-acid preserved, sputum is a deep-cough morning sample, transport media and triple packaging are used for transfers, and specimens meeting rejection criteria are documented and repeated.
+
+## Check your understanding
+1. Name the five main groups of microorganisms with one example of each.
+2. How do Gram-positive and Gram-negative bacteria differ?
+3. Name four bacterial structures and their importance.
+4. Why do TB cultures take weeks?
+5. Define sterilisation, disinfection and antisepsis.
+6. Give the standard autoclave conditions and the three types of monitoring.
+7. What concentration of hypochlorite is used for a blood spill and what are its limitations?
+8. List the four WHO risk groups with examples.
+9. What is the difference between a class II biosafety cabinet and a laminar flow bench?
+10. List eight standard precautions in the laboratory.
+11. Describe how to manage a culture spill.
+12. What should you do after a needlestick injury?
+13. Which specimens must never be refrigerated?
+14. How is a midstream urine specimen handled if transport is delayed?
+15. List six specimen rejection criteria.
+
+## Answers
+1. Bacteria (*E. coli*), fungi (*Candida albicans*), parasites (*Plasmodium*), viruses (hepatitis B) and prions (Creutzfeldt–Jakob disease).
+2. Gram-positive bacteria have a thick peptidoglycan wall and stain purple; Gram-negative bacteria have a thin wall with an outer membrane containing endotoxin and stain pink.
+3. Cell wall (shape, penicillin target, Gram stain), capsule (anti-phagocytic), pili (adhesion and plasmid transfer), plasmids (antibiotic resistance), endospores (resistance), flagella (motility) – any four.
+4. *Mycobacterium tuberculosis* has a generation time of about 15–20 hours, so visible growth takes weeks.
+5. Sterilisation kills all organisms including spores; disinfection kills most pathogens on objects but not reliably spores; antisepsis reduces organisms on living tissue.
+6. 121 °C at 15 psi for 15–20 minutes (or 134 °C for 3–4 minutes); monitored physically (time, temperature, pressure), chemically (autoclave tape, Bowie–Dick) and biologically (*Geobacillus stearothermophilus* spore strips).
+7. 1 % (10,000 ppm); it is corrosive, inactivated by organic matter, must be made fresh daily and must never be mixed with acids or ammonia.
+8. Risk group 1 – no or low risk (*Bacillus subtilis*); 2 – moderate individual risk with treatment available (*Salmonella*, HIV); 3 – high individual risk (TB cultures, *Brucella*); 4 – high individual and community risk with no treatment (Ebola, Nipah).
+9. A class II cabinet has HEPA-filtered airflow that protects the worker, the sample and the environment; a laminar flow bench blows air towards the worker and gives no personal protection.
+10. Treat all specimens as infectious, hand hygiene, laboratory coat and gloves, eye protection for splashes, no eating or drinking, no mouth pipetting, minimise aerosols, disinfect surfaces before and after, separate clean and dirty areas, safe sharps disposal (any eight).
+11. Alert others, wear PPE, cover with absorbent material, pour 1 % hypochlorite from the edge inwards, leave the required contact time, remove with forceps or a scoop into biohazard waste, clean and re-disinfect, wash hands and report the incident.
+12. Wash with soap and water without squeezing or using bleach on the skin, report immediately, attend for risk assessment and baseline tests, and take post-exposure prophylaxis if indicated.
+13. Blood cultures and cerebrospinal fluid.
+14. Refrigerate at 4 °C for up to 24 hours or collect into a boric acid container.
+15. Unlabelled or mislabelled specimens, leaking containers, wrong container or preservative, insufficient quantity, excessive delay, saliva instead of sputum, dried swabs (any six).
+
+=== Unit 2 – Bacteriology: Study Notes
+## What you will learn in this unit
+- Gram staining
+- Ziehl–Neelsen and AFB staining for tuberculosis
+- Culture media – types and preparation
+- Inoculation and incubation
+- Identification – basic biochemical tests
+- Antimicrobial susceptibility testing – the Kirby–Bauer method
+
+> Why this matters to you: these are the daily tasks of a microbiology technician. A well-made smear and a correctly read plate can start the right antibiotic within hours; a poor one can delay treatment or send a patient home with the wrong drug.
+
+## 1. Gram staining
+- **Principle** – devised by **Hans Christian Gram (1884)**; differences in the **cell wall** determine whether the **crystal violet–iodine complex** is retained after decolourisation. **Gram-positive** organisms have thick **peptidoglycan** that retains the complex (**purple/violet**); **Gram-negative** organisms have thin peptidoglycan with a lipid-rich outer membrane that is dissolved by the decolouriser, so they take up the **counterstain (pink/red)**.
+- **Reagents** – **crystal violet** (primary stain), **Gram's iodine** (mordant), **acetone–alcohol or 95 % ethanol** (decolouriser), **safranin or dilute carbol fuchsin** (counterstain).
+- **Method (typical timings – follow your SOP)**:
+  1. Make a **thin smear**, air dry, **heat fix** (pass 3 times through a flame, or use methanol fixation for blood-containing smears).
+  2. **Crystal violet – 1 minute**; rinse gently with water.
+  3. **Gram's iodine – 1 minute**; rinse.
+  4. **Decolourise with acetone–alcohol – 5–10 seconds only**, until no more violet runs off; **rinse immediately** (this is the **critical step**).
+  5. **Safranin – 1 minute**; rinse, blot/air dry.
+  6. Examine under **oil immersion (100×)**.
+- **Reporting** – describe **Gram reaction**, **shape** and **arrangement**, plus **pus cells (neutrophils)** and **epithelial cells** (many squamous epithelial cells suggest a **poor-quality** sputum or contaminated specimen); e.g. "**Gram-positive cocci in clusters, plenty of pus cells**".
+- **Common errors**:
+
+| Error | Result |
+|---|---|
+| **Over-decolourisation** (most common) | Gram-positives appear **Gram-negative** |
+| Under-decolourisation | Gram-negatives appear Gram-positive |
+| Smear **too thick** | Uneven staining, retained stain |
+| Over-heating during fixation | Distorted cells |
+| Old or contaminated reagents | Poor staining, artefacts |
+
+- **Quality control** – stain a **known positive and negative control** (e.g. *S. aureus* and *E. coli*) with each new reagent batch or weekly.
+- **Gram-variable and non-staining organisms** – mycobacteria (need **acid-fast** stain), *Mycoplasma* (no cell wall), spirochaetes (**dark-field** or special stains), *Chlamydia*, *Legionella* (poorly staining).
+
+## 2. Ziehl–Neelsen and AFB staining for TB
+- **Acid-fastness** – mycobacteria have **mycolic acids** in the cell wall that retain **carbol fuchsin** even after treatment with **acid–alcohol**; they appear as **bright red/pink rods** against a **blue background**.
+- **Ziehl–Neelsen (hot) method**:
+  1. Make a smear from the **purulent part** of sputum, about **2 × 3 cm**, air dry, **heat fix**.
+  2. Flood with **strong carbol fuchsin**; **heat gently until steam rises**, keep hot for **5 minutes** (do not boil or dry); rinse.
+  3. **Decolourise with 20–25 % sulphuric acid** (or 3 % acid–alcohol) for **2–3 minutes** until only a faint pink remains; rinse.
+  4. **Counterstain with 0.1 % methylene blue (or malachite green) for 30–60 seconds**; rinse, air dry.
+  5. Examine with **oil immersion**, reading at least **100 fields** (about 5–10 minutes) before reporting negative.
+- **Kinyoun (cold) method** – no heating; stronger phenol concentration.
+- **Fluorescence microscopy (auramine O / auramine–rhodamine with LED)** – organisms fluoresce **yellow-green**; screened at **200–400×**, so it is **faster and more sensitive** – now **recommended by WHO** in place of ZN where available.
+- **Grading of sputum smears (WHO/NTEP, ZN at 1000×)**:
+
+| Finding | Report |
+|---|---|
+| No AFB in **100 fields** | **Negative** |
+| **1–9 AFB per 100 fields** | **Scanty** (record the exact number) |
+| **10–99 AFB per 100 fields** | **1+** |
+| **1–10 AFB per field** (check 50 fields) | **2+** |
+| **> 10 AFB per field** (check 20 fields) | **3+** |
+
+- **Modified ZN stains** – weaker acid (0.5–1 % H₂SO₄) for ***Nocardia***; **5 % sulphuric acid** for **oocysts of *Cryptosporidium*, *Cyclospora*, *Isospora*** in stool.
+- **Safety** – prepare sputum smears in a **well-ventilated area or a BSC**, avoid aerosols, use **disposable loops/sticks**, discard sticks into disinfectant, never pipette sputum by mouth; heat fixation **does not kill** all bacilli – handle slides as infectious.
+- **Quality assurance (NTEP)** – daily **positive and negative controls** with new batches, **blinded rechecking** of slides by a referral laboratory, **external quality assessment**, recording in the **laboratory register**, and panel testing.
+
+## 3. Culture media – types and preparation
+- **Purpose** – to grow, isolate, identify and test organisms.
+- **Classification by consistency** – **liquid (broth)**, **semi-solid** (0.5 % agar – motility), **solid** (1.5–2 % agar – plates and slopes). **Agar** is from seaweed, melts at about **95 °C**, sets at about **42 °C**, and is not digested by most bacteria.
+- **Classification by purpose**:
+
+| Type | Purpose | Examples |
+|---|---|---|
+| **Basal (simple)** | General growth | Nutrient agar/broth, peptone water |
+| **Enriched** | Add blood/serum for fastidious organisms | **Blood agar**, **chocolate agar** (heated blood – for *Haemophilus*, *Neisseria*), Loeffler's serum slope |
+| **Selective** | Inhibit unwanted organisms | **MacConkey agar** (bile salts – Gram-negatives), **TCBS** (*Vibrio*), **Thayer–Martin** (gonococci), **LJ medium** (TB), Mannitol salt agar |
+| **Differential/indicator** | Distinguish organisms by appearance | **MacConkey** (lactose fermenters pink), **CLED**, **XLD**, blood agar (haemolysis) |
+| **Enrichment (liquid)** | Increase the number of pathogens before plating | **Selenite F**, alkaline peptone water, tetrathionate broth |
+| **Transport** | Keep organisms alive without multiplication | Stuart's, Amies, **Cary–Blair** |
+| **Anaerobic** | Grow anaerobes | **Robertson's cooked meat**, thioglycollate broth |
+| **Special** | TB, fungi | **Löwenstein–Jensen**, Middlebrook, **Sabouraud dextrose agar** |
+
+- **Preparation steps**:
+  1. **Weigh** the dehydrated powder accurately as per the label for the required volume.
+  2. **Dissolve** in **distilled/deionised water**, soak, then heat with stirring to dissolve agar completely (avoid burning).
+  3. Check and adjust **pH** (usually **7.2–7.4**).
+  4. **Sterilise** – **autoclave at 121 °C for 15 minutes** (some media are boiled only, e.g. selenite; some are heat-sensitive).
+  5. **Cool to 45–50 °C** in a water bath before adding **heat-labile additives** (**sterile defibrinated blood 5–10 %**, serum, antibiotics, enrichments) – adding them too hot destroys them.
+  6. **Pour plates** aseptically near a flame or in a BSC – about **20–25 mL per 90 mm plate**; allow to set, dry lids slightly ajar in an incubator/drying cabinet.
+  7. **Label** with medium name, date of preparation and batch number; store **plates inverted at 2–8 °C** in sealed bags (usually usable **2–4 weeks**; check the SOP).
+  8. **Quality control** – **sterility check** (incubate 2–5 % of the batch at 35–37 °C for 24–48 h – no growth) and **performance check** with **control strains** (e.g. *S. aureus* ATCC 25923, *E. coli* ATCC 25922, *P. aeruginosa* ATCC 27853) for growth, selectivity and expected reactions.
+- **Signs media should be discarded** – contamination, **dehydration/cracks**, colour change (pH), haemolysis in blood agar, excess condensation, expiry.
+
+## 4. Inoculation and incubation
+- **Aseptic technique** – work near a flame or in a BSC, flame the loop until **red hot** and cool it before touching the specimen (or use **sterile disposable loops**), keep plates/tubes open as briefly as possible, label before inoculating.
+- **Streaking for single colonies (four-quadrant/streak-plate method)** – inoculate the first quadrant heavily, **flame/cool or change the loop**, drag a few streaks from quadrant 1 into quadrant 2, repeat into quadrants 3 and 4 – producing **isolated colonies** in the last quadrant for pure subculture.
+- **Semi-quantitative urine culture** – use a **calibrated loop** (**1 µL or 10 µL**) to spread a measured drop; **colony count × loop factor** gives **CFU/mL** (e.g. 80 colonies with a 1 µL loop = 80 × 1000 = **80,000 CFU/mL**).
+- **Lawn (carpet) culture** – even spreading of a standardised suspension with a sterile swab in **three directions** plus the rim – used for **susceptibility testing**.
+- **Stab culture** – straight wire into semi-solid medium for **motility** (e.g. MIU), or butt/slant inoculation for **TSI/KIA**.
+- **Incubation**:
+  - **Temperature** – usually **35–37 °C**; fungi at **25–30 °C**; *Campylobacter* at **42 °C**.
+  - **Time** – read at **18–24 hours**, hold **48 hours** before reporting no growth for most cultures; blood cultures **5–7 days**; TB on LJ up to **6–8 weeks**.
+  - **Atmosphere** – aerobic; **5–10 % CO₂** (candle jar or CO₂ incubator) for pneumococci, gonococci and *Haemophilus*; **anaerobic jar** (gas pack with an indicator) for anaerobes; microaerophilic for *Campylobacter*.
+  - Plates are incubated **inverted** (to stop condensation dropping onto the agar) and **lids labelled**.
+- **Reading plates** – record **growth or no growth**, number and type of colonies, **colony morphology** (size, shape, edge, elevation, surface, pigment, odour where relevant), **haemolysis**, and **lactose fermentation** on MacConkey; decide whether growth is a **pathogen, contaminant or normal flora** (with the doctor/microbiologist).
+
+## 5. Identification – basic biochemical tests
+- Identification uses **colony appearance + Gram stain + simple tests**, then biochemical panels or automated systems (e.g. VITEK) and, increasingly, **MALDI-TOF mass spectrometry** in larger laboratories.
+- **Key rapid tests**:
+
+| Test | Principle | Positive result | Use |
+|---|---|---|---|
+| **Catalase** | Catalase splits H₂O₂ | **Bubbles** with 3 % H₂O₂ | Separates **staphylococci (positive)** from **streptococci (negative)** |
+| **Coagulase** | Clots plasma | Slide – clumping; tube – clot | ***S. aureus* (positive)** vs coagulase-negative staphylococci |
+| **Oxidase** | Cytochrome oxidase | **Purple colour** in 10–30 s | *Pseudomonas*, *Vibrio*, *Neisseria* (positive); **Enterobacterales negative** |
+| **Indole** | Tryptophan → indole | **Red ring** with Kovác's reagent | ***E. coli* positive**, *Klebsiella* negative |
+| **Urease** | Urea → ammonia (pH rise) | **Pink** medium | *Proteus* (rapid), *Klebsiella*, *Helicobacter* |
+| **Citrate (Simmons)** | Uses citrate as sole carbon source | **Blue** medium | *Klebsiella* positive, *E. coli* negative |
+| **TSI/KIA** | Sugar fermentation, gas, H₂S | Yellow butt/slant, bubbles, **black** (H₂S) | Differentiates Enterobacterales (*Salmonella* – alkaline slant, acid butt, H₂S) |
+| **Motility (MIU/hanging drop)** | Movement | Spreading growth / darting motility | *Proteus*, *Vibrio* |
+| **Optochin / bile solubility** | Sensitivity | Zone around disc; colony dissolves | ***S. pneumoniae*** vs viridans streptococci |
+| **Bacitracin / PYR** | Sensitivity/enzyme | Zone / colour | **Group A *S. pyogenes*** |
+| **DNase, mannitol fermentation** | Enzymes/sugar | Clearing / yellow | *S. aureus* |
+
+- **Useful mnemonic for Enterobacterales** – **IMViC** (**I**ndole, **M**ethyl red, **V**oges–Proskauer, **C**itrate): *E. coli* = **+ + − −**; *Klebsiella* = **− − + +**.
+- **Quality control** – run **known control strains** with each new reagent lot and record results; check reagent expiry (e.g. **hydrogen peroxide** and **oxidase** reagent deteriorate quickly).
+
+## 6. Antimicrobial susceptibility testing – Kirby–Bauer
+- **Purpose** – to guide **targeted therapy**, detect **resistance** and support **antimicrobial stewardship** and surveillance.
+- **Kirby–Bauer disc diffusion method** (standardised by **CLSI**; **EUCAST** is the European equivalent):
+  1. **Pure culture** – pick **3–5 well-isolated colonies** from an 18–24 h plate.
+  2. **Standardise the inoculum** to **0.5 McFarland** (about **1–2 × 10⁸ CFU/mL**) – compare against the standard against a white card with black lines, or use a densitometer.
+  3. Inoculate within **15 minutes**: dip a sterile swab, press out excess, and **streak the whole surface in three directions**, plus the rim – giving a **confluent lawn**.
+  4. Use **Mueller–Hinton agar**, depth **4 mm**, pH 7.2–7.4 (**MHA + 5 % sheep blood** for streptococci; **MH-F** for fastidious organisms).
+  5. Apply **discs** within **15 minutes** with sterile forceps or a dispenser, pressing gently; **no more than about 12 discs on a 150 mm plate (5–6 on a 90 mm plate)**, at least **24 mm apart** (centre to centre).
+  6. Invert and incubate at **35 ± 2 °C in air for 16–18 hours** (special conditions for some organisms, e.g. 24 h for staphylococci with cefoxitin/oxacillin and enterococci with vancomycin).
+  7. **Measure the zone of inhibition** in **millimetres** (including the disc) using a ruler or calipers on the **back of the plate** against a dark background (reflected light for blood plates), and interpret with **current CLSI/EUCAST tables** as **S (susceptible)**, **I (intermediate / susceptible-increased exposure)** or **R (resistant)**.
+- **Common errors** – wrong inoculum density (too heavy → **false resistance**, too light → **false susceptibility**), wrong agar depth (too thick → smaller zones), discs too close or applied late, failure to streak evenly, reading at the wrong time, using expired discs or poorly stored discs (keep **at 2–8 °C or frozen, desiccated**, and allow to reach room temperature before opening).
+- **Quality control** – weekly (or daily, until consistent) testing of **reference strains** – *S. aureus* **ATCC 25923**, *E. coli* **ATCC 25922**, *P. aeruginosa* **ATCC 27853**, *E. coli* **ATCC 35218** (for β-lactamase inhibitor combinations) – zone sizes must fall within published ranges; record in a QC log and investigate out-of-range results.
+- **Other methods** – **broth microdilution** and **E-test (gradient strip)** give the **MIC (minimum inhibitory concentration)**; automated systems; **molecular tests** detect resistance genes (e.g. *mecA*, *bla*<sub>NDM</sub>, rifampicin resistance by CBNAAT).
+- **Important resistance to recognise and report** – **MRSA** (detected with **cefoxitin disc**), **ESBL** producers, **carbapenem-resistant Enterobacterales (CRE)**, **vancomycin-resistant enterococci (VRE)**, **MDR/XDR tuberculosis**; apply **infection-control** precautions and inform the clinician and infection-control team promptly.
+- **Antimicrobial stewardship** – report only **appropriate (cascade) antibiotics**, use **selective reporting** per protocol, contribute isolates and data to **antibiograms** and national surveillance.
+
+> In India: antimicrobial resistance is tracked by the **ICMR AMR Surveillance Network** and addressed by the **National Action Plan on AMR**; the **National Centre for Disease Control** runs AMR surveillance, and schedule **H1** restricts sale of certain antibiotics. For tuberculosis, susceptibility testing and rapid molecular tests are provided free through **NTEP** laboratories.
+
+## Summary
+- Gram staining uses crystal violet, iodine, acetone–alcohol and safranin to separate purple Gram-positive from pink Gram-negative organisms; decolourisation is the critical step, over-decolourisation the commonest error, and reports describe reaction, shape, arrangement and cell content with known controls for quality.
+- Acid-fast staining (Ziehl–Neelsen with hot carbol fuchsin, 20–25 % sulphuric acid and methylene blue; Kinyoun cold method; auramine fluorescence preferred by WHO) shows red bacilli graded negative, scanty, 1+, 2+ or 3+ under NTEP rules, with modified stains for *Nocardia* and coccidian oocysts and strict aerosol safety and quality assurance.
+- Media are liquid, semi-solid or solid and basal, enriched, selective, differential, enrichment, transport, anaerobic or special; preparation requires accurate weighing, dissolving, pH 7.2–7.4, autoclaving at 121 °C, cooling to 45–50 °C before adding blood or antibiotics, aseptic pouring, labelling, refrigerated inverted storage and sterility and performance checks.
+- Inoculation uses aseptic technique, four-quadrant streaking for single colonies, calibrated loops for urine counts, lawn culture for susceptibility testing and stabs for motility; incubation is usually 35–37 °C for 18–48 hours, with CO₂, anaerobic or microaerophilic atmospheres as needed, plates inverted, and growth judged as pathogen, contaminant or flora.
+- Identification combines colony appearance and Gram stain with catalase, coagulase, oxidase, indole, urease, citrate, TSI, motility, optochin, bacitracin and DNase tests, summarised by IMViC patterns, with control strains for quality.
+- Kirby–Bauer testing uses a 0.5 McFarland inoculum lawn on 4 mm Mueller–Hinton agar with correctly spaced discs incubated at 35 °C for 16–18 hours, zones measured in millimetres and interpreted by current CLSI or EUCAST tables as S, I or R, with reference-strain quality control, MIC methods as alternatives, and prompt reporting of MRSA, ESBL, CRE, VRE and drug-resistant TB within stewardship rules.
+
+## Check your understanding
+1. Explain the principle of the Gram stain.
+2. Which step of the Gram stain is most critical and what happens if it is overdone?
+3. What do many squamous epithelial cells in a sputum Gram stain indicate?
+4. Describe the Ziehl–Neelsen method.
+5. Give the WHO/NTEP grading for 1–10 AFB per field.
+6. Why is fluorescence microscopy preferred for TB screening?
+7. Give one example each of enriched, selective, differential and transport media.
+8. At what temperature is blood added to molten agar and why?
+9. How do you check the quality of a new batch of media?
+10. Calculate the CFU/mL if 120 colonies grow from a 1 µL calibrated loop.
+11. Describe the four-quadrant streaking method.
+12. Which tests distinguish staphylococci from streptococci, and *S. aureus* from other staphylococci?
+13. Give the IMViC pattern of *E. coli* and *Klebsiella*.
+14. List the key steps of the Kirby–Bauer method.
+15. What happens if the inoculum is too heavy in disc diffusion testing?
+
+## Answers
+1. Differences in cell wall structure determine retention of the crystal violet–iodine complex after decolourisation; thick peptidoglycan retains it (purple, Gram-positive) while thin-walled organisms lose it and take the counterstain (pink, Gram-negative).
+2. Decolourisation; over-decolourisation makes Gram-positive organisms appear Gram-negative.
+3. A poor-quality specimen – saliva or contamination rather than lower respiratory secretions.
+4. Heat-fix a smear, flood with strong carbol fuchsin and heat until steaming for 5 minutes, rinse, decolourise with 20–25 % sulphuric acid for 2–3 minutes, rinse, counterstain with methylene blue for 30–60 seconds, dry and examine under oil immersion.
+5. 2+ (checking 50 fields).
+6. Slides are screened at lower magnification (200–400×), making reading faster and more sensitive.
+7. Enriched – blood or chocolate agar; selective – MacConkey or TCBS; differential – MacConkey (lactose) or blood agar (haemolysis); transport – Stuart's, Amies or Cary–Blair.
+8. At 45–50 °C, because hotter agar destroys the blood and lyses red cells.
+9. Incubate a sample of the batch for sterility (no growth) and test with known control strains for expected growth, selectivity and reactions.
+10. 120 × 1000 = 120,000 CFU/mL.
+11. Inoculate the first quadrant heavily, flame or change the loop, drag a few streaks into the second quadrant, repeat into the third and fourth, giving isolated colonies.
+12. Catalase separates staphylococci (positive) from streptococci (negative); coagulase identifies *S. aureus*.
+13. *E. coli* + + − −; *Klebsiella* − − + +.
+14. Pick 3–5 colonies, adjust to 0.5 McFarland, swab a confluent lawn in three directions on 4 mm Mueller–Hinton agar, apply discs within 15 minutes at least 24 mm apart, incubate at 35 ± 2 °C for 16–18 hours, measure zones in millimetres and interpret with CLSI/EUCAST tables.
+15. Zones become smaller, giving falsely resistant results.
+
+=== Unit 3 – Parasitology & Mycology: Study Notes
+## What you will learn in this unit
+- Stool examination – saline and iodine mounts
+- Concentration techniques
+- Intestinal parasites
+- Blood parasites – malaria and microfilaria
+- KOH mount for fungi
+
+> Why this matters to you: in many districts, a microscope and a trained eye are still the fastest way to diagnose malaria, worm infections and fungal disease. What you see on the slide decides whether a feverish child gets antimalarials today or goes home untreated.
+
+## 1. Stool examination – saline and iodine mounts
+- **Purpose** – to detect **ova, cysts, trophozoites, larvae** and adult worms, plus red cells, pus cells, fat and undigested food.
+- **Specimen** – fresh stool in a **clean, dry, wide-mouthed container**, free of urine, water and disinfectant; examine **trophozoites within 30 minutes** (motility) and other forms within 1–2 hours, or preserve (**10 % formalin** for ova and cysts, **PVA** for permanent stains); collect **three samples on alternate days** because parasites are shed **intermittently**.
+- **Macroscopic examination** – **colour**, **consistency** (formed, semi-formed, loose, watery, "**rice-water**" in cholera), **blood** and **mucus** (dysentery), **adult worms** or **proglottids** visible.
+- **Direct wet mount method**:
+  1. Place a drop of **normal saline (0.85 %)** on the left of a clean slide and a drop of **Lugol's iodine** on the right.
+  2. With an applicator stick, mix a small portion of stool (**about 2 mg – match-head size**, sampling mucus/blood-stained parts) into each drop.
+  3. Cover with a **22 × 22 mm coverslip**, avoiding air bubbles and overflow; the preparation should be thin enough to **read newsprint through it**.
+  4. Examine **systematically** – low power (**10×**) first for the whole coverslip, then **40×** for identification; **reduce the condenser/light** to see transparent cysts.
+- **Saline vs iodine**:
+
+| Mount | Shows | Note |
+|---|---|---|
+| **Saline** | **Motile trophozoites**, larvae, ova, cells | Preserves motility – diagnostic for amoebic trophozoites with **ingested RBCs** |
+| **Iodine** | **Nuclei and glycogen** of cysts – aids identification | **Kills** organisms – no motility |
+
+- **Reporting** – name the parasite and stage (e.g. "**cysts of *Entamoeba histolytica/dispar* seen**", "**ova of *Ascaris lumbricoides* seen**"), plus pus cells, RBCs, fat globules, yeast; give a quantity (few/moderate/many) as per SOP.
+- **Safety** – stool contains infectious organisms (including hepatitis A and enteric pathogens); wear **gloves**, avoid aerosols, disinfect the bench and discard material into **1 % hypochlorite** or autoclave.
+
+## 2. Concentration techniques
+- **Why** – light infections may be missed in a direct smear; concentration increases the chance of finding **ova and cysts** (but destroys motility).
+
+| Technique | Principle | Method in brief | Notes |
+|---|---|---|---|
+| **Formol-ether (formalin–ethyl acetate) sedimentation** | Parasites **sediment**; fat and debris move into the ether layer | Emulsify stool in **10 % formalin**, strain, add **ethyl acetate/ether**, centrifuge **~2000 rpm for 1–2 minutes**, discard the top three layers, examine the **deposit** in saline and iodine | **Most widely used**; recovers ova, cysts and **larvae**; formalin preserves and makes handling safer |
+| **Zinc sulphate / saturated salt flotation** | Parasites **float** on a dense solution (**specific gravity 1.18–1.20**) | Mix stool with the solution, let stand or centrifuge, remove the **surface film** with a loop or coverslip | Good for **light cysts and ova**; **operculated and heavy ova (*Schistosoma*, *Taenia*, unfertilised *Ascaris*)** may not float |
+| **Kato–Katz thick smear** | Quantifies eggs | Measured stool (**41.7 mg template**) on a slide under cellophane soaked in glycerol–malachite green; clears in 30–60 minutes; count eggs → **eggs per gram (count × 24)** | The WHO standard for **soil-transmitted helminth and schistosomiasis surveys** and treatment monitoring; hookworm eggs clear and disappear quickly – read within 30–60 minutes |
+| **Baermann / agar plate culture** | Larvae **migrate** out | Warm water funnel or culture plate | For ***Strongyloides*** larvae |
+| **Modified ZN / safranin stain** | Acid-fast oocysts | Smear stained with carbol fuchsin and weak acid | ***Cryptosporidium*, *Cyclospora*, *Cystoisospora*** (pink oocysts) |
+| **Scotch tape / anal swab** | Eggs laid on perianal skin | Clear tape pressed on the perianal skin **early morning before washing**, stuck to a slide | ***Enterobius vermicularis*** (pinworm) eggs |
+
+## 3. Intestinal parasites
+- **Protozoa**:
+
+| Parasite | Disease | Diagnostic forms | Key features |
+|---|---|---|---|
+| ***Entamoeba histolytica*** | **Amoebic dysentery**, liver abscess | **Trophozoite** (10–60 µm, progressive movement, **ingested RBCs**), **cyst** with up to **4 nuclei** | Only *E. histolytica* (not *E. dispar*) is pathogenic – antigen/PCR needed to differentiate; RBC-ingesting trophozoites suggest invasive disease |
+| ***Giardia lamblia*** | Giardiasis – fatty, foul diarrhoea, malabsorption | **Trophozoite** – pear-shaped, **"falling-leaf" motility**, two nuclei ("face-like"); **oval cyst** with up to 4 nuclei | Commonest protozoal cause of diarrhoea in children; duodenal aspirate/string test if stool negative |
+| ***Cryptosporidium*** species | Watery diarrhoea (severe in HIV) | **Oocysts 4–6 µm**, acid-fast pink on modified ZN | Not seen on routine saline mounts; needs special stain or antigen test |
+| ***Blastocystis hominis*** | Uncertain | Vacuolated forms | Reported when numerous |
+
+- **Helminths (worms)**:
+
+| Worm | Transmission | Eggs/forms seen | Clinical notes |
+|---|---|---|---|
+| ***Ascaris lumbricoides*** (roundworm) | Faecal–oral (soil) | **Fertilised egg** – round, bile-stained, thick albuminous mantle; unfertilised – elongated | Can cause **intestinal obstruction**, biliary ascariasis; adult worms may be passed |
+| **Hookworm** (*Ancylostoma duodenale*, *Necator americanus*) | **Larvae penetrate skin** (bare feet) | **Oval thin-shelled egg** with segmented ovum | Major cause of **iron-deficiency anaemia**; eggs hatch if stool is old (then rhabditiform larvae) |
+| ***Trichuris trichiura*** (whipworm) | Faecal–oral | **Barrel-shaped** egg with **bipolar plugs** | Heavy loads – dysentery, **rectal prolapse** in children |
+| ***Enterobius vermicularis*** (pinworm) | Faecal–oral, direct | **Asymmetric, flattened egg** on tape test | **Perianal itching** at night; treat the whole family |
+| ***Strongyloides stercoralis*** | Skin penetration | **Rhabditiform larvae** in fresh stool | **Autoinfection**; **hyperinfection** in immunosuppression/steroids – potentially fatal |
+| ***Taenia solium / saginata*** (tapeworms) | Undercooked **pork/beef** | Eggs identical (radially striated, with hooklets); **proglottids** differentiate | *T. solium* eggs cause **cysticercosis/neurocysticercosis** – a major cause of epilepsy in India |
+| ***Hymenolepis nana*** | Faecal–oral | Egg with **polar filaments** | Commonest tapeworm in children |
+| ***Schistosoma* species** | Water contact (cercariae) | Eggs with **terminal (haematobium, in urine) or lateral (mansoni) spine** | Not endemic in most of India; urine filtration for *S. haematobium* |
+| ***Fasciolopsis*, *Clonorchis*** (flukes) | Aquatic plants/fish | Operculated eggs | Regional |
+
+- **Soil-transmitted helminths (STH)** – *Ascaris*, hookworm and *Trichuris* – infect over **1.5 billion people** worldwide; WHO recommends **preventive chemotherapy** (albendazole/mebendazole) for at-risk groups, plus **water, sanitation and hygiene (WASH)** and footwear.
+
+> In India: the **National Deworming Day (NDD)** gives **albendazole** to children and adolescents **1–19 years** twice a year (February and August) through schools and anganwadis. Diagnosis in the field relies on **Kato–Katz** surveys. **Neurocysticercosis** from *Taenia solium* is a leading cause of adult-onset seizures, and stool examination of food handlers is part of control.
+
+## 4. Blood parasites – malaria and microfilaria
+- **Malaria** – caused by ***Plasmodium falciparum*, *P. vivax*, *P. ovale*, *P. malariae*, *P. knowlesi***, transmitted by the female ***Anopheles*** mosquito; India's cases are mainly ***P. falciparum*** and ***P. vivax***.
+- **Microscopy – the reference standard**:
+  - **Thick film** – a **drop spread to about 1 cm**, **not fixed** (red cells are lysed with water during staining), concentrates parasites (**20–40× more sensitive**) – used for **detection** and **parasite counting**.
+  - **Thin film** – a **feathered smear**, **fixed with methanol**, used for **species identification** and red-cell changes.
+  - **Stain** – **Giemsa** (pH **7.2 buffer**) – **3 % for 30–45 minutes** (or 10 % for 10–15 minutes); **Leishman** or **field stain** are alternatives.
+  - **Reading** – oil immersion; examine **at least 100 thick-film fields** before calling negative; report species and stage, and **parasite density** (parasites per 200–500 WBC, converted using an assumed **8000 WBC/µL**, or % parasitaemia on the thin film).
+  - **Collection timing** – ideally at or just before the **fever spike**, but **do not delay** treatment to wait for a spike; repeat smears every 6–12 hours if negative and malaria is suspected.
+- **Species features (classic)**:
+
+| Feature | *P. falciparum* | *P. vivax* |
+|---|---|---|
+| Infected RBC | **Normal size**, may have **Maurer's clefts** | **Enlarged**, **Schüffner's dots** |
+| Rings | **Small, delicate, multiple per cell**, **appliqué/accolé** forms at the cell margin, double chromatin dots | Larger, single, amoeboid |
+| Later stages in peripheral blood | **Usually absent** (sequestered) | **All stages present** |
+| Gametocyte | **Banana/crescent-shaped** | Round |
+| Severity | **Severe malaria, cerebral malaria** | Relapses from **hypnozoites** (needs primaquine) |
+
+- **Rapid diagnostic tests (RDTs)** – immunochromatographic tests detecting **HRP2** (*P. falciparum*-specific) and/or **pLDH/aldolase** (pan-species); results in **15–20 minutes**; useful where microscopy is unavailable. Limitations – **HRP2 persists for 2–4 weeks** after treatment (false positives), **HRP2 gene deletions** cause false negatives, and the **prozone effect** at very high parasitaemia; always follow the kit's exact drop and buffer volumes and reading time.
+- **Severe malaria warning features** – impaired consciousness, convulsions, severe anaemia, jaundice, respiratory distress, hypoglycaemia, shock, bleeding, **hyperparasitaemia** – report **urgently by phone** to the clinician.
+- **Lymphatic filariasis** – caused by ***Wuchereria bancrofti*** (over 95 % of Indian cases) and ***Brugia malayi***, transmitted by ***Culex*** (and *Mansonia* for *Brugia*); causes **lymphoedema/elephantiasis** and **hydrocele**.
+  - **Microfilariae** are found in blood at **night (nocturnal periodicity)** – collect between **20:00/22:00 and 04:00** (peak about midnight).
+  - **Methods** – **thick smear** (Giemsa), **DEC provocation test** (daytime sample after diethylcarbamazine), **membrane filtration** or **capillary/Knott's concentration**; also **ICT card test for circulating filarial antigen** (any time of day).
+  - **Identification** – *W. bancrofti* – **sheathed**, graceful curves, nuclei **not** extending to the tail tip; *B. malayi* – sheathed with **two terminal nuclei** separated from the rest.
+- **Other blood parasites** – ***Leishmania donovani*** (kala-azar – **LD bodies** in bone marrow/splenic aspirate, rK39 rapid test), **trypanosomes** (not endemic in India), ***Babesia***.
+
+## 5. KOH mount for fungi
+- **Purpose** – to demonstrate **fungal elements** (hyphae, spores, yeasts) in skin scrapings, nails, hair, sputum and other specimens; **KOH digests keratin and host cells**, leaving fungi visible.
+- **Specimen collection**:
+  - **Skin** – clean the area with **70 % alcohol**, let dry, scrape the **active advancing edge** of the lesion with a blunt scalpel onto a clean slide or dark paper.
+  - **Nail** – clip and scrape **subungual debris** from under and deep within the nail.
+  - **Hair** – pluck **affected hairs with roots** (forceps), not cut.
+  - The patient should ideally **not have applied antifungals** for 1–2 weeks.
+- **Method**:
+  1. Place the specimen on a slide with **1–2 drops of 10 % KOH** (**20–40 %** for nails; add **DMSO** or warm gently to speed clearing).
+  2. Apply a coverslip, press gently, avoid bubbles.
+  3. **Wait** – skin **10–20 minutes**, nails up to **1–24 hours** in a moist chamber (or warm gently without boiling).
+  4. Examine with the **condenser lowered/reduced light** at **10×** then **40×**.
+- **Findings**:
+
+| Finding | Suggests |
+|---|---|
+| **Branching septate hyphae with arthrospores** | **Dermatophytes** (tinea) |
+| **"Spaghetti and meatballs"** – short hyphae with clusters of spores | ***Malassezia* (pityriasis versicolor)** |
+| **Budding yeasts with pseudohyphae** | ***Candida*** |
+| **Broad aseptate ribbon-like hyphae** | **Mucorales (mucormycosis)** – urgent |
+| **Septate hyphae branching at 45°** | ***Aspergillus*** |
+| **Thick-walled round cells with broad-based buds / capsules** | Dimorphic fungi / *Cryptococcus* (**India ink** for CSF) |
+
+- **Pitfalls** – **artefacts** (cotton or clothing fibres – thicker, non-branching; air bubbles with thick dark outlines; cholesterol crystals; "mosaic fungus" from cell wall material) – a negative KOH does **not exclude** fungal infection; **culture on Sabouraud dextrose agar** (with cycloheximide/chloramphenicol) at **25–30 °C for up to 4 weeks** confirms the species.
+- **Other stains** – **lactophenol cotton blue** for culture mounts, **calcofluor white** (fluorescence), **India ink** for *Cryptococcus* in CSF, **Gram** for *Candida*, **PAS/GMS** on tissue.
+- **Safety** – **KOH is caustic** – avoid skin and eye contact, wear gloves and eye protection, and handle mould cultures (especially *Aspergillus* and dimorphic fungi) **in a biosafety cabinet** – never open suspicious mould plates on the open bench.
+
+> In India: **tinea (dermatophytosis)** has become extremely common and increasingly **treatment-recalcitrant**, often linked to over-the-counter **steroid–antifungal combination creams**; accurate KOH microscopy and culture matter for diagnosis. **Mucormycosis** rose sharply during the COVID-19 pandemic in people with diabetes and steroid use, where an urgent KOH showing **broad aseptate hyphae** can be life-saving.
+
+## Summary
+- Stool examination uses fresh specimens (three on alternate days), macroscopic description and direct saline and iodine wet mounts read systematically at 10× and 40× with reduced light; saline shows motile trophozoites and iodine reveals cyst nuclei, with careful reporting and hypochlorite disinfection.
+- Concentration methods improve sensitivity – formol-ether sedimentation (the most widely used), zinc sulphate or salt flotation, quantitative Kato–Katz (eggs per gram = count × 24) for WHO surveys, Baermann for *Strongyloides*, modified ZN for coccidian oocysts and tape tests for pinworm.
+- Intestinal parasites include *Entamoeba histolytica* (RBC-ingesting trophozoites, four-nucleated cysts), *Giardia* (falling-leaf motility), *Cryptosporidium* (acid-fast oocysts), and helminths – *Ascaris*, hookworm (anaemia), *Trichuris* (barrel eggs), *Enterobius* (tape test), *Strongyloides* (larvae, hyperinfection), taeniae (*T. solium* causing neurocysticercosis) and *Hymenolepis* – addressed in India by National Deworming Day and WASH.
+- Malaria is diagnosed by thick films for detection and counting and thin films for species, stained with Giemsa at pH 7.2 and read over at least 100 fields, with *P. falciparum* showing small multiple rings, appliqué forms and banana gametocytes versus enlarged Schüffner-dotted cells and all stages in *P. vivax*; RDTs detect HRP2 and pLDH but have persistence, deletion and prozone pitfalls, and severe malaria must be reported urgently; microfilariae need night collection, concentration or antigen tests.
+- KOH mounts (10 % for skin, 20–40 % for nails) clear keratin to reveal septate hyphae with arthrospores in dermatophytosis, spaghetti-and-meatballs *Malassezia*, budding yeasts with pseudohyphae in candidiasis, broad aseptate hyphae in mucormycosis and 45° branching in aspergillosis, with artefacts as pitfalls, Sabouraud culture for confirmation and strict safety for caustic KOH and mould cultures.
+
+## Check your understanding
+1. How should a stool specimen be collected and how soon must it be examined?
+2. What does a saline mount show that an iodine mount does not?
+3. Describe the formol-ether concentration technique.
+4. What is the Kato–Katz technique used for and how are eggs per gram calculated?
+5. Which technique is used for pinworm and when is it collected?
+6. How do you distinguish *Entamoeba histolytica* trophozoites that indicate invasive disease?
+7. Describe the motility and appearance of *Giardia lamblia*.
+8. Which worm causes iron-deficiency anaemia and how is it acquired?
+9. Why is *Taenia solium* especially important in India?
+10. Compare thick and thin blood films for malaria.
+11. List four features distinguishing *P. falciparum* from *P. vivax*.
+12. Give three limitations of malaria rapid diagnostic tests.
+13. When should blood be collected for microfilariae and why?
+14. Describe how to perform a KOH mount on skin scrapings.
+15. What KOH findings suggest mucormycosis and why is it urgent?
+
+## Answers
+1. In a clean, dry, wide-mouthed container free of urine and water; trophozoites within 30 minutes and other forms within 1–2 hours, or preserved in formalin or PVA, with three samples on alternate days.
+2. Motility of trophozoites and larvae – iodine kills the organisms but shows nuclei and glycogen.
+3. Emulsify stool in 10 % formalin, strain, add ethyl acetate or ether, centrifuge at about 2000 rpm for 1–2 minutes, discard the top three layers and examine the deposit in saline and iodine.
+4. Quantifying helminth eggs for soil-transmitted helminth and schistosomiasis surveys; eggs per gram = egg count × 24 with the 41.7 mg template.
+5. The Scotch tape or anal swab test, collected early in the morning before washing or passing stool.
+6. Trophozoites showing progressive movement with **ingested red blood cells**.
+7. Pear-shaped trophozoites with two nuclei giving a face-like appearance and characteristic falling-leaf motility; oval cysts with up to four nuclei.
+8. Hookworm, acquired when larvae penetrate the skin, typically of bare feet.
+9. Its eggs cause cysticercosis and neurocysticercosis, a leading cause of adult-onset seizures in India.
+10. The thick film is unfixed, lyses red cells, concentrates parasites and is used for detection and counting; the thin film is methanol-fixed and used for species identification.
+11. *P. falciparum* – normal-sized red cells with Maurer's clefts, small multiple delicate rings with appliqué forms, later stages usually absent, banana-shaped gametocytes; *P. vivax* – enlarged cells with Schüffner's dots, larger amoeboid single rings, all stages present, round gametocytes.
+12. HRP2 persists for 2–4 weeks after treatment causing false positives, HRP2 gene deletions cause false negatives, and the prozone effect at very high parasitaemia can give false negatives.
+13. Between about 22:00 and 04:00, with a peak near midnight, because microfilariae show nocturnal periodicity.
+14. Clean the area with alcohol, scrape the active edge of the lesion onto a slide, add 10 % KOH, apply a coverslip, wait 10–20 minutes and examine at 10× and 40× with reduced light.
+15. Broad, aseptate, ribbon-like hyphae; mucormycosis is rapidly invasive and life-threatening, so the clinician must be informed immediately.
+
+
+=== Unit 4 – Serology & Immunology: Study Notes
+## What you will learn in this unit
+- Antigen–antibody reactions
+- The Widal test
+- RPR and VDRL
+- ASO, CRP and rheumatoid factor
+- Rapid tests – HIV, HBsAg, HCV, dengue and malaria
+- Principles of ELISA
+
+> Why this matters to you: serology tests look for the body's response to infection rather than the organism itself. A rapid test takes 20 minutes and can change a person's life — an HIV result, a dengue diagnosis in an outbreak, a syphilis result in pregnancy. Reading them correctly, at the correct time, with the correct controls, is your responsibility.
+
+## 1. Antigen–antibody reactions
+- **Antigen (Ag)** – a substance recognised by the immune system; the part actually bound by the antibody is the **epitope**.
+- **Antibody (immunoglobulin, Ig)** – a Y-shaped protein made by **plasma cells**; two **heavy** and two **light** chains, with **Fab** (antigen-binding) and **Fc** (effector) regions.
+- **Immunoglobulin classes**:
+
+| Class | Features | Diagnostic meaning |
+|---|---|---|
+| **IgM** | **Pentamer**, large, first antibody made, best **agglutinator**, does not cross the placenta | **Recent/acute infection**; in a newborn it indicates **congenital infection** |
+| **IgG** | Monomer, most abundant (about 75 %), **crosses the placenta** | **Past infection, immunity or late/convalescent stage**; maternal IgG in infants up to about 6–9 months |
+| **IgA** | Dimer in secretions | Mucosal immunity (saliva, breast milk) |
+| **IgE** | Binds mast cells | **Allergy and parasitic infection** |
+| **IgD** | B-cell surface | Minor diagnostic role |
+
+- **Immune response timing** – **window period** (infection present but antibodies not yet detectable – critical for HIV and hepatitis), **primary response** (IgM first, in days to weeks), **secondary/anamnestic response** (rapid, high **IgG** on re-exposure).
+- **Types of antigen–antibody reaction used in the laboratory**:
+
+| Reaction | Principle | Examples |
+|---|---|---|
+| **Agglutination** | Clumping of **particulate** antigens | Widal, RPR, latex tests (CRP, RA factor, ASO), blood grouping |
+| **Precipitation** | **Soluble** antigen + antibody form a visible precipitate | VDRL, immunodiffusion, immunoelectrophoresis |
+| **Complement fixation** | Complement consumed when Ag–Ab bind | Older tests, now largely replaced |
+| **Neutralisation** | Antibody blocks toxin/virus activity | ASO test, viral neutralisation |
+| **Labelled immunoassays** | Ag or Ab labelled with **enzyme, fluorescence, gold or chemiluminescence** | **ELISA**, immunochromatographic **rapid tests**, CLIA |
+
+- **Key terms** – **titre** (the **highest dilution** of serum still giving a positive reaction – e.g. 1:160), **sensitivity** (ability to detect true positives), **specificity** (ability to exclude true negatives), **false positive/negative**, **prozone phenomenon** (false negative from **excess antibody** – corrected by diluting the serum), **postzone** (excess antigen), **cross-reactivity** (antibody reacting with a similar antigen of another organism).
+- **Paired sera** – acute and convalescent samples **10–14 days apart**; a **four-fold (two-dilution) rise in titre** is diagnostic of recent infection — far more meaningful than a single titre.
+- **Specimen** – **serum** from a plain (red-top) or gel tube, haemolysis-free; separate within 2 hours; store at **2–8 °C** for a few days or **−20 °C** for longer; avoid repeated freeze–thaw; **lipaemic, haemolysed or contaminated** sera give unreliable results.
+
+## 2. The Widal test
+- **Purpose** – a **slide/tube agglutination test** detecting antibodies to ***Salmonella* Typhi and Paratyphi** antigens in suspected **enteric (typhoid) fever**.
+- **Antigens used** – **O (somatic, TO)** – lipopolysaccharide, agglutination is **granular/chalky**, antibodies appear by the **end of the first week** and fall after recovery; **H (flagellar, TH)** – protein, agglutination is **loose and cottony**, antibodies appear in the **second week** and persist for **months to years** (also after vaccination); AH and BH for paratyphi A and B.
+- **Method (slide screening then tube titration)**:
+  1. **Slide test** – place one drop of serum (and serial drops of decreasing volume for semi-quantitative work) on a slide, add one drop of each antigen suspension, mix with a stick over a defined area, **rock for 1 minute** and read agglutination.
+  2. **Tube test (the reference method)** – prepare **doubling dilutions** of serum (1:20 to 1:640) in saline, add the antigen suspension, incubate **O tubes at 37 °C for 4 hours or overnight** and **H tubes at 37 °C for 2 hours**, read against a **control tube** with saline and antigen only.
+  3. **Report the titre** as the highest dilution showing agglutination, for each antigen separately (e.g. "TO 1:160, TH 1:80").
+- **Interpretation (must be local and clinical)** – a **four-fold rise in paired sera** is the only reliable serological evidence; a single titre is interpreted against the **local baseline** (in endemic areas, **TO ≥ 1:160** with a compatible illness is often considered significant, but cut-offs vary by region and must be validated locally).
+- **Limitations** – **low sensitivity and specificity**; **false positives** from past infection, **typhoid vaccination**, other salmonelloses, malaria, dengue, typhus, liver disease and rheumatological conditions; **false negatives** early in the illness, after **early antibiotic** treatment, and in carriers; the **prozone** effect can mask strong positives.
+- **Better alternatives** – **blood culture** is the **gold standard** (highest yield in the **first week**, before antibiotics); **bone marrow culture** has the highest yield even after antibiotics; stool and urine cultures are positive later. **Rapid IgM tests (Typhidot, Tubex)** have limited accuracy; WHO does **not recommend** Widal as a stand-alone diagnostic test.
+- **Reporting practice** – always report the titre with a comment that the result must be interpreted with the clinical picture and that **blood culture is preferred**; never diagnose typhoid from a slide Widal alone.
+
+## 3. RPR and VDRL – syphilis serology
+- **Syphilis** – caused by ***Treponema pallidum***; stages – **primary** (painless chancre), **secondary** (rash, including palms and soles), **latent**, **tertiary** (cardiovascular, gummatous, neurosyphilis); **congenital syphilis** follows transmission in pregnancy.
+- **Two families of tests**:
+
+| Type | Detects | Tests | Use |
+|---|---|---|---|
+| **Non-treponemal (reaginic)** | Antibodies to **cardiolipin** released from damaged cells | **VDRL** (Venereal Disease Research Laboratory), **RPR** (Rapid Plasma Reagin) | **Screening** and, because titres fall with treatment, **monitoring response** |
+| **Treponemal** | Antibodies to ***T. pallidum*** antigens | **TPHA/TPPA**, **FTA-ABS**, treponemal **rapid tests**, EIA/CLIA | **Confirmation**; usually remain **positive for life** – cannot monitor treatment |
+
+- **VDRL** – a **microscopic flocculation** test; the antigen (cardiolipin–lecithin–cholesterol) must be **prepared fresh daily**; serum must be **heat-inactivated at 56 °C for 30 minutes**; read **microscopically at 100×** for clumps; can be performed on **CSF** (the test of choice for **neurosyphilis**, where RPR is not used).
+- **RPR** – a **macroscopic** card test using the same antigen with **charcoal particles**, so clumps are visible to the **naked eye**; uses **unheated serum or plasma**; rotate on a mechanical rotator at **100 rpm for 8 minutes**, then read immediately; RPR titres run slightly **higher** than VDRL — the **same test must be used** for follow-up.
+- **Quantitative titre** – doubling dilutions reported as the highest reactive dilution (e.g. **RPR reactive 1:16**). A **four-fold fall** (e.g. 1:32 to 1:8) after treatment shows a response; a **four-fold rise** suggests reinfection or failure.
+- **Biological false positives** – **acute** (pregnancy, viral infections, recent immunisation, malaria, tuberculosis) and **chronic** (**autoimmune disease, especially SLE and antiphospholipid syndrome**, leprosy, chronic liver disease, HIV, intravenous drug use, old age); usually at **low titres (< 1:8)** — always confirm with a **treponemal** test.
+- **Prozone** – very high antibody levels (especially in **secondary syphilis** and HIV co-infection) can give a **falsely non-reactive** undiluted result; if syphilis is strongly suspected, **repeat on diluted serum**.
+- **Testing algorithms** – the **traditional algorithm** screens with RPR/VDRL and confirms with a treponemal test; the **reverse algorithm** screens with a treponemal immunoassay and confirms with RPR. **All antenatal women** should be screened (WHO targets **elimination of mother-to-child transmission of HIV and syphilis**), and **dual HIV/syphilis rapid tests** are used in many programmes.
+
+> In India: syphilis screening of **all pregnant women** is a standard component of antenatal care under the **National AIDS Control Programme** and **RMNCH+A**, with free testing (including **dual HIV–syphilis rapid tests**) at ICTC/PPTCT centres; **partner notification and treatment** with benzathine penicillin are part of the response.
+
+## 4. ASO, CRP and rheumatoid factor
+- **Anti-streptolysin O (ASO)**:
+  - Detects antibodies **neutralising streptolysin O**, a toxin of **group A *Streptococcus pyogenes***; evidence of **recent streptococcal infection**, relevant to **acute rheumatic fever**, **post-streptococcal glomerulonephritis** and rheumatic heart disease.
+  - **Latex agglutination** – serum plus latex particles coated with streptolysin O; agglutination is positive, usually above about **200 IU/mL** in adults (**children often have higher baselines**, e.g. up to 300–400 IU/mL); quantitative titre by doubling dilution.
+  - Titres **rise 1–3 weeks** after infection, **peak at 3–5 weeks** and fall over months; a **rising titre in paired sera** is most useful. **Anti-DNase B** complements ASO, especially after **skin** infections (pyoderma), where ASO may stay low.
+- **C-reactive protein (CRP)**:
+  - An **acute-phase protein** made by the liver, rising within **6–8 hours** of inflammation, peaking at **24–48 hours**, and falling quickly when the stimulus resolves — so it is a **good marker of response** to treatment.
+  - **Normal** is usually **< 6 mg/L** (some assays < 5 or < 10); **mild** rises occur in viral infection; **high values (> 100 mg/L)** suggest **bacterial infection**; CRP is **non-specific** — it rises in trauma, surgery, malignancy, autoimmune disease and infarction.
+  - **Methods** – **latex agglutination** (qualitative/semi-quantitative, read for clumping within 2 minutes), **turbidimetry/nephelometry** (quantitative), **hs-CRP** for cardiovascular risk assessment.
+  - CRP is not affected by anaemia or immunoglobulin levels, unlike **ESR**, which rises and falls more slowly.
+- **Rheumatoid factor (RF)**:
+  - An **autoantibody (usually IgM) against the Fc portion of IgG**; detected by **latex agglutination** with IgG-coated particles, or quantitatively.
+  - **Positive in about 70–80 % of rheumatoid arthritis** — so a negative result does **not exclude** it (seronegative RA); also positive in **Sjögren's syndrome, SLE, chronic infections (endocarditis, tuberculosis, hepatitis C), chronic liver disease** and in **5–10 % of healthy older people**.
+  - **Anti-CCP (anti-cyclic citrullinated peptide)** antibodies are **more specific** for rheumatoid arthritis and are now preferred alongside RF.
+- **Latex test technique (common to ASO, CRP, RF)**:
+  1. Bring reagents and sera to **room temperature**; mix the latex gently (do not froth).
+  2. Place **one drop of serum** and **one drop of latex reagent** in a circle on the card.
+  3. **Mix with a separate stick** over the whole circle.
+  4. **Rotate gently for exactly 2 minutes** (use a timer and rotator where available) and read **immediately** under good light.
+  5. Run the **positive and negative controls** with every batch.
+  6. **Reading after the stated time causes false positives** from drying; always report qualitative results with the method and, where requested, a **titre** from doubling dilutions.
+
+## 5. Rapid tests – HIV, HBsAg, HCV, dengue and malaria
+- **Principle – lateral flow immunochromatography** – the sample moves along a nitrocellulose strip; **labelled antibody or antigen (colloidal gold)** binds the target; a coloured line forms at the **test (T)** line, and a **control (C)** line proves the test ran correctly. **No control line = invalid test**, whatever the test line shows — repeat with a new device.
+- **General rules for all rapid tests**:
+  - Check the **expiry date** and that the **pouch and desiccant** are intact; bring devices and samples to **room temperature**.
+  - Use the **exact sample type and volume** (dropper, loop or pipette provided) and the **exact number of buffer drops**.
+  - **Read only within the stated time window** (e.g. 15–20 minutes); **late reading causes false positives**.
+  - Any visible test line, however faint, is **reactive** (unless the insert says otherwise).
+  - Run **internal quality control** with known positive and negative material as per the programme's schedule; record **lot numbers**, kit expiry, controls and results in the register.
+  - Handle all samples as infectious; dispose of devices as **biomedical waste**.
+- **HIV**:
+  - Tests detect **antibodies**, or **antigen + antibody (fourth generation – p24 antigen)**, shortening the **window period** to about **2–4 weeks** (antibody-only tests: up to **3 months**).
+  - **WHO/NACO testing strategy** – a **three-test serial algorithm** (A1, A2, A3) using kits of **different antigens/principles**; a person is reported **HIV-positive only when all three are reactive**; discordant results are resolved per algorithm.
+  - **Never report an HIV result from a single rapid test**, never disclose results to anyone but the client or authorised staff, and always provide **pre- and post-test counselling** and **confidentiality** — this is both an ethical and a legal obligation.
+- **Hepatitis B surface antigen (HBsAg)** – a marker of **current infection** (acute or chronic); other markers – **anti-HBs** (immunity after infection or vaccination), **anti-HBc IgM** (recent infection), **HBeAg** (high infectivity), **HBV DNA** (viral load). Positive rapid tests should be **confirmed by ELISA/CLIA** and the patient referred.
+- **Hepatitis C (anti-HCV)** – antibody tests indicate **exposure**, not active infection; **HCV RNA (NAT)** is needed to confirm **current infection** and to assess cure after direct-acting antiviral treatment.
+- **Dengue**:
+
+| Test | Positive window | Meaning |
+|---|---|---|
+| **NS1 antigen** | **Day 1 to about day 5–7** of fever | **Early** diagnosis of acute infection |
+| **IgM (MAC-ELISA)** | From about **day 5** onwards, persists 2–3 months | **Recent** infection |
+| **IgG** | Late primary; **early and very high in secondary** infection | Past infection; a high early IgG suggests **secondary dengue** (greater risk of severe disease) |
+
+  - Cross-reaction with other **flaviviruses** (Japanese encephalitis, Zika, chikungunya co-circulation) can confuse results; always correlate with **platelet count, haematocrit and warning signs**.
+- **Malaria RDTs** – covered in Unit 3; remember **HRP2 persistence**, **gene deletions** and **prozone**.
+- **Other common rapid tests** – syphilis treponemal, typhoid IgM, leptospirosis IgM, *H. pylori*, COVID-19 antigen, pregnancy (hCG), tuberculosis is **not** diagnosed by serology (**WHO specifically recommends against** serological tests for active TB).
+
+## 6. Principles of ELISA
+- **ELISA (Enzyme-Linked Immunosorbent Assay)** – a **solid-phase immunoassay** in which an **enzyme-labelled** antibody or antigen produces a **colour change** proportional to the amount of analyte, measured as **optical density (OD)** in a **microplate reader**.
+- **Components** – **microtitre plate** (96 wells coated with antigen or antibody), **sample**, **conjugate** (antibody linked to **HRP – horseradish peroxidase** or **alkaline phosphatase**), **substrate/chromogen** (**TMB** for HRP – blue, turning **yellow** with acid stop solution), **wash buffer (PBS-Tween)**, **stop solution** (dilute sulphuric acid).
+- **Types**:
+
+| Type | Arrangement | Use |
+|---|---|---|
+| **Direct** | Antigen coated; labelled antibody binds it | Simple, less sensitive |
+| **Indirect** | **Antigen** coated; patient **antibody** binds; labelled **anti-human Ig** detects it | **Antibody detection** – HIV, dengue IgM/IgG, measles |
+| **Sandwich (capture)** | **Antibody** coated captures **antigen**; labelled antibody detects it | **Antigen detection** – HBsAg, NS1, hormones |
+| **Competitive** | Sample analyte competes with labelled analyte; **colour is inversely proportional** | Small molecules, some antibody assays |
+| **MAC-ELISA** | Anti-human **IgM** coated to capture IgM first | **Dengue IgM**, JE IgM (reduces rheumatoid factor interference) |
+
+- **Basic steps** – **coat → block → add sample (incubate) → wash → add conjugate (incubate) → wash → add substrate (incubate in the dark) → stop → read OD at the stated wavelength (e.g. 450 nm)**.
+- **Interpretation** – calculate the **cut-off** from the kit formula using **negative and positive controls**; results are expressed as a **ratio or index (S/CO)**; values near the cut-off are **equivocal/grey zone** and should be **repeated in duplicate** or confirmed by another method. Every run must have the kit's controls, and the run is **invalid** if control ODs fall outside the stated limits.
+- **Critical technique points** – **accurate pipetting** (calibrated pipettes, change tips between samples), correct **incubation times and temperatures**, **thorough washing** (the commonest cause of error — inadequate washing gives **high background/false positives**; excessive drying between steps also causes error), avoid **cross-contamination** and **bubbles**, protect substrate from **light**, read within the stated time after stopping.
+- **Related platforms** – **CLIA/ECLIA** (chemiluminescence — now standard in larger laboratories: more sensitive and automated), **immunofluorescence**, **Western blot** (confirmatory, historically for HIV), **nephelometry**.
+- **Quality assurance** – daily **internal QC** with third-party controls, **Levey–Jennings charts** and **Westgard rules**, participation in **external quality assessment schemes (EQAS)**, calibrated equipment (pipettes, washer, reader, incubator), documented **SOPs**, and recording of lot numbers and expiry.
+
+## Summary
+- Antigen–antibody reactions underpin serology; IgM indicates recent infection (and congenital infection in neonates) while IgG indicates past infection or immunity and crosses the placenta; reactions are agglutination, precipitation, complement fixation, neutralisation or labelled immunoassays, interpreted using titres, sensitivity, specificity, prozone and cross-reactivity, with paired sera showing a four-fold rise being the most reliable evidence of recent infection.
+- The Widal test detects O (early, granular, transient) and H (later, cottony, persistent) antibodies by slide and tube agglutination with titres reported per antigen; it has poor sensitivity and specificity with many false positives and negatives, so blood culture remains the gold standard and results must always carry an interpretive comment.
+- Syphilis serology combines non-treponemal tests (VDRL microscopic with fresh antigen and heat-inactivated serum, usable on CSF; RPR macroscopic with charcoal, rotated 8 minutes at 100 rpm) for screening and monitoring with treponemal tests for confirmation; four-fold titre changes indicate response or relapse, biological false positives occur at low titres, prozone can mask secondary syphilis, and antenatal screening is universal in India.
+- ASO shows recent group A streptococcal infection (rising titres over 1–5 weeks, anti-DNase B after skin infection), CRP is a fast-responding non-specific acute-phase marker useful for monitoring, and rheumatoid factor is positive in 70–80 % of rheumatoid arthritis but also in other conditions and healthy older people, with anti-CCP more specific; all three latex tests require room-temperature reagents, exact 2-minute rotation, controls and immediate reading.
+- Lateral flow rapid tests require an intact control line for validity, exact sample and buffer volumes, reading within the stated window, and recorded lot numbers and controls; HIV needs a three-test serial algorithm with counselling and confidentiality, HBsAg indicates current hepatitis B, anti-HCV only exposure (needing RNA confirmation), and dengue uses NS1 in the first week then IgM and IgG with secondary-infection patterns.
+- ELISA uses enzyme-labelled reagents producing colour read as optical density, in direct, indirect, sandwich, competitive or MAC formats, following coat–block–sample–wash–conjugate–wash–substrate–stop–read steps with cut-offs calculated from controls, grey-zone repeats, meticulous pipetting and washing, and quality assurance through internal QC, Levey–Jennings charts and EQAS participation.
+
+## Check your understanding
+1. Contrast the diagnostic meaning of IgM and IgG.
+2. What is a window period?
+3. Define titre and explain the prozone phenomenon.
+4. Why are paired sera more useful than a single sample?
+5. Describe the O and H antigens in the Widal test and how their antibodies differ.
+6. List five causes of a false-positive Widal test.
+7. What is the gold standard test for enteric fever?
+8. Compare VDRL and RPR.
+9. Give four causes of a biological false-positive syphilis test.
+10. What does a four-fold fall in RPR titre after treatment indicate?
+11. When do ASO titres rise and peak, and what test complements ASO after skin infections?
+12. Compare CRP and ESR as markers of inflammation.
+13. Why must a latex test be read exactly on time?
+14. What does an absent control line on a rapid test mean?
+15. Describe the HIV testing strategy and the ethical requirements.
+16. Which dengue test is used in the first five days and which indicates recent infection?
+17. Name the ELISA format used for antigen detection and give an example.
+18. What is the commonest technical cause of false-positive ELISA results?
+
+## Answers
+1. IgM indicates recent or acute infection (and congenital infection when found in a newborn); IgG indicates past infection, immunity or a later stage, and crosses the placenta.
+2. The period after infection when the organism is present but antibodies are not yet detectable.
+3. The titre is the highest serum dilution still giving a positive reaction; the prozone phenomenon is a false-negative result caused by excess antibody, corrected by diluting the serum.
+4. A four-fold rise in titre between acute and convalescent samples taken 10–14 days apart proves recent infection, whereas a single titre may reflect past infection or vaccination.
+5. O is the somatic lipopolysaccharide antigen giving granular agglutination, with antibodies appearing by the end of the first week and falling after recovery; H is the flagellar protein antigen giving loose cottony agglutination, with antibodies appearing in the second week and persisting for months or years, including after vaccination.
+6. Past infection, typhoid vaccination, other salmonelloses, malaria, dengue, typhus, liver disease, rheumatological conditions (any five).
+7. Blood culture (bone marrow culture has the highest yield after antibiotics).
+8. VDRL is a microscopic flocculation test needing freshly prepared antigen and heat-inactivated serum and can be used on CSF; RPR is a macroscopic card test with charcoal particles read with the naked eye using unheated serum or plasma.
+9. Pregnancy, viral infections, malaria, tuberculosis, SLE or antiphospholipid syndrome, leprosy, chronic liver disease, HIV, old age (any four).
+10. A satisfactory response to treatment.
+11. They rise 1–3 weeks after infection and peak at 3–5 weeks; anti-DNase B complements ASO after skin infections.
+12. CRP rises within 6–8 hours and falls quickly, so it tracks response to treatment; ESR rises and falls slowly and is affected by anaemia and immunoglobulin levels.
+13. Reading after the stated time allows drying, which causes false-positive agglutination.
+14. The test is invalid and must be repeated with a new device, whatever the test line shows.
+15. A three-test serial algorithm (A1, A2, A3) using kits with different antigens or principles, reported positive only when all three are reactive, with pre- and post-test counselling and strict confidentiality.
+16. NS1 antigen in the first five to seven days; IgM indicates recent infection from about day five.
+17. The sandwich (capture) ELISA – for example HBsAg or dengue NS1.
+18. Inadequate washing, which leaves background colour and produces false positives.
+
+=== Unit 5 – TB & Molecular Diagnostics: Study Notes
+## What you will learn in this unit
+- TB microscopy under NTEP
+- CBNAAT and TrueNat – awareness
+- Basics of PCR
+- Quality systems in TB laboratories
+- Line probe assays and drug resistance – awareness
+
+> Why this matters to you: India has the largest number of tuberculosis cases in the world, and the laboratory decides who starts treatment, who needs a different regimen, and who is cured. Modern molecular tests give a diagnosis and a drug-resistance result in under two hours — but only when the sample, the machine and the records are handled correctly.
+
+## 1. TB microscopy under NTEP
+- **Tuberculosis** – caused by ***Mycobacterium tuberculosis***, spread by **airborne droplet nuclei**; pulmonary TB presents with **cough for 2 weeks or more**, **fever**, **night sweats**, **weight loss** and **haemoptysis**; extrapulmonary TB affects lymph nodes, pleura, bones, abdomen, meninges and other sites.
+- **Presumptive TB** – anyone with these symptoms, or an abnormal chest X-ray, or a high-risk contact, should be **tested**.
+- **Specimen** – **two sputum samples** collected as **spot and early-morning** (or spot–spot with at least 1 hour between, per current NTEP practice), each **2–5 mL** of **deep-cough** material (not saliva), in a **clean, wide-mouthed, leak-proof, screw-capped** container, labelled with the **laboratory serial number** on the **side of the container** (not the lid).
+- **Collection safety** – collect in the **open air or a well-ventilated sputum collection area/booth**, never in a closed room, laboratory, waiting area or toilet; the collector should **stand behind or to the side** of the patient; **cough etiquette** and **N95** use as per protocol; teach the patient to rinse the mouth with water first, take two deep breaths, cough deeply and spit into the container without soiling the outside.
+- **Smear preparation** – select the **purulent, mucoid or blood-stained** portion with a broken applicator stick or disposable loop; spread evenly over about **2 × 3 cm**; **air dry 15–30 minutes**, then **heat fix**; one smear per patient sample on a **new, grease-free, labelled** slide (never reuse slides).
+- **Staining and reading** – **Ziehl–Neelsen** or, preferably, **LED fluorescence microscopy (auramine O)**; grading as given in Unit 2 (**negative, scanty, 1+, 2+, 3+**).
+- **Reporting and records** – results entered in the **Laboratory Register** and reported to the treating unit within the stated turnaround time, with results now recorded in **Ni-kshay**, the national TB information system; the **laboratory serial number** links the patient, sample and slide.
+- **Role of microscopy today** – it is **cheap, fast and widely available** and remains useful for **treatment follow-up** (monitoring smear conversion), but it has **low sensitivity** (needs about **5000–10,000 bacilli/mL**), **cannot distinguish live from dead bacilli**, **cannot identify species**, and **gives no drug-resistance information**. For these reasons, **NTEP now recommends an upfront molecular test (NAAT) for all presumptive TB** wherever available.
+- **Slide storage and quality** – positive and negative slides are stored in a slide box for **blinded rechecking** by the designated microscopy centre's supervising laboratory; discordant results are investigated and retraining given.
+
+## 2. CBNAAT and TrueNat – awareness
+- **NAAT (nucleic acid amplification test)** – detects ***M. tuberculosis* DNA** directly from the specimen and, in the same run, detects **mutations causing rifampicin resistance**.
+- **CBNAAT / GeneXpert MTB/RIF (and Xpert MTB/RIF Ultra)**:
+  - A **cartridge-based**, closed, automated **real-time PCR** system; the specimen is mixed with **sample reagent (2:1, 15 minutes with shaking)**, loaded into a cartridge, and the machine performs **sample processing, DNA extraction, amplification and detection** automatically.
+  - **Result in about 2 hours**: **MTB detected / not detected**, with a **semi-quantitative grade (high, medium, low, very low; "trace" in Ultra)** and **rifampicin resistance detected / not detected / indeterminate**.
+  - **Advantages** – much more **sensitive than smear** (detects smear-negative TB), **minimal hands-on time**, **biosafety** is good because the cartridge is closed, and it works on **extrapulmonary** samples (CSF, lymph node aspirate, pleural fluid, gastric aspirate) and in **children** and **people living with HIV**.
+  - **Limitations** – requires **stable electricity**, **air conditioning** within a temperature range, annual **calibration**, cartridges with cold-chain and expiry management; it **detects DNA from dead bacilli**, so it is **not used to monitor treatment response**; it tests **rifampicin only**; "trace" results in Ultra may need clinical interpretation; **error/invalid results** need repeat testing.
+- **TrueNat (Molbio)**:
+  - An **Indian-developed**, **battery-operated**, **portable chip-based real-time PCR** system designed for **peripheral laboratories** without constant power; uses **Trueprep** for automated DNA extraction and **Truelab** analysers.
+  - Chips include **TrueNat MTB / MTB Plus** (detection) and **TrueNat MTB-RIF Dx** (rifampicin resistance reflex testing); result in about **1 hour**.
+  - **WHO-recommended (2020)** as an initial diagnostic test for pulmonary TB, with rifampicin resistance testing on positives.
+  - Suited to **sub-district level**, including **TrueNat machines at peripheral health institutions** and in mobile/outreach settings.
+- **Where they fit** – NTEP policy is **universal drug susceptibility testing (UDST)**: every diagnosed TB patient should have at least **rifampicin resistance** tested at diagnosis; rifampicin resistance detected triggers **further testing (LPA, culture DST)** and **referral for an MDR/RR-TB regimen**.
+
+> In India: tuberculosis diagnosis and treatment are **free** under the **National TB Elimination Programme (NTEP)**, through a laboratory network of **designated microscopy centres**, **NAAT (CBNAAT/TrueNat) sites**, **Intermediate Reference Laboratories** and **National Reference Laboratories**. Notification of **every** TB case — including by private practitioners and laboratories — is **mandatory** through **Ni-kshay**, and patients receive nutritional support through **Ni-kshay Poshan Yojana**.
+
+## 3. Basics of PCR
+- **PCR (polymerase chain reaction)** – an *in vitro* method that **amplifies a specific DNA sequence** millions of times, invented by **Kary Mullis (Nobel Prize 1993)**.
+- **Components** – **template DNA**, **primers** (short sequences flanking the target), **Taq DNA polymerase** (a heat-stable enzyme from *Thermus aquaticus*), **dNTPs** (nucleotide building blocks), **buffer with Mg²⁺**, and water.
+- **Three steps per cycle** (repeated **25–40 cycles** in a **thermal cycler**):
+
+| Step | Temperature (typical) | What happens |
+|---|---|---|
+| **Denaturation** | **94–95 °C** | Double-stranded DNA separates into single strands |
+| **Annealing** | **50–65 °C** | Primers bind to their complementary sequences |
+| **Extension** | **72 °C** | Taq polymerase builds the new strands |
+
+  - Each cycle **doubles** the target, so copies increase **exponentially (2ⁿ)**.
+- **Types**:
+  - **Conventional PCR** – products detected afterwards by **agarose gel electrophoresis** with a DNA ladder.
+  - **Real-time (quantitative) PCR (qPCR)** – fluorescent dyes (**SYBR Green**) or **probes (TaqMan)** measure product **as it forms**; the **Ct (cycle threshold)** value is **inversely related** to the starting amount of target — a **low Ct means a high load**. It is a **closed system**, so contamination risk is lower.
+  - **RT-PCR (reverse transcription PCR)** – **RNA** is first converted to **cDNA** by reverse transcriptase — used for **RNA viruses** (HIV viral load, hepatitis C, SARS-CoV-2, dengue).
+  - **Multiplex PCR** – several targets in one reaction; **nested PCR** – two rounds for higher sensitivity; **digital PCR** — absolute quantification.
+  - **Isothermal methods** – **LAMP** (loop-mediated isothermal amplification, used in TB-LAMP and some malaria tests) works at one temperature without a thermal cycler.
+- **Applications** – infectious disease diagnosis and **viral load**, **drug-resistance** detection, genetic disease, oncology, forensic science, blood-bank **NAT screening** for HIV, HBV and HCV.
+- **Contamination control — the biggest practical risk** (amplicons from previous runs can cause **false positives**):
+  - **Unidirectional workflow** with **physically separated areas** – (1) **reagent preparation**, (2) **sample preparation**, (3) **amplification**, (4) **post-amplification/analysis**; staff and materials move in **one direction only**, never back.
+  - **Dedicated equipment, coats and pipettes** for each area; **filter (aerosol-barrier) tips**; frequent **glove changes**.
+  - Clean surfaces with **10 % hypochlorite** or dedicated DNA-removing reagents and use **UV** decontamination of cabinets.
+  - Include **negative (no-template) controls**, **positive controls** and **internal controls** in every run; investigate any contamination of the negative control before reporting.
+- **Inhibition and sample quality** – heparin, haemoglobin, excess DNA or sample carryover can **inhibit** PCR, giving false negatives — detected by **internal controls**; use correct anticoagulant (**EDTA, not heparin**, for most molecular tests), correct storage and prompt processing.
+
+## 4. Quality in TB laboratories
+- **Quality system essentials (ISO 15189 / WHO SLIPTA / NABL)** – documents and records, organisation and personnel, equipment, purchasing and inventory, process control, information management, occurrence management, assessments, process improvement, facilities and safety, customer service.
+- **SOPs** – written, approved, version-controlled standard operating procedures for every test, available at the bench and followed exactly.
+- **Internal quality control (IQC)** – positive and negative **control slides** with each new staining batch; checking reagent appearance and expiry; recording **microscope** maintenance; monitoring **smear quality** (size, thickness, evenness, staining) and the **proportion of positives** against expected rates.
+- **External quality assessment (EQA)** for smear microscopy has three components:
+  1. **On-site evaluation/supervision** – observing practice, safety, stock and records.
+  2. **Blinded rechecking** – a sample of slides is re-read by a higher-level laboratory without knowing the original result; errors are classified as **high false positive/negative** and **low false positive/negative**, and major errors trigger investigation and retraining.
+  3. **Panel testing** – pre-prepared slides of known grades are read by the centre.
+- **For molecular testing** – run the kit's **controls** with every batch; track **error, invalid and indeterminate rates** (a rising error rate suggests module, cartridge storage or sample-quality problems); keep **calibration** current (GeneXpert modules are calibrated **annually**); maintain **temperature logs** for rooms, refrigerators and freezers; follow **cartridge/chip storage** conditions and expiry; participate in **EQA/proficiency testing** organised by the **National Reference Laboratories**.
+- **Equipment care** – microscopes (clean objectives with lens tissue and the recommended cleaner, never leave oil on the lens, cover when not in use, service annually), centrifuges (balanced loads, sealed buckets, service), biosafety cabinets (**annual certification**, correct work practice, no blocking of grilles), **UPS/voltage stabilisers** for molecular equipment.
+- **Records** – laboratory register, **Ni-kshay** entries, QC and EQA records, equipment logs, stock registers, incident and occurrence reports, training records; **confidentiality** of patient information must be maintained.
+- **Turnaround time and reporting** – defined for each test; **critical results** (e.g. **rifampicin resistance detected**, smear 3+ in a new patient, CSF findings) must be communicated **promptly** to the treating clinician/programme and documented.
+- **Biosafety recap for TB work** – smear microscopy = **low risk** (BSL-2 practices, well-ventilated area, no aerosol-generating steps); **CBNAAT/TrueNat sample processing** = low risk in a well-ventilated area with good technique; **culture and DST** = **BSL-3** with directional airflow, certified cabinets, respirators and trained staff; **annual screening of laboratory staff** for TB symptoms is recommended.
+
+## 5. Line probe assays and drug resistance – awareness
+- **Drug-resistant TB definitions (current WHO terminology)**:
+
+| Term | Meaning |
+|---|---|
+| **Mono-resistant TB** | Resistance to **one** first-line drug |
+| **RR-TB** | **Rifampicin-resistant** TB (with or without resistance to other drugs) |
+| **MDR-TB** | Resistance to **at least isoniazid and rifampicin** |
+| **Pre-XDR-TB** | MDR/RR-TB **plus resistance to a fluoroquinolone** |
+| **XDR-TB** | Pre-XDR **plus resistance to at least one other Group A drug** (bedaquiline or linezolid) |
+
+- **Why rifampicin matters** – rifampicin resistance is a **marker for MDR-TB** (most rifampicin-resistant strains are also isoniazid-resistant) and is detectable by rapid molecular tests; over **95 %** of rifampicin resistance arises from mutations in the **81-base-pair *rpoB* "hot-spot" region**.
+- **Line probe assay (LPA)** – a **reverse hybridisation** DNA strip test:
+  1. **DNA extraction** from a smear-positive specimen or a culture isolate.
+  2. **Multiplex PCR amplification** with **biotinylated primers**.
+  3. **Hybridisation** of the amplicons to **probes immobilised as lines on a nitrocellulose strip** — probes for **wild-type (WT)** sequences and for specific **mutations (MUT)**.
+  4. **Colorimetric detection**; the strip is aligned on a **reading template**.
+  - **Interpretation** – **absence of a wild-type band** and/or **presence of a mutant band** indicates **resistance**; control bands (conjugate control, amplification control, locus controls) must be present for a valid result.
+  - **First-line LPA (e.g. GenoType MTBDR*plus*)** – detects *M. tuberculosis* complex and resistance to **rifampicin (*rpoB*)** and **isoniazid (*katG* – high-level; *inhA* – low-level)**.
+  - **Second-line LPA (MTBDR*sl*)** – detects resistance to **fluoroquinolones (*gyrA*, *gyrB*)** and **second-line injectables (*rrs*, *eis*)**.
+  - **Results in 1–2 days** versus weeks for culture-based DST; performed in **certified laboratories (BSL-3 for culture isolates)** with strict **unidirectional PCR workflow**.
+- **Culture and phenotypic DST** – still needed for drugs without reliable molecular tests and to confirm results: **solid culture (Löwenstein–Jensen, 6–8 weeks)** and **liquid culture (MGIT 960, 1–3 weeks)**; **culture remains the reference standard** and is used to monitor treatment in drug-resistant TB.
+- **Newer tools** – **targeted next-generation sequencing (tNGS)**, now WHO-recommended for predicting resistance to multiple drugs directly from sputum; **whole-genome sequencing** for surveillance and outbreak investigation; **Xpert MTB/XDR** cartridge for isoniazid, fluoroquinolone, ethionamide and amikacin resistance.
+- **Laboratory role in the resistance pathway** – rapid, accurate results; **immediate notification** of rifampicin resistance to the programme so the patient can start an appropriate regimen (including **shorter all-oral bedaquiline-containing regimens**) without delay; specimen referral through the **specimen transport network**; infection control to protect staff and other patients.
+- **Preventing resistance** – resistance arises from **incomplete or irregular treatment**, inadequate regimens and poor drug quality; the laboratory contributes by ensuring **early, accurate diagnosis**, **universal DST**, and **reliable follow-up testing**, while the programme ensures **treatment adherence support**.
+
+> In India: NTEP provides **free diagnosis and treatment** of drug-resistant TB, with **universal drug susceptibility testing** at diagnosis, **LPA and liquid culture** at Intermediate and National Reference Laboratories, **Ni-kshay** notification and **Ni-kshay Poshan Yojana** nutritional support, and newer **all-oral shorter regimens** (such as **BPaLM**) for eligible patients with MDR/RR-TB.
+
+## Summary
+- TB microscopy under NTEP uses two deep-cough sputum samples collected safely in ventilated areas, smears made from purulent material, heat-fixed and stained by Ziehl–Neelsen or LED fluorescence, graded negative to 3+, recorded in the laboratory register and Ni-kshay; it is cheap and useful for follow-up but insensitive and gives no species or resistance information, so upfront molecular testing is now recommended.
+- CBNAAT/GeneXpert is a closed cartridge-based real-time PCR giving MTB detection with a semi-quantitative grade and rifampicin resistance in about two hours, usable on extrapulmonary samples and in children and people with HIV but needing power, temperature control, calibration and cartridge management, and unsuitable for monitoring treatment; TrueNat is a portable battery-operated Indian chip-based system WHO-recommended for peripheral settings with reflex rifampicin testing.
+- PCR amplifies target DNA through repeated denaturation, annealing and extension using primers, Taq polymerase and dNTPs, in conventional, real-time (Ct values), reverse-transcription, multiplex, nested and isothermal (LAMP) formats, and demands strict unidirectional workflow, separated areas, filter tips, controls and attention to inhibitors to prevent contamination and false results.
+- TB laboratory quality rests on SOPs, internal controls with every staining batch, three-part EQA (on-site evaluation, blinded rechecking, panel testing), monitoring of molecular error and indeterminate rates, calibration and temperature logs, equipment care, complete records, defined turnaround times with prompt critical-result reporting, and biosafety matched to the activity (BSL-2 for smears and NAAT, BSL-3 for culture and DST).
+- Drug-resistant TB is classified as mono-resistant, RR, MDR, pre-XDR and XDR; rifampicin resistance, mostly from *rpoB* hot-spot mutations, serves as the MDR marker; line probe assays detect resistance by absent wild-type or present mutant bands for rifampicin, isoniazid, fluoroquinolones and injectables within 1–2 days, while culture and phenotypic DST remain the reference standard, supplemented by Xpert MTB/XDR and targeted next-generation sequencing, with rapid notification enabling all-oral shorter regimens.
+
+## Check your understanding
+1. List the symptoms that define presumptive pulmonary TB.
+2. How and where should sputum be collected for TB testing?
+3. Give three limitations of sputum smear microscopy.
+4. What results does CBNAAT give and how long does it take?
+5. Why is CBNAAT not used to monitor treatment response?
+6. What advantages does TrueNat have over CBNAAT?
+7. Name the three steps of a PCR cycle with their temperatures.
+8. What does a low Ct value mean in real-time PCR?
+9. What is RT-PCR used for?
+10. Describe the four separated areas of a PCR laboratory and the rule of workflow.
+11. Which controls must be included in every PCR run?
+12. Describe the three components of EQA for smear microscopy.
+13. Define MDR-TB, pre-XDR-TB and XDR-TB.
+14. Which gene region causes most rifampicin resistance?
+15. How is resistance interpreted on a line probe assay strip?
+16. What is the reference standard for drug susceptibility testing?
+
+## Answers
+1. Cough for two weeks or more, fever, night sweats, weight loss and haemoptysis (or an abnormal chest X-ray or high-risk contact).
+2. Two samples (spot and early morning) of 2–5 mL of deep-cough sputum in a clean, wide-mouthed, leak-proof screw-capped container labelled on the side, collected in the open air or a ventilated sputum booth with the collector standing behind or beside the patient.
+3. Low sensitivity (needs 5000–10,000 bacilli/mL), cannot distinguish live from dead bacilli, cannot identify the species and gives no drug-resistance information.
+4. MTB detected or not detected with a semi-quantitative grade, plus rifampicin resistance detected, not detected or indeterminate, in about two hours.
+5. It detects DNA from dead as well as live bacilli, so it stays positive during successful treatment.
+6. It is portable and battery-operated, so it works in peripheral settings without constant power, and gives results in about an hour.
+7. Denaturation at 94–95 °C, annealing at 50–65 °C and extension at 72 °C.
+8. A high starting amount of target — a high load.
+9. Detecting RNA targets, such as HIV viral load, hepatitis C, SARS-CoV-2 and dengue, by first converting RNA to cDNA.
+10. Reagent preparation, sample preparation, amplification and post-amplification analysis; staff and materials move in one direction only and never back.
+11. A negative (no-template) control, a positive control and an internal control.
+12. On-site evaluation and supervision, blinded rechecking of a sample of slides by a higher-level laboratory, and panel testing with slides of known grades.
+13. MDR-TB – resistance to at least isoniazid and rifampicin; pre-XDR-TB – MDR/RR-TB plus fluoroquinolone resistance; XDR-TB – pre-XDR plus resistance to at least one other Group A drug such as bedaquiline or linezolid.
+14. The 81-base-pair hot-spot region of the *rpoB* gene.
+15. Absence of a wild-type band and/or the presence of a mutant band indicates resistance, provided all control bands are present.
+16. Culture-based phenotypic drug susceptibility testing (solid LJ or liquid MGIT culture).
+
+=== Practical Guide – Microbiology, Parasitology & Serology
+## How to use this practical guide
+This guide gives the practical procedures for this subject step by step. Practise each one under supervision until you can perform it safely and reliably. Items marked ★ are **critical** — missing them can cause a wrong result or an infection. Always follow your laboratory's own SOPs, run the required controls, and record everything.
+
+## Before every session ★
+1. ★ Wear a **buttoned laboratory coat**, **gloves**, and **eye protection** where splashes are possible; tie back long hair; wear closed shoes.
+2. ★ **Disinfect the bench** with the approved disinfectant before and after work.
+3. Check reagents — **name, date prepared/opened, expiry**; discard anything cloudy, discoloured or expired.
+4. Check the specimen against the request form — **name, ID, type, time, suitability**; reject and document if it fails the criteria.
+5. ★ Keep **sharps containers** and **discard jars with fresh disinfectant** within reach.
+6. **Never** eat, drink or mouth-pipette; **never** recap needles.
+7. Record everything in the **register** as you go, not from memory afterwards.
+
+## Practical 1 – Gram staining
+**Aim**: perform and read a Gram stain from a specimen or colony.
+1. Label a **clean, grease-free slide** with the laboratory number (frosted end, pencil).
+2. **Make the smear** — for pus/sputum, spread a loopful thinly over about 1.5 × 2 cm; for a colony, place a drop of sterile saline, emulsify a small part of the colony, and spread thinly.
+3. **Air dry completely**, then **heat fix** (pass 3 times through the flame, slide not too hot to touch).
+4. **Crystal violet – 1 minute** → rinse gently with water.
+5. **Gram's iodine – 1 minute** → rinse.
+6. ★ **Decolourise with acetone–alcohol for 5–10 seconds only**, tilting the slide until no more violet runs — **rinse immediately**.
+7. **Safranin – 1 minute** → rinse, blot gently, air dry.
+8. Examine under **oil immersion (100×)**; scan at least 20 fields.
+9. **Report** – Gram reaction, shape, arrangement, relative numbers, plus pus cells and epithelial cells.
+10. ★ Run **known positive and negative control** slides with every new reagent batch.
+
+## Practical 2 – Ziehl–Neelsen staining
+**Aim**: prepare, stain and grade a smear for acid-fast bacilli.
+1. ★ Work in a **well-ventilated area or biosafety cabinet**; never in a closed room with others present.
+2. Select the **purulent/mucoid** part of the sputum with a broken applicator stick or disposable loop; spread evenly over **2 × 3 cm** on a new labelled slide.
+3. ★ Discard sticks/loops into **disinfectant** immediately; one slide per sample, never reuse slides.
+4. **Air dry 15–30 minutes**, then **heat fix** (remember: this does **not** kill all bacilli).
+5. Flood with **strong carbol fuchsin**; **heat until steam rises**, keep steaming **5 minutes** (do not boil or let dry; re-apply stain if needed); cool and rinse.
+6. **Decolourise with 20–25 % sulphuric acid for 2–3 minutes** until only faint pink remains; rinse.
+7. **Methylene blue 0.1 % for 30–60 seconds**; rinse, air dry (do not blot).
+8. Examine with **oil immersion**; read **at least 100 fields** before reporting negative.
+9. ★ **Grade** as negative, scanty (state the number), 1+, 2+ or 3+ per NTEP rules.
+10. Record in the **laboratory register**, store slides for **blinded rechecking**, and report within the stated turnaround time.
+11. ★ Stain a **known positive and negative control** with every new batch of reagents.
+
+## Practical 3 – Media preparation and plating
+**Aim**: prepare, pour and quality-check a batch of culture medium.
+1. Read the label for the **weight per litre**; weigh accurately on a calibrated balance (wear a mask for powders).
+2. Dissolve in **distilled water** in a flask of at least twice the volume; soak, then heat with stirring until the agar dissolves completely — **do not burn**.
+3. Check **pH (7.2–7.4)** if required by the SOP.
+4. **Autoclave at 121 °C for 15 minutes** (loosely capped; never seal tightly).
+5. ★ **Cool to 45–50 °C** in a water bath before adding **blood, serum or antibiotics** — adding them hotter destroys them; mix gently to avoid bubbles.
+6. Pour aseptically near a flame or in a cabinet — about **20–25 mL per 90 mm plate**; flame any bubbles.
+7. Allow to set, then **dry** with lids slightly ajar in an incubator/drying cabinet.
+8. **Label** with medium name, batch number and date; store **inverted at 2–8 °C** in sealed bags.
+9. ★ **Quality control** – incubate a few plates at 35–37 °C for 24–48 hours for **sterility**, and test with **control strains** for growth, selectivity and expected reactions; record in the media QC register.
+
+## Practical 4 – Antibiotic susceptibility test (Kirby–Bauer)
+**Aim**: perform a standard disc diffusion test.
+1. Pick **3–5 well-isolated colonies** of the same type from an 18–24 hour pure culture.
+2. ★ Emulsify in sterile saline/broth and adjust to **0.5 McFarland** against a white card with black lines (or use a densitometer).
+3. ★ Inoculate **within 15 minutes**: dip a sterile swab, press out excess against the tube wall, and streak the entire **Mueller–Hinton agar** (4 mm deep) surface in **three directions**, finishing around the rim.
+4. Let the surface dry for **3–5 minutes** (no longer than 15).
+5. Apply discs with sterile forceps or a dispenser, pressing gently; **no more than 5–6 discs on a 90 mm plate**, at least **24 mm apart**.
+6. ★ **Invert** and incubate at **35 ± 2 °C in air for 16–18 hours** (follow the special conditions for staphylococci, enterococci and fastidious organisms).
+7. Measure **zone diameters in mm** on the back of the plate against a dark background (reflected light for blood-containing plates), including the disc.
+8. ★ Interpret using the **current CLSI/EUCAST table** as **S, I or R** — never from memory or an old chart.
+9. ★ Run **reference strains** (*S. aureus* ATCC 25923, *E. coli* ATCC 25922, *P. aeruginosa* ATCC 27853) as scheduled; plot results and investigate any outside the range.
+10. Report per the laboratory's **selective reporting/stewardship** policy; flag **MRSA, ESBL, CRE, VRE** to the clinician and infection-control team.
+
+## Practical 5 – Stool microscopy
+**Aim**: perform a direct saline and iodine wet mount and report findings.
+1. ★ Wear gloves; work over a disinfectant-soaked pad; keep the container upright.
+2. Record the **macroscopic** appearance – colour, consistency, blood, mucus, visible worms.
+3. Place a drop of **normal saline** on the left of a slide and **Lugol's iodine** on the right.
+4. With an applicator stick, take about **2 mg** (match-head size), preferring **blood- or mucus-stained** parts, and emulsify in each drop.
+5. Apply **22 × 22 mm coverslips**; the smear should be thin enough to **read print through**.
+6. Examine the **whole coverslip at 10×** with a **lowered condenser/reduced light**, then confirm at **40×**.
+7. Report **parasite name and stage**, plus pus cells, RBCs, fat globules and yeasts, with an estimate of numbers.
+8. If negative with strong suspicion, perform a **concentration method** and request **three samples on alternate days**.
+9. ★ Discard all material into **1 % hypochlorite** or autoclave; disinfect the bench.
+
+## Practical 6 – Malaria smear
+**Aim**: prepare, stain and read thick and thin films.
+1. Clean the fingertip (or use EDTA blood) with **70 % alcohol**, allow to **dry**, and prick with a **sterile lancet**; wipe away the first drop.
+2. ★ On one clean slide make both films: a **thick film** – 2–3 drops spread into a circle about **1 cm** across, thin enough to read newsprint through when wet; a **thin film** – one small drop spread with a **spreader slide at 30–45°** in a smooth movement, giving a feathered tail.
+3. **Air dry flat and fully**; ★ **fix only the thin film with methanol** — never let methanol touch the thick film.
+4. Stain with **3 % Giemsa in pH 7.2 buffer for 30–45 minutes** (or 10 % for 10–15 minutes); rinse by **flooding with buffer**, not by pouring the stain off; dry **vertically**.
+5. Examine under **oil immersion**: the **thick film** for detection (read at least **100 fields** before reporting negative) and the **thin film** for **species**.
+6. ★ Report **species and stages** and the **parasite density** (parasites per 200–500 WBC × 8000/WBC counted, or % parasitaemia).
+7. ★ Report **positive results and severe-malaria features immediately** by phone to the clinician and record the call.
+8. Record in the register and keep slides as per the programme's policy.
+
+## Practical 7 – Rapid serology tests
+**Aim**: perform and read lateral flow rapid tests correctly.
+1. ★ Check **kit name, lot number and expiry**; inspect the pouch and **desiccant**; bring kit and sample to **room temperature (15–30 minutes)**.
+2. Read the **package insert** for this lot — sample type, volume, buffer drops and reading window.
+3. Label the device with the laboratory number.
+4. Add the **exact sample volume** with the provided dropper/loop/pipette, then the **exact number of buffer drops**, held **vertically**.
+5. Start a **timer** immediately.
+6. ★ Read **only within the stated window** (e.g. 15–20 minutes) in good light; late reading causes **false positives**.
+7. ★ Check the **control (C) line**. No control line = **invalid** — repeat with a new device. Any visible test line, however faint, is **reactive** unless the insert states otherwise.
+8. For **HIV**, follow the **three-test (A1, A2, A3) serial algorithm**; ★ never report a positive from one test, maintain **strict confidentiality**, and ensure **pre- and post-test counselling**.
+9. Run **internal QC** (known positive and negative) as scheduled; record lot numbers, controls and results in the register.
+10. ★ Discard devices and sample material as **biomedical waste**; disinfect the bench.
+
+## Self-check list
+- [ ] I can collect, label and transport the common microbiology specimens correctly and know which must never be refrigerated.
+- [ ] I can state the autoclave parameters and the three types of sterilisation monitoring.
+- [ ] I can prepare the correct hypochlorite dilutions and manage a spill.
+- [ ] I can perform a Gram stain, avoid over-decolourisation and report it properly.
+- [ ] I can prepare and grade a ZN smear safely under NTEP rules.
+- [ ] I can prepare, pour and quality-check culture media.
+- [ ] I can streak for single colonies and calculate CFU/mL with a calibrated loop.
+- [ ] I can perform catalase, coagulase, oxidase, indole, urease and citrate tests and state their uses.
+- [ ] I can perform a Kirby–Bauer test with a 0.5 McFarland inoculum and interpret zones with current tables.
+- [ ] I can perform saline and iodine stool mounts and a concentration technique.
+- [ ] I can identify the common intestinal parasites and their diagnostic stages.
+- [ ] I can make, stain and read thick and thin malaria films and report density.
+- [ ] I can perform a KOH mount and recognise dermatophytes, *Candida* and mucormycosis.
+- [ ] I can perform latex tests and rapid tests with correct timing, controls and records.
+- [ ] I can explain the HIV testing algorithm, counselling and confidentiality requirements.
+- [ ] I can explain the ELISA steps and the main causes of error.
+- [ ] I can explain what CBNAAT, TrueNat and line probe assays report and why PCR contamination control matters.
+
+## References and further reading
+- Ananthanarayan R, Paniker CKJ. *Textbook of Microbiology*. Universities Press.
+- Cheesbrough M. *District Laboratory Practice in Tropical Countries*, Parts 1 and 2. Cambridge University Press.
+- World Health Organization. *Laboratory Biosafety Manual*, 4th edition, 2020.
+- Clinical and Laboratory Standards Institute (CLSI). *Performance Standards for Antimicrobial Susceptibility Testing* (current edition); EUCAST breakpoint tables.
+- World Health Organization. *Basic Malaria Microscopy*, 2nd edition; *Bench Aids for the Diagnosis of Malaria Infections*.
+- World Health Organization. *Manual of Basic Techniques for a Health Laboratory*.
+- WHO consolidated guidelines on tuberculosis – Module 3: Diagnosis (rapid diagnostics for TB detection).
+- Central TB Division, Government of India. *Training Manual for Sputum Smear Microscopy* and NTEP technical and operational guidelines.
+- Bio-Medical Waste Management Rules, 2016 (and amendments), CPCB guidelines.
+- ISO 15189 *Medical laboratories – Requirements for quality and competence*; NABL guidance documents.
+
+**Alignment:** WHO Laboratory Biosafety Manual (4th ed.) and WHO laboratory practice manuals; CLSI/EUCAST antimicrobial susceptibility testing standards; ISO 15189 and NABL quality requirements; ASCP MLT microbiology domain; Indian programmes – NTEP, NACO, ICMR AMR surveillance and BMW Rules 2016.

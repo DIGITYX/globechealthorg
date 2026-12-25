@@ -1,0 +1,1022 @@
+SUBJECT: Grief, Loss & Bereavement Support
+
+=== Unit 1 – Understanding Grief: Study Notes
+## What you will learn in this unit
+- Loss and grief – the basic ideas
+- Theories of grief – Kübler-Ross, dual process model, continuing bonds
+- Anticipatory grief
+- Normal grief reactions – physical, emotional, behavioural
+- Culture and grief
+- Grief in health workers
+
+> Why this matters to you: every death you attend leaves a family behind, and most of them will never see a counsellor. What they remember is how the people around them behaved in the first hours and days. Knowing what normal grief looks like means you can reassure instead of alarm, and sit with distress instead of running from it.
+
+## 1. Loss and grief – the basic ideas
+- **Loss** – being deprived of something or someone valued. Losses may be:
+  - **Physical/tangible** – death of a person, loss of a body part, home, job, possessions.
+  - **Psychosocial/symbolic** – loss of health, role, independence, identity, fertility, dreams and plans, trust or faith.
+  - **Maturational** – expected with life stages (children leaving home, retirement).
+  - **Situational** – sudden and unexpected (accident, disaster, redundancy, migration).
+- ★ In illness, people grieve **many losses before death** — the loss of strength, work, appearance, continence, the ability to drive, cook or pray as before. These are often unrecognised by others.
+- **Key terms**:
+
+| Term | Meaning |
+|---|---|
+| **Grief** | The **internal experience** — the thoughts, feelings and bodily sensations that follow a loss |
+| **Mourning** | The **outward, public expression** of grief, shaped by **culture, religion and community** (rituals, dress, prayers, mourning periods) |
+| **Bereavement** | The **objective situation** of having lost someone significant |
+| **Anticipatory grief** | Grief experienced **before** a death, in expectation of it |
+| **Complicated / prolonged grief** | Grief that is intense, persistent and disabling beyond what the culture expects (Unit 2) |
+| **Disenfranchised grief** | Grief that is **not socially recognised, validated or openly mourned** |
+- ★ **Grief is a normal, healthy response to loss — not an illness.** Most bereaved people do **not** need professional counselling; they need **time, social support, information and permission to grieve**. The job of services is to support the many and identify the **minority (about 10–20 %)** who develop complicated grief.
+- **What influences how someone grieves** – the **relationship** to the deceased (closeness, dependence, ambivalence, conflict), the **mode of death** (expected vs sudden, traumatic, stigmatised), the person's **age and previous losses**, **personality and coping style**, **mental and physical health**, **concurrent stresses** (money, children, legal issues), **social support**, **culture and religious belief**, and the **quality of care** the person received before death.
+
+## 2. Theories of grief
+- Theories are **maps, not rules**. ★ They help us understand grief; they must never be used to tell a bereaved person how they "should" be feeling, or to judge them as grieving "wrongly".
+
+### Kübler-Ross – the five stages (1969)
+- Elisabeth Kübler-Ross described, in *On Death and Dying*, five responses she observed in **dying patients** (later applied, often inappropriately, to the bereaved):
+
+| Stage | Description | Example |
+|---|---|---|
+| **Denial** | "Not me — there must be a mistake" | Seeking more tests, acting as if nothing is wrong |
+| **Anger** | "Why me? Who is to blame?" | Anger at doctors, family, God, or the deceased |
+| **Bargaining** | "If I do X, perhaps…" | Promises, vows, pilgrimages, trying alternative treatments |
+| **Depression** | Sadness, withdrawal, preparation for loss | Tearfulness, quietness, turning away from others |
+| **Acceptance** | A calmer coming-to-terms | Making plans, saying goodbyes, peace |
+
+- ★ **Important limitations** – the stages are **not sequential**, not universal and not a task list; most people move back and forth, skip stages or never experience some at all. Kübler-Ross herself said they were never meant to be a rigid framework. Using them to push someone "on to the next stage" causes harm. Their lasting value is in naming **common reactions** — especially that **anger and denial are normal, not pathological**.
+
+### Worden – tasks of mourning
+- J. William Worden proposed **four tasks** (active, not passive stages), widely used in bereavement services:
+  1. ★ **Accept the reality of the loss** — intellectually and emotionally (viewing the body, funeral rituals and talking about the death all help).
+  2. **Process the pain of grief** — feel it rather than avoid or numb it.
+  3. **Adjust to a world without the deceased** — practical (cooking, money, parenting), internal (identity, self-esteem) and spiritual (beliefs, meaning).
+  4. **Find an enduring connection with the deceased while embarking on a new life** — remember them, and live.
+
+### Stroebe and Schut – the dual process model (1999)
+- ★ Probably the most useful model for day-to-day support. Bereaved people **oscillate** between two kinds of coping:
+
+| Orientation | What the person does |
+|---|---|
+| **Loss-oriented** | Grief work — crying, yearning, looking at photographs, talking about the person, missing them |
+| **Restoration-oriented** | Attending to life changes — new tasks and roles, work, finances, children, distraction, taking a break from grief |
+
+- ★ **Oscillation** — moving back and forth between the two, and taking **breaks from grieving** — is healthy and necessary. This explains why a grieving person may laugh at a joke one hour and sob the next, and why "she seems to be coping so well" and "she still cries every day" can both be true. It also reassures families who feel **guilty for having a good day**.
+- **Gender and cultural styles** – some people are more **intuitive** grievers (expressing feelings, crying, talking) and others more **instrumental** (doing, fixing, working, problem-solving); neither is better, and both occur in all genders. Mismatch between partners is a common source of conflict and misunderstanding.
+
+### Continuing bonds (Klass, Silverman and Nickman, 1996)
+- ★ Challenged the old idea that healthy grief means "letting go" and "moving on". Research shows that most people maintain an **ongoing inner relationship** with the person who died — talking to them, keeping photographs and belongings, visiting graves, lighting lamps, performing **shraddha**, **anniversary rituals**, feeling their presence or guidance, naming children after them.
+- These bonds are **normal and often comforting**, not a sign of denial. ★ Never tell a bereaved person to "put away the photographs" or "move on". Ask instead **how they like to remember** the person.
+
+### Other useful ideas
+- **Attachment theory (Bowlby, Parkes)** – grief is the natural response of an attachment system to separation; **yearning, searching, pining and restlessness** are predictable, and **insecure attachment** increases the risk of complicated grief. Parkes described **phases**: numbness, yearning and searching, disorganisation and despair, reorganisation.
+- **Meaning reconstruction (Neimeyer)** – grieving is the work of **rebuilding a story of one's life** that makes sense of the loss; "sense-making" and "benefit-finding" help some people, but ★ never impose meaning ("it was God's plan", "at least…") — the person must find their own.
+- **Growing around grief (Tonkin)** – ★ a very helpful image for families: grief does not shrink; **life grows around it**. Draw a jar filled with grief; over time the jar (life) grows bigger while the grief stays the same size — so grief occupies proportionally less of life, but still bursts out fully on anniversaries and at triggers.
+
+## 3. Anticipatory grief
+- **Anticipatory grief (Lindemann, 1944)** – grief that begins **before** the death, when a loss is expected: in the dying person, the family and the professional carers.
+- **What is grieved before death** – the coming death itself, and also **present losses**: the person's former personality, role and abilities, shared plans and future (holidays, weddings, grandchildren), intimacy, income, and the relationship as it used to be.
+- **Features** – sadness, tearfulness, anxiety, **rehearsal of the death**, preoccupation with the ill person, **irritability**, difficulty concentrating, withdrawal, preparing practically (wills, finances, funerals), and often **guilt** about such thoughts.
+- ★ **Common and distressing reactions** that people are often ashamed to admit — and which should be **normalised**:
+  - **Wishing it were over** — "I just want this to end" — which is usually a wish for the suffering to end, not for the person to die; reassure that this is a normal response to exhaustion.
+  - **Relief** when death comes, often followed by **guilt about the relief**.
+  - **Emotional withdrawal** from the dying person before death.
+  - **Anger** at the dying person, at staff or at God.
+- **Does it help?** – ★ Anticipatory grief does **not** "use up" grief or guarantee easier bereavement; grief after death can still be severe. But the **time before death** offers irreplaceable opportunities: to say the "**four things that matter most**" (*"Please forgive me", "I forgive you", "Thank you", "I love you"* — Ira Byock), to settle practical and legal affairs, to involve children, to arrange **care preferences and where the person wants to die**, to record memories, and to resolve conflicts.
+- **How to support it** – open, honest, paced information; **permission to talk** about dying without pretence; include the family in care so they feel useful; respect **collusion** sensitively (see Unit 3) while gently opening space for truth; arrange **respite** and encourage carers to sleep, eat and take breaks; prepare the family for what the **last hours** may look like (breathing changes, rattle, reduced intake, restlessness) so that it is less frightening.
+
+## 4. Normal grief reactions
+- ★ Grief affects the **whole person**. Many bereaved people fear they are "going mad" — ★ telling them these reactions are **normal** is one of the most useful things you can do.
+
+| Domain | Common normal reactions |
+|---|---|
+| **Physical** | **Tightness in the chest and throat**, breathlessness, sighing, **hollowness in the stomach**, nausea, loss of appetite (or overeating), **extreme fatigue**, weakness, **sleep disturbance** (difficulty falling asleep, early waking, vivid dreams/nightmares of the deceased), palpitations, headaches, aches, dry mouth, **oversensitivity to noise**, lowered immunity and more infections, worsening of existing illness |
+| **Emotional** | **Sadness**, **yearning and pining**, **anger** (at the deceased, doctors, God, oneself, other relatives), ★ **guilt and self-reproach** ("I should have noticed sooner", "I was not there"), **anxiety** (including fear of one's own death and for remaining family), **loneliness**, **numbness and unreality**, **relief**, **emancipation**, shock, helplessness, irritability, **yearning that comes in waves ("pangs")** |
+| **Cognitive** | **Disbelief**, confusion, **preoccupation** with thoughts of the deceased and the circumstances of the death, poor concentration and forgetfulness, **sense of presence** (feeling the person is still there), ★ **hallucinations — hearing their voice or footsteps, briefly seeing them, smelling them** (very common, often comforting, and **not a sign of mental illness**), going over the death repeatedly |
+| **Behavioural** | **Crying**, sighing, **restlessness and overactivity**, **searching and calling out**, social withdrawal, avoiding or alternatively seeking reminders, visiting places, **carrying or treasuring objects**, keeping the room unchanged, absent-mindedness, dreams, **increased alcohol, tobacco or sedative use**, changes in appetite and sexual interest |
+| **Social** | Withdrawal, difficulty in social situations, role changes, financial and practical struggles, conflict within the family, loss of the shared social world (friends of the couple), stigma in some losses |
+| **Spiritual** | Questioning faith and meaning, anger at God, loss of or strengthening of belief, searching for signs, comfort in ritual and prayer, "why" questions |
+
+- **Timing and course** – ★ there is **no normal timetable**. Acute grief is usually most intense in the **first weeks to months** and gradually becomes less constant, but it comes in **waves triggered** by anniversaries, festivals, songs, smells, places and documents. **Anniversary reactions** (the death date, birthdays, festivals, the first Diwali/Eid/Christmas, wedding anniversaries) are normal and may be intense even years later.
+- ★ **The "second year" and later hidden distress** – support often disappears after a few weeks while the reality deepens; many people find the **second six months to second year** harder than the first weeks, and the end of rituals (when the formal mourning period closes and relatives leave) can bring a severe drop.
+- **Grief after an expected death** – may be no less painful; the family may also be **exhausted** from months of caring, having lost their routine, role and purpose overnight.
+- ★ **When to be concerned (report/refer)** – see Unit 2, but immediately: **suicidal thoughts or plans**, inability to care for oneself or dependants, psychotic symptoms, severe self-neglect, substance misuse, and violence.
+
+## 5. Culture and grief
+- ★ **Culture shapes mourning more than grief itself.** The inner pain is broadly universal; **how it may be shown, for how long, by whom and with what rituals** varies enormously. There is no "correct" way.
+- **What varies between cultures and communities**:
+  - **Expression** – loud wailing and public lamentation may be expected in some communities and considered improper in others; **stoicism** may be valued or seen as cold.
+  - **Who grieves publicly** – gendered rules about weeping, attending cremation or burial, visiting the grave.
+  - **Rituals and timeframes** – prayers, washing and shrouding the body, burial or cremation and their timing, **mourning periods** and dress, dietary restrictions, memorial days.
+  - **Beliefs about death and the afterlife** – rebirth, judgement, ancestors, fate, karma, martyrdom; these shape what comfort is meaningful.
+  - **Who decides and who is told** – family-centred rather than individual decision-making; **non-disclosure** of diagnosis and prognosis is common in many societies.
+  - **Role of community** – in collectivist settings, large numbers of visitors and shared rituals are a major source of support (and sometimes of exhaustion).
+- ★ **Practical cultural competence for the assistant**:
+  - **Ask, do not assume** — "Is there anything we should know about how your family would like things done?"; "Who should be with him?"; "Is there anyone you would like us to call?"
+  - Learn the **common practices** in your area, but treat each family as **individual** — people vary widely within any religion or community.
+  - Respect **care of the body** — ask before washing, removing jewellery or sacred threads, or straightening limbs; ask whether the family wish to wash or prepare the body, which direction the body should face, who may touch it, and whether same-gender care is required.
+  - Facilitate rituals where possible — space for prayers, lamps (★ **never near oxygen**), religious leaders, holy water, music, recitation.
+  - Avoid thoughtless phrases and **cultural assumptions** about meals, flowers, dress and photographs.
+  - Provide **interpreters** rather than relying on children to translate bad news.
+  - ★ Document the family's wishes in the care plan so every shift knows.
+- **Migration and distance** – families separated by migration face **delayed funerals**, inability to see the body, absence from rituals, guilt and intense **disenfranchised grief**; support may include video links for rituals, keepsakes, photographs and written accounts of the death.
+
+> In India: mourning practices are highly diverse. Hindu families commonly perform **cremation (usually within 24 hours)**, with ritual periods such as the **13-day mourning (terahvin)**, **shraddha** and annual **pitru paksha** observances; Muslim families perform **ghusl** (washing) and **kafan** (shrouding) with **burial as soon as possible**, followed by mourning periods and **iddah** for widows; Christian families hold funerals and memorial services; Sikh families perform **Antim Sanskar** with the **Sahaj Paath** and **bhog**; Parsi, Jain, Buddhist and tribal communities have their own practices. Widows may face **social restrictions**, loss of status and financial insecurity; children are sometimes excluded from rituals. Staff should ask about and facilitate the family's own practices, support **death certification and documentation** (needed for pensions, insurance and property), and be aware of entitlements and social welfare schemes.
+
+## 6. Grief in health workers
+- ★ **Staff grieve too.** Nurses, assistants, doctors and volunteers form real relationships with patients and families, and repeated losses accumulate. Pretending otherwise leads to burnout and poorer care.
+- **Terms**:
+
+| Term | Meaning |
+|---|---|
+| **Burnout** | **Emotional exhaustion**, **depersonalisation/cynicism** and a **reduced sense of accomplishment**, caused by chronic workplace stress (workload, lack of control, insufficient reward, unfairness, values conflict) |
+| **Compassion fatigue (secondary traumatic stress)** | A **reduced capacity for empathy** arising from exposure to others' suffering — often sudden in onset |
+| **Vicarious trauma** | Lasting change in one's own beliefs and worldview from repeated exposure to others' trauma |
+| **Moral distress** | Knowing the right thing to do but being **unable to do it** because of constraints (lack of medicines, staffing, policy, family demands) |
+| **Cumulative / disenfranchised grief** | Repeated losses with **no recognised right to grieve** ("you are only staff") and no time to process before the next death |
+| **Compassion satisfaction** | ★ The **positive** counterpart — the fulfilment and meaning derived from caring well; it protects against burnout |
+
+- **Warning signs in yourself and colleagues** – exhaustion that rest does not fix, dreading work, irritability with patients or family, emotional numbness or detachment, avoiding certain patients or rooms, crying easily or not at all, intrusive thoughts and images, sleep disturbance, headaches and infections, increased alcohol, tobacco or sedative use, cynicism, absenteeism, over-involvement with one patient, and ★ **mistakes and near misses**.
+- **Why palliative work is particularly demanding** – repeated deaths, identification with patients of one's own age or family situation, young patients and children, traumatic deaths, witnessing bleeding or agitation, families' anger, **moral distress** about limited resources, and in India often **working alone in the community** with long travel and little supervision.
+- ★ **Self-care strategies**:
+  - **Acknowledge the loss** — allow yourself to feel it, name it, and do not apologise for being moved; ★ tears in front of a family are usually experienced as caring, provided you do not need the family to comfort you.
+  - **Rituals** — attending a funeral or prayer where appropriate, a moment of silence, a **memory book or remembrance board** in the unit, writing a condolence card, an annual **service of remembrance**.
+  - **Talk** — peer support, a trusted colleague, team **debriefing after difficult deaths**, **clinical supervision** or reflective practice, and ★ formal debriefing after traumatic events (catastrophic bleeds, child deaths, suicides).
+  - **Boundaries** — do not take work home, resist constant availability, learn to say no, take your leave, do not give personal phone numbers routinely, and keep a clear end to the shift (a hand-washing or changing ritual helps).
+  - **Basics** — sleep, food, exercise, rest days, time with family, hobbies, prayer or meditation, time in nature, laughter.
+  - **Meaning** — remember what went well, read the thank-you letters, note the good deaths, and recognise your own **compassion satisfaction**.
+  - **Seek help** — counselling or medical help for persistent low mood, anxiety, trauma symptoms or substance use; this is a sign of professional maturity, not weakness.
+- **What organisations should provide** – manageable caseloads, induction and training in communication and grief, **supervision and debriefing**, time off after traumatic events, access to counselling, remembrance rituals, and a culture where it is safe to say "that one hit me hard". ★ If you are struggling, tell your supervisor — hiding it harms you and your patients.
+
+## Summary
+- Loss may be physical, psychosocial, maturational or situational, and people grieve many losses before a death; grief is the internal experience, mourning its cultural expression, and bereavement the fact of loss, with grief being a normal response rather than an illness, so most people need time, support and information rather than counselling, while 10–20 % develop complicated grief.
+- Grief theories are maps, not rules: Kübler-Ross's denial, anger, bargaining, depression and acceptance describe common reactions but are not sequential stages; Worden's four tasks involve accepting reality, processing pain, adjusting and finding an enduring connection; the dual process model's oscillation between loss-oriented and restoration-oriented coping explains breaks from grief; continuing bonds show that maintaining an inner relationship is healthy; and attachment theory, meaning reconstruction and growing around grief add further insight.
+- Anticipatory grief begins before death in patient, family and staff, encompassing present losses as well as the coming death, with wishing it were over, relief, withdrawal and anger all normal and needing normalisation; it does not reduce later grief but allows the four things that matter most, practical preparation, involvement of children and preparation for the last hours.
+- Normal grief produces physical symptoms such as chest tightness, hollowness, fatigue and sleep disturbance; emotional reactions including yearning, anger, guilt, anxiety and relief; cognitive effects such as disbelief, preoccupation, poor concentration and a sense of presence or brief hallucinations that are not mental illness; and behavioural, social and spiritual changes — with no fixed timetable, waves triggered by anniversaries, and often greater difficulty after the first weeks when support withdraws.
+- Culture shapes mourning more than grief, varying in expression, gender roles, rituals, timeframes, beliefs, disclosure and decision-making; competent care means asking rather than assuming, respecting care of the body, facilitating rituals safely, avoiding assumptions and thoughtless phrases, using interpreters, documenting wishes, and recognising the disenfranchised grief of migrant families, with India's diverse Hindu, Muslim, Christian, Sikh and other practices and the particular vulnerability of widows.
+- Health workers grieve too, and face burnout, compassion fatigue, vicarious trauma, moral distress and cumulative disenfranchised grief, balanced by compassion satisfaction; warning signs include exhaustion, numbness, irritability, avoidance, substance use and errors, and self-care involves acknowledging loss, rituals, peer support and debriefing, boundaries, basic health, meaning and seeking help, supported by organisational supervision, debriefing and a culture that permits staff to admit distress.
+
+## Check your understanding
+1. Distinguish grief, mourning and bereavement.
+2. Give four types of loss with an example of each.
+3. Why is it said that grief is not an illness?
+4. Name the five Kübler-Ross stages and give three limitations of the model.
+5. List Worden's four tasks of mourning.
+6. Explain the dual process model and why oscillation matters.
+7. What is the continuing bonds theory and what practical advice follows from it?
+8. Explain the "growing around grief" image.
+9. Define anticipatory grief and list three present losses that are grieved before death.
+10. What are the "four things that matter most"?
+11. Does anticipatory grief make bereavement easier?
+12. List five physical, five emotional and four behavioural features of normal grief.
+13. Why must you reassure a bereaved person who hears the dead person's voice?
+14. Why may the second year be harder than the first weeks?
+15. What does culture shape, and what does it not change?
+16. Give six questions or actions that show cultural competence around a death.
+17. Define burnout, compassion fatigue and moral distress.
+18. List six self-care strategies for staff.
+
+## Answers
+1. Grief is the internal experience of thoughts, feelings and bodily sensations after a loss; mourning is its outward cultural and religious expression; bereavement is the objective situation of having lost someone significant.
+2. Physical (death of a person, loss of a limb), psychosocial or symbolic (loss of health, role or dreams), maturational (children leaving home, retirement) and situational (accident, disaster, migration).
+3. It is a normal, healthy response to loss, and most bereaved people recover with time, social support and information rather than treatment.
+4. Denial, anger, bargaining, depression and acceptance; limitations — they are not sequential, not universal, were described in dying patients rather than the bereaved, and should never be used to tell someone how they ought to feel or to push them to the next stage.
+5. Accept the reality of the loss, process the pain of grief, adjust to a world without the deceased, and find an enduring connection with them while embarking on a new life.
+6. Bereaved people oscillate between loss-oriented coping (grieving, yearning, remembering) and restoration-oriented coping (new tasks, roles, distraction); oscillation including breaks from grief is healthy and explains apparently contradictory behaviour, reassuring those who feel guilty for having a good day.
+7. That most people keep an ongoing inner relationship with the person who died and that this is normal and comforting; so never advise someone to put away photographs or move on — ask instead how they like to remember the person.
+8. Grief does not shrink; life grows around it, so grief occupies a proportionally smaller part of a larger life but can still fill it completely at anniversaries and triggers.
+9. Grief experienced before an expected death; present losses include the person's former personality and abilities, shared plans and the future, intimacy, income and the relationship as it was.
+10. "Please forgive me", "I forgive you", "Thank you" and "I love you".
+11. No — it does not use up grief or guarantee an easier bereavement, but it does provide irreplaceable opportunities to say goodbye, settle affairs and prepare.
+12. Physical — chest and throat tightness, hollowness in the stomach, fatigue, sleep disturbance, loss of appetite; emotional — sadness, yearning, anger, guilt, anxiety or relief; behavioural — crying, restlessness, searching, social withdrawal, treasuring objects (any correct selection).
+13. Because hearing the voice, footsteps or briefly seeing the person is a very common and often comforting experience of normal grief, not a sign of mental illness — and many people fear they are going mad.
+14. Social support usually fades after the first weeks while the reality of the loss deepens, and the end of formal mourning rituals when relatives leave can bring a severe drop.
+15. Culture shapes how grief may be expressed, by whom, for how long and with what rituals and beliefs; it does not change the underlying pain of loss.
+16. Ask what the family would like rather than assuming, ask who should be present and whom to call, ask before washing the body or removing jewellery or sacred threads, ask about same-gender care and the direction the body should face, facilitate prayers and religious leaders (keeping lamps away from oxygen), use proper interpreters rather than children, and document wishes in the care plan.
+17. Burnout is emotional exhaustion, depersonalisation and reduced accomplishment from chronic workplace stress; compassion fatigue is a reduced capacity for empathy from exposure to others' suffering; moral distress is knowing the right action but being prevented from taking it by constraints.
+18. Acknowledging and naming losses, remembrance rituals and memory books, peer support and team debriefing, clinical supervision, clear boundaries between work and home, attention to sleep, food and exercise, meaning and compassion satisfaction, and seeking counselling or medical help when needed (any six).
+
+=== Unit 2 – Complicated & Prolonged Grief: Study Notes
+## What you will learn in this unit
+- Risk factors for complicated grief
+- Prolonged grief disorder (ICD-11)
+- Depression and suicide risk in bereavement
+- Traumatic and sudden death
+- Disenfranchised grief
+
+> Why this matters to you: most grieving people recover with ordinary human support. A minority become stuck in grief so intense and prolonged that their health, work and relationships break down — and they are at real risk of suicide. Knowing who is at risk, and what the warning signs are, means you can refer the right people to the right help at the right time.
+
+## 1. Risk factors for complicated grief
+- ★ **Risk factors do not predict individuals** — they identify people who should be **offered more support and followed up**. Many high-risk people cope well, and some with no risk factors struggle badly.
+- **Factors relating to the death**:
+  - **Sudden, unexpected or untimely** death.
+  - ★ **Traumatic or violent** death — accident, suicide, homicide, disaster, burns, drowning.
+  - **Death of a child** (at any age) — consistently the most severe bereavement.
+  - Death of a **spouse/partner**, especially in young families.
+  - **Stigmatised** deaths — suicide, HIV, alcohol or drug-related, during pregnancy and childbirth.
+  - **Distressing circumstances** — uncontrolled pain, bleeding, agitation, dying alone, dying in a strange place, witnessing the death, **being unable to see the body** or attend the funeral.
+  - **Multiple deaths** or multiple losses in a short period.
+  - Deaths where the family felt they were given **no warning**, or felt **misled**.
+- **Factors relating to the bereaved person**:
+  - ★ **Dependent or very close relationship**, or a highly **ambivalent/conflicted** relationship (unresolved anger, abuse, estrangement).
+  - **Previous mental illness** — depression, anxiety, PTSD, previous **suicide attempt**, substance misuse.
+  - **Previous unresolved losses** and multiple past bereavements.
+  - **Insecure attachment style**, low self-esteem, excessive dependency.
+  - **Age extremes** — children and older adults; **parents**, and **older widowers** living alone.
+  - Guilt or **perceived responsibility** for the death; caregiver exhaustion.
+  - Difficulty with the **practical consequences** — poverty, loss of income, debt, housing and legal problems, dependent children.
+- **Social factors**:
+  - ★ **Lack of social support**, isolation, few confidants.
+  - **Family conflict**, or a family unable to talk about the death.
+  - **Migration or distance**, inability to perform rituals.
+  - **Stigma, discrimination and exclusion** (widows, unmarried partners, LGBTQ+ partners, caste or community discrimination).
+  - Concurrent crises — illness in another family member, job loss, disaster.
+- **Protective factors** – a supportive family and community, good communication, a sense of having done their best for the person, adequate preparation and honest information, faith or meaning systems, participation in rituals, financial security, previous resilience, and ★ **good end-of-life care with the symptoms well controlled**.
+
+## 2. Prolonged grief disorder (ICD-11)
+- ★ Grief itself is **not** a mental disorder. However, a minority develop a persistent, disabling grief reaction that is now formally recognised:
+- **Prolonged grief disorder — ICD-11 (6B42)**:
+  - **Persistent and pervasive grief response** following the death of a partner, parent, child or other person close to the bereaved.
+  - Characterised by **longing for the deceased** or **persistent preoccupation** with them, accompanied by **intense emotional pain** — such as sadness, guilt, anger, denial, blame, difficulty accepting the death, feeling one has lost a part of oneself, an inability to experience positive mood, emotional numbness, or difficulty engaging with social or other activities.
+  - Persisting for ★ **at least 6 months** after the loss (ICD-11), and clearly **exceeding expected social, cultural or religious norms** for that person's culture and context.
+  - Causing ★ **significant impairment** in personal, family, social, educational, occupational or other important areas of functioning.
+  - ★ **DSM-5-TR** includes a similar diagnosis (also called prolonged grief disorder) with a threshold of **12 months** for adults and **6 months** for children and adolescents.
+- **Prevalence** – about **10 %** of bereaved adults overall (higher after violent or unexpected deaths, and after the death of a child — reported at 25 % or more in some studies).
+- ★ **Key distinctions**:
+
+| Feature | Normal (integrated) grief | Prolonged grief disorder |
+|---|---|---|
+| **Course** | Pain comes in **waves** that gradually become less frequent; good days appear | Pain is **constant and unremitting**; little improvement over months |
+| **Function** | Gradually resumes work, relationships and daily life | **Cannot function** — work, relationships and self-care break down |
+| **Yearning** | Intense early, then eases; memories become bearable and often comforting | **Persistent, intense yearning and preoccupation** |
+| **Acceptance** | Reality of the death is gradually accepted | Persistent **disbelief**, feeling it is not real, or refusal to accept it |
+| **Behaviour** | Reminders are gradually tolerated | ★ **Extreme avoidance** of reminders, or the opposite — **excessive proximity-seeking**, keeping the room as a shrine, wearing the clothes, constant visits to the grave |
+| **Identity** | Identity gradually rebuilt | "Part of me died", no sense of purpose, **inability to imagine a future** |
+| **Culture** | Within cultural norms | Clearly **beyond** cultural expectations |
+
+- ★ **Cultural caution** – mourning periods, grave visiting and ritual expressions of grief vary widely; what looks "excessive" in one culture may be entirely normal in another. The diagnosis explicitly requires that the response **exceeds the person's own cultural norms**, and should be assessed with cultural knowledge.
+- **Treatment** – **grief-focused psychotherapy** (complicated grief treatment, CBT for grief), which is **more effective than antidepressants alone** for prolonged grief; medicines are used for co-existing depression, anxiety or PTSD. ★ Referral should be to a **trained counsellor, psychologist or psychiatrist** — not managed by untrained staff.
+
+## 3. Depression and suicide risk in bereavement
+- **Grief and depression overlap** but are not the same:
+
+| Feature | Grief | Depression |
+|---|---|---|
+| **Mood** | Comes in **waves**, triggered by reminders; capable of **pleasure and humour** between waves | **Persistent** low mood most of the day, most days; pervasive **anhedonia** |
+| **Self-esteem** | Generally **preserved** (though guilt about specifics is common) | ★ **Worthlessness**, global self-criticism, feeling fundamentally bad |
+| **Thoughts of death** | Wishing to join the deceased, or not caring whether one lives — often **without a plan** | ★ Active **suicidal ideation, plans or intent**, feeling life has no value at all |
+| **Connection** | Still relates to others, comforted by support | Withdrawn, cannot be comforted or engaged |
+| **Course** | Gradual improvement | Static or worsening without treatment |
+
+- ★ **Depression can occur with grief** — and should be treated. Up to **a third** of bereaved people meet criteria for depression at one month, falling over time; persistent depression at **6–12 months** needs treatment.
+- ★ **Suicide risk is genuinely raised after bereavement**, particularly in the **first weeks and months**, after the death of a **spouse** (especially **older men living alone**), after the death of a **child**, after **suicide bereavement** (where risk is substantially increased), and where there is previous mental illness, substance misuse, isolation or financial ruin.
+- ★ **Asking about suicide**:
+  - **Ask directly, calmly and without judgement**: "Some people who are grieving this badly think about ending their own life. Have you had thoughts like that?" ★ **Asking does not plant the idea or increase risk** — it usually brings relief.
+  - Explore: thoughts only, or a **plan**? **Means available** (pesticides, medicines, rope, firearms)? Any **preparations** (giving things away, writing notes, settling affairs)? **Previous attempts**? What is **holding them back** (children, faith, family)?
+  - ★ **Warning signs** – talk of being a burden, having no reason to live, wanting to join the deceased, hopelessness, saying goodbye, giving away possessions, sudden calm after severe distress, increasing alcohol use, self-neglect, and withdrawal.
+- ★ **What to do**:
+  1. ★ **Stay with the person** — do not leave someone at immediate risk alone.
+  2. Listen without panic or lecturing; take every statement seriously.
+  3. ★ **Do not promise confidentiality** you cannot keep — say honestly that you must share this to keep them safe.
+  4. ★ **Report immediately** to your supervisor/doctor, and arrange **urgent mental health assessment**.
+  5. Help **reduce access to means** (ask the family to remove or lock away pesticides, medicines and weapons) — ★ in rural India, **pesticide** access is a leading means and its restriction saves lives.
+  6. Mobilise support — family members staying with them, contacts, follow-up appointments, ★ **helpline numbers** (in India, the government **Tele-MANAS** helpline **14416**, and NGO helplines such as AASRA, Sneha and Vandrevala Foundation).
+  7. Arrange and **document** clear follow-up; never rely on "they promised they would not".
+- **Bereavement by suicide** – carries the heaviest burden: shock, trauma (often finding the body), **intense guilt** and "if only" thinking, **anger** at the deceased, **shame and stigma**, social avoidance by others, difficulty talking about the death, police and legal processes, and ★ a raised risk of suicide in survivors. Support needs honesty, non-judgement, help with practicalities and specialised **suicide bereavement** support where available.
+
+## 4. Traumatic and sudden death
+- **Sudden death** – no time to prepare, no goodbye, unfinished business, shock and disbelief, and often guilt about the last conversation; common after **road traffic accidents**, heart attack, stroke, maternal death, drowning, snakebite, burns, suicide, homicide and disaster.
+- ★ **Traumatic bereavement** combines grief with **traumatic stress**: intrusive images and flashbacks of the death or the body, nightmares, hyperarousal and startle, avoidance of reminders, and a shattered sense of safety. Grief cannot proceed while trauma symptoms dominate, so trauma may need addressing first.
+- **Post-traumatic stress disorder (PTSD)** – consider when, for more than a month, there is **re-experiencing** (flashbacks, nightmares), ★ **avoidance** of reminders, and a **persistent sense of current threat** (hypervigilance, startle), with impairment. ICD-11 also describes **complex PTSD**. PTSD and prolonged grief often coexist and both need treatment.
+- **Particular features of traumatic deaths**:
+  - **Disfigurement or absence of the body** — not seeing the body hinders acceptance; where possible, offer a **supported viewing** with careful preparation ("he has a bandage on his head; his face is swollen; you can touch his hand"), and respect the choice not to view.
+  - **Legal processes** — post-mortem, police, inquest, FIR, insurance and compensation claims prolong distress, delay funerals and repeatedly reopen the loss.
+  - **Media intrusion** in disasters and high-profile deaths.
+  - **Multiple deaths** in one family after disasters or accidents, with grief for several people at once.
+  - **Blame** — of self, of others, of institutions; sometimes anger directed at staff.
+- ★ **Supporting families at the time of a sudden death**:
+  - Inform in person wherever possible, in a **private space**, with a senior person, ★ using **clear, unambiguous words** — "**he died**", not "we lost him" or "he has passed on to a better place" (euphemisms cause confusion and false hope).
+  - **Warning shot** — "I am afraid I have very bad news"; then pause and allow silence.
+  - Allow **silence, tears, anger and physical reactions**; do not rush to explain or reassure; stay present.
+  - Offer **water**, a seat, privacy, a phone to call relatives and help contacting them.
+  - Give ★ **honest information about what happened** and what will happen next (post-mortem, documents, where the body is, when they can see it), and **repeat** it — people retain very little.
+  - Offer time with the body, with support; allow **touching, holding, talking** and rituals; take **handprints, locks of hair or photographs** if culturally appropriate and wanted.
+  - ★ **Never say** "I know how you feel", "it was God's will", "at least he did not suffer", "you must be strong", "you can have another child", "time heals", or "it could have been worse".
+  - Provide **written information** and contact numbers; arrange **follow-up**, as shock means nothing said now is remembered.
+  - ★ **Psychological debriefing in a single session is not recommended** (it may increase harm); offer **practical and social support** first, with **watchful waiting** and referral if symptoms persist beyond a month.
+
+## 5. Disenfranchised grief
+- **Disenfranchised grief (Kenneth Doka)** – ★ grief that is **not openly acknowledged, socially validated or publicly mourned**. The person has no recognised "right to grieve", so they get no condolence, no rituals, no leave from work and no support — which intensifies and prolongs grief.
+- **Five classic types (Doka)**:
+
+| Type | Examples |
+|---|---|
+| **The relationship is not recognised** | **Unmarried or secret partners**, **LGBTQ+ partners**, ex-spouses, in-laws, friends, foster carers, colleagues, ★ **professional carers and nurses**, neighbours, domestic staff who were close to the family |
+| **The loss is not recognised** | **Miscarriage**, **stillbirth**, **abortion**, neonatal death, **infertility**, **loss of a pet**, loss of a body part, **loss of a person to dementia ("ambiguous loss" — the person is alive but psychologically absent)**, loss to addiction, loss of home or country through migration, missing persons |
+| **The griever is excluded** | ★ **Children** ("they are too young to understand"), people with **intellectual disability** or dementia, very old people, people with mental illness, prisoners |
+| **The death is stigmatised** | **Suicide**, **HIV/AIDS**, alcohol or drug-related death, death in custody, homicide, death during a stigmatised pregnancy |
+| **The way the person grieves** | Those who show no tears and are judged "cold", or those whose expression is judged "excessive" or "attention-seeking" |
+
+- **Ambiguous loss (Pauline Boss)** – ★ loss **without closure**: either the person is **physically absent but psychologically present** (missing, migrated, abducted) or **physically present but psychologically absent** (advanced dementia, severe brain injury, coma, addiction). There is no body, no funeral and no certainty, so grief cannot be completed; families oscillate between hope and despair and often feel frozen. Support means **naming the ambiguity**, giving permission to hold both hope and grief, and finding partial rituals and meaning rather than demanding closure.
+- ★ **How to enfranchise grief** — what you can actually do:
+  - **Name and acknowledge** the loss out loud: "You have lost someone very important to you"; use the dead person's **name**.
+  - Ask **who else** is grieving and may be overlooked — partners, friends, carers, siblings, grandparents, ★ **children**, domestic staff.
+  - Include excluded people in **information and rituals**, in age- and ability-appropriate ways.
+  - Validate **perinatal loss** — ★ acknowledge the baby as a baby, use the **name** if given, offer to see and hold, take **photographs, handprints and footprints, a blanket or name band**, and remember that **fathers and partners** grieve and are routinely overlooked; never say "you can have another", "it was for the best" or "at least you have other children".
+  - Validate **dementia grief** — families grieve repeatedly over years ("**living bereavement**") and may feel guilty for grieving someone still alive.
+  - Acknowledge **staff grief** (Unit 1), including that of community health workers and volunteers.
+  - Provide **memorials** that include unrecognised losses — remembrance books, services, candle lighting, a tree or plaque.
+  - Challenge stigmatising language and gossip about suicide, HIV and addiction, and ★ maintain **confidentiality** so families are not exposed.
+
+## Summary
+- Risk factors for complicated grief relate to the death (sudden, traumatic, child death, stigmatised, distressing circumstances, multiple losses), the person (dependent or conflicted relationships, previous mental illness, past unresolved losses, age extremes, guilt, poverty) and social context (isolation, family conflict, distance, stigma), while protective factors include support, honest information, participation in rituals, faith, financial security and good symptom control at the end of life; risk factors identify who to follow up rather than predicting individuals.
+- Prolonged grief disorder in ICD-11 requires persistent, pervasive longing or preoccupation with intense emotional pain lasting at least six months (twelve in DSM-5-TR for adults), clearly exceeding the person's cultural norms and causing significant impairment, affecting about 10 % of bereaved adults; it is distinguished from normal grief by constant rather than wave-like pain, loss of function, persistent disbelief, extreme avoidance or shrine-like proximity seeking and an inability to imagine a future, and is treated with grief-focused psychotherapy rather than antidepressants alone.
+- Grief and depression overlap but differ in wave-like versus persistent mood, preserved versus damaged self-esteem and passive versus active suicidal thinking; depression can coexist and needs treatment, suicide risk is genuinely raised especially in older widowers, bereaved parents and those bereaved by suicide, and risk is managed by asking directly without judgement, staying with the person, not promising confidentiality, reporting immediately, restricting access to means such as pesticides, mobilising support and helplines such as Tele-MANAS 14416, and documenting follow-up.
+- Sudden and traumatic deaths combine grief with traumatic stress including flashbacks, avoidance and hyperarousal that may need treatment before grief can proceed, complicated by disfigurement or absence of the body, legal processes, media intrusion, multiple deaths and blame; families are best supported by private, clear, euphemism-free news-giving, allowing silence and strong reactions, honest repeated information, supported viewing of the body, mementoes, avoidance of harmful clichés, written information and follow-up, while single-session psychological debriefing is not recommended.
+- Disenfranchised grief is grief without social recognition, arising when the relationship, the loss, the griever, the death or the style of grieving is not accepted — including unmarried and LGBTQ+ partners, professional carers, miscarriage, stillbirth, dementia, children, suicide and HIV — and ambiguous loss leaves families without closure; it is enfranchised by naming the loss, using names, identifying overlooked grievers, including children, validating perinatal and dementia grief with mementoes and acknowledgement, recognising staff grief, providing inclusive memorials and challenging stigma while protecting confidentiality.
+
+## Check your understanding
+1. Why are risk factors used for follow-up rather than prediction?
+2. List six risk factors relating to the death itself.
+3. List five risk factors relating to the bereaved person.
+4. Name four protective factors.
+5. Give the ICD-11 criteria for prolonged grief disorder.
+6. How does the DSM-5-TR threshold differ?
+7. Give five features that distinguish prolonged grief disorder from normal grief.
+8. Why must culture be considered before diagnosing prolonged grief?
+9. What is the recommended treatment for prolonged grief disorder?
+10. Give four differences between grief and depression.
+11. Who is at particularly high risk of suicide after bereavement?
+12. How should you ask about suicidal thoughts, and does asking increase risk?
+13. List six warning signs of suicide risk.
+14. What six actions should follow a disclosure of suicidal thoughts?
+15. What additional burdens does bereavement by suicide carry?
+16. What is traumatic bereavement and why may trauma need treating before grief?
+17. List six things to do and six things never to say when breaking news of a sudden death.
+18. Why is single-session psychological debriefing not recommended?
+19. Define disenfranchised grief and give an example of each of Doka's five types.
+20. What is ambiguous loss and how is it supported?
+
+## Answers
+1. Because they identify groups needing extra support and follow-up but cannot predict how any individual will grieve — many high-risk people cope well and some low-risk people struggle.
+2. Sudden or unexpected death, traumatic or violent death, death of a child, death of a spouse in a young family, stigmatised death such as suicide or HIV, distressing circumstances such as uncontrolled symptoms or dying alone, inability to see the body, multiple deaths (any six).
+3. A dependent or highly ambivalent relationship, previous mental illness or suicide attempt, previous unresolved losses, insecure attachment or excessive dependency, age extremes, guilt or perceived responsibility, caregiver exhaustion, poverty and practical crises (any five).
+4. Supportive family and community, honest information and adequate preparation, participation in rituals, faith or meaning systems, financial security, previous resilience, good end-of-life care with symptoms controlled (any four).
+5. A persistent, pervasive grief response with longing for or preoccupation with the deceased accompanied by intense emotional pain, lasting at least six months, clearly exceeding the person's social, cultural or religious norms, and causing significant impairment in functioning.
+6. DSM-5-TR requires twelve months for adults and six months for children and adolescents.
+7. Constant rather than wave-like pain with no improvement, inability to function, persistent disbelief or refusal to accept the death, extreme avoidance of reminders or shrine-like proximity-seeking, loss of identity and inability to imagine a future (any five).
+8. Because mourning periods, grave visiting and expressions of grief vary widely, and the diagnosis requires the response to exceed the person's own cultural norms.
+9. Grief-focused psychotherapy such as complicated grief treatment or CBT for grief, which is more effective than antidepressants alone, with medicines for coexisting depression, anxiety or PTSD.
+10. Grief comes in waves with retained capacity for pleasure while depression is persistent with pervasive anhedonia; self-esteem is preserved in grief but worthlessness is typical of depression; grief may bring passive wishes to join the deceased whereas depression brings active suicidal ideation and plans; grieving people can still be comforted and gradually improve, whereas depression is static or worsens.
+11. Older men bereaved of a spouse and living alone, bereaved parents, those bereaved by suicide, and those with previous mental illness, substance misuse, isolation or financial ruin.
+12. Directly, calmly and without judgement, for example "some people grieving this badly think of ending their own life — have you had such thoughts?"; asking does not plant the idea or increase risk and usually brings relief.
+13. Talk of being a burden or having no reason to live, wanting to join the deceased, hopelessness, saying goodbye or giving away possessions, a sudden calm after severe distress, increasing alcohol use, self-neglect and withdrawal (any six).
+14. Stay with the person, listen without panic or lecturing, do not promise confidentiality, report immediately and arrange urgent mental health assessment, help restrict access to means such as pesticides and medicines, mobilise family support and helplines, and arrange and document follow-up.
+15. Shock and often trauma from finding the body, intense guilt and "if only" thinking, anger at the deceased, shame and stigma with social avoidance, difficulty talking about the death, police and legal processes, and a raised risk of suicide in survivors.
+16. Grief combined with traumatic stress symptoms such as flashbacks, nightmares, hyperarousal and avoidance; grief cannot proceed while intrusive trauma symptoms dominate, so trauma may need treating first.
+17. Do: inform in person in a private space, give a warning shot, use clear words such as "he died", allow silence and strong reactions, offer water, a seat and help contacting relatives, give honest repeated information, offer time with the body and mementoes, provide written information and follow-up. Never say: "I know how you feel", "it was God's will", "at least he did not suffer", "you must be strong", "you can have another child", "time heals" or "it could have been worse".
+18. Evidence shows it does not prevent PTSD and may increase harm; practical and social support with watchful waiting and later referral is preferred.
+19. Grief that is not openly acknowledged, socially validated or publicly mourned — for example an LGBTQ+ or unmarried partner (relationship unrecognised), miscarriage or dementia (loss unrecognised), a child or person with intellectual disability (griever excluded), death by suicide or HIV (death stigmatised), and someone judged cold for not crying (style of grieving).
+20. Loss without closure, where the person is physically absent but psychologically present (missing, migrated) or physically present but psychologically absent (dementia, severe brain injury); it is supported by naming the ambiguity, giving permission to hold hope and grief together, and finding partial rituals and meaning rather than demanding closure.
+
+
+=== Unit 3 – Supporting the Bereaved: Study Notes
+## What you will learn in this unit
+- Listening and presence
+- What to say and what not to say
+- Practical help
+- Rituals and memorials
+- Bereavement visits and calls
+- Support groups
+
+> Why this matters to you: you cannot take away the pain of a death, and you are not expected to. What you can do is be there, listen without rushing, say the person's name, help with the practical chaos, and keep in touch. Bereaved families remember these things for the rest of their lives.
+
+## 1. Listening and presence
+- ★ **Presence is the intervention.** Research on what bereaved people value most consistently puts **being listened to without judgement** and **not being abandoned** above advice, information or any technique.
+- **What listening well looks like**:
+  - **Sit down** — at **eye level**, not standing over the person or in a doorway; signals that you have time.
+  - **Turn off or silence the phone**; remove physical barriers; sit slightly to the side rather than directly facing, which can feel confrontational.
+  - ★ **Silence is a skill** — allow pauses, count slowly to ten before filling a silence; most important disclosures come after a silence.
+  - **Minimal encouragers** — nodding, "mm", "go on", "tell me more", and a warm tone.
+  - ★ **Open questions** — "How have things been?", "What has been the hardest part?", "What is it like at night?", "Tell me about him" — rather than closed questions that produce yes/no answers.
+  - **Reflecting and paraphrasing** — "It sounds as if you feel you should have done more"; **naming feelings** tentatively — "that sounds very lonely".
+  - **Summarising** at intervals — "So the nights are the worst, and the children are not talking about it. Have I understood?"
+  - **Clarifying** — "When you say you cannot cope, what does that look like day to day?"
+  - **Tolerating distress** — ★ **do not stop someone crying**; offer tissues and stay; crying in front of you is not harm, it is the work of grief. Resist the urge to change the subject, make tea at the critical moment, or jump in with solutions.
+  - ★ **Use the dead person's name** and the word "**died**" — not "passed", "lost", "gone". Using the name tells the family the person mattered and gives permission to talk about them.
+  - **Follow the person's lead** on faith, culture and how much they want to say; let them repeat the story of the death as often as they need — ★ **repetition is how the reality is absorbed**, not a sign of being stuck.
+  - **Touch** — a hand on the arm or holding a hand can convey more than words, ★ but check cultural and gender appropriateness, and ask or follow their lead.
+- ★ **Barriers to listening you must notice in yourself** — the urge to fix, to reassure prematurely, to compare ("my mother died too"), to fill silence, to move on because you are uncomfortable or late, to avoid the room, and to talk about yourself. Your discomfort is the main reason conversations get shut down.
+- **Confidentiality** – what families share is confidential within the team; ★ share only what is needed for care, never gossip, and tell them honestly if something (such as risk of self-harm or child protection) must be passed on.
+- **Your limits** – ★ you are not a counsellor. You listen, support, normalise, inform and refer. Know when to say: "That sounds very hard — I think it would help to talk to someone trained in this; may I arrange it?"
+
+## 2. What to say and what not to say
+- **Helpful things to say**:
+
+| Phrase | Why it helps |
+|---|---|
+| "**I am so sorry that [name] died.**" | Clear, honest, uses the name and the word died |
+| "**I don't know what to say.**" | Honest — far better than a cliché; shows you are not pretending |
+| "**Tell me about him/her.**" | Invites the story; treats the person as someone who mattered |
+| "**What has it been like for you?**" | Opens space without assuming |
+| "**It is not surprising you feel like this.**" | Normalises without minimising |
+| "**Take whatever time you need.**" | Removes pressure to perform recovery |
+| "**I will come again on Thursday.**" / "**I will call you next week.**" | A specific promise — and then keep it |
+| "**Would it help if I [specific task]?**" | Practical, concrete help |
+| "**I remember when he…**" (a genuine memory) | Families treasure hearing memories from staff |
+| "**You did everything you could for her.**" (when true) | Directly addresses guilt — a very common need |
+
+- ★ **Things never to say**, and why:
+
+| Avoid | Why it harms |
+|---|---|
+| "**I know how you feel.**" | You do not; it shifts attention to you and often provokes anger |
+| "**It was God's will / it was meant to be / everything happens for a reason.**" | Imposes meaning; may be comforting **only if the person says it themselves** |
+| "**At least he is out of pain / at least you had him for 80 years / at least you have other children.**" | ★ Any sentence starting "at least" minimises the loss |
+| "**You must be strong / don't cry / be brave for the children.**" | Forbids grief and burdens the person with performing strength |
+| "**Time heals / you will get over it / life goes on.**" | Dismissive; grief changes rather than ends |
+| "**You can have another baby / you are young, you will marry again.**" | Treats the person who died as replaceable |
+| "**He is in a better place / she is at peace now.**" | A religious assumption, and no comfort if they want them **here** |
+| "**You should be over it by now / it has been six months.**" | Shames the bereaved and silences them |
+| "**Keep busy / don't think about it.**" | Encourages avoidance, which prolongs grief |
+| "**Call me if you need anything.**" | ★ Well-meant but useless — bereaved people never call. Offer something **specific** instead |
+
+- **Talking with the dying and their family before death** – answer questions honestly within your role, do not lie or make promises you cannot keep ("you will be fine", "he will come home"), use **clear words** rather than euphemisms, and refer questions about diagnosis and prognosis to the doctor or nurse.
+- ★ **Collusion** – when the family asks staff **not to tell** the patient ("it will kill him to know"). This is common in India and many cultures and comes from love and protection. Handle it with respect, not confrontation: acknowledge their fear, ask what they are most afraid will happen, ask what the patient themselves has been saying and asking, explain that no one will force information on the patient but that **direct questions will be answered honestly**, and agree a shared plan with the senior nurse or doctor. ★ Never go behind the family's back and never lie outright to a patient who asks you directly — say instead, "That is an important question — let me ask the doctor to come and talk with you."
+- **Anger** – bereaved people are often angry, sometimes at staff. ★ Do not take it personally, do not argue or defend; listen, acknowledge ("you feel she should have been seen sooner"), apologise for distress where appropriate without admitting blame on behalf of others, ensure safety, and escalate serious complaints properly.
+
+## 3. Practical help
+- ★ Practical help is often what is needed **most and offered least**. Grief impairs concentration, memory and decision-making, and bereavement in India frequently brings a severe **financial** shock, especially where the person who died was the main earner.
+- **Immediately after a death**:
+  - Help the family **contact relatives** and arrange transport.
+  - Explain **what happens next** — care of the body, where the body will be kept, when they can see it, release procedures and timings, and what documents are needed.
+  - ★ **Documentation** — the **medical certificate of cause of death (Form 4/4A)** and **registration of the death** (within **21 days** in India) to obtain the **death certificate**, which is needed for **pension, insurance, bank accounts, property transfer, remarriage and school records**. ★ Advise the family to obtain **several certified copies**.
+  - Return **belongings** carefully, listed and in a respectful bag (not a rubbish bag); ★ ask before returning spectacles, dentures or rings that may be wanted or needed.
+  - Help with **funeral arrangements** information, and with **transport of the body** to the home village if required.
+  - Advise on **safe disposal of medicines** — ★ particularly important where opioids, sedatives or pesticides are in the house (suicide risk).
+  - Arrange **equipment collection** (bed, oxygen concentrator, wheelchair) — ★ not too quickly, as abrupt removal the day after a death can feel brutal; ask what they prefer.
+- **In the following weeks** – help the family identify what needs doing and in what order, written down:
+  - **Entitlements and schemes** (through a social worker where available) — employee provident fund, gratuity, insurance claims, **widow pension** and the **National Social Assistance Programme (IGNWPS, IGNOAPS)**, **National Family Benefit Scheme** (a lump sum on the death of the primary breadwinner), Ayushman Bharat/PM-JAY, ESI, Sanjay Gandhi and state schemes, ration card and Aadhaar updates, bank nominee claims, and compensation after accidents.
+  - **Legal** – will, succession or legal heir certificate, property and tenancy transfer, guardianship of children; refer for legal aid (**District Legal Services Authority** provides free legal aid).
+  - **Children's needs** – school fee concessions, informing the school, continuity of education.
+  - **Practical daily life** – cooking, childcare, travel to hospital to collect reports, help for those who cannot read or who have never handled money, banking or official offices.
+  - ★ **Offer specific, concrete help** rather than "let me know if you need anything": "I am going to the bazaar — shall I bring vegetables?", "Shall I come with you to the registrar's office on Monday?", "I can sit with the children while you go to the bank."
+  - **Rebuild routine gradually** — meals, sleep, medicines for their own illnesses (★ bereaved people neglect their own health and miss their own appointments), and encourage a return to work at their own pace.
+  - ★ Check that **the bereaved person's own health needs** are met — chronic disease medicines, blood pressure, diabetes, mental health.
+
+## 4. Rituals and memorials
+- ★ **Rituals do real psychological work.** They make the death **real**, give grief a **permitted outlet and a container**, mobilise the **community**, mark **transition of roles** (widow, orphan, heir), and provide **continuing bonds**. People who are unable to perform or attend rituals commonly grieve harder.
+- **Traditional rituals** – funeral and last rites, washing and shrouding, cremation or burial, prayers and recitations, mourning periods, community feeding, memorial days and anniversaries. ★ Your role is to **facilitate, not to direct** — provide space, privacy, time, and permission; ask what the family needs; never hurry a family through the moments after a death for the sake of the ward routine.
+- **Supporting rituals in institutions**:
+  - A quiet room or screened space; allow **as many family members** as practical; allow children if the family wishes.
+  - Permit religious leaders, prayers, singing, recitation, holy water, tulsi, Zamzam, anointing, lamps (★ **never near oxygen**).
+  - Allow the family to **wash, dress or prepare the body** where they wish to and local policy permits; ask about **jewellery, sacred threads, head covering, direction of the body** and **same-gender** care.
+  - Allow **time with the body**, touching and holding, including for children if they wish and are prepared.
+  - ★ Offer **mementoes** where appropriate — a lock of hair, handprints or footprints (especially for babies and children), a photograph, the name band, a blanket, a written note of what happened.
+- **Creating new rituals and memorials** – where traditional rituals are impossible (migration, disaster, pandemic restrictions, missing body) or insufficient:
+  - **Memory boxes** and memory books (Unit 4), photo albums, letters to the person who died.
+  - **Candle or lamp lighting** at a set time; a **remembrance book** in the unit; **annual remembrance or memorial services** run by hospices (highly valued by families and staff alike).
+  - **Planting a tree**, a plaque, a stone painted by children, donating in the person's name, completing something they had begun.
+  - Marking **anniversaries and festivals** deliberately rather than dreading them — deciding in advance how to spend the first Diwali, Eid, Christmas or birthday, and who to spend it with.
+  - **Online memorials** and video links for family abroad.
+- ★ **Staff remembrance** – signing a **condolence card** as a team, a minute's silence, a remembrance board, attending the funeral where appropriate — these help staff (Unit 1) and mean a great deal to families.
+
+## 5. Bereavement visits and calls
+- **Purpose** – ★ to show the family they are not forgotten, to **check how they are coping**, to **normalise** grief, to identify those needing more help, to answer unresolved questions about the death, and to close the relationship with the service respectfully.
+- ★ **Timing (a typical service schedule — follow your own protocol)**:
+
+| Contact | Timing | Purpose |
+|---|---|---|
+| **Condolence card or letter** | **Within 1–2 weeks** | Acknowledgement; names the person who died |
+| **First call or visit** | **2–6 weeks** | How are they managing; practical issues; normalise reactions; risk screen |
+| **Mid-point contact** | **3 months** | Support has often withdrawn; check function, health, children |
+| **Later contact** | **6 months** | ★ Screen for **prolonged grief** indicators and depression |
+| **Anniversary contact** | **Around 1 year** (and the death anniversary) | Acknowledge the hardest day; usually the final routine contact |
+| **Extra contacts** | As indicated by risk | High-risk families get more frequent and longer follow-up |
+
+- **Preparing for a visit or call**:
+  1. ★ **Read the notes first** — the dead person's **name**, the date and circumstances of death, who the family members are and their names, children, risk factors, and anything promised at the last contact.
+  2. Check it is a suitable time; identify yourself clearly and say **why you are calling** ("I am calling from the palliative care team about Mr Sharma — we like to keep in touch with families").
+  3. ★ **Confirm you are speaking to the right person before mentioning the death** — telling the wrong person, or a child, can cause serious harm.
+  4. Choose a private place at your end; have information and referral numbers ready.
+- **During the visit or call**:
+  - Offer condolences by name; ★ **ask how they are, and then listen** rather than working through a checklist.
+  - Ask about: how the days and especially the **nights** are, eating and sleeping, their own health and medicines, who is around them, how the **children** are, practical and financial problems, work, and what helps.
+  - Ask ★ **"Is there anything about his death that you are still wondering about?"** — unanswered questions about the illness, the last hours, medicines or whether something could have been done cause lasting torment; arrange for the doctor or nurse to answer them if you cannot.
+  - **Normalise** reactions and explain that grief comes in waves and that anniversaries will be hard.
+  - ★ **Screen for risk**: inability to function at all, no support, severe self-neglect, alcohol or sedative misuse, hopelessness, and **suicidal thoughts** (ask directly when there is any concern).
+  - Give **information** — leaflets, support groups, helplines — and make a **specific plan** for the next contact.
+  - Record the contact, concerns, actions and the next step; ★ **make referrals the same day** where risk is identified.
+- **Boundaries and safety** – keep visits professional and time-limited, be clear about what the service can and cannot provide, avoid becoming the family's only support, do not take on money matters personally, follow lone-working safety procedures, and ★ **discuss difficult visits in supervision**.
+- **Closing the relationship** – say clearly when the routine contacts are ending, summarise the supports now in place, give the details of how to re-contact help, and acknowledge the relationship: "It has been a privilege to know your family."
+
+## 6. Support groups
+- **What they offer** – ★ **universality** (discovering others feel the same — "I thought I was going mad"), **hope** from those further along, **mutual help**, practical tips, a safe place to say unsayable things (anger at the dead person, relief, guilt), social contact at a time of isolation, and a chance to **help others**, which restores purpose.
+- **Types**:
+
+| Type | Features |
+|---|---|
+| **Open (drop-in)** | Anyone may attend any session; flexible, low commitment; membership changes |
+| **Closed** | A fixed group for a set number of sessions; deeper trust and sharing |
+| **Facilitated/professional** | Led by a trained counsellor or nurse |
+| **Peer-led / self-help** | Run by bereaved people themselves |
+| **Specific-loss groups** | Bereaved parents, suicide survivors, widows, children's groups, perinatal loss — ★ often more helpful than general groups |
+| **Online / telephone** | Useful for rural areas, disability, caring responsibilities and distance; needs attention to privacy and safeguarding |
+| **Activity-based** | Walking, gardening, cooking, craft, memory-making — particularly good for men and children who prefer "shoulder-to-shoulder" to face-to-face talking |
+
+- **Running a group well** – a **private, accessible venue**; a regular time; ★ **clear ground rules** (confidentiality, no advice-giving, no interrupting, the right to pass, no judgement, no proselytising or recruiting); two facilitators; a planned beginning and end; attention to the person who dominates and the person who never speaks; refreshments; ★ a plan for **someone who becomes very distressed** (a second room, a facilitator to sit with them, follow-up afterwards); and a route to **individual referral**.
+- ★ **Groups are not for everyone** – they can harm when someone is in the **very early raw weeks**, is acutely suicidal, is severely mentally unwell, cannot tolerate others' stories, or is seeking individual therapy. ★ **Screen before joining**, offer individual support as an alternative, and never make attendance a condition of other help. People in very different kinds of loss (a bereaved parent among older widows) often feel more isolated, not less.
+- **Timing** – many people are ready at **2–6 months** rather than immediately; there should be no deadline, and re-joining later should be possible.
+- **In the Indian context** – ★ build on existing structures: **community and neighbourhood networks** (as in the Kerala palliative care model), **self-help groups**, **mahila mandals**, religious congregations, temple, church, mosque and gurdwara groups, **ASHA and anganwadi** workers, school teachers, and **widow collectives**. Attendance may be limited by **travel cost, time away from work, childcare, gendered restrictions on women leaving the house** and stigma — so **home visits, phone groups and WhatsApp-based support** are often more realistic. Use local language, and ensure that groups do not become a place where widows face further judgement.
+- **Signposting** – know your local resources: hospice or hospital bereavement service, counsellors and psychologists, **Tele-MANAS (14416)** and NGO helplines, district mental health programme (DMHP) clinics, legal aid, social welfare offices, child counselling and school counsellors, and faith-based support. ★ Keep a written, up-to-date list with names and numbers, and hand it over rather than reciting it.
+
+## Summary
+- Presence and non-judgemental listening matter more to bereaved people than advice or technique, requiring sitting at eye level, tolerating silence and tears, open questions, reflection and summarising, use of the dead person's name and the word "died", allowing the story to be repeated as often as needed, culturally appropriate touch, and awareness that the listener's own discomfort is what usually closes conversations down, within clear confidentiality and role limits.
+- Helpful responses are honest and specific — saying sorry using the name, admitting not knowing what to say, inviting the story, normalising feelings, offering concrete help and keeping specific promises — while clichés beginning "at least", claims to know how someone feels, imposed religious meaning, instructions to be strong, assertions that time heals, suggestions that the dead are replaceable and vague offers to call if needed all cause harm; collusion requests are handled respectfully without lying to a patient who asks directly, and anger is received without defensiveness.
+- Practical help is the most needed and least offered support: contacting relatives, explaining what happens next, obtaining the medical certificate and registering the death within 21 days with several certified copies, respectful return of belongings, funeral and transport information, safe medicine disposal, sensitive equipment collection, then assistance with pensions, insurance, National Family Benefit Scheme and widow pension entitlements, legal heirship, children's schooling, daily tasks, rebuilding routine and attending to the bereaved person's own neglected health.
+- Rituals make the death real, permit grief, mobilise community and mark role transitions, so staff facilitate rather than direct them, providing space, time, religious observance (with lamps kept away from oxygen), family preparation of the body, time with the body and mementoes such as handprints and locks of hair, while new rituals — memory boxes, candle lighting, remembrance services, tree planting, deliberate marking of anniversaries and online memorials — help where traditional rites are impossible, and staff remembrance supports the team.
+- Bereavement follow-up typically comprises a condolence card within one to two weeks and contacts at two to six weeks, three months, six months and the first anniversary, with more for high-risk families; preparation means reading the notes and confirming the right person before mentioning the death, while the contact itself covers nights, sleep, eating, the person's own health, children, finances, unanswered questions about the death, normalisation and direct risk screening, followed by same-day referral, documentation, clear boundaries and a respectful closure.
+- Support groups offer universality, hope, mutual help and restored purpose in open, closed, facilitated, peer-led, loss-specific, online or activity-based forms, run with a private venue, clear ground rules, two facilitators and a plan for distress; they are not suitable for everyone, so screening, individual alternatives and sensitivity to mismatched losses are essential, and in India groups build on neighbourhood networks, self-help groups, faith congregations and ASHA workers, with home visits and phone or WhatsApp support overcoming cost, distance and gendered barriers, supported by a written signposting list including Tele-MANAS 14416.
+
+## Check your understanding
+1. Why is presence described as the intervention?
+2. List eight features of good listening.
+3. Why should the word "died" and the person's name be used?
+4. Why is repetition of the story of the death not a sign of being stuck?
+5. Name five barriers to listening that come from the listener.
+6. Give six helpful things to say to a bereaved person.
+7. Give eight things never to say and explain why "at least" is always a problem.
+8. Why is "call me if you need anything" unhelpful, and what should replace it?
+9. What is collusion and how should it be handled?
+10. How should you respond to a family's anger at staff?
+11. List eight kinds of practical help needed after a death.
+12. Why must death registration and certified copies be explained?
+13. Why should medicines be disposed of safely and equipment not be collected immediately?
+14. What psychological work do rituals do?
+15. List six ways to facilitate rituals in a hospital or hospice.
+16. Give six examples of new rituals or memorials.
+17. Give a typical bereavement follow-up schedule.
+18. What must you check before mentioning the death on a phone call?
+19. Why ask whether there is anything about the death they are still wondering about?
+20. What does a support group offer, and when can one do harm?
+
+## Answers
+1. Because bereaved people consistently value being listened to without judgement and not being abandoned above advice, information or technique.
+2. Sitting at eye level, removing distractions, allowing silence, minimal encouragers, open questions, reflecting and naming feelings, summarising, clarifying, tolerating distress without stopping tears, using the person's name, following the person's lead, appropriate touch (any eight).
+3. Clear language prevents confusion and false hope, and using the name shows that the person mattered and gives the family permission to talk about them.
+4. Repetition is how the reality of the death is gradually absorbed and accepted.
+5. The urge to fix or reassure prematurely, comparing with one's own losses, filling silences, changing the subject out of discomfort, avoiding the room, talking about oneself, being in a hurry (any five).
+6. "I am so sorry that [name] died", "I don't know what to say", "Tell me about him", "What has it been like for you?", "It is not surprising you feel like this", "I will call you next Thursday", "Would it help if I did [specific task]?", "You did everything you could for her" (any six).
+7. "I know how you feel", "it was God's will", "at least he is out of pain", "you must be strong", "time heals", "you can have another baby", "he is in a better place", "you should be over it by now", "keep busy"; any sentence beginning "at least" minimises and compares the loss instead of acknowledging it.
+8. Because grieving people almost never call; offer something specific instead, such as bringing vegetables, accompanying them to the registrar's office or sitting with the children.
+9. A request from the family not to tell the patient their diagnosis or prognosis; handle it by acknowledging their fear, asking what they most fear will happen and what the patient has been asking, explaining that information will not be forced on the patient but direct questions will be answered honestly, and agreeing a shared plan with the senior nurse or doctor — never lying to a patient who asks directly and never going behind the family's back.
+10. Do not take it personally or argue; listen, acknowledge the feeling, apologise for their distress without assigning blame, ensure safety and escalate serious complaints through the proper process.
+11. Contacting relatives, explaining what happens next, death certification and registration, return of belongings, funeral and body transport, safe medicine disposal, equipment collection, pensions and insurance claims, legal heirship and property, children's schooling, daily tasks and childcare, rebuilding routine, attention to the bereaved person's own health (any eight).
+12. The death certificate is needed for pensions, insurance, bank accounts, property transfer and school records; registration must occur within 21 days and several certified copies are usually required.
+13. Opioids, sedatives and pesticides in the house are a suicide risk in a newly bereaved household; equipment removed abruptly the day after a death can feel brutal, so the family should be asked what they prefer.
+14. They make the death real, give grief a permitted outlet and container, mobilise community support, mark the transition of roles, and provide continuing bonds.
+15. A quiet private space, allowing as many family members as practical including children, permitting religious leaders and observances with lamps kept away from oxygen, allowing the family to wash and dress the body, asking about jewellery, sacred threads and the direction of the body and same-gender care, allowing time with the body, and offering mementoes (any six).
+16. Memory boxes and books, letters to the deceased, candle or lamp lighting, remembrance books and annual memorial services, planting a tree or a plaque, donating in the person's name, deliberately planning anniversaries and festivals, online memorials (any six).
+17. A condolence card within one to two weeks, a first call or visit at two to six weeks, contact at three months, a six-month contact screening for prolonged grief and depression, and an anniversary contact at about one year, with extra contacts for high-risk families.
+18. That you are speaking to the right person — telling the wrong person or a child can cause serious harm.
+19. Because unanswered questions about the illness, the last hours, medicines or whether anything more could have been done cause lasting torment, and can usually be answered by the doctor or nurse.
+20. Universality, hope from those further along, mutual help, practical tips, a safe place for unsayable feelings, social contact and the chance to help others; it can harm someone in the very early raw weeks, someone acutely suicidal or severely mentally unwell, someone unable to tolerate others' stories, someone needing individual therapy, or someone whose loss is very different from the rest of the group.
+
+=== Unit 4 – Children & Grief: Study Notes
+## What you will learn in this unit
+- Children's understanding of death by age
+- Supporting grieving children
+- Involving children in rituals
+- School support
+- Memory boxes
+
+> Why this matters to you: adults protect children by keeping them away from death — and in doing so leave them frightened, confused and alone with their imagination, which is almost always worse than the truth. Children grieve. Including them, telling them the truth in words they can understand, and letting them take part is one of the most protective things an adult can do.
+
+## 1. Children's understanding of death by age
+- ★ Children develop four key **concepts of death** at different ages: **irreversibility** (it is permanent), **universality** (everyone dies, including me), **non-functionality** (the body stops working — no breathing, eating, feeling or pain) and **causality** (things that cause death). Until these are grasped, children interpret death literally and magically.
+
+| Age | Understanding of death | Typical grief reactions | What helps |
+|---|---|---|---|
+| **0–2 years (infants)** | No concept; sense **absence** and the **distress of carers** | Clinginess, crying, changed feeding and sleeping, regression, withdrawal | Keep **routines and familiar carers**, physical comfort, calm handling, consistency |
+| **2–5 years (preschool)** | Death seen as **temporary and reversible** (like sleep or a journey); ★ **magical thinking** — believing their thoughts, words or bad behaviour caused the death; very **literal** | Repeated questioning ("when is he coming back?"), regression (bedwetting, thumb-sucking, baby talk), clinginess, separation anxiety, nightmares, play about death and burial, apparent indifference | ★ **Simple, concrete, honest words** — "his body stopped working and will not work again"; **repeat** patiently; ★ **explicitly say "it is not your fault"**; keep routines; play and drawing |
+| **6–9 years** | Grasp **irreversibility**, beginning to grasp universality; may **personify** death (a ghost, a figure, "the angel of death"); curious about **biological details** (burial, decay, what happens to the body) | Fear for the safety of other family members and themselves, **somatic complaints** (tummy ache, headache), school and concentration problems, anger, guilt, anxiety, asking blunt factual questions | Honest factual answers, permission to ask anything, reassurance about **who will look after them**, help naming feelings, maintain school and friendships |
+| **9–12 years** | Adult-like understanding of **irreversibility, universality and non-functionality**; interest in the meaning and the body | Wanting to appear "normal" to peers, hiding feelings, anger, withdrawal, taking on adult roles, guilt, school difficulties, risk-taking | Honest information including medical facts, choice about involvement, keeping peer life going, outlets through activity and writing |
+| **13–18 years (adolescents)** | Full adult understanding, with **abstract and existential** questions about meaning, injustice and faith | ★ Grief shown as **anger, irritability, risk-taking, substance use, withdrawal to peers, self-harm**; reluctance to talk to adults; sudden adult responsibilities (becoming the earner or carer) | Respect for autonomy and privacy, honest adult-level information, choice about rituals, peer support, access to a **trusted adult outside the family**, watch for depression, self-harm and school dropout |
+
+- ★ **Children grieve in "puddles", not oceans** — they dip in and out, crying deeply one moment and playing happily the next. Adults often misread the playing as "not affected" or "heartless". ★ Short bursts are how children regulate overwhelming feelings, and play **is** their grief work.
+- **Re-grieving** – children **re-process** a death at each developmental stage. A five-year-old who loses a mother will grieve again at ten, at sixteen and at her own wedding or childbirth, each time understanding more. This is normal and not a failure of earlier support.
+- ★ **Children know more than adults think.** They overhear, read faces and whispered phone calls, and notice visitors crying. When no one tells them, they conclude that it is unmentionable, that it is their fault, or that worse is being hidden.
+
+## 2. Supporting grieving children
+- ★ **Telling a child about a death** — the single most important conversation:
+  1. **Who** – ideally a **parent or closest trusted adult**, with a familiar person present; it may be you who supports the adult to do it.
+  2. **Where and when** – ★ a **private, familiar, safe place**, with no hurry, at a time when the child can be held and comforted afterwards (avoid just before school or bed where possible); turn off the television and phones.
+  3. **Prepare** – a warning shot: "I have something very sad to tell you. Come and sit with me."
+  4. ★ **Use clear, concrete language — the words "dead" and "died"**. Never use "**gone to sleep**" (causes fear of sleep and of anaesthesia), "**we lost him**" (children ask why no one is looking), "**taken by God**" (produces anger at God or fear that God will take them too), "**gone away**" (children wait for the return) or "**passed away**".
+  5. **Explain what dead means** in body terms: "his heart stopped beating, his body stopped working — he cannot breathe, eat, move or feel anything, and he will not come back."
+  6. **Give the cause simply and truthfully** — "he had an illness called cancer, and the medicines could not make it better"; ★ for younger children, distinguish it from ordinary illness: "it was not like the cough you had — most people who are ill get better."
+  7. ★ **Answer the three questions every child asks**, even if unspoken: **"Did I cause it?"** (no — explicitly), **"Will it happen to you / to me?"**, and **"Who will look after me?"** — answer the last one concretely with names and arrangements.
+  8. **Allow any reaction** — tears, questions, silence, anger, or going off to play. ★ A child who runs off to play has not failed to understand; they have had enough for now.
+  9. **Expect repetition** — the same questions will be asked many times over days and months; answer them consistently and patiently.
+- ★ **Core principles of support**:
+  - **Honesty, consistency and repetition** — the same story from everyone, in words suited to the age.
+  - ★ **Routine and predictability** — school, meals, bedtime, familiar carers — the most protective single factor for a grieving child.
+  - **Reassurance of care and safety** — tell them clearly who will look after them and that they will not be left.
+  - **Permission for all feelings** — including anger at the person who died, relief, and laughter; "it is all right to be sad, and all right to play".
+  - ★ **Do not burden the child with adult roles** — "you are the man of the house now" and "look after your mother" are harmful; children should not be the parent's main emotional support.
+  - **Let children see adults grieve**, in a contained way: seeing a parent cry and recover teaches that feelings are survivable, whereas hidden grief teaches that feelings are forbidden. If you break down completely, explain afterwards: "I was very sad, and I am all right now."
+  - **Give choices** rather than decisions imposed — about viewing the body, attending rituals, what to keep, going to school.
+  - **Expressive outlets** – ★ drawing, painting, modelling clay, play, **story and puppet play**, writing letters to the person who died, music, physical activity and sport; ask children to draw "our family" or "what happened" rather than interrogating them.
+  - **Physical comfort and presence** — sitting together, reading, holding, doing something side by side; children often talk best **during an activity**, not face to face.
+  - **Watch for** behavioural changes, sleep problems, regression, school refusal, somatic complaints and social withdrawal; ★ reassure parents that these are usually normal and time-limited.
+- ★ **When to refer a child** – persistent (beyond several weeks to months) and severe: inability to speak about or acknowledge the death at all, prolonged regression, ongoing school refusal or marked academic collapse, ★ **self-harm or talk of wanting to die**, aggression or destructive behaviour, substance use, persistent sleep disturbance and nightmares, severe anxiety or clinginess preventing normal activity, depression, or where the **surviving parent is severely depressed or unable to care** — refer to a counsellor, child psychologist, school counsellor or the district mental health programme.
+- **Special situations** – ★ bereavement by **suicide** (tell the truth in age-appropriate words; children usually learn the truth eventually and feel betrayed if lied to), death of a **sibling** (surviving children often feel invisible, guilty for surviving, and burdened by parental grief and by comparison with an idealised dead child — they need individual attention), **death of a parent by HIV** or other stigmatised cause (confidentiality and anti-stigma support), and ★ **children orphaned** and taken into extended family or institutional care (multiple losses at once — the parent, home, school, friends and belongings).
+
+## 3. Involving children in rituals
+- ★ **The evidence is clear: children who are prepared and given a choice to attend funerals and rituals generally do better than those excluded.** Exclusion causes lasting resentment, feelings of unimportance and unanswered questions; inclusion makes the death real, provides community support, and allows them to say goodbye.
+- ★ **Three requirements — preparation, choice and support**:
+  1. **Preparation** – tell the child in detail, beforehand, **what they will see, hear, smell and who will be there**: how long it lasts, what the body will look like ("he will be lying still and will feel cold; he will not wake up"), what the coffin or pyre is, that people will cry loudly and may wail, what the prayers and chanting will be, and what will be expected of them. Use pictures or stories if helpful.
+  2. ★ **Choice** – offer the option genuinely, with no pressure in either direction; make clear that they may change their mind, may leave at any time, and that whatever they choose is **right and not wrong**. Offer alternatives if they decline — a photograph of the day, a visit to the grave later, their own small ritual at home.
+  3. ★ **Support** – assign one **named, trusted adult whose only job is that child** (not the chief mourner, who will be overwhelmed) — to sit with them, answer questions, take them out if needed and return afterwards.
+- **Ways children can take part** – choosing flowers, drawing a picture or writing a letter to put with the body, placing a flower or an object, lighting a lamp or candle, carrying something, reading a poem or prayer, choosing a song, helping prepare food, helping at the memorial, taking a photograph, planting a tree.
+- **Viewing the body** – may be offered with full preparation and choice; it often helps the child accept the reality and dispels frightening fantasies (which are usually worse than the reality). ★ If the body is disfigured, describe honestly what can and cannot be seen, consider covering, and offer touching a hand instead; never force a child to touch or kiss the body, and never force or shame a child who refuses.
+- ★ **Afterwards** – talk about it: what they saw, what they thought, anything that frightened or puzzled them; correct misunderstandings; expect play that re-enacts the funeral (this is healthy processing); mark **future rituals and anniversaries** with the children included.
+- **Cultural note** – in many Indian communities children are kept away from cremation grounds, and women and children may be excluded from certain rites. ★ Work **within** the family's tradition rather than against it: find what is permissible (home prayers, the thirteenth-day ceremony, feeding, visiting later, their own memorial at home) and ensure the child is **told, included in the family's grief and given a role**, even where attendance at the cremation itself is not possible.
+
+## 4. School support
+- ★ School is the **anchor of a bereaved child's life** — routine, friends, achievement and a place where they are not "the grieving one" at home.
+- **Informing the school** – ★ with the family's **consent**, tell the school **promptly** (ideally before the child returns): what has happened, what the child has been told and in what words, what the child knows and does not know, what the family wants other children to be told, who the key contact is, and any practical changes (transport, fees, uniform, meals).
+- **Preparing the return** – agree a **return plan**: when they return, a **meeting with the class teacher** before the first day, ★ what will be said to the class (and by whom), whether the child wants to be greeted or ignored, ★ a **"time-out" card or safe place** (library, counsellor's room) the child may go to without explanation, a **named adult** they can go to, reduced expectations for a period, flexibility over homework and exams, and arrangements for assemblies, Mother's/Father's Day activities and family-tree or "my family" projects that can ambush a bereaved child.
+- **What teachers can do** – acknowledge the death simply and use the dead person's name; expect fluctuating concentration, memory and behaviour; avoid punishing grief-driven behaviour without understanding it; allow tears; watch for **bullying or teasing**, especially around **stigmatised deaths** (suicide, HIV, alcohol); keep the child's **academic and social life going** rather than lowering all expectations permanently; and inform the family of concerns.
+- **Class and peer support** – peers often do not know what to say and so avoid the child, which hurts more than anything said. ★ Help the class to know **simple words** ("I am sorry your father died", "do you want to play?") and allow them to make cards or a memory page. Support friends, who may also be distressed.
+- **Watch for and report** – marked academic decline, school refusal, withdrawal from friends, aggression, somatic complaints at school, **self-harm**, risk-taking, dropping out to work, ★ and in India particularly, **withdrawal from school for economic reasons or to care for siblings** — flag this to the social worker, as scholarships, fee waivers and schemes may prevent it.
+- **Long-term** – remember that grief returns at transitions (changing school, exams, graduation, marriage) and at anniversaries; ★ record the bereavement in the pastoral file so later teachers know, with consent and confidentiality.
+
+## 5. Memory boxes
+- **What it is** – a **container of keepsakes and memories** about the person who died, made by or for the child (also valuable for adults). It gives the child something **concrete, controllable and private**, supports **continuing bonds**, provides a safe way to start conversations, and preserves memories that would otherwise fade — especially important for very young children who may remember little.
+- **What goes in** – ★ let the child choose, and ensure the family agrees what may be kept:
+  - **Photographs** (including the child with the person), and copies rather than only originals.
+  - **Letters, cards and handwriting samples** — a signature, a note, a recipe in their hand.
+  - Small **belongings** — a handkerchief, scarf, bangle, watch, spectacles case, a piece of clothing (★ clothing retaining a **smell** is often the most treasured item; store it in a sealed bag).
+  - **Objects of shared activities** — a cricket ball, a cooking spoon, prayer beads, a tool, a favourite book.
+  - **The child's own creations** — drawings, letters to the person, a list of "things I remember", "things I want to tell you", questions.
+  - **Recordings** — a voice message, video, a favourite song; ★ back these up digitally, as phones are lost.
+  - **A written life story** — who the person was, what they did, their sayings, jokes and habits, ★ written down **by relatives while memories are fresh** — invaluable for a child too young to remember.
+  - **Memorial items** — a pressed flower from the funeral, a programme, a photograph of the grave or the tree planted.
+- **Making one with a child**:
+  1. Explain the purpose simply and get the **family's agreement**; make sure another sibling is not deprived of an item (★ make **duplicates or share**, and consider **one box per child**).
+  2. Let the child **decorate the box** — paint, stickers, photographs, their name — the making is part of the work.
+  3. **Go through items together**, unhurried, letting the child tell the story of each; ★ expect tears and questions, and follow rather than lead.
+  4. Agree **where it will be kept** and that it is **the child's own** — no one else may remove things from it.
+  5. Make clear it can be **opened whenever they like, or never**, added to over the years, and shared or kept private as they choose.
+  6. ★ Tell the caring adults that the child may want to look at it at unpredictable times — at night, before exams, on anniversaries — and that this should be allowed without comment.
+- **Related memory work** – **memory books** or scrapbooks, **memory jars** (slips of paper with memories added by many relatives), **life story work** (essential for children orphaned or moving into care — a record of their own history, family and belongings), handprints, a **memory quilt** or cushion from the person's clothes, planting something, and **letter writing** on anniversaries.
+- ★ **Low-cost approach** – a memory box does not need to be bought: a decorated shoe box, a cloth bag, a biscuit tin or a small trunk works perfectly. What matters is the **choosing, the telling and the keeping**.
+
+## Summary
+- Children's understanding of death develops through the concepts of irreversibility, universality, non-functionality and causality: infants sense absence and carers' distress, preschoolers see death as reversible with magical self-blame and literal thinking, six to nine-year-olds grasp permanence with fears for family safety and somatic complaints, nine to twelve-year-olds reach adult understanding while hiding feelings from peers, and adolescents grieve through anger, risk-taking, withdrawal and existential questions; children grieve in short bursts rather than continuously, play is their grief work, and they re-grieve at each developmental stage.
+- Telling a child about a death requires a trusted adult, a private unhurried setting, a warning shot and clear words — "dead" and "died" with a bodily explanation — never sleep, loss, being taken by God or going away, with a simple truthful cause and explicit answers to whether they caused it, whether it will happen to them or others, and who will look after them; support then rests on honesty, consistency, repetition, routine, reassurance of safety, permission for all feelings, not burdening children with adult roles, letting them see contained adult grief, offering choices, expressive outlets and side-by-side presence, with referral for persistent severe reactions, self-harm or an incapacitated surviving parent.
+- Children who are prepared and given a genuine choice to attend funerals and rituals generally fare better than those excluded, requiring detailed preparation about what they will see, hear and smell, a real choice they may change with alternatives offered, and one named trusted adult dedicated to that child; participation may include drawing, letters, flowers, lamps, readings and planting, viewing the body may be offered with honest description but never forced, and afterwards conversation, correction of misunderstandings and inclusion in anniversaries matter, working within rather than against cultural restrictions.
+- School anchors a bereaved child through routine, friends and achievement, so with family consent it is informed promptly about what has happened and what the child has been told, and a return plan agreed covering what the class is told, a time-out card and safe place, a named adult, flexible expectations and warning about family-themed projects; teachers acknowledge the death by name, expect fluctuating concentration and behaviour, protect against bullying over stigmatised deaths, help peers find simple words, and report academic decline, school refusal, self-harm or withdrawal from school for economic reasons, while recording the bereavement for future transitions.
+- Memory boxes give children something concrete and private that supports continuing bonds and preserves memories, containing photographs, handwriting, small belongings including clothing that retains a smell, objects of shared activities, the child's own drawings and letters, backed-up recordings, a written life story from relatives and memorial items; they are made with family agreement, decorated by the child, filled unhurriedly with storytelling, owned entirely by the child and accessible at any time, alongside memory books, jars, life story work, quilts and anniversary letters, and need cost nothing more than a decorated box.
+
+## Check your understanding
+1. Name the four concepts children must develop to understand death.
+2. How does a preschool child typically understand death, and what is magical thinking?
+3. Why do six to nine-year-olds often complain of tummy aches and fear for their family?
+4. How does adolescent grief typically present?
+5. What does "children grieve in puddles" mean and why do adults misread it?
+6. What is re-grieving?
+7. List five phrases that must never be used when telling a child about a death, and why.
+8. What are the three questions every child asks, spoken or unspoken?
+9. Why should a child not be told "you are the man of the house now"?
+10. Why is it helpful for children to see adults grieve?
+11. Name six expressive outlets for grieving children.
+12. When should a grieving child be referred for specialist help?
+13. Why do bereaved siblings need particular attention?
+14. What three requirements must be met before a child attends a funeral?
+15. How should a child be prepared for seeing a body?
+16. How do you include a child when culture excludes them from the cremation?
+17. What should a school be told, and what should a return plan include?
+18. What school warning signs should be reported?
+19. What is a memory box and what psychological purposes does it serve?
+20. List eight items that could go in a memory box, and one that is often most treasured.
+
+## Answers
+1. Irreversibility, universality, non-functionality and causality.
+2. As temporary and reversible, like sleep or a journey, with repeated questions about when the person is returning; magical thinking is the belief that their own thoughts, words or bad behaviour caused the death.
+3. Because they now understand death is permanent and universal, so they fear for themselves and others, and express anxiety through physical symptoms.
+4. As anger, irritability, risk-taking, substance use, withdrawal to peers, self-harm and reluctance to talk to adults, alongside existential questions and sometimes sudden adult responsibilities.
+5. That children dip in and out of grief in short intense bursts and then play; adults misread the playing as not caring, when it is how children regulate overwhelming feelings and do their grief work.
+6. Children reprocess a death at each developmental stage, grieving again with deeper understanding at later ages and life events.
+7. "Gone to sleep" (causes fear of sleep and anaesthesia), "we lost him" (children ask why no one searches), "taken by God" (anger at or fear of God), "gone away" (they wait for a return) and "passed away" (unclear); clear words prevent confusion and false hope.
+8. "Did I cause it?", "Will it happen to you or to me?" and "Who will look after me?"
+9. It burdens a child with adult roles and makes them the parent's emotional support, which harms their own grieving and development.
+10. Seeing an adult cry and then recover teaches that strong feelings are survivable, whereas hidden grief teaches that feelings are forbidden.
+11. Drawing and painting, clay or modelling, play including puppet and story play, writing letters to the person who died, music, physical activity and sport (any six).
+12. When reactions are severe and persist beyond several weeks to months — inability to acknowledge the death at all, prolonged regression, school refusal or academic collapse, self-harm or talk of wanting to die, aggression, substance use, persistent nightmares, severe anxiety or depression — or when the surviving parent cannot care for them.
+13. They often feel invisible beside the parents' grief, guilty for surviving, burdened by caring for grieving parents and compared unfavourably with an idealised dead child.
+14. Honest detailed preparation, a genuine choice with no pressure and the freedom to change their mind or leave, and one named trusted adult whose only responsibility is that child.
+15. By describing in advance what they will see, hear and smell, that the body will be still and cold and will not wake, who will be there and that people may cry loudly, with honest description of any disfigurement, and with no pressure to look at, touch or kiss the body.
+16. Work within the tradition — ensure the child is told the truth, included in the family's grief and given a role in what is permissible, such as home prayers, the thirteenth-day ceremony, drawing or letters, a later visit to the site, or their own small memorial at home.
+17. The school should be told, with consent, what has happened, what the child was told and in what words, what the family wants other pupils to know, the key contact and practical changes; the return plan should cover the return date, a pre-return meeting with the teacher, what the class is told and by whom, a time-out card and safe place, a named adult, reduced expectations and flexibility, and warning about family-themed activities.
+18. Marked academic decline, school refusal, withdrawal from friends, aggression, somatic complaints, self-harm, risk-taking, bullying over a stigmatised death, and dropping out to work or care for siblings.
+19. A container of keepsakes and memories, which gives the child something concrete, controllable and private, supports continuing bonds, opens conversations safely and preserves memories that would otherwise fade.
+20. Photographs, letters and handwriting, small belongings such as a scarf or watch, objects from shared activities, the child's own drawings and letters, voice or video recordings, a written life story from relatives, and memorial items such as a pressed flower; clothing that still carries the person's smell is often the most treasured.
+
+=== Unit 5 – Bereavement Services: Study Notes
+## What you will learn in this unit
+- Bereavement risk assessment
+- The follow-up schedule
+- Referral to counsellors
+- Self-care for supporters
+- Documentation
+
+> Why this matters to you: good bereavement care is not just kindness — it is a **system**. Who gets followed up, when, by whom, and who gets referred onwards are decisions a service must make deliberately, or the families who most need help will be the ones who slip away unnoticed.
+
+## 1. Bereavement risk assessment
+- ★ **Purpose** – to match the **level of support to the level of need**, because resources are limited and most bereaved people do not need professional intervention. Assessment begins **before the death**, not after it.
+- **The public health model of bereavement support (three tiers)** — now the standard framework internationally:
+
+| Tier | Who | Support needed |
+|---|---|---|
+| **Tier 1 – Universal (about 60 %)** | Most bereaved people, with adequate support from family and community | **Information** — what to expect in grief, practical and legal guidance, what services exist, and the knowledge that help is available if needed. No active intervention |
+| **Tier 2 – Targeted/selected (about 30 %)** | Those with moderate need — fewer supports, significant distress | **Non-specialist support** — bereavement volunteers, support groups, peer support, befriending, structured follow-up contacts |
+| **Tier 3 – Specialist (about 10 %)** | Those with high risk or complicated grief, mental illness or suicide risk | ★ **Professional intervention** — counsellor, psychologist, psychiatrist, grief-focused psychotherapy |
+
+- **When to assess** – ★ at **first contact with the family** before death (identifying who the family are, who the vulnerable members are, and the circumstances), **around the time of death**, and **at each follow-up contact** (risk changes over time — a family coping at six weeks may be in crisis at six months).
+- **What to assess** – ★ using the risk factors in Unit 2:
+  - **Circumstances of the death** – sudden, traumatic, stigmatised, a child, distressing symptoms, unable to see the body.
+  - **The relationship** – dependency, conflict, ambivalence, who has died (spouse, child, parent, main earner).
+  - **The person** – previous mental illness, previous suicide attempt, substance misuse, past unresolved losses, age extremes, physical illness, learning disability, carer exhaustion, guilt.
+  - **Support** – who is around them, quality of family relationships, isolation, migration, stigma.
+  - **Practical and financial** – loss of income, debt, housing, dependent children, legal problems.
+  - ★ **Vulnerable individuals within the family** – **children**, adolescents, older widowers, a disabled or dependent relative, a pregnant family member, the **main carer**.
+- **Tools** – the **Bereavement Risk Assessment Tool (BRAT)**, the **Bereavement Risk Index (Parkes & Weiss)**, local checklists, and clinical judgement; ★ tools **support** judgement rather than replace it, and must be interpreted with cultural knowledge.
+- ★ **Practical approach** – rather than a formal interview, gather information through ordinary conversation and observation across the illness, record it in the family's notes, discuss at **team meetings**, and agree a **named worker** and **follow-up level** for each family **before the patient dies**.
+
+## 2. The follow-up schedule
+- ★ Every service should have a **written, agreed schedule** so follow-up does not depend on who remembers. A typical structure (adapt to your service's resources):
+
+| When | Contact | Content |
+|---|---|---|
+| **Before death** | Assessment and preparation | Identify family members and risk, explain what happens at death, prepare for the last hours, discuss preferences |
+| **At the time of death** | Presence and immediate support | Care of the body, rituals, practical information, first condolence |
+| **Within 1–2 weeks** | ★ **Condolence card or letter**, signed by the team | Names the person who died; states that the service is available |
+| **2–6 weeks** | **First call or visit** (all families) | Practical issues, documentation, how they are coping, normalise grief, reassess risk |
+| **3 months** | Contact for tier 2 and 3 families | Support often withdrawn by now; check functioning, health, children, finances |
+| **6 months** | ★ **Review contact** | Screen for **prolonged grief** and **depression**; refer if indicated |
+| **~12 months / death anniversary** | Anniversary contact; closure | Acknowledge the anniversary; summarise supports; formally close routine contact |
+| **Ongoing** | Memorial service, groups, open door | Annual remembrance event; re-access route if things worsen later |
+
+- **Adapting to resources** – ★ where staff are few, prioritise: **all families get information and a condolence contact**; **risk-assessed families get calls or visits**; **high-risk families get visits and referral**. A phone call or a WhatsApp message is far better than nothing, and ASHA, volunteer or community-network contact can extend reach (as in the Kerala model).
+- **Who does what** – ★ clarify in the team: who signs the card, who makes the first call, who visits, who can refer, who documents, and who the family's **named contact** is; avoid multiple uncoordinated calls, and avoid no call at all because each assumed another would do it.
+- **Flexibility** – some families want **no contact** (respect this and record it, leaving an open route back); some want more; some move away; some are contactable only on a relative's phone. ★ Always ask **consent and preference for follow-up** and the best number and time to call.
+- **Anniversary awareness** – diarise the **death anniversary**, the **thirteenth day / fortieth day / first-year ceremony**, birthdays and major festivals for high-risk families.
+
+## 3. Referral to counsellors
+- ★ **Referral is a skill, not an admission of failure.** Knowing your limits and passing a family on at the right moment is good practice.
+- ★ **When to refer** – refer to a counsellor, psychologist, psychiatrist or specialist bereavement service when there is:
+  - ★ **Suicidal ideation, plans or intent** — refer **immediately/urgently**, do not wait.
+  - Severe or **persistent depression**, or inability to function (not working, not eating, not caring for children) beyond the early weeks.
+  - Indicators of ★ **prolonged grief disorder** at **6 months or more** (Unit 2) — constant unremitting pain, persistent disbelief, extreme avoidance or shrine behaviour, no ability to function or imagine a future.
+  - **Traumatic stress symptoms** — flashbacks, nightmares, hypervigilance — persisting beyond a month.
+  - **Substance misuse** or marked increase in alcohol, tobacco or sedative use.
+  - **Psychotic symptoms**, severe self-neglect, or risk of harm to others.
+  - **Children** with severe or persistent reactions, self-harm, school collapse, or an incapacitated surviving parent.
+  - **Complex family situations** — conflict, violence, safeguarding concerns, child protection, elder abuse.
+  - Requests from the family themselves for counselling.
+  - ★ Where you feel out of your depth — discuss in **supervision** and refer.
+- ★ **How to refer well**:
+  1. **Discuss it with the family** — explain **why** ("you have been carrying this alone and it is not getting easier"), **what** counselling involves, **who** the person is, **where and when**, **whether it costs anything**, and that it is **confidential** and **voluntary**.
+  2. Address **stigma** directly — in many communities counselling is equated with "madness"; ★ frame it as "talking to someone trained in grief", normalise it ("many families find this helps"), and offer to accompany them to the first appointment.
+  3. **Do not refer behind their back** or present it as a punishment or a dismissal ("there is nothing more we can do").
+  4. ★ **Share information with consent**, giving the counsellor the key facts — who died and when, the circumstances, family structure, risk factors and your specific concerns.
+  5. **Follow up** — did they attend? Was it accessible? ★ A referral is not complete until contact has been made; many referrals fail silently because of cost, distance, language or fear.
+  6. **Maintain your own relationship** — do not withdraw as soon as you refer; continue your supportive contact alongside, so the family does not feel abandoned.
+- **Where to refer in India** – the hospice or hospital **bereavement service or medical social worker**; clinical psychologists and psychiatric social workers; the **District Mental Health Programme (DMHP)** clinic at the district hospital; ★ **Tele-MANAS (14416)**, the national mental health helpline; NGO and helpline services (AASRA, Sneha, Vandrevala Foundation, iCall); school and college counsellors; **District Legal Services Authority** for free legal aid; social welfare department for pensions and schemes; child welfare committees for orphaned children; and faith-based and community networks. ★ Keep a **written, current list with names, numbers, timings and costs**, and check it regularly — out-of-date referral details are a common and avoidable failure.
+
+## 4. Self-care for supporters
+- ★ Covered in Unit 1 for grief specifically; here the focus is on **sustaining bereavement work** over time. Bereavement support exposes you repeatedly to raw distress, often alone, and often while carrying your own losses.
+- **Know your own vulnerabilities** – ★ your **own bereavements** will be stirred by the families you support, especially where the circumstances resemble your own (same age, same relationship, same illness). Recognise this rather than suppress it; ★ if a case is too close to your own loss, **say so and ask for it to be reallocated** — this is professionalism, not weakness.
+- **Practical sustaining measures**:
+  - ★ **Supervision** — regular, protected, reflective discussion of cases with a senior colleague; the single most protective structure in bereavement work.
+  - **Peer support and team debriefing**, especially after deaths of children, suicides, traumatic deaths and deaths of patients known for a long time.
+  - **Caseload limits** — a realistic number of bereaved families at one time, and a mix of work.
+  - **Boundaries** — defined visiting and calling hours, no personal mobile numbers, clear endings to contacts, declining out-of-hours contact except through proper channels, and not lending or giving money personally.
+  - **Rituals of transition** — a short walk, changing clothes, washing hands, writing the note before leaving work, so the day's distress is not carried into the home.
+  - **Training** — communication skills, risk assessment, child bereavement; ★ competence reduces anxiety more than any amount of reassurance.
+  - **Physical and emotional basics** — sleep, food, exercise, time with family, faith or meditation, leave taken properly, hobbies and laughter.
+  - ★ **Seek help** — counselling, your doctor, or mental health support for persistent low mood, intrusive memories, anxiety, exhaustion or increased substance use.
+- **For volunteers and community workers** – ★ they need the **same** induction, supervision, boundaries and debriefing as paid staff; untrained, unsupported volunteers both burn out and may inadvertently harm families with well-meant advice or by disclosing confidential information in a small community.
+- **Organisational responsibility** – reasonable workloads, supervision, debriefing after traumatic events, access to counselling, remembrance rituals, recognition of staff grief, and ★ a culture where saying "this one has affected me" is safe and expected.
+
+## 5. Documentation
+- ★ **Why document bereavement care** – continuity (the next worker knows the family and what was said), **safety** (risk and referrals are visible), accountability and legal record, service planning and funding, audit and quality improvement, and ★ so that promises made are kept.
+- **What to record about the family (before and at death)**:
+  - **Genogram or family list** — names, relationships, ages, who lives with whom, ★ **children and their ages**, the main carer, who is estranged.
+  - **Key contact person** and consent for follow-up contact, with the **preferred phone number and time**.
+  - **Circumstances of the death** — where, when, who was present, what was difficult, anything the family found distressing or were upset by.
+  - ★ **Risk assessment** — factors identified, **tier of support** agreed, and the **named worker**.
+  - **Cultural, religious and language** needs, and the family's wishes about rituals.
+  - Information and leaflets given; practical help arranged.
+- **What to record at each follow-up contact**:
+  1. **Date, time, type** of contact (visit, phone, card) and **who** was spoken to (and their relationship).
+  2. ★ **Objective observations** — what you saw and heard, in neutral language; quote the person's own words for important statements ("she said, 'I just cannot see the point of anything any more'").
+  3. **Current concerns** — grief, health, sleep, eating, finances, children, work, support.
+  4. ★ **Risk** — explicitly record whether risk was assessed, what was asked, and the answers (especially about **suicidal thoughts**) — "no suicidal ideation on direct questioning" is an important entry.
+  5. **What you did** — information given, normalising, practical help, referrals made (to whom, when, how).
+  6. ★ **The plan** — what happens next, by whom, and **by when**.
+  7. **Signature, name and designation**, legibly.
+- ★ **Principles** – accurate, factual and **objective** (not judgemental — never "difficult family", "attention-seeking", "over-reacting"; write what was said and done instead); **contemporaneous**; **confidential** (bereavement notes contain highly sensitive family information — store securely, share only on a need-to-know basis, and be especially careful in small communities); ★ **never alter a record** (score through an error with a single line, initial and date it); and respect **consent** — record what the family has agreed to and what they have asked not to be shared.
+- **Special care** – ★ **suicide, stigmatised deaths, safeguarding and child protection** concerns need particularly careful, factual recording and escalation through the correct channel; ★ record **non-contact** too ("three calls unanswered; card sent; family's wish for no contact respected").
+- **Audit and improvement** – a service should review: ★ the **proportion of families receiving each planned contact**, risk assessments completed, referrals made and their outcomes, families declining contact, complaints and compliments, ★ **bereaved families' own feedback** (a simple survey or conversation), and staff support measures — and use the findings to change practice.
+
+## Summary
+- Bereavement risk assessment matches support to need using the public health model of universal information for about 60 %, targeted non-specialist support for about 30 % and specialist intervention for about 10 %; it begins before the death and is repeated at each contact, examining the circumstances of death, the relationship, the person's history, available support, practical and financial problems and vulnerable individuals such as children, older widowers and the main carer, using tools such as BRAT alongside cultural knowledge and team discussion with a named worker agreed before death.
+- A written follow-up schedule typically covers preparation before death, presence at the death, a condolence card within one to two weeks, a first call or visit at two to six weeks, contact at three months, a six-month review screening for prolonged grief and depression, an anniversary contact at about a year and ongoing memorial events, adapted to resources by prioritising information for all, calls for risk-assessed families and visits for high-risk families, with roles clarified, consent and preferences respected and anniversaries diarised.
+- Referral is a professional skill required for suicidal ideation (urgently), persistent depression or inability to function, indicators of prolonged grief at six months, traumatic stress beyond a month, substance misuse, psychosis or self-neglect, severely affected children, complex or safeguarding situations, family requests or the worker being out of their depth; it is done openly with the family, addressing stigma, sharing information with consent, following up attendance and maintaining the existing relationship, using a current written list of local resources including DMHP clinics and Tele-MANAS 14416.
+- Sustaining bereavement work requires recognising how families' losses stir one's own and asking for reallocation when a case is too close, with regular protected supervision as the most protective structure, peer support and debriefing after traumatic deaths, caseload limits, firm boundaries, transition rituals, training, attention to sleep, food, exercise and leave, and seeking help for persistent distress — with volunteers given the same induction, supervision and debriefing as staff and organisations providing workloads, supervision and a culture where admitting distress is safe.
+- Documentation ensures continuity, safety, accountability and kept promises, recording the family structure with children's ages, the key contact and consent, the circumstances of the death, the risk assessment, tier and named worker, and cultural needs, then at each contact the date, type and person spoken to, objective observations with direct quotes, current concerns, explicit risk assessment including the answer to direct questions about suicidal thoughts, actions taken and referrals, and the plan with responsibility and timing — kept factual, non-judgemental, contemporaneous, confidential and unaltered, with special care for stigmatised deaths and safeguarding, and audited against planned contacts, referrals and families' own feedback.
+
+## Check your understanding
+1. What is the purpose of bereavement risk assessment and when should it begin?
+2. Describe the three tiers of the public health model and the proportion in each.
+3. List eight things assessed in bereavement risk assessment.
+4. Which individuals within a family are easily overlooked?
+5. Give a typical follow-up schedule from before the death to the first anniversary.
+6. Why is a six-month contact particularly important?
+7. How should a service with very few staff prioritise follow-up?
+8. Why must roles in follow-up be clarified in the team?
+9. List eight indications for referral to a counsellor or specialist.
+10. Which indication requires immediate referral?
+11. Give six elements of making a good referral.
+12. How can stigma about counselling be addressed?
+13. Why is a referral not complete until you have followed it up?
+14. Name five places a bereaved family might be referred in India.
+15. Why should a worker ask for a case to be reallocated sometimes?
+16. What is the single most protective structure in bereavement work?
+17. List six self-care measures for bereavement supporters.
+18. Why do volunteers need the same supervision as staff?
+19. List seven things to record at each bereavement follow-up contact.
+20. Why must records be objective, and give three phrases that should never appear.
+21. What should a service audit in its bereavement care?
+
+## Answers
+1. To match the level of support to the level of need so that limited resources reach those who need them most; it should begin at first contact with the family before the death.
+2. Universal (about 60 %) needing only information and the knowledge that help exists; targeted (about 30 %) needing non-specialist support such as volunteers, groups and structured follow-up; specialist (about 10 %) needing professional intervention from counsellors, psychologists or psychiatrists.
+3. Circumstances of the death, the nature of the relationship, who has died, previous mental illness or suicide attempt, substance misuse, past unresolved losses, age extremes, physical illness, carer exhaustion, guilt, available support and isolation, stigma, practical and financial problems, dependent children (any eight).
+4. Children and adolescents, older widowers, dependent or disabled relatives, pregnant family members and the main carer.
+5. Assessment and preparation before death, presence and support at the death, a condolence card within one to two weeks, a first call or visit at two to six weeks, a three-month contact, a six-month review, and an anniversary contact at about twelve months, with memorial events and an open route back.
+6. It is the point at which prolonged grief disorder can be identified under ICD-11 criteria and depression screened for, while social support has usually withdrawn.
+7. Give information and a condolence contact to all families, calls or visits to risk-assessed families, and visits plus referral to high-risk families, using phone or community network contact where visits are impossible.
+8. To prevent both duplicated uncoordinated calls and the common failure where no one contacts the family because each assumed another would.
+9. Suicidal ideation or plans, severe or persistent depression or inability to function, indicators of prolonged grief at six months or more, traumatic stress symptoms beyond a month, substance misuse, psychotic symptoms or severe self-neglect, severely affected children or an incapacitated surviving parent, complex family or safeguarding situations, a family request, or the worker feeling out of their depth (any eight).
+10. Suicidal ideation, plans or intent.
+11. Discuss it with the family and explain why, what, who, where, when and cost; address stigma; obtain consent and never refer behind their back; share the key facts with the counsellor; follow up whether contact was made; and maintain your own supportive relationship alongside.
+12. By framing it as talking to someone trained in grief rather than mental illness, normalising it as something many families find helpful, and offering to accompany them to the first appointment.
+13. Many referrals fail silently because of cost, distance, language, stigma or fear, so attendance must be checked and barriers addressed.
+14. The hospice or hospital bereavement service or medical social worker, clinical psychologists and psychiatric social workers, the District Mental Health Programme clinic, Tele-MANAS 14416 and NGO helplines, school counsellors, District Legal Services Authority and social welfare offices (any five).
+15. Because a family whose loss closely resembles the worker's own bereavement may be too difficult to support safely and effectively, and recognising this is professional practice.
+16. Regular, protected, reflective supervision with a senior colleague.
+17. Supervision, peer support and debriefing, caseload limits, clear boundaries, transition rituals between work and home, training, attention to sleep, food and exercise, taking leave, seeking counselling when needed (any six).
+18. Because without induction, supervision, boundaries and debriefing they both burn out and may harm families through well-meant advice or breaches of confidentiality in small communities.
+19. The date, time and type of contact and who was spoken to, objective observations with the person's own words where important, current concerns, explicit risk assessment and its answers, actions taken and referrals made, the plan with responsibility and timing, and a legible signature with name and designation.
+20. Because records are a legal and clinical document that others rely on and that families may read; never write "difficult family", "attention-seeking" or "over-reacting" — record what was said and done instead.
+21. The proportion of families receiving each planned contact, risk assessments completed, referrals made and their outcomes, families declining contact, complaints and compliments, bereaved families' own feedback, and the staff support measures in place.
+
+=== Practical Guide – Grief, Loss & Bereavement Support
+## How to use this practical guide
+This guide sets out the practical skills for this subject step by step. Practise each one with a supervisor or in role-play before doing it alone, and discuss real cases in supervision afterwards. Items marked ★ are **critical** — missing them can cause real harm. Remember your role: you listen, support, normalise, help practically, record and refer. ★ **You are not a counsellor and must never attempt therapy.**
+
+## Before every bereavement contact ★
+1. ★ **Read the notes** — the **name of the person who died**, the date and circumstances, the family members and their names and ages, ★ **the children**, risk factors, and anything promised last time.
+2. Check **consent** for contact and the **preferred number, person and time**.
+3. Choose a **private place** at your end; allow enough time; silence your phone.
+4. Have ready: ★ the **referral list** (names, numbers, timings, costs), leaflets, and a pen and paper.
+5. ★ Check your own state — if you are rushed, upset or have just had a distressing experience, ask yourself whether you should make this contact now.
+6. Afterwards: **record immediately**, make any referral **the same day**, and discuss anything troubling in **supervision**.
+
+## Practical 1 – Grief-support conversation (role-play)
+**Aim**: hold a supportive bereavement conversation without advising, fixing or minimising.
+1. ★ **Introduce yourself** by name and role, and say **why** you have come or called.
+2. ★ **Confirm you are speaking to the right person before mentioning the death.**
+3. **Sit down at eye level**, at a comfortable distance; turn off distractions.
+4. ★ Open with condolences using the name and the word died: "**I am so sorry that Ramesh died.**"
+5. Ask an **open question** — "How have things been since then?" — then ★ **stop talking and listen**.
+6. ★ Allow **silence** (count slowly to ten before speaking); allow **tears** without stopping them; offer tissues and stay.
+7. Use **minimal encouragers**, **reflect feelings** tentatively, and **summarise** at intervals.
+8. ★ **Invite the story**: "Tell me about him" — and let the account of the death be repeated as often as needed.
+9. Explore gently: nights, sleep, eating, their own health and medicines, who is around them, ★ **the children**, money and practical problems, and work.
+10. ★ Ask: "**Is there anything about his death that you are still wondering about?**" — note any clinical question to pass to the nurse or doctor.
+11. **Normalise**: "Many people find the waves come suddenly, months later, and that the nights are hardest. That does not mean anything is wrong with you."
+12. ★ **Screen for risk** (Practical 2) wherever there is any concern.
+13. Offer ★ **specific** practical help and information, not "call me if you need anything".
+14. ★ Agree a **specific next contact** ("I will call on Tuesday afternoon") — and keep it.
+15. Close respectfully, then ★ **record** the contact, concerns, actions and plan.
+16. ★ **Never say**: "I know how you feel", "at least…", "be strong", "it was God's will", "time heals", "you can have another".
+
+## Practical 2 – Bereavement risk assessment
+**Aim**: complete a bereavement risk assessment and agree a level of support.
+1. Begin ★ **before the death** where possible; draw a simple **genogram** — names, ages, relationships, who lives with whom, ★ **children and their ages**, the main carer.
+2. Record the **key contact**, consent for follow-up, and the best number and time.
+3. Note the **circumstances of the death** — expected or sudden, traumatic, stigmatised, symptoms at the end, whether the family were present, whether they saw the body.
+4. Note the **relationship** — dependency, conflict, who has died, loss of the main earner.
+5. Note **personal history** — previous mental illness, ★ **previous suicide attempt**, substance use, past unresolved losses, physical illness, age extremes, guilt, carer exhaustion.
+6. Note **support** — who is around, family relationships and conflict, isolation, migration, stigma.
+7. Note **practical and financial** problems — income, debt, housing, dependent children, legal issues.
+8. ★ Identify **vulnerable individuals** in the family, not just the next of kin.
+9. ★ Agree the **tier of support** (universal / targeted / specialist), the **named worker** and the **follow-up plan** at a team meeting, and record it.
+10. ★ **Reassess at every contact** — risk changes with time.
+
+## Practical 3 – Asking about suicidal thoughts
+**Aim**: ask about suicide safely and respond correctly. ★ **Practise this until the words come easily — hesitation is what stops people asking.**
+1. Choose a private moment; slow your pace; make it ordinary, not dramatic.
+2. **Normalise first**: "Some people grieving as badly as this find themselves thinking life is not worth living."
+3. ★ **Ask directly**: "**Have you had thoughts like that?**" (★ Asking does **not** plant the idea.)
+4. If yes, ask calmly and in order: Thoughts only, or a **plan**? **Means available** (pesticides, medicines, rope, weapons)? **Preparations** (giving things away, notes, settling affairs)? **Previous attempts**? ★ **What is holding them back?**
+5. ★ **Stay with the person** — do not leave someone at immediate risk alone.
+6. ★ **Do not promise confidentiality**: "I have to share this with the doctor so that we can keep you safe — I will tell you exactly what I am going to say."
+7. ★ **Report immediately** to your supervisor or the doctor and arrange **urgent assessment**.
+8. ★ **Reduce access to means** — ask the family to remove or lock away **pesticides**, medicines and weapons.
+9. **Mobilise support** — a relative to stay with them, contact numbers, ★ **Tele-MANAS 14416** and local helplines.
+10. ★ **Record** exactly what was asked and answered, in their own words, what you did and the follow-up plan, and ★ **confirm the referral was received**.
+
+## Practical 4 – Planning a bereavement follow-up call
+**Aim**: prepare, make and record a structured follow-up call.
+1. ★ **Before**: read the notes (name of the deceased, date, circumstances, family names, children, risk, previous promises); check consent, number and preferred time; find a private place; have the referral list ready.
+2. **Opening**: "Good morning, is that Mrs Devi? This is Anjali from the palliative care team at ___. ★ Is this a convenient time to talk for a few minutes?"
+3. ★ **Confirm identity before mentioning the death**; if the person is unavailable, ★ **do not discuss the death with whoever answers** — leave only a request to call back.
+4. **Condolence**: "I am so sorry about Ramesh. We have been thinking of your family."
+5. **Open question** and listen; cover nights, sleep, eating, their own health, support, ★ **children**, money, work.
+6. ★ **Unanswered questions** about the death; note anything for the doctor or nurse.
+7. **Normalise** grief reactions and warn gently about **anniversaries and festivals**.
+8. ★ **Risk screen** if there is any concern (Practical 3).
+9. **Offer specific help and information**, including groups and helplines.
+10. ★ **Agree the next contact**, date and who will call.
+11. **Close**: thank them, confirm the plan.
+12. ★ **Immediately afterwards**: record date, time, who you spoke to, their words, concerns, risk assessment and answers, actions, referrals and the plan — and ★ make referrals the **same day**.
+13. ★ If there was no answer: record the attempt; try again at a different time of day; send a card; respect a stated wish for no contact and record it, leaving the door open.
+
+## Practical 5 – Memory-box activity with a child
+**Aim**: make a memory box with a bereaved child.
+1. ★ Obtain the **family's agreement** and check which items may be used; ★ ensure siblings are not deprived — make **duplicates** or **one box per child**.
+2. Choose a quiet, unhurried time with ★ a trusted adult present or nearby; sit **beside** the child, not opposite.
+3. Explain simply: "This is a box to keep things that remind you of your father, so you can look at them whenever you want."
+4. Let the child ★ **decorate the box** — paint, stickers, their name, photographs; the making matters as much as the contents.
+5. Go through possible items together: **photographs**, **handwriting** or a letter, a **small belonging**, ★ something that **smells of them** (a scarf or shirt, in a sealed bag), an object from something they did together, the child's own **drawings and letters**, a **recording** (★ backed up digitally), and ★ a **written life story** gathered from relatives.
+6. ★ **Follow the child's lead** — let them tell the story of each item; allow tears, questions and breaks; ★ never push a child who does not want to continue, and never correct their memories.
+7. Agree ★ **where it will be kept** and that it is **theirs alone** — no one removes items from it.
+8. Make clear they may open it **whenever they like, or never**, add to it over the years, and share it or keep it private.
+9. ★ Tell the caring adults that the child may want it at odd times — at night, at exams, on anniversaries — and that this should be allowed **without comment**.
+10. Record the activity, the child's reactions, and anything that concerns you; ★ **refer** if you see self-harm, talk of wanting to die, or severe persistent distress.
+
+## Practical 6 – Case discussion on complicated grief
+**Aim**: recognise complicated grief and plan an appropriate response. Work through this case with your supervisor or group.
+> **Case** – Mrs K is 46. Her 19-year-old son died by suicide 11 months ago; she found him. She has not returned to work, has left his room exactly as it was and sleeps there, wears his shirt, visits the cremation ground daily, and cannot look at photographs of him taken before that year. She says, "I keep thinking it is not real and he will walk in." She rarely leaves the house, has lost 8 kg, drinks at night, and has stopped taking her blood pressure medicines. Her husband says she "has to move on". Her 14-year-old daughter has stopped going to school. Relatives have stopped visiting; neighbours gossip about the death.
+1. ★ List the **risk factors** present. (Suicide bereavement; death of a child; traumatic — she found the body; stigma and social withdrawal; family conflict about grieving; alcohol use; self-neglect and stopped medicines; an affected adolescent.)
+2. ★ Identify features suggesting **prolonged grief disorder** at 11 months. (Persistent disbelief, unremitting pain, no functioning, shrine behaviour and extreme proximity-seeking, avoidance of photographs, loss of identity and future.)
+3. ★ Identify features of **depression and risk**. (Weight loss, withdrawal, alcohol, stopped medicines — ★ and you must **ask directly about suicidal thoughts**, given she is bereaved by suicide.)
+4. Identify ★ the **overlooked grievers** — the **daughter** (school refusal, disenfranchised), the **husband** (grieving instrumentally and being judged), and **her own health**.
+5. Decide ★ **what you would do today** — listen without judgement, use her son's **name**, acknowledge the stigma and the gossip, ask directly about suicidal thoughts, check her blood pressure medicines, ask who is supporting the daughter.
+6. Decide ★ **what you would refer and to whom, and how urgently** — urgent mental health referral if there is any suicidal thinking; specialist grief-focused therapy (tier 3) regardless; ★ the daughter to a school or child counsellor; a medical review for her own health; suicide-bereavement support where available.
+7. Plan ★ **how you would discuss referral** with her and her husband, addressing stigma, and ★ what you would say to the husband about "moving on" (continuing bonds, dual process, that the pain of a child's death does not end, and what he himself needs).
+8. ★ State what you would **record** and **what you would take to supervision** — including the effect this case has on you.
+
+## Self-check list
+- [ ] I can explain grief, mourning, bereavement and anticipatory grief in simple words.
+- [ ] I can describe the dual process model and continuing bonds, and use them to reassure a family.
+- [ ] I can list the normal physical, emotional, cognitive and behavioural reactions of grief and normalise them.
+- [ ] I can recognise risk factors for complicated grief and the ICD-11 features of prolonged grief disorder.
+- [ ] I can distinguish grief from depression.
+- [ ] I can ask directly about suicidal thoughts and respond correctly, including restricting access to means.
+- [ ] I can break news of a sudden death clearly, without euphemisms or harmful clichés.
+- [ ] I can recognise disenfranchised and ambiguous loss and name the overlooked grievers.
+- [ ] I can listen with silence, open questions and reflection without advising or fixing.
+- [ ] I can list helpful phrases and the phrases that must never be used.
+- [ ] I can help a family with death registration, certificates, entitlements and practical tasks.
+- [ ] I can facilitate rituals and offer mementoes appropriately.
+- [ ] I can prepare for, make and record a bereavement follow-up call.
+- [ ] I can explain death to a child in age-appropriate words and answer the three questions every child asks.
+- [ ] I can prepare a child for a funeral with preparation, choice and a named supporter.
+- [ ] I can make a memory box with a child.
+- [ ] I can advise a school on supporting a bereaved pupil.
+- [ ] I can complete a bereavement risk assessment and agree a tier of support.
+- [ ] I know when, how and where to refer, and I keep an up-to-date referral list.
+- [ ] I can document bereavement contacts objectively, including risk, and I use supervision for my own support.
+
+## References and further reading
+- Worden JW. *Grief Counseling and Grief Therapy: A Handbook for the Mental Health Practitioner*. Springer Publishing.
+- Stroebe M, Schut H. "The dual process model of coping with bereavement" (and subsequent revisions), *Death Studies*.
+- Klass D, Silverman PR, Nickman SL (eds). *Continuing Bonds: New Understandings of Grief*.
+- Doka KJ. *Disenfranchised Grief: Recognizing Hidden Sorrow*; Boss P. *Ambiguous Loss*.
+- Parkes CM, Prigerson HG. *Bereavement: Studies of Grief in Adult Life*.
+- Kübler-Ross E. *On Death and Dying*.
+- World Health Organization. **ICD-11** (6B42 Prolonged grief disorder); **mhGAP Intervention Guide** (grief, depression and self-harm/suicide modules).
+- World Health Organization. *Psychological First Aid: Guide for Field Workers*.
+- *Oxford Textbook of Palliative Medicine* — bereavement and children's grief chapters; *Oxford Textbook of Palliative Social Work*.
+- National Institute for Health and Care Excellence. NG142 *End of life care for adults: service delivery* (bereavement support); *Improving Supportive and Palliative Care for Adults with Cancer* (NICE 2004) — the three-tier bereavement model.
+- Indian Association of Palliative Care guidance; Government of India — National Programme for Palliative Care; **Tele-MANAS (14416)** and District Mental Health Programme resources.
+
+**Alignment:** WHO ICD-11 and mhGAP guidance on grief, depression and suicide prevention; WHO Psychological First Aid principles; NICE three-tier bereavement support model and end-of-life care standards; international bereavement care standards (such as the UK Bereavement Care Service Standards); Indian Association of Palliative Care guidance and India's National Programme for Palliative Care, District Mental Health Programme and Tele-MANAS services.

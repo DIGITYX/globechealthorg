@@ -1,0 +1,908 @@
+SUBJECT: Symptom Management in Palliative Care
+
+=== Unit 1 – Gastrointestinal Symptoms: Study Notes
+## What you will learn in this unit
+- How symptoms are assessed in palliative care
+- Nausea and vomiting
+- Constipation
+- Diarrhoea
+- Mouth care and oral thrush
+- Anorexia and cachexia
+- Dysphagia
+
+> Why this matters to you: a person with advanced illness may not be able to be cured, but almost every distressing symptom can be **relieved or reduced**. Vomiting, constipation and a sore mouth sound minor on paper — in the last months of life they decide whether a person can eat, sleep, talk to their family, or rest at all.
+
+## 1. Assessing symptoms in palliative care
+- **Palliative care (WHO)** – "an approach that improves the **quality of life** of patients and their families facing the problems associated with **life-threatening illness**, through the **prevention and relief of suffering** by means of early identification and impeccable assessment and treatment of **pain and other problems, physical, psychosocial and spiritual**."
+- **Total pain / total suffering (Cicely Saunders)** – distress has **physical, psychological, social and spiritual** components; a symptom that will not settle with medicines may be driven by fear, family conflict, money worries or spiritual distress.
+- **Principles of symptom management – "EEMMA"**:
+  1. **E**valuate – assess thoroughly before treating; **what** is the symptom, **why** is it happening (which mechanism), and **how** is it affecting the person?
+  2. **E**xplain – tell the patient and family what is happening and what will be done.
+  3. **M**anage – treat the **reversible causes**, use **non-drug and drug measures** together.
+  4. **M**onitor – review the effect regularly; symptoms change.
+  5. **A**ttend to detail – small things (position, smell, timing of medicines, mouth care) make the biggest difference.
+- **Assessment framework for any symptom** – onset, duration, pattern (constant/intermittent), **severity (0–10)**, site and radiation, **precipitating and relieving** factors, associated symptoms, **what the patient thinks** is causing it, effect on **sleep, appetite, mood and daily life**, and what has already been tried.
+- **Edmonton Symptom Assessment System (ESAS / ESAS-r)** – the most widely used tool: the patient rates **nine symptoms** from **0 (none) to 10 (worst possible)** — **pain, tiredness, drowsiness, nausea, lack of appetite, shortness of breath, depression, anxiety, wellbeing** — plus an optional tenth symptom. It is completed by the **patient** wherever possible (by the carer only if the patient cannot), repeated at each visit, and plotted to show trends. Scores of **1–3 = mild**, **4–6 = moderate**, **7–10 = severe** (severe scores need prompt action).
+- **Other tools** – **IPOS (Integrated Palliative care Outcome Scale)**, **Palliative Performance Scale (PPS)** for functional status, **Abbey Pain Scale** or **PAINAD** for people who cannot report pain (dementia, reduced consciousness).
+- **The assistant's role** – observe and **report accurately**, deliver nursing comfort measures, give medicines as prescribed and under supervision, teach the family, record symptom scores, and **escalate** when a symptom is severe, new or rapidly worsening. You do not diagnose or change prescriptions.
+- **Red flags to report at once** – new severe pain, **back pain with leg weakness or bladder problems** (cord compression), vomiting that prevents all oral intake, **no urine output**, breathlessness at rest, confusion/agitation of new onset, **seizures**, and **bleeding**.
+
+> In India: palliative care is delivered through the **National Programme for Palliative Care (NPPC)** within the **NP-NCD** framework, through **Ayushman Arogya Mandirs** (palliative and home-based care in the expanded primary health package), district hospitals, hospices and NGOs. **Kerala's community-based model** (Neighbourhood Networks in Palliative Care) is internationally recognised. Amendments to the **Narcotic Drugs and Psychotropic Substances Act in 2014** created **Recognised Medical Institutions** and simplified **oral morphine** access, although availability remains uneven.
+
+## 2. Nausea and vomiting
+- **Definitions** – **nausea** is the unpleasant sensation of needing to vomit; **vomiting (emesis)** is forceful expulsion of gastric contents; **retching** is the effort without expulsion; **regurgitation** is effortless return of contents (suggests obstruction or reflux).
+- **Frequency** – affects about **40–70 %** of people with advanced cancer, and is common in advanced heart, kidney and liver disease.
+- **Mechanisms and common causes** (knowing the mechanism guides the medicine):
+
+| Pathway | Trigger | Typical causes | Clues |
+|---|---|---|---|
+| **Chemoreceptor trigger zone (CTZ)** – dopamine/serotonin | **Chemicals in blood** | **Opioids**, chemotherapy, antibiotics, **hypercalcaemia**, **uraemia**, liver failure, infection | Persistent nausea, little vomiting; onset with a new drug |
+| **Gastrointestinal (vagal)** | Gut stretch, irritation, stasis | **Constipation**, **gastric stasis**, gastritis, **bowel obstruction**, hepatomegaly, ascites, candida oesophagitis | Vomiting relieves nausea; large-volume vomits; early satiety |
+| **Vestibular** | Movement, inner ear | Motion, **opioids**, base-of-skull or cerebellar disease | Worse on movement, dizziness |
+| **Cortical** | Higher centres | **Anxiety**, fear, **smells**, taste, pain, **anticipatory** nausea, raised **intracranial pressure** | Situational; worse before treatment or in hospital |
+
+- **Nursing and comfort measures (first and always)**:
+  - **Small, frequent** meals; **bland, cool or room-temperature** foods; avoid **fatty, spicy, very sweet** foods and **strong smells** (keep cooking smells away from the room, remove uneaten food promptly).
+  - Let the patient **choose** the food and timing; never force-feed.
+  - **Fresh air**, a fan, a **calm quiet environment**, **sitting upright** after meals, loose clothing.
+  - **Mouth care** after each vomit; sips of water, **ice chips**, **ginger**, lemon, cardamom or mint if the patient likes them; **acupressure (P6 wrist point)** helps some people.
+  - **Relaxation**, distraction, **reassurance**; address **anxiety**.
+  - Keep a **bowl, tissues and water** within reach; help the person sit or turn on the **side** when vomiting (aspiration risk); **record** the frequency, volume, content (food, bile, **faeculent** – obstruction, **coffee-grounds or fresh blood** – bleeding) and relationship to meals and medicines.
+- **Medicines (prescribed by the doctor — matched to the cause)** – commonly **metoclopramide** (gastric stasis, **avoid in complete obstruction** and with colic), **haloperidol** (chemical/CTZ causes — opioids, uraemia, hypercalcaemia), **cyclizine** (vestibular, raised intracranial pressure, obstruction), **ondansetron** (chemotherapy, radiotherapy; **causes constipation**), **dexamethasone** (raised intracranial pressure, obstruction, adjuvant), **levomepromazine** (broad-spectrum, second line), **hyoscine butylbromide** (colic, secretions). If the person cannot keep tablets down, medicines are given by **subcutaneous injection or a syringe driver (continuous subcutaneous infusion)**, or by the **rectal/buccal** route.
+- ★ **Check for constipation and opioid timing in every case** — these are the two commonest reversible causes. Opioid-induced nausea usually **settles within 5–7 days** of starting or increasing the dose.
+
+## 3. Constipation
+- **Definition** – infrequent, difficult or incomplete passage of **hard stools**; in palliative care it affects **50–90 %** of patients and **nearly all** of those taking opioids.
+- **Causes**:
+  - **Drugs** – **opioids** (reduce peristalsis and increase water absorption — this effect does **not** wear off, so laxatives must continue for as long as the opioid), anticholinergics, ondansetron, iron, diuretics, antidepressants, calcium/aluminium antacids.
+  - **Disease** – tumour, spinal cord compression, **hypercalcaemia**, **hypokalaemia**, hypothyroidism, diabetes, neurological disease.
+  - **General** – **poor oral intake and dehydration**, low fibre, **immobility**, weakness, **lack of privacy** or an inaccessible toilet, bedpan use, depression, **ignoring the urge**.
+- **Assessment** – usual bowel habit, **date of last stool**, stool **form (Bristol Stool Chart 1–7)**, straining, incomplete evacuation, **pain**, blood, current laxatives and whether they are actually being taken; abdominal distension, bowel sounds; **rectal examination** (by the nurse/doctor) to distinguish **loaded rectum** from an **empty rectum** (higher obstruction or colonic inertia).
+- ★ **Beware of "overflow diarrhoea"** – liquid stool leaking around a **faecal impaction**; it is often mistaken for diarrhoea, and giving an antidiarrhoeal makes it much worse. Suspect it when watery leakage follows days of constipation.
+- **Non-drug measures** – **privacy** and **dignity**, a **commode or toilet rather than a bedpan**, upright posture with **feet supported** (knees higher than hips), using the **gastrocolic reflex** (offer toileting **20–30 minutes after a meal**, especially after breakfast), gentle **activity** as tolerated, **abdominal massage** (clockwise), fluids and fibre **as tolerated** (never force fibre in a frail person with poor fluid intake — it can worsen impaction).
+- **Laxative groups (as prescribed)**:
+
+| Group | Examples | Action | Notes |
+|---|---|---|---|
+| **Osmotic** | **Lactulose**, **polyethylene glycol (macrogol)**, magnesium salts | Draw water into the bowel | Need adequate **fluid intake**; lactulose can cause bloating and flatulence |
+| **Stimulant** | **Bisacodyl**, **senna**, sodium picosulfate | Increase peristalsis | First choice with opioids; **avoid in obstruction**; may cause colic |
+| **Softeners/surfactants** | **Docusate**, liquid paraffin | Soften stool | Often combined with a stimulant |
+| **Rectal measures** | **Glycerine suppository**, bisacodyl suppository, **phosphate or arachis-oil enema** | Empty the rectum | For impaction; arachis oil contains **peanut** — check allergy |
+| **Peripheral opioid antagonists** | Methylnaltrexone, naloxegol | Block gut opioid receptors without reversing analgesia | For refractory opioid-induced constipation |
+
+- **Key rule** – ★ **prescribe a laxative with every opioid, from the first dose**, and titrate it; aim for a comfortable stool at least every **3 days**. **Manual evacuation** is a last resort, done only by trained staff with analgesia/sedation cover and consent.
+
+## 4. Diarrhoea
+- **Definition** – passage of **loose or watery stools more often than normal** for that person (often **≥ 3 loose stools in 24 hours**); less common than constipation in palliative care but very distressing and exhausting, and a risk for dehydration and skin breakdown.
+- **Causes** – ★ **faecal impaction with overflow (always exclude first)**, **excess laxatives** (the commonest drug cause — stop or reduce), antibiotics (including ***Clostridioides difficile***), infection, **radiotherapy** to the abdomen/pelvis, chemotherapy, **malabsorption** (pancreatic cancer, steatorrhoea — pale, floating, offensive stools), **short bowel** or fistula, partial bowel obstruction, tube feeds (rate/osmolality), **bowel tumours**, coeliac or inflammatory bowel disease, anxiety.
+- **Assessment** – frequency, volume, consistency (Bristol 6–7), **blood or mucus**, colour and smell, **recent constipation** or laxative changes, new medicines/antibiotics, diet and feeds, abdominal pain, fever, signs of **dehydration** (dry mouth, reduced skin turgor, low urine output, postural dizziness), **perianal skin** condition.
+- **Management**:
+  - **Treat the cause** – relieve impaction, adjust laxatives, stop the offending drug, treat infection, pancreatic enzymes for malabsorption, steroids/radiotherapy for tumour effects.
+  - **Rehydration** – **ORS** or clear fluids in small frequent amounts; subcutaneous or IV fluids if needed and appropriate to the goals of care.
+  - **Diet** – small, frequent, low-residue meals; **avoid** very fatty, spicy, very sweet or high-fibre foods, caffeine and alcohol; **curd/yoghurt**, bananas, rice, toast are often tolerated; continue nutrition as the person wishes.
+  - **Medicines (prescribed)** – **loperamide** (first line, once impaction and infection are excluded), codeine or other opioids, **octreotide** for high-output secretory diarrhoea or fistulae, pancreatic enzymes, cholestyramine for bile-acid diarrhoea.
+  - ★ **Skin and dignity care** – wash and **pat dry** after each episode, apply a **barrier cream/zinc oxide**, change pads promptly, use a bed protector, position to avoid pressure, provide **privacy and odour control**, and allow the person to express embarrassment without judgement. Watch for **pressure injury** and **perianal candidiasis**.
+  - **Infection control** – gloves, apron, hand washing with **soap and water** (alcohol gel does not kill *C. difficile* spores), clean the toilet/commode, handle linen as infectious.
+
+## 5. Mouth care and oral thrush
+- **Why it matters** – mouth problems affect **60–80 %** of people with advanced illness; a dry, sore or infected mouth causes **pain, poor eating, loss of taste, difficulty talking, infection** and great distress — and good mouth care is one of the most effective things a carer can do.
+- **Common problems** – **dry mouth (xerostomia)**, **coated tongue**, **oral candidiasis (thrush)**, **mucositis/ulcers**, **infection (bacterial, herpes)**, bleeding, **taste changes**, halitosis, ill-fitting dentures.
+- **Causes of dry mouth** – **medicines** (opioids, anticholinergics, antidepressants, antihistamines, diuretics), **mouth breathing** and oxygen, **dehydration**, **radiotherapy** to head and neck, candidiasis, anxiety, poor oral intake.
+- **Routine mouth care**:
+  - Assess the mouth **daily** in good light (lips, tongue, palate, gums, teeth, dentures, under the tongue).
+  - Clean teeth with a **soft small toothbrush and fluoride toothpaste twice daily**; brush the **tongue** gently; clean **dentures** separately and remove them **at night**.
+  - For a dry mouth – frequent **sips of water**, **ice chips**, crushed ice, **pineapple pieces** (ananase enzyme helps clean a coated tongue), chewing gum, **saliva substitutes**, **lip balm/petroleum jelly** to the lips; moisten with a **soft sponge/gauze on a stick or a soft brush every 1–2 hours** in the dying patient.
+  - Avoid **lemon-glycerine swabs** (dry and acidic, damage enamel), **hydrogen peroxide** and **strong alcohol-based mouthwashes**; use **normal saline** or sodium bicarbonate rinses, or a prescribed antiseptic rinse.
+  - Address **cause** – review drying medicines, treat infection, humidify air.
+- **Oral candidiasis (thrush)**:
+  - **Risk factors** – steroids (including **inhaled** — teach rinsing after use), antibiotics, dentures, dry mouth, diabetes, immunosuppression, advanced illness.
+  - **Appearance** – **pseudomembranous** (white curd-like plaques that **rub off leaving a red, sometimes bleeding base**), **erythematous/atrophic** (red, sore, smooth tongue, often under dentures), **angular cheilitis** (cracked, sore corners of the mouth), and **hyperplastic** forms.
+  - ★ **Distinguish from a coated tongue**, which does not rub off and is not usually painful.
+  - **Treatment (prescribed)** – topical **clotrimazole troches** or **nystatin suspension** (swish and swallow **4 times daily**, after food, holding in the mouth; continue **48 hours after clearance**), or systemic **fluconazole** for extensive, oesophageal or resistant disease (watch for drug interactions). **Soak dentures** in an antifungal/chlorhexidine solution — otherwise reinfection is certain.
+  - **Oesophageal candidiasis** – pain on swallowing, retrosternal discomfort; needs **systemic** treatment; report it.
+- **Mucositis and ulcers** – after chemotherapy/radiotherapy; manage with gentle cleaning, **saline or bicarbonate rinses**, **topical anaesthetics** (e.g. lidocaine gel/benzydamine before meals), analgesia including **systemic opioids** if needed, soft bland cool food, and avoidance of acidic, salty, spicy and rough foods, alcohol and tobacco.
+
+## 6. Anorexia and cachexia
+- **Anorexia** – loss of appetite; **cachexia** – a **multifactorial syndrome** of ongoing loss of **skeletal muscle mass** (with or without fat loss) that **cannot be fully reversed by nutritional support**, driven by **inflammation (cytokines)**, altered metabolism and reduced intake. The combination is the **anorexia–cachexia syndrome**, present in up to **80 %** of people with advanced cancer and common in advanced heart, lung, kidney and liver disease and HIV.
+- **Stages** – **pre-cachexia** (early weight loss, anorexia), **cachexia** (> 5 % weight loss, or > 2 % with low BMI or sarcopenia), **refractory cachexia** (advanced disease, not responsive to treatment, life expectancy often weeks).
+- **Reversible contributors to look for** – **mouth problems and thrush**, **nausea**, **constipation**, **pain**, **dyspnoea**, **dysphagia**, **early satiety** (gastric stasis, ascites, hepatomegaly), depression, altered taste, medicines, unappetising or culturally unfamiliar food, lack of help with eating, **social isolation at mealtimes**.
+- **Management**:
+  - **Treat reversible causes** first — this is where most benefit lies.
+  - **Food as comfort, not as treatment** – small, attractive, **favourite foods**, offered frequently; **small plates**; nourishing drinks and local high-energy foods; allow **alcohol if the person enjoys it and it is permitted**; let the patient eat **what and when they want**.
+  - **Environment** – company at meals, sitting up, good mouth care before eating, fresh air, no strong smells, unhurried.
+  - **Medicines (prescribed)** – **dexamethasone** (short-term appetite boost — effect lasts weeks, with side effects), **megestrol acetate** (appetite and weight gain, but risk of thrombosis), **metoclopramide** for early satiety, treat depression if present. There is **no drug that reverses cachexia**.
+  - ★ **Artificial nutrition (tube feeding, parenteral nutrition)** does **not** reverse cachexia in advanced disease and can **cause harm** (fluid overload, infection, aspiration, discomfort); decisions must be individual, based on **goals of care**, prognosis and the person's wishes.
+- ★ **Family distress – "feeding is loving"** – families often suffer more than the patient about not eating, and may press for drips and tubes. **Explain gently** that in advanced illness the body **cannot use** extra food, that forcing food causes nausea, vomiting and distress, and that **not eating does not cause the dying** — the illness does. Offer families **other ways to care**: mouth care, a favourite drink, hand massage, music, presence, prayer. Document these conversations.
+
+## 7. Dysphagia
+- **Dysphagia** – difficulty swallowing; **odynophagia** – pain on swallowing.
+- **Types and causes**:
+  - **Oropharyngeal** (difficulty **starting** a swallow, coughing/choking, nasal regurgitation, wet gurgly voice, drooling) – **stroke**, motor neurone disease, Parkinson's, dementia, head and neck cancer, oral candidiasis, weakness and fatigue in the dying.
+  - **Oesophageal** (food "**sticking**" seconds after swallowing, retrosternal) – **oesophageal or gastric cancer**, external compression by tumour or nodes, **candida oesophagitis**, strictures, reflux.
+- ★ **Signs of aspiration** – coughing or choking during or after eating/drinking, **wet voice**, throat clearing, breathlessness, recurrent chest infections, **fever** — and **silent aspiration** with none of these. Report these immediately; they need **swallowing assessment** by a speech and language therapist where available.
+- **Management**:
+  - **Positioning** – ★ sit **fully upright (90°)** to eat and for **30 minutes afterwards**; head in **midline**, slight **chin tuck** when swallowing; never feed a drowsy or flat-lying person.
+  - **Food and fluid modification (IDDSI framework)** – **texture-modified** diets (minced and moist, pureed) and **thickened fluids** as advised by the therapist; **small spoonfuls**, slow pace, **one mouthful at a time**, check the mouth is **empty before the next**; avoid mixed consistencies (e.g. soup with lumps), crumbly and sticky foods.
+  - **Environment** – quiet, unhurried, no talking while eating, good light, minimal distraction; ensure **dentures fit** and the **mouth is clean** before and after.
+  - **Medicines** – review the form: ask the pharmacist about **liquids, dispersible tablets, patches, buccal, subcutaneous or rectal** routes; ★ **never crush modified-release or enteric-coated tablets**.
+  - **Treat causes** – antifungals for candida, **dexamethasone** for tumour oedema, stents, radiotherapy, saliva management (hyoscine for drooling).
+  - **Tube feeding** – may help selected patients (e.g. head and neck cancer during treatment, motor neurone disease); ★ it does **not** prevent aspiration (saliva and reflux still aspirate) and is generally **not beneficial in advanced dementia**, where **careful hand feeding** is preferred.
+  - **"Risk feeding" / comfort feeding** – when a person chooses to keep eating despite aspiration risk, after an informed discussion, the plan is documented and the focus becomes **pleasure and comfort** rather than nutrition.
+  - **In the last days** – swallowing often fails; **stop forcing oral intake**, give **excellent mouth care**, moisten the mouth frequently, and change medicines to **subcutaneous or buccal** routes.
+
+## Summary
+- Palliative care relieves suffering across physical, psychological, social and spiritual domains; symptom management follows evaluate, explain, manage, monitor and attend to detail, uses structured assessment and tools such as ESAS (nine symptoms scored 0–10), IPOS, PPS and observational pain scales, and the assistant's role is to observe, comfort, teach, record and escalate red flags.
+- Nausea and vomiting affect 40–70 % of patients and arise through chemoreceptor trigger zone, gastrointestinal, vestibular and cortical pathways; comfort measures include small bland meals, avoiding strong smells, fresh air, upright positioning and mouth care, while medicines are matched to the mechanism, with constipation and opioids always checked as reversible causes.
+- Constipation affects 50–90 % of palliative patients and nearly all on opioids, whose effect never wears off, so a laxative is prescribed from the first opioid dose; management includes privacy, commode use, upright posture, the gastrocolic reflex, abdominal massage and osmotic, stimulant, softener and rectal laxatives, with overflow diarrhoea from impaction always excluded.
+- Diarrhoea requires exclusion of impaction and excess laxatives first, then treatment of the cause with rehydration, low-residue diet, loperamide or octreotide as prescribed, plus meticulous skin barrier care, dignity, odour control and infection precautions including soap-and-water hand washing for *C. difficile*.
+- Mouth problems affect 60–80 % of patients; daily assessment, soft-brush cleaning twice daily, frequent moistening, ice chips and lip care, with avoidance of lemon-glycerine swabs and peroxide, prevent much suffering; oral thrush shows plaques that rub off leaving a red base, is treated with nystatin or clotrimazole continued 48 hours after clearance (or fluconazole for extensive disease), with denture soaking essential, and mucositis managed with saline rinses, topical anaesthetics and analgesia.
+- Anorexia–cachexia is an inflammation-driven loss of muscle that nutrition cannot reverse; reversible contributors such as mouth problems, nausea, constipation, pain and depression are treated, food is offered as comfort in small attractive amounts, dexamethasone or megestrol may be prescribed, artificial nutrition rarely helps in advanced disease, and families need gentle explanation that the illness, not the lack of food, causes dying.
+- Dysphagia may be oropharyngeal or oesophageal; aspiration signs including a wet voice and silent aspiration must be reported, and management uses fully upright positioning for 30 minutes after eating, chin tuck, IDDSI-modified textures and thickened fluids, small unhurried mouthfuls, mouth care, alternative medicine routes without crushing modified-release tablets, treatment of causes, selective tube feeding (not in advanced dementia), documented comfort feeding, and mouth care rather than forced intake in the last days.
+
+## Check your understanding
+1. Give the WHO definition of palliative care.
+2. What is meant by "total pain"?
+3. List the five steps of the EEMMA approach.
+4. Which nine symptoms does ESAS score, and what range indicates severe symptoms?
+5. Name the four pathways causing nausea and give one cause for each.
+6. List six comfort measures for nausea.
+7. Why must laxatives be continued for as long as an opioid is taken?
+8. What is overflow diarrhoea and why is recognising it important?
+9. Describe how posture and timing can help a constipated patient open their bowels.
+10. What must be excluded before giving loperamide?
+11. Why should alcohol gel not be relied on in *C. difficile* diarrhoea?
+12. List six elements of routine mouth care and three things to avoid.
+13. How do you distinguish oral thrush from a coated tongue?
+14. Why must dentures be soaked when treating thrush?
+15. Define cachexia and explain why feeding does not reverse it.
+16. How would you respond to a family insisting on a drip because "he is not eating"?
+17. List five signs of aspiration.
+18. Give five practical measures for safe swallowing.
+
+## Answers
+1. An approach that improves the quality of life of patients and families facing life-threatening illness through prevention and relief of suffering by early identification, impeccable assessment and treatment of pain and other physical, psychosocial and spiritual problems.
+2. That suffering has physical, psychological, social and spiritual components, so distress may persist despite medicines if fear, family, money or spiritual issues are unaddressed.
+3. Evaluate, Explain, Manage, Monitor, Attend to detail.
+4. Pain, tiredness, drowsiness, nausea, lack of appetite, shortness of breath, depression, anxiety and wellbeing; scores of 7–10 are severe.
+5. Chemoreceptor trigger zone (opioids, uraemia), gastrointestinal/vagal (constipation, obstruction), vestibular (movement, opioids) and cortical (anxiety, smells, raised intracranial pressure).
+6. Small frequent bland meals, avoiding strong smells and fatty or spicy food, fresh air or a fan, upright position after meals, mouth care after vomiting, ice chips or ginger, relaxation and reassurance, letting the patient choose food (any six).
+7. Opioids reduce peristalsis and increase water absorption and this effect does not wear off with time.
+8. Liquid stool leaking around a faecal impaction; mistaking it for diarrhoea and giving antidiarrhoeals makes the impaction much worse.
+9. Sitting upright on a toilet or commode with the feet supported so the knees are higher than the hips, offered 20–30 minutes after a meal to use the gastrocolic reflex, with privacy.
+10. Faecal impaction with overflow, excess laxatives and infection.
+11. Alcohol gel does not kill *C. difficile* spores, so hands must be washed with soap and water.
+12. Daily mouth assessment, soft brush and fluoride paste twice daily, gentle tongue cleaning, separate denture cleaning with removal at night, frequent sips or ice chips, lip balm, saline or bicarbonate rinses, frequent moistening in the dying; avoid lemon-glycerine swabs, hydrogen peroxide and strong alcohol-based mouthwashes.
+13. Thrush plaques rub off leaving a red, sometimes bleeding base and are usually sore; a coated tongue does not rub off and is not painful.
+14. Fungus persists on the dentures and will reinfect the mouth otherwise.
+15. A multifactorial syndrome of ongoing skeletal muscle loss driven by inflammation and altered metabolism; because the underlying metabolic changes, not just low intake, cause it, extra food cannot reverse it.
+16. Acknowledge their love and distress, explain that in advanced illness the body cannot use extra food and that forcing it causes nausea and distress, make clear the illness and not the lack of food causes dying, and offer other ways to care such as mouth care, favourite sips, hand massage and presence — then document the conversation.
+17. Coughing or choking with eating or drinking, a wet gurgly voice, throat clearing, breathlessness, recurrent chest infections and fever (silent aspiration may show none).
+18. Fully upright position for eating and 30 minutes afterwards, chin tuck, small single mouthfuls with the mouth emptied before the next, modified textures and thickened fluids as advised, a quiet unhurried environment with no talking while eating, clean mouth and well-fitting dentures (any five).
+
+=== Unit 2 – Respiratory Symptoms: Study Notes
+## What you will learn in this unit
+- Breathlessness – fan, positioning and breathing techniques
+- Cough
+- Death rattle – respiratory secretions
+- Oxygen use in palliative care
+- Hiccups
+
+> Why this matters to you: breathlessness frightens people more than almost any other symptom — patients describe it as drowning or suffocating, and families panic watching it. Much of its relief comes not from drugs but from a fan, a position, a calm voice and a plan. These are things you can give immediately.
+
+## 1. Breathlessness (dyspnoea)
+- **Definition (ATS)** – "a **subjective experience** of breathing discomfort" that varies in intensity and quality; it is **what the patient says it is**, and it correlates poorly with oxygen saturation, respiratory rate or blood gases.
+- **Frequency** – affects **50–70 %** of people with advanced cancer (**over 90 %** in lung cancer), and the great majority of those with **COPD, heart failure, interstitial lung disease, motor neurone disease** and advanced kidney disease; it becomes more common as death approaches.
+- **"Total dyspnoea"** – like total pain, breathlessness has **physical, emotional (fear of suffocation/dying), social (loss of role, isolation) and spiritual** dimensions, and a **breathlessness–anxiety–breathlessness cycle** in which fear worsens breathing, which worsens fear.
+- **Causes** – **cancer-related** (lung tumour, airway obstruction, **pleural effusion**, lymphangitis, **superior vena cava obstruction**, ascites, pericardial effusion), **treatment-related** (pneumonectomy, radiation fibrosis, chemotherapy lung toxicity), **co-morbid** (**COPD**, **heart failure**, pneumonia, **pulmonary embolism**, asthma, interstitial disease), **general** (**anaemia**, **anxiety**, cachexia with respiratory muscle weakness, pain limiting breathing, acidosis).
+- **Assessment** – severity now and at worst (**0–10 scale** or ESAS item), pattern and triggers, what it stops them doing, **relieving factors**, associated **cough, pain, wheeze, fever, swelling, orthopnoea** (how many pillows), fear and beliefs, plus observation of **respiratory rate**, work of breathing (accessory muscles, pursed lips), colour, ability to speak in sentences, and SpO₂ where relevant. ★ Never dismiss breathlessness because the saturation is normal.
+- ★ **Non-drug measures – the first line, and often the most effective**:
+
+| Measure | How and why |
+|---|---|
+| **Hand-held fan** | ★ Direct a **small fan to the cheek and nose** (the **V2/V3 trigeminal distribution**) for **5–10 minutes** at a time. Cool airflow on the face reduces the sensation of breathlessness — supported by trials, immediate, free and reusable. Teach every patient and family |
+| **Positioning** | **Sitting upright**, leaning forward with **arms supported** on a table/pillows (**tripod position**), or **high side-lying**; for unilateral lung disease, often more comfortable with the **good lung down** (ask the patient) |
+| **Open window, airflow, cool room** | Moving air and a cooler environment reduce breathlessness |
+| **Breathing techniques** | **Pursed-lip breathing** (in through the nose, out slowly through pursed lips, about twice as long) and **breathing control** (relaxed, low, slow breathing using the lower chest) — practised when **calm**, so they can be used when breathless |
+| **Pacing and energy conservation** | Plan, prioritise, sit for tasks, place items within reach, rest between activities, breathe out on effort ("blow as you go") |
+| **Relaxation and calm presence** | Slow speech, simple instructions, **stay with the patient**, reduce the number of people crowding; guided relaxation, mindfulness, distraction, music |
+| **Rehabilitation** | Graded exercise, **pulmonary rehabilitation** where appropriate; walking aids (a **rollator** reduces breathlessness by supporting the arms) |
+| **Environment and clothing** | Loose clothing, nothing tight around the neck or chest, uncluttered space, clear route to the toilet |
+| **Plan for crises** | A written **breathlessness action plan**: what to do, what medicine to take, whom to call — reduces panic for patient and family |
+
+- **Medicines (prescribed)**:
+  - ★ **Oral or parenteral opioids** (e.g. low-dose **morphine**) are the **best-evidenced drug treatment** for refractory breathlessness; started at low dose and titrated, they reduce the sensation of breathlessness **without hastening death** when used correctly in appropriate doses.
+  - **Benzodiazepines** (lorazepam sublingually, midazolam subcutaneously) for the **anxiety/panic** component, usually added when opioids and non-drug measures are insufficient.
+  - **Treat reversible causes** – bronchodilators and steroids (COPD/asthma, lymphangitis, SVCO), **diuretics** (heart failure), **antibiotics** (infection), **transfusion** (symptomatic anaemia), **pleural drainage/pleurodesis** (effusion), anticoagulation (PE), **stent or radiotherapy** (airway obstruction) — guided by goals of care.
+  - **Nebulised saline** may help secretions; **nebulised opioids are not recommended**.
+
+## 2. Cough
+- **Frequency** – affects **30–80 %** of people with advanced cancer (especially lung cancer) and most with COPD, heart failure and interstitial lung disease; it disturbs **sleep**, causes **pain, vomiting, exhaustion, rib fractures, incontinence** and social embarrassment.
+- **Types** – **productive (wet)** – clearing secretions is useful; **dry (non-productive)** – serves no purpose and should be suppressed.
+- **Causes** – tumour in the airway, **infection**, **post-nasal drip**, **gastro-oesophageal reflux**, **aspiration**, pleural effusion, **heart failure**, COPD/asthma, **ACE inhibitors** (a very common and reversible drug cause), smoking, radiation pneumonitis, lymphangitis.
+- **Management**:
+  - **Treat the cause** – stop the **ACE inhibitor**, treat infection, reflux (proton pump inhibitor, head of bed raised), post-nasal drip, heart failure, bronchospasm; consider radiotherapy for tumour.
+  - **For a productive cough — help clearance**: **positioning and sitting upright**, **humidification**, adequate hydration as tolerated, **nebulised saline**, **huffing** and supported cough (hug a pillow over a painful area), **chest physiotherapy** where appropriate and tolerated, suction only if the patient cannot clear and it is comfortable.
+  - **For a dry cough — suppress**: simple **linctus or honey and warm water**, sucking sweets, sips of water, cool air, **opioids (codeine, morphine)** as prescribed — the most effective suppressants, **nebulised lidocaine** in specialist settings (★ causes numbness — **nil by mouth for 1–2 hours** afterwards because of aspiration risk).
+  - **Comfort** – sit upright, humidify, avoid smoke, dust, strong perfumes and cold dry air; keep tissues and a sputum pot with a lid nearby; help with **oral care** after coughing; manage **cough-related pain** and **urinary leakage** with dignity.
+  - ★ **Report haemoptysis** (coughing blood) — note the amount and colour; massive haemoptysis is a palliative emergency (Unit 5).
+
+## 3. Death rattle – respiratory secretions
+- **What it is** – noisy, rattling or gurgling breathing caused by **air moving through secretions** in the throat and upper airway that the dying person can **no longer swallow or cough up**; it occurs in **25–50 %** (some studies up to 90 %) of people in the **last hours to days** of life, and typically precedes death by about **16–48 hours**.
+- ★ **Key point** – the evidence suggests that the **unconscious, dying patient is not distressed** by it; the **distress is mainly the family's and the staff's**. The most important intervention is therefore **explanation and reassurance**.
+- **Two types** – **type 1 (true death rattle)** – saliva the person cannot swallow (responds better to drying agents); **type 2 (pseudo death rattle)** – bronchial secretions from infection, tumour or fluid overload (responds poorly to drugs).
+- **Management**:
+  1. ★ **Explain to the family** – in simple words: "the noise is from a little fluid at the back of the throat that he can no longer swallow; it sounds much worse to us than it feels to him; he is deeply unconscious and not choking or drowning." Repeat as often as needed; invite questions; stay with them.
+  2. **Reposition** – turn to a **semi-prone or lateral position** with the **head slightly raised**, which often lets secretions drain and reduces the noise; change position regularly.
+  3. **Mouth care** – gentle, frequent moistening and cleaning; **remove visible secretions from the mouth** with a soft swab.
+  4. ★ **Avoid deep oropharyngeal suction** — it is distressing, can cause bleeding, gagging and more secretion production; use **gentle oral suction only** if secretions are pooling visibly in the mouth and it is comfortable.
+  5. **Reduce or stop artificial hydration** where it is contributing to secretions, after discussion.
+  6. **Antisecretory medicines (prescribed)** – **hyoscine butylbromide** (does not cross the blood–brain barrier — no sedation or confusion), **hyoscine hydrobromide** or **glycopyrronium**; they **prevent new secretions** but **do not dry up** those already present, so they work **best given early** and do not reliably silence established rattle. Trials show limited benefit, so they are used alongside — never instead of — explanation and positioning. Watch for **dry mouth**, urinary retention and (with hydrobromide) **confusion**.
+  7. **Document** the noise, measures taken and the family conversation.
+
+## 4. Oxygen use in palliative care
+- ★ **Oxygen treats hypoxaemia, not breathlessness.** Many breathless patients are **not hypoxaemic**, and in them oxygen gives **no more benefit than medical air or a fan** (shown in randomised trials). Oxygen should not be started reflexively simply because a person looks breathless.
+- **When oxygen helps** – in **documented hypoxaemia** (commonly **SpO₂ < 90 %**, or per local criteria) with symptoms; it may also help selected patients on individual trial. **Ambulatory oxygen** may help exertional desaturation.
+- **Assessing the benefit** – a **short trial** with the patient's own rating of breathlessness before and after (0–10) is more useful than the saturation alone; if the patient reports no benefit, stop it.
+- **Practical points and harms**:
+  - **Mask vs nasal cannula** – masks can feel **claustrophobic** and interfere with talking, eating and family contact; **nasal cannulae** are usually better tolerated.
+  - **Harms** – **dry nose and mouth**, nasal soreness, **pressure injury** behind the ears and on the nose, **restricted mobility** (tubing — a trip and strangulation hazard), noise from the concentrator, **psychological dependence**, a **barrier between the person and their family** at the end of life, and **cost**.
+  - **Humidification** for flows above about 4 L/min or when the nose is dry; regular **nasal and mouth care**; check skin under tubing and straps.
+  - ★ **In COPD with chronic CO₂ retention**, high-flow oxygen can cause **carbon dioxide narcosis** — follow the prescribed target saturation range (often **88–92 %**) and never increase the flow without instruction.
+  - ★ **Fire safety** – oxygen vigorously supports combustion: **no smoking, no open flames, no oil lamps, diyas, incense, candles or cooking fires** near the cylinder or concentrator; no petroleum jelly on the face if specified locally; keep cylinders upright, secured, away from heat; ensure the family understands and that signs are displayed. This is critical in Indian homes where lamps, incense and cooking fires are common near the patient.
+  - **In the last hours** – oxygen rarely adds comfort and may isolate the patient; consider **stopping** it, with explanation, so the family can be close. Focus instead on **fan, positioning, mouth care, presence and prescribed medicines**.
+- **Home oxygen** – ensure the family can use and maintain the concentrator, has a **back-up plan for power cuts**, knows the flow rate and whom to call, and understands fire precautions.
+
+## 5. Hiccups
+- **Hiccup (singultus)** – involuntary spasmodic contraction of the **diaphragm and inspiratory muscles** with abrupt **closure of the glottis**, producing the sound. **Persistent** hiccups last over **48 hours**; **intractable** hiccups last over **1 month**.
+- **Why it matters** – prolonged hiccups cause **exhaustion, insomnia, poor eating, weight loss, aspiration, pain** (especially after abdominal or chest surgery), **wound and incision pain**, depression and demoralisation.
+- **Causes in palliative care**:
+  - ★ **Gastric distension and stasis** — the **commonest cause** (up to 95 % in some series).
+  - **Diaphragmatic irritation** – hepatomegaly, ascites, subphrenic or abdominal tumour, subphrenic abscess.
+  - **Phrenic or vagus nerve irritation** – mediastinal or neck tumours or nodes, goitre, oesophageal disease.
+  - **Metabolic** – **uraemia**, hyponatraemia, hypocalcaemia, hypokalaemia, infection.
+  - **Central** – brain tumour or metastases, stroke, raised intracranial pressure.
+  - **Drugs** – **dexamethasone and other corticosteroids** (very common and reversible by reducing the dose), benzodiazepines, opioids, chemotherapy, alcohol.
+  - **Oral candidiasis/oesophagitis**, reflux.
+- **Management**:
+  - ★ **Look for and treat the cause** first — reduce steroids, treat reflux and candida, relieve gastric distension and constipation, correct metabolic problems.
+  - **Physical/simple measures** (many work by **pharyngeal stimulation** or **raising CO₂**) – sipping or gargling **iced water**, swallowing **granulated sugar or crushed ice**, biting a **lemon**, **breath holding** or breathing into a **paper bag** (not if hypoxaemic or breathless), **drinking from the far side of a glass**, gentle **nasopharyngeal stimulation** with a catheter, **pulling the knees to the chest**, massage of the soft palate, rubbing the back of the neck, **peppermint water** (relaxes the lower oesophageal sphincter and releases trapped gas — ★ do **not** give together with metoclopramide, as their actions oppose each other).
+  - **Medicines (prescribed)** – **gastric measures first**: antacid with **simeticone** (antifoaming), **metoclopramide** (prokinetic, for gastric stasis), **proton pump inhibitor**; then central agents — **baclofen** (good evidence), **gabapentin**, **chlorpromazine** (the classic agent, sedating and hypotensive in frail patients), **haloperidol**, nifedipine, **midazolam** in the last days.
+  - **Nursing support** – position upright, small frequent meals, **avoid fizzy drinks, large meals, very hot or cold food and swallowing air**, treat constipation, allow rest, reassure the person that hiccups are treatable and that you will keep trying, and record frequency, duration and what helps.
+
+## Summary
+- Breathlessness is a subjective experience affecting 50–70 % of patients with advanced cancer and most with COPD, heart failure and neurological disease, with physical, emotional, social and spiritual dimensions and a breathlessness–anxiety cycle; it is never dismissed because saturations are normal, and non-drug measures — a hand-held fan to the cheek, upright or tripod positioning, moving air, pursed-lip breathing and breathing control, pacing, calm presence, rehabilitation and a written crisis plan — come first, supported by low-dose opioids, benzodiazepines for panic and treatment of reversible causes.
+- Cough affects up to 80 % of patients, disturbing sleep and causing pain, vomiting and exhaustion; reversible causes especially ACE inhibitors, infection, reflux and post-nasal drip are treated, productive cough is helped to clear by positioning, humidification, nebulised saline and huffing, and dry cough is suppressed with linctus, honey, opioids or specialist nebulised lidocaine, with haemoptysis reported promptly.
+- Death rattle occurs in a quarter to a half of dying patients 16–48 hours before death and distresses families rather than the unconscious patient, so management centres on clear repeated explanation and reassurance, repositioning semi-prone or lateral with the head raised, gentle mouth care, avoidance of deep suction, review of artificial hydration and early antisecretory medicines that prevent rather than dry existing secretions.
+- Oxygen treats hypoxaemia and not breathlessness, performing no better than air or a fan in non-hypoxaemic patients; it is reserved for documented hypoxaemia with symptom benefit confirmed by trial, used with attention to cannula comfort, dryness, pressure injury, mobility, dependence and family contact, with target ranges in CO₂-retaining COPD, strict fire precautions around lamps, incense and cooking fires, and consideration of stopping it in the last hours.
+- Hiccups, persistent beyond 48 hours and intractable beyond a month, cause exhaustion, poor eating and pain; gastric distension is the commonest cause, with diaphragmatic, phrenic, metabolic, central and drug causes — especially corticosteroids — identified and treated, alongside physical manoeuvres such as iced water, sugar, breath holding and peppermint water (never with metoclopramide), prokinetics, antifoaming antacids, baclofen, gabapentin or chlorpromazine, and supportive nursing.
+
+## Check your understanding
+1. Define breathlessness and explain why saturations do not define it.
+2. What is the breathlessness–anxiety cycle?
+3. How should a hand-held fan be used and why does it work?
+4. Describe three positions that relieve breathlessness.
+5. Explain pursed-lip breathing.
+6. Which drug class has the best evidence for refractory breathlessness?
+7. Name four reversible causes of breathlessness and their treatments.
+8. Which common medicine causes a dry cough and what should be done?
+9. How do you manage a productive cough compared with a dry cough?
+10. What causes death rattle and who is most distressed by it?
+11. List five measures for death rattle.
+12. Why do antisecretory drugs work best when given early?
+13. Why should deep suction be avoided in a dying patient?
+14. When is oxygen indicated in palliative care?
+15. List five harms or disadvantages of oxygen therapy.
+16. What fire safety advice must be given with home oxygen in India?
+17. What is the commonest cause of hiccups in palliative care?
+18. Give six physical measures for hiccups and one important drug interaction.
+
+## Answers
+1. A subjective experience of breathing discomfort — it is what the patient says it is, and it correlates poorly with oxygen saturation, respiratory rate and blood gases.
+2. Breathlessness causes fear, fear increases the rate and effort of breathing, and this worsens breathlessness, producing a self-reinforcing cycle.
+3. Direct a small fan at the cheek and nose for 5–10 minutes; cool airflow over the trigeminal nerve distribution reduces the sensation of breathlessness.
+4. Sitting upright, leaning forward with the arms supported (tripod position), and high side-lying (often with the good lung down in unilateral disease).
+5. Breathing in through the nose and out slowly through pursed lips for about twice as long as the inhalation, practised when calm.
+6. Opioids, such as low-dose morphine.
+7. Infection (antibiotics), heart failure (diuretics), pleural effusion (drainage or pleurodesis), symptomatic anaemia (transfusion), bronchospasm or lymphangitis (bronchodilators and steroids), airway obstruction (stent or radiotherapy) — any four.
+8. ACE inhibitors; the medicine should be reviewed and usually stopped or changed by the doctor.
+9. A productive cough is helped to clear with upright positioning, humidification, hydration, nebulised saline, huffing and supported cough; a dry cough is suppressed with simple linctus or honey, sweets, cool air and opioids.
+10. Air moving through secretions the dying person can no longer swallow or cough up; the family and staff are most distressed, as the unconscious patient appears not to be.
+11. Explanation and reassurance to the family, repositioning semi-prone or lateral with the head raised, gentle mouth care and removal of visible secretions, avoiding deep suction, reviewing artificial hydration, and prescribed antisecretory medicines.
+12. They prevent the formation of new secretions but do not dry up secretions already present.
+13. It is distressing and can cause gagging, bleeding and increased secretion production.
+14. In documented hypoxaemia with symptoms, or where an individual trial shows symptomatic benefit.
+15. Dry nose and mouth, pressure injury behind the ears and on the nose, restricted mobility and trip hazards, noise, psychological dependence, a barrier between patient and family, claustrophobia from masks, cost (any five).
+16. No smoking, open flames, diyas, oil lamps, incense, candles or cooking fires near the cylinder or concentrator; keep cylinders upright and secured away from heat, display warning signs and ensure the family understands.
+17. Gastric distension and stasis.
+18. Sipping or gargling iced water, swallowing granulated sugar or crushed ice, biting a lemon, breath holding or breathing into a paper bag, drinking from the far side of a glass, pulling the knees to the chest, nasopharyngeal stimulation, peppermint water; peppermint water must not be given with metoclopramide because their actions oppose each other.
+
+
+=== Unit 3 – Skin & Wound Care: Study Notes
+## What you will learn in this unit
+- Pressure ulcers – prevention and care
+- Fungating wounds and odour control
+- Lymphoedema care
+- Itching (pruritus)
+- Skin care in bedbound patients
+
+> Why this matters to you: skin is the largest organ, and in advanced illness it is thin, fragile and poorly nourished. A pressure ulcer that forms in days takes months to heal and causes pain, infection, smell and shame. Most of what prevents it is nursing care — turning, cleaning, cushioning, checking — done by you.
+
+## 1. Pressure ulcers (pressure injuries)
+- **Definition (EPUAP/NPIAP/PPPIA)** – "localised damage to the skin and/or underlying tissue, usually over a **bony prominence**, resulting from **pressure**, or pressure in combination with **shear**."
+- **Mechanisms** – **pressure** (compresses capillaries, causing ischaemia — damage can begin within **1–2 hours** in a vulnerable person), **shear** (tissue layers slide over each other, e.g. sliding down the bed), **friction** (rubbing against sheets), and **moisture** (sweat, urine, faeces, wound exudate — causing **moisture-associated skin damage**, which is different from but adds to pressure damage).
+- **Common sites** – **sacrum** and **coccyx**, **heels** (the two commonest), ischial tuberosities (sitting), greater trochanter (side-lying), elbows, shoulder blades, spine, occiput (especially in children), ears and nose (from oxygen tubing), under casts and splints — **device-related** injuries are increasingly common.
+- **Risk factors in palliative care** – **immobility**, **cachexia and low body weight**, **poor nutrition and hydration**, **incontinence/moisture**, **reduced sensation**, **drowsiness or sedation**, **oedema**, poor perfusion, anaemia, steroids, advanced age, previous ulcer, pain limiting movement, and the **dying process** itself.
+- **Risk assessment** – **Braden Scale** (sensory perception, moisture, activity, mobility, nutrition, friction/shear — **lower score = higher risk**), **Waterlow** or **Norton** scales; assess **on admission and whenever the condition changes**, combined with **daily skin inspection**.
+- **Staging (NPIAP 2016)**:
+
+| Stage | Findings |
+|---|---|
+| **Stage 1** | **Intact skin** with **non-blanchable erythema** (redness that does not go white when pressed); in dark skin, look for **colour change (purple/blue), warmth, firmness, boggy or painful** areas |
+| **Stage 2** | **Partial-thickness** loss of dermis — shallow open ulcer with a red-pink base, or an intact/ruptured **blister**; no slough |
+| **Stage 3** | **Full-thickness** loss — subcutaneous fat may be visible; slough may be present; **no exposed bone, tendon or muscle**; may undermine or tunnel |
+| **Stage 4** | **Full-thickness** loss with **exposed bone, tendon or muscle**; slough/eschar; often undermining and tunnelling; risk of **osteomyelitis** |
+| **Unstageable** | Base obscured by **slough or eschar** — depth unknown until debrided |
+| **Deep tissue pressure injury** | Persistent **non-blanchable deep red, maroon or purple** discolouration, or a blood-filled blister, from damage to underlying soft tissue |
+
+- ★ **Prevention — the "SSKIN" bundle**:
+  - **S**urface – pressure-redistributing **mattress** (foam, alternating air) and **cushion**; ★ **never use ring/doughnut cushions** (they cause ischaemia at the rim) and avoid propping on hard objects.
+  - **S**kin inspection – **daily**, including **heels**, sacrum and under devices; check at every reposition and after every episode of incontinence.
+  - **K**eep moving – **reposition at least every 2 hours** in bed (hourly if sitting, or teach **pressure relief every 15–30 minutes** for wheelchair users); use the **30° tilt** rather than 90° side-lying (which loads the trochanter); ★ **float the heels off the bed** with a pillow under the calves (never under the knee alone); limit **head-of-bed elevation to 30°** where possible to reduce shear; use **slide sheets/hoists** — never drag.
+  - **I**ncontinence and moisture – prompt cleaning with pH-balanced cleanser and **patting dry**, **barrier cream or film**, breathable pads changed promptly, manage diarrhoea and sweating.
+  - **N**utrition and hydration – offer food and fluid as the person wishes, with protein and energy where appropriate; involve the dietitian; ★ **in the dying phase, comfort takes priority over nutritional targets**.
+- **Wound care (as prescribed)** – clean with **normal saline or water**, assess size, depth, exudate, odour, surrounding skin and pain; **dressings matched to exudate** (hydrocolloid, foam, alginate or hydrofibre for heavy exudate, hydrogel for dry slough, silicone/non-adherent for fragile skin, antimicrobial for infection); ★ give **analgesia 30–60 minutes before dressing changes** and use **non-adherent** dressings and **slow, gentle removal** (soaking if stuck); debridement and systemic antibiotics by the doctor.
+- ★ **Kennedy terminal ulcer and skin failure at the end of life** – in the last days, skin may break down **despite perfect care** because perfusion fails; the goal then becomes **comfort, odour and exudate control and dignity**, not healing. Explain this to families so they do not blame themselves or the staff, and document the care given.
+
+## 2. Fungating wounds and odour control
+- **Fungating (malignant) wound** – a wound caused by **tumour infiltrating the skin**, either from a primary skin tumour or by local extension or metastasis (breast, head and neck, vulva, skin); it may be **ulcerating (crater-like)** or **proliferative (cauliflower-like/fungating)**. It occurs in about **5–10 %** of people with metastatic cancer.
+- **Problems** – ★ **odour** (the most distressing feature socially), **exudate**, **bleeding**, **pain**, **itching**, **infection**, **maggots** in hot climates, disfigurement, **social isolation**, shame, altered body image, and family distress.
+- **Goals** – not healing (usually impossible) but **comfort, containment, odour control, dignity and participation in life**.
+- **Odour** – caused mainly by **anaerobic bacteria** (*Bacteroides*, *Clostridium*) and **necrotic tissue**:
+  - ★ **Topical metronidazole** – gel applied to the wound, or crushed tablets/solution used as prescribed — the most effective specific measure; **systemic metronidazole** for deeper infection.
+  - **Debridement** of necrotic tissue (autolytic with hydrogel, or sharp debridement by the doctor).
+  - **Charcoal-containing dressings** (activated charcoal absorbs odour — keep the seal intact; they fail if saturated or cut), **honey** or **silver** dressings, frequent dressing changes.
+  - **Environmental measures** – good **ventilation**, cat litter or **activated charcoal in a tray under the bed**, bowls of **coffee grounds**, vinegar or vanilla on a cloth nearby, essential oils if the person likes them, **dispose of soiled dressings immediately in a sealed bag outside the room**, air fresheners used with care (some people find the combined smell worse).
+  - ★ **Never comment on the smell** in front of the patient, do not grimace or hold your breath visibly, and do not restrict visits because of it — the person is already ashamed.
+- **Exudate** – highly absorbent dressings (**alginate, hydrofibre, foam**), secondary absorbent pads, **barrier film** to protect surrounding skin, frequent changes, consider stoma bags/wound managers for very heavy exudate, protect clothing and bedding with discreet pads.
+- **Bleeding** – ★ handle **gently**, use **non-adherent** dressings, **soak before removal**, avoid aggressive cleaning; for oozing use **alginate** (haemostatic) or **gauze soaked in adrenaline 1:1000** or **tranexamic acid** as prescribed; **sucralfate paste** may help; keep **dark-coloured towels** ready to reduce the visual shock of a bleed; for high-risk wounds agree a **bleeding plan** with the team (Unit 5).
+- **Pain** – both **background** and **incident (dressing-related)** pain: give **pre-emptive analgesia**, consider **topical morphine gel** or lidocaine as prescribed, minimise the number of changes, allow the patient to **call a halt** during the procedure and to **take part** in timing and technique.
+- **Psychosocial care** – listen to feelings about appearance and smell, support **body image** (clothing, scarves, camouflage), include the family, maintain **privacy**, and support the person's wish to continue social and spiritual activities.
+- ★ **Maggots** – in hot, humid conditions wounds may become **fly-blown**. Prevent with intact occlusive dressings, screens and good hygiene; if present, remove mechanically with forceps and irrigation (and treat per local protocol), explain calmly to a distressed family, and ensure dressing changes are frequent enough to prevent recurrence.
+
+## 3. Lymphoedema care
+- **Lymphoedema** – chronic swelling from **failure of lymph drainage**, causing protein-rich fluid to accumulate in the tissues.
+  - **Primary** – congenital or developmental lymphatic abnormality.
+  - **Secondary** – after **surgery (lymph node clearance)**, **radiotherapy**, tumour blocking lymphatics, infection (**filariasis** — the commonest cause worldwide), trauma, obesity, immobility and dependency.
+- **Features** – swelling that initially pits then becomes firm, **skin thickening and hyperkeratosis**, **papillomatosis**, ★ **positive Stemmer's sign** (inability to pinch a fold of skin at the base of the second toe or finger — a reliable sign of lymphoedema), heaviness, tightness, aching, reduced movement and function, **lymphorrhoea** (leaking lymph), and recurrent **cellulitis**.
+- **Differentiate from** – **venous oedema** (softer, pitting, skin staining, worse at the end of the day), **heart failure** (bilateral, with breathlessness), **hypoalbuminaemia** (generalised), and ★ **deep vein thrombosis** (sudden onset, painful, warm — report urgently).
+- **Complex decongestive therapy — the four pillars**:
+  1. ★ **Skin care** – daily washing with mild soap and careful **drying between the digits**, generous **emollient**, prompt treatment of cuts, fungal infection (**tinea pedis/interdigital**) and cracks; ★ **avoid injections, blood pressure cuffs, venepuncture, cannulation and tight jewellery on the affected limb**; protect against insect bites, burns, sunburn and animal scratches; wear **footwear** at all times (crucial in filarial lymphoedema).
+  2. **Exercise and movement** – gentle, regular **limb exercises** with compression on; muscle pumping aids drainage; avoid prolonged dependency; elevate the limb when resting (not above heart level if uncomfortable).
+  3. **Compression** – **multilayer bandaging** in the intensive phase and **compression garments** (correctly measured and fitted) for maintenance; ★ **never apply compression if there is arterial insufficiency, acute cellulitis, acute DVT or uncontrolled heart failure** — check first.
+  4. **Manual lymphatic drainage (MLD)** – gentle, slow, specialised massage by a trained therapist; **simple lymphatic drainage (SLD)** can be taught to patients and carers. ★ **Deep or vigorous massage is harmful**.
+- ★ **Cellulitis** – a frequent and serious complication: sudden **redness, heat, pain, swelling, fever and malaise**; it needs **prompt antibiotics**, rest and elevation; **stop compression during the acute phase** and resume as advised; recurrent attacks damage lymphatics further and may need **prophylactic antibiotics**. Teach patients to recognise it and seek help **the same day**.
+- **In advanced disease** – aims are **comfort, skin integrity and function**; use **light compression or soft bandaging**, support the limb on pillows, manage **lymphorrhoea** with absorbent non-adherent dressings and barrier protection, treat pain, and adapt clothing and footwear. Steroids may be prescribed where tumour is obstructing lymphatics.
+
+> In India: **lymphatic filariasis** remains the leading cause of lymphoedema, and India has pursued elimination through **mass drug administration (IDA/DA)** under the **National Centre for Vector Borne Diseases Control**. **Morbidity Management and Disability Prevention (MMDP)** services teach patients **washing, drying, skin care, exercise, elevation and footwear** — simple measures that dramatically reduce acute attacks — and provide **hydrocele surgery**.
+
+## 4. Itching (pruritus)
+- **Definition** – an unpleasant sensation provoking the desire to scratch; it may be **localised** or **generalised**, and severe itch is as disabling as pain, disturbing **sleep**, causing **excoriation, bleeding, infection, lichenification** and great distress.
+- **Causes**:
+  - **Skin** – **dry skin (xerosis — very common in the elderly and in advanced illness)**, eczema, scabies, fungal infection, contact dermatitis, radiation skin reaction, infestation.
+  - **Systemic** – **cholestasis/obstructive jaundice** (bile salts — often severe, worse on palms and soles), **uraemia (chronic kidney disease)**, **iron deficiency**, **haematological malignancy** (lymphoma — especially **Hodgkin's**, polycythaemia — classically **itch after a hot bath**), **thyroid disease**, **diabetes**, HIV, paraneoplastic.
+  - **Drugs** – **opioids** (histamine release and central effect), antibiotics, allopurinol, chemotherapy, ACE inhibitors.
+  - **Psychological** – anxiety, habit; itch is strongly worsened by **heat, sweating, boredom, dryness and stress**.
+- **Assessment** – distribution, timing (night-time worse), aggravating factors, rash or no rash, scratch marks, dryness, jaundice, new drugs, effect on sleep and mood, and what has been tried.
+- ★ **General measures (the foundation)**:
+  - **Keep the skin moist** – **emollients generously and frequently** (at least twice daily and after washing); apply **immediately after bathing to damp skin**.
+  - **Bathing** – **lukewarm, short** baths or showers; ★ **avoid hot water**, soaps and detergents — use **soap substitutes/emollient wash**; **pat dry**, never rub.
+  - **Cool the skin** – cool compresses, a fan, light **cotton** clothing and bedding, **cool room**, avoid wool and synthetic fabrics next to the skin.
+  - **Protect** – keep **nails short and clean**, cotton gloves or mittens at night for scratchers, avoid vigorous scratching (teach **pressing, patting or rubbing with the palm** instead), distraction, relaxation, treat anxiety and improve sleep.
+  - Avoid **alcohol-containing lotions**, perfumed products, **topical antihistamines** (sensitising) and prolonged **topical steroids** on normal skin.
+- **Specific treatment (prescribed)** – treat the **cause** wherever possible: biliary stent or **cholestyramine, rifampicin, sertraline or naltrexone** for **cholestatic** itch; **gabapentin/pregabalin**, emollients and (where relevant) dialysis adjustment or **UVB** for **uraemic** itch; **iron** for deficiency; **steroids** or disease-directed therapy in lymphoma; switching or rotating **opioids**; **antihistamines** (useful mainly where **histamine** is involved — allergy, drug rash — and sedating ones may help sleep, but they are **ineffective in cholestatic and uraemic itch**); **topical** menthol in aqueous cream, crotamiton, capsaicin or doxepin for local itch; **mirtazapine** for nocturnal itch; ★ **treat scabies** (an easily missed, highly treatable cause — think of it when itch is worse at night, affects the finger webs, wrists and genitals, and other household members itch too; treat **all contacts** simultaneously and wash bedding).
+
+## 5. Skin care in bedbound patients
+- **A daily skin care routine**:
+  1. **Inspect** the whole skin **daily** in good light — bony prominences, skin folds, under breasts and the abdomen, perineum, between toes, behind the ears, under oxygen tubing, catheters, drains and splints.
+  2. **Wash** with warm (not hot) water and a mild cleanser or soap substitute; ★ **dry thoroughly by patting**, especially **in skin folds and between toes**.
+  3. **Moisturise** with an emollient; ★ do **not massage over bony prominences or reddened areas** (this increases damage).
+  4. **Protect** areas exposed to moisture with a **barrier cream or film**.
+  5. **Reposition** at least **2-hourly**, with the **30° tilt**, **heels floated**, head of bed ≤ 30° where possible, using **slide sheets** and avoiding dragging.
+  6. **Check devices** — reposition tubing, loosen straps, pad under masks and cannulae.
+  7. **Keep bedding** clean, dry and **wrinkle-free**; avoid plastic sheets directly under the skin; avoid crumbs.
+  8. **Record** skin condition, position changes and any new lesion; report **stage 1 redness immediately** — it is the warning sign, and action at this point prevents an ulcer.
+- **Other common skin problems and their care**:
+
+| Problem | Features | Care |
+|---|---|---|
+| **Intertrigo / candidiasis of folds** | Red, moist, sore, itchy folds under breasts, groin, abdomen, between toes; satellite spots | Wash and **dry carefully**, separate skin surfaces with a soft dry cloth (not talc clumps), **topical antifungal** as prescribed, keep cool and dry |
+| **Moisture-associated skin damage (incontinence dermatitis)** | Diffuse redness, soreness, sometimes erosion in the perineum (edges less defined than pressure injury) | Prompt cleaning, pat dry, **barrier cream/film**, breathable products, manage incontinence, treat thrush |
+| **Dry, flaky skin (xerosis)** | Scaling, cracks, itch | Emollient twice daily, soap substitute, humidity, hydration as tolerated |
+| **Skin tears** | Flaps of thin fragile skin, especially on arms and shins in the elderly or on steroids | Handle gently, **no adhesive tape on fragile skin** (use tubular bandage or silicone), long sleeves, pad bed rails and furniture, keep nails short |
+| **Oedematous, leaking skin** | Lymphorrhoea, blistering | Absorbent non-adherent dressings, barrier film, elevation, light compression if appropriate, protect bedding |
+| **Pressure from devices** | Marks under tubing, masks, catheters, splints | Reposition and pad; check at least twice daily |
+| **Fungal nail/foot infection** | Thick nails, itchy scaling between toes | Treat (especially in lymphoedema — a portal for cellulitis), footwear, foot hygiene |
+
+- **Positioning for comfort** – pillows to support the head, between the knees, under the calves (heels free), under the arms; ★ ensure **joints are in a neutral position** and change the position of arms and legs too, not only the trunk.
+- ★ **In the last days of life** – reduce the **frequency of turning** if moving causes pain, using **pain relief before repositioning**, smaller more frequent **small shifts of position**, pressure-redistributing surfaces and careful explanation to the family; priorities become **comfort, mouth care, cleanliness and dignity** rather than ulcer prevention targets.
+
+## Summary
+- Pressure injuries arise from pressure, shear, friction and moisture over bony prominences, especially the sacrum and heels, with cachexia, immobility, incontinence and sedation as major palliative risk factors; they are assessed with Braden or Waterlow scales and staged 1 to 4 with unstageable and deep tissue categories, and prevented by the SSKIN bundle — pressure-redistributing surfaces (never ring cushions), daily skin inspection, 2-hourly repositioning at 30° with floated heels, moisture control and nutrition — while recognising that skin failure at the end of life can occur despite ideal care.
+- Fungating wounds from tumour infiltration aim at comfort, containment and dignity rather than healing; odour from anaerobes is treated with topical metronidazole, debridement, charcoal, honey or silver dressings and environmental measures, exudate with absorbent dressings and barrier films, bleeding with gentle handling, alginate, adrenaline or tranexamic acid and dark towels, and pain with pre-emptive and topical analgesia, alongside body-image and social support and prevention of maggot infestation.
+- Lymphoedema, most often filarial worldwide, shows firm swelling, skin changes and a positive Stemmer's sign and is managed by complex decongestive therapy — meticulous skin care with avoidance of cuffs and injections on the limb, exercise, compression (contraindicated in arterial disease, cellulitis, DVT or uncontrolled heart failure) and gentle manual lymphatic drainage, never vigorous massage — with prompt same-day treatment of cellulitis and MMDP self-care in India.
+- Itching may be dermatological (especially dry skin and scabies), systemic (cholestasis, uraemia, iron deficiency, lymphoma), drug-induced or psychological; management rests on generous emollients applied to damp skin, lukewarm short washes with soap substitutes, cooling, cotton clothing, short nails and alternatives to scratching, with cause-specific treatments and the knowledge that antihistamines do not help cholestatic or uraemic itch.
+- Daily skin care for bedbound patients involves whole-body inspection, gentle washing and thorough patting dry, emollients without massaging bony prominences, barrier protection, 2-hourly 30° repositioning with slide sheets, device checks, wrinkle-free bedding, recording and immediate reporting of stage 1 redness; common problems include intertrigo, moisture-associated damage, xerosis, skin tears and device pressure, and in the last days turning is reduced and analgesia given first, with comfort and dignity taking priority.
+
+## Check your understanding
+1. Define a pressure injury and list its four contributing mechanisms.
+2. Which two sites are most commonly affected?
+3. How does stage 1 pressure damage appear in dark skin?
+4. Distinguish stage 3 from stage 4.
+5. Explain each letter of the SSKIN bundle.
+6. Why should ring cushions never be used?
+7. What is the 30° tilt and why is it preferred?
+8. What is skin failure at the end of life and how do you explain it to a family?
+9. What causes the odour in fungating wounds and what is the most effective specific treatment?
+10. List five environmental measures for odour control.
+11. How do you reduce bleeding risk during a fungating wound dressing change?
+12. What is Stemmer's sign?
+13. Name the four pillars of complex decongestive therapy.
+14. List four contraindications to compression.
+15. What are the signs of cellulitis and how urgently must it be treated?
+16. Give four systemic causes of generalised itch.
+17. Why are antihistamines often ineffective in palliative itch?
+18. List six elements of a daily skin care routine for a bedbound patient.
+19. How should repositioning change in the last days of life?
+
+## Answers
+1. Localised damage to the skin or underlying tissue, usually over a bony prominence, resulting from pressure alone or with shear; the mechanisms are pressure, shear, friction and moisture.
+2. The sacrum/coccyx and the heels.
+3. As a change in colour to purple or blue, with warmth, firmness, a boggy feel or pain, rather than visible redness.
+4. Stage 3 is full-thickness loss that may show subcutaneous fat but no exposed bone, tendon or muscle; stage 4 exposes bone, tendon or muscle.
+5. Surface (pressure-redistributing mattress and cushion), Skin inspection daily, Keep moving (reposition at least 2-hourly), Incontinence and moisture management, Nutrition and hydration.
+6. They concentrate pressure at the rim and cause ischaemia of the tissue inside.
+7. Positioning the patient tilted 30° from supine with pillows rather than fully on the side, because 90° side-lying loads the greater trochanter.
+8. Skin breakdown occurring in the dying phase because perfusion fails despite excellent care; explain gently that the body is shutting down, that this is part of dying and not a failure of care, and that comfort and dignity are now the aims — and document it.
+9. Anaerobic bacteria and necrotic tissue; topical metronidazole is the most effective specific treatment.
+10. Good ventilation, activated charcoal or cat litter under the bed, coffee grounds, vinegar or vanilla on a cloth, essential oils if liked, immediate sealed disposal of soiled dressings outside the room (any five).
+11. Handle gently, use non-adherent dressings, soak before removal, avoid aggressive cleaning, use alginate or prescribed adrenaline or tranexamic acid, and have dark towels ready.
+12. Inability to pinch a fold of skin at the base of the second toe or finger, a reliable sign of lymphoedema.
+13. Skin care, exercise and movement, compression, and manual lymphatic drainage.
+14. Arterial insufficiency, acute cellulitis, acute deep vein thrombosis and uncontrolled heart failure.
+15. Sudden redness, heat, pain and swelling with fever and malaise; it needs antibiotics the same day.
+16. Cholestasis, uraemia, iron deficiency, lymphoma or polycythaemia, thyroid disease, diabetes, HIV (any four).
+17. Because most palliative itch — especially cholestatic and uraemic itch — is not histamine-mediated.
+18. Daily whole-skin inspection, washing with mild cleanser and patting dry, emollient without massaging bony prominences, barrier protection of moist areas, 2-hourly repositioning at 30° with heels floated, device checks, wrinkle-free bedding, recording and reporting redness (any six).
+19. Turning is done less often and only with analgesia given beforehand, using small frequent shifts of position and pressure-redistributing surfaces, with comfort and dignity prioritised over ulcer prevention and the reasons explained to the family.
+
+=== Unit 4 – Other Symptoms: Study Notes
+## What you will learn in this unit
+- Fatigue
+- Insomnia
+- Delirium and agitation
+- Anxiety and depression
+- Urinary problems and catheter care
+
+> Why this matters to you: these symptoms are often dismissed as "just part of being ill", so they go untreated. Yet fatigue is the symptom patients rate as affecting their lives most, delirium frightens families more than almost anything else, and depression is both common and treatable. Noticing and reporting them is a large part of your job.
+
+## 1. Fatigue
+- **Cancer-related fatigue (NCCN definition)** – "a distressing, **persistent, subjective sense of physical, emotional and/or cognitive tiredness** or exhaustion related to cancer or cancer treatment that is **not proportional to recent activity** and **interferes with usual functioning**."
+- ★ The key difference from ordinary tiredness is that it is **not relieved by rest or sleep**.
+- **Frequency** – the **commonest symptom** in advanced disease: **60–90 %** of patients with advanced cancer, and very common in advanced heart failure, COPD, kidney disease, HIV and after chemotherapy or radiotherapy.
+- **Dimensions** – **physical** (weakness, heaviness, reduced endurance), **cognitive** (poor concentration and memory), **emotional** (low motivation, loss of interest, irritability).
+- **Contributing and potentially reversible causes** – **anaemia**, **infection**, **pain**, **poor sleep**, **depression and anxiety**, **medicines** (opioids, sedatives, antihistamines, beta-blockers), **dehydration and poor nutrition**, **electrolyte problems** (sodium, calcium, potassium), **hypothyroidism**, **hypogonadism**, **adrenal insufficiency**, **hypoxia**, breathlessness, **deconditioning**, **heart failure**, kidney or liver failure, and the **disease itself** (cytokines).
+- **Assessment** – severity (**0–10** or ESAS), pattern through the day, what makes it better or worse, impact on **daily activities, work, family role and mood**, sleep quality, what the person has had to give up, and their **priorities** (what activity matters most to them).
+- **Management**:
+  - ★ **Treat reversible causes** – correct anaemia where appropriate, treat infection, pain and depression, review and **rationalise medicines**, correct electrolytes and thyroid problems.
+  - **Energy conservation and activity management** – the "**four Ps**": **P**lan, **P**rioritise, **P**ace, **P**osition; keep a simple **activity–rest diary** to identify the best time of day; do the most important activity when energy is highest; sit rather than stand for tasks; place items within reach; accept help; break tasks into parts.
+  - ★ **Exercise** – graded, **gentle physical activity** has the **strongest evidence** of any intervention for cancer-related fatigue; even short walks or chair-based exercise help. Avoid complete rest, which worsens deconditioning.
+  - **Sleep hygiene** – regular times, limit daytime naps to **20–30 minutes** and not late in the day, daylight exposure, treat night-time symptoms.
+  - **Psychological approaches** – **cognitive behavioural therapy** for fatigue, mindfulness, relaxation, support groups, education and **validation** (telling the person their fatigue is real and recognised reduces distress greatly).
+  - **Nutrition** – small, frequent, enjoyable foods; dietitian referral where helpful.
+  - **Medicines (prescribed, limited evidence)** – **corticosteroids** (dexamethasone — short-term benefit in the last weeks), **methylphenidate** in selected patients; treat depression if present.
+  - ★ **Explain to the family** that fatigue is part of the illness, that the person is not being lazy or giving up, and that pushing them to "try harder" or eat more will not restore strength.
+
+## 2. Insomnia
+- **Insomnia** – difficulty **falling asleep**, **staying asleep**, **early waking** or **non-restorative sleep**, with daytime consequences; it affects **30–75 %** of palliative care patients and is strongly linked to **fatigue, pain, delirium, anxiety and depression**.
+- **Causes**:
+  - **Physical symptoms at night** – **pain**, breathlessness, cough, nausea, **itch**, sweats, **nocturia**, restless legs, cramps, reflux.
+  - **Psychological** – anxiety, **fear of dying in sleep or of not waking**, depression, grief, worry about family, unresolved issues.
+  - **Drugs** – **steroids** (give the dose in the **morning**), diuretics at night, stimulants, caffeine, bronchodilators, some antidepressants; **withdrawal** from benzodiazepines, alcohol or nicotine.
+  - **Environment** – noise, light, heat, uncomfortable bed, **ward routines and night-time observations**, frequent interruptions, a strange place.
+  - **Delirium** (often first shows as **night-time disturbance** and reversed sleep pattern), **sleep apnoea**, daytime over-sleeping.
+- **Assessment** – the **sleep pattern** (time to bed, time to fall asleep, number and cause of wakings, time of final waking, naps), what wakes them, bedtime routine, caffeine/alcohol/tobacco, medicines and timing, fears about the night, and the effect on the day; a short **sleep diary** is very useful.
+- ★ **Non-drug measures first (sleep hygiene adapted to illness)**:
+  - **Control night-time symptoms** – ensure analgesia covers the night (e.g. long-acting or an extra evening dose as prescribed), nebulisers/inhalers, antiemetics, emollient for itch, commode within reach to reduce nocturia trips.
+  - **Environment** – quiet, dark, comfortable temperature, fresh air, familiar bedding, a night light if darkness frightens, the **call bell and water within reach**; cluster night-time care to minimise disturbance.
+  - **Routine** – consistent bed and wake times, a wind-down routine (warm drink, prayer, music, reading), **avoid caffeine after mid-afternoon**, limit heavy evening meals and alcohol, reduce screen use.
+  - **Daytime** – daylight, activity as tolerated, limit naps, avoid long daytime sleeping where possible.
+  - **Psychological** – allow the person to talk about **fears about the night and about dying**, relaxation, breathing exercises, guided imagery, **presence** of a family member; **CBT for insomnia (CBT-I)** where available.
+- **Medicines (prescribed, short-term, lowest effective dose)** – **benzodiazepines** (e.g. temazepam, lorazepam; midazolam subcutaneously in the dying phase), **Z-drugs** (zopiclone), **sedating antidepressants** (**mirtazapine** — helpful when depression, nausea, itch or poor appetite coexist), **melatonin**, antipsychotics where delirium is the cause (★ **not** plain sedatives, which can worsen delirium). Watch for **daytime drowsiness, falls, confusion and tolerance**.
+
+## 3. Delirium and agitation
+- **Delirium** – an **acute, fluctuating disturbance of attention, awareness and cognition**, developing over hours to days, caused by a medical condition or substance. It affects **20–45 %** of palliative inpatients and up to **85–90 %** in the **last days of life (terminal delirium)**.
+- ★ **It is often mistaken for depression, dementia or "just confusion"**, and the hypoactive form is the most commonly missed.
+- **Types**:
+
+| Type | Features | Note |
+|---|---|---|
+| **Hyperactive** | Restlessness, agitation, wandering, pulling at lines, shouting, hallucinations, aggression | Most obvious; distressing to witness |
+| **Hypoactive** | **Withdrawal, drowsiness, slow responses, reduced movement, inattention** | ★ Commonest and **most often missed**; mistaken for depression or tiredness |
+| **Mixed** | Alternates between the two | Fluctuates, often worse at night ("sundowning") |
+
+- **Key distinguishing features from dementia** – delirium has an **acute onset**, a **fluctuating** course, **impaired attention** (cannot follow a conversation, loses track, distractible), **altered consciousness**, often **visual hallucinations** and **reversed sleep–wake cycle**; dementia develops over months to years with clear consciousness (though the two often coexist, and delirium is commoner in people with dementia).
+- **Causes – a long but checkable list ("PINCHES ME" / "DELIRIUM")**:
+  - **Drugs** – ★ **opioids** (especially after a dose increase or in kidney failure — look for **myoclonus**), **benzodiazepines**, **anticholinergics**, steroids, antidepressants; also **withdrawal** from alcohol, nicotine or benzodiazepines.
+  - **Infection** – urinary, chest, any sepsis.
+  - **Metabolic** – **hypercalcaemia** (a classic and treatable palliative cause), hyponatraemia, hypo/hyperglycaemia, uraemia, liver failure, hypoxia, hypercapnia.
+  - **Pain** and other unrelieved symptoms.
+  - **Constipation** and **urinary retention** — ★ simple, very common, easily missed.
+  - **Dehydration**.
+  - **Brain** – metastases, raised intracranial pressure, stroke, seizures, meningitis.
+  - **Environment and sensory** – unfamiliar place, no glasses or hearing aid, darkness, immobility, sleep deprivation.
+- **Assessment** – a collateral history ("**is this different from usual?**"), **attention tests** (months of the year backwards, digit span), orientation, **4AT** or **CAM (Confusion Assessment Method)** screening tools, review of medicines and bowels/bladder, observation charts, and looking for the treatable causes above.
+- ★ **Management — non-drug measures first**:
+  - **Treat reversible causes** – ★ **always check for urinary retention, constipation, pain, infection and recent medicine changes**.
+  - **Reorientation and reassurance** – introduce yourself each time, say where they are and what is happening, use **short simple sentences**, speak **calmly and slowly**, **do not argue** with or contradict delusions (acknowledge the feeling: "that sounds frightening — I am here with you").
+  - **Environment** – **quiet, well-lit** by day and **dimly lit at night**, a **clock and calendar**, familiar objects and photographs, **glasses and hearing aids on**, consistent staff, **one person speaking at a time**, minimise moves between rooms and beds.
+  - **Family** – their presence is usually the best "treatment"; ★ **explain delirium clearly** — that it is caused by the illness and medicines, that the person is **not "going mad"**, that they may say hurtful or out-of-character things, and that it may fluctuate and may improve. Families remember terminal agitation vividly, so support and debriefing matter.
+  - **Safety** – remove hazards, lower the bed, keep the call bell in reach, supervise rather than restrain; ★ **avoid physical restraints** (they increase agitation, injury and death) and avoid unnecessary catheters and lines, which get pulled.
+  - **Promote normal sleep** – daylight, activity, minimal night-time interruptions.
+- **Medicines (prescribed)** – for **distressing agitation, hallucinations or risk of harm**: **haloperidol** (first line), **risperidone/olanzapine/quetiapine**, **levomepromazine**; **benzodiazepines (midazolam)** mainly for **terminal agitation**, alcohol withdrawal or seizures — ★ note that benzodiazepines **alone can worsen** non-terminal delirium. In the dying phase the goal is **comfort**, and sedation may be needed and discussed with the family.
+- **Terminal agitation/restlessness** – agitation in the last hours/days; still check for **retention, constipation and pain** first; then manage with calm presence, familiar voices, reduced stimulation and prescribed medicines; reassure the family that this is part of dying and not suffering they have caused.
+
+## 4. Anxiety and depression
+- **Scale** – significant **anxiety** affects about **25–30 %** and **depression** about **15–25 %** of palliative care patients; both are **under-recognised and under-treated**, often dismissed as "understandable".
+- ★ **Sadness is normal; a persistent, pervasive inability to feel any pleasure, with hopelessness and worthlessness, is not** — depression is a treatable illness, not an inevitable part of dying.
+- **Distinguishing depression from appropriate sadness and from physical illness**:
+  - **Physical symptoms (appetite, weight, energy, sleep) are unreliable** in advanced disease because the illness causes them.
+  - ★ Rely instead on **psychological symptoms** – persistent **low mood most of the day, most days**, **anhedonia** (loss of pleasure in everything, including things previously enjoyed and the company of loved ones), **hopelessness** out of proportion, **worthlessness or excessive guilt**, **wishing to die/suicidal thoughts**, **tearfulness**, inability to be cheered up even briefly, social withdrawal.
+  - A simple, well-validated screen – ★ "**Are you depressed?**" and "**Have you lost interest in things you used to enjoy?**" (the **two-question** screen); tools include **PHQ-9**, **HADS** and the **Distress Thermometer (0–10)**.
+  - **Demoralisation** (loss of meaning and purpose, feeling a burden, but **retained capacity for pleasure**) differs from depression and responds to **meaning-centred** support, dignity therapy and practical help.
+- **Anxiety** – features include **worry, fear, panic attacks, restlessness, poor concentration, irritability, insomnia**, and physical symptoms (palpitations, tremor, sweating, **breathlessness**, nausea, dry mouth, tingling). ★ Always exclude **physical causes** – **uncontrolled pain**, **breathlessness**, **hypoxia**, hypoglycaemia, sepsis, **drug withdrawal**, **steroids**, **akathisia** (inner restlessness from metoclopramide and antipsychotics), thyroid disease, and **delirium**.
+- ★ **Suicide risk** – ask **directly and calmly** about thoughts of ending life ("have things ever got so bad that you have thought of ending your life?"); asking does **not** increase risk. Report any such thoughts **immediately**, do not promise secrecy, do not leave a person at high risk alone, remove obvious means, and ensure urgent review. Also report **requests for hastened death** — they usually express **unbearable symptoms, fear, loss of control or feeling a burden**, which can be addressed.
+- **Management**:
+  - ★ **Listen** – unhurried time, open questions, silence, sitting at eye level, acknowledging feelings without rushing to reassure; much distress eases simply by being heard.
+  - **Treat physical symptoms** — especially **pain and breathlessness** — first.
+  - **Information and control** – honest, paced information, involving the person in decisions, addressing practical fears (money, children, pain, dying process) and **advance care planning**.
+  - **Psychological therapies** – supportive counselling, **CBT**, relaxation, mindfulness, **dignity therapy**, **meaning-centred** therapy, life review and legacy work, art and music therapy.
+  - **Social and spiritual** – family support, financial and legal help, support groups, **chaplain/spiritual care** and rituals (Unit 1 of the psychosocial curriculum).
+  - **Medicines (prescribed)** – **SSRIs** (sertraline, escitalopram — take **2–4 weeks** to work, so consider prognosis), **mirtazapine** (helps sleep, nausea and appetite), **methylphenidate** for rapid effect in short prognosis, **benzodiazepines** for short-term anxiety and panic, **antipsychotics** for severe agitation; review interactions and side effects.
+  - **Your role** – notice and report mood changes, provide **presence and reassurance**, ensure the person is not left isolated, encourage activities and contacts that matter to them, support the family, and **never minimise** feelings ("don't cry", "be strong", "others are worse off") — instead use phrases such as "**that sounds very hard — tell me more**".
+
+## 5. Urinary problems and catheter care
+- **Common urinary symptoms** – **frequency, urgency, dysuria, nocturia, incontinence, retention, haematuria, bladder spasm**.
+- **Causes in palliative care** – **urinary tract infection**, pelvic or prostate tumour, **constipation** (pressing on the bladder), **drugs** (**opioids and anticholinergics → retention**; diuretics → frequency), **spinal cord compression** (★ retention or incontinence with back pain and leg weakness — an emergency), neurological disease, immobility and inability to reach the toilet, delirium, fistula, radiotherapy cystitis, catheter problems.
+- ★ **Acute urinary retention** – inability to pass urine with a **painful, distended bladder** (and **agitation or restlessness** as the only sign in a confused or dying patient); check by palpating/percussing a distended bladder or by **bladder scan**; relieve by **catheterisation**; ★ **always consider retention in any newly agitated patient**.
+- **Incontinence care** – treat reversible causes (infection, constipation, retention with overflow, drugs, delirium, mobility problems), **timed/prompted toileting**, easy-to-remove clothing, **commode or urinal at the bedside**, good lighting and a clear path, continence pads changed promptly, **skin barrier protection**, pelvic floor exercises where appropriate, and ★ **dignity** — matter-of-fact handling, privacy, odour control and never making the person feel ashamed.
+- **Urinary catheters** – used in palliative care for **retention**, **comfort in the dying phase**, severe incontinence with skin breakdown, accurate output monitoring, or to keep a sacral wound clean; ★ **not** for staff convenience, and every catheter should have a **documented reason** and be **reviewed regularly**.
+- ★ **Catheter care principles (CAUTI prevention)**:
+  1. **Aseptic insertion** by trained staff, correct size (smaller is usually better), adequate **lubricant/anaesthetic gel**, balloon inflated only after urine flows.
+  2. ★ **Closed drainage system** — do not break the connection; empty via the **tap** into a clean individual jug.
+  3. **Hand hygiene before and after** any catheter contact; gloves for emptying.
+  4. ★ Keep the bag **below bladder level at all times** (including during transfers and in a chair) but **off the floor**, on a stand; prevent **kinks, loops and dependent loops** of tubing; secure the catheter to the thigh or abdomen to avoid traction.
+  5. **Empty when about two-thirds full** and before transfers; record **volume, colour, clarity, deposits, blood**.
+  6. ★ **Daily meatal hygiene with soap and water only** — do not use antiseptics, and do not apply creams around the meatus; **retract the foreskin to clean and always replace it** (to prevent paraphimosis).
+  7. ★ **Do not perform routine bladder washouts or change catheters routinely** without indication; do not clamp routinely; **do not send urine for culture unless there are symptoms** (bacteria are always present in a long-term catheter — ★ **asymptomatic bacteriuria should not be treated**).
+  8. Ensure **adequate fluid intake** as tolerated; prevent **constipation** (it causes blockage and bypassing).
+  9. **Teach the patient and family** — hand hygiene, bag positioning and emptying, keeping the bag below bladder level, when to call for help, and how to manage a leg bag and night bag.
+- **Catheter problems**:
+
+| Problem | Causes | Action |
+|---|---|---|
+| **No drainage** | Kinked or blocked tubing, constipation, debris, encrustation, misplaced catheter | Check for kinks and the bag position, check for constipation and a distended bladder, ★ **report** — may need a flush or replacement |
+| **Bypassing/leaking** | **Bladder spasm**, blockage, constipation, catheter too large, balloon too big | Check for blockage and constipation; report — antispasmodics or a smaller catheter may be prescribed |
+| **Bladder spasm** | Catheter irritation, infection, tumour, debris | Report; prescribed antispasmodics (e.g. oxybutynin, hyoscine butylbromide) and sometimes catheter change |
+| **Haematuria** | Trauma, infection, tumour, encrustation | ★ Report; record the amount; increase fluids if appropriate; may need irrigation (by trained staff) |
+| **Suspected infection** | Fever, new pain, new confusion, foul cloudy urine with systemic signs | ★ Report promptly; send a specimen **from the sampling port** (never the bag) if symptomatic |
+| **Accidental removal / inability to remove** | Traction; balloon not deflating | Secure the catheter; ★ never pull a catheter that does not come out — report immediately |
+
+- **At the end of life** – a catheter often improves comfort and dignity (less moving, cleaner skin, no wet bedding); conversely, if a dying person is comfortable and passing small amounts, an unnecessary catheter can be avoided. **Reduced urine output** in the last days is expected as the body shuts down — explain this to the family rather than giving fluids to "make urine".
+
+## Summary
+- Fatigue, the commonest symptom in advanced disease, is a persistent physical, cognitive and emotional exhaustion not relieved by rest and out of proportion to activity; reversible contributors such as anaemia, infection, pain, poor sleep, depression, medicines and electrolyte problems are treated, while energy conservation using plan, prioritise, pace and position, graded exercise (the best-evidenced measure), sleep hygiene, psychological support, validation and sometimes steroids or methylphenidate help, with families told the person is not lazy.
+- Insomnia affects 30–75 % of patients from night-time symptoms, fear, drugs such as evening steroids, environment and delirium; management controls night symptoms, improves environment and routine, limits naps and caffeine, allows discussion of fears, and uses short-term benzodiazepines, Z-drugs, mirtazapine or melatonin, with antipsychotics rather than sedatives when delirium is the cause.
+- Delirium is an acute fluctuating disturbance of attention and cognition affecting up to 85–90 % in the last days, with hyperactive, hypoactive (commonest and most missed) and mixed forms distinguished from dementia by acute onset, fluctuation and inattention; causes include opioids and other drugs, infection, hypercalcaemia, pain, constipation, retention, dehydration and brain disease, and management treats reversible causes, reorients and reassures, optimises environment and sensory aids, involves and educates family, ensures safety without restraints, and uses haloperidol or, for terminal agitation, midazolam.
+- Anxiety affects a quarter to a third and depression 15–25 % of patients and both are under-treated; depression is distinguished from normal sadness by persistent low mood, anhedonia, hopelessness, worthlessness and suicidal thoughts rather than physical symptoms, screened with two questions or tools, and distinguished from demoralisation; physical causes of anxiety including pain, breathlessness, hypoxia, steroids and akathisia are excluded, suicidal thoughts and requests for hastened death are asked about directly and reported, and treatment combines listening, symptom control, information, psychological therapies, social and spiritual support and prescribed SSRIs, mirtazapine, methylphenidate or benzodiazepines.
+- Urinary problems arise from infection, tumour, constipation, drugs, cord compression, immobility and delirium, with acute retention sometimes presenting only as agitation; incontinence care treats reversible causes and protects skin and dignity, while catheters need a documented indication, aseptic insertion, a closed system, hand hygiene, the bag below bladder level and off the floor, two-thirds emptying, soap-and-water meatal care with foreskin replacement, no routine washouts, changes or cultures, no treatment of asymptomatic bacteriuria, family teaching, and prompt reporting of blockage, bypassing, spasm, haematuria or infection.
+
+## Check your understanding
+1. Define cancer-related fatigue and state what distinguishes it from ordinary tiredness.
+2. List six reversible contributors to fatigue.
+3. What are the four Ps of energy conservation?
+4. Which intervention has the strongest evidence for cancer-related fatigue?
+5. List six causes of insomnia in palliative care.
+6. Why should steroids be given in the morning?
+7. Describe the three types of delirium and say which is most often missed.
+8. Give four features that distinguish delirium from dementia.
+9. List eight causes of delirium.
+10. Which two simple, commonly missed causes must always be checked in a newly agitated patient?
+11. Give six non-drug measures for delirium.
+12. Why should physical restraints be avoided?
+13. How do you distinguish depression from understandable sadness in advanced illness?
+14. What are the two screening questions for depression?
+15. What is demoralisation and how does it differ from depression?
+16. How should you respond to a patient who says they want to die?
+17. List five physical causes of anxiety that must be excluded.
+18. Give eight principles of catheter care.
+19. Why should urine not be cultured routinely in a catheterised patient?
+20. What should you do if a catheter will not come out?
+
+## Answers
+1. A distressing, persistent subjective sense of physical, emotional or cognitive exhaustion related to the illness or its treatment, out of proportion to activity and interfering with function; unlike ordinary tiredness it is not relieved by rest or sleep.
+2. Anaemia, infection, pain, poor sleep, depression or anxiety, sedating medicines, dehydration and poor nutrition, electrolyte disturbance, hypothyroidism, hypoxia (any six).
+3. Plan, Prioritise, Pace, Position.
+4. Graded gentle physical exercise.
+5. Pain, breathlessness, nausea, itch, nocturia, anxiety and fear of dying, steroids given late, noise and ward routines, delirium (any six).
+6. Steroids given later in the day commonly cause insomnia.
+7. Hyperactive (restless, agitated, hallucinating), hypoactive (withdrawn, drowsy, inattentive) and mixed; the hypoactive form is most often missed.
+8. Acute onset over hours to days, a fluctuating course, impaired attention, altered level of consciousness, visual hallucinations and a reversed sleep–wake cycle (any four).
+9. Opioids and other drugs, drug or alcohol withdrawal, infection, hypercalcaemia and other metabolic disturbance, pain, constipation, urinary retention, dehydration, brain metastases or raised intracranial pressure, hypoxia, unfamiliar environment and sensory deprivation (any eight).
+10. Urinary retention and constipation.
+11. Treat reversible causes, reorientation and reassurance, calm simple communication without arguing with delusions, a quiet well-lit environment with a clock and familiar objects, glasses and hearing aids, family presence, safety measures without restraint, promoting normal sleep (any six).
+12. They increase agitation, injury and mortality.
+13. By relying on psychological features — persistent low mood most of the day, anhedonia including loss of pleasure in loved ones, disproportionate hopelessness, worthlessness or guilt, suicidal thoughts and inability to be cheered even briefly — rather than on physical symptoms caused by the illness.
+14. "Are you depressed?" and "Have you lost interest in things you used to enjoy?"
+15. Loss of meaning, purpose and hope with a feeling of being a burden but a retained capacity for pleasure; depression involves pervasive anhedonia, and demoralisation responds to meaning-centred and dignity-based support.
+16. Listen calmly without shock or reassurance clichés, ask directly what they mean and whether they have thoughts of ending their life, explore the reasons such as pain, fear, loss of control or feeling a burden, avoid promising secrecy, and report it immediately for urgent review.
+17. Uncontrolled pain, breathlessness, hypoxia, hypoglycaemia, sepsis, drug withdrawal, steroids, akathisia, thyroid disease, delirium (any five).
+18. A documented indication with regular review, aseptic insertion with the correct size, a closed drainage system, hand hygiene before and after contact, bag below bladder level and off the floor without kinks, catheter secured to prevent traction, emptying at about two-thirds full with recording, daily meatal hygiene with soap and water replacing the foreskin, no routine washouts or changes, adequate fluids and prevention of constipation, family teaching (any eight).
+19. Bacteria are always present in a long-term catheter, and treating asymptomatic bacteriuria causes resistance without benefit — specimens should be sent only when there are symptoms.
+20. Never pull it; secure it, reassure the patient and report immediately, as the balloon may not have deflated.
+
+=== Unit 5 – Palliative Emergencies: Study Notes
+## What you will learn in this unit
+- Spinal cord compression
+- Hypercalcaemia
+- Superior vena cava obstruction
+- Severe bleeding (catastrophic haemorrhage)
+- Seizures
+
+> Why this matters to you: a palliative emergency is a situation where **prompt recognition changes the outcome** — hours decide whether someone walks again or is paralysed for the rest of their life. You may be the first person to notice. You do not need to treat these conditions; you need to recognise them and raise the alarm immediately.
+
+## 1. Introduction to palliative emergencies
+- **What makes something an emergency** – it causes **severe distress**, it may **shorten life** or cause **irreversible loss of function**, and **urgent action can improve or prevent** it.
+- ★ **Always ask: is active treatment appropriate for this person, at this stage, and does it match their wishes?** The answer depends on **prognosis**, the burden of treatment, the person's **goals of care**, and any **advance care plan** or ceiling of treatment already agreed. For some, urgent transfer and radiotherapy are right; for a person in their last days, the right response is **comfort medicines and presence**.
+- **The assistant's role** – ★ **recognise, stay with the person, keep them safe and comfortable, call for help immediately, and record what you saw**. Give nothing by mouth if unsafe, do not leave a bleeding or fitting person alone, and reassure the family.
+- **Anticipatory planning** – for predictable emergencies (bleeding, seizures), the team should **plan ahead**: medicines kept in the home ("**just-in-case**" box), written instructions, dark towels for bleeding, and a clear statement of **whom to call day and night**. Make sure you know where these are kept.
+
+## 2. Malignant spinal cord compression (MSCC)
+- **What it is** – compression of the **spinal cord or cauda equina** by tumour (vertebral metastasis collapsing into the canal, or direct extension), occurring in **5–10 %** of people with advanced cancer; commonest with **breast, lung, prostate, myeloma, kidney and lymphoma**. Most compressions are in the **thoracic spine**.
+- ★ **This is the palliative emergency where delay is most costly: the single best predictor of whether a person will walk afterwards is whether they could walk when treatment started.** Once paralysis is established, it is usually **irreversible**.
+- **Warning features — report urgently**:
+  - ★ **Back pain** — present in about **90 %**, often **before** any neurological sign, and typically **band-like**, **worse on lying flat, at night, and on coughing, sneezing or straining**, sometimes radiating around the chest or down the legs. **New or changed back pain in a person with cancer is spinal cord compression until proved otherwise.**
+  - **Weakness** of the legs (or arms if high), heaviness, difficulty climbing stairs or rising from a chair, unsteadiness, falls.
+  - **Sensory change** — numbness, tingling, a **sensory level** on the trunk, **saddle anaesthesia**.
+  - ★ **Bladder and bowel changes** — hesitancy, retention, incontinence, constipation, loss of awareness of a full bladder. These are **late** signs; waiting for them is waiting too long.
+- **Action**:
+  1. ★ **Report immediately** to the doctor/nurse in charge — this is a **same-day** emergency.
+  2. **Keep the person still** — **flat bed rest with neutral spine alignment** and **log rolling** for care until the spine is assessed and declared stable; avoid sitting up or walking if compression is suspected.
+  3. Record **exactly what you found** — power, sensation, when the person last walked, last passed urine, bowel pattern.
+  4. **Pain relief** as prescribed; relieve anxiety; keep the person informed.
+  5. Expect the team to arrange **urgent MRI (whole spine) within 24 hours**, start **high-dose dexamethasone** immediately (with gastric protection and blood glucose monitoring), and consider **surgical decompression** and/or **radiotherapy**.
+  6. **Supportive care** — pressure area care, bladder care (check for retention), bowel care, **DVT prevention**, and early **rehabilitation** whatever the outcome.
+- **Cauda equina syndrome** – compression below the cord end: **saddle anaesthesia**, **bilateral sciatica**, **bladder and bowel dysfunction**, flaccid weakness — equally urgent.
+
+## 3. Hypercalcaemia of malignancy
+- **What it is** – a raised **serum calcium**, occurring in **10–30 %** of people with advanced cancer, commonly with **myeloma, breast, lung (squamous), kidney and head and neck** cancers; usually caused by **PTH-related peptide** secreted by the tumour, or by bone metastases.
+- ★ **It is common, easily missed because the symptoms are vague, and very treatable** — so it must be thought of in any patient who becomes confused, drowsy, constipated or thirsty.
+- **Symptoms** – remembered as "**stones, bones, abdominal groans and psychic moans**":
+  - **Early/mild** – **fatigue**, **thirst**, **polyuria**, **nausea**, **anorexia**, **constipation**, aches.
+  - **Moderate–severe** – **vomiting**, **dehydration**, **confusion**, **drowsiness**, muscle weakness, **bone pain**, abdominal pain, **cardiac arrhythmias**, **coma**.
+  - ★ Severity correlates poorly with the exact calcium level; **the speed of rise matters more**.
+- **Action** – ★ **report the symptom cluster** (new confusion + nausea + constipation + thirst in a patient with cancer should always prompt "could this be hypercalcaemia?"); the team will check **corrected serum calcium** (corrected for albumin), renal function and, where appropriate, treat with:
+  - **Rehydration** with intravenous **normal saline** (the first step — these patients are always dehydrated).
+  - **Intravenous bisphosphonates** (zoledronic acid, pamidronate) — the mainstay; calcium falls over **2–4 days**.
+  - **Denosumab** in refractory cases or renal impairment; **calcitonin** for rapid short-term effect; steroids in myeloma and lymphoma.
+  - Stopping contributing drugs (thiazides, calcium and vitamin D supplements), treating the underlying cancer, and managing nausea and constipation.
+- **Nursing care** – encourage **oral fluids** as tolerated, careful **intake/output** recording, **mouth care**, **constipation** management, **falls and confusion** precautions, pressure care, and symptom relief.
+- ★ **Considering prognosis** – hypercalcaemia often signals **advanced disease** (median survival after an episode may be only a few months) and tends to **recur**. Treatment can give good quality time, but in a person **in the last days of life**, treating it may not be appropriate — the right choice is made with the patient, family and team, and comfort measures are then the priority.
+
+## 4. Superior vena cava obstruction (SVCO)
+- **What it is** – obstruction of the **superior vena cava** by external compression (most often **lung cancer**, **lymphoma**, mediastinal nodes or metastases) or by **thrombosis**, including around a **central venous catheter**; it causes a rise in venous pressure in the head, neck and arms. It occurs in about **5–10 %** of people with lung cancer or lymphoma.
+- **Features** – ★ usually develops over days to weeks:
+  - **Swelling of the face, neck and arms** (the "collar"), **periorbital oedema**, worse in the **morning** and on **bending forward or lying flat**.
+  - **Distended, non-pulsatile neck veins** and **dilated collateral veins over the chest wall**.
+  - **Breathlessness**, **cough**, **stridor** (airway narrowing — critical), **hoarseness**, **dysphagia**.
+  - **Headache**, **dizziness**, visual disturbance, **confusion** (raised intracranial pressure), plethoric (dusky red) face.
+  - ★ **Emergency features** – **stridor**, severe breathlessness at rest, laryngeal oedema and reduced consciousness.
+- **Action**:
+  1. ★ **Report immediately**; **sit the person upright** (never lie them flat), keep them calm, loosen tight clothing, give **oxygen if hypoxaemic**, and stay with them.
+  2. Avoid, where possible, **venepuncture, cannulation and blood pressure measurement in the arms** (use the leg or report the difficulty) — venous drainage is already obstructed.
+  3. Expect the team to give **high-dose corticosteroids (dexamethasone)**, arrange **urgent imaging (CT)**, and consider **endovascular stenting** (fast, very effective relief), **radiotherapy** or **chemotherapy** (especially for lymphoma and small-cell lung cancer), and **anticoagulation** for thrombosis.
+  4. **Comfort measures** – upright positioning (including sleeping propped up), a **fan** for breathlessness, prescribed **opioids and benzodiazepines** for breathlessness and anxiety, **mouth care**, and gentle **explanation to the family**, whose alarm at the person's appearance can be considerable.
+
+## 5. Severe bleeding (catastrophic haemorrhage)
+- **What it is** – a major bleed, usually from erosion of a large vessel by tumour: **haemoptysis** (lung cancer), **haematemesis** (gastric, oesophageal), **carotid blowout** (head and neck cancer, previously irradiated), bleeding from a **fungating wound**, vaginal or rectal bleeding, or bleeding from **thrombocytopenia** or anticoagulants.
+- **Who is at risk** – people with **head and neck cancer** (especially after radiotherapy or surgery), **central lung tumours**, oesophageal and gastric cancer, fungating wounds, severe **thrombocytopenia** and clotting disorders, and those on **anticoagulants**.
+- ★ **Anticipatory planning is everything.** Where there is a risk, the team should agree and document in advance: whether **active treatment** (tranexamic acid, radiotherapy, embolisation, endoscopy) or **comfort only** is appropriate, which **crisis medicines** are kept at hand (usually **midazolam** subcutaneously or buccally, with an opioid), who administers them, **dark-coloured towels** kept in the room, and **whom to call**. A massive bleed can be very fast, and there is no time to find medicines then.
+- **Warning signs** – a **herald (sentinel) bleed** — a small, self-limiting bleed days before a major one — must ★ **always be reported**; also new pulsatile swelling, ulceration over a vessel, or increasing bleeding from a wound.
+- ★ **Immediate actions in a major bleed**:
+  1. ★ **Stay with the person — never leave them alone.** Call for help (shout, use the bell/phone) without leaving.
+  2. **Use dark towels, blankets or sheets** to absorb and **disguise** blood — the sight of large volumes of red blood is terrifying for patient and family.
+  3. **Position** – lie the person on the **side** if bleeding from the mouth or airway (to protect the airway); support them; avoid flat-on-back.
+  4. **Apply firm pressure** where the site allows (wound, carotid blowout — with gloves and a pad).
+  5. ★ **Give the prescribed crisis medication immediately** (e.g. **midazolam** buccal/subcutaneous) to relieve fear and distress — the aim is that the person is **not frightened**; an opioid is added for breathlessness or pain.
+  6. **Speak calmly and reassuringly**, hold their hand, keep the room quiet; **stay until it is over**.
+  7. **Afterwards** – clean and make the person comfortable, lay them out with dignity, **support the family** (they will remember this vividly), and ★ **debrief the staff** — including yourself; these events are traumatic for carers, and support and supervision must be offered.
+  8. **Document** fully: the events, timings, medicines given, who was present.
+- **Smaller bleeds** – may be managed with **tranexamic acid** (oral, or applied topically as a soaked gauze), **adrenaline-soaked gauze (1:1000)**, **alginate** dressings, **sucralfate**, **palliative radiotherapy** (very effective for haemoptysis and bleeding tumours), **embolisation**, endoscopic treatment, platelet or blood transfusion, and stopping anticoagulants or NSAIDs where appropriate.
+
+## 6. Seizures
+- **What they are** – abnormal, excessive electrical activity in the brain causing **convulsions**, altered awareness or focal symptoms; **status epilepticus** is a seizure lasting **≥ 5 minutes** or repeated seizures without recovery between them — ★ **a medical emergency**.
+- **Causes in palliative care** – ★ **brain tumour or metastases** (the commonest), stroke or haemorrhage, **raised intracranial pressure**, **metabolic** problems (**hyponatraemia**, hypoglycaemia, hypocalcaemia, uraemia, liver failure, hypoxia), **infection** (meningitis, abscess, sepsis), **drugs** (tramadol, antidepressants, antipsychotics, high-dose opioids with myoclonus), **withdrawal** (alcohol, benzodiazepines, abrupt stopping of anticonvulsants — including when a patient **can no longer swallow tablets**), and pre-existing epilepsy.
+- ★ **A patient on anticonvulsants who becomes unable to swallow must be switched to an alternative route (buccal, rectal, subcutaneous) — stopping them abruptly can precipitate status epilepticus.** Report this risk early.
+- ★ **What to do during a seizure**:
+  1. **Stay with the person** and **note the time** the seizure started.
+  2. **Protect from injury** — move furniture and hard objects away, **cushion the head** (a pillow or folded cloth), loosen tight clothing at the neck, remove glasses.
+  3. ★ **Do NOT** restrain movements, **do NOT put anything in the mouth** (no spoon, cloth or fingers — it breaks teeth and injures), and do not try to move the person unless they are in danger.
+  4. **Do not give anything by mouth**.
+  5. When the convulsion stops, place the person in the **recovery (lateral) position**, check breathing, clear the mouth of secretions gently, and **stay with them** while they recover (the post-ictal phase may include confusion, drowsiness, headache and agitation — be calm and reorienting).
+  6. ★ **Give the prescribed rescue medication** (e.g. **buccal/intranasal midazolam**, **rectal diazepam**, or subcutaneous midazolam) per the individual's plan — usually if the seizure lasts more than **5 minutes** or repeats.
+  7. **Call for medical help** — urgently for a **first-ever** seizure, a seizure lasting over 5 minutes, repeated seizures, failure to regain consciousness, injury, or breathing difficulty.
+  8. **Record** – time of onset and duration, what the person was doing beforehand, any warning (aura), the parts of the body involved and whether it started focally, eye deviation, incontinence, tongue biting, colour and breathing, level of consciousness afterwards and how long recovery took, medicines given and their effect.
+- **Prevention and ongoing care** – regular **anticonvulsants** as prescribed (continuing them by a suitable route in the dying phase), **dexamethasone** for tumour oedema, correction of metabolic causes, avoiding precipitants and drugs that lower the seizure threshold, **safety advice** (supervised bathing — showers rather than baths, no locked doors, caution with cooking fires, heights, swimming and driving as per local rules), and ★ **teaching the family** exactly what to do, including how to give the **buccal or rectal rescue medicine** and when to call for help.
+- **In the dying phase** – seizures may be managed with continuous **subcutaneous midazolam** via a syringe driver; reassure the family that the person is not in pain during the seizure and that medicines will keep them settled.
+
+## Summary
+- Palliative emergencies cause severe distress or irreversible harm and can be improved by urgent action, but every response must match the person's prognosis, goals of care and any advance plan; the assistant recognises, stays with the person, keeps them safe, calls for help immediately, reassures the family and documents, with anticipatory "just-in-case" planning for predictable crises.
+- Malignant spinal cord compression affects 5–10 % of advanced cancer patients, usually thoracic, and whether a person walks afterwards depends mainly on their ability to walk when treatment starts; new or band-like back pain worse on lying flat or straining precedes weakness, sensory level and late bladder and bowel changes, so it must be reported the same day, with flat bed rest and log rolling, urgent MRI within 24 hours, high-dose dexamethasone and surgery or radiotherapy.
+- Hypercalcaemia of malignancy occurs in 10–30 % of advanced cancer with vague symptoms of thirst, polyuria, nausea, constipation, fatigue, confusion and drowsiness that must prompt suspicion and measurement of corrected calcium; treatment is saline rehydration and intravenous bisphosphonates with denosumab, calcitonin or steroids as needed, alongside fluids, mouth care and constipation management, recognising that it signals advanced disease and may not warrant treatment in the last days.
+- Superior vena cava obstruction from lung cancer, lymphoma or catheter thrombosis causes facial, neck and arm swelling worse on lying flat, distended neck and chest wall veins, breathlessness, headache and sometimes stridor; the person is sat upright, arm venepuncture avoided, and corticosteroids, urgent CT, stenting, radiotherapy or chemotherapy and anticoagulation arranged alongside fan, opioid and anxiolytic comfort measures.
+- Catastrophic haemorrhage from tumour erosion, carotid blowout, fungating wounds or clotting problems requires anticipatory planning with documented decisions, crisis midazolam, dark towels and clear contacts; a herald bleed is always reported, and during a major bleed staff stay with the person, use dark towels, position laterally if the airway is involved, apply pressure, give crisis medication at once, speak calmly, then support the family, debrief the staff and document, while smaller bleeds are managed with tranexamic acid, adrenaline gauze, alginates, radiotherapy or embolisation.
+- Seizures, most often from brain metastases, metabolic disturbance, infection, drugs or anticonvulsant withdrawal when swallowing fails, are managed by timing the seizure, protecting from injury and cushioning the head without restraint or anything in the mouth, then the recovery position, prescribed buccal or rectal rescue medication after five minutes, urgent help for first, prolonged or repeated seizures, and careful recording, with prevention by continuing anticonvulsants by an appropriate route, dexamethasone, safety advice and family training.
+
+## Check your understanding
+1. What three features make a situation a palliative emergency?
+2. What question must always be asked before treating a palliative emergency actively?
+3. What is the strongest predictor of walking after spinal cord compression?
+4. Describe the typical back pain of spinal cord compression.
+5. Why is it wrong to wait for bladder symptoms before reporting suspected cord compression?
+6. What nursing measures are needed while cord compression is being investigated?
+7. List the symptoms of hypercalcaemia.
+8. How is hypercalcaemia of malignancy treated?
+9. What does hypercalcaemia indicate about prognosis?
+10. List six features of superior vena cava obstruction.
+11. How should a patient with SVCO be positioned and what should be avoided?
+12. Who is at risk of catastrophic haemorrhage?
+13. What should be planned in advance for a patient at risk of major bleeding?
+14. What is a herald bleed?
+15. List six actions during a catastrophic bleed.
+16. Why are dark towels used?
+17. Give six causes of seizures in palliative care.
+18. Why is a patient who can no longer swallow at risk of status epilepticus?
+19. List six things to do, and three things never to do, during a seizure.
+20. What should be recorded after a seizure?
+
+## Answers
+1. It causes severe distress, it may shorten life or cause irreversible loss of function, and urgent action can improve or prevent it.
+2. Whether active treatment is appropriate for this person at this stage and matches their goals of care and any advance care plan.
+3. Whether the person could still walk when treatment began.
+4. Band-like back pain, often worse on lying flat, at night and on coughing, sneezing or straining, sometimes radiating around the chest or down the legs, and present in about 90 % before neurological signs.
+5. Bladder and bowel changes are late signs; by then cord damage is often irreversible.
+6. Flat bed rest with neutral spine alignment and log rolling until the spine is assessed, analgesia, pressure area care, checking for urinary retention, bowel care and DVT prevention.
+7. Fatigue, thirst, polyuria, nausea, anorexia, constipation, aches, vomiting, dehydration, confusion, drowsiness, weakness, bone and abdominal pain, arrhythmias and coma.
+8. Intravenous normal saline rehydration followed by intravenous bisphosphonates, with denosumab, calcitonin or steroids as needed and withdrawal of contributing drugs.
+9. It usually indicates advanced disease with a short median survival and a tendency to recur.
+10. Facial, neck and arm swelling, periorbital oedema worse in the morning and on bending forward, distended non-pulsatile neck veins, dilated chest wall collaterals, breathlessness, cough, stridor, hoarseness, dysphagia, headache, dizziness and confusion (any six).
+11. Sit them upright and never lie them flat; avoid venepuncture, cannulation and blood pressure measurement in the arms.
+12. People with head and neck cancer (especially after radiotherapy), central lung tumours, oesophageal and gastric cancer, fungating wounds, severe thrombocytopenia or clotting disorders, and those on anticoagulants.
+13. Whether active treatment or comfort only is appropriate, which crisis medicines (usually midazolam with an opioid) are kept ready and who gives them, dark towels in the room, and whom to call at any hour — all documented.
+14. A small self-limiting bleed occurring days before a major haemorrhage, which must always be reported.
+15. Stay with the person and call for help without leaving, use dark towels to absorb and disguise blood, position laterally if bleeding from the mouth or airway, apply firm pressure where possible, give the prescribed crisis medication immediately, speak calmly and stay until it is over, then support the family, debrief staff and document.
+16. Large volumes of red blood are terrifying for the patient and family, and dark fabric disguises it.
+17. Brain tumour or metastases, stroke or haemorrhage, raised intracranial pressure, metabolic disturbance such as hyponatraemia or hypoglycaemia, infection, drugs such as tramadol, withdrawal of alcohol, benzodiazepines or anticonvulsants, and pre-existing epilepsy (any six).
+18. Their anticonvulsant tablets may be stopped abruptly instead of being changed to a buccal, rectal or subcutaneous route, and abrupt withdrawal can precipitate status epilepticus.
+19. Do: note the time, stay with the person, move hazards away, cushion the head, loosen tight neck clothing, place in the recovery position afterwards, give prescribed rescue medication, call for help and record the event. Never: restrain the person, put anything in the mouth, or give anything by mouth.
+20. The time of onset and duration, what the person was doing beforehand, any aura, which parts of the body were involved and whether it began focally, eye deviation, incontinence or tongue biting, colour and breathing, the level of consciousness afterwards and the recovery time, and the medicines given with their effect.
+
+=== Practical Guide – Symptom Management in Palliative Care
+## How to use this practical guide
+This guide sets out the practical skills for this subject step by step. Practise each one under the supervision of a qualified nurse or palliative care professional until you can do it safely and confidently. Items marked ★ are **critical** — missing them can cause harm or serious distress. Always work within your role: you observe, provide comfort measures, give prescribed medicines under supervision, teach families, record and escalate. You do not diagnose or change prescriptions.
+
+## Before every patient contact ★
+1. **Hand hygiene**; gather what you need before you start so you do not leave the person mid-task.
+2. ★ **Introduce yourself** by name and role every time (even if the person seems unaware), explain what you are going to do and **ask permission**.
+3. ★ Check the **care plan**, the **goals of care** and any **ceiling of treatment** or advance care plan; note allergies and the current drug chart.
+4. Ensure **privacy and dignity** — curtains, door, cover the person, limit onlookers.
+5. Sit at **eye level** where you can, speak slowly and simply, and give the person time to answer.
+6. ★ Check for **pain or distress before moving or starting any procedure** and give prescribed analgesia in time to work (usually **30–60 minutes** beforehand for a dressing or a wash).
+7. Record what you did and what you observed — ★ **including symptom scores** — before you move on.
+
+## Practical 1 – Mouth care procedure
+**Aim**: assess and care for the mouth of a patient with advanced illness.
+1. Explain, gain consent, position the person **sitting up or on their side** (★ never flat — aspiration risk), place a towel and bowl.
+2. Wash hands; wear gloves.
+3. ★ **Inspect** with a good light and a tongue depressor: lips, corners of the mouth, gums, teeth, tongue (including underneath), palate, cheeks and the back of the throat; note dryness, coating, **white plaques**, ulcers, bleeding, thrush, dentures and their fit.
+4. **Remove dentures** and clean them separately with a brush and water (and soak as prescribed); ★ **soak in antifungal/chlorhexidine solution if treating thrush**.
+5. Clean the teeth with a **soft small toothbrush and fluoride toothpaste**, gently including the gum line; brush the tongue lightly from back to front.
+6. For a frail or dying patient, clean and moisten with a **soft sponge/gauze on a stick** or soft brush dipped in **water or normal saline**; ★ squeeze out excess to avoid aspiration.
+7. Rinse with water or **sodium bicarbonate/normal saline**; ★ **do not use lemon-glycerine swabs, hydrogen peroxide or strong alcohol mouthwashes**.
+8. Offer **ice chips, pineapple pieces or sips**; apply **lip balm or petroleum jelly** to the lips.
+9. Apply prescribed treatment (e.g. **nystatin suspension — after food, held in the mouth, four times daily, continued 48 hours after clearance**; clotrimazole troches).
+10. Repeat **every 1–2 hours** in the dying patient; ★ teach the **family** how to do it — it gives them a meaningful way to care.
+11. Record findings, care given, and any **new thrush, ulcers, pain or bleeding** to report.
+
+## Practical 2 – Breathlessness management
+**Aim**: relieve an episode of breathlessness using non-drug measures and prescribed medicines.
+1. ★ **Stay with the person** and stay calm; speak slowly in short sentences; call for help without leaving them if they are deteriorating.
+2. ★ **Position** – sit upright, leaning forward with **arms supported** on a pillow or table (tripod), or high side-lying; loosen tight clothing.
+3. ★ **Hand-held fan** directed at the **cheek and nose** for 5–10 minutes; open a window or use a cooler room with moving air.
+4. **Coach breathing** – "breathe out slowly through pursed lips with me", relaxed shoulders, slow low breathing; count with them.
+5. **Reduce crowding** and noise; remove anything restricting the chest; provide **sips of water** and mouth care (mouth breathing dries the mouth).
+6. Observe and record **respiratory rate, work of breathing, colour, SpO₂ if indicated, ability to speak** and the person's own **0–10 breathlessness score**.
+7. Give **prescribed medicines** (opioid, anxiolytic, bronchodilator) under supervision and record the effect after an appropriate interval.
+8. ★ **Oxygen only if prescribed** for documented hypoxaemia; check the target range; ★ confirm **fire precautions** (no flames, lamps, incense or smoking).
+9. **Afterwards** – review triggers, teach the person and family the **fan, positioning, pursed-lip breathing and pacing**, and ensure the written **breathlessness action plan** is in place and understood.
+10. ★ **Report** any new or rapidly worsening breathlessness, chest pain, haemoptysis, stridor or new swelling of the face or a limb.
+
+## Practical 3 – Fungating wound dressing (on a model)
+**Aim**: change a fungating wound dressing with odour and bleeding control.
+1. ★ Give **analgesia 30–60 minutes beforehand**; agree a **signal** the person can use to pause.
+2. Prepare everything first: dressings, **saline**, gloves, apron, waste bag, **dark towels**, barrier cream/film, prescribed topical metronidazole, and a **sealed bag for disposal**.
+3. Ensure **privacy**, warmth, ventilation and an odour plan (charcoal under the bed, window open, soiled dressings bagged and removed **immediately**).
+4. Wash hands, wear gloves and apron; position the person comfortably with the wound accessible.
+5. ★ **Remove the old dressing slowly**, soaking with saline where it sticks; ★ **never pull a dry adherent dressing** (bleeding risk). Place it straight into the sealed bag.
+6. ★ **Do not comment on or react visibly to the smell or appearance**; keep talking normally with the person.
+7. **Clean gently** by irrigating with warm normal saline (do not scrub); pat the surrounding skin dry and apply **barrier film/cream**.
+8. **Assess and record**: size, appearance, necrotic tissue, exudate (amount, colour), **odour**, bleeding, pain score, condition of surrounding skin, ★ and any **maggots**, new cavity or exposed vessel.
+9. Apply prescribed treatment: **topical metronidazole gel** for odour, then a **non-adherent contact layer**, an absorbent dressing matched to exudate (**alginate/hydrofibre/foam**), **charcoal** dressing for odour if used, and secure without tape on fragile skin (tubular bandage, silicone tape).
+10. For oozing, apply **alginate** or prescribed **adrenaline/tranexamic-soaked gauze** with gentle pressure; ★ if bleeding is heavy, **stay with the person, use dark towels, apply pressure and call for help**.
+11. Make the person comfortable, offer mouth care and a drink, dispose of waste as **biomedical waste**, remove PPE, wash hands.
+12. Record everything and ★ report increasing odour, bleeding, pain, infection signs or a **visible pulsating vessel**.
+
+## Practical 4 – Symptom assessment using ESAS
+**Aim**: complete and use an Edmonton Symptom Assessment System score.
+1. Explain the purpose: "this helps us see which symptoms trouble you most and whether treatment is working."
+2. ★ The **patient** completes it wherever possible; a carer completes it only if the patient cannot, and you **record who completed it**.
+3. Ask about each of the **nine symptoms** — pain, tiredness, drowsiness, nausea, lack of appetite, shortness of breath, depression, anxiety, wellbeing — rating **0 (none) to 10 (worst possible)** "right now", plus an optional tenth symptom.
+4. Use the person's own words and give examples where the concept is unclear ("by depression we mean feeling low or sad"); translate into the local language consistently.
+5. Record the date, time and setting; plot scores so **trends** are visible.
+6. ★ **Act on the scores**: 1–3 mild, 4–6 moderate, **7–10 severe — report promptly**; a **new or rapidly rising** score needs reporting even if moderate.
+7. Follow up each high score with a focused assessment (site, pattern, triggers, relief, effect on sleep and daily life) and pass the detail to the nurse or doctor.
+8. **Repeat at every visit** and after any change in treatment, so the effect can be judged.
+9. Use **observational tools** (Abbey Pain Scale, PAINAD) instead where the person cannot self-report, and document which tool was used.
+
+## Practical 5 – Emergency recognition scenarios
+**Aim**: recognise palliative emergencies and respond correctly. For each, practise saying out loud what you would do, in order.
+1. ★ **"New back pain and heavy legs"** – suspect **spinal cord compression**: keep the person **flat with neutral spine**, do not walk or sit them up, check when they last walked and last passed urine, **report the same day**, give prescribed analgesia, record findings.
+2. ★ **"Confused, thirsty, vomiting and constipated"** – suspect **hypercalcaemia**: report the symptom cluster, encourage fluids as tolerated, record intake and output, manage constipation and confusion safely, prevent falls.
+3. ★ **"Swollen face and neck, breathless, veins on the chest"** – suspect **SVCO**: **sit upright (never flat)**, loosen clothing, oxygen if prescribed, avoid arm venepuncture and BP cuffs, **report urgently**, use a fan and prescribed medicines, reassure the family.
+4. ★ **"Sudden heavy bleeding"** – **stay with the person**, call for help without leaving, **dark towels**, lateral position if bleeding from mouth or airway, firm pressure where possible, **give the prescribed crisis medication immediately**, talk calmly and hold their hand until it is over; afterwards clean and lay out with dignity, support the family, **debrief**, and document.
+5. ★ **"Convulsion"** – **note the time**, move hazards, **cushion the head**, loosen the collar, ★ **nothing in the mouth, no restraint, nothing by mouth**; when it stops use the **recovery position**, check breathing, stay with them; **give the prescribed rescue medicine at 5 minutes** or per plan; call for help urgently for a first, prolonged or repeated seizure; record the full description.
+6. ★ **"Suddenly agitated"** – think **urinary retention, constipation, pain, infection, hypercalcaemia and recent drug changes**; check the bladder and bowels, give calm reorientation, keep them safe without restraint, and report.
+7. ★ **"I want to die"** – stay, listen without shock, ask gently what they mean, ask directly about thoughts of ending life, explore pain, fear, loss of control and feeling a burden, do **not** promise secrecy, and **report immediately**.
+8. After every scenario, state ★ **what you would record** and ★ **whom you would call, day or night**.
+
+## Self-check list
+- [ ] I can complete an ESAS score with the patient and act on severe scores.
+- [ ] I can list the four pathways of nausea and the comfort measures for each.
+- [ ] I can explain why laxatives continue with opioids and recognise overflow diarrhoea.
+- [ ] I can perform full mouth care and recognise oral thrush.
+- [ ] I can explain cachexia to a family without taking away hope.
+- [ ] I can position and feed a patient with dysphagia safely and recognise aspiration.
+- [ ] I can relieve breathlessness with a fan, positioning and breathing coaching.
+- [ ] I can explain death rattle to a family and position the patient appropriately.
+- [ ] I can state when oxygen is and is not indicated, and the fire precautions.
+- [ ] I can prevent pressure injuries using the SSKIN bundle and recognise stage 1 damage in dark skin.
+- [ ] I can change a fungating wound dressing with odour and bleeding control.
+- [ ] I can teach lymphoedema skin care and recognise cellulitis.
+- [ ] I can manage itch with emollients and cooling and recognise scabies.
+- [ ] I can recognise hypoactive and hyperactive delirium and check the common reversible causes.
+- [ ] I can screen for depression, ask safely about suicidal thoughts and report them.
+- [ ] I can care for a urinary catheter and recognise retention in an agitated patient.
+- [ ] I can recognise spinal cord compression, hypercalcaemia, SVCO, catastrophic bleeding and seizures and act correctly.
+- [ ] I know where the "just-in-case" medicines and the emergency contact numbers are kept.
+
+## References and further reading
+- Watson M, Campbell R, Vallath N, Ward S, Wells J. *Oxford Handbook of Palliative Care*. Oxford University Press.
+- Twycross R, Wilcock A, Howard P. *Palliative Care Formulary (PCF)*. Pharmaceutical Press.
+- World Health Organization. *Planning and Implementing Palliative Care Services: a guide for programme managers*; *Integrating palliative care and symptom relief into primary health care*.
+- World Health Organization. *WHO Guidelines for the Pharmacological and Radiotherapeutic Management of Cancer Pain in Adults and Adolescents*.
+- European Association for Palliative Care (EAPC) guidance and white papers on symptom management and sedation.
+- National Institute for Health and Care Excellence. NG31 *Care of dying adults in the last days of life*; NG142 *End of life care for adults: service delivery*; CG140 *Palliative care for adults: strong opioids*.
+- European Pressure Ulcer Advisory Panel / NPIAP / PPPIA. *Prevention and Treatment of Pressure Ulcers/Injuries: Clinical Practice Guideline*.
+- Indian Association of Palliative Care. *IAPC Textbook of Palliative Medicine and Supportive Care* and national consensus guidelines.
+- Government of India, Ministry of Health and Family Welfare. *National Programme for Palliative Care (NPPC)* operational guidelines; NDPS (Amendment) Act 2014 provisions on essential narcotic drugs.
+
+**Alignment:** WHO palliative care definition and guidance, and the WHO Package of Essential Noncommunicable disease / palliative care interventions; EAPC symptom-management standards; NICE end-of-life care guidelines; EPUAP/NPIAP pressure injury guidance; Indian Association of Palliative Care guidance and India's National Programme for Palliative Care.

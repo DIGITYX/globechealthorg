@@ -1,0 +1,927 @@
+SUBJECT: Solid & Biomedical Waste Management
+
+=== Unit 1 – Municipal Solid Waste: Study Notes
+## What you will learn in this unit
+- Sources and composition of municipal solid waste
+- The Solid Waste Management Rules, 2016
+- Source segregation – wet, dry and hazardous
+- Door-to-door collection
+- Transfer stations
+
+> Why this matters to you: waste that is not collected becomes a breeding ground for flies, mosquitoes and rats, blocks drains and causes floods, pollutes water, and poisons the people who pick through it. Managing it well is one of the cheapest public health interventions there is — and it begins in the kitchen, not at the landfill.
+
+## 1. Sources and composition of municipal solid waste
+- ★ **Municipal solid waste (MSW)** – the solid or semi-solid waste generated from **households, commercial and institutional premises, markets, streets and other urban areas**, excluding industrial hazardous waste, biomedical waste and e-waste (which have their own rules).
+- **Sources**:
+
+| Source | Typical waste |
+|---|---|
+| ★ **Residential (domestic)** | Food and kitchen waste, garden waste, paper, plastic, glass, metal, cloth, ★ **domestic hazardous waste** (batteries, bulbs, paint tins, expired medicines, sanitary waste) |
+| **Commercial** | Shops, hotels, restaurants, markets — packaging, food waste, cartons |
+| **Institutional** | Schools, offices, hospitals (non-biomedical fraction) — paper, packaging, canteen waste |
+| **Street sweeping** | Dust, leaves, litter, silt |
+| **Construction and demolition** | Debris, rubble, concrete — ★ covered by **separate rules** |
+| **Horticulture, slaughterhouse, market** | Green waste, animal waste, fish and vegetable waste |
+
+- ★ **Composition in India** – typically about ★ **50–60 % biodegradable (wet/organic)**, ★ **20–30 % recyclable dry waste** (paper, plastic, metal, glass), and ★ **15–25 % inert** (dust, silt, ash), varying with city size, income and season; ★ Indian waste has a **high organic fraction and high moisture (about 40–60 %)** with a ★ **low calorific value**, which is why ★ **composting and biomethanation suit India better than mass incineration**.
+- ★ **Scale** – India generates roughly ★ **1.5–1.7 lakh tonnes of municipal solid waste per day** (over **60 million tonnes a year**), of which ★ a large share is collected but a much smaller share is **scientifically processed**, with the remainder going to ★ **open dumps**.
+- ★ **Public health and environmental impacts of poor waste management**:
+  - ★ **Vector breeding** — ★ flies (diarrhoea, typhoid, cholera, trachoma), ★ **mosquitoes** (*Aedes* in discarded tyres, tins and plastic — dengue), ★ **rats** (plague, leptospirosis), cockroaches, stray dogs (★ **rabies**) and cattle.
+  - ★ **Water pollution** — ★ **leachate** (a highly polluting black liquid formed when rain percolates through waste) contaminating groundwater and surface water.
+  - ★ **Air pollution** — ★ **open burning of waste** releases particulate matter, ★ **dioxins and furans** (from burning plastic and chlorinated material), carbon monoxide and heavy metals; ★ **landfill gas** is about **50 % methane**, a potent greenhouse gas and an explosion and fire hazard.
+  - ★ **Drain blockage and urban flooding** from **plastic waste**.
+  - ★ **Occupational hazards of waste workers and waste pickers** — ★ **sharps injuries**, infections, musculoskeletal injury, respiratory disease, skin disease, ★ exposure to **biomedical waste mixed with municipal waste**, dog and rodent bites, and ★ **fatalities in dumpsite slides and sewer entry**.
+  - ★ **Dumpsite fires** (such as those recurring at large metropolitan dumpsites), landslides and loss of land value.
+- ★ **The waste hierarchy — the guiding principle** (most to least preferred): ★ **Prevent/Reduce → Reuse → Recycle → Recover (compost, biogas, energy) → Dispose (sanitary landfill)**. ★ Landfilling should receive only ★ **inert and non-processable residue**, not mixed waste.
+- ★ **Extended Producer Responsibility (EPR)** – ★ the principle that **producers, importers and brand owners are responsible for the end-of-life management of the packaging and products they put on the market** — now a legal obligation under the plastic, e-waste and battery rules (Unit 3).
+
+## 2. The Solid Waste Management Rules, 2016
+- ★ **Notified in April 2016** by the Ministry of Environment, Forest and Climate Change, replacing the Municipal Solid Waste (Management and Handling) Rules, 2000. ★ Their scope extends **beyond municipal areas** to ★ **urban agglomerations, census towns, notified industrial townships, areas under railways, airports, ports, defence establishments, special economic zones, places of pilgrimage and historical importance**.
+- ★ **Duties of the waste generator** (★ every household, shop, office and institution):
+  1. ★ **Segregate waste at source into three streams** — ★ **biodegradable (wet)**, ★ **non-biodegradable/dry (recyclable)**, and ★ **domestic hazardous waste** — and hand it over to the authorised collector.
+  2. ★ **Do not litter, dump or burn** waste; do not throw waste in public places, drains or water bodies.
+  3. ★ **Pay the user fee** for collection and processing as fixed by the local body.
+  4. ★ **Store waste at source** in separate bins until collection.
+  5. ★ **Bulk waste generators** (★ premises generating ★ **100 kg or more per day**, and all **residential welfare associations, gated communities and institutions with an area over 5000 m²**, hotels and restaurants) must ★ **segregate, and process the biodegradable waste on their premises** (composting or biomethanation) ★ **as far as possible**, and hand over the recyclables to authorised recyclers.
+  6. ★ **Sanitary waste** (diapers, sanitary pads) must be ★ **wrapped securely in the pouch provided by the manufacturer or in newspaper** and placed in the **dry waste** stream (★ never loose in wet waste).
+  7. ★ **Construction and demolition waste** must be stored separately and disposed of under the C&D Rules.
+  8. ★ **Event organisers** (gatherings of **more than 100 persons**) must ★ segregate and hand over waste.
+- **Duties of local authorities** – ★ door-to-door collection of segregated waste, ★ **no mixing during collection or transport**, provision of separate collection for sanitary and domestic hazardous waste, ★ **establishment of material recovery facilities, processing and disposal facilities**, ★ **integration of waste pickers and informal collectors**, ★ **spot fines for littering and non-segregation**, phasing out of open dumps and ★ **bio-remediation/bio-mining of legacy dumpsites**, and ★ **public awareness (IEC)**.
+- ★ **Key prohibitions and provisions** – ★ **open burning of waste is prohibited**; ★ **open dumping is to be phased out**; ★ **landfilling is restricted to non-usable, non-recyclable, non-biodegradable, non-combustible and non-reactive inert waste and residues**; ★ **segregation at source is mandatory**; ★ sanitary landfills must have **liners, leachate collection and treatment, gas management and buffer zones**; and ★ **no landfill within 100 m of a river, 200 m of a pond, 200 m of highways, habitations, public parks and water supply wells, and 20 km of an airport** (relaxable to 10 km with permission), with ★ a **non-permeable liner and daily cover**.
+- ★ **Other relevant laws and programmes** – ★ **Environment (Protection) Act, 1986** (the parent Act for all these rules), **Water and Air Acts**, ★ **Plastic Waste Management Rules 2016**, ★ **E-Waste (Management) Rules 2022**, ★ **Battery Waste Management Rules 2022**, ★ **Construction & Demolition Waste Rules 2016**, ★ **Hazardous and Other Wastes Rules 2016**, ★ **Bio-Medical Waste Management Rules 2016** (Unit 4), and ★ **Swachh Bharat Mission** (Unit 5).
+- ★ **Enforcement** – the ★ **Central Pollution Control Board (CPCB)** and ★ **State Pollution Control Boards (SPCBs/PCCs)** regulate and monitor; local bodies implement; ★ the **National Green Tribunal (NGT)** has been an active enforcer, imposing environmental compensation on defaulting municipalities.
+
+## 3. Source segregation – wet, dry and hazardous
+- ★ **Why segregation at source is non-negotiable** – ★ **mixed waste cannot be effectively recycled or composted**; ★ once wet food waste contaminates paper, cardboard and plastic, their recycling value collapses; ★ mixing exposes waste workers to ★ sharps and infectious material; ★ and mixed waste is what ends up in dumps. ★ **Segregation done in the kitchen takes seconds; separating mixed waste later is dirty, costly and largely impossible.**
+- ★ **The three (and more) streams**:
+
+| Stream | ★ **Colour code (SWM Rules 2016)** | Contents | Destination |
+|---|---|---|---|
+| ★ **Biodegradable (wet)** | ★ **Green** | Kitchen and food waste, vegetable and fruit peel, cooked food, tea leaves, eggshells, garden leaves and flowers, ★ (meat, fish and bones per local rules) | ★ **Composting or biomethanation** |
+| ★ **Non-biodegradable (dry)** | ★ **Blue** | Paper, cardboard, plastic, metal, glass, rubber, cloth, thermocol, packaging, ★ **wrapped sanitary waste** | ★ **Material recovery facility → recycling** |
+| ★ **Domestic hazardous** | ★ **Black** | ★ **Batteries, CFL and tube lights, paints and solvents, pesticides, aerosol cans, expired and unused medicines, syringes from home care, thermometers (mercury), shoe polish, cleaning chemicals** | ★ **Deposit centre / hazardous waste facility** |
+
+- ★ **Practical household system** – ★ **two bins plus one bag**: a **green bin** for wet waste (★ no plastic bag liner, or a compostable one), a **blue bin** for dry waste (★ rinsed and dried — ★ "**clean dry waste fetches a price; dirty dry waste is garbage**"), and a **separate bag or box** for domestic hazardous waste handed over on designated days.
+- ★ **Rules that make segregation work**:
+  - ★ **Keep wet waste free of plastic** — ★ a single plastic bag ruins a batch of compost.
+  - ★ **Rinse and dry** containers, bottles and pouches before putting them in the dry bin.
+  - ★ **Wrap sanitary waste and nappies** in the pouch provided or in newspaper, ★ **marked with a red cross or "sanitary waste"** per local practice, and place in dry waste (★ **never loose, and never in wet waste**) — ★ this protects waste workers.
+  - ★ **Never put sharps, needles, broken glass or blades loose** in any bin — ★ wrap them in thick paper or place them in a hard container, ★ clearly labelled.
+  - ★ **Never mix biomedical waste** (dressings, syringes, used masks from an ill person at home) with municipal waste where a separate system exists; ★ follow the local health authority's instructions (★ this was a major issue during COVID-19, when home-care waste was treated as biomedical waste).
+  - ★ **Do not burn** anything — ★ especially plastic, rubber and leaves.
+  - ★ **Reduce and reuse first** — carry a cloth bag, refuse single-use plastic, buy loose, repair, donate, and compost at home.
+- ★ **Why segregation fails and how to fix it** – ★ **collection vehicles that mix the streams again** (★ the single most destructive failure, because households stop segregating when they see it), lack of separate bins, irregular collection, no user fee or enforcement, no feedback, and ★ **no awareness of what goes where** — fixed by ★ **separate compartments in vehicles**, ★ **refusing to collect unsegregated waste**, ★ **spot fines**, ★ **visible composting and recycling outcomes**, and ★ **continuous IEC with demonstration**.
+
+## 4. Door-to-door collection
+- ★ **Primary collection** – collecting ★ **segregated** waste from the doorstep of every household and establishment and taking it to a ★ **secondary storage point, material recovery facility or transfer station** — ★ the foundation of the whole system, replacing ★ **open community bins and street dumping**.
+- **How it is organised**:
+  - ★ **Vehicles** — handcarts, tricycles, ★ **battery-operated or auto-tipper vehicles** with ★ **separate compartments or bins for wet and dry waste** (★ and a box for domestic hazardous waste), ★ with public address systems playing a **collection tune** so households know the vehicle has arrived.
+  - ★ **Fixed daily route and timing**, ★ publicised to residents; ★ **daily collection of wet waste** (★ because it rots and attracts flies within hours in Indian temperatures), and ★ **dry waste collected daily or on designated days**.
+  - ★ **Sanitation workers (safai karamcharis)** – ★ provided with **uniforms, gloves, boots, masks, caps and hand-washing facilities**, ★ **immunised against hepatitis B and tetanus**, ★ trained in segregation and safety, with ★ **first aid and post-exposure protocols for sharps injuries**, ★ regular health check-ups, and ★ insurance and social security. ★ **Workers must never be asked to handle waste bare-handed or to enter sewers or septic tanks (★ manual scavenging is prohibited under the Prohibition of Employment as Manual Scavengers and their Rehabilitation Act, 2013, and mechanised cleaning is mandatory).**
+  - ★ **User fee** collection and ★ **record keeping** of households covered.
+  - ★ **Supervision and monitoring** — ★ GPS tracking of vehicles, attendance, ★ **complaint redressal (helpline/app)**, and ★ "**no household left out**" verification.
+- ★ **The role of waste pickers and the informal sector** – ★ **India's informal recyclers (waste pickers, itinerant buyers or *kabadiwalas*, scrap dealers) recover a very large share of all recyclables at no cost to the municipality** and are the backbone of recycling. ★ The SWM Rules 2016 require local bodies to ★ **recognise and integrate** them — through ★ **identity cards, registration, inclusion in door-to-door collection and material recovery facilities, cooperatives and self-help groups, protective equipment, health care, insurance and children's education** — which ★ improves both their livelihoods and recovery rates while ★ removing the need to pick through dumps.
+- ★ **Secondary storage** – where used, bins must be ★ **covered, non-corrodible, of adequate capacity, placed on a paved platform**, emptied ★ **before they overflow**, and ★ **never allowed to become open dumps**; ★ open ground-level community dumping points must be eliminated.
+
+## 5. Transfer stations
+- ★ **What they are** – ★ intermediate facilities where waste from ★ **small primary collection vehicles is consolidated into large bulk vehicles** for economical transport to distant processing or disposal sites.
+- ★ **Why they are needed** – ★ when the processing or disposal site is **far from the city** (★ generally more than about **10–15 km**), it is ★ **uneconomical and polluting** for many small vehicles to make the trip; ★ transfer stations ★ **cut transport cost, fuel use, vehicle numbers, traffic and emissions**, and allow ★ **sorting and recovery** on the way.
+- ★ **Design and operating requirements**:
+  - ★ **Enclosed or covered structure** on a ★ **paved impermeable floor** with ★ **drainage and leachate collection**.
+  - ★ **Separate handling of wet and dry streams** so that segregation is preserved — ★ **a transfer station that mixes the streams destroys the whole chain**.
+  - ★ **Odour, dust and litter control** — enclosure, ★ **deodorant/bio-culture sprays**, ★ **fly and rodent control**, wind screens, and ★ **no accumulation overnight** (★ waste should be moved out the same day, and the floor washed and disinfected).
+  - ★ **Weighbridge** and record keeping of quantities in and out.
+  - ★ **Worker facilities** — PPE, drinking water, hand-washing, toilets, rest area, first aid.
+  - ★ **Location** — away from residences, schools and hospitals, with a ★ **buffer/green belt**, good road access, and ★ **community consultation** before siting (★ opposition to siting is the commonest reason such facilities fail).
+  - ★ **Fire safety** — extinguishers, water supply, ★ **no burning**, and prevention of smouldering.
+- ★ **Material recovery facility (MRF)** – ★ often combined with the transfer station: ★ **dry waste is sorted** (manually on a picking belt, or mechanically) into ★ **paper grades, plastic types (PET, HDPE, LDPE, PP, PVC), glass by colour, metals (magnetic separation), cloth and rejects**, then ★ **baled and sent to recyclers**; ★ workers need ★ **gloves, masks, good lighting and ventilation, and sharps protection**, and ★ the facility must be registered and monitored.
+- ★ **Transport** – ★ **covered vehicles only** (★ open trucks scattering waste along the road are a violation), ★ with separate compartments, ★ **GPS tracking**, regular cleaning and disinfection, ★ trained drivers, and ★ no overloading.
+
+## Summary
+- Municipal solid waste comes from residential, commercial, institutional, street-sweeping, construction and market sources and in India is roughly half to sixty per cent biodegradable with high moisture and low calorific value, making composting and biomethanation more suitable than incineration; poor management breeds flies, mosquitoes, rats and stray dogs, generates polluting leachate and landfill methane, causes dioxin-releasing open-burning emissions, blocks drains, injures waste workers and causes dumpsite fires, so management follows the hierarchy of prevent, reuse, recycle, recover and finally dispose, with extended producer responsibility for packaging.
+- The Solid Waste Management Rules 2016 extend beyond municipal areas and require every generator to segregate into biodegradable, dry and domestic hazardous streams, avoid littering, dumping and burning, pay user fees and wrap sanitary waste, with bulk generators above 100 kg a day processing wet waste on site and event organisers managing their own waste, while local bodies must provide segregated door-to-door collection without mixing, create material recovery and processing facilities, integrate waste pickers, impose spot fines, bio-mine legacy dumps and conduct awareness, under CPCB and state board regulation with landfills restricted to inert residue and strict siting and lining conditions.
+- Source segregation is non-negotiable because mixed waste cannot be composted or recycled and endangers workers; the green, blue and black colour-coded streams go respectively to composting or biomethanation, material recovery and hazardous waste facilities, and the practical household system is two bins and a bag with wet waste kept free of plastic, dry waste rinsed and dried, sanitary waste wrapped, sharps never loose, biomedical waste kept separate and nothing burnt — failing chiefly when collection vehicles remix the streams, which is remedied by compartmented vehicles, refusal to collect unsegregated waste, fines and visible results.
+- Door-to-door primary collection of segregated waste replaces open community bins, using compartmented handcarts, tricycles and auto-tippers on fixed publicised daily routes with daily wet-waste collection, properly equipped, immunised, trained and insured sanitation workers who must never handle waste bare-handed or enter sewers, user fees, records, GPS tracking and complaint redressal, while the informal sector of waste pickers and scrap dealers recovers most recyclables and must be recognised and integrated with identity cards, cooperatives, protective equipment, health care and children's education.
+- Transfer stations consolidate waste from small primary vehicles into bulk vehicles when disposal sites are distant, cutting cost, fuel, traffic and emissions, and must be covered and paved with drainage and leachate collection, preserve the separation of wet and dry streams, control odour, dust, flies and rodents with no overnight accumulation, include a weighbridge, worker facilities, buffer zones, community consultation and fire safety, often combined with a material recovery facility sorting paper, plastics, glass, metals and cloth for baling and recycling, with all transport in covered, compartmented, GPS-tracked vehicles.
+
+## Check your understanding
+1. Define municipal solid waste and list six of its sources.
+2. What is the typical composition of Indian municipal solid waste and why does it favour composting over incineration?
+3. List eight public health and environmental effects of poor waste management.
+4. What is leachate and why is it dangerous?
+5. Why is open burning of waste especially harmful?
+6. State the waste hierarchy in order.
+7. What is extended producer responsibility?
+8. List seven duties of a waste generator under the SWM Rules 2016.
+9. Who is a bulk waste generator and what must they do?
+10. How must sanitary waste be handled and why?
+11. What waste may legally go to a sanitary landfill?
+12. Give the three colour-coded streams with their contents and destinations.
+13. Why must wet waste be kept free of plastic?
+14. Why should dry waste be rinsed and dried?
+15. Why does segregation most often fail, and how is that fixed?
+16. What protections must sanitation workers be given?
+17. What does the law say about manual scavenging and sewer entry?
+18. Why is the informal waste sector important and how should it be integrated?
+19. What is a transfer station and when is one needed?
+20. List six design or operating requirements of a transfer station.
+21. What happens at a material recovery facility?
+
+## Answers
+1. Solid or semi-solid waste from households, commercial and institutional premises, markets and streets, excluding industrial hazardous, biomedical and e-waste; sources include residential, commercial, institutional, street sweeping, construction and demolition, horticulture, markets and slaughterhouses.
+2. About 50–60 % biodegradable, 20–30 % recyclable dry waste and 15–25 % inert, with high moisture and therefore low calorific value, which makes composting and biomethanation more effective than mass incineration.
+3. Breeding of flies, mosquitoes, rats, cockroaches and stray dogs; water pollution from leachate; air pollution from open burning and landfill gas; drain blockage and urban flooding; occupational injury and infection among waste workers; dumpsite fires and landslides; loss of land value; greenhouse gas emissions (any eight).
+4. The polluting black liquid formed when rain percolates through waste; it contaminates groundwater and surface water with organic matter, heavy metals and pathogens.
+5. It releases particulate matter, dioxins and furans from plastics and chlorinated material, carbon monoxide and heavy metals, and it is prohibited under the SWM Rules.
+6. Prevent or reduce, reuse, recycle, recover (compost, biogas, energy) and dispose in a sanitary landfill.
+7. The principle that producers, importers and brand owners are legally responsible for managing their packaging and products at end of life.
+8. Segregate into three streams, hand waste to the authorised collector, not litter, dump or burn, pay the user fee, store waste separately at source, wrap sanitary waste, store construction and demolition waste separately, and (for bulk generators and event organisers) process or manage their own waste.
+9. Premises generating 100 kg or more per day, plus residential welfare associations and institutions with an area over 5000 m², hotels and restaurants; they must segregate and process biodegradable waste on their premises as far as possible and hand recyclables to authorised recyclers.
+10. Wrapped securely in the manufacturer's pouch or in newspaper, marked, and placed in the dry waste stream — never loose or in wet waste — to protect waste workers from exposure.
+11. Only non-usable, non-recyclable, non-biodegradable, non-combustible and non-reactive inert waste and processing residues.
+12. Green — biodegradable wet waste, to composting or biomethanation; blue — dry recyclable waste including wrapped sanitary waste, to a material recovery facility and recyclers; black — domestic hazardous waste such as batteries, tube lights, paints, pesticides and expired medicines, to a deposit centre or hazardous waste facility.
+13. A single plastic bag can ruin an entire batch of compost and makes the organic fraction unusable.
+14. Clean dry waste has recycling value and can be sold, whereas food-soiled dry waste becomes garbage and cannot be recycled.
+15. Because collection vehicles remix the segregated streams, so households stop bothering; it is fixed by compartmented vehicles, refusing to collect unsegregated waste, spot fines, visible composting and recycling results, and continuous awareness with demonstration.
+16. Uniforms, gloves, boots, masks and caps, hand-washing facilities, hepatitis B and tetanus immunisation, training in segregation and safety, first aid and post-exposure protocols for sharps injuries, regular health check-ups, and insurance and social security.
+17. Manual scavenging is prohibited under the Prohibition of Employment as Manual Scavengers and their Rehabilitation Act, 2013, and cleaning of sewers and septic tanks must be mechanised; workers must never handle waste bare-handed or enter sewers.
+18. Waste pickers, itinerant buyers and scrap dealers recover a very large share of recyclables at no cost to the municipality; they should be given identity cards and registration, included in door-to-door collection and material recovery facilities, organised into cooperatives or self-help groups, and provided with protective equipment, health care, insurance and education for their children.
+19. A facility where waste from small primary collection vehicles is consolidated into large bulk vehicles; it is needed when the processing or disposal site is far away, generally beyond about 10–15 km.
+20. A covered structure on a paved impermeable floor with drainage and leachate collection, separate handling of wet and dry streams, odour, dust, fly and rodent control with no overnight accumulation, a weighbridge and records, worker facilities and PPE, siting away from habitation with a buffer zone and community consultation, and fire safety (any six).
+21. Dry waste is sorted manually or mechanically into paper grades, plastic types, glass by colour, metals, cloth and rejects, then baled and sent to recyclers, with workers protected by gloves, masks, lighting, ventilation and sharps precautions.
+
+=== Unit 2 – Treatment & Disposal: Study Notes
+## What you will learn in this unit
+- Composting – aerobic and vermicomposting
+- Biomethanation
+- Material recovery facilities
+- Sanitary landfill
+- Waste-to-energy – awareness
+- Legacy waste
+
+> Why this matters to you: the organic half of India's waste is also the easiest to deal with — it can become compost or cooking gas within weeks, at low cost, close to where it is produced. Knowing how composting, biogas and landfills actually work lets you set up a system in a hospital, hostel, colony or village, and explain to residents why their waste does not need to travel 30 km to a dump.
+
+## 1. Composting
+- ★ **Composting** – the ★ **controlled aerobic (oxygen-requiring) biological decomposition** of organic waste by microorganisms into a ★ **stable, dark, humus-like, soil-conditioning material (compost)**.
+- ★ **The process** – microorganisms consume the organic matter, releasing ★ **carbon dioxide, water and heat**; a well-managed pile passes through a ★ **mesophilic phase (25–40 °C)**, a ★ **thermophilic phase (★ 55–65 °C — which destroys pathogens, fly larvae and weed seeds)**, a ★ **cooling phase** and a ★ **maturation (curing) phase**, taking about ★ **6–10 weeks** in total depending on the method.
+- ★ **The five conditions that must be controlled** (★ almost every composting failure is one of these):
+
+| Condition | Requirement | What goes wrong |
+|---|---|---|
+| ★ **Carbon : nitrogen ratio** | ★ About **25–30 : 1** — mix ★ **"greens" (nitrogen-rich: kitchen waste, vegetable peel, grass)** with ★ **"browns" (carbon-rich: dry leaves, sawdust, shredded paper, coir, straw)** | ★ Too much nitrogen → ★ **ammonia smell**; too much carbon → ★ **very slow decomposition** |
+| ★ **Moisture** | ★ **50–60 %** — ★ "**damp as a wrung-out sponge**" | ★ Too wet → ★ **anaerobic, foul smell, leachate**; too dry → process stops |
+| ★ **Aeration (oxygen)** | ★ **Turn or aerate regularly** (every few days to weekly); use perforated bins or aeration pipes | ★ No oxygen → ★ **anaerobic rotting, foul odour, flies** |
+| ★ **Particle size** | ★ **Shredded/chopped**, 2–5 cm | Large pieces decompose slowly; dust-fine material compacts and excludes air |
+| ★ **Temperature and pH** | Thermophilic phase ★ **55–65 °C** for several days; pH self-corrects to near neutral | Pile too small (★ less than about 1 m³) does not heat up and ★ fails to sanitise |
+
+- ★ **Methods**:
+
+| Method | Description |
+|---|---|
+| ★ **Pit / trench composting** | Waste layered in a pit, covered with soil; ★ simple and cheap, suited to rural areas and small towns; ★ needs a site above the water table |
+| ★ **Windrow composting** | ★ Long piles (**1.5–2 m high**) on a paved platform, ★ **turned mechanically or manually every 1–2 weeks**; ★ the standard municipal method in India |
+| ★ **Aerated static pile** | Pile over perforated pipes with forced or passive aeration — ★ no turning needed |
+| ★ **In-vessel / drum composting** | Enclosed rotating drum or container; ★ faster, odour-controlled, suited to institutions, hospitals and apartment complexes |
+| ★ **Home / community composting** | ★ **Khamba (terracotta stacked pots), compost bins, drums or baskets** with ★ **cocopeat and bio-culture**; ★ the cheapest and most effective option, requiring minimal space |
+
+- ★ **Vermicomposting** – composting using ★ **earthworms** (★ ***Eisenia fetida*** — the red wiggler, and ***Eudrilus eugeniae***, ***Perionyx excavatus***) ★ which consume the organic matter and excrete nutrient-rich ★ **vermicast (worm castings)**:
+  - ★ **Key rules**: ★ **pre-compost/partially decompose the waste for 1–2 weeks first** (★ fresh waste heats up and kills the worms); maintain ★ **moisture 60–70 %** and ★ **temperature 20–30 °C** (★ **worms die above about 35 °C**); keep the bed in ★ **shade**; ★ **never add** ★ **meat, fish, bones, oil, dairy, citrus, onion, salty or spicy food, or any chemicals**; provide ★ **bedding (coir, shredded paper, dry leaves)**; ★ harvest in **45–60 days** by heaping and letting the worms move away from the light.
+  - ★ **Advantages** – ★ **superior quality product** (richer in available nitrogen, phosphorus, potassium, micronutrients, humic acid, enzymes and beneficial microbes), ★ **no turning, no odour** and ★ **no heat**; ★ **disadvantages** – ★ **temperature-sensitive, slower, cannot accept all wastes, and does not reach pathogen-killing temperatures** (★ so it is unsuitable for faecal or hospital organic waste unless pre-treated).
+- ★ **Compost quality and use** – ★ the **Fertiliser (Control) Order** prescribes standards for ★ **city compost / phosphate-rich organic manure** (parameters include moisture, C:N ratio, pH, organic carbon, total NPK and ★ limits for heavy metals — ★ which is precisely why ★ **segregation at source matters, since battery and paint contamination makes compost unusable**); ★ compost improves ★ **soil structure, water-holding capacity, microbial life and nutrient supply**, reducing the need for chemical fertiliser.
+- ★ **Troubleshooting**:
+
+| Problem | Cause | Remedy |
+|---|---|---|
+| ★ **Foul (rotten egg) smell** | Too wet / anaerobic | ★ Add dry browns, turn and aerate |
+| ★ **Ammonia smell** | ★ Excess nitrogen (too much kitchen waste) | ★ Add carbon material (dry leaves, paper, cocopeat) |
+| ★ **Flies and maggots** | Exposed food waste, too wet | ★ Cover each addition with browns or soil, ★ ensure the lid fits, maintain thermophilic temperature |
+| ★ **No heating** | Pile too small, too dry, too little nitrogen | ★ Increase size (≥ 1 m³), add moisture and greens |
+| **Slow decomposition** | Large pieces, dry, cold, high carbon | Shred, moisten, add greens, insulate |
+| ★ **Rodents** | Meat, dairy or cooked food in an open bin | ★ Use a closed bin, exclude meat and dairy |
+
+## 2. Biomethanation
+- ★ **Biomethanation (anaerobic digestion)** – the ★ **breakdown of organic matter by microorganisms in the absence of oxygen**, producing ★ **biogas** and a nutrient-rich ★ **digestate (slurry)** usable as manure.
+- ★ **Biogas composition** – about ★ **50–70 % methane (CH₄)**, ★ **30–45 % carbon dioxide**, with traces of ★ **hydrogen sulphide (H₂S — the rotten-egg smell, corrosive and toxic)**, water vapour and nitrogen; ★ **calorific value roughly 20–25 MJ/m³**, so ★ **1 m³ of biogas ≈ about 0.4–0.5 kg LPG**, enough to cook for a small family for several hours.
+- ★ **Four biological stages** – ★ **hydrolysis** (complex polymers broken into sugars, amino acids and fatty acids), ★ **acidogenesis** (conversion to volatile fatty acids), ★ **acetogenesis** (to acetate, hydrogen and CO₂) and ★ **methanogenesis** (to methane and CO₂ by ★ **methanogenic archaea**, which are ★ slow-growing and ★ **very sensitive to pH, temperature and toxins**).
+- ★ **Operating conditions** – ★ **strictly anaerobic (no air leaks)**, ★ **pH 6.8–7.2** (★ a drop below about 6.5 means acid accumulation and the digester "souring" — ★ the commonest failure), ★ **mesophilic 30–38 °C** or ★ **thermophilic 50–57 °C**, ★ **retention time 15–40 days** (shorter for food waste, longer for cattle dung), ★ consistent daily feeding with a ★ **uniform, shredded, slurried feedstock**, and ★ **no toxic inputs** (★ antibiotics, disinfectants, detergents, acids, pesticides and heavy metals kill the methanogens).
+- ★ **Feedstocks** – ★ **food and kitchen waste** (★ high gas yield), ★ **cattle dung**, poultry litter, market and vegetable waste, slaughterhouse waste, ★ **sewage sludge** and ★ **human excreta (biogas latrines)**, agricultural residues, and distillery and dairy effluent; ★ **not suitable** for woody, plastic or inert material.
+- ★ **Plant types** – ★ **fixed dome (Deenbandhu)** and ★ **floating drum (KVIC)** models for household and village use, ★ **prefabricated/portable digesters** for homes and institutions, ★ **CSTR and UASB reactors** for large plants, and ★ **compressed biogas (CBG) plants** upgrading biogas to vehicle-grade fuel.
+- ★ **Advantages** – ★ **produces clean cooking fuel and electricity** (replacing firewood and LPG and ★ **reducing household air pollution**), ★ **captures methane that would otherwise escape from dumps**, ★ **yields a high-quality liquid manure**, ★ works on **wet waste that cannot be burnt**, ★ is **enclosed, so odour and flies are controlled**, and ★ needs **less land** than composting.
+- ★ **Limitations and safety** – ★ **higher capital cost and skilled operation**, ★ sensitivity to feed and temperature, ★ **gas is explosive** (★ methane is flammable at **5–15 % in air**) so ★ **no flames, smoking or electrical sparks near the digester or gas line**, ★ **leak testing with soap solution, never a flame**, ★ **H₂S and CO₂ asphyxiation risk in pits and tanks** (★ **never enter a digester or pit without gas testing, ventilation, harness and a standby person** — ★ a recurrent cause of multiple deaths in India), ★ pressure relief and flame arrestors required, ★ and ★ **slurry handling hygiene**.
+- ★ **Indian programmes** – ★ **GOBARdhan (Galvanizing Organic Bio-Agro Resources Dhan)** promoting village-level biogas from cattle dung and agro-waste; ★ **SATAT (Sustainable Alternative Towards Affordable Transportation)** promoting ★ **compressed biogas**; ★ the **New National Biogas and Organic Manure Programme**; and ★ biogas plants mandated at large institutions, temples, hostels and markets.
+
+## 3. Material recovery facilities
+- ★ **Material recovery facility (MRF)** – a ★ **dedicated facility where dry waste is received, sorted, graded, baled and sent for recycling**, with rejects sent for energy recovery or landfill. ★ It is the link between segregated collection and the recycling industry.
+- ★ **Process** – ★ **weighing → tipping on a floor or hopper → manual picking from a conveyor belt and/or mechanical separation (trommel screen for size, magnetic separator for ferrous metals, eddy current for aluminium, air classifier for light fractions, optical sorters for plastic polymers) → grading into categories → baling → storage → dispatch to recyclers → rejects to processing or landfill**.
+- ★ **Categories recovered** – ★ **paper** (newsprint, cardboard, mixed), ★ **plastics by polymer** (★ **PET** bottles, **HDPE**, **LDPE** film, **PP**, **PS**, **PVC**, multilayer), ★ **glass by colour**, ★ **ferrous and non-ferrous metals**, ★ **tetra packs, rubber, footwear, cloth, e-waste** (★ diverted to authorised handlers) and ★ **rejects**.
+- ★ **Recycling value chain** – MRF → ★ **aggregators and traders** → ★ **recyclers/reprocessors** (plastic granulators, paper mills, glass furnaces, metal smelters) → new products; ★ India's chain is dominated by the ★ **informal sector**, which must be integrated and formalised.
+- ★ **Worker health and safety at an MRF** – ★ **gloves (cut-resistant)**, ★ **masks/respirators** (dust, bioaerosols), ★ **boots, aprons, eye protection**, ★ **good lighting and ventilation, dust suppression**, ★ **vaccination (tetanus, hepatitis B)**, ★ **sharps protocol and first aid**, ★ **no children employed**, ★ **ergonomic belt height and rotation of tasks**, ★ **hand-washing, changing rooms and drinking water**, and ★ **training to recognise and set aside hazardous items (batteries, aerosols, syringes, chemicals)**.
+- ★ **Why MRFs fail** – ★ **receiving mixed waste** (★ which makes manual sorting filthy, slow, unsafe and uneconomic), poor market linkage and price volatility, inadequate space, no shelter from rain, and ★ no system for the rejects.
+
+## 4. Sanitary landfill
+- ★ **Sanitary landfill** – ★ an **engineered facility** for the ★ **final disposal of residual, non-processable waste** on land, designed to ★ **isolate waste from the environment** until it is stable — ★ fundamentally different from an ★ **open dump**, which has no liner, no compaction, no cover and no gas or leachate control.
+- ★ **Essential engineered components**:
+  1. ★ **Liner system** — ★ a **composite impermeable liner** (compacted clay plus an HDPE geomembrane) at the base and sides to ★ **prevent leachate entering groundwater**.
+  2. ★ **Leachate collection and treatment** — a drainage layer, perforated pipes, sumps and ★ **treatment (recirculation, biological or physico-chemical treatment) before discharge**, with ★ quality monitoring.
+  3. ★ **Landfill gas management** — ★ vertical wells and horizontal collectors to ★ **extract gas (about 50 % methane) for flaring or energy recovery**, preventing ★ **explosion, fires and odour** and reducing greenhouse emissions.
+  4. ★ **Daily cover** — ★ **about 10–15 cm of soil or approved alternative at the end of each working day**, ★ which controls ★ **flies, rodents, birds, odour, litter and fire**; with intermediate and ★ **final cover (a capping system of soil and liner with vegetation)** at closure.
+  5. ★ **Compaction in cells** — waste spread in ★ **thin layers and compacted** to maximise density and reduce settlement and fire.
+  6. ★ **Surface water drainage, fencing, green buffer belt, weighbridge, wheel-wash, access roads, office and worker facilities**.
+  7. ★ **Groundwater monitoring wells** ★ up-gradient and down-gradient, with ★ **regular sampling**, plus ★ **post-closure care and monitoring for at least 15 years** under the rules.
+- ★ **Siting criteria (SWM Rules 2016)** – ★ **not within 100 m of a river, 200 m of a pond, 200 m of highways, habitations, public parks and water supply wells**, ★ **not within 20 km of an airport** (relaxable to 10 km with authorisation), ★ away from flood plains, wetlands, unstable zones and critical habitats, with ★ **adequate buffer and an environmental clearance and public consultation**.
+- ★ **Problems of open dumps (what a sanitary landfill prevents)** – ★ **uncontrolled leachate** polluting groundwater, ★ **methane fires and dumpsite collapses**, ★ **flies, rats, stray dogs, cattle and birds (a hazard to aircraft)**, ★ **smoke from burning**, ★ **loss of land**, ★ **disease among waste pickers living and working on the dump**, and ★ **community opposition**.
+- ★ **Landfill mining and reclamation** – see legacy waste (section 6).
+
+## 5. Waste-to-energy – awareness
+- ★ **Waste-to-energy (WTE)** – recovering ★ **energy (electricity, heat or fuel)** from waste. ★ **It is the last resort in the hierarchy, after prevention, reuse, recycling and composting — not a substitute for them.**
+- **Technologies**:
+
+| Technology | Process | Notes |
+|---|---|---|
+| ★ **Mass-burn incineration** | Combustion of waste at ★ **850–1100 °C** with energy recovery from steam | ★ Needs waste with a **calorific value of at least about 1500 kcal/kg**; ★ **Indian mixed waste is wet and low in calorific value**, so plants often need auxiliary fuel and ★ **several Indian WTE plants have failed for this reason** |
+| ★ **Refuse-derived fuel (RDF)** | Waste shredded, dried and screened to remove inerts, producing pellets/fluff ★ **co-fired in cement kilns and boilers** | ★ **Co-processing in cement kilns is currently the most practical route in India** — high temperature, long residence time, no ash residue |
+| ★ **Pyrolysis / gasification / plasma** | Thermal conversion with little or no oxygen to syngas or oil | ★ Technically demanding, expensive, limited commercial success with mixed municipal waste |
+| ★ **Biomethanation** | Anaerobic digestion to biogas (section 2) | ★ **The most appropriate "waste-to-energy" route for India's wet waste** |
+| ★ **Landfill gas recovery** | Extraction of methane from landfills | Reduces emissions and generates energy |
+
+- ★ **Emission concerns and control** – ★ incineration can release ★ **dioxins and furans, particulate matter, acid gases (HCl, SO₂, NOₓ), heavy metals (mercury, cadmium, lead) and fly ash (a hazardous waste)**; control requires ★ **high temperature with adequate residence time, rapid quenching, bag filters, scrubbers, activated carbon injection and continuous emission monitoring**, with ★ **fly ash managed as hazardous waste** and ★ strict regulatory compliance. ★ Poorly run plants are a serious public health hazard for surrounding communities.
+- ★ **Key criticisms** – ★ it **competes with recycling and composting** for the same material (★ paper and plastic are the calorific fraction), ★ it can create a **"feedstock lock-in"** requiring a guaranteed tonnage of waste, ★ it is **capital-intensive** with high tipping fees, ★ it **does not eliminate landfill** (bottom ash and hazardous fly ash remain), and ★ it ★ **disincentivises segregation**. ★ **Segregation plus composting plus recycling remains far cheaper and more effective in the Indian context.**
+- ★ **Small-scale incineration must never be used for municipal waste** — ★ uncontrolled low-temperature burning (in hospital backyards, housing societies or on roadsides) is ★ **illegal, and the worst possible option**, producing high dioxin emissions.
+
+## 6. Legacy waste
+- ★ **Legacy waste** – ★ **old municipal solid waste that has accumulated in dumpsites over years or decades**, unprocessed and partially decomposed. ★ India has hundreds of such dumpsites holding well over **a billion tonnes** of legacy waste, occupying thousands of acres of often valuable urban land.
+- ★ **Problems** – ★ **leachate contaminating groundwater**, ★ **persistent methane fires and smoke** (★ dumpsite fires causing severe air pollution episodes in major cities), ★ **slope failure and fatal collapses**, ★ **vector and stray animal breeding**, ★ **bird strike hazard near airports**, ★ **land locked up**, and ★ health effects on nearby settlements.
+- ★ **Bio-mining and bio-remediation — the prescribed solution** (★ required under the SWM Rules 2016 and ★ a core target of **Swachh Bharat Mission-Urban 2.0**):
+  1. ★ **Survey and characterise** the dump — volume, depth, composition, slope stability, gas and leachate.
+  2. ★ **Bio-remediation / stabilisation** — ★ the waste heap is ★ **loosened, sprayed with bio-cultures and turned in windrows, and allowed to dry and stabilise for a few weeks**, which reduces moisture, odour and biological activity.
+  3. ★ **Bio-mining — excavation and screening** — ★ the stabilised material is ★ **excavated and passed through trommel screens** to separate:
+     - ★ **Soil-like fine fraction (about 40–60 %)** — ★ usable for landscaping, road embankments, land filling and horticulture ★ **if it meets heavy metal limits**.
+     - ★ **Combustible/RDF fraction (about 15–25 %)** — ★ plastics, cloth, rubber — ★ sent to cement kilns or WTE.
+     - ★ **Inert fraction (construction debris, stones, glass)** — used in construction or landfilled.
+     - ★ **Recyclables and rejects**.
+  4. ★ **Reclaim the land** — for parks, green belts, sports grounds, solar plants or a properly engineered sanitary landfill — ★ not for housing or sensitive uses without full assessment.
+  5. ★ **Continue groundwater and gas monitoring** after reclamation.
+- ★ **Worker safety during bio-mining** – ★ **PPE (masks, gloves, boots)**, ★ **dust suppression by water sprinkling**, ★ **fire watch and fire-fighting arrangements** (★ smouldering fires are common and can spread underground), ★ **gas monitoring**, ★ **slope and machine safety**, ★ vaccination and ★ sharps and medical waste precautions (★ old dumps contain mixed biomedical waste).
+- ★ **The real lesson** – ★ **bio-mining is expensive remediation of a failure that segregation and processing would have prevented**; ★ every city that completes it must simultaneously ★ **stop fresh dumping**, or the dump simply reforms.
+
+## Summary
+- Composting is controlled aerobic decomposition producing stable humus, passing through mesophilic, thermophilic (55–65 °C, which sanitises), cooling and curing phases over six to ten weeks, and depends on a carbon-to-nitrogen ratio near 25–30:1, moisture of 50–60 %, regular aeration, shredded particles and sufficient pile size, using pit, windrow, aerated static pile, in-vessel or home methods; vermicomposting with *Eisenia fetida* needs pre-composted feed, 20–30 °C, shade and exclusion of meat, oil, dairy, citrus and chemicals, giving a superior product without heat or odour but without pathogen destruction, and compost quality under the Fertiliser Control Order depends on clean segregation.
+- Biomethanation is anaerobic digestion producing biogas of 50–70 % methane plus digestate manure, proceeding through hydrolysis, acidogenesis, acetogenesis and methanogenesis by sensitive methanogens that require strict anaerobic conditions, pH 6.8–7.2, mesophilic or thermophilic temperatures, 15–40 days retention, uniform shredded feed and no antibiotics or disinfectants; it suits food waste, dung, market waste and excreta, uses fixed dome, floating drum, prefabricated or reactor designs, yields clean cooking fuel and manure while capturing methane, and demands strict gas safety with no flames, soap-solution leak testing and never entering a digester without testing, ventilation and a standby person, supported in India by GOBARdhan and SATAT.
+- Material recovery facilities receive, sort, grade, bale and dispatch dry waste using manual picking and trommel, magnetic, eddy-current, air and optical separation into paper, polymer-specific plastics, colour-sorted glass, metals, tetra packs, cloth and rejects, feeding a recycling chain dominated by India's informal sector, and require cut-resistant gloves, respirators, boots, eye protection, lighting, ventilation, vaccination, sharps protocols, no child labour, ergonomic design and training to isolate hazardous items — failing above all when they receive mixed waste.
+- Sanitary landfills are engineered facilities for residual waste with composite clay and geomembrane liners, leachate collection and treatment, landfill gas extraction and flaring or energy recovery, 10–15 cm daily cover, compaction in thin-layer cells, drainage, fencing, buffer belts, weighbridge and groundwater monitoring wells with at least fifteen years of post-closure care, sited at least 100 m from rivers, 200 m from ponds, highways, habitation and wells and 20 km from airports — in contrast to open dumps, which generate uncontrolled leachate, methane fires, collapses, vectors, smoke and disease.
+- Waste-to-energy is the last resort after prevention, reuse, recycling and composting, with mass-burn incineration poorly suited to India's wet low-calorific waste, refuse-derived fuel co-processed in cement kilns currently the most practical thermal route, pyrolysis and gasification commercially limited, and biomethanation the most appropriate option; incineration requires rigorous dioxin, particulate, acid gas and heavy metal control with hazardous fly ash management, and is criticised for competing with recycling, locking in feedstock, high capital cost, residual landfilling and discouraging segregation, while uncontrolled small-scale burning is illegal and the worst option of all.
+- Legacy waste in hundreds of Indian dumpsites causes leachate pollution, persistent methane fires, slope collapses, vector breeding, bird strike hazards and land loss, and is addressed by bio-remediation and bio-mining — surveying, stabilising with bio-cultures in windrows, excavating and trommel-screening into a soil-like fine fraction, combustible RDF, inerts and recyclables, then reclaiming land for parks, green belts or engineered landfill with continued monitoring — all requiring PPE, dust suppression, fire watch, gas monitoring and sharps precautions, and futile unless fresh dumping stops at the same time.
+
+## Check your understanding
+1. Define composting and name its four temperature phases.
+2. Why is the thermophilic phase important?
+3. State the five conditions that must be controlled in composting with their target values.
+4. What causes a foul smell and what causes an ammonia smell in a compost pile, and how is each corrected?
+5. Why must a compost pile be at least about one cubic metre?
+6. Name three composting methods suited to institutions and homes.
+7. Which worm is used in vermicomposting and what temperature range does it need?
+8. Why must waste be pre-composted before vermicomposting, and what must never be added?
+9. Give three advantages and three limitations of vermicomposting.
+10. Define biomethanation and give the composition and calorific value of biogas.
+11. Name the four biological stages of anaerobic digestion.
+12. What pH range is needed and what happens if it falls?
+13. Why do antibiotics and disinfectants harm a digester?
+14. Give four advantages of biomethanation over composting.
+15. List five safety precautions for biogas plants.
+16. What are GOBARdhan and SATAT?
+17. Describe the process and outputs of a material recovery facility.
+18. List six health and safety measures for MRF workers.
+19. Name the seven essential components of a sanitary landfill.
+20. What are the siting criteria for a landfill under the SWM Rules 2016?
+21. Why is daily cover important?
+22. Why has mass-burn incineration often failed in India?
+23. Give five criticisms of waste-to-energy.
+24. Why is small-scale open incineration never acceptable?
+25. Define legacy waste and list five problems it causes.
+26. Describe the steps of bio-mining and the fractions obtained.
+27. What safety measures are needed during bio-mining, and what must happen alongside it?
+
+## Answers
+1. The controlled aerobic biological decomposition of organic waste into a stable humus-like material; the phases are mesophilic, thermophilic, cooling and maturation or curing.
+2. Temperatures of 55–65 °C destroy pathogens, fly larvae and weed seeds, making the compost safe.
+3. Carbon-to-nitrogen ratio about 25–30:1, moisture 50–60 % (damp as a wrung-out sponge), regular aeration or turning, particle size about 2–5 cm, and a thermophilic temperature of 55–65 °C with near-neutral pH.
+4. A foul rotten-egg smell means the pile is too wet and anaerobic, corrected by adding dry carbon material and turning it; an ammonia smell means excess nitrogen, corrected by adding dry leaves, paper or cocopeat.
+5. A smaller pile cannot retain heat and so never reaches the thermophilic temperature needed to sanitise the material.
+6. In-vessel or drum composting, aerated static piles, and home or community composting in khamba pots, bins or drums.
+7. *Eisenia fetida*, the red wiggler, needing 20–30 °C — worms die above about 35 °C.
+8. Fresh waste heats up during the early decomposition stage and kills the worms; meat, fish, bones, oil, dairy, citrus, onion, salty or spicy food and any chemicals must never be added.
+9. Advantages — a richer product with more available nutrients and beneficial microbes, no turning required, and no odour or heat; limitations — temperature sensitivity, slower processing, inability to accept all wastes, and no pathogen-killing temperature.
+10. The anaerobic microbial breakdown of organic matter producing biogas and digestate; biogas is 50–70 % methane and 30–45 % carbon dioxide with traces of hydrogen sulphide, with a calorific value of about 20–25 MJ/m³.
+11. Hydrolysis, acidogenesis, acetogenesis and methanogenesis.
+12. pH 6.8–7.2; a fall below about 6.5 indicates acid accumulation and souring of the digester, which stops gas production.
+13. They kill the slow-growing methanogenic archaea on which methane production depends.
+14. It produces usable cooking fuel or electricity, captures methane that would otherwise escape, handles wet waste that cannot be burnt, is enclosed so odour and flies are controlled, yields liquid manure, and needs less land.
+15. No flames, smoking or electrical sparks near the digester or gas line; leak testing with soap solution and never a flame; pressure relief and flame arrestors; never entering a digester or pit without gas testing, ventilation, a harness and a standby person; and hygienic slurry handling.
+16. GOBARdhan promotes village-level biogas from cattle dung and agricultural waste; SATAT promotes compressed biogas as a transport fuel.
+17. Weighing, tipping, manual picking from a conveyor and mechanical separation by trommel, magnet, eddy current, air classifier and optical sorters, then grading, baling, storage and dispatch to recyclers with rejects sent on; outputs are paper grades, polymer-specific plastics, colour-sorted glass, ferrous and non-ferrous metals, tetra packs, rubber, cloth, diverted e-waste and rejects.
+18. Cut-resistant gloves, masks or respirators, boots, aprons and eye protection, good lighting, ventilation and dust suppression, tetanus and hepatitis B vaccination, sharps protocols and first aid, no child labour, ergonomic belt height and task rotation, hand-washing and changing facilities, and training to set aside hazardous items (any six).
+19. A composite liner, leachate collection and treatment, landfill gas management, daily and final cover, compaction in cells, surface drainage with fencing and a green buffer, and groundwater monitoring wells with post-closure care.
+20. Not within 100 m of a river, 200 m of a pond, 200 m of highways, habitations, public parks and water supply wells, and not within 20 km of an airport (relaxable to 10 km with authorisation), away from flood plains, wetlands and unstable zones, with adequate buffer, environmental clearance and public consultation.
+21. About 10–15 cm of soil applied at the end of each working day controls flies, rodents, birds, odour, litter and fire.
+22. Indian mixed waste is wet and has a low calorific value, so plants require auxiliary fuel and have frequently proved unviable.
+23. It competes with recycling and composting for the same material, creates feedstock lock-in requiring guaranteed tonnage, is capital-intensive with high tipping fees, does not eliminate landfilling because bottom ash and hazardous fly ash remain, and discourages source segregation.
+24. Uncontrolled low-temperature burning produces high emissions of dioxins, particulates and heavy metals and is illegal under the rules.
+25. Old municipal waste accumulated in dumpsites over years; it causes leachate contamination of groundwater, methane fires and smoke, slope failure and collapses, vector and stray animal breeding, bird strike hazards near airports, loss of valuable land and ill health in nearby settlements (any five).
+26. Survey and characterisation; bio-remediation by loosening, spraying bio-cultures, windrowing and drying; excavation and trommel screening into a soil-like fine fraction of about 40–60 %, a combustible RDF fraction of about 15–25 %, inerts and recyclables with rejects; then land reclamation for parks, green belts, solar plants or an engineered landfill, with continued groundwater and gas monitoring.
+27. PPE including masks, gloves and boots, water sprinkling for dust suppression, fire watch and firefighting arrangements for smouldering fires, gas monitoring, slope and machinery safety, vaccination and sharps and biomedical waste precautions; fresh dumping at the site must stop at the same time, or the dump will simply reform.
+
+
+=== Unit 3 – Special Wastes: Study Notes
+## What you will learn in this unit
+- The Plastic Waste Management Rules
+- The E-Waste Rules
+- Construction and demolition waste
+- Hazardous waste
+- Battery waste
+
+> Why this matters to you: a torn plastic pouch, a dead tube light, a broken phone, a heap of rubble and a scooter battery all look like "garbage" — but each has its own law, its own hazards and its own disposal route. Putting any of them in the household bin is both illegal and genuinely dangerous.
+
+## 1. The Plastic Waste Management Rules
+- ★ **Plastic Waste Management Rules, 2016**, with important amendments (★ **2021 and 2022**), notified under the Environment (Protection) Act, 1986.
+- ★ **The problem** – India generates roughly ★ **3.5–4 million tonnes of plastic waste a year**, of which only about ★ **a third is recycled**; the rest litters land and water, ★ **blocks drains and causes urban flooding**, is ★ **eaten by cattle (a major cause of cattle death)**, ★ **breeds *Aedes* mosquitoes in discarded containers**, releases ★ **dioxins when burnt**, and ★ **fragments into microplastics** that enter the food chain. ★ **Plastic does not biodegrade — it only breaks into smaller pieces.**
+- ★ **Plastic resin codes** – ★ **1 PET** (bottles — ★ highly recyclable), ★ **2 HDPE** (milk pouches, containers), ★ **3 PVC** (pipes — ★ contains chlorine, releases dioxins on burning), ★ **4 LDPE** (carry bags, film), ★ **5 PP** (caps, furniture), ★ **6 PS** (thermocol, cups), ★ **7 Other/multilayer** (★ **multilayered packaging — chips and snack packets — is the hardest to recycle**).
+- ★ **Key provisions**:
+  - ★ **Minimum thickness** – carry bags and plastic sheets ★ **75 microns from 30 September 2021 and 120 microns from 31 December 2022** (★ raised from the original 50 microns) — ★ thicker bags are reusable and have recycling value.
+  - ★ **Ban on identified single-use plastics from 1 July 2022** — ★ earbuds with plastic sticks, plastic sticks for balloons, plastic flags, candy and ice-cream sticks, ★ **thermocol for decoration**, plastic plates, cups, glasses, cutlery (forks, spoons, knives, straws, trays), ★ **wrapping or packing films around sweet boxes, invitation cards and cigarette packets**, ★ **plastic/PVC banners under 100 microns**, and stirrers.
+  - ★ **Extended Producer Responsibility (EPR)** – ★ **mandatory and enforceable** through the ★ **EPR portal** run by CPCB, with ★ **registration of producers, importers and brand owners (PIBOs)**, ★ **category-wise annual collection and recycling targets**, ★ **mandatory use of recycled plastic content in packaging**, and ★ **EPR certificates** traded between recyclers and obligated entities; ★ **environmental compensation** is levied for shortfalls.
+  - ★ **Responsibilities of waste generators** – ★ **segregate plastic waste**, hand it to authorised collectors, and ★ **not litter or burn it**; ★ **institutional generators and event organisers** must manage their own plastic waste.
+  - ★ **Local bodies** must ★ **arrange segregated collection, channelise plastic to recyclers or co-processing, and prevent open burning**.
+  - ★ **Street vendors and shopkeepers** – ★ **registration and prohibition on supplying non-compliant carry bags**.
+  - ★ **Compostable and biodegradable plastics** must be ★ **certified and marked**, and ★ **must not be mixed with conventional plastic recycling** (★ a small quantity ruins a recycling batch).
+- ★ **Management routes for plastic waste** – ★ **reduce and reuse first**, ★ **mechanical recycling** (sorting, washing, shredding, granulating, re-moulding), ★ **co-processing in cement kilns** (★ complete destruction with no residue), ★ **use in road construction** (★ **plastic-bitumen roads**, now widely used in India and mandated near large cities for certain roads), ★ **pyrolysis to oil**, and ★ **energy recovery as a last resort**; ★ **never open burning**.
+- ★ **What a household and institution can do** – ★ refuse single-use plastic, carry cloth bags and steel containers, ★ **rinse and dry plastic before putting it in the dry bin**, ★ keep multilayer packaging separate if the local system collects it, ★ **never burn**, and ★ **never throw plastic where cattle can eat it**.
+
+## 2. The E-Waste Rules
+- ★ **E-waste (Management) Rules, 2022** (★ in force from **1 April 2023**, replacing the 2016 Rules), covering a ★ **greatly expanded list of 106 electrical and electronic equipment items** (★ Schedule I) including ★ IT and telecom equipment, consumer electronics, large and small household appliances, lighting, electrical tools, toys, medical devices and laboratory instruments.
+- ★ **Scale** – India is among the ★ **largest e-waste generators in the world** (★ over **1.7 million tonnes a year** and rising fast), with ★ **the great majority historically handled by the informal sector**.
+- ★ **Why e-waste is hazardous** – it contains:
+
+| Hazardous substance | Found in | Health effect |
+|---|---|---|
+| ★ **Lead** | ★ **CRT glass**, solder, batteries | ★ Nervous system damage, ★ **especially in children**, anaemia, kidney damage |
+| ★ **Mercury** | ★ **CFL and fluorescent tubes**, switches, LCD backlights | ★ Neurological and kidney damage; bioaccumulates in fish |
+| ★ **Cadmium** | Rechargeable batteries, resistors | Kidney damage, bone disease, carcinogen |
+| ★ **Hexavalent chromium** | Metal coatings | ★ Carcinogen, skin ulcers, asthma |
+| ★ **Brominated flame retardants, PVC** | Plastic casings, cables | ★ **Dioxins on burning**, endocrine disruption |
+| ★ **Beryllium, arsenic, antimony** | Connectors, semiconductors | Lung disease, carcinogens |
+
+- ★ **Why informal recycling is so dangerous** – ★ **open burning of cables to recover copper**, ★ **acid leaching of circuit boards in open baths to recover gold** (★ releasing acid fumes and discharging heavy metals and cyanide into drains and soil), ★ **manual breaking of CRTs** releasing lead dust, ★ **melting of solder** releasing lead fumes, ★ all usually ★ **without PPE and frequently involving women and children** in residential areas — ★ causing severe lead and heavy metal poisoning in whole neighbourhoods.
+- ★ **Key provisions of the 2022 Rules**:
+  - ★ **EPR with a digital portal and tradable EPR certificates**, ★ **year-on-year recycling targets** for producers (★ rising percentages of the quantity placed on the market in earlier years).
+  - ★ **Registration of producers, manufacturers, refurbishers and recyclers** on the CPCB portal (★ dismantlers are now subsumed within recyclers).
+  - ★ **Reduction in the use of hazardous substances (RoHS)** — ★ limits on lead, mercury, cadmium, hexavalent chromium and brominated flame retardants in new equipment, with ★ random sampling by CPCB.
+  - ★ **Environmental compensation** for non-compliance, and ★ **state governments to earmark industrial space for e-waste recycling and to organise and register informal workers**.
+  - ★ **Consumers must hand e-waste only to registered collection centres, producers' take-back systems or authorised recyclers** — ★ **not to street scrap dealers who burn or acid-leach**, and ★ **never in the household bin**.
+- ★ **Safe practice** – ★ **repair and reuse first**, ★ **donate working equipment**, ★ **wipe data securely before disposal**, ★ **remove and separately dispose of batteries** (★ they cause fires in waste trucks and recycling plants), ★ **handle CFLs and tube lights carefully to avoid breaking (mercury)** and ★ clean a broken CFL by ★ **ventilating the room, avoiding a vacuum cleaner, collecting fragments with stiff paper and tape into a sealed container**, and ★ **use authorised take-back channels**.
+
+## 3. Construction and demolition waste
+- ★ **Construction and Demolition (C&D) Waste Management Rules, 2016** – apply to ★ **everyone generating C&D waste** from construction, remodelling, repair or demolition.
+- ★ **Composition** – ★ **concrete, bricks, mortar, stone, tiles, soil and sand (the bulk)**, plus ★ **wood, metal, glass, plastic, bitumen, gypsum board, paint and insulation**; ★ **India generates very large quantities** (official estimates in the range of tens of millions of tonnes annually, with independent estimates far higher), ★ most of it **dumped illegally on roadsides, open land, drains, river banks and wetlands**.
+- ★ **Problems** – ★ **encroachment and filling of water bodies and drains** (★ a major cause of urban flooding), ★ **dust and PM₁₀ air pollution** (★ construction dust is a leading contributor to urban particulate pollution), ★ **blocking of roads and footpaths**, ★ **loss of valuable recoverable material**, and ★ **depletion of natural sand and aggregate**.
+- ★ **Duties of the generator**:
+  1. ★ **Segregate** C&D waste into ★ **concrete, soil, steel, wood and plastics, bricks and mortar**.
+  2. ★ **Store it within the premises** or at a designated place — ★ **never on the road, footpath, drain, water body or public land**.
+  3. ★ **Deposit it at the collection point or arrange authorised transport** to the processing facility, ★ **paying the prescribed charges**.
+  4. ★ **Large generators (above 20 tonnes in a day or 300 tonnes a month per project)** must ★ **submit a waste management plan with the building permission** and obtain approval.
+  5. ★ **Prevent dust** — ★ cover the site with screens and sheets, ★ **sprinkle water**, ★ cover transport vehicles, ★ wash vehicle wheels, and ★ **never burn** wood or waste at the site.
+- ★ **Processing and reuse** – ★ **C&D waste is highly recyclable**: crushing and screening produce ★ **recycled coarse and fine aggregate, manufactured sand, kerb stones, paver blocks, tiles, bricks and road sub-base material**; ★ the rules require local bodies to ★ **set up processing facilities and to use 10–20 % recycled C&D material in municipal contracts**, and ★ **BIS standards** now permit recycled aggregate in specified applications. ★ **Soil and inert fractions** can be used for ★ **filling, levelling and landfill cover**.
+- ★ **Hazards to be checked before demolition** – ★ **asbestos** (★ asbestos cement sheets — ★ **do not break, drill or dry-sweep; wet, remove whole, bag and dispose as hazardous waste**, as ★ asbestos fibres cause **asbestosis, lung cancer and mesothelioma**), ★ **lead paint**, ★ **PCB-containing capacitors and transformers**, ★ **gypsum** (★ which generates hydrogen sulphide in landfills), ★ **silica dust** (★ silicosis), and ★ **structural collapse risks**.
+
+## 4. Hazardous waste
+- ★ **Hazardous and Other Wastes (Management and Transboundary Movement) Rules, 2016** (as amended) – govern wastes which, ★ **by reason of their physical, chemical, reactive, toxic, flammable, explosive or corrosive characteristics, cause danger to health or the environment**.
+- ★ **Characteristics (the classic four, plus toxicity)** – ★ **ignitable/flammable**, ★ **corrosive**, ★ **reactive/explosive**, ★ **toxic** (acute or chronic), with ★ **infectious** waste dealt with separately under the BMW Rules.
+- ★ **Sources** – ★ **industry** (metal finishing, tanning, dyes, pesticides, petroleum, pharmaceuticals, paint), ★ **laboratories** (solvents, acids, reagents, mercury, cyanides), ★ **healthcare** (★ chemical and cytotoxic waste — Unit 4), ★ **agriculture** (pesticide containers), and ★ **households** (★ **domestic hazardous waste** — batteries, bulbs, paints, pesticides, aerosols, expired medicines, thermometers).
+- ★ **Key regulatory requirements**:
+  - ★ **Authorisation** from the State Pollution Control Board for generation, storage, transport, treatment, recycling and disposal.
+  - ★ **Labelling and packaging** per prescribed form, with ★ **hazard symbols and class labels** (★ flammable, corrosive, toxic, oxidising, explosive).
+  - ★ **Manifest system** – ★ a **six-copy movement document (Form 10)** accompanying every consignment, tracking it from generator to transporter to the treatment facility, ★ so that waste cannot "disappear" en route.
+  - ★ **Storage** – ★ not more than **90 days** (with limited extensions) in a ★ **secure, covered, impervious, bunded, labelled, ventilated store with secondary containment, incompatible wastes separated, spill kits, fire fighting and restricted access**.
+  - ★ **Treatment and disposal** at ★ **Treatment, Storage and Disposal Facilities (TSDFs)** — ★ **secured landfill cells, incineration, physico-chemical and stabilisation/solidification treatment** — or ★ **co-processing in cement kilns**, and ★ **recycling only by registered recyclers**.
+  - ★ **Transboundary movement** is controlled under the ★ **Basel Convention**, with ★ **import of hazardous waste for disposal prohibited** and import for recycling permitted only with authorisation.
+  - ★ **Annual returns and records**, and ★ **liability of the occupier for damage and for improper handling**.
+- ★ **Safe handling principles** – ★ **know the material (safety data sheet)**, ★ **never mix incompatible wastes** (★ acids with cyanides releases hydrogen cyanide; ★ **acids or ammonia with bleach releases chlorine gas**; oxidisers with organics cause fire), ★ **never pour chemicals down the sink or drain**, ★ **use the correct PPE**, ★ **label every container with its contents and date**, ★ **keep spill kits and know the spill procedure**, ★ **store flammables away from heat and in approved cabinets**, ★ **report and record spills and exposures**, and ★ **never transfer chemicals into food or drink containers**.
+- ★ **Domestic hazardous waste** – ★ households must keep it ★ **separate in the black stream** and hand it to ★ **collection vans, deposit centres or take-back schemes** on designated days; ★ **expired medicines** should go to ★ **authorised take-back where available** and ★ **never be flushed down the toilet or thrown in the open** (★ which contaminates water and ★ promotes antimicrobial resistance); ★ **mercury thermometers and CFLs** must be ★ handled unbroken and sent to hazardous waste channels.
+
+## 5. Battery waste
+- ★ **Battery Waste Management Rules, 2022** (★ replacing the Batteries (Management and Handling) Rules, 2001), covering ★ **all types of batteries** — ★ **lead-acid (automotive, inverter, UPS), lithium-ion (phones, laptops, electric vehicles), nickel-cadmium, nickel-metal hydride, zinc-carbon and alkaline (dry cells), and button cells**.
+- ★ **Why batteries are hazardous**:
+  - ★ **Lead-acid batteries** – ★ **lead** (★ a potent neurotoxin, especially for children) and ★ **sulphuric acid**; ★ **informal "backyard" smelting of used lead-acid batteries is one of the most serious sources of lead poisoning in India and worldwide**, contaminating soil, air and children's blood in surrounding neighbourhoods.
+  - ★ **Lithium-ion batteries** – ★ **fire and explosion hazard** (★ **thermal runaway** when crushed, punctured, overheated or short-circuited) — ★ **a major and growing cause of fires in waste collection vehicles, material recovery facilities and recycling plants**, plus cobalt, nickel and electrolyte toxicity.
+  - ★ **Nickel–cadmium** – ★ **cadmium**, a carcinogen that damages kidneys and bones.
+  - ★ **Mercury-containing button cells** – mercury toxicity and bioaccumulation.
+- ★ **Key provisions** – ★ **Extended Producer Responsibility** with ★ **registration on the CPCB portal**, ★ **collection and recycling targets with minimum recovered-material use in new batteries**, ★ **EPR certificates and environmental compensation** for shortfall, ★ **prohibition on disposal in landfills or by incineration**, ★ **refurbishment provisions**, and ★ **mandatory channelisation to registered recyclers**; ★ the **"polluter pays" principle** applies.
+- ★ **Safe practice**:
+  - ★ **Never put batteries in the household or dry waste bin** — ★ keep them in the ★ **domestic hazardous (black) stream** or return them to a ★ **dealer take-back / collection point** (★ lead-acid battery dealers are obliged to take back old batteries against new sales).
+  - ★ **Never burn, crush, puncture or dismantle** a battery; ★ **never attempt to open a lead-acid battery or pour out the acid**.
+  - ★ **Tape the terminals** of lithium and button cells before storing or handing over (★ to prevent short circuits and fires), and ★ store in a **cool, dry, non-metallic container**.
+  - ★ **Remove batteries from equipment** before giving it for e-waste recycling.
+  - ★ **Keep button cells away from small children** — ★ **swallowed button cells cause severe oesophageal burns within hours and are a medical emergency**.
+  - ★ **Damaged, swollen or leaking lithium batteries** must be ★ **isolated in a non-combustible container away from flammables and handed over promptly**; ★ a lithium battery fire needs ★ **copious water or a Class D/lithium extinguisher — not a CO₂ extinguisher alone**.
+  - ★ **Acid spills** from lead-acid batteries – ★ neutralise with ★ **sodium bicarbonate**, wear ★ **acid-resistant gloves and eye protection**, and ★ flush skin or eye contact with water for 15–20 minutes and seek medical care.
+
+## Summary
+- The Plastic Waste Management Rules 2016 with 2021 and 2022 amendments address India's three to four million tonnes of annual plastic waste that blocks drains, kills cattle, breeds *Aedes*, releases dioxins when burnt and fragments into microplastics, by raising carry-bag thickness to 120 microns, banning identified single-use plastics from July 2022, enforcing extended producer responsibility through a CPCB portal with targets, recycled content and tradable certificates, requiring generators to segregate and not burn, certifying compostable plastics separately, and channelling waste to mechanical recycling, cement co-processing, plastic-bitumen roads and pyrolysis.
+- The E-Waste Rules 2022 cover 106 equipment categories of India's 1.7 million tonnes of annual e-waste containing lead, mercury, cadmium, hexavalent chromium, brominated flame retardants and beryllium, whose informal recovery by cable burning, open acid leaching, CRT breaking and solder melting poisons whole neighbourhoods; the rules impose EPR with a portal, tradable certificates and rising targets, registration of producers, refurbishers and recyclers, RoHS limits, environmental compensation and state obligations to formalise informal workers, while consumers must repair, reuse, wipe data, remove batteries, handle CFLs carefully and use only registered channels.
+- Construction and Demolition Waste Rules 2016 require generators to segregate concrete, soil, steel, wood and bricks, store within premises and never on roads, drains or water bodies, pay for authorised transport, submit waste management plans for large projects and control dust by screening, sprinkling, covering vehicles and never burning, while the highly recyclable waste is crushed into aggregate, manufactured sand, paver blocks and road sub-base with mandated use in municipal works, and pre-demolition checks must identify asbestos, lead paint, PCBs, gypsum and silica hazards.
+- Hazardous and Other Wastes Rules 2016 govern ignitable, corrosive, reactive and toxic wastes from industry, laboratories, healthcare, agriculture and households, requiring state board authorisation, prescribed labelling with hazard symbols, a six-copy manifest tracking every consignment, storage for no more than ninety days in secure bunded labelled stores with incompatible wastes separated, treatment at TSDFs or cement kilns, recycling only by registered recyclers and Basel Convention control of transboundary movement, with safe handling resting on knowing the material, never mixing incompatibles, never pouring chemicals down drains, correct PPE, labelling, spill kits and never using food containers.
+- Battery Waste Management Rules 2022 cover lead-acid, lithium-ion, nickel-cadmium, dry and button cells, whose hazards include lead poisoning from backyard smelting, lithium thermal runaway fires in waste vehicles and recycling plants, cadmium carcinogenicity and mercury toxicity, and impose extended producer responsibility with registration, targets, recovered-material use, certificates and compensation plus prohibition of landfilling and incineration; safe practice means never binning, burning, crushing or opening batteries, taping terminals, removing batteries before e-waste disposal, keeping button cells from children, isolating swollen lithium cells and neutralising acid spills with sodium bicarbonate.
+
+## Check your understanding
+1. Why is plastic waste a public health problem and not only an aesthetic one?
+2. Give the seven plastic resin codes with one example each and name the hardest to recycle.
+3. What minimum thickness is now required for plastic carry bags?
+4. List eight single-use plastic items banned from July 2022.
+5. What is extended producer responsibility and how is it enforced for plastics?
+6. Name four routes for managing plastic waste other than landfilling.
+7. Why must compostable plastics not be mixed with conventional plastic recycling?
+8. Name six hazardous substances in e-waste and their health effects.
+9. Why is informal e-waste recycling so dangerous?
+10. What does RoHS mean and what does it limit?
+11. How should a consumer dispose of e-waste correctly?
+12. How should a broken CFL be cleaned up?
+13. What are the duties of a C&D waste generator?
+14. How is C&D waste recycled and used?
+15. What hazards must be checked before demolition and how is asbestos handled?
+16. Give the characteristics that define hazardous waste.
+17. What is the manifest system and why does it matter?
+18. State six rules for storing hazardous waste.
+19. Which chemical combinations must never be mixed, and what do they release?
+20. Why must expired medicines not be flushed or thrown in the open?
+21. Why is informal lead-acid battery smelting so harmful?
+22. Why are lithium-ion batteries a fire risk in waste systems?
+23. Give six rules for safe battery disposal.
+24. Why are button cells a particular danger to children?
+25. How is a lead-acid battery acid spill managed?
+
+## Answers
+1. Because it blocks drains and causes urban flooding, kills cattle that eat it, breeds *Aedes* mosquitoes in discarded containers, releases dioxins when burnt and fragments into microplastics that enter the food chain.
+2. 1 PET (bottles), 2 HDPE (milk pouches), 3 PVC (pipes), 4 LDPE (carry bags and film), 5 PP (caps), 6 PS (thermocol and cups), 7 Other or multilayer (snack packets) — multilayered packaging is the hardest to recycle.
+3. 120 microns (raised from 75 microns in 2021 and originally 50 microns).
+4. Earbuds with plastic sticks, balloon sticks, plastic flags, candy and ice-cream sticks, thermocol for decoration, plastic plates, cups, glasses and cutlery including straws and trays, wrapping film around sweet boxes, invitation cards and cigarette packets, PVC banners under 100 microns, and stirrers (any eight).
+5. The legal responsibility of producers, importers and brand owners for the end-of-life management of their packaging; it is enforced through CPCB portal registration, category-wise collection and recycling targets, mandatory recycled content, tradable EPR certificates and environmental compensation for shortfalls.
+6. Mechanical recycling, co-processing in cement kilns, use in plastic-bitumen road construction, pyrolysis to oil, and energy recovery as a last resort.
+7. Even a small quantity of compostable plastic contaminates and ruins a batch of conventional plastic recycling.
+8. Lead (nervous system damage, especially in children), mercury (neurological and kidney damage), cadmium (kidney and bone damage, carcinogen), hexavalent chromium (carcinogen, skin ulcers, asthma), brominated flame retardants and PVC (dioxins on burning, endocrine disruption), beryllium and arsenic (lung disease and cancer).
+9. Because cables are burnt in the open to recover copper, circuit boards are acid-leached in open baths, CRTs are broken by hand and solder melted, usually without protective equipment and often by women and children in residential areas, causing heavy metal poisoning in whole neighbourhoods.
+10. Reduction of hazardous substances — limits on lead, mercury, cadmium, hexavalent chromium and brominated flame retardants in new electrical and electronic equipment, checked by CPCB sampling.
+11. By repairing or donating working equipment, wiping data securely, removing batteries for separate disposal, and handing the item only to registered collection centres, producer take-back schemes or authorised recyclers — never in the household bin or to informal burners.
+12. Ventilate the room, avoid using a vacuum cleaner, collect fragments with stiff paper and sticky tape into a sealed container, and send it through the hazardous waste channel because of the mercury.
+13. Segregate into concrete, soil, steel, wood and plastics and bricks; store within the premises or at a designated point and never on roads, footpaths, drains or water bodies; deposit at the collection point or arrange authorised transport and pay the charges; submit a waste management plan if a large generator; and control dust while never burning site waste.
+14. By crushing and screening into recycled coarse and fine aggregate, manufactured sand, kerb stones, paver blocks, tiles, bricks and road sub-base, with municipal contracts required to use 10–20 % recycled C&D material, and soil and inerts used for filling, levelling and landfill cover.
+15. Asbestos, lead paint, PCB-containing capacitors and transformers, gypsum, silica dust and structural collapse risk; asbestos sheets must not be broken, drilled or dry-swept but wetted, removed whole, bagged and disposed of as hazardous waste because the fibres cause asbestosis, lung cancer and mesothelioma.
+16. Ignitability or flammability, corrosivity, reactivity or explosiveness, and toxicity (with infectious waste covered separately under the biomedical waste rules).
+17. A six-copy movement document accompanying every hazardous waste consignment from generator to transporter to disposal facility; it ensures the waste can be traced and cannot be dumped en route.
+18. Store for no more than ninety days, in a secure covered impervious bunded and ventilated store with secondary containment, with incompatible wastes separated, every container labelled with contents and date, spill kits and firefighting equipment available, and access restricted (any six).
+19. Acids with cyanides, which release hydrogen cyanide; acids or ammonia-based cleaners with bleach, which release chlorine gas; and oxidisers with organic material, which can cause fire.
+20. Because they contaminate water sources and promote antimicrobial resistance; they should go to authorised take-back schemes.
+21. Backyard smelting releases lead fumes and dust that contaminate air, soil and homes, raising blood lead levels in surrounding neighbourhoods, and lead is a potent neurotoxin that permanently harms children's development.
+22. Crushing, puncturing, overheating or short-circuiting causes thermal runaway, igniting fires in collection vehicles, material recovery facilities and recycling plants.
+23. Never place batteries in the household or dry waste bin, never burn, crush, puncture or dismantle them, tape the terminals of lithium and button cells, store them cool and dry in a non-metallic container, remove batteries from equipment before e-waste recycling, return them to dealer take-back or hazardous waste collection points, keep button cells away from children, and isolate swollen or leaking lithium cells (any six).
+24. A swallowed button cell causes severe oesophageal burns within hours and is a medical emergency.
+25. Neutralise with sodium bicarbonate while wearing acid-resistant gloves and eye protection, and flush any skin or eye contact with water for 15–20 minutes before seeking medical care.
+
+=== Unit 4 – Biomedical Waste: Study Notes
+## What you will learn in this unit
+- The BMW Rules 2016 – categories and colour codes
+- Pre-treatment
+- Common biomedical waste treatment facilities
+- Records and the annual report
+- The role of pollution control boards
+
+> Why this matters to you: in a hospital, the single most important waste decision is made in the **two seconds at the point of generation**, when a nurse, technician or attendant decides which bin to use. Get that wrong and infectious waste reaches a municipal dump, a needle injures a waste picker, or a syringe is washed and resold. Get it right and the rest of the chain works.
+
+## 1. The BMW Rules 2016 – categories and colour codes
+- ★ **Bio-Medical Waste Management Rules, 2016** (★ with major amendments in **2018** and **2019**), notified under the Environment (Protection) Act, 1986, ★ replacing the 1998 Rules and ★ reducing the categories from **10 to 4 colour-coded streams**.
+- ★ **Definition** – ★ "any waste which is generated during the **diagnosis, treatment or immunisation** of human beings or animals, or in **research** activities pertaining thereto, or in the production or testing of biologicals, and including the categories mentioned in Schedule I."
+- ★ **Scope** – ★ applies to **everyone who generates, collects, receives, stores, transports, treats, disposes of or handles biomedical waste in any form** — ★ hospitals, nursing homes, clinics, dispensaries, veterinary institutions, ★ **blood banks**, ★ **laboratories**, ★ **AYUSH hospitals**, ★ **vaccination camps, blood donation camps and surgical camps**, research institutions and ★ **home-based healthcare where applicable**.
+- ★ **Quantity and proportion** – ★ typically only about ★ **15–20 % of hospital waste is actually infectious or hazardous**; ★ **80–85 % is ordinary general waste** — ★ **which is precisely why segregation matters: mixing turns the whole lot into hazardous waste, multiplying cost and risk many times over.**
+- ★ **THE FOUR COLOUR-CODED CATEGORIES** (★ the single most important table in this subject):
+
+| Colour | Type of bag/container | ★ **Waste included** | ★ **Treatment and disposal** |
+|---|---|---|---|
+| ★ **YELLOW** | ★ **Non-chlorinated plastic bag** (and specified containers) | ★ **(a) Human anatomical waste** (tissues, organs, body parts, placenta); ★ **(b) Animal anatomical waste**; ★ **(c) Soiled waste** — ★ **items contaminated with blood, body fluids — dressings, cotton swabs, plaster casts, bedding, gloves soiled with blood, ★ blood bags**; ★ **(d) Expired or discarded medicines** (cytotoxic drugs in a separate yellow container); ★ **(e) Chemical waste** (chemicals used in production of biologicals, silver X-ray film developing liquid, discarded formalin); ★ **(f) Chemical liquid waste** (separate collection); ★ **(g) Discarded linen, mattresses, beddings contaminated with blood or body fluid**; ★ **(h) Microbiology, biotechnology and other clinical laboratory waste** (cultures, stocks, specimens, dishes, devices used to transfer cultures) | ★ **Incineration / plasma pyrolysis / deep burial** (deep burial only in remote and permitted areas); ★ **cytotoxic waste by incineration at ≥ 1200 °C or encapsulation**; ★ **laboratory and microbiological waste must be PRE-TREATED (autoclaved/microwaved/disinfected) on site before being sent in the yellow stream**; chemical liquid waste pre-treated before discharge to ETP |
+| ★ **RED** | ★ **Non-chlorinated plastic bag or container** | ★ **Contaminated recyclable waste (non-sharp plastic)** — ★ **tubing, bottles, intravenous tubes and sets, catheters, urine bags, syringes WITHOUT needles, fixed-needle syringes with the needle cut, gloves, vacutainers without needles** | ★ **Autoclaving / microwaving / hydroclaving, then MUTILATION/SHREDDING, and sent to registered recyclers or for energy recovery** — ★ **never to a landfill or municipal stream, and never reused** |
+| ★ **WHITE (translucent)** | ★ **Puncture-proof, leak-proof, tamper-proof container** | ★ **Waste sharps including metals** — ★ **needles, syringes with fixed needles, needles from needle-tip cutters or burners, scalpels, blades, any contaminated sharp object that may cause puncture or cuts** | ★ **Autoclaving or dry heat sterilisation followed by SHREDDING or MUTILATION or ENCAPSULATION in metal container or cement concrete; combination of shredding and sterilisation; final disposal to iron foundries (having consent) or sanitary landfill or designated concrete waste sharp pit** |
+| ★ **BLUE** | ★ **Cardboard box with blue marking / puncture-proof container** | ★ **Glassware** — ★ **broken or discarded and contaminated glass including medicine vials and ampoules (except those contaminated with cytotoxic wastes)**; ★ **metallic body implants** | ★ **Disinfection (by chemical treatment, autoclaving, microwaving or hydroclaving) and then sent for RECYCLING** |
+
+- ★ **General (non-hazardous) waste** – ★ paper, packaging, food waste, flowers, sweepings — ★ goes to the ★ **municipal stream (green/black bins per SWM Rules)** and ★ **must never be mixed with biomedical waste**.
+- ★ **Key operational requirements**:
+  - ★ **Segregation at the point of generation** — ★ bins placed **at the bedside, in the treatment room, at the trolley** — ★ not in a corridor far away.
+  - ★ **Bags filled to no more than three-quarters**, ★ **tied securely (gooseneck) and never by hand pressing the air out**, ★ **labelled** with the ★ **biohazard or cytotoxic symbol**, ★ **the department/ward, date and quantity**.
+  - ★ **No chlorinated plastic bags** (★ PVC produces dioxins on incineration) and ★ **no use of hypochlorite on waste that will be incinerated**.
+  - ★ **Needle-tip cutters or needle destroyers at the point of use**; ★ **NEVER recap needles**; ★ **sharps containers at arm's reach**, filled to ★ **three-quarters** only.
+  - ★ **Transport within the facility** in ★ **covered, labelled, dedicated, leak-proof trolleys**, by ★ **designated routes at designated times** avoiding patient and visitor areas, ★ with the trolley **washed and disinfected daily**.
+  - ★ **On-site storage for no more than 48 hours** in a ★ **secured, covered, labelled, impervious, washable, rodent- and vector-proof store with restricted access**.
+  - ★ **Barcoding and GPS tracking** of bags and vehicles (★ required under the 2018 amendment) so that every bag can be traced from ward to treatment facility.
+  - ★ **Training** – ★ **induction and annual refresher training for all healthcare workers**, with ★ records maintained.
+  - ★ **Immunisation** – ★ **hepatitis B and tetanus for all waste handlers**, with ★ records.
+  - ★ **Occupational safety** – ★ PPE (★ heavy-duty gloves, masks, aprons, boots, eye protection for handlers), ★ **post-exposure prophylaxis protocol for needlestick injuries**, ★ accident reporting and ★ **annual health check-ups**.
+  - ★ **Liquid waste** – ★ blood, body fluids and laboratory liquids ★ **pre-treated (disinfected) before discharge into the sewer or effluent treatment plant**, meeting prescribed standards.
+  - ★ **Mercury and radioactive waste** – ★ managed separately (★ mercury spill kits and amalgam separators for dental waste; ★ radioactive waste under **AERB** rules).
+- ★ **Common mistakes to avoid** – ★ **throwing gloves in the red bin when they are soiled with blood (they belong in yellow)**, ★ **putting needles in the red bag**, ★ **mixing general waste into yellow bags** (★ multiplying incineration cost), ★ **putting glass vials in the red bag**, ★ **using chlorinated bags**, ★ **overfilling and hand-compressing bags**, ★ **recapping needles**, ★ **leaving sharps containers on the floor or overfilled**, ★ **storing waste in open corridors**, and ★ **reuse of disposables**.
+
+## 2. Pre-treatment
+- ★ **Definition** – ★ **on-site disinfection or sterilisation of specified waste at the point of generation, before it leaves the laboratory or ward**, so that it is no longer infectious when it is handled, transported or recycled.
+- ★ **What must be pre-treated under the rules**:
+  1. ★ **Laboratory waste, microbiological waste, blood samples and blood bags** — ★ **pre-treated by sterilisation (autoclaving, microwaving or local chemical disinfection) on site**, then sent in the ★ **yellow** stream.
+  2. ★ **Contaminated recyclable waste in the red category** (tubing, syringes without needles, urine bags) — ★ **autoclaved, microwaved or hydroclaved and then mutilated/shredded** before going to a registered recycler.
+  3. ★ **Sharps** — ★ sterilised and then shredded, mutilated or encapsulated.
+  4. ★ **Glassware** — ★ disinfected before recycling.
+  5. ★ **Liquid waste** — ★ disinfected before discharge.
+- ★ **Methods**:
+
+| Method | Conditions | Notes |
+|---|---|---|
+| ★ **Autoclaving** | ★ **121 °C at 15 psi for 15–60 minutes** depending on load (the rules prescribe specific time–temperature–pressure combinations, e.g. ★ **121 °C/15 psi/60 min**, 135 °C/31 psi/45 min, 149 °C/52 psi/30 min) | ★ The ★ **preferred, non-polluting method**; ★ requires ★ **validation with chemical indicators and ★ weekly biological indicators (*Geobacillus stearothermophilus* spore strips)** and ★ recording of each cycle |
+| ★ **Microwaving** | Moist heat generated internally; ★ not for anatomical, cytotoxic or metal waste | Requires shredding and moisture; validation similarly needed |
+| ★ **Hydroclaving** | Steam plus mechanical agitation and fragmentation | Effective and compact |
+| ★ **Chemical disinfection** | ★ **1 % sodium hypochlorite** (★ or as per protocol) with ★ **adequate contact time**, for liquid waste and certain items | ★ **Not for waste going to incineration** (chlorine → dioxins); ★ ineffective on organic-loaded or heavily soiled material unless cleaned first |
+| ★ **Dry heat sterilisation** | For sharps per rules | Used in specified dry-heat sharps processors |
+
+- ★ **Why pre-treatment matters so much** – ★ it protects ★ **waste handlers, housekeeping staff, transporters and recyclers**, ★ it makes recycling of plastics and glass **safe and legal**, ★ it prevents the ★ **illegal reuse and resale of unsterilised syringes and tubing** (★ a notorious and deadly practice that transmits hepatitis B, hepatitis C and HIV), and ★ it **reduces the infectious load** entering the public domain.
+- ★ **Mutilation and shredding** – ★ **cutting, shredding or deforming plastics and sharps so they cannot be reused**, done ★ **after disinfection**; ★ **needle-tip cutters/destroyers at the point of use** destroy the needle hub and tip immediately; ★ **syringes must be disfigured** (★ the plunger and barrel cut) — ★ **never simply thrown away intact**.
+- ★ **Cytotoxic (anti-cancer drug) waste** – ★ **must never be recycled or landfilled**; ★ **incinerated at 1200 °C or returned to the manufacturer or encapsulated**; ★ handled with ★ **dedicated PPE (double gloves, gown, eye protection, respirator)**, ★ a ★ **cytotoxic spill kit**, ★ **yellow containers labelled "CYTOTOXIC"**, and ★ special precautions for ★ **patient excreta for 48 hours** after administration.
+
+## 3. Common biomedical waste treatment facilities (CBWTFs)
+- ★ **What they are** – ★ **centralised, regulated facilities that collect biomedical waste from many healthcare establishments in an area and treat and dispose of it**, so that individual hospitals do not each need an incinerator.
+- ★ **Why they are preferred** – ★ **economies of scale**, ★ **better emission control and professional operation**, ★ **regulatory monitoring of a few facilities instead of thousands**, ★ **lower cost per bed**, and ★ **avoidance of thousands of small, poorly operated hospital incinerators** (★ which were a serious dioxin source). ★ The rules therefore require every healthcare facility to ★ **use a CBWTF where one is available within the prescribed distance (★ 75 km)**, and ★ **permit captive treatment only where none is available**.
+- ★ **Components of a CBWTF** – ★ **collection vehicles (covered, labelled, GPS-tracked, with barcode readers)**, ★ **receiving and weighing area**, ★ **incinerator** (★ with ★ **primary chamber ≥ 800 °C and secondary chamber ≥ 1050 °C** with ★ **minimum 2 seconds gas residence time**, ★ **air pollution control devices — quencher, scrubber, bag filter — and ★ continuous emission monitoring with online data to the SPCB/CPCB**), ★ **autoclave/hydroclave**, ★ **shredder**, ★ **secured landfill or ash pit for incinerator ash**, ★ **effluent treatment plant**, and ★ **records and barcoding system**.
+- ★ **Obligations of the occupier (the hospital)** – ★ **segregate correctly**, ★ **store safely for not more than 48 hours**, ★ **hand over only properly labelled and barcoded bags**, ★ **maintain records of quantities handed over**, ★ **pay the fees**, and ★ **not mix general waste** (★ since the CBWTF charges by weight or by bed, and mixing inflates both cost and emissions).
+- ★ **Obligations of the operator** – ★ **timely daily collection**, ★ **treatment within 48 hours**, ★ **maintenance of emission standards**, ★ **worker safety, training and immunisation**, ★ **records, annual report and online emission data**, and ★ **not accepting unsegregated waste** (★ with reporting of defaulting hospitals to the board).
+- ★ **Deep burial** – ★ permitted **only** for ★ **human and animal anatomical waste and soiled waste in remote areas and towns with a population under 500,000 where no CBWTF is accessible, with the prior approval of the prescribed authority**: ★ a **pit 2 m deep, half-filled with waste then covered with lime and soil, fenced, away from habitation and water sources (★ not within 500 m of habitation and above the groundwater table)**, with ★ **records maintained** — ★ **it is not a routine option.**
+
+## 4. Records and the annual report
+- ★ **Why** – ★ records are the ★ **evidence of compliance**, they allow ★ **quantities to be tracked and reconciled**, they ★ **detect leakage of waste out of the system** (★ the gap between what a ward generates and what reaches the CBWTF is where illegal resale happens), and they are ★ **legally required and inspected**.
+- ★ **Records to be maintained by every healthcare facility**:
+  1. ★ **Daily waste generation register** — ★ **category-wise (yellow, red, white, blue) quantity in kilograms, by ward/department and date**, with signatures.
+  2. ★ **Handover record** to the CBWTF — ★ date, quantities by category, ★ **barcode numbers**, vehicle number and the ★ **signature of both parties**.
+  3. ★ **Autoclave/microwave logs** — ★ date, cycle, time, temperature, pressure, load, ★ **chemical indicator result and ★ weekly biological (spore) test result**, operator's signature.
+  4. ★ **Training records** — dates, topics, attendance, trainer.
+  5. ★ **Immunisation records** — ★ hepatitis B and tetanus status of all waste handlers.
+  6. ★ **Accident/needlestick injury register** — ★ date, person, nature, cause, ★ **post-exposure prophylaxis given**, and ★ **corrective action** — with ★ **accidents reported to the prescribed authority**.
+  7. ★ **Health check-up records** of waste handlers.
+  8. ★ **Authorisation certificate** (★ valid, displayed), ★ agreement with the CBWTF, ★ **consent to operate**, and ★ equipment maintenance and calibration records.
+  9. ★ **Liquid effluent monitoring records** and ★ **mercury/radioactive waste records** where applicable.
+  10. ★ **Committee records** — ★ minutes of the **Biomedical Waste Management Committee** (★ mandatory in facilities with 30 beds or more), which must meet ★ **at least every six months**.
+- ★ **The Annual Report (Form IV)** – ★ **submitted by every occupier and operator to the State Pollution Control Board by 30 June every year** for the preceding calendar year, containing ★ the facility's details and authorisation, ★ **number of beds and patients treated**, ★ **category-wise quantities of waste generated in kg/year (or kg/day)**, ★ **details of the CBWTF or captive treatment**, ★ **treatment and disposal methods**, ★ **details of training conducted and staff trained**, ★ **accidents reported**, ★ **immunisation status**, and ★ **any remarks or non-compliance**; ★ **the board compiles these into state and national reports**, and ★ **CPCB publishes the national annual report on biomedical waste**.
+- ★ **Record-keeping discipline** – ★ **weigh and record at the point of handover, not by estimate**, ★ **retain records for at least 5 years**, ★ **make them available for inspection**, ★ **reconcile ward totals against CBWTF receipts**, and ★ **investigate discrepancies**.
+
+## 5. The role of pollution control boards
+- ★ **The regulatory structure**:
+
+| Body | Role |
+|---|---|
+| ★ **Ministry of Environment, Forest and Climate Change (MoEFCC)** | ★ **Frames the Rules** under the Environment (Protection) Act, 1986 |
+| ★ **Central Pollution Control Board (CPCB)** | ★ **Lays down standards and guidelines**, ★ compiles the **national annual report**, ★ runs the ★ **EPR and barcoding portals**, ★ issues technical guidelines (★ including the **Guidelines for Handling, Treatment and Disposal of Waste Generated during Treatment/Diagnosis/Quarantine of COVID-19 Patients**), and ★ **monitors and coordinates state boards** |
+| ★ **State Pollution Control Boards / Pollution Control Committees** | ★ **Grant and renew AUTHORISATION** to every healthcare facility and CBWTF, ★ **inspect and monitor**, ★ **receive annual reports and accident reports**, ★ **take enforcement action** (★ show-cause notices, ★ **closure directions, environmental compensation, prosecution**), ★ **maintain the district-wise inventory**, and ★ **compile the state annual report** |
+| ★ **District-level Monitoring Committee** | ★ Chaired by the District Collector/Magistrate, ★ **monitors compliance in the district** and ★ **reports every six months to the State Advisory Committee** |
+| ★ **State Advisory Committee** | ★ Oversees implementation in the state |
+| ★ **National Green Tribunal / Courts** | ★ Enforce compliance, impose compensation and issue directions |
+| ★ **Health authorities and NABH/NQAS** | ★ **Accreditation standards include biomedical waste compliance**, making it a quality requirement as well as a legal one |
+
+- ★ **Authorisation** – ★ **mandatory for every occupier** (★ with exemptions/simplified procedures for very small clinics per the rules), ★ granted for a period (★ commonly synchronised with the consent to operate or granted for the lifetime of a facility below a certain bed strength as amended), and ★ **must be displayed**; ★ operating without authorisation is an ★ **offence**.
+- ★ **Enforcement powers** – under the ★ **Environment (Protection) Act, 1986**, ★ violation can attract ★ **imprisonment and/or fine**, ★ **closure of the facility**, ★ **disconnection of water and electricity**, and ★ **environmental compensation**; ★ the **NGT** has imposed substantial compensation on hospitals and municipalities for non-compliance.
+- ★ **What inspectors actually check** – ★ **valid authorisation and CBWTF agreement**, ★ **colour-coded bins with correct liners in every ward, at the point of generation**, ★ **correct segregation in the bins (★ they open them)**, ★ **labelled, barcoded, three-quarter-filled bags**, ★ **needle cutters and sharps containers in use**, ★ **48-hour storage room condition**, ★ **autoclave logs and spore tests**, ★ **training and immunisation records**, ★ **accident register**, ★ **daily generation and handover registers and their reconciliation**, ★ **PPE in use by handlers**, ★ **effluent treatment**, ★ **absence of open burning or on-site dumping**, and ★ **the annual report submission**.
+- ★ **The assistant's responsibility** – ★ you are not the inspector, but ★ **you are the person whose two-second decision at the bedside determines compliance**; ★ know the four colours, ★ use the right bin, ★ never recap a needle, ★ keep bins at the point of generation, ★ report injuries immediately, ★ record quantities honestly, and ★ **speak up when you see waste being mixed, burnt or taken away by unauthorised people**.
+
+## Summary
+- The Bio-Medical Waste Management Rules 2016, with 2018 and 2019 amendments, cover all generators and handlers of waste from diagnosis, treatment, immunisation and research, reducing ten categories to four colour-coded streams — yellow for anatomical, soiled, expired medicine, chemical, contaminated linen and laboratory waste going to incineration or deep burial; red for contaminated recyclable plastics autoclaved, shredded and recycled; white puncture-proof containers for sharps sterilised then shredded, encapsulated or sent to foundries; and blue for contaminated glassware and implants disinfected and recycled — with general waste kept entirely separate because only 15–20 % of hospital waste is truly hazardous.
+- Operational requirements include segregation at the point of generation with bins at the bedside, bags filled to three-quarters and gooseneck-tied with biohazard labelling, non-chlorinated bags, needle cutters with an absolute ban on recapping, covered dedicated trolleys on designated routes, storage limited to 48 hours in secured rooms, barcoding and GPS tracking, induction and annual training, hepatitis B and tetanus immunisation, PPE and post-exposure prophylaxis, pre-treatment of liquid waste, and separate handling of mercury and radioactive waste, with common errors being soiled gloves in red bins, needles in red bags, general waste in yellow bags and overfilled sharps containers.
+- Pre-treatment disinfects laboratory, microbiological, blood, recyclable plastic, sharps and glass waste at the point of generation by autoclaving at prescribed time–temperature–pressure combinations with chemical and weekly biological spore validation, microwaving, hydroclaving, chemical disinfection or dry heat, followed by mutilation and shredding, in order to protect handlers and recyclers and above all to prevent the illegal resale of unsterilised syringes that transmits hepatitis B, hepatitis C and HIV, while cytotoxic waste is never recycled but incinerated at 1200 °C or encapsulated with dedicated PPE and spill precautions.
+- Common biomedical waste treatment facilities serve many hospitals within 75 km, providing economies of scale, professional operation and regulated emissions through GPS-tracked collection vehicles, weighing, incinerators with 800 °C primary and 1050 °C secondary chambers with two-second residence time, pollution control devices and continuous emission monitoring, autoclaves, shredders, ash pits and effluent treatment, with hospitals obliged to segregate, store for under 48 hours, hand over barcoded bags, keep records and avoid mixing general waste, while deep burial is permitted only for anatomical and soiled waste in small remote towns with prior approval and prescribed pit construction.
+- Records required include the daily category-wise generation register, handover records with barcodes and signatures, autoclave logs with chemical and weekly spore tests, training and immunisation records, the accident and needlestick register with post-exposure prophylaxis, health check-ups, authorisation and agreements, effluent monitoring and the minutes of the biomedical waste committee mandatory above thirty beds; the Annual Report in Form IV must be submitted to the state board by 30 June each year with quantities, treatment details, training, accidents and immunisation status, and records retained at least five years with ward totals reconciled against facility receipts.
+- Regulation runs from MoEFCC framing the rules, through CPCB setting standards, portals and the national report, to state pollution control boards granting authorisation, inspecting, receiving annual and accident reports and enforcing through notices, closure, compensation and prosecution, with district monitoring committees under the Collector, state advisory committees, the National Green Tribunal and accreditation standards reinforcing compliance; inspectors check authorisation, bins and their contents, labelling, needle cutters, storage, autoclave logs, training, immunisation, accident and handover registers, PPE, effluent treatment, absence of burning and the annual report — while the assistant's own responsibility is the correct two-second bin decision, never recapping needles, honest recording and speaking up about violations.
+
+## Check your understanding
+1. Define biomedical waste and state what proportion of hospital waste is actually hazardous.
+2. Name the four colour-coded categories and the container type for each.
+3. Which category do blood-soaked dressings, placenta and expired medicines belong to, and how are they disposed of?
+4. Which category do intravenous tubes and syringes without needles belong to, and how are they treated?
+5. Where do needles and scalpel blades go, and what happens to them?
+6. Where do medicine vials and ampoules go?
+7. Where do soiled gloves go, and what is the common mistake?
+8. Why must chlorinated plastic bags not be used?
+9. How full may a bag or sharps container be, and how must bags be closed and labelled?
+10. How long may waste be stored on site and under what conditions?
+11. What does the 2018 amendment require for tracking?
+12. Define pre-treatment and list the five types of waste requiring it.
+13. Give the autoclave conditions and how autoclaving is validated.
+14. Why must chemical disinfection not be used on waste destined for incineration?
+15. Why is mutilation and shredding essential, and what does it prevent?
+16. How is cytotoxic waste handled and disposed of?
+17. What is a CBWTF and why is it preferred to hospital incinerators?
+18. State the incinerator temperature and residence time requirements.
+19. When is deep burial permitted and how is the pit constructed?
+20. List eight records a healthcare facility must maintain.
+21. What is Form IV, who submits it, by when, and what does it contain?
+22. Which committee is mandatory above thirty beds and how often must it meet?
+23. State the roles of MoEFCC, CPCB and the state pollution control board.
+24. List ten things an inspector checks.
+25. What are the consequences of non-compliance?
+
+## Answers
+1. Waste generated during the diagnosis, treatment or immunisation of humans or animals, or in related research or production and testing of biologicals, including the Schedule I categories; only about 15–20 % of hospital waste is infectious or hazardous.
+2. Yellow — non-chlorinated plastic bags; red — non-chlorinated plastic bags or containers; white translucent — puncture-proof, leak-proof, tamper-proof containers; blue — cardboard boxes with blue marking or puncture-proof containers.
+3. Yellow; disposed of by incineration or plasma pyrolysis, or deep burial where permitted, with cytotoxic drugs incinerated at 1200 °C or encapsulated.
+4. Red; autoclaved, microwaved or hydroclaved, then mutilated or shredded and sent to registered recyclers or for energy recovery.
+5. White puncture-proof containers; autoclaved or dry-heat sterilised then shredded, mutilated or encapsulated in metal or concrete, and finally sent to consenting iron foundries, a sanitary landfill or a designated concrete sharps pit.
+6. Blue — disinfected by chemical treatment, autoclaving, microwaving or hydroclaving and then recycled (except those contaminated with cytotoxic waste).
+7. Gloves soiled with blood or body fluids go in the yellow bag; the common mistake is putting them in the red bag because they are plastic.
+8. PVC and other chlorinated plastics produce dioxins and furans when incinerated.
+9. No more than three-quarters full; bags must be tied securely with a gooseneck without hand-pressing the air out, and labelled with the biohazard or cytotoxic symbol plus the department, date and quantity.
+10. No more than 48 hours, in a secured, covered, labelled, impervious, washable, rodent- and vector-proof store with restricted access.
+11. Barcoding of bags and GPS tracking of vehicles so that every bag can be traced from ward to treatment facility.
+12. On-site disinfection or sterilisation at the point of generation before the waste leaves the ward or laboratory; required for laboratory and microbiological waste including blood samples and bags, contaminated recyclable red-category plastics, sharps, glassware and liquid waste.
+13. For example 121 °C at 15 psi for 60 minutes (or 135 °C/31 psi/45 min or 149 °C/52 psi/30 min); validated with chemical indicators on every cycle and weekly biological indicators using *Geobacillus stearothermophilus* spore strips, with each cycle recorded.
+14. Chlorine-based disinfectants on waste that is then incinerated generate dioxins and furans.
+15. Because it deforms plastics and sharps so they cannot be reused, preventing the illegal washing, repackaging and resale of syringes and tubing that transmits hepatitis B, hepatitis C and HIV.
+16. In separately labelled yellow containers marked cytotoxic, handled with double gloves, gown, eye protection and respirator with a dedicated spill kit, never recycled or landfilled, and incinerated at 1200 °C, returned to the manufacturer or encapsulated, with precautions for patient excreta for 48 hours.
+17. A centralised, regulated facility treating waste from many healthcare establishments; it provides economies of scale, professional operation, better emission control and easier regulatory monitoring than thousands of small, poorly run hospital incinerators, and must be used where available within 75 km.
+18. A primary chamber of at least 800 °C and a secondary chamber of at least 1050 °C with a minimum gas residence time of two seconds, with air pollution control devices and continuous emission monitoring.
+19. Only for human and animal anatomical waste and soiled waste in remote areas and towns under 500,000 population with no accessible CBWTF and with prior approval; the pit is 2 m deep, half-filled with waste then covered with lime and soil, fenced, sited away from habitation and water sources and above the groundwater table, with records maintained.
+20. Daily category-wise generation register, handover records with barcodes and signatures, autoclave and microwave logs with chemical and spore tests, training records, immunisation records, accident and needlestick register with post-exposure prophylaxis, health check-up records, authorisation and CBWTF agreement, effluent monitoring records, and committee minutes (any eight).
+21. The Annual Report, submitted by every occupier and operator to the state pollution control board by 30 June for the previous calendar year, containing facility and authorisation details, beds and patients, category-wise waste quantities, treatment and disposal arrangements, training conducted, accidents reported, immunisation status and any non-compliance.
+22. The Biomedical Waste Management Committee, which must meet at least once every six months.
+23. MoEFCC frames the rules under the Environment (Protection) Act; CPCB sets standards and guidelines, runs portals, compiles the national annual report and coordinates state boards; state boards grant and renew authorisation, inspect and monitor, receive annual and accident reports, enforce through notices, closure, compensation and prosecution, and compile the state report.
+24. Valid authorisation and CBWTF agreement, colour-coded bins with correct liners at the point of generation, actual contents of the bins, labelled barcoded three-quarter-filled bags, needle cutters and sharps containers in use, the 48-hour storage room, autoclave logs and spore test results, training and immunisation records, the accident register, generation and handover registers and their reconciliation, PPE in use, effluent treatment, absence of open burning, and submission of the annual report (any ten).
+25. Under the Environment (Protection) Act, imprisonment and/or fine, closure of the facility, disconnection of water and electricity, and environmental compensation, with the National Green Tribunal imposing substantial compensation on non-compliant hospitals and municipalities.
+
+=== Unit 5 – Community & Monitoring: Study Notes
+## What you will learn in this unit
+- Swachh Bharat Mission (Urban) 2.0
+- Swachh Survekshan
+- IEC for segregation
+- Waste pickers and inclusion
+- Inspection and penalties
+
+> Why this matters to you: rules and machines do not clean a city — people do. Whether a ward achieves 100 % segregation depends on whether households believe it matters, whether workers are respected and protected, and whether anyone checks. This unit is about the human and administrative side that decides whether everything in the previous four units actually happens.
+
+## 1. Swachh Bharat Mission (Urban) 2.0
+- ★ **Swachh Bharat Mission (SBM)** – launched on ★ **2 October 2014**, India's largest sanitation and cleanliness programme, in ★ **urban (SBM-U, Ministry of Housing and Urban Affairs)** and ★ **rural (SBM-G, Ministry of Jal Shakti)** components.
+- ★ **SBM Phase 1 (2014–2019)** – focused on ★ **elimination of open defecation**, ★ **construction of household and community toilets**, and ★ **100 % door-to-door collection of municipal solid waste**; ★ urban India was declared **open defecation free (ODF)** in October 2019.
+- ★ **SBM-U 2.0 (launched 1 October 2021, for 2021–2026)** – ★ aims to make all cities ★ **"Garbage Free"**, with the following core goals:
+  1. ★ **Garbage Free Cities** — ★ **100 % source segregation**, ★ **100 % door-to-door collection**, and ★ **100 % scientific processing of all municipal solid waste**, with ★ **star rating** of cities for garbage-freeness (★ 1-star to 7-star protocol).
+  2. ★ **Remediation of ALL legacy dumpsites** — ★ bio-mining and bio-remediation of every existing dump and ★ **reclamation of the land** (Unit 2).
+  3. ★ **ODF+ and ODF++** — ★ **ODF+** (all community and public toilets functional and well maintained), ★ **ODF++** (plus ★ **safe containment, transport, treatment and disposal of all faecal sludge and septage**, with ★ **no untreated discharge into the environment**), and ★ **"Water+"** for used-water management in smaller cities.
+  4. ★ **Faecal sludge and septage management (FSSM)** — ★ mechanised desludging, ★ **treatment plants (FSTPs)**, ★ **co-treatment at sewage treatment plants**, and ★ **complete elimination of manual scavenging and hazardous entry into sewers and septic tanks**.
+  5. ★ **Used water management** and reuse of treated water.
+  6. ★ **Reduction of single-use plastic**, ★ **construction and demolition waste management**, ★ **air quality improvement by eliminating open burning**, and ★ **bio-remediation of dumpsites**.
+  7. ★ **Capacity building, IEC and behaviour change**, and ★ **safai mitra suraksha** — ★ **safety and dignity of sanitation workers** (★ "**Safaimitra Suraksha Challenge**" to make all sanitation work mechanised and safe).
+- ★ **Related programmes** – ★ **SBM-Grameen Phase II** (★ **ODF Plus villages** with solid and liquid waste management, including ★ compost pits, soak pits, plastic waste management units and ★ **GOBARdhan** biogas), ★ **AMRUT** (water supply and sewerage), ★ **Smart Cities Mission**, ★ **National Clean Air Programme (NCAP)** and ★ **Jal Jeevan Mission**.
+- ★ **Key accountability mechanisms** – ★ **city star rating**, ★ **ODF/ODF+/ODF++ certification by third-party assessment**, ★ **Swachh Survekshan ranking** (section 2), and ★ **Swachhata App** complaint redressal.
+
+## 2. Swachh Survekshan
+- ★ **What it is** – ★ the ★ **annual nationwide cleanliness survey and ranking of cities**, conducted by the Ministry of Housing and Urban Affairs since ★ **2016** — ★ **the world's largest urban sanitation survey**, covering ★ **all urban local bodies** (★ over 4,000 cities) and ★ **crores of citizens**.
+- ★ **Purpose** – ★ to create ★ **competition between cities**, ★ **generate large-scale citizen participation**, ★ **provide a transparent, comparable performance measure**, and ★ **drive improvement through public ranking and recognition**.
+- ★ **What is assessed (indicative components — the framework is revised each year)**:
+
+| Component | What is examined |
+|---|---|
+| ★ **Service level progress** | ★ **Door-to-door collection coverage, source segregation, waste processing percentage, dumpsite remediation, sanitation and toilet coverage, faecal sludge treatment, used water management, worker safety and welfare, IEC** — assessed from ★ **municipal self-reported data with documentary evidence** |
+| ★ **Certification** | ★ **Garbage Free City star rating** and ★ **ODF / ODF+ / ODF++ / Water+ certification** by third-party assessors |
+| ★ **Citizen voice / feedback** | ★ **Direct citizen feedback** through the ★ **Swachhata App**, online forms, telephone and face-to-face surveys, plus ★ **complaint redressal performance** |
+| ★ **Direct observation** | ★ **Independent field assessors physically inspect** residential and commercial areas, markets, public and community toilets, water bodies, railway stations, bus stands, processing facilities, dumpsites and slums |
+
+- ★ **Awards and categories** – ★ **national, state and zonal rankings**, ★ categories by **population size**, ★ **cleanest city, cleanest state, cleanest cantonment, cleanest Ganga town**, ★ **best performing in citizen feedback and innovation**, and a ★ **"Super Swachh League"** of consistently top performers; ★ cities such as **Indore** have become nationally known for sustained top rankings built on ★ **100 % source segregation, decentralised processing and strong citizen engagement**.
+- ★ **Value and limitations** – ★ it has ★ **genuinely driven investment, segregation and dumpsite remediation**, and ★ created public awareness; ★ but it can encourage ★ **"cleaning up for the survey"**, ★ **data inflation**, and ★ attention to visible street sweeping over the harder work of ★ **segregation, processing and worker welfare** — ★ which is why ★ **third-party certification and direct observation** carry heavy weight, and why ★ **honest municipal data entry matters**.
+- ★ **Your role** – ★ accurate record keeping, ★ real segregation rather than a show on survey day, ★ encouraging households to give ★ **genuine feedback on the Swachhata App**, and ★ **registering and following up complaints**.
+
+## 3. IEC for segregation
+- ★ **IEC (Information, Education and Communication)** and ★ **BCC (Behaviour Change Communication)** – ★ **the decisive factor in waste management**, because ★ **segregation happens inside millions of kitchens where no inspector can go**. ★ **Technology without behaviour change always fails.**
+- ★ **Principles of effective waste IEC**:
+  1. ★ **Be specific and practical** — ★ not "keep the city clean" but ★ **"green bin for kitchen waste, blue bin for dry waste, black bag for batteries and bulbs — and keep plastic out of the green bin."**
+  2. ★ **Demonstrate, do not just announce** — ★ show a household how to compost in a bucket, how to wrap sanitary waste, how to rinse a milk pouch.
+  3. ★ **Show the benefit and the outcome** — ★ take residents to see the compost made from their own waste, ★ show the money earned from dry waste, ★ show the reduced flies and smell.
+  4. ★ **Use trusted local voices** — ★ **resident welfare associations, self-help groups, mahila mandals, religious leaders, schoolchildren, ward councillors, ASHA and anganwadi workers, safai karamcharis themselves**.
+  5. ★ **Repeat through many channels** — ★ door-to-door contact (★ the most effective), ★ **collection-vehicle announcements and tunes**, ★ **wall paintings, posters, bin stickers**, ★ **street plays, songs and puppet shows**, ★ radio and local cable, ★ **school programmes and eco-clubs** (★ children are the most effective change agents — "★ **each one teach one**"), ★ **WhatsApp groups and social media**, and ★ **events (cleanliness drives, composting workshops, plastic-free pledges)**.
+  6. ★ **Make it easy** — ★ provide the bins, ★ collect reliably on time, ★ **collect wet and dry separately in front of the household** (★ nothing destroys IEC faster than mixing it in the vehicle), and ★ **provide a route for hazardous waste**.
+  7. ★ **Combine with incentives and enforcement** — ★ recognition for "best segregating colony", ★ ranking of wards, ★ **user fee linkage**, and ★ **spot fines for persistent offenders** — ★ education first, penalty last.
+  8. ★ **Target each audience differently** — ★ households, ★ **bulk generators (hotels, hostels, hospitals, marriage halls)**, ★ shops and vendors, ★ **schools**, ★ **construction sites**, and ★ **sanitation workers** (★ who need training, not just messaging).
+- ★ **Common IEC messages** – ★ **segregate at source into three streams**; ★ **keep wet waste plastic-free**; ★ **rinse and dry recyclables**; ★ **wrap sanitary waste and label it**; ★ **never put sharps or batteries loose in a bin**; ★ **compost at home or in your colony**; ★ **say no to single-use plastic and carry a cloth bag**; ★ **never burn waste**; ★ **do not throw waste in drains or water bodies**; ★ **pay the user fee**; ★ **respect and protect sanitation workers**; ★ **hand e-waste and batteries only to authorised collectors**; ★ **report dumping and burning on the Swachhata App**.
+- ★ **In healthcare settings** – ★ IEC must extend to ★ **patients and attendants** (★ who commonly throw food waste into yellow bins and sanitary waste into red ones) with ★ **pictorial bin labels in the local language**, ★ **posters at every bin**, ★ **instructions at admission**, and ★ **repeated staff training** (Unit 4).
+
+## 4. Waste pickers and inclusion
+- ★ **Who they are** – ★ an estimated ★ **1.5–4 million people in India** make a living from waste: ★ **waste pickers (collecting from streets, bins and dumps)**, ★ **itinerant buyers (*kabadiwalas*)**, ★ **small scrap dealers**, ★ **sorters and workers in recycling units**, and ★ **municipal sanitation workers (safai karamcharis)**. ★ They are overwhelmingly from ★ **the most marginalised castes and communities**, ★ frequently **women and migrants**, and ★ many are **children** (★ child labour in waste is prohibited and must be reported and addressed through education and rehabilitation).
+- ★ **Their contribution** – ★ they **recover the bulk of India's recyclables at virtually no cost to municipalities**, ★ **save local bodies large sums in collection, transport and disposal**, ★ **reduce the quantity going to landfill**, and ★ **supply the recycling industry** — ★ in effect **subsidising the formal system with their labour and health**.
+- ★ **Their hazards and vulnerabilities**:
+  - ★ **Sharps injuries** — ★ **needles and blades from improperly segregated biomedical waste** (★ the reason segregation and mutilation matter so much), with ★ **hepatitis B, hepatitis C, tetanus and HIV risk**.
+  - ★ **Respiratory disease** from dust, bioaerosols and ★ **smoke from burning waste**; ★ **skin infections**, ★ **musculoskeletal injury** from carrying heavy loads, ★ **dog and rodent bites (rabies, leptospirosis)**, ★ **heat stress**, ★ **injury and death at dumpsites** (★ vehicle accidents, slope collapses, fires) and ★ **in sewers and septic tanks (asphyxiation — ★ now prohibited manual entry)**.
+  - ★ **Social vulnerability** — ★ **no identity documents, no contracts, no minimum wage, no insurance, harassment and eviction, exclusion from health care and schooling, stigma and caste discrimination**, and ★ **exploitation by middlemen**.
+- ★ **Inclusion — what the rules and good practice require**:
+  1. ★ **Recognition and registration** — ★ **identity cards and enumeration** of waste pickers by the local body (★ an explicit duty under the SWM Rules 2016).
+  2. ★ **Integration into the formal system** — ★ **employment or contracting in door-to-door collection and material recovery facilities**, ★ **allotment of dry waste collection centres**, and ★ **recognition of their right to the recyclable material**.
+  3. ★ **Organisation** — ★ **cooperatives, self-help groups, unions and producer companies** (★ models such as **SWaCH in Pune** and ★ **Hasiru Dala in Bengaluru** demonstrate successful integration, with waste pickers providing municipal collection services under contract).
+  4. ★ **Occupational safety** — ★ **PPE (gloves, boots, masks), hand-washing, drinking water, rest shelters, first aid, tetanus and hepatitis B vaccination, periodic health check-ups, and post-exposure prophylaxis**.
+  5. ★ **Social protection** — ★ **insurance, pensions, identity and ration documents, housing, maternity benefit, and crèches and schooling for their children** (★ ending child labour in waste).
+  6. ★ **Fair terms** — ★ **minimum wage, timely payment, written contracts, weighing transparency and freedom from harassment**.
+  7. ★ **Mechanisation and dignity for sanitation workers** — ★ **Prohibition of Employment as Manual Scavengers and their Rehabilitation Act, 2013**, ★ **mandatory mechanised cleaning of sewers and septic tanks**, ★ the ★ **NAMASTE scheme** for safety and rehabilitation of sewer and septic tank workers, and ★ **Safaimitra Suraksha** under SBM-U 2.0.
+- ★ **Your responsibility** – ★ **segregate properly and mutilate sharps** so that no waste picker is injured by what you discard; ★ **never ask a worker to handle waste bare-handed, enter a sewer or pick through mixed waste**; ★ **treat sanitation workers with respect and by name**; and ★ **report child labour, unsafe practice and injuries**.
+
+## 5. Inspection and penalties
+- ★ **Who inspects** – ★ **State Pollution Control Boards** (★ biomedical, hazardous, plastic, e-waste and battery rules), ★ **municipal health and sanitary inspectors** (★ municipal waste, littering, segregation, user fees), ★ **district-level monitoring committees**, ★ **CPCB**, ★ **third-party assessors** (★ Swachh Survekshan and star rating), ★ **NABH/NQAS assessors** in hospitals, and ★ **the National Green Tribunal and courts** on complaints.
+- ★ **A typical municipal inspection checks** – ★ **door-to-door collection coverage and timing**, ★ **whether the vehicle carries wet and dry separately**, ★ **household segregation levels (by opening bins)**, ★ **bulk generator compliance and on-site processing**, ★ **absence of street dumping, open bins, drain dumping and open burning**, ★ **public toilet condition**, ★ **processing facility operation and records**, ★ **worker PPE, welfare and immunisation**, ★ **user fee records and grievance redressal**, and ★ **IEC activity**.
+- ★ **A typical healthcare inspection** – as listed in Unit 4.
+- ★ **Penalties and enforcement tools**:
+
+| Tool | Detail |
+|---|---|
+| ★ **Spot fines / user charges** | ★ Municipal by-laws prescribe ★ **spot fines for littering, open defecation, non-segregation, dumping of C&D waste, open burning, spitting and use of banned plastic** — ★ typically ranging from a few hundred to several thousand rupees, higher for bulk generators and commercial premises |
+| ★ **Environmental compensation** | ★ Levied by pollution control boards and the ★ **NGT** on ★ **industries, hospitals and municipalities** — ★ **substantial sums have been imposed on states and cities for failure to manage waste and legacy dumps** |
+| ★ **Show-cause notice, directions and closure** | ★ Under the ★ **Environment (Protection) Act, 1986** and ★ **Water and Air Acts** — ★ including ★ **closure of the facility and disconnection of water and electricity** |
+| ★ **Prosecution** | ★ Imprisonment and/or fine under the Environment (Protection) Act for violation of the rules |
+| ★ **Withdrawal of authorisation / consent** | ★ A hospital, CBWTF or recycler may lose its authorisation |
+| ★ **Non-renewal of building permission or occupancy certificate** | For C&D waste or on-site processing non-compliance |
+| ★ **Public ranking and naming** | ★ Swachh Survekshan rank, star rating, and published non-compliance lists |
+
+- ★ **The right sequence** – ★ **inform and educate → provide the facility (bins, collection, processing) → remind and warn → then penalise**. ★ **Fining households for not segregating when the municipality itself mixes the waste in the truck is both unjust and counterproductive.**
+- ★ **Grievance redressal and citizen reporting** – ★ the ★ **Swachhata App**, municipal helplines, ★ **CPCB and SPCB complaint mechanisms**, ★ **NGT petitions**, and ★ **Right to Information** — ★ citizens can and do photograph and report dumping, burning and open biomedical waste, and ★ **such complaints have repeatedly triggered enforcement**.
+- ★ **Monitoring indicators a local body or hospital should track** – ★ **% households covered by door-to-door collection**, ★ **% waste segregated at source**, ★ **% waste scientifically processed**, ★ **quantity to landfill**, ★ **legacy waste remediated**, ★ **kg of biomedical waste per bed per day (★ with a sudden rise suggesting general waste is being mixed in)**, ★ **% bags correctly segregated on audit**, ★ **number of needlestick injuries**, ★ **worker immunisation and training coverage**, ★ **complaints received and resolved**, and ★ **penalties levied**.
+- ★ **Finally** – ★ **the test of a waste management system is not the machinery but what is actually inside the bins** — ★ which is decided by households, patients, staff and workers, every single day.
+
+## Summary
+- Swachh Bharat Mission, launched in 2014, eliminated urban open defecation in its first phase, and SBM-U 2.0 from 2021 to 2026 targets Garbage Free Cities with 100 % segregation, collection and scientific processing under a star rating, remediation of all legacy dumpsites, ODF+ and ODF++ with full faecal sludge and septage management and no untreated discharge, used-water management, reduction of single-use plastic, control of C&D waste and open burning, capacity building and behaviour change, and Safaimitra Suraksha for the safety and dignity of sanitation workers, alongside SBM-Grameen ODF Plus villages, AMRUT, Smart Cities, NCAP and Jal Jeevan Mission.
+- Swachh Survekshan, conducted annually since 2016 across all urban local bodies, ranks cities using service-level progress from documented municipal data, Garbage Free star rating and ODF certification by third parties, citizen feedback through the Swachhata App and surveys with complaint redressal performance, and direct field observation by independent assessors, awarding national, state and category prizes; it has driven real investment and awareness but risks survey-day cleaning, data inflation and emphasis on visible sweeping over segregation and worker welfare, making honest data and genuine citizen feedback essential.
+- IEC and behaviour change decide whether segregation happens in millions of kitchens, and must be specific and practical rather than slogans, demonstrated rather than announced, linked to visible benefits, carried by trusted local voices including schoolchildren and sanitation workers, repeated across door-to-door contact, vehicle announcements, wall paintings, street theatre, schools and social media, made easy by providing bins and reliably collecting streams separately, combined with recognition, user fees and spot fines only after education, targeted separately at households, bulk generators, vendors, schools, construction sites and workers, and extended inside hospitals to patients and attendants with pictorial labels.
+- India's one and a half to four million waste pickers, itinerant buyers, scrap dealers and sanitation workers — mostly from marginalised communities and often women, migrants and, illegally, children — recover most recyclables at virtually no municipal cost while suffering sharps injuries from poorly segregated biomedical waste, respiratory and skin disease, musculoskeletal injury, animal bites, heat stress and fatal dumpsite and sewer accidents alongside social exclusion; inclusion requires identity cards and enumeration, integration into collection and recovery facilities, cooperatives on the SWaCH and Hasiru Dala model, PPE, vaccination, health checks and post-exposure prophylaxis, social protection and schooling for children, fair contracts and wages, and mechanisation under the 2013 Act, NAMASTE and Safaimitra Suraksha.
+- Inspection is carried out by pollution control boards, municipal health and sanitary inspectors, district monitoring committees, third-party assessors, accreditation bodies and the courts, checking collection coverage, vehicle stream separation, household and bulk generator segregation, absence of dumping and burning, facility operation, worker protection, fees and grievance redressal, enforced through spot fines, environmental compensation, show-cause notices, closure and utility disconnection, prosecution, withdrawal of authorisation, building permission refusal and public ranking — properly applied only after informing, providing facilities and warning, supported by Swachhata App and board complaint mechanisms and tracked through indicators including segregation percentage, waste processed, biomedical waste per bed per day, bag audit results, needlestick injuries and worker training coverage, with the real test being what is actually inside the bins.
+
+## Check your understanding
+1. When was Swachh Bharat Mission launched and what were the goals of its first phase?
+2. List the seven main goals of SBM-U 2.0.
+3. Distinguish ODF, ODF+ and ODF++.
+4. What is Safaimitra Suraksha?
+5. What is Swachh Survekshan and why was it created?
+6. What four components are assessed in Swachh Survekshan?
+7. Give three limitations of a ranking-based survey.
+8. Why is IEC described as the decisive factor in waste management?
+9. Give eight principles of effective waste IEC.
+10. Why does mixing streams in the collection vehicle destroy IEC?
+11. List ten common IEC messages for households.
+12. Why must IEC in hospitals include patients and attendants?
+13. Who makes up India's waste workforce and what is their contribution?
+14. List eight occupational hazards faced by waste pickers.
+15. Which hazard is directly caused by poor biomedical waste segregation?
+16. List seven measures required for the inclusion of waste pickers.
+17. Name two successful waste picker integration models in India.
+18. What does the 2013 Act prohibit and what is NAMASTE?
+19. Who inspects waste management and what does a municipal inspection check?
+20. List seven enforcement tools and penalties.
+21. What is the correct sequence before penalising households?
+22. How can a citizen report dumping or burning?
+23. List eight monitoring indicators for a local body or hospital.
+24. What is the real test of a waste management system?
+
+## Answers
+1. On 2 October 2014; the first phase focused on eliminating open defecation, building household and community toilets and achieving 100 % door-to-door waste collection, with urban India declared open defecation free in 2019.
+2. Garbage Free Cities with 100 % segregation, collection and scientific processing; remediation of all legacy dumpsites; ODF+ and ODF++ status; faecal sludge and septage management with elimination of manual scavenging; used-water management; reduction of single-use plastic, C&D waste management and elimination of open burning; and capacity building, IEC and sanitation worker safety.
+3. ODF means no open defecation with access to toilets; ODF+ adds that all community and public toilets are functional and well maintained; ODF++ further requires safe containment, transport, treatment and disposal of all faecal sludge and septage with no untreated discharge.
+4. The SBM-U 2.0 commitment and challenge to ensure the safety and dignity of sanitation workers through mechanisation, protective equipment and the elimination of hazardous manual entry into sewers and septic tanks.
+5. The annual nationwide cleanliness survey and ranking of cities, begun in 2016, created to foster competition between cities, generate citizen participation and provide a transparent comparable measure that drives improvement.
+6. Service level progress from municipal data with documentary evidence, Garbage Free star rating and ODF certification by third-party assessors, citizen feedback and complaint redressal, and direct field observation by independent assessors.
+7. It can encourage cleaning up only for the survey, inflation of self-reported data, and emphasis on visible street sweeping rather than segregation, processing and worker welfare.
+8. Because segregation takes place inside millions of private kitchens where no inspector can go, so technology and infrastructure fail without household behaviour change.
+9. Be specific and practical, demonstrate rather than announce, show the benefit and outcome, use trusted local voices, repeat through many channels, make it easy by providing bins and reliable separate collection, combine with incentives and graded enforcement, and target each audience differently.
+10. Because households that see their carefully separated waste tipped together stop believing segregation matters and abandon it.
+11. Segregate into three streams, keep wet waste free of plastic, rinse and dry recyclables, wrap and label sanitary waste, never put sharps or batteries loose in a bin, compost at home, refuse single-use plastic and carry a cloth bag, never burn waste, do not throw waste in drains or water bodies, pay the user fee, respect sanitation workers, hand e-waste and batteries only to authorised collectors, and report dumping on the Swachhata App (any ten).
+12. Because patients and attendants commonly put food waste into yellow bins and sanitary waste into red ones, so pictorial local-language labels, posters at every bin and instructions at admission are needed.
+13. Waste pickers, itinerant buyers, small scrap dealers, sorters in recycling units and municipal sanitation workers — mostly from marginalised communities and often women and migrants; they recover most of India's recyclables at virtually no cost to municipalities, saving collection, transport and disposal expenditure and supplying the recycling industry.
+14. Sharps injuries with hepatitis B, hepatitis C, tetanus and HIV risk, respiratory disease from dust, bioaerosols and smoke, skin infections, musculoskeletal injury, dog and rodent bites, heat stress, dumpsite vehicle accidents, slope collapses and fires, and asphyxiation in sewers and septic tanks (any eight).
+15. Sharps injuries from needles and blades discarded in municipal or recyclable waste instead of being sterilised and mutilated.
+16. Recognition and registration with identity cards, integration into door-to-door collection and material recovery facilities, organisation into cooperatives or self-help groups, occupational safety with PPE, vaccination, health checks and post-exposure prophylaxis, social protection including insurance, documents and children's schooling, fair wages and written contracts, and mechanisation with dignity for sanitation workers.
+17. SWaCH in Pune and Hasiru Dala in Bengaluru.
+18. The Prohibition of Employment as Manual Scavengers and their Rehabilitation Act, 2013 prohibits manual scavenging and hazardous manual entry into sewers and septic tanks; NAMASTE is the national scheme for the safety, mechanisation and rehabilitation of sewer and septic tank workers.
+19. State pollution control boards, municipal health and sanitary inspectors, district monitoring committees, CPCB, third-party assessors, accreditation assessors and the courts; a municipal inspection checks collection coverage and timing, separate carriage of wet and dry waste, household and bulk generator segregation, absence of street and drain dumping and open burning, public toilet condition, processing facility operation and records, worker PPE, welfare and immunisation, user fee records and grievance redressal, and IEC activity.
+20. Spot fines, environmental compensation, show-cause notices and directions, closure and utility disconnection, prosecution with imprisonment or fine, withdrawal of authorisation or consent, refusal of building permission or occupancy certificates, and public ranking and naming.
+21. Inform and educate, provide the facility of bins, reliable separate collection and processing, remind and warn, and only then penalise.
+22. Through the Swachhata App, municipal helplines, pollution control board complaint mechanisms, petitions to the National Green Tribunal and the Right to Information, usually with photographs.
+23. Percentage of households covered by door-to-door collection, percentage segregated at source, percentage scientifically processed, quantity going to landfill, legacy waste remediated, kilograms of biomedical waste per bed per day, percentage of bags correctly segregated on audit, number of needlestick injuries, worker immunisation and training coverage, complaints received and resolved, and penalties levied (any eight).
+24. Not the machinery but what is actually inside the bins — decided every day by households, patients, staff and workers.
+
+=== Practical Guide – Solid & Biomedical Waste Management
+## How to use this practical guide
+This guide sets out the practical tasks for this subject step by step. Practise each under supervision until you can do it correctly and safely. Items marked ★ are **critical** — missing them causes injury, infection, illegality or the failure of the whole system. ★ Always follow the ★ **current SWM Rules 2016, BMW Rules 2016 (as amended) and your institution's own SOPs**, since categories, formats and limits are revised.
+
+## Before every waste-handling task ★
+1. ★ **Wear the correct PPE** — ★ **heavy-duty gloves** (★ not thin examination gloves, which tear), ★ **mask**, ★ **apron or overall**, ★ **closed boots or shoes**, ★ and **eye protection** where splashing is possible.
+2. ★ **Never handle waste bare-handed**, ★ **never compress a bag with your hands or knee**, ★ **never put your hand into a bin or bag**, and ★ **never recap a needle**.
+3. ★ Know where the ★ **spill kit, first aid box, hand-wash point and needlestick injury protocol** are.
+4. ★ Check that ★ **bins are correctly lined, labelled and placed at the point of generation**, and ★ **not more than three-quarters full**.
+5. ★ **Wash hands with soap and water** after removing gloves, ★ before eating, and at the end of the task.
+6. ★ **Record** quantities and any incident honestly, as you go.
+
+## Practical 1 – Waste audit of a ward or locality
+**Aim**: measure how much waste is generated, of what composition, and how well it is segregated.
+1. ★ Define the ★ **boundary** (one ward, one hospital floor, one colony, one hostel) and the ★ **period** (★ usually **7 consecutive days**, to cover weekly variation).
+2. ★ Obtain ★ **permission** and inform the staff or residents; ★ **do not change their behaviour by announcing an audit** if you want a true baseline (★ inform them of the purpose afterwards).
+3. ★ Gather equipment — ★ **weighing scale (spring or platform)**, ★ **heavy-duty gloves, masks, apron, boots**, ★ **tarpaulin sheet**, ★ **sorting trays or bags**, ★ **tongs**, ★ recording sheets, ★ **hand sanitiser and soap**, and ★ **a sharps container**.
+4. ★ Each day, collect the waste as generated and ★ **weigh each stream separately** — ★ in a hospital: ★ **yellow, red, white, blue and general**; ★ in a locality: ★ **wet, dry and domestic hazardous**.
+5. ★ For composition, ★ **tip a measured sample onto the tarpaulin and sort by category** (food, paper, plastic by type, glass, metal, cloth, inert, sanitary, hazardous), ★ **weigh each fraction** and ★ **calculate the percentage of the total**.
+6. ★ **Assess segregation quality** — ★ open each colour-coded bag and ★ record ★ **the proportion of items in the wrong stream**, and ★ **photograph examples (without identifying patients)**.
+7. ★ **Calculate** – ★ **total kg/day**, ★ **kg per capita per day** (or ★ **kg per bed per day** in a hospital), ★ **percentage composition**, and ★ **segregation compliance percentage**.
+8. ★ **Interpret** – ★ a ★ **high yellow-bag weight per bed suggests general waste is being mixed in** (★ raising cost and emissions); ★ **needles in red bags or general waste indicate a serious safety failure**.
+9. ★ **Report** with findings, the key problem areas and ★ **specific, feasible recommendations**, and ★ **present them to the staff or residents with the photographs**.
+10. ★ **Dispose of all audited waste correctly**, ★ disinfect the tarpaulin and equipment, and ★ wash hands.
+
+## Practical 2 – Segregation demonstration
+**Aim**: teach correct segregation to staff, patients, attendants or residents.
+1. ★ Prepare a ★ **display of the correct bins with liners and labels** — ★ in a hospital, ★ **yellow, red, white (puncture-proof) and blue**, plus general; ★ in a locality, ★ **green, blue and black**.
+2. ★ Prepare a ★ **set of clean, safe sample items** (★ **never real sharps or infectious waste for a demonstration** — use ★ capped unused needles or models) — ★ a soiled dressing, an IV set, a syringe without a needle, a needle, a medicine vial, a saline bottle, a glove, a food packet, a banana peel, a battery, a tube light, a sanitary pad (wrapped), an expired strip of tablets.
+3. ★ Begin by ★ **asking the audience where each item goes** — ★ let them make the mistakes first; ★ **do not lecture.**
+4. ★ **Demonstrate** the correct bin for each item and ★ **explain the reason in one line** (★ "this glove has blood on it, so it is infectious — yellow; this clean IV tube is recyclable after autoclaving — red").
+5. ★ Demonstrate the ★ **practical techniques** — ★ **needle cutting at the point of use**, ★ **tying a bag with a gooseneck at three-quarters full**, ★ **labelling with ward, date and biohazard symbol**, ★ **wrapping sanitary waste**, ★ **rinsing and drying a milk pouch**, and ★ **keeping plastic out of the wet bin**.
+6. ★ Cover the ★ **most common errors** explicitly — ★ soiled gloves in red, needles in red, general waste in yellow, vials in red, loose sanitary waste, overfilled sharps containers, recapping.
+7. ★ **Ask participants to sort the items themselves** and ★ correct them gently; ★ **repeat until everyone gets it right.**
+8. ★ Leave behind ★ **pictorial bin labels and a poster in the local language** at every bin, and ★ **record the training (date, topic, attendance, trainer)**.
+9. ★ **Follow up** after a week with a ★ **bin audit** and ★ give feedback on what improved.
+
+## Practical 3 – Compost pit preparation
+**Aim**: set up and manage a composting system.
+1. ★ **Choose the method and site** — ★ a pit or trench for a village or institution, ★ bins, drums or khamba pots for a household or ward; ★ **shaded, well-drained, above the water table, away from wells and dwellings, accessible for turning**.
+2. ★ For a **pit**: dig about ★ **1 × 1 × 1 m** (or larger for an institution), ★ **not in a flood-prone spot**; ★ for a **bin or drum**: ★ **drill aeration holes** in the sides and base and ★ **raise it on bricks**.
+3. ★ **Lay a base layer** of ★ **dry browns** (dry leaves, straw, shredded paper, coir) about 10–15 cm thick for drainage and aeration.
+4. ★ **Add waste in thin layers**, ★ **alternating greens (kitchen waste) and browns**, aiming for ★ **a C:N ratio of about 25–30:1** (★ roughly ★ **one part greens to two or three parts browns by volume**).
+5. ★ **Chop or shred** large pieces to 2–5 cm; ★ **exclude plastic, glass, metal, batteries, sanitary waste, and (for home bins) meat, fish, bones, oil and dairy**.
+6. ★ **Sprinkle a handful of soil, cow dung slurry, old compost or bio-culture** on each layer to inoculate it.
+7. ★ **Cover every fresh addition** with browns or soil — ★ this is what prevents ★ **flies, maggots and odour**.
+8. ★ **Maintain moisture at 50–60 %** — ★ "damp as a wrung-out sponge"; ★ sprinkle water if dry, ★ add dry browns if soggy.
+9. ★ **Aerate** — ★ turn every ★ **5–7 days** (or use aeration pipes); ★ **check that the pile heats up to 55–65 °C** in the first 1–2 weeks (★ feel the centre or use a compost thermometer).
+10. ★ **Troubleshoot** — ★ foul smell → too wet/anaerobic, add browns and turn; ★ ammonia smell → too much nitrogen, add carbon; ★ flies → cover with browns, fit the lid; ★ no heating → too small or too dry.
+11. ★ **Harvest after about 6–10 weeks** (★ 45–60 days for vermicompost), when it is ★ **dark, crumbly, earthy-smelling and no longer recognisable**; ★ **sieve** and ★ **cure for 2–4 weeks**.
+12. ★ **For vermicomposting** — ★ **pre-compost the waste for 1–2 weeks first**, ★ keep in ★ **shade at 20–30 °C**, ★ maintain moisture at 60–70 %, ★ use ★ ***Eisenia fetida***, ★ **never add meat, oil, dairy, citrus, onion, salt, spice or chemicals**, and ★ harvest by heaping and letting the worms move away from light.
+13. ★ **Record** the quantity composted and the compost produced, and ★ **show the finished compost to the people whose waste made it** — ★ nothing sustains segregation better.
+
+## Practical 4 – BMW inspection checklist
+**Aim**: audit biomedical waste management in a ward or facility. ★ Score each item **Yes / No / Partial** with a remark.
+1. ★ **Authorisation** — valid SPCB authorisation displayed; ★ current CBWTF agreement; ★ consent to operate.
+2. ★ **Bins** — ★ **yellow, red, white (puncture-proof) and blue** present ★ **at every point of generation** (bedside, treatment room, dressing trolley, laboratory, OT, labour room); ★ **correct non-chlorinated liners**; ★ **lids and foot-operated pedals working**; ★ **pictorial labels in the local language**.
+3. ★ **Segregation quality** — ★ **open the bins**: ★ any ★ **needles in red or general bins**, ★ **soiled gloves in red**, ★ **general waste in yellow**, ★ **vials in red**, ★ **loose sanitary waste**?
+4. ★ **Sharps** — ★ **needle cutter/destroyer available and in use**; ★ **sharps containers puncture-proof, within arm's reach, ≤ ¾ full, not on the floor**; ★ **no recapping observed**.
+5. ★ **Bags** — ★ **≤ ¾ full**, ★ **gooseneck tied**, ★ **labelled with ward, date, quantity and biohazard/cytotoxic symbol**, ★ **barcoded**.
+6. ★ **Pre-treatment** — ★ **laboratory and microbiology waste autoclaved on site**; ★ **autoclave logs complete with time, temperature, pressure, chemical indicator and weekly spore test**.
+7. ★ **Trolleys and transport** — ★ **dedicated, covered, labelled, leak-proof**; ★ **designated route and timing avoiding patient areas**; ★ **washed and disinfected daily**.
+8. ★ **Storage** — ★ **≤ 48 hours**; ★ **secured, covered, impervious, washable, vector-proof room with restricted access and a biohazard sign**; ★ **no waste in corridors or open areas**.
+9. ★ **Liquid waste** — ★ **pre-treated before discharge**; ★ **ETP functioning with monitoring records**.
+10. ★ **Cytotoxic waste** — ★ separate labelled containers; ★ **spill kit**; ★ PPE.
+11. ★ **Staff** — ★ **training records (induction and annual)**; ★ **hepatitis B and tetanus immunisation records**; ★ **PPE in use by handlers**; ★ **annual health check-ups**.
+12. ★ **Accidents** — ★ **needlestick injury register**; ★ **post-exposure prophylaxis protocol displayed and available**; ★ **accidents reported to the authority**.
+13. ★ **Records** — ★ **daily category-wise generation register**; ★ **handover records with barcodes and signatures**; ★ **reconciliation of ward totals with CBWTF receipts**; ★ **Form IV annual report submitted by 30 June**.
+14. ★ **Committee** — ★ **BMW committee constituted (≥ 30 beds) and minutes of meetings at least six-monthly**.
+15. ★ **Prohibited practices** — ★ **no open burning**, ★ **no on-site dumping**, ★ **no reuse of disposables**, ★ **no handover to unauthorised persons**.
+16. ★ **Report** findings with ★ **photographs, a score, the top three risks and time-bound corrective actions assigned to named persons**, and ★ **re-audit after one month**.
+
+## Practical 5 – IEC session on segregation
+**Aim**: plan and deliver a community or staff session on waste segregation.
+1. ★ **Know your audience** — ★ households, ★ **bulk generators**, ★ shopkeepers, ★ **school children**, ★ hospital staff, ★ patients and attendants, or ★ sanitation workers — ★ and set ★ **one to three specific behaviour objectives** (★ not "awareness").
+2. ★ **Choose the time and place** people can actually attend (★ evening for working households, ★ assembly for schools, ★ shift change for staff), and ★ **involve a trusted local person** to convene it.
+3. ★ **Prepare materials** — ★ **actual bins and sample items**, ★ **pictorial charts in the local language**, ★ a ★ **sample of finished compost**, ★ photographs of ★ **the local dump, a blocked drain, a cow eating plastic, a waste picker's injured hand** (★ real and local images work far better than generic posters).
+4. ★ **Open with a question, not a lecture** — ★ "What happens to your waste after the vehicle takes it?"; ★ let people talk.
+5. ★ **Show the problem locally** — ★ the overflowing bin on their street, the drain, the dumpsite, the dengue cases.
+6. ★ **Demonstrate the solution** (Practical 2) and ★ **let them practise sorting**.
+7. ★ **Show the benefit** — ★ the compost, ★ the money from dry waste, ★ fewer flies, mosquitoes and smells, ★ a cleaner street, ★ a safer worker.
+8. ★ **Address the real objections honestly** — ★ "the vehicle mixes it anyway" (★ show them the compartments, or ★ **escalate it if true — do not deny it**), ★ "we have no space", ★ "it smells", ★ "it is the municipality's job".
+9. ★ **Agree a specific commitment** — ★ two bins in every kitchen, ★ a dry day, ★ a colony compost pit, ★ a plastic-free shop — and ★ **write down who will do what by when**.
+10. ★ **Follow up** — ★ **a bin audit after one week**, ★ public recognition of the best lane or ward, ★ a repeat session, and ★ **feedback on what changed**.
+11. ★ **Record** the session (date, audience, numbers, topics, materials, outcomes) and ★ **report it as IEC activity**.
+
+## Self-check list
+- [ ] I can state the composition of Indian municipal solid waste and why composting suits it.
+- [ ] I can list the duties of a waste generator and a bulk generator under the SWM Rules 2016.
+- [ ] I can name the three municipal colour-coded streams and what goes in each.
+- [ ] I can explain why sanitary waste must be wrapped and labelled.
+- [ ] I can set up and troubleshoot a compost pit and a vermicompost bed.
+- [ ] I can explain biomethanation, its operating conditions and its gas safety rules.
+- [ ] I can describe a material recovery facility and the safety its workers need.
+- [ ] I can list the components of a sanitary landfill and the siting criteria.
+- [ ] I can explain why mass-burn incineration often fails in India.
+- [ ] I can describe bio-mining of a legacy dumpsite and its output fractions.
+- [ ] I can state the plastic carry-bag thickness limit and the banned single-use items.
+- [ ] I can explain extended producer responsibility for plastics, e-waste and batteries.
+- [ ] I can name the hazardous substances in e-waste and the dangers of informal recycling.
+- [ ] I can state the duties for C&D waste and the precautions for asbestos.
+- [ ] I can explain the hazardous waste manifest system and storage rules.
+- [ ] I can state the safe disposal rules for lead-acid, lithium and button cell batteries.
+- [ ] **I can name the four BMW colour categories, what goes in each and how each is treated.**
+- [ ] I can demonstrate needle cutting, bag tying, labelling and sharps container use.
+- [ ] I can explain pre-treatment, autoclave validation and why mutilation prevents resale.
+- [ ] I can list the records and the Form IV annual report a facility must maintain.
+- [ ] I can carry out a BMW inspection and a waste audit and report the findings.
+- [ ] I can explain SBM-U 2.0, ODF++ and Swachh Survekshan.
+- [ ] I can deliver an IEC session and audit its effect.
+- [ ] I can explain the hazards faced by waste pickers and the measures required for their inclusion and safety.
+- [ ] I know the needlestick injury protocol and where the spill kit and first aid box are.
+
+## References and further reading
+- Ministry of Environment, Forest and Climate Change, Government of India — ★ **Solid Waste Management Rules, 2016**; ★ **Bio-Medical Waste Management Rules, 2016** (with 2018 and 2019 amendments); ★ **Plastic Waste Management Rules, 2016** (as amended 2021, 2022); ★ **E-Waste (Management) Rules, 2022**; ★ **Battery Waste Management Rules, 2022**; ★ **Construction and Demolition Waste Management Rules, 2016**; ★ **Hazardous and Other Wastes (Management and Transboundary Movement) Rules, 2016**.
+- Central Pollution Control Board (CPCB) — Guidelines for Common Bio-medical Waste Treatment Facilities; Guidelines on Bio-mining and Bio-remediation of Legacy Waste; Annual Reports on Bio-Medical Waste and Plastic Waste; COVID-19 waste handling guidelines.
+- Ministry of Housing and Urban Affairs — ★ **Municipal Solid Waste Management Manual (2016)**; ★ **Swachh Bharat Mission-Urban 2.0 guidelines**; ★ **Swachh Survekshan toolkits**; **Advisory on On-site and Decentralised Composting**; **National Faecal Sludge and Septage Management Policy**.
+- World Health Organization — ★ *Safe Management of Wastes from Health-care Activities* (2nd edition); *Overview of technologies for the treatment of infectious and sharp waste from health care facilities*; WHO/UNICEF WASH FIT.
+- United Nations Environment Programme (UNEP) — *Global Waste Management Outlook*; Basel Convention technical guidelines.
+- Park K. *Park's Textbook of Preventive and Social Medicine*. Banarsidas Bhanot.
+- Prohibition of Employment as Manual Scavengers and their Rehabilitation Act, 2013; NAMASTE scheme guidelines.
+
+**Alignment:** WHO *Safe Management of Wastes from Health-care Activities* and WHO injection and sharps safety standards; UNEP Global Waste Management Outlook and Basel Convention guidance on hazardous waste and transboundary movement; Stockholm Convention principles on dioxin and persistent organic pollutant reduction; Indian statutory framework — SWM, BMW, Plastic, E-Waste, Battery, C&D and Hazardous Waste Rules under the Environment (Protection) Act 1986 — together with Swachh Bharat Mission-Urban 2.0, CPCB guidelines and NABH/NQAS quality requirements.

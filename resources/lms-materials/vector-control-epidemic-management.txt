@@ -1,0 +1,1005 @@
+SUBJECT: Vector Control & Epidemic Management
+
+=== Unit 1 – Vectors & Diseases: Study Notes
+## What you will learn in this unit
+- What vectors are and how they transmit disease
+- Mosquitoes – *Anopheles*, *Aedes* and *Culex*
+- Flies
+- Rodents and fleas
+- Sandflies
+- Ticks and mites
+- The diseases they transmit
+
+> Why this matters to you: vector-borne diseases cause more than **700,000 deaths a year** worldwide and account for about **17 % of all infectious diseases** (WHO). Nearly every one of them is preventable — by removing breeding places, protecting people from bites and acting quickly when cases appear. Knowing which insect breeds where, and bites when, is what makes control possible.
+
+## 1. Vectors and transmission
+- **Vector** – a living organism (usually an **arthropod**) that **transmits an infectious agent** from an infected person or animal to another person.
+- **Key terms**:
+
+| Term | Meaning |
+|---|---|
+| **Reservoir** | Where the organism normally lives and multiplies (human, animal or environment) |
+| **Zoonosis** | A disease transmitted from **animals to humans** (plague, kala-azar in some settings, scrub typhus, Japanese encephalitis) |
+| **Extrinsic incubation period** | Time taken for the pathogen to develop **inside the vector** until it can be transmitted (e.g. **10–14 days** for malaria in *Anopheles*, **8–12 days** for dengue in *Aedes*) |
+| **Vector competence** | The ability of a given vector species to become infected and transmit |
+| **Vectorial capacity** | How much transmission a vector population can sustain — depends on **density**, **biting rate**, **host preference**, **longevity** and the extrinsic incubation period |
+| **Anthropophilic / zoophilic** | Prefers to bite **humans** / **animals** |
+| **Endophilic / exophilic** | Rests **indoors** / **outdoors** |
+| **Endophagic / exophagic** | Bites **indoors** / **outdoors** |
+
+- **Types of transmission**:
+  - **Biological transmission** – ★ the pathogen **multiplies or develops** inside the vector:
+    - **Propagative** – multiplies only (plague bacilli in fleas, arboviruses in mosquitoes).
+    - **Cyclo-propagative** – multiplies **and** changes form (malaria parasites in *Anopheles*).
+    - **Cyclo-developmental** – develops but does not multiply (**filarial worms** in *Culex*).
+  - **Mechanical transmission** – ★ the vector simply **carries** organisms on its body or in its gut without development: **houseflies** carrying cholera, typhoid, dysentery and trachoma on their legs and vomit drops.
+  - **Transovarial transmission** – ★ the pathogen passes from an infected female **to her eggs**, so the next generation is already infective — important in **dengue**, chikungunya and scrub typhus.
+- **Why vector control works** – it breaks the chain of transmission **without needing a vaccine or cure**, protects whole communities at once, and often controls **several diseases together** (an *Aedes* programme reduces dengue, chikungunya and Zika simultaneously).
+- ★ **WHO Global Vector Control Response 2017–2030** – a strategic framework with four pillars: **strengthening inter- and intra-sectoral action**, **engaging and mobilising communities**, **enhancing vector surveillance and monitoring and evaluation**, and **scaling up and integrating tools and approaches**, supported by two foundations — **increased technical capacity** and **improved infrastructure**, with **basic and applied research** underpinning them. Its goal is **integrated vector management (IVM)**: evidence-based, locally adapted, multi-method control rather than reflex spraying.
+
+## 2. Mosquitoes
+- **Life cycle** – ★ **egg → larva (4 instars) → pupa → adult**, a **complete metamorphosis**; the first three stages are **aquatic** and take about **7–10 days** in warm weather (as little as 5 days in hot conditions). Only the **female** bites, needing a **blood meal** for egg development; males feed on plant juices.
+- ★ **Key control insight** – the **aquatic stages cannot move away**, so **removing or treating water** is the most effective and cheapest control.
+
+| Feature | ***Anopheles*** | ***Aedes*** (chiefly *Ae. aegypti*, *Ae. albopictus*) | ***Culex*** (chiefly *Cx. quinquefasciatus*) |
+|---|---|---|---|
+| **Diseases** | **Malaria** (also lymphatic filariasis in some areas) | **Dengue**, **chikungunya**, **Zika**, **yellow fever** | **Lymphatic filariasis (bancroftian)**, **Japanese encephalitis** (*Cx. tritaeniorhynchus*), West Nile |
+| **Breeding place** | ★ **Clean, fresh, slow-moving water** – rice fields, irrigation channels, river edges, seepage, wells, pools, borrow pits, slow streams | ★ **Clean stored water in artificial containers** – drums, tanks, pots, tyres, coolers, flower vases, tins, coconut shells, refrigerator trays, construction sites, roof gutters, plastic waste | ★ **Dirty, organically polluted water** – drains, soakage pits, cesspools, septic tanks, blocked gutters, stagnant sullage |
+| **Eggs** | Laid **singly**, with **lateral floats** | Laid **singly on the damp wall just above the waterline**; ★ eggs survive **drying for many months** and hatch when flooded | Laid in **rafts of 100–300** that float on the water |
+| **Larva at rest** | ★ Lies **parallel and flush with the water surface** (no siphon) | Hangs at an angle with a **short, stout siphon**; ★ **active "wriggler", moves in a characteristic S-shape** | Hangs **head down at an angle** with a **long, slender siphon** |
+| **Adult resting posture** | ★ Body at an **angle (about 45°)** to the surface, head down | Body **parallel** to the surface | Body **parallel** to the surface |
+| **Appearance** | Spotted wings; **palps as long as the proboscis** | ★ **Black with white markings** — "tiger mosquito"; *Ae. aegypti* has a **white lyre-shaped pattern** on the thorax | Brownish, uniform, no striking markings |
+| **Biting time** | ★ **Night** (dusk to dawn), peaks after midnight | ★ **Daytime**, especially **early morning and late afternoon**; bites indoors and outdoors; ★ a **"sip feeder"** biting several people, which is why one infected mosquito causes clusters | ★ **Night**, strongly indoors, attacks sleeping people |
+| **Flight range** | 1–3 km (some species more) | ★ **Short — about 100–400 m**, so breeding is nearly always **in or near the house** | 1–11 km, often long |
+| **Key control** | **Source reduction** of water bodies, **larvivorous fish**, larviciding, ★ **indoor residual spraying** and **LLINs** (because it bites and rests indoors at night) | ★ **Container management — the single most important measure**: weekly emptying and scrubbing, covering tanks, "dry day", removing waste containers; ★ **nets are less useful** because it bites by day | **Environmental sanitation**, drain clearance, **expanded polystyrene beads** in soakage pits, larviciding, nets |
+
+- **Other mosquito-borne diseases in India** – **Japanese encephalitis** (transmitted by *Culex* species breeding in **rice fields**, with **pigs as amplifying hosts** and **ardeid birds** as reservoirs; prevented by **vaccination** and pig management), and **malaria vectors** including *An. culicifacies* (rural), *An. stephensi* (★ **urban malaria**, breeding in **overhead tanks and wells**), *An. fluviatilis*, *An. minimus*, *An. dirus* and *An. sundaicus*.
+
+## 3. Flies
+- ★ **Houseflies (*Musca domestica*)** are **mechanical** vectors — they do not inject anything, but carry pathogens on **hairy legs and body**, in **vomit drops** and in **faeces**, moving directly from faeces and refuse to food.
+- **Diseases carried** – ★ **diarrhoea and dysentery**, **typhoid and paratyphoid**, **cholera**, **amoebiasis and giardiasis**, **helminth eggs**, **poliomyelitis** (historically), ★ **trachoma** and **conjunctivitis** (eye-seeking flies), **anthrax**, **yaws**.
+- **Life cycle** – egg → larva (maggot) → pupa → adult; ★ breeds in **moist organic matter** — human and animal faeces, manure heaps, garbage, decaying vegetables, slaughterhouse waste, fish and market waste; **complete cycle in 7–10 days** in hot weather. A female lays **100–150 eggs** at a time, and flies may live 2–3 weeks.
+- **Habits** – ★ **daytime** activity, resting at night; continual **defecation and regurgitation** while feeding; attracted to **sweet, moist and decaying** material; flight range usually a few hundred metres to 1–2 km.
+- **Other flies of medical importance** – **blowflies and flesh flies** (myiasis — maggots in wounds), **tsetse fly** (African trypanosomiasis — not in India), **blackflies** (onchocerciasis — not in India), ★ **sandflies** (section 5), **eye flies** (*Siphunculina*, conjunctivitis).
+- ★ **Fly control is fundamentally sanitation**:
+  - **Sanitation and source reduction** – ★ **safe excreta disposal** (the single most important measure), covered dustbins with lids, daily removal of refuse, composting with proper covering, drainage of wet waste, cleaning of cattle sheds and manure management, market and slaughterhouse hygiene.
+  - **Protection** – food covering, screening of kitchens, hospitals and food premises, fly-proof latrines, hand washing, safe water, covering infants' faces while sleeping.
+  - **Direct control** – fly traps, sticky tapes, baits, ★ **insecticide space spray only for outbreaks** (with rapid resistance), residual spraying of resting surfaces.
+  - **Fly index** – flies caught per trap per day, used to monitor control.
+  - ★ Flies breed **where sanitation fails** — chemical control without sanitation always fails.
+
+## 4. Rodents and fleas
+- **Rodents of medical importance** – ★ ***Rattus rattus*** (house rat/black rat — ★ the commonest in Indian houses), ***Rattus norvegicus*** (brown or sewer rat), ***Bandicota bengalensis*** (bandicoot), ***Tatera indica*** (Indian gerbil — a field reservoir of plague), and the **house mouse**.
+- **Diseases spread by rodents and their ectoparasites**:
+
+| Disease | Organism | Route |
+|---|---|---|
+| ★ **Plague** | *Yersinia pestis* | **Bite of the infected rat flea (*Xenopsylla cheopis*)**; also handling infected animals and ★ **person-to-person droplet spread in pneumonic plague** |
+| **Murine (endemic) typhus** | *Rickettsia typhi* | ★ **Flea faeces** rubbed into the bite wound or mucosa |
+| ★ **Leptospirosis** | *Leptospira* | ★ **Rodent urine** contaminating water, soil and food — entering through **skin cuts and mucous membranes**, especially in **floods** and paddy fields |
+| **Scrub typhus** | *Orientia tsutsugamushi* | **Chigger mite** bite (rodents are the reservoir) |
+| **Salmonellosis, food poisoning** | *Salmonella* | Rodent faeces and urine contaminating food |
+| **Rat-bite fever** | *Streptobacillus*, *Spirillum* | Rodent bite |
+| **Hantavirus, LCM, Lassa** | Viruses | Inhalation of aerosolised rodent excreta |
+
+- ★ **Plague transmission cycle** – *Y. pestis* multiplies in the flea's gut and **blocks the proventriculus**; the "**blocked flea**" cannot feed, becomes ravenous, bites repeatedly and **regurgitates** bacilli into the wound. ★ When infected rats die (**rat fall**), their fleas leave the cooling bodies and seek **human hosts** — so **a sudden death of many rats is a warning of impending human plague**. ★ For this reason, ★ **insecticidal dusting against fleas must be done BEFORE rodent destruction** — killing rats first drives hungry infected fleas onto people.
+- **Forms of plague** – **bubonic** (painful swollen lymph node, or **bubo**, after a flea bite), **septicaemic**, and ★ **pneumonic** (spread person to person by droplets, rapidly fatal, requiring **respiratory isolation**).
+- ★ **Rodent control (integrated)**:
+  1. ★ **Environmental sanitation — the foundation**: **deny food** (store grain in rodent-proof bins, cover food and waste, clear spillage), **deny shelter** (clear rubbish and vegetation, remove rubble, stack firewood off the ground), **deny entry** (**rodent-proofing** — seal holes with cement and metal, cover drain openings and ventilators with mesh, fit door kick-plates, use **rat guards** on ship ropes and pipes).
+  2. **Trapping** – live and snap traps, correctly baited and placed along runways against walls; ★ handle trapped rodents with gloves and never with bare hands.
+  3. **Rodenticides** – ★ **anticoagulants** (warfarin, bromadiolone, brodifacoum) causing death over days (★ antidote **vitamin K₁**), and acute poisons (zinc phosphide — ★ highly toxic, with "bait shyness" if sub-lethal). ★ Place in **covered bait stations** out of reach of children, pets and livestock; keep a record; ★ fumigation of burrows (aluminium phosphide) only by trained, authorised personnel.
+  4. ★ **Flea control first in plague situations** — dust burrows and runways with insecticide **before** rodenticide.
+  5. **Safety** – ★ never handle dead rodents bare-handed (plague, leptospirosis, hantavirus); use gloves, spray the carcass with disinfectant or insecticide, double-bag and bury or burn; wash hands.
+- ★ **Leptospirosis prevention** (very important in India during floods and in paddy cultivation) – rodent control, ★ **avoid wading in contaminated water**, wear **boots and gloves**, cover cuts with waterproof dressings, wash after exposure, treat water, and **doxycycline prophylaxis** for high-risk groups during outbreaks as per programme guidance.
+
+## 5. Sandflies
+- ★ **Sandfly (*Phlebotomus argentipes*)** transmits ***Leishmania donovani***, causing ★ **visceral leishmaniasis (kala-azar)** in India, and ***P. papatasi*** transmits sandfly fever; cutaneous leishmaniasis occurs in parts of Rajasthan and Kerala.
+- **Features** – ★ **very small (1.5–3 mm, about one-third the size of a mosquito)**, **hairy**, **yellowish-brown**, with ★ **wings held erect in a V-shape at rest**; a ★ **short hopping flight** with a limited range of about **50 metres**, and ★ **noiseless** flight — so people are bitten without knowing.
+- **Habits** – ★ bites at **night** (dusk to dawn, peaking in the early part of the night), rests by day in **dark, damp, humid places** — ★ **cracks and crevices in mud walls**, cattle sheds, tree holes, termite mounds, rodent burrows, under stones and in rubbish heaps; ★ **breeds in moist soil rich in organic matter** (not in water) — in cracks of mud floors and walls, cattle shed floors, and around tree roots.
+- **Kala-azar** – fever with chills, ★ **massive splenomegaly** and hepatomegaly, **progressive weight loss**, **anaemia**, darkening of the skin ("kala-azar" = **black fever**), pancytopenia; untreated it is usually **fatal**. ★ **Post-kala-azar dermal leishmaniasis (PKDL)** — nodular or macular skin lesions appearing months to years after treatment — is ★ **a human reservoir** that sustains transmission, so PKDL cases **must be detected and treated** for elimination.
+- ★ **Control**:
+  - ★ **Indoor residual spraying (IRS)** — the mainstay, because the sandfly rests indoors on walls; spray **up to 6 feet (1.8 m)** on **all walls of dwellings and cattle sheds**, in **two rounds per year**; ★ ensure complete and timely coverage — partial spraying is the commonest cause of failure.
+  - ★ **Plastering and repairing cracks** in mud walls and floors with mud or cement — removes resting and breeding sites.
+  - Removal of **rubbish and organic debris**, keeping **cattle sheds away from houses** and clean, and improving drainage and ventilation.
+  - ★ **Long-lasting insecticidal nets** (the sandfly is small — nets need a fine mesh), **sleeping on raised cots rather than the floor** (the sandfly's hopping flight is low), repellents, screening.
+  - ★ **Early diagnosis and complete treatment** of kala-azar and ★ **PKDL**, and active case search.
+
+> In India: kala-azar has been targeted for **elimination as a public health problem**, defined as **fewer than 1 case per 10,000 population per block per year**, under the **National Centre for Vector Borne Diseases Control (NCVBDC)** — with the vast majority of cases historically in **Bihar, Jharkhand, West Bengal and Uttar Pradesh**. Treatment is **free**, with **single-dose liposomal amphotericin B** as first-line therapy, along with **wage compensation** for patients, and control relies on **IRS twice yearly**, active case detection and PKDL treatment.
+
+## 6. Ticks and mites
+- **Ticks** – blood-sucking arachnids (8 legs as adults, not insects):
+  - ★ **Hard ticks (Ixodidae)** — visible scutum, attach and feed for days; transmit ★ **Kyasanur Forest Disease (KFD, "monkey fever")** in Karnataka and neighbouring states (*Haemaphysalis spinigera*; monkeys and small mammals are hosts; ★ a **vaccine** exists and forest workers are at risk), ★ **Crimean–Congo haemorrhagic fever (CCHF)** (*Hyalomma* ticks; also transmitted by **contact with blood of infected livestock and nosocomially to health workers** — ★ a serious occupational hazard), **Indian tick typhus** (*Rickettsia conorii*), tick paralysis, babesiosis, Lyme disease (temperate regions).
+  - **Soft ticks (Argasidae)** — feed briefly at night; transmit **relapsing fever** (*Borrelia*) and Q fever.
+  - ★ **Correct tick removal** – grasp with fine forceps **as close to the skin as possible** and ★ **pull straight out with steady pressure**; ★ **do not twist, crush, burn, or apply kerosene, oil or petroleum jelly** (these make the tick regurgitate and increase infection risk); clean the site with antiseptic, wash hands, and ★ watch for fever or a rash for 2–3 weeks.
+- **Mites**:
+  - ★ **Trombiculid mites (chiggers)** – the **larval stage** bites and transmits ★ **scrub typhus** (*Orientia tsutsugamushi*), a **very common and under-diagnosed cause of acute febrile illness in India**, especially in the **monsoon and post-monsoon** months, in people exposed to **scrub vegetation, bushes and agricultural fields**. ★ The classic sign is an ★ **eschar** — a painless black scab resembling a cigarette burn, often in the axilla, groin, under the breast or at the waistline — with fever, headache, myalgia, lymphadenopathy and sometimes rash; ★ it responds dramatically to **doxycycline**, and delay causes deaths from pneumonitis, ARDS, myocarditis and meningoencephalitis. ★ Mites live in "**mite islands**" of scrub, and transmit transovarially.
+  - **Itch mite (*Sarcoptes scabiei*)** – **scabies**, transmitted by **direct skin contact**; intense nocturnal itch, burrows in finger webs, wrists, waist and genitals; ★ **treat all household contacts simultaneously** and wash and sun-dry bedding and clothes.
+  - **House dust mites** – allergy and asthma, not a vector.
+- ★ **Prevention of tick and mite bites** – ★ **avoid sitting or lying on grass and scrub**, wear **long sleeves, long trousers tucked into socks** and closed shoes, apply ★ **DEET or picaridin repellent** on skin and **permethrin** on clothing, ★ **inspect the whole body daily** (especially skin folds, scalp and waistline) after field exposure, bathe and change clothes after fieldwork, clear vegetation and rodent harbourage around houses, treat livestock for ticks, and ★ use gloves when handling animals or their blood (CCHF).
+
+## Summary
+- Vectors transmit pathogens biologically (propagative, cyclo-propagative or cyclo-developmental, with an extrinsic incubation period), mechanically as houseflies do, or transovarially to the next generation; vectorial capacity depends on density, biting rate, host preference and longevity, and control breaks transmission without vaccines or cures, guided by the WHO Global Vector Control Response 2017–2030 and integrated vector management.
+- Mosquitoes pass through egg, larva, pupa and adult with aquatic immature stages that cannot escape treatment: *Anopheles* breeds in clean fresh water, rests at 45°, bites at night and transmits malaria; *Aedes* breeds in clean stored water in household containers, is black with white markings, bites by day, flies only 100–400 m, lays drought-resistant eggs and transmits dengue, chikungunya and Zika; *Culex* breeds in polluted water, bites at night indoors and transmits filariasis and Japanese encephalitis.
+- Houseflies are mechanical vectors carrying diarrhoeal disease, typhoid, cholera, helminth eggs and trachoma on their legs and in vomit and faeces, breeding in moist organic matter within 7–10 days, so control depends fundamentally on safe excreta disposal, refuse management, food protection and screening rather than insecticides.
+- Rodents and their fleas transmit plague, murine typhus, leptospirosis, scrub typhus, salmonellosis and hantaviruses; blocked fleas regurgitate plague bacilli and leave dying rats to bite humans, so rat fall warns of human plague and insecticidal flea dusting must precede rodenticide, while control rests on denying food, shelter and entry, trapping, anticoagulant baits in covered stations and never handling rodents bare-handed, with leptospirosis prevented by avoiding contaminated water, boots, covered wounds and doxycycline prophylaxis in outbreaks.
+- Sandflies — tiny, hairy, V-winged, noiseless and short-hopping — rest in cracks of mud walls and cattle sheds, breed in moist organic soil and transmit kala-azar, which causes fever, massive splenomegaly, wasting and anaemia and is fatal untreated, with PKDL acting as a human reservoir; control relies on indoor residual spraying twice yearly up to six feet, plastering cracks, refuse removal, nets and raised cots, and free treatment with single-dose liposomal amphotericin B under India's elimination programme targeting under one case per 10,000 per block.
+- Ticks transmit Kyasanur Forest Disease, Crimean–Congo haemorrhagic fever (also an occupational and nosocomial risk), tick typhus and relapsing fever and must be removed by pulling straight out with forceps without twisting or applying oils, while chigger mites transmit scrub typhus — a common under-diagnosed Indian febrile illness marked by a painless eschar and responding dramatically to doxycycline — and the itch mite causes scabies needing simultaneous treatment of all contacts; prevention uses protective clothing, DEET and permethrin, daily body inspection, vegetation clearance and gloves when handling livestock.
+
+## Check your understanding
+1. Define vector, reservoir and extrinsic incubation period.
+2. Distinguish biological from mechanical transmission with an example of each.
+3. What is transovarial transmission and which disease is it important for?
+4. Name the four pillars of the WHO Global Vector Control Response.
+5. Compare the breeding sites of *Anopheles*, *Aedes* and *Culex*.
+6. How do the larvae of the three genera differ at rest?
+7. Why do *Aedes* eggs make control difficult?
+8. Why are bed nets of limited value against *Aedes*?
+9. Why is the short flight range of *Aedes* important for control?
+10. List six diseases carried mechanically by houseflies.
+11. What is the single most important measure for fly control?
+12. Explain the "blocked flea" and why rat fall warns of plague.
+13. Why must flea control precede rodent destruction?
+14. List the three principles of environmental rodent control.
+15. How is leptospirosis acquired and prevented?
+16. Describe the appearance, resting and breeding habits of the sandfly.
+17. What is PKDL and why does it matter for elimination?
+18. How is indoor residual spraying carried out for kala-azar?
+19. How should a tick be removed, and what must never be done?
+20. Describe the classic presentation of scrub typhus and its treatment.
+
+## Answers
+1. A vector is a living organism, usually an arthropod, that transmits an infectious agent between hosts; a reservoir is where the organism normally lives and multiplies; the extrinsic incubation period is the time the pathogen takes to develop inside the vector before it can be transmitted.
+2. Biological — the pathogen multiplies or develops inside the vector, as malaria parasites do in *Anopheles*; mechanical — the vector merely carries organisms on its body, as houseflies carry cholera and typhoid.
+3. Passage of the pathogen from an infected female to her eggs so the next generation is already infective; it is important in dengue (and chikungunya and scrub typhus).
+4. Strengthening inter- and intra-sectoral action, engaging and mobilising communities, enhancing vector surveillance and monitoring and evaluation, and scaling up and integrating tools and approaches.
+5. *Anopheles* in clean, fresh, slow-moving natural water; *Aedes* in clean stored water in artificial household containers; *Culex* in dirty, organically polluted water such as drains and cesspools.
+6. *Anopheles* larvae lie parallel and flush with the surface without a siphon; *Aedes* larvae hang at an angle with a short stout siphon and wriggle actively; *Culex* larvae hang head down with a long slender siphon.
+7. The eggs are laid just above the waterline and survive drying for many months, hatching whenever the container is refilled.
+8. Because *Aedes* bites during the day, when people are not under nets.
+9. It flies only about 100–400 m, so the breeding site is almost always in or immediately around the house, making household container management effective.
+10. Diarrhoea and dysentery, typhoid and paratyphoid, cholera, amoebiasis and giardiasis, helminth eggs, trachoma and conjunctivitis, anthrax (any six).
+11. Safe disposal of human excreta, together with proper refuse management — sanitation, not insecticide.
+12. Plague bacilli multiply and block the flea's proventriculus so it cannot feed, becomes ravenous, bites repeatedly and regurgitates bacilli into the wound; when infected rats die in large numbers their fleas leave the cooling bodies and seek humans, so rat fall precedes human cases.
+13. Killing the rats first drives hungry infected fleas off the carcasses onto people, increasing human plague.
+14. Deny food, deny shelter and deny entry (rodent-proofing).
+15. From rodent urine contaminating water, soil and food, entering through skin cuts and mucous membranes, especially in floods and paddy fields; prevented by rodent control, avoiding wading in contaminated water, wearing boots and gloves, covering cuts, washing after exposure and doxycycline prophylaxis for high-risk groups in outbreaks.
+16. It is very small (1.5–3 mm), hairy and yellowish-brown with wings held erect in a V at rest, flies noiselessly in short hops of about 50 m, bites at night, rests by day in cracks of mud walls and cattle sheds and breeds in moist organic soil rather than water.
+17. Post-kala-azar dermal leishmaniasis — nodular or macular skin lesions appearing months to years after treatment that act as a human reservoir sustaining transmission, so cases must be found and treated for elimination.
+18. Spraying all walls of dwellings and cattle sheds up to six feet (1.8 m) in two rounds a year with complete and timely coverage, since partial spraying is the commonest cause of failure.
+19. Grasp it with fine forceps as close to the skin as possible and pull straight out with steady pressure, then clean the site and watch for fever or rash for two to three weeks; never twist, crush or burn it or apply kerosene, oil or petroleum jelly.
+20. Fever, headache, myalgia and lymphadenopathy with a painless black eschar resembling a cigarette burn in a skin fold, after exposure to scrub vegetation, typically in the monsoon and post-monsoon period; it responds dramatically to doxycycline.
+
+=== Unit 2 – Vector Surveillance: Study Notes
+## What you will learn in this unit
+- Larval surveys – house, container and Breteau indices
+- Adult mosquito surveys
+- Rodent surveys
+- Mapping breeding sites
+- Entomological record keeping
+
+> Why this matters to you: you cannot control what you do not measure. Surveillance tells you where the vectors are, whether numbers are rising before an outbreak starts, and whether your spraying and source reduction actually worked. The indices in this unit are the standard language of vector control worldwide.
+
+## 1. Larval surveys – the *Aedes* indices
+- ★ **Purpose** – to measure the abundance of *Aedes* immatures in a community, identify the **key container types**, trigger action and evaluate control.
+- **Method** – a house-to-house survey of a defined area (**usually at least 100 houses**, selected randomly or by cluster):
+  1. Obtain **consent** and explain the purpose.
+  2. Systematically inspect **every water-holding container** inside and outside the house — overhead and underground tanks, drums, pots, buckets, ★ **desert/air coolers**, flower vases and plant trays, refrigerator drip trays, pet bowls, ★ **discarded tyres**, tins, bottles, coconut shells, plastic waste, roof gutters, bird baths, grinding stones, construction tanks, wells, tree holes, bamboo stumps and leaf axils.
+  3. Use a **torch, dipper, pipette or ladle**; look for larvae and pupae; collect a sample in a labelled vial for identification.
+  4. Record for each house: the **number of containers with water** and the **number positive for *Aedes* immatures**, with the container type.
+- ★ **The three classical indices**:
+
+| Index | Formula | Meaning |
+|---|---|---|
+| ★ **House Index (HI)** | **(Number of houses positive ÷ Number of houses inspected) × 100** | % of houses with at least one positive container |
+| ★ **Container Index (CI)** | **(Number of positive containers ÷ Number of water-holding containers inspected) × 100** | % of water-holding containers that are positive |
+| ★ **Breteau Index (BI)** | **(Number of positive containers ÷ Number of houses inspected) × 100** | ★ **Positive containers per 100 houses** — the most informative single index, because it combines houses and containers |
+
+- ★ **Worked example** – 100 houses inspected; 20 houses positive; 250 containers with water examined; 30 containers positive.
+  - **HI** = (20 ÷ 100) × 100 = **20**
+  - **CI** = (30 ÷ 250) × 100 = **12**
+  - **BI** = (30 ÷ 100) × 100 = **30**
+- **Interpretation** – ★ there is no single universal threshold, but programmes commonly treat ★ **HI > 1 % or BI > 5** as indicating **risk of dengue transmission**, and a **BI > 50** as high risk, with urgent action required; ★ **the most important output is not the number but the identification of the key container type** that produces most mosquitoes, because that is what the programme must target.
+- **Additional measures** – the ★ **Pupal index** (pupae per house or per person — pupae predict adult numbers better than larvae, because nearly all pupae become adults), **ovitraps** (small dark containers with a paddle or paper for eggs — sensitive for detecting low-level infestation and monitoring), and the **container productivity survey** (which container types produce the most pupae).
+- ★ **Interpretation caution** – a single survey is a **snapshot**; surveys must be **repeated at the same points, by the same method, especially before, during and after the monsoon**, so that trends can be compared.
+
+## 2. Adult mosquito surveys
+- **Purpose** – to measure adult density, species composition, resting and biting behaviour, infectivity, longevity and ★ **insecticide susceptibility** — all needed to choose the right intervention.
+- **Methods**:
+
+| Method | How it is done | Output |
+|---|---|---|
+| ★ **Hand/suction collection (resting catch)** | Two collectors with a **torch, mouth or battery aspirator and test tubes** search **fixed rooms and cattle sheds** for a fixed time (usually **15 minutes per room**, in the **early morning**), collecting resting mosquitoes from walls, roofs, under furniture and hanging clothes | ★ **Per Man Hour Density (PMHD)** = total mosquitoes collected ÷ (collectors × hours spent). ★ A **PMHD of 10 or more** for *Anopheles* is conventionally considered to indicate a risk of transmission in Indian programmes |
+| **Pyrethrum space spray (knock-down) collection** | White sheets spread over the floor and furniture, room closed, space-sprayed with pyrethrum, mosquitoes collected after 10–15 minutes | Total indoor resting density per room; good for species composition |
+| **Landing/biting collection** | Collectors expose a limb and collect mosquitoes as they land, for fixed periods indoors and outdoors | **Man-biting rate**, biting-time pattern, endophagy/exophagy — ★ now restricted on ethical grounds and requires prophylaxis and consent |
+| **Light traps (CDC)** | Battery-operated light and fan trap, often with CO₂ bait, hung near a sleeping person | Nightly catch; useful for *Culex* and *Anopheles* |
+| ★ **Ovitraps and BG-Sentinel traps** | Egg-laying traps and adult traps baited with human odour lures | **Aedes** surveillance, including early warning |
+| **Outdoor resting collections** | Pit shelters, artificial resting boxes, vegetation sweeps | Exophilic species |
+
+- **What is done with the catch** – identify to **species** under a stereo microscope using keys; determine **physiological age** (parous/nulliparous by ovary dissection — to estimate longevity, which is critical for transmission); dissect for **sporozoites** (malaria) or test by **ELISA/PCR** for infection; and ★ **test for insecticide resistance** using **WHO susceptibility tube tests** or **CDC bottle bioassays**, reporting **percentage mortality at 24 hours** (★ **mortality 98–100 % = susceptible; 90–97 % = possible resistance requiring confirmation; below 90 % = resistance confirmed**).
+- ★ **Why resistance monitoring matters** – continued use of an insecticide to which the local vector is resistant **wastes money and leaves the community unprotected**; programmes must rotate insecticides and choose products based on **local resistance data**.
+
+## 3. Rodent surveys
+- **Purpose** – to estimate rodent abundance, species, flea burden and infection, before and after control and during plague surveillance.
+- **Methods and indices**:
+
+| Method | How | Index |
+|---|---|---|
+| **Trap–night method** | A known number of traps set for a known number of nights, baited and placed along runways | ★ **Trap success (%) = (Number of rodents trapped ÷ Number of trap-nights) × 100** |
+| **Burrow count** | Count active burrows in a defined area (plug burrows and count those reopened the next day) | Active burrows per hectare/house |
+| **Signs survey** | Droppings, gnaw marks, smears and rub marks, runways, footprints in tracking dust (talc or flour patches), damaged food | Qualitative or scored infestation level |
+| ★ **Flea index** | ★ **Total number of fleas ÷ Number of rodents examined** | ★ A ***Xenopsylla cheopis* flea index above 1** is traditionally taken as indicating **plague epidemic risk** |
+| **Rat fall observation** | Reports of dead rats found by the community | ★ An **early warning of plague** — triggers investigation |
+
+- **Procedure for examining trapped rodents (plague surveillance)** – ★ done only by **trained personnel with PPE**: anaesthetise or kill the rodent in a closed container, ★ **comb over a white tray to collect fleas** before they escape, count and identify fleas, identify the rodent species, record weight, sex and breeding state, and send specimens (spleen, liver, blood) to the designated laboratory. ★ Never handle rodents or fleas without gloves; dust the trap site with insecticide.
+- ★ **Reporting** – any **unusual rat fall**, sudden rise in flea index, or human case of fever with a painful bubo must be ★ **reported immediately** to the medical officer and the plague surveillance unit (in India, the **National Centre for Disease Control** maintains plague surveillance, with units in endemic zones).
+
+## 4. Mapping breeding sites
+- ★ **Purpose** – vector control is a **geographical** task; mapping shows where breeding is concentrated, allocates teams and resources, prevents areas from being missed and allows progress to be tracked.
+- **How to make a simple spot map**:
+  1. Draw or obtain a **sketch map** of the village, ward or institution — roads, houses (numbered), water bodies, drains, public taps, construction sites, schools, markets, cattle sheds and waste dumps.
+  2. **Number and plot every breeding site** found during the survey, with a **code** for the type (pond, drain, tank, tyre dump, cooler, well, paddy field, soakage pit).
+  3. Mark **positive sites** in one colour and **treated sites** in another, with the **date of treatment**.
+  4. Plot ★ **human cases** on the same map (by residence and, where known, place of likely exposure) — ★ **clustering of cases around a breeding site is powerful evidence for action**.
+  5. Keep the map **updated** after each round and use it in community meetings.
+- **Additional mapping tools** – ★ **GIS and GPS** mapping (now standard in national programmes; GPS coordinates recorded on mobile apps), **satellite imagery** for water bodies and land use, **mobile data collection** apps for real-time reporting, and **risk stratification** maps classifying villages or wards as high, moderate or low risk based on case counts, indices and receptivity.
+- ★ **Risk stratification** is the basis of modern programmes — interventions (IRS, LLIN distribution, larviciding) are ★ **targeted to high-burden areas** rather than applied uniformly, which is both cheaper and more effective.
+- **Use of maps in outbreaks** – plotting cases by place and date (★ **spot map plus epidemic curve**) is the core of outbreak investigation (Unit 5) — the Broad Street pump map of John Snow (1854) remains the classic example, where mapping cholera deaths around a water pump identified the source.
+
+## 5. Entomological record keeping
+- ★ **Why** – records turn isolated observations into **evidence**: they show trends, justify resources, demonstrate whether control worked, allow comparison between areas and over time, meet programme reporting requirements, and provide the **early warning** that prevents outbreaks.
+- **Core registers and formats**:
+  - **Larval survey register** – date, locality, number of houses inspected, containers inspected and positive, container type, species, ★ **HI, CI, BI calculated**, action taken.
+  - **Adult collection register** – date, locality, method, collectors, time spent, species and numbers by sex, ★ **PMHD**, where collected (room, cattle shed).
+  - **Insecticide susceptibility test record** – species, insecticide and concentration, number exposed, knock-down and ★ **24-hour mortality**, control mortality, conclusion.
+  - **Spray register** – date, locality, houses targeted and ★ **houses actually sprayed**, population covered, ★ **rooms and refusals**, insecticide and quantity used, squad members, supervisor's check.
+  - **Larvicide / source reduction register** – sites treated, type, quantity, date, next due date.
+  - **Rodent/flea survey register** – traps set, trap-nights, rodents by species, ★ **flea index**, action.
+  - **Case register and line list** – linked to the vector data.
+  - **Stock register** – insecticides, larvicides, nets, equipment, with batch numbers and expiry.
+  - **Equipment log** – pumps, nozzles, servicing and calibration.
+- ★ **Principles of good recording**:
+  - **Record at the time**, in the field, not from memory later.
+  - Use the ★ **prescribed national formats** so data can be aggregated (in India, NCVBDC/IDSP formats).
+  - **Complete every column** — blanks make the record useless; write "nil" rather than leaving gaps.
+  - ★ **Calculate the indices** and write them down, rather than only listing raw numbers.
+  - **Date, sign and designate** every entry; keep the register legible and intact.
+  - ★ **Report upward on time** — weekly or monthly as required; late data cannot prevent an outbreak.
+  - **Plot simple graphs** — indices and case numbers by month — ★ a trend line is far more persuasive to officials and communities than a table.
+  - Feed data back to the ★ **community and the field team** so they see the result of their work.
+- **Using the data** – ★ compare **before and after** control, correlate indices with **cases**, identify the ★ **key container or key breeding site type**, detect ★ **rising trends before the season**, monitor **spray coverage and quality**, detect **insecticide resistance**, and inform the ★ **rapid response team** when thresholds are crossed.
+
+## Summary
+- *Aedes* larval surveys inspect every water-holding container in at least 100 houses and yield the House Index (percentage of positive houses), Container Index (percentage of positive containers) and Breteau Index (positive containers per 100 houses), with HI above 1 % or BI above 5 commonly indicating transmission risk, supplemented by pupal indices, ovitraps and productivity surveys, and the most valuable output being identification of the key container type, interpreted from repeated surveys rather than single snapshots.
+- Adult mosquito surveys use hand and pyrethrum collections, landing catches, light traps, ovitraps and BG-Sentinel traps to yield Per Man Hour Density (10 or more for *Anopheles* indicating transmission risk), species composition, biting and resting behaviour, parity, infection rates and insecticide susceptibility, where 98–100 % mortality means susceptible, 90–97 % possible resistance and below 90 % confirmed resistance, guiding insecticide choice and rotation.
+- Rodent surveys use trap–night success, burrow counts, signs and tracking dust, with the flea index (fleas per rodent) above one for *Xenopsylla cheopis* indicating plague epidemic risk and rat fall serving as early warning; trapped rodents are examined only by trained staff in PPE, combed over a white tray for fleas, with specimens sent to the designated laboratory and any unusual rat fall or suspected plague case reported immediately.
+- Mapping plots numbered houses, coded breeding sites, treated sites with dates and human cases on a single sketch or GIS map, with clustering of cases around breeding sites providing evidence for action, supported by GPS, satellite imagery and mobile data collection, enabling risk stratification so that interventions are targeted to high-burden areas, and combined with epidemic curves during outbreak investigation.
+- Entomological records — larval, adult, susceptibility, spray, larviciding, rodent, case, stock and equipment registers — must be completed in the field at the time, in prescribed national formats, with no blanks, indices calculated and written, entries dated and signed, reports submitted on time, trends plotted as graphs and findings fed back to the team and community, so that before-and-after comparison, key container identification, early detection of rising trends, spray quality monitoring and resistance detection can drive action.
+
+## Check your understanding
+1. Give the formulas for the House, Container and Breteau indices.
+2. Calculate all three indices for 200 houses inspected, 30 positive, 400 containers with water and 50 positive.
+3. What thresholds commonly indicate dengue transmission risk?
+4. Why is the Breteau Index considered the most informative?
+5. Why is identifying the key container type more useful than the index value?
+6. Why are pupal indices better predictors of adult numbers than larval indices?
+7. List eight container types that must be checked in an *Aedes* survey.
+8. Define Per Man Hour Density and state the risk threshold for *Anopheles*.
+9. Describe the pyrethrum space spray collection method.
+10. How is insecticide resistance tested and how are the results interpreted?
+11. Why does resistance monitoring matter for a programme?
+12. How is trap success calculated?
+13. What is the flea index and what value indicates plague risk?
+14. What precautions are needed when examining trapped rodents?
+15. What should be plotted on a vector control spot map?
+16. What is risk stratification and why does it improve programmes?
+17. List six registers kept in a vector control programme.
+18. Give six principles of good entomological record keeping.
+19. How should entomological data be used?
+
+## Answers
+1. House Index = (positive houses ÷ houses inspected) × 100; Container Index = (positive containers ÷ water-holding containers inspected) × 100; Breteau Index = (positive containers ÷ houses inspected) × 100.
+2. HI = 15; CI = 12.5; BI = 25.
+3. A House Index above 1 % or a Breteau Index above 5, with a Breteau Index above 50 indicating high risk.
+4. Because it relates positive containers to the number of houses, combining both household and container information in one figure.
+5. Because control must target the container type producing most mosquitoes; the index alone does not tell the programme what to do.
+6. Because nearly all pupae survive to become adults, whereas many larvae die before emerging.
+7. Overhead and underground tanks, drums, pots and buckets, desert or air coolers, flower vases and plant trays, refrigerator drip trays, discarded tyres, tins and bottles, coconut shells, roof gutters, construction tanks, wells, tree holes (any eight).
+8. Total mosquitoes collected divided by the number of collectors multiplied by the hours spent; a PMHD of 10 or more for *Anopheles* indicates risk of transmission.
+9. White sheets are spread over the floor and furniture, the room is closed and space-sprayed with pyrethrum, and the knocked-down mosquitoes are collected from the sheets after 10–15 minutes.
+10. By WHO susceptibility tube tests or CDC bottle bioassays, recording 24-hour mortality: 98–100 % indicates susceptibility, 90–97 % possible resistance needing confirmation, and below 90 % confirmed resistance.
+11. Because using an insecticide to which the local vector is resistant wastes money and leaves the community unprotected, so products must be chosen and rotated on local resistance data.
+12. (Number of rodents trapped ÷ number of trap-nights) × 100.
+13. The total number of fleas divided by the number of rodents examined; a *Xenopsylla cheopis* index above 1 indicates plague epidemic risk.
+14. Trained personnel only, with gloves and PPE, killing or anaesthetising the rodent in a closed container, combing fleas over a white tray before they escape, dusting the trap site with insecticide and never handling rodents or fleas bare-handed.
+15. Roads and numbered houses, water bodies, drains, taps, construction sites, schools, markets, cattle sheds and waste dumps, every numbered breeding site with a type code, positive and treated sites with treatment dates, and human cases.
+16. Classifying villages or wards as high, moderate or low risk using case counts, indices and receptivity, so that interventions are targeted where the burden is, making control cheaper and more effective than uniform application.
+17. Larval survey, adult collection, insecticide susceptibility, spray, larvicide and source reduction, rodent and flea survey, case register and line list, stock and equipment registers (any six).
+18. Record in the field at the time, use prescribed national formats, complete every column and write nil rather than leaving blanks, calculate and write the indices, date and sign every entry, report upward on time, plot simple trend graphs and feed data back to the team and community (any six).
+19. To compare before and after control, correlate indices with cases, identify key container or breeding site types, detect rising trends before the season, monitor spray coverage and quality, detect insecticide resistance and trigger the rapid response team when thresholds are crossed.
+
+
+=== Unit 3 – Vector Control Methods: Study Notes
+## What you will learn in this unit
+- Environmental management and source reduction
+- Biological control – larvivorous fish
+- Chemical control – larvicides and adulticides
+- Indoor residual spraying
+- Fogging
+- Insecticide-treated nets
+- Insecticide safety and resistance
+
+> Why this matters to you: these are the actual tools of the trade. Used in the right combination, in the right place, at the right time, they stop epidemics. Used wrongly — the wrong dose, the wrong surface, the wrong season, or fogging when the problem is a water drum — they waste public money and give false reassurance.
+
+## 1. Environmental management and source reduction
+- ★ **Environmental management is the foundation of all vector control** — it is **permanent**, has **no insecticide resistance**, **no toxicity** and often **no recurring cost**, and it improves living conditions at the same time.
+- **WHO classifies environmental management in three ways**:
+
+| Type | Meaning | Examples |
+|---|---|---|
+| ★ **Environmental modification** | **Permanent** physical change | **Filling** and **levelling** land, land reclamation, **drainage** (open or subsurface), lining canals, piped water supply, sealing wells and tanks |
+| ★ **Environmental manipulation** | **Temporary, repeated** change making the habitat unsuitable | **Intermittent irrigation** of rice fields (alternate wetting and drying), flushing streams, **weekly emptying and scrubbing** of containers, clearing vegetation, changing water levels, desilting drains |
+| ★ **Modification of human habitation or behaviour** | Reducing **human–vector contact** | **Screening** doors and windows, **mosquito-proofing** of overhead tanks, siting cattle sheds away from houses, **house improvement** (plastering cracks for sandflies), bed nets, protective clothing |
+
+- ★ **Source reduction** is the practical core — **removing, emptying, covering or treating every water-holding site**:
+  - ★ **The "weekly dry day"** — on one fixed day a week, **empty, scrub and dry** all water containers (drums, pots, coolers, vases, trays, bird baths) before refilling. ★ **Scrubbing is essential**, because *Aedes* eggs stick to the container walls and survive mere emptying.
+  - **Cover** all stored water tightly (lids, cloth tied over the mouth) — ★ overhead and underground tanks must be fitted with **close-fitting lids and mesh over overflow and vent pipes**.
+  - ★ **Remove or dispose of** discarded tyres, tins, bottles, coconut shells, broken pots, plastic waste and roof gutter debris; puncture or store tyres under cover.
+  - **Desert/air coolers** – ★ drain, dry and clean **weekly**, and when not in use, keep them **dry and inverted**.
+  - **Drains** – desilt, straighten, line and keep flowing; ★ eliminate **stagnation points** and cover soakage pits.
+  - **Wells** – cover, fit with hand pumps, or stock with fish.
+  - **Construction sites** – ★ a major source in cities: curing water tanks, basements and pits must be covered, treated or drained, with the builder held responsible.
+  - ★ **Hospitals and institutions** – check roof gutters, overhead tanks, water coolers, sluice rooms, flower vases, fire buckets, tyres and unused equipment; ★ a hospital that breeds *Aedes* infects the patients it is treating.
+  - **Solid waste management** – regular covered collection, so that waste does not hold water.
+- ★ **Why it fails and how to make it work** – it needs **sustained community action, not one campaign day**; success depends on **health education**, **household responsibility**, **municipal services actually functioning** (water supply, drainage, waste collection), **legal enforcement** where needed, and **inter-sectoral coordination** with municipal bodies, public works, irrigation, education and housing departments.
+
+## 2. Biological control
+- ★ **Definition** – using **living organisms or their products** to reduce vector populations; it is **environmentally safe**, **self-sustaining** in suitable habitats and **free of resistance problems**, but it works only in **permanent or semi-permanent water bodies** and is slow to act.
+- ★ **Larvivorous fish** – the main method in India:
+
+| Fish | Features |
+|---|---|
+| ★ ***Gambusia affinis*** (mosquito fish) | Surface feeder, eats up to **100–300 larvae per day**; tolerates poor water quality; ★ **exotic and can displace native species** — so use is now more careful and often restricted to artificial habitats |
+| ★ ***Poecilia reticulata*** (guppy) | Small, hardy, tolerates **polluted water and small containers**, breeds readily; ★ widely used in **wells, tanks, cisterns, ornamental pools and drains** |
+| **Native species** | *Aplocheilus* (panchax), *Danio*, *Oryzias*, *Puntius*, *Rasbora*, *Chanda*, *Esomus*, *Colisa* — ★ **preferred where available** because they are ecologically appropriate |
+
+  - ★ **How to use** – stock at the recommended density (commonly **a few fish per square metre** of surface, per programme guidance), after checking that the water body is **permanent**, **not used for drinking**, **free of predatory fish and heavy pollution**, **not treated with chemical larvicides or pesticides** (which kill the fish), and **not subject to drying or flushing**; maintain **hatcheries** to resupply; ★ monitor and **restock after drying or flooding**.
+  - ★ **Suitable habitats** – wells, overhead and underground tanks, cisterns, ornamental ponds, fountains, village ponds, paddy fields (with care), borrow pits, cattle troughs and permanently water-logged areas. ★ **Not suitable** for small, temporary or frequently emptied containers.
+- ★ **Bacterial larvicides**:
+  - ★ ***Bacillus thuringiensis israelensis* (Bti)** – produces **toxins** that destroy the larval gut; ★ highly effective against **mosquito and blackfly larvae**, ★ **safe for humans, fish, livestock and most non-target organisms**, approved for use in ★ **drinking water containers** at label doses; ★ its drawback is a **short residual effect (days)**, so it needs **frequent reapplication**.
+  - ★ ***Bacillus sphaericus* (*Lysinibacillus sphaericus*)** – ★ particularly effective against ***Culex* in polluted water** (drains, cesspools) with a **longer residual action** than Bti; resistance has been reported with repeated sole use.
+- **Other biological approaches** – **predatory copepods (*Mesocyclops*)** in wells and tanks, **dragonfly nymphs and water bugs**, **entomopathogenic fungi**, **insect growth regulators** (biochemical rather than strictly biological — section 3), ★ ***Wolbachia*-infected *Aedes*** (bacteria that block dengue virus replication and spread through the mosquito population — now deployed in several countries with substantial reductions in dengue), ★ **sterile insect technique (SIT)** and **release of insects carrying a dominant lethal gene**, and ★ **larvivorous fish combined with source reduction**, which is the mainstay in practice.
+
+## 3. Chemical control – larvicides and adulticides
+- ★ **Golden rule** – chemicals are a **supplement to**, never a substitute for, environmental management; they are expensive, temporary, generate **resistance**, and carry **toxicity** risks.
+- ★ **Larvicides (applied to water — kill immature stages)**:
+
+| Larvicide | Type | Use and notes |
+|---|---|---|
+| ★ **Temephos (Abate) 50 % EC / 1 % granules** | Organophosphate | ★ **Approved for drinking water** at **1 ppm** (1 mg/L); the standard larvicide for *Aedes* containers and wells; residual effect about **2–4 weeks**; ★ must be **measured accurately** |
+| ★ **Bti / *B. sphaericus*** | Biological | Safe in drinking water; short residual (section 2) |
+| ★ **Pyriproxyfen, methoprene, diflubenzuron** | ★ **Insect growth regulators (IGRs)** | Prevent **pupation or adult emergence**; ★ very low mammalian toxicity, long-lasting, effective at tiny doses; larvae still visible but cannot become adults |
+| ★ **Mineral oils / MLO (mosquito larvicidal oil)** | Surface film | Spread a thin film that **blocks the siphon and drowns larvae and pupae**; ★ cheap, effective in **drains, cesspools and non-drinking water**, ★ **never in drinking water**; applied at about 20–40 mL/m² |
+| ★ **Expanded polystyrene (EPS) beads** | Physical | A floating layer in ★ **soakage pits, cesspools and wet latrines** that prevents egg laying and emergence — ★ long-lasting (years) and highly effective against *Culex* |
+| **Chlorpyrifos, fenthion** | Organophosphate | Non-potable water bodies |
+
+- ★ **Adulticides (kill adult mosquitoes)** – applied as:
+  - ★ **Residual spraying** on surfaces (section 4) — long-lasting deposit.
+  - ★ **Space spraying** — fogging and ULV (section 5) — immediate knock-down, no residue.
+  - **Insecticide-treated materials** — nets, curtains, wall linings (section 6).
+- **Main insecticide classes**:
+
+| Class | Examples | Mode of action and notes |
+|---|---|---|
+| **Organochlorines** | **DDT** | Long residual action on walls; ★ widespread resistance and environmental persistence; ★ India has been phasing out DDT; permitted under the Stockholm Convention only for **disease vector control** |
+| **Organophosphates** | **Malathion**, temephos, fenitrothion, pirimiphos-methyl | Cholinesterase inhibitors; used for larviciding, IRS and fogging; ★ moderate mammalian toxicity — ★ **atropine is the antidote** |
+| **Carbamates** | **Bendiocarb**, propoxur | Cholinesterase inhibitors (reversible); used for IRS where pyrethroid resistance exists |
+| ★ **Pyrethroids** | **Deltamethrin**, alpha-cypermethrin, permethrin, lambda-cyhalothrin, cyfluthrin | ★ The mainstay for **nets and IRS**; rapid knock-down, low mammalian toxicity, ★ but **widespread resistance** and ★ **highly toxic to fish, bees and cats** |
+| **Natural pyrethrum** | Pyrethrum extract | ★ Rapid knock-down, no residue — used for **space spray and knock-down collections** |
+| **Newer classes** | Clothianidin (neonicotinoid), chlorfenapyr (pyrrole), broflanilide | ★ Developed for IRS and nets in response to **pyrethroid resistance** |
+
+- ★ **Formulations** – **WP (wettable powder)** — preferred for **absorbent mud and plaster walls**; **EC/SC (emulsifiable concentrate/suspension concentrate)** — for **non-absorbent surfaces** such as painted, tiled and cement walls (★ EC may leave stains and damage some surfaces); **granules, dust, tablets, CS (capsule suspension — longer residual)**, and **ULV concentrates**.
+- ★ **Dose and dilution** – insecticide quantity is expressed as ★ **active ingredient per square metre (g a.i./m²)**; calculating the correct dilution, pump output and spray speed is the ★ **single most important technical skill** in spraying (Unit 3 practical).
+
+## 4. Indoor residual spraying (IRS)
+- ★ **Principle** – a **long-lasting insecticide deposit** is applied to the **inner surfaces of walls and ceilings**, so that mosquitoes **resting there after feeding** pick up a lethal dose. ★ It therefore works **only against endophilic (indoor-resting) vectors** — *Anopheles* (malaria), *Phlebotomus* (kala-azar) and *Culex* — and is ★ **largely useless against *Aedes*, which rests on cloth, under furniture and outdoors, and bites by day**.
+- ★ **Key requirements for success**:
+  1. ★ **Timing** – spray **just before the transmission season**; two rounds a year where transmission is prolonged (kala-azar: ★ two rounds, usually **February–March and May–June**).
+  2. ★ **Coverage** – ★ **at least 80 % of rooms and structures** in the target area must be sprayed; ★ **partial coverage is the commonest cause of programme failure** — unsprayed houses protect the mosquito population.
+  3. ★ **Complete spraying of each structure** – **all** rooms, including kitchens, stores and ★ **cattle sheds** (for kala-azar and zoophilic *Anopheles*), ★ **up to 6 feet (1.8 m)** or the full wall height per protocol, and the **undersides of ceilings and eaves**.
+  4. ★ **Correct dosage and technique** – the right concentration, ★ **nozzle 45 cm from the wall**, ★ **swath width 75 cm with a 5 cm overlap**, ★ **downward strokes at about 1 metre per 2.5 seconds**, maintaining **pump pressure** (★ typically pumped to the marked pressure and re-pumped when the gauge falls), to deliver an even deposit.
+  5. ★ **Insecticide choice based on resistance data** and rotated as needed.
+- ★ **Community preparation — without it, people refuse**:
+  - Inform the village in advance (announcements, ASHA/anganwadi workers, panchayat, loudspeaker) of the **date, purpose and what to do**.
+  - ★ Ask households to **remove food, water, utensils and cooking material**, move furniture to the centre and **cover it**, remove **pets, poultry, fish bowls and beehives** (★ pyrethroids kill fish, bees and cats), and take **children and the elderly outside** during spraying.
+  - ★ After spraying: **keep the house closed for 2 hours**, then **open and ventilate**; ★ **do not re-plaster, whitewash, paint or wash the walls** (this removes the deposit and wastes the entire effort); sweep and dispose of **dead insects**, and wash hands before eating.
+  - ★ Address **refusals** respectfully — explain, involve local leaders, and revisit; record refusals and the reason.
+- **Monitoring quality** – ★ **supervisory checks** of dilution, pump pressure, swath and coverage; ★ **wall bioassay cone tests** (exposing susceptible mosquitoes to the sprayed surface and measuring 24-hour mortality — ★ **≥ 80 % mortality** indicates adequate deposit); spray register entries; and household verification visits.
+
+## 5. Fogging and space spraying
+- ★ **Principle** – a **fine aerosol of insecticide** is dispersed into the air to kill **flying adult mosquitoes** on contact. ★ It has ★ **no residual effect** — the droplets settle and are gone within hours.
+- **Types** – ★ **thermal fogging** (insecticide in a diesel/kerosene carrier heated to produce dense white smoke, droplet size about 10–20 µm) and ★ **cold fogging / ULV (ultra-low volume)** (mechanically generated, very small volume of concentrated insecticide, droplets ★ **15–25 µm**, no visible smoke — ★ more efficient and now preferred).
+- ★ **Correct use** – ★ **fogging is an emergency measure to interrupt ongoing transmission during an outbreak**, not a routine control method:
+  - ★ **Timing** – early morning or late evening, when *Aedes* is active and ★ **temperature inversion** holds the fog near the ground; ★ **never in the heat of the day** (the fog rises and is wasted) and ★ **never in strong wind (above about 13–15 km/h) or rain**.
+  - ★ **Coverage** – **indoor and peri-domestic** space spraying is essential for *Aedes* (the mosquito rests **inside houses**); ★ **street fogging alone is largely ineffective** because the fog does not enter houses.
+  - **Area** – commonly a defined radius around cases (per programme guidance), repeated after about **7 days** to kill newly emerged adults.
+  - **Preparation** – inform residents, ★ **open doors and windows** for indoor penetration, cover food and water, remove pets and fish, and keep people (especially children and asthmatics) **out during and shortly after** spraying.
+- ★ **Limitations and misuse** – it kills only mosquitoes **in flight at that moment**; it does **not** kill larvae, pupae or eggs; it ★ **gives false reassurance** and diverts attention from the water drum next door; it accelerates ★ **resistance**; it is expensive and polluting. ★ **A fogging machine in the street while the cooler in the house is full of larvae is wasted effort — the essential response to dengue is source reduction.**
+- **Safety** – ★ operators need **full PPE** (section 7), training, correct dilution and machine calibration; thermal foggers carry a **fire risk** from the hot barrel and fuel; fog reduces **visibility** on roads; and bystanders must be kept away.
+
+## 6. Insecticide-treated nets (ITNs / LLINs)
+- ★ **How they work** – a net provides a **physical barrier**, and the **insecticide** on it **kills or repels** mosquitoes that land on it, so that ★ **high community coverage protects even those without nets ("mass or community effect")** by reducing the vector population and its longevity. ★ Nets are effective because the main malaria vectors bite **at night**, when people are in bed.
+- ★ **LLINs (long-lasting insecticidal nets)** – insecticide is **incorporated into or bound to the fibres**, surviving ★ **at least 20 standard washes and about 3 years** of use, with ★ **no need for re-treatment** — now the global standard, replacing conventionally treated nets that needed dipping every 6–12 months.
+- **Newer net types** – ★ **pyrethroid–PBO nets** (piperonyl butoxide blocks the enzymes that make mosquitoes resistant) and ★ **dual-active-ingredient nets** (e.g. pyrethroid–chlorfenapyr), now **recommended by WHO in areas of pyrethroid resistance**.
+- ★ **Correct use and care — teach every household**:
+  - ★ Use the net **every night, all year round**, not only in the mosquito season or during illness.
+  - Tuck the edges **under the mattress or sleeping mat** on all sides; ★ ensure no part of the body touches the net while sleeping (mosquitoes bite through contact points).
+  - ★ **Do not wash more often than necessary** (no more than about **once every 3 months**), ★ wash **gently in cool water with mild soap**, ★ **never with bleach, detergent powder with bleach, or hot water**, and ★ **never wash in a river, pond or stream** (★ pyrethroids are **highly toxic to fish**) — wash in a bucket and pour the water into a **soakage pit**.
+  - ★ **Dry in the shade**, never in direct sunlight (ultraviolet light degrades the insecticide).
+  - **Repair holes** promptly by stitching or patching; a torn net still protects if repaired.
+  - **Store** rolled up or tied during the day to avoid damage; keep away from fire and cooking.
+  - ★ **Do not use the net as a fishing net, curtain, chicken coop or vegetable cover** — a common and serious misuse that wastes the programme's investment and poisons fish.
+  - ★ **Repurposing and disposal** – old nets should be returned to the programme or buried/burned per guidance, ★ **not washed into water bodies**.
+  - **Priority groups** – ★ **pregnant women and children under five** in malaria-endemic areas, and the whole population in high-burden areas (universal coverage: ★ **one net per two persons**).
+- **Related tools** – **insecticide-treated curtains and wall linings**, **treated hammocks and blankets**, **treated clothing (permethrin)** for forest workers and soldiers, and **repellents** (★ **DEET, picaridin, IR3535**, or para-menthane-diol; ★ avoid DEET under 2 months of age and use lower concentrations in young children) plus ★ **mosquito-proof screening** of houses, which is highly effective and permanent.
+
+## 7. Insecticide safety and resistance
+- ★ **Safety is a legal and ethical duty.** Insecticides poison people as well as insects, and field workers are the most exposed group of all.
+- ★ **Personal protective equipment for spray operators** – **overalls or full-sleeved clothing**, ★ **wide-brimmed hat**, ★ **face shield or goggles**, ★ **respirator or mask (N95/cartridge as specified)**, ★ **nitrile or rubber gloves**, and ★ **boots** (trousers **outside** the boots so the liquid does not run in).
+- ★ **Safe working rules**:
+  1. ★ **Never eat, drink, smoke or chew** during spraying; ★ **wash hands and face before** doing so; ★ bathe and ★ **change into clean clothes** at the end of the day.
+  2. ★ Mix insecticide ★ **outdoors or in a ventilated area**, standing **upwind**, using a ★ **stick for stirring — never the bare hand**, with ★ **measuring equipment used only for insecticide**.
+  3. ★ **Rotate spray operators** – limit spraying hours and days (★ commonly a maximum of about **5–6 hours per day** and the number of consecutive days per protocol); ★ **pregnant and breastfeeding women must not spray**; ★ nor should anyone with illness, skin disease or a wound.
+  4. ★ **Cholinesterase monitoring** for operators using organophosphates and carbamates where available; ★ know the symptoms of poisoning — **headache, dizziness, nausea, vomiting, excessive sweating, salivation, blurred vision, pinpoint pupils, muscle twitching, weakness, breathlessness, confusion, convulsions**; ★ **remove the person from exposure, remove contaminated clothing, wash the skin with soap and water, and get urgent medical help** — ★ the antidote for organophosphates and carbamates is ★ **atropine** (with pralidoxime for organophosphates).
+  5. ★ **Store** insecticides in a ★ **locked, ventilated store**, away from food, water, animal feed, seed and medicines, ★ **in the original labelled containers** (★ **never in food, drink or water containers** — a frequent cause of fatal poisoning), with a stock register, first-aid provisions and ★ **oldest stock used first**.
+  6. ★ **Dispose** of washings in a ★ **soakage pit away from water bodies, wells and drains**, ★ **never into a river, pond, canal or field**; triple-rinse and puncture empty containers and dispose as hazardous waste; ★ **never reuse insecticide containers**.
+  7. ★ **Transport** separately from food and passengers; secure containers against spillage.
+  8. ★ Protect ★ **fish, bees, silkworms, cattle and pets**: warn beekeepers and fish farmers in advance, avoid spraying flowering crops, and keep insecticide away from ponds and cattle troughs.
+  9. ★ Follow the ★ **label** — it is a legal document: name, active ingredient, concentration, dose, target, precautions, first aid, antidote and expiry. ★ **WHO hazard classification** and ★ **Indian label colour codes** (★ **red – extremely toxic**, **yellow – highly toxic**, **blue – moderately toxic**, **green – slightly toxic**) indicate the hazard at a glance.
+- ★ **Insecticide resistance** – ★ **the greatest threat to vector control today**:
+
+| Mechanism | How it works |
+|---|---|
+| ★ **Metabolic resistance** | **Enzymes** (esterases, monooxygenases, glutathione-S-transferases) detoxify the insecticide faster — ★ countered by **PBO** synergist nets |
+| ★ **Target-site resistance** | Mutation of the target protein — ★ **kdr (knock-down resistance)** in the sodium channel against **pyrethroids and DDT**; **ace-1** mutations against organophosphates and carbamates |
+| **Cuticular resistance** | Thickened cuticle slows absorption |
+| **Behavioural resistance** | ★ The vector **changes behaviour** — biting earlier in the evening, biting and resting **outdoors** — ★ evading IRS and nets entirely |
+
+- ★ **Why resistance develops** – repeated use of the **same insecticide class**, ★ **sub-lethal doses** from under-dosing or poor technique, ★ **agricultural pesticide use** selecting resistance in the same mosquito populations (a major driver in India), and continued use after resistance is documented.
+- ★ **Resistance management**:
+  - ★ **Monitor susceptibility routinely** (Unit 2) and act on the results.
+  - ★ **Rotate insecticide classes**, use **mosaic spraying** (different classes in different areas), **combinations** and ★ **mixtures of unrelated modes of action**.
+  - ★ Never use the **same class for both IRS and nets** in the same area.
+  - ★ Maximise ★ **non-chemical methods** — source reduction, biological control, screening — reducing selection pressure.
+  - ★ Ensure ★ **correct dosage and technique**, since under-dosing actively breeds resistance.
+  - Coordinate with ★ **agriculture** on pesticide use.
+  - ★ Replace failing products promptly with **new classes** (clothianidin, chlorfenapyr, broflanilide) and **PBO or dual-AI nets** as recommended.
+
+## Summary
+- Environmental management — modification (filling, drainage, piped water), manipulation (intermittent irrigation, weekly emptying and scrubbing, desilting) and modification of human habitation (screening, tank proofing, house repair) — is the permanent, resistance-free foundation of vector control, with source reduction centred on a weekly dry day with scrubbing, covered tanks, removal of discarded containers, weekly cooler cleaning, drain and well management, control of construction sites and institutional self-inspection, succeeding only with sustained community action, functioning municipal services and inter-sectoral coordination.
+- Biological control uses larvivorous fish such as guppies and *Gambusia* (with native species preferred) in permanent, unpolluted, untreated water bodies that are monitored and restocked, bacterial larvicides Bti (safe in drinking water but short-acting) and *B. sphaericus* (longer-acting against *Culex* in polluted water), and newer approaches including copepods, *Wolbachia* and sterile insect techniques.
+- Chemical larvicides supplement rather than replace environmental management and include temephos at 1 ppm in drinking water, Bti, insect growth regulators such as pyriproxyfen, mineral oils for non-potable water and expanded polystyrene beads for soakage pits, while adulticides act through residual spraying, space spraying or treated materials, drawn from organochlorines, organophosphates (atropine as antidote), carbamates, pyrethroids and newer classes, formulated as wettable powders for absorbent walls and emulsifiable or suspension concentrates for non-absorbent surfaces, dosed as grams of active ingredient per square metre.
+- Indoor residual spraying kills indoor-resting vectors of malaria, kala-azar and filariasis but not *Aedes*, and succeeds only with correct seasonal timing, at least 80 % coverage, complete spraying of all rooms and cattle sheds up to six feet, correct dose and technique with a 45 cm nozzle distance, 75 cm swath and 5 cm overlap, resistance-informed insecticide choice, thorough community preparation, two hours of closure then ventilation, no re-plastering or washing of walls, and quality monitoring by supervision and wall bioassays achieving at least 80 % mortality.
+- Fogging and ULV spraying kill only mosquitoes in flight with no residual effect and are emergency outbreak measures requiring early morning or evening application during temperature inversion, avoidance of wind and heat, indoor and peri-domestic coverage with open doors and windows, repetition after about seven days, and full operator PPE — while street fogging alone gives false reassurance, accelerates resistance and cannot substitute for source reduction.
+- Insecticide-treated nets combine physical and chemical protection with a community-wide mass effect, with long-lasting nets surviving about twenty washes and three years, and PBO or dual-active-ingredient nets recommended where pyrethroid resistance exists; correct use requires nightly year-round use with tucked edges, infrequent gentle cool-water washing away from water bodies, shade drying, prompt repair, no misuse as fishing nets or curtains, proper disposal, and priority for pregnant women and children with one net per two persons.
+- Insecticide safety requires full PPE with trousers outside boots, no eating or smoking during work, outdoor upwind mixing with a stirring stick, rotation of operators with exclusion of pregnant women, cholinesterase monitoring and recognition of poisoning treated with decontamination and atropine, locked ventilated storage in original labelled containers, soakage pit disposal, safe transport, protection of fish, bees and livestock and adherence to labels and hazard colour codes; resistance — metabolic, target-site, cuticular and behavioural — is driven by repeated use, under-dosing and agricultural pesticides, and is managed by routine susceptibility monitoring, rotation, mosaics and mixtures, separating IRS and net insecticide classes, maximising non-chemical methods, correct dosing, agricultural coordination and prompt adoption of new classes.
+
+## Check your understanding
+1. Give the three categories of environmental management with two examples of each.
+2. Why must containers be scrubbed and not merely emptied?
+3. What is a "dry day" and how is it practised?
+4. List six places to check for *Aedes* breeding in a hospital.
+5. Name three larvivorous fish and state the conditions needed for them to work.
+6. Compare Bti and *Bacillus sphaericus*.
+7. At what concentration is temephos used in drinking water?
+8. How do insect growth regulators work?
+9. Where are expanded polystyrene beads used and why are they effective?
+10. Which formulation is used for absorbent mud walls and which for painted walls?
+11. Explain the principle of indoor residual spraying and why it fails against *Aedes*.
+12. What coverage is needed for IRS and what is the commonest cause of failure?
+13. State the correct nozzle distance, swath width, overlap and stroke speed for IRS.
+14. What must households do before and after IRS?
+15. How is IRS quality checked by bioassay?
+16. Compare thermal fogging and ULV, and state when fogging should be used.
+17. Why is street fogging alone ineffective against dengue?
+18. How do insecticide-treated nets protect people who do not have one?
+19. Give six rules for the care of an LLIN.
+20. Why must nets never be washed in a river?
+21. List eight insecticide safety rules for spray operators.
+22. What are the symptoms of organophosphate poisoning and what is the antidote?
+23. Name and explain the four mechanisms of insecticide resistance.
+24. Give six measures for resistance management.
+
+## Answers
+1. Environmental modification — filling and levelling land, drainage, piped water supply; environmental manipulation — intermittent irrigation, weekly emptying and scrubbing of containers, desilting drains; modification of human habitation or behaviour — screening doors and windows, mosquito-proofing tanks, plastering wall cracks, bed nets.
+2. Because *Aedes* eggs stick to the container walls and survive emptying and drying, hatching when the container is refilled.
+3. A fixed day each week on which all water containers are emptied, scrubbed and dried before refilling.
+4. Roof gutters, overhead and underground tanks, water coolers, flower vases, fire buckets, sluice rooms, discarded tyres and unused equipment (any six).
+5. *Gambusia affinis*, *Poecilia reticulata* (guppy) and native species such as *Aplocheilus*; they need permanent water bodies not used for drinking, free of predatory fish and heavy pollution, not treated with chemical larvicides or pesticides, and not subject to drying or flushing, with monitoring and restocking.
+6. Bti is safe for humans, fish and livestock and approved for drinking water containers but has only a few days of residual effect; *B. sphaericus* is particularly effective against *Culex* in polluted water and lasts longer, but resistance can develop with repeated sole use.
+7. 1 ppm (1 mg per litre).
+8. They prevent pupation or adult emergence, so larvae remain visible but cannot develop into adults, at very low doses with minimal mammalian toxicity.
+9. In soakage pits, cesspools and wet latrines; the floating layer prevents egg laying and emergence and lasts for years, making it highly effective against *Culex*.
+10. Wettable powder for absorbent mud and plaster walls; emulsifiable or suspension concentrate for non-absorbent painted, tiled or cement walls.
+11. A long-lasting insecticide deposit on interior walls and ceilings kills mosquitoes that rest there after feeding; *Aedes* rests on cloth, under furniture and outdoors and bites by day, so it rarely contacts sprayed walls.
+12. At least 80 % of rooms and structures; partial coverage, because unsprayed houses sustain the mosquito population.
+13. Nozzle 45 cm from the wall, swath 75 cm wide with 5 cm overlap, downward strokes at about one metre per 2.5 seconds with maintained pump pressure.
+14. Before — remove food, water, utensils and cooking material, move and cover furniture, remove pets, poultry, fish and beehives, and keep children and the elderly outside; after — keep the house closed for two hours then ventilate, do not re-plaster, whitewash, paint or wash the walls, sweep away dead insects and wash hands before eating.
+15. By cone bioassay — exposing susceptible mosquitoes to the sprayed wall and measuring 24-hour mortality, with at least 80 % mortality indicating an adequate deposit.
+16. Thermal fogging heats insecticide in a diesel or kerosene carrier producing dense visible smoke with droplets of about 10–20 µm; ULV mechanically generates a very small volume of concentrated insecticide with 15–25 µm droplets and no visible smoke and is more efficient; fogging should be used only as an emergency measure to interrupt ongoing transmission during an outbreak.
+17. Because *Aedes* rests inside houses and the fog does not penetrate indoors, so indoor and peri-domestic spraying is essential.
+18. High community coverage reduces the vector population and the mosquitoes' lifespan, producing a mass or community effect that protects even unprotected neighbours.
+19. Use it every night all year, tuck the edges under the mattress, wash no more than about once every three months gently in cool water with mild soap, never use bleach or hot water, dry in the shade, repair holes promptly, store it rolled up away from fire, and never use it as a fishing net or curtain (any six).
+20. Pyrethroids are highly toxic to fish, so washings must go into a bucket and then a soakage pit.
+21. Full PPE with trousers outside boots, no eating, drinking or smoking during spraying, washing before eating and bathing and changing at the end of the day, mixing outdoors while standing upwind using a stirring stick, rotating operators and limiting daily hours, excluding pregnant and breastfeeding women and those with illness or skin disease, locked ventilated storage in original labelled containers, disposal of washings into a soakage pit away from water, separate transport from food, protection of fish, bees and livestock, and following the label (any eight).
+22. Headache, dizziness, nausea, vomiting, sweating, salivation, blurred vision, pinpoint pupils, muscle twitching, weakness, breathlessness, confusion and convulsions; the antidote is atropine, with pralidoxime for organophosphates, after removing the person from exposure, removing contaminated clothing and washing the skin.
+23. Metabolic — enzymes detoxify the insecticide faster; target-site — mutations such as kdr in the sodium channel or ace-1 alter the target protein; cuticular — a thickened cuticle slows absorption; behavioural — the vector bites earlier or feeds and rests outdoors, avoiding treated surfaces.
+24. Routine susceptibility monitoring with action on results, rotation of insecticide classes, mosaic spraying, combinations and mixtures of unrelated modes of action, avoiding the same class for IRS and nets in one area, maximising non-chemical methods, ensuring correct dosage and technique, coordinating with agriculture, and adopting new classes and PBO or dual-active-ingredient nets (any six).
+
+=== Unit 4 – Epidemiology & Surveillance: Study Notes
+## What you will learn in this unit
+- Basic epidemiological terms
+- The Integrated Disease Surveillance Programme
+- Case definitions
+- Early warning signals
+- Reporting formats
+
+> Why this matters to you: surveillance is how an outbreak is noticed in week one rather than week six. Every weekly form you fill in, every "nil report" you send, is part of a national early-warning system — and the first person who notices three fever cases in one street is usually someone doing exactly your job.
+
+## 1. Basic epidemiological terms
+- **Epidemiology** – ★ "the study of the **distribution** and **determinants** of health-related states or events in **specified populations**, and the application of this study to the **control** of health problems" (Last).
+- ★ **Epidemiological triad** – **agent** (the organism), **host** (the person — age, sex, immunity, nutrition, behaviour, occupation) and **environment** (physical, biological, social) — with the **vector** as part of the environment; disease results from an imbalance between them.
+- **Patterns of occurrence**:
+
+| Term | Meaning |
+|---|---|
+| ★ **Endemic** | The **constant presence** of a disease in a population or area (e.g. malaria in parts of Odisha) |
+| **Hyperendemic** | Persistently high transmission affecting all age groups |
+| ★ **Epidemic / Outbreak** | Occurrence of cases **clearly in excess of the expected** number for that place and time (★ "outbreak" usually implies a more **limited geographical area**; the terms are otherwise interchangeable) |
+| ★ **Pandemic** | An epidemic spreading **across countries and continents** |
+| **Sporadic** | Scattered, irregular cases with no pattern |
+| **Cluster** | Cases grouped in **place and time** in numbers suggesting more than chance |
+| **Zoonosis** | Transmitted from animals to humans |
+
+- ★ **Measures of disease frequency**:
+
+| Measure | Formula | Meaning |
+|---|---|---|
+| ★ **Incidence rate** | **New cases in a period ÷ Population at risk × 1000 (or 100,000)** | **New** disease — measures **risk and transmission** |
+| ★ **Prevalence** | **All existing cases at a time ÷ Population × 100 (or 1000)** | **Burden** — depends on incidence **and duration** |
+| ★ **Attack rate** | **(Number who became ill ÷ Number exposed or at risk) × 100** | ★ Used in **outbreaks**, over a limited period — often calculated **by age, sex, locality or exposure** to find the source |
+| **Secondary attack rate** | **(Cases among contacts ÷ Susceptible contacts) × 100** | Measures **person-to-person spread** |
+| ★ **Case fatality rate (CFR)** | **(Deaths from the disease ÷ Total cases) × 100** | **Severity** of the disease |
+| **Mortality rate** | **Deaths ÷ Population × 1000** | Deaths in the population |
+| ★ **Annual Parasite Incidence (API)** | ★ **(Confirmed malaria cases in a year ÷ Population under surveillance) × 1000** | ★ The key **malaria** indicator in India; ★ **API ≥ 2** has historically defined high-risk areas for intervention |
+| **Slide Positivity Rate (SPR)** | (Positive slides ÷ Slides examined) × 100 | Malaria programme indicator |
+| **Annual Blood Examination Rate (ABER)** | (Slides examined ÷ Population) × 100 | ★ Measures **surveillance effort** — should be **at least 10 %** |
+
+- ★ **Worked examples**:
+  - In a village of 2000 people, 60 fell ill with dengue over 6 weeks. ★ **Attack rate** = (60 ÷ 2000) × 100 = **3 %**.
+  - Of those 60, 3 died. ★ **CFR** = (3 ÷ 60) × 100 = **5 %**.
+  - A block of 50,000 people had 150 confirmed malaria cases in a year. ★ **API** = (150 ÷ 50,000) × 1000 = **3** — ★ above the threshold of 2, so it is a high-risk block.
+- **Time, place and person** – ★ the three axes of every descriptive epidemiological analysis:
+  - ★ **Time** – the **epidemic curve** (cases plotted by date of onset) reveals the pattern: ★ a **point source** (a single sharp peak, all cases within one incubation period — e.g. a contaminated water tank), a ★ **continuing common source** (a prolonged plateau), or ★ **propagated/person-to-person spread** (successive peaks about one incubation period apart).
+  - ★ **Place** – **spot maps**, clustering around a water source, breeding site, locality or institution.
+  - ★ **Person** – age, sex, occupation, immunisation status, travel, exposures — ★ which groups are affected and which are spared.
+- **Other key terms** – **incubation period** (infection to symptoms), **communicable period**, **herd immunity**, **carrier**, **index case** (the first known case), **primary and secondary cases**, **source** (immediate origin) and **reservoir**, ★ **risk factor**, ★ **confounding**, **sensitivity and specificity** of tests and case definitions.
+
+## 2. The Integrated Disease Surveillance Programme (IDSP)
+- ★ **Surveillance** – "the **continuous, systematic collection, analysis and interpretation** of health data essential to the planning, implementation and evaluation of public health practice, closely integrated with the **timely dissemination** of these data to those who need to know" — ★ **information for action**.
+- **Types** – ★ **passive** (routine reporting by facilities — cheap, less complete), ★ **active** (health workers seek out cases — complete but resource-intensive, used in outbreaks and elimination programmes), **sentinel** (selected sites report in depth), **syndromic** (based on symptom complexes rather than laboratory diagnosis — fast, used for early warning), and **event-based** (rumours, media, community reports).
+- ★ **IDSP** – launched in **2004**, India's decentralised, district-based surveillance system for ★ **early detection of outbreaks** and rapid response, now operating through the ★ **Integrated Health Information Platform (IHIP)** — a **near-real-time, case-based, digital** platform introduced from **2018–2020** that replaced paper aggregate reporting in most states.
+- **Structure** – ★ **Surveillance Units** at **Central (CSU, under the National Centre for Disease Control)**, **State (SSU)** and ★ **District (DSU)** levels, with ★ **Rapid Response Teams (RRTs)** at each level, and a network of **reporting units** (sub-centres, PHCs, CHCs, district hospitals, medical colleges, ★ **private practitioners and laboratories**) linked to ★ **referral laboratories**.
+- ★ **The three IDSP reporting forms** — the core of the system:
+
+| Form | Who completes it | Content |
+|---|---|---|
+| ★ **S form (Syndromic)** | ★ **Health workers** — ASHA, ANM, MPW, at sub-centre level | ★ Cases by **syndrome**, without laboratory confirmation — fever, fever with rash, fever with altered consciousness, cough over 3 weeks, acute diarrhoea, jaundice, unusual events |
+| ★ **P form (Presumptive)** | ★ **Medical officers** at PHC, CHC, hospital | ★ **Clinically diagnosed** cases — malaria, dengue, typhoid, viral hepatitis, measles, diphtheria, pertussis, meningitis, acute diarrhoeal disease, etc. |
+| ★ **L form (Laboratory)** | ★ **Laboratories** | ★ **Laboratory-confirmed** cases, with the test used |
+
+- **Reporting flow** – ★ **weekly reporting** (the IDSP week runs ★ **Monday to Sunday**) from reporting units to the district, state and centre, with ★ **immediate (same-day) reporting of any outbreak or unusual event** by phone, email or the portal — ★ **not waiting for the weekly report**.
+- ★ **"Nil reporting" is mandatory** – a unit with no cases must still report "nil", because ★ a blank return cannot be distinguished from a missing return, and silence hides outbreaks.
+- **What IDSP does with the data** – ★ weekly **analysis of trends**, detection of ★ **early warning signals** (section 4), alerting districts, ★ **weekly outbreak reports** published nationally, and triggering ★ **rapid response team** investigation.
+- ★ **Other surveillance systems in India** – ★ **NCVBDC** reporting for malaria, dengue, chikungunya, kala-azar, filariasis and Japanese encephalitis; ★ **NTEP (Ni-kshay)** for tuberculosis; ★ **AFP (acute flaccid paralysis) surveillance** for polio — ★ the model of high-quality surveillance, requiring investigation of **every** case of AFP in children under 15; ★ **measles–rubella** case-based surveillance; **AES/JE** surveillance; **HMIS** and ★ the **Civil Registration System / Sample Registration System** for births and deaths; ★ **National One Health Mission** and ★ **ICMR/NCDC laboratory networks** (including **VRDLs** — Viral Research and Diagnostic Laboratories).
+- ★ **International Health Regulations (IHR 2005)** – legally bind countries to develop ★ **core surveillance and response capacities** and to ★ **notify WHO within 24 hours** of events that may constitute a ★ **Public Health Emergency of International Concern (PHEIC)**, through a designated ★ **National IHR Focal Point**.
+
+## 3. Case definitions
+- ★ **A case definition is a standard set of criteria for deciding whether a person should be counted as having the disease** in surveillance or an outbreak investigation. ★ **Without one, different people count different things and the data are meaningless.**
+- **Components** – ★ **clinical criteria** (symptoms and signs), ★ **laboratory criteria**, and ★ **epidemiological criteria** (**time, place and person** — e.g. "resident of ward 7 between 1 and 20 August").
+- ★ **Standard categories**:
+
+| Category | Meaning |
+|---|---|
+| ★ **Suspected (possible)** | Clinical features **compatible** with the disease — a **broad, sensitive** definition |
+| ★ **Probable** | Clinical features **plus** an epidemiological link (contact, same locality, same exposure) or supportive laboratory findings |
+| ★ **Confirmed** | ★ **Laboratory-confirmed**, usually with compatible clinical features — a **specific** definition |
+
+- ★ **Sensitivity versus specificity** – ★ **early in an outbreak use a broad, sensitive definition** so that no cases are missed and the extent is understood; ★ **later tighten it** (confirmed cases only) for accurate analysis, attack rates and reporting. ★ Always state **which definition** was used when reporting numbers.
+- **Examples of working case definitions**:
+  - ★ **Dengue (WHO)** – ★ **Probable dengue**: a person living in or travelling to a dengue-endemic area with **fever and two of**: nausea or vomiting, **rash**, aches and pains, **positive tourniquet test**, leukopenia, or any **warning sign**. ★ **Warning signs**: abdominal pain or tenderness, persistent vomiting, clinical fluid accumulation, mucosal bleeding, lethargy or restlessness, liver enlargement > 2 cm, increasing haematocrit with falling platelets. ★ **Severe dengue**: severe plasma leakage with shock or respiratory distress, severe bleeding, or severe organ impairment. ★ **Confirmed**: NS1 antigen, IgM, or RT-PCR/virus isolation positive.
+  - ★ **Malaria** – **suspected**: fever or history of fever (with chills, headache, body ache) in an endemic area; ★ **confirmed**: ★ **positive blood smear or rapid diagnostic test**. ★ **Severe malaria**: confirmed parasitaemia with impaired consciousness, convulsions, severe anaemia, jaundice, respiratory distress, shock, bleeding, hypoglycaemia or hyperparasitaemia.
+  - ★ **Acute diarrhoeal disease / suspected cholera** – ★ **three or more loose or watery stools in 24 hours**; ★ suspected cholera: acute watery diarrhoea with **severe dehydration or death** in a person over 2 (or 5) years, or acute watery diarrhoea in **any** patient **in an area where a cholera outbreak is occurring**; ★ **confirmed**: *Vibrio cholerae* O1 or O139 isolated from stool.
+  - ★ **Measles** – fever **and** maculopapular rash **and** cough, coryza or conjunctivitis; ★ **confirmed**: measles-specific IgM positive or epidemiological link to a confirmed case.
+  - ★ **Acute Encephalitis Syndrome (AES)** – a person of any age, at any time of year, with ★ **acute onset of fever and a change in mental status** (confusion, disorientation, coma or inability to talk) ★ **and/or new onset of seizures** (excluding simple febrile seizures); ★ **JE-confirmed** by IgM in serum or CSF.
+  - ★ **Acute Flaccid Paralysis (AFP)** – ★ **any child under 15 years** with **acute onset of flaccid paralysis**, or **any person of any age** in whom the clinician **suspects poliomyelitis** — ★ every case must be reported and investigated with two stool samples.
+  - ★ **Kala-azar** – fever for **more than 2 weeks** with **splenomegaly** in an endemic area, not responding to antimalarials and antibiotics; ★ **confirmed** by **rK39 rapid test** or demonstration of parasites.
+  - ★ **Scrub typhus** – acute febrile illness with **eschar** and/or compatible features in an exposed person; confirmed by IgM ELISA or PCR.
+- ★ **Practical rule** – use ★ **the national programme's current case definition verbatim**, write it on the **line list**, apply it **consistently** to every patient, and ★ **do not change it in the middle of an investigation** without recording the change and re-reviewing earlier cases.
+
+## 4. Early warning signals
+- ★ **Purpose** – to detect **the beginning** of an outbreak, when a handful of cases can still be contained, rather than after hundreds are ill.
+- ★ **Signals from surveillance data**:
+  - ★ A **rise above the expected number** of cases of a syndrome or disease for that week, locality and season — compared with ★ the **same week in previous years** and with the previous weeks.
+  - ★ **Clustering** of cases in **place** (one street, school, hostel, village, ward, factory, wedding) or in **time**.
+  - ★ Crossing a defined ★ **threshold** — many programmes use a ★ **mean plus two standard deviations** or the ★ **third quartile of the previous 5 years' weekly values** as the alert line (an "epidemic channel"); for malaria, a ★ **fixed proportional rise above the previous weeks** triggers investigation.
+  - ★ **Any single case of a high-priority disease** — ★ **cholera, plague, polio/AFP, diphtheria, measles in an eliminated setting, Nipah, CCHF, KFD, Zika, anthrax, rabies, Guillain-Barré clusters, neonatal tetanus, or a death from any undiagnosed febrile illness** — ★ **one case is an outbreak** and requires immediate reporting and investigation.
+  - ★ **Unusual features** – an unexpected **season**, age group, severity, **clinical presentation**, or **failure to respond to standard treatment** (suggesting drug resistance or a wrong diagnosis).
+  - ★ **Deaths** — ★ any **death from a communicable disease**, especially a cluster of deaths or a death in a previously healthy young person.
+- ★ **Community and event-based signals (often the earliest of all)** – ★ reports from **ASHA, anganwadi workers, school teachers (absenteeism), chemists (sudden sales of ORS or antipyretics)**, village leaders, ★ **media and social media rumours**, ★ **unusual animal events** — ★ **rat fall** (plague), ★ **dead crows or birds**, **sick or dead poultry** (avian influenza), ★ **dead or sick bats, pigs or monkeys** (Nipah, JE, KFD), ★ **mass fish deaths**, cattle abortions (brucellosis) — and ★ **absenteeism** in schools or workplaces.
+- ★ **Environmental and risk signals** – ★ **floods and water-logging** (cholera, leptospirosis, dengue), ★ **drinking water contamination or pipeline leakage near sewers**, ★ **breakdown of chlorination**, ★ **drought and water storage** (dengue), ★ **mass gatherings, fairs and pilgrimages**, ★ **population displacement and camps**, ★ **rising vector indices** (Unit 2), ★ **low immunisation coverage** pockets, and ★ **interruption of health services**.
+- ★ **What to do with a signal** – ★ **verify it first** (is it real, is it the same disease, is the number genuinely unusual?), ★ **report it immediately** to the medical officer and the district surveillance unit **without waiting for the weekly report**, ★ **record the source, date and details**, and ★ **begin preliminary investigation** — ★ **never dismiss a rumour without checking**, and ★ **never delay reporting in order to "confirm" a diagnosis first**.
+
+## 5. Reporting formats
+- ★ **Why formats matter** – standard formats make data **comparable across the country**, ensure nothing essential is missed, and allow **aggregation and analysis**; ★ improvised reporting is unusable.
+- ★ **The line list — the single most important outbreak document**:
+  - ★ One **row per case**, with columns for: **serial number**, **name**, ★ **age**, ★ **sex**, ★ **complete address** (village/ward, house number, landmark), **contact number**, ★ **date of onset of symptoms**, **date of reporting**, ★ **signs and symptoms**, ★ **case definition category** (suspected/probable/confirmed), **specimen taken and date**, ★ **laboratory result**, **treatment given**, ★ **outcome** (recovered/admitted/referred/★ **died, with date**), **source of water and food**, **immunisation status** (for vaccine-preventable diseases), **travel and contact history**, and ★ **remarks**.
+  - ★ Keep it **updated daily** during an outbreak and ★ use it to generate the **epidemic curve, spot map and attack rates**.
+- **Standard IDSP/IHIP formats** – ★ the **S, P and L forms** (section 2), the ★ **weekly summary**, the ★ **Early Warning Signal / outbreak alert report**, the ★ **preliminary outbreak investigation report** (within 24–48 hours), the ★ **detailed/final outbreak investigation report**, and the ★ **laboratory specimen referral form**.
+- **Programme-specific formats** – ★ **NCVBDC** monthly/weekly malaria, dengue and kala-azar reports; **fever survey and blood slide registers**; ★ **spray and larvicide registers** (Unit 2); **LLIN distribution records**; ★ **Ni-kshay** TB notification; ★ **AFP case investigation form**; **measles–rubella case investigation form**; ★ **death reporting and verbal autopsy** formats.
+- ★ **Principles of good reporting**:
+  1. ★ **Timeliness** — on time, every week, ★ and **immediately** for alerts; ★ **late data cannot prevent an outbreak**.
+  2. ★ **Completeness** — every unit reporting, every column filled, ★ **nil reports sent**.
+  3. ★ **Accuracy** — verified numbers, ★ no duplication (★ check that the same patient is not counted at sub-centre, PHC and hospital), correct case definition applied.
+  4. ★ **Legibility and correct units**; dates written unambiguously (★ **dd/mm/yyyy**).
+  5. ★ **Confidentiality** — names and addresses are collected for public health action, ★ not for public disclosure; ★ never publish or share patient identities, and be especially careful with ★ stigmatising diseases (HIV, TB, COVID-19) and on ★ **social media and WhatsApp**.
+  6. ★ **Analysis and feedback** — ★ the reporting unit must also **use** its own data (plot a simple graph, compare with last year) and ★ receive feedback from the district; ★ surveillance without feedback collapses, because staff stop believing the forms matter.
+  7. ★ **Archive** — keep registers and reports securely for the required period.
+
+## Summary
+- Epidemiology studies the distribution and determinants of disease in populations through the agent–host–environment triad and describes occurrence as endemic, epidemic or outbreak, pandemic, sporadic or clustered, measured by incidence, prevalence, attack rate, secondary attack rate, case fatality rate and malaria indicators such as API (high risk at 2 or more), SPR and ABER (at least 10 %), and analysed by time through epidemic curves distinguishing point source, continuing source and propagated spread, by place through spot maps and by person through age, sex, occupation and exposure.
+- Surveillance is the continuous collection, analysis and interpretation of data with timely dissemination for action, in passive, active, sentinel, syndromic and event-based forms; India's IDSP, launched in 2004 and now running on the near-real-time case-based IHIP platform, operates central, state and district surveillance units with rapid response teams and reports weekly through S forms from health workers, P forms from medical officers and L forms from laboratories, with mandatory nil reporting and immediate same-day reporting of outbreaks, complemented by NCVBDC, Ni-kshay, AFP and measles surveillance and the IHR 2005 requirement to notify WHO within 24 hours of a potential PHEIC.
+- Case definitions provide standard clinical, laboratory and epidemiological criteria classified as suspected, probable or confirmed, with broad sensitive definitions used early in an outbreak and tighter confirmed definitions later for analysis; working definitions exist for dengue with its warning signs and severe criteria, malaria, acute diarrhoeal disease and cholera, measles, acute encephalitis syndrome, acute flaccid paralysis in children under 15, kala-azar and scrub typhus, and the national definition must be used verbatim, recorded on the line list and applied consistently.
+- Early warning signals include rises above expected counts for the week, locality and season, clustering in place or time, crossing statistical thresholds such as mean plus two standard deviations, any single case of a high-priority disease such as cholera, plague, AFP, diphtheria or Nipah, unusual seasons, ages, severity or treatment failure, and any communicable disease death — alongside community signals from ASHAs, teachers, chemists, rumours, rat fall, dead birds, bats or fish and school absenteeism, and environmental signals including floods, water contamination, chlorination failure, mass gatherings, displacement, rising vector indices and immunisation gaps — all of which must be verified, reported immediately without awaiting confirmation, recorded and investigated.
+- Reporting uses standard formats so data are comparable, centred on the line list with one row per case recording identity, age, sex, address, date of onset, symptoms, case category, specimens, results, treatment and outcome, updated daily and used to build epidemic curves, spot maps and attack rates, alongside S, P and L forms, early warning signal and preliminary and final outbreak reports, and programme formats; good reporting is timely, complete with nil reports, accurate and free of duplication, legible with unambiguous dates, confidential especially for stigmatising conditions and on social media, analysed and fed back locally, and properly archived.
+
+## Check your understanding
+1. Define epidemiology and name the three parts of the epidemiological triad.
+2. Distinguish endemic, epidemic, pandemic and sporadic.
+3. Give the formulas for incidence, prevalence, attack rate and case fatality rate.
+4. Calculate the attack rate and case fatality rate if 80 of 4000 villagers fall ill and 4 die.
+5. Define API and state the threshold for a high-risk area; calculate it for 200 cases in 40,000 people.
+6. What does ABER measure and what is the minimum expected value?
+7. What do point source, continuing source and propagated epidemic curves look like?
+8. Define surveillance and distinguish passive, active and syndromic surveillance.
+9. Who completes the S, P and L forms and what does each contain?
+10. What is the IDSP reporting week and when must an outbreak be reported?
+11. Why is nil reporting mandatory?
+12. What does IHR 2005 require of countries?
+13. What are the three components of a case definition and the three standard categories?
+14. Why should a broad definition be used early in an outbreak and a narrow one later?
+15. Give the case definitions for acute diarrhoeal disease, AES and AFP.
+16. List the warning signs of dengue.
+17. List eight early warning signals from surveillance data.
+18. List eight community or environmental early warning signals.
+19. Which diseases constitute an outbreak with a single case?
+20. What should you do when you receive a rumour of unusual deaths in a village?
+21. List twelve columns of an outbreak line list.
+22. Give seven principles of good reporting.
+23. Why does surveillance collapse without feedback?
+
+## Answers
+1. The study of the distribution and determinants of health-related states or events in specified populations and the application of this study to control health problems; the triad is agent, host and environment.
+2. Endemic — the constant presence of a disease in an area; epidemic — cases clearly in excess of the expected number for that place and time; pandemic — an epidemic spreading across countries and continents; sporadic — scattered irregular cases with no pattern.
+3. Incidence = new cases in a period ÷ population at risk × 1000; prevalence = all existing cases ÷ population × 100 or 1000; attack rate = (number who became ill ÷ number exposed) × 100; case fatality rate = (deaths from the disease ÷ total cases) × 100.
+4. Attack rate = (80 ÷ 4000) × 100 = 2 %; case fatality rate = (4 ÷ 80) × 100 = 5 %.
+5. The Annual Parasite Incidence is confirmed malaria cases in a year ÷ population under surveillance × 1000; an API of 2 or more indicates a high-risk area; (200 ÷ 40,000) × 1000 = 5.
+6. The Annual Blood Examination Rate measures surveillance effort — the proportion of the population whose blood is examined — and should be at least 10 %.
+7. A point source shows a single sharp peak with all cases within one incubation period; a continuing common source shows a prolonged plateau; a propagated epidemic shows successive peaks about one incubation period apart.
+8. The continuous, systematic collection, analysis and interpretation of health data with timely dissemination to those who need to know; passive surveillance relies on routine facility reporting, active surveillance involves health workers seeking out cases, and syndromic surveillance counts symptom complexes rather than laboratory diagnoses for rapid early warning.
+9. The S form is completed by health workers such as ASHAs and ANMs and records syndromes; the P form is completed by medical officers and records clinically diagnosed cases; the L form is completed by laboratories and records laboratory-confirmed cases.
+10. Monday to Sunday; an outbreak or unusual event must be reported immediately the same day by phone, email or portal, without waiting for the weekly report.
+11. Because a blank return cannot be distinguished from a missing return, so silence could hide an outbreak.
+12. To develop core surveillance and response capacities and to notify WHO within 24 hours, through a National IHR Focal Point, of events that may constitute a Public Health Emergency of International Concern.
+13. Clinical, laboratory and epidemiological criteria; suspected, probable and confirmed.
+14. A broad definition early ensures no cases are missed and the true extent is understood; a narrow confirmed definition later gives accurate analysis, attack rates and reporting.
+15. Acute diarrhoeal disease — three or more loose or watery stools in 24 hours; AES — acute onset of fever with a change in mental status and/or new onset of seizures excluding simple febrile seizures, at any age and any time of year; AFP — any child under 15 with acute onset of flaccid paralysis, or any person of any age in whom poliomyelitis is suspected.
+16. Abdominal pain or tenderness, persistent vomiting, clinical fluid accumulation, mucosal bleeding, lethargy or restlessness, liver enlargement over 2 cm, and increasing haematocrit with falling platelets.
+17. A rise above the expected number for that week and locality, clustering in place or time, crossing a statistical threshold, a single case of a high-priority disease, an unusual season, an unusual age group, unusual severity or presentation, failure to respond to standard treatment, and any death from a communicable disease (any eight).
+18. Reports from ASHAs, anganwadi workers or teachers, school or workplace absenteeism, sudden chemist sales of ORS or antipyretics, media and social media rumours, rat fall, dead crows or birds, sick or dead poultry, dead bats, pigs or monkeys, mass fish deaths, floods and water-logging, drinking water contamination or chlorination failure, mass gatherings, displacement and camps, rising vector indices, low immunisation pockets (any eight).
+19. Cholera, plague, polio or AFP, diphtheria, measles in an eliminated setting, Nipah, CCHF, KFD, Zika, anthrax, rabies, neonatal tetanus and any death from an undiagnosed febrile illness.
+20. Verify it, report it immediately to the medical officer and district surveillance unit without waiting for the weekly report or for diagnostic confirmation, record the source, date and details, and begin preliminary investigation — never dismiss a rumour without checking.
+21. Serial number, name, age, sex, complete address, contact number, date of onset, date of reporting, symptoms and signs, case definition category, specimen taken and date, laboratory result, treatment given, outcome including date of death, water and food source, immunisation status, travel and contact history, remarks (any twelve).
+22. Timeliness including immediate alerts, completeness with nil reports, accuracy without duplication, legibility with unambiguous dates, confidentiality especially for stigmatising diseases and on social media, local analysis and feedback, and secure archiving.
+23. Because staff stop believing the forms matter when they never see their data used or hear anything back, so completeness and timeliness deteriorate.
+
+=== Unit 5 – Outbreak Response: Study Notes
+## What you will learn in this unit
+- The steps of outbreak investigation
+- Rapid response teams
+- Control measures
+- Disinfection
+- Health education during epidemics
+- The post-outbreak report
+
+> Why this matters to you: when an outbreak starts, confusion, rumour and panic arrive first. The ten steps in this unit are the discipline that turns panic into control — and most of the work (listing cases, collecting specimens, chlorinating water, talking to households) is done by field staff, not by specialists.
+
+## 1. The ten steps of outbreak investigation
+- ★ The classical steps are performed ★ **in parallel rather than strictly in sequence** — ★ **control measures must begin immediately** and not wait for the investigation to finish.
+
+| Step | What is done |
+|---|---|
+| ★ **1. Prepare for field work** | Assemble the ★ **team**, forms, line list, ★ **specimen containers, cold chain, ice packs**, PPE, ★ **chlorine and ORS**, medicines, maps, transport, cameras and funds; ★ **inform local authorities** and define roles |
+| ★ **2. Verify the diagnosis** | ★ **See the patients yourself**, review records and laboratory results, ★ **confirm it is really the disease reported** (and not mis-labelled), and ★ **collect specimens before treatment** where possible |
+| ★ **3. Confirm the existence of an outbreak** | ★ Compare the **current number with the expected number** for that week, locality and season using past data; ★ exclude artefacts — better reporting, a new diagnostic test, a new doctor, population influx, or change in case definition |
+| ★ **4. Define and identify cases** | ★ Write the **case definition** (suspected/probable/confirmed), then ★ **actively search for cases** — house-to-house survey, review of hospital and private clinic records, chemists, schools, ★ and prepare the **line list** |
+| ★ **5. Describe by time, place and person** | ★ Draw the ★ **epidemic curve**, ★ **spot map** and ★ **attack rates by age, sex, locality and exposure**; ★ this is where the source usually becomes apparent |
+| ★ **6. Develop a hypothesis** | ★ State **what the source and mode of transmission are** — based on the descriptive analysis, the incubation period and local knowledge (e.g. "contamination of the piped supply from a sewage leak near house 42") |
+| ★ **7. Test the hypothesis** | ★ **Analytical study** — ★ **case–control** (compare exposures of cases and controls, giving an **odds ratio**) or ★ **cohort** (compare attack rates in exposed and unexposed, giving a **relative risk**); plus ★ **environmental investigation and laboratory testing** of water, food and vectors |
+| ★ **8. Refine the hypothesis / additional studies** | If unexplained, ★ reconsider, search for more cases, and carry out further environmental or laboratory work |
+| ★ **9. Implement control and prevention measures** | ★ **Started on day one and continued** — directed at the **source**, the **route of transmission** and the **susceptible host** (section 3) |
+| ★ **10. Communicate findings** | ★ **Preliminary report within 24–48 hours**, ★ **final written report**, feedback to the community and authorities, and ★ **recommendations to prevent recurrence** |
+
+- ★ **Worked logic of an investigation** – if the epidemic curve shows ★ **a single sharp peak**, cases cluster ★ **around one water source** on the spot map, and attack rates are ★ **highest in households served by that source and lowest in those using a different one**, the hypothesis of ★ **a point-source waterborne outbreak** is strong — and ★ **chlorination and an alternative supply must begin at once**, before any laboratory result arrives.
+
+## 2. Rapid response teams (RRTs)
+- ★ **Definition** – a **pre-formed, trained, multidisciplinary team** at ★ **district, state and national level** that can be ★ **mobilised within 24 hours** to investigate and control an outbreak.
+- ★ **Composition (typical district RRT)** – ★ **epidemiologist** (or district surveillance officer), ★ **clinician (physician/paediatrician)**, ★ **microbiologist/laboratory technician**, ★ **entomologist or vector control officer**, and support members as needed — ★ public health nurse, ★ health educator/IEC officer, ★ sanitary/public health inspector, veterinarian (★ for zoonoses, under **One Health**), data manager and logistics officer.
+- ★ **Functions** – rapid field investigation, ★ **confirmation of the outbreak**, specimen collection and dispatch, ★ **initiation of control measures**, clinical case management support, ★ **vector and environmental assessment**, ★ **risk communication**, coordination with other departments, and ★ **reporting**.
+- ★ **Readiness — what must be in place before an outbreak**:
+  - ★ A **named team with a deputy for each member**, contact numbers kept current, and an ★ **on-call roster**.
+  - ★ **Pre-positioned kits** — ★ specimen containers and transport media, ★ **cold boxes and ice packs**, swabs, blood tubes, PPE, ★ **chlorine tablets/bleaching powder and ORS**, ★ **rapid test kits**, insecticides and spray equipment, forms, stationery, torch, GPS/phone, camera.
+  - ★ **Transport and funds** available at short notice (★ delays in arranging a vehicle are a frequent cause of late response).
+  - ★ **Training and mock drills**, and ★ **laboratory linkage** with a named referral laboratory and the ★ **specimen referral and transport mechanism**.
+  - ★ **Communication protocol** — who informs whom, who speaks to the press, and who reports to the state and centre.
+- ★ **One Health** – outbreaks of **zoonoses** (plague, Nipah, avian influenza, brucellosis, rabies, leptospirosis, KFD, CCHF, scrub typhus) require ★ **joint investigation with animal husbandry, veterinary, wildlife and forest departments**; India's ★ **National One Health Mission** supports this coordination.
+
+## 3. Control measures
+- ★ Control is directed at ★ **the three links in the chain of transmission** — ★ **the source/reservoir**, ★ **the route of transmission**, and ★ **the susceptible host** — and must begin ★ **immediately and simultaneously**.
+
+| Target | Measures |
+|---|---|
+| ★ **Source / reservoir** | ★ **Early diagnosis and prompt complete treatment** of cases (★ treatment is also prevention — it removes the reservoir, as in malaria, TB, kala-azar and cholera); ★ **isolation** where person-to-person spread occurs (★ pneumonic plague, diphtheria, measles, COVID-19); ★ **contact tracing, surveillance of contacts and chemoprophylaxis** where indicated; ★ **animal reservoir control** (rodent destruction, culling of infected poultry, dog vaccination); ★ **notification** |
+| ★ **Route of transmission** | ★ **Safe water** (chlorination, alternative supply, repair of leaks, ★ **never allow a sewage–water cross connection**), ★ **safe excreta disposal and sanitation**, ★ **food safety** (closing an implicated eating place, safe cooking, hand hygiene among handlers), ★ **vector control** (Unit 3), ★ **disinfection** (section 4), ★ **hand hygiene**, ★ **respiratory etiquette and masks**, ★ **restriction of mass gatherings** where justified, ★ **safe handling of bodies** in certain diseases, ★ **blood and injection safety** |
+| ★ **Susceptible host** | ★ **Immunisation** (★ outbreak response immunisation for measles and diphtheria; ★ **oral cholera vaccine** campaigns; JE and typhoid vaccination), ★ **chemoprophylaxis** (doxycycline for leptospirosis in floods, rifampicin for meningococcal contacts), ★ **personal protection** (nets, repellents, clothing, boots), ★ **nutrition and vitamin A** (measles), ★ **ORS and zinc** distribution, and ★ **health education** (section 5) |
+
+- ★ **Essential immediate actions in a diarrhoeal/cholera outbreak** – ★ **set up ORS corners and treatment points with IV fluids**, ★ **train on ORS and zinc**, ★ **chlorinate all water sources** and ★ **test residual chlorine**, ★ **supply chlorine tablets to households**, ★ **identify and repair the contamination point**, ★ **ban unsafe food and ice sale** where indicated, ★ **promote hand washing**, ★ **collect stool specimens in Cary–Blair medium before antibiotics**, and ★ **consider oral cholera vaccine** per policy.
+- ★ **Essential immediate actions in a dengue outbreak** – ★ **source reduction campaign** in a defined radius, ★ **household container management and dry day**, ★ **indoor and peri-domestic space spraying** of the affected and surrounding houses, ★ **larviciding of unremovable containers**, ★ **fever surveillance and house-to-house search**, ★ **ensure platelet and fluid management capacity and referral pathways in hospitals**, ★ **warning-sign education**, and ★ **protect admitted dengue patients with nets or screening so they do not infect local mosquitoes**.
+- ★ **Essential immediate actions in a malaria outbreak** – ★ **active fever surveillance with RDT/slides and radical treatment**, ★ **IRS in the affected area**, ★ **LLIN distribution**, ★ **larval source management**, and ★ **stock of antimalarials and referral for severe cases**.
+- ★ **Do not forget** – ★ **clinical care capacity** (beds, fluids, oxygen, drugs, referral and transport), ★ **staff protection and vaccination**, ★ **logistics and stock**, ★ **coordination with the district administration**, and ★ **continuity of routine services**, which collapse during a poorly managed outbreak.
+
+## 4. Disinfection
+- ★ **Definitions (recap)** – **cleaning** (physical removal of dirt — ★ must come first), **disinfection** (killing most pathogens on objects and surfaces), **sterilisation** (killing all organisms including spores), **antisepsis** (on living tissue).
+- **Types in outbreak work**:
+  - ★ **Concurrent disinfection** – ★ **immediate** disinfection of discharges, excreta, linen, utensils, surfaces and hands ★ **while the patient is still infectious**.
+  - ★ **Terminal disinfection** – after recovery, death or transfer — cleaning and disinfecting the room, bedding and belongings; ★ **fumigation of rooms is now considered unnecessary and ineffective for most diseases** and has been replaced by **thorough cleaning, sunlight and ventilation**.
+  - **Prophylactic disinfection** – routine measures such as ★ **water chlorination**, milk pasteurisation and hand hygiene.
+- ★ **Water disinfection — the most important outbreak measure for waterborne disease**:
+
+| Method | Practical detail |
+|---|---|
+| ★ **Chlorination** | ★ Bleaching powder (**stable bleaching powder, about 30–33 % available chlorine**) or ★ **sodium hypochlorite**; ★ the aim is ★ **free residual chlorine of 0.5 mg/L (0.5 ppm) after 30 minutes contact** at the point of delivery (★ raised to **1 mg/L or more during an outbreak**); ★ tested with an ★ **orthotolidine or DPD comparator / chlorine test strips**; ★ **chlorine demand** must be met first, so ★ **turbid water must be cleared before chlorination** |
+| ★ **Well disinfection** | ★ Calculate well volume (★ **πr²h**, i.e. **3.14 × radius² × depth**, in cubic metres = **kilolitres**), ★ apply bleaching powder at the dose prescribed (★ commonly about **2.5 g of bleaching powder per 1000 litres** to give 1 ppm, adjusted for chlorine demand), ★ mix by lowering and raising a bucket, ★ **leave for 1 hour before use**, ★ then **test residual chlorine**, and ★ **repeat weekly or after flooding** |
+| ★ **Household treatment** | ★ **Boiling — rolling boil for 1 minute** (★ the most reliable household method), ★ **chlorine tablets** (as per label, usually 1 tablet per litre or per 20 litres depending on strength), ★ **sodium hypochlorite solution drops**, ★ **filtration** (ceramic, candle, membrane), ★ **SODIS (solar disinfection in clear PET bottles for 6 hours of full sun)**, ★ and ★ **safe storage in a covered narrow-mouthed container with a tap or ladle — never dipping hands or cups** |
+| ★ **Supply repair** | ★ Identify and **repair leaks and cross-connections with sewers**, ★ **flush and super-chlorinate mains**, ★ maintain pressure, and ★ **test samples bacteriologically (H₂S strip test or culture)** |
+
+- ★ **Disinfection of excreta, linen and surfaces** – ★ **1 % sodium hypochlorite (10,000 ppm)** for **blood and body fluid spills** and ★ **0.5 %** for general contaminated surfaces (★ contact time per protocol); ★ soak soiled **linen** in hypochlorite or ★ **boil/hot wash** then sun-dry; ★ treat **excreta** with bleaching powder or lime where there is no sewer before burial in a pit; ★ clean **utensils** with hot water and detergent; ★ disinfect **vehicles and stretchers**; ★ clean **floors and surfaces** with detergent first, then disinfectant.
+- ★ **Hand hygiene — the single most effective personal measure** – ★ **soap and water** for **40–60 seconds** when hands are soiled or after using the toilet, and ★ **always with soap and water (not alcohol gel) for spore-forming organisms** such as ★ ***C. difficile*** and ★ **anthrax**; ★ **alcohol-based hand rub (60–80 %) for 20–30 seconds** otherwise; ★ provide **hand-washing stations with soap** in affected areas and ★ **teach the technique**, not just the message.
+- ★ **Safe handling of the dead** – follow ★ **national guidance for the specific disease**; for most diseases standard precautions suffice, while ★ **high-consequence infections (plague pneumonic, viral haemorrhagic fevers, Nipah)** require ★ **full PPE, body bags, minimal handling, restriction of washing and viewing (★ while allowing families to see the face where safe)**, trained teams and ★ **prompt burial or cremation**; ★ always **explain to the family with respect** and ★ accommodate religious needs as far as safety allows.
+- ★ **Common disinfection errors** – ★ using disinfectant on a dirty surface, ★ **wrong dilution**, ★ **insufficient contact time**, ★ solutions made with hot water or kept too long (★ hypochlorite must be made **fresh daily** and kept in a **dark, closed container**), ★ **mixing hypochlorite with acid or ammonia-based cleaners** (★ releases toxic chlorine gas), ★ topping up part-used containers, and ★ **chlorinating turbid water without first reducing turbidity**.
+
+## 5. Health education during epidemics
+- ★ **Why it is central** – in an epidemic, ★ **people's behaviour determines the outcome** — whether they boil water, empty coolers, sleep under nets, seek treatment early, accept vaccination, or panic, hide cases and attack health workers. ★ **Rumour spreads faster than the disease.**
+- ★ **Risk communication principles (WHO)**:
+  1. ★ **Be first** – ★ the first credible voice shapes understanding; silence is filled by rumour.
+  2. ★ **Be right** – accurate, verified information; ★ **say what is known, what is not known, and what is being done**.
+  3. ★ **Be credible** – honesty and transparency; ★ **never deny or minimise an outbreak** (★ the fastest way to lose public trust permanently).
+  4. ★ **Express empathy** – acknowledge fear, loss and inconvenience.
+  5. ★ **Promote action** – ★ give **specific, feasible things people can do** (★ "empty and scrub your cooler every Sunday"), not vague advice.
+  6. ★ **Show respect** – involve the community, listen to their concerns, and work with ★ **trusted local voices** (panchayat members, religious leaders, teachers, ASHAs, youth clubs, self-help groups).
+- ★ **Key messages must be** – ★ **simple** (★ one to three actions), ★ **specific**, ★ **in the local language and dialect**, ★ **culturally acceptable**, ★ **repeated through several channels**, ★ **consistent across all spokespersons**, and ★ **demonstrated, not just announced** (★ show how to scrub a container, show how to make ORS, show how to tuck a net).
+- **Channels** – ★ **interpersonal** (house visits, ASHA and anganwadi contact, ★ the most persuasive), **group** (village meetings, mahila mandal, self-help groups, school assemblies, ★ **Village Health Sanitation and Nutrition Committees**), **mass media** (radio, TV, newspaper, ★ **miking/loudspeaker announcements**), ★ **print** (posters, pamphlets, wall paintings, hoardings), ★ **folk media** (street plays, songs, puppet shows — highly effective in rural India), ★ **schools** (children as change agents — ★ "each one teach one"), and ★ **digital** (SMS, ★ **WhatsApp groups**, social media — ★ which also spread misinformation that must be countered quickly).
+- ★ **Managing rumours and misinformation** – ★ **monitor** what is being said, ★ **respond quickly with facts in the same channel**, ★ **do not ridicule** beliefs, ★ **explain the reasoning** rather than issuing orders, ★ **use trusted local figures to carry correct messages**, and ★ **address the real grievance** behind resistance (previous bad experience, mistrust, loss of income from restrictions, fear of hospitals).
+- ★ **Common epidemic messages**:
+  - **Dengue** – ★ **weekly dry day, scrub containers, cover tanks, clear tyres and waste, wear full sleeves, use repellents by day**, ★ **go to hospital for warning signs — abdominal pain, persistent vomiting, bleeding, lethargy**, ★ **do not take aspirin or ibuprofen** (★ bleeding risk) and ★ **do not seek platelet transfusion without medical advice**.
+  - **Cholera/diarrhoea** – ★ **drink only boiled or chlorinated water**, ★ **wash hands with soap after defecation and before eating**, ★ **use a toilet**, ★ **eat freshly cooked hot food**, ★ **start ORS at home immediately** and ★ **continue feeding and breastfeeding**, ★ **go to the treatment point for sunken eyes, lethargy or inability to drink**.
+  - **Malaria** – ★ **sleep under the net every night**, ★ **get a blood test for every fever**, ★ **complete the full treatment**, ★ **remove stagnant water**.
+  - **Kala-azar** – ★ **two weeks of fever with an enlarged spleen needs testing**, ★ **treatment is free**, ★ **allow and do not re-plaster after spraying**, ★ **sleep on a cot under a net**.
+  - **Leptospirosis/floods** – ★ **avoid wading, wear boots, cover cuts, do not drink flood water, report fever early**.
+- ★ **Crucially** – ★ **tell people where and when to seek care**, ★ **reassure them that treatment is free**, ★ **reduce stigma**, and ★ **feed back progress** so the community sees the effect of its own effort.
+
+## 6. The post-outbreak report
+- ★ **Why** – ★ it is a **legal and programme record**, it ★ **explains what happened and why**, it ★ **identifies the system failures** (water supply, sanitation, vector control, immunisation gaps, late reporting), it ★ **prevents recurrence**, and it ★ **teaches**. ★ **An outbreak that produces no report teaches nothing and will happen again.**
+- ★ **Standard structure of an outbreak investigation report**:
+  1. ★ **Title, place, date and authors** (team members and designations).
+  2. ★ **Summary/abstract** — ★ what happened, how many cases and deaths, the cause, and the main actions and recommendations (★ written last, read first).
+  3. ★ **Background** — the area, population, geography, water supply, sanitation, health facilities, previous outbreaks.
+  4. ★ **How the outbreak was detected and reported** — ★ the signal, the dates of onset, reporting, and the team's arrival (★ these intervals measure the system's timeliness).
+  5. ★ **Methods** — ★ **case definition used**, case search method, line listing, specimens collected and where tested, environmental and entomological investigation, any analytical study design.
+  6. ★ **Results** — ★ **total cases and deaths**, ★ **attack rate and case fatality rate** (★ overall and by age, sex and locality), ★ the **epidemic curve**, ★ the **spot map**, ★ **laboratory results**, ★ **environmental findings** (water sample results, residual chlorine, sanitary survey), ★ **entomological findings (indices)**, and ★ **analytical results (odds ratio/relative risk)** if a study was done.
+  7. ★ **Discussion** — ★ **the probable source and mode of transmission with the reasoning**, why the outbreak occurred, ★ **limitations** of the investigation.
+  8. ★ **Control measures taken**, with dates and coverage.
+  9. ★ **Recommendations** — ★ **specific, feasible, time-bound and addressed to a named department** (★ not "improve sanitation" but "repair the leaking main at Ward 7 junction — Public Health Engineering Department — within one month").
+  10. ★ **Annexures** — line list, formats, laboratory reports, photographs, maps, team composition.
+- ★ **Timelines** – ★ a **preliminary report within 24–48 hours** of investigation, ★ **interim updates** during the outbreak, and ★ a **final report within 2–4 weeks of the outbreak's end** (★ per programme requirement).
+- ★ **Declaring an outbreak over** – ★ when **no new cases occur for twice the maximum incubation period** after the last case (★ e.g. **10 days for cholera**, **two 21-day cycles for Ebola**) and surveillance remains active; ★ **continue surveillance after the declaration**, as resurgence is common.
+- ★ **Afterwards** – ★ **debrief the team**, ★ **feed back to the community and panchayat**, ★ **follow up the recommendations** (★ the most commonly neglected step — ★ an unimplemented recommendation is an outbreak waiting to recur), ★ **update preparedness plans and stocks**, ★ **retrain where gaps were found**, and ★ **document the lessons** — including what the team did badly, which is where the real learning lies.
+
+## Summary
+- Outbreak investigation follows ten steps performed in parallel — preparing for field work, verifying the diagnosis by seeing patients and collecting specimens, confirming an excess over expected numbers while excluding artefacts, defining and actively searching for cases with a line list, describing by time, place and person through the epidemic curve, spot map and attack rates, developing and testing a hypothesis by case–control or cohort study with environmental and laboratory work, refining it, implementing control measures from day one, and communicating findings in preliminary and final reports with recommendations.
+- Rapid response teams are pre-formed, trained, multidisciplinary district, state and national teams mobilisable within 24 hours, comprising an epidemiologist, clinician, microbiologist, entomologist and support members including a veterinarian for zoonoses, and depending for effectiveness on named members with deputies, pre-positioned specimen, cold chain, PPE, chlorine, ORS and insecticide kits, assured transport and funds, training and drills, laboratory linkage and a clear communication protocol, working with animal health departments under One Health.
+- Control measures act simultaneously on the source through early diagnosis and complete treatment, isolation, contact tracing, prophylaxis, animal reservoir control and notification; on transmission through safe water, sanitation, food safety, vector control, disinfection, hand hygiene, respiratory precautions and safe handling of bodies; and on the host through immunisation including outbreak response and oral cholera vaccine, chemoprophylaxis, personal protection, nutrition, ORS and zinc and health education — with disease-specific immediate packages for cholera, dengue and malaria and attention to clinical capacity, staff protection, logistics and continuity of routine services.
+- Disinfection comprises concurrent, terminal and prophylactic measures, with fumigation now obsolete in favour of cleaning, sunlight and ventilation; water disinfection is the key outbreak measure, aiming at 0.5 mg/L free residual chlorine after 30 minutes (higher during outbreaks) verified by comparator, with well volume calculated as πr²h and dosed accordingly, household boiling, chlorine tablets, filtration, SODIS and safe narrow-mouthed storage, and supply repair; surfaces and spills are treated with 0.5–1 % hypochlorite made fresh daily and never mixed with acids, hands washed with soap for 40–60 seconds, and bodies handled according to disease-specific guidance with respect for families.
+- Health education determines outbreak outcomes because behaviour and rumour spread faster than disease; risk communication must be first, right, credible, empathetic, action-promoting and respectful, delivering one to three simple, specific, local-language, culturally acceptable, demonstrated and consistent messages through interpersonal, group, mass media, print, folk, school and digital channels, with rumours monitored and answered quickly in the same channel without ridicule, underlying grievances addressed, and disease-specific messages for dengue, cholera, malaria, kala-azar and leptospirosis that tell people where to seek free care and reduce stigma.
+- The post-outbreak report records what happened and why, identifies system failures and prevents recurrence, following a standard structure of title and authors, summary, background, detection and reporting intervals, methods including the case definition, results with attack and case fatality rates, epidemic curve, spot map and laboratory, environmental and entomological findings, discussion of the probable source with limitations, control measures with dates, specific time-bound recommendations addressed to named departments, and annexures — delivered preliminarily within 24–48 hours and finally within two to four weeks, with the outbreak declared over after twice the maximum incubation period without cases, followed by debriefing, community feedback, and the frequently neglected but essential follow-up of recommendations.
+
+## Check your understanding
+1. List the ten steps of outbreak investigation.
+2. Why must control measures begin before the investigation is complete?
+3. What artefacts can falsely suggest an outbreak?
+4. What three descriptive analyses are done in step five, and what can each reveal?
+5. What is the difference between a case–control and a cohort study, and which measure does each give?
+6. Who should be in a district rapid response team?
+7. List eight items that should be pre-positioned in an RRT kit.
+8. What is One Health and when is it needed?
+9. Give the three targets of control measures with three examples of each.
+10. List eight immediate actions in a cholera outbreak.
+11. List six immediate actions in a dengue outbreak.
+12. Why must admitted dengue patients be protected by nets?
+13. Distinguish concurrent, terminal and prophylactic disinfection.
+14. Why is room fumigation no longer recommended?
+15. What level of free residual chlorine is required, and how is it tested?
+16. Calculate the volume of a well 2 m in diameter with 5 m of water.
+17. Give four household water treatment methods and the rule for safe storage.
+18. What concentration of hypochlorite is used for blood spills and what must never be mixed with it?
+19. When must hands be washed with soap rather than alcohol rub?
+20. State the six principles of risk communication.
+21. Why must an outbreak never be denied or minimised?
+22. Give five key dengue messages and five cholera messages for the community.
+23. How should rumours be managed?
+24. List the ten sections of an outbreak report.
+25. When is an outbreak declared over?
+26. Which post-outbreak step is most often neglected and why does it matter?
+
+## Answers
+1. Prepare for field work, verify the diagnosis, confirm the existence of an outbreak, define and identify cases, describe by time, place and person, develop a hypothesis, test the hypothesis, refine the hypothesis and carry out additional studies, implement control and prevention measures, and communicate findings.
+2. Because delaying control while investigating allows more people to become ill and die; the two proceed in parallel.
+3. Improved or changed reporting, introduction of a new diagnostic test, a new doctor or facility, population influx, and a change in the case definition.
+4. The epidemic curve (showing point source, continuing source or propagated spread), the spot map (clustering around a source), and attack rates by age, sex, locality and exposure (identifying the affected and spared groups).
+5. A case–control study compares the past exposures of cases and controls and gives an odds ratio; a cohort study compares attack rates in exposed and unexposed groups and gives a relative risk.
+6. An epidemiologist or district surveillance officer, a clinician, a microbiologist or laboratory technician, an entomologist or vector control officer, with a public health nurse, health educator, sanitary inspector, veterinarian for zoonoses, data manager and logistics support.
+7. Specimen containers and transport media, cold boxes and ice packs, swabs and blood tubes, PPE, chlorine tablets or bleaching powder, ORS, rapid test kits, insecticides and spray equipment, forms and stationery, torch, GPS or phone, camera (any eight).
+8. The coordinated approach linking human, animal and environmental health; it is needed for zoonotic outbreaks such as plague, Nipah, avian influenza, brucellosis, rabies, leptospirosis, KFD and CCHF.
+9. Source — early diagnosis and complete treatment, isolation, contact tracing and prophylaxis, animal reservoir control, notification; transmission — safe water and chlorination, sanitation and excreta disposal, food safety, vector control, disinfection, hand hygiene, masks, safe handling of bodies; host — immunisation including outbreak response and oral cholera vaccine, chemoprophylaxis, personal protection such as nets and boots, nutrition and vitamin A, ORS and zinc, health education.
+10. Set up ORS corners and treatment points with IV fluids, train staff on ORS and zinc, chlorinate all water sources and test residual chlorine, supply household chlorine tablets, identify and repair the contamination point, restrict unsafe food and ice sale, promote hand washing with soap, collect stool specimens in Cary–Blair medium before antibiotics, consider oral cholera vaccine (any eight).
+11. Source reduction in a defined radius, household container management and a dry day, indoor and peri-domestic space spraying, larviciding of unremovable containers, house-to-house fever surveillance, hospital fluid and platelet management capacity, education on warning signs, and protecting admitted patients with nets (any six).
+12. Because mosquitoes biting a viraemic patient become infected and transmit the virus to others in the hospital and neighbourhood.
+13. Concurrent — immediate disinfection of discharges, linen and surfaces while the patient is still infectious; terminal — cleaning and disinfection after recovery, death or transfer; prophylactic — routine measures such as water chlorination, pasteurisation and hand hygiene.
+14. It is ineffective and unnecessary for most diseases and has been replaced by thorough cleaning, sunlight and ventilation.
+15. Free residual chlorine of 0.5 mg/L after 30 minutes of contact (1 mg/L or more during an outbreak), tested with an orthotolidine or DPD comparator or chlorine test strips.
+16. πr²h = 3.14 × 1² × 5 = 15.7 cubic metres, or about 15,700 litres.
+17. Boiling at a rolling boil for one minute, chlorine tablets, sodium hypochlorite drops, filtration, and solar disinfection; store in a covered narrow-mouthed container with a tap or ladle, never dipping hands or cups.
+18. 1 % (10,000 ppm); never mix it with acids or ammonia-based cleaners, which release toxic chlorine gas.
+19. When hands are visibly soiled, after using the toilet, and always for spore-forming organisms such as *C. difficile* and anthrax, against which alcohol is ineffective.
+20. Be first, be right, be credible, express empathy, promote action and show respect.
+21. Because credibility, once lost, is extremely difficult to regain, and the public then disbelieves all subsequent advice, including life-saving instructions.
+22. Dengue — keep a weekly dry day and scrub containers, cover tanks, clear tyres and waste, wear full sleeves and use repellents by day, go to hospital for warning signs, and avoid aspirin and ibuprofen; cholera — drink only boiled or chlorinated water, wash hands with soap, use a toilet, eat freshly cooked hot food, start ORS at home immediately and continue feeding, and go to a treatment point for sunken eyes, lethargy or inability to drink.
+23. Monitor what is being said, respond quickly with facts through the same channel, avoid ridiculing beliefs, explain the reasoning rather than giving orders, use trusted local figures to carry correct messages, and address the real grievance behind resistance.
+24. Title, place, date and authors; summary; background; how the outbreak was detected and reported; methods including the case definition; results with rates, epidemic curve, spot map and laboratory, environmental and entomological findings; discussion of probable source and limitations; control measures taken; recommendations; annexures.
+25. When no new cases have occurred for twice the maximum incubation period after the last case, with surveillance still active.
+26. Follow-up of the recommendations; without implementation the underlying system failure persists and the outbreak recurs.
+
+=== Practical Guide – Vector Control & Epidemic Management
+## How to use this practical guide
+This guide sets out the field procedures for this subject step by step. Practise each under supervision until you can perform it accurately and safely. Items marked ★ are **critical** — missing them causes wrong data, wasted insecticide, poisoning or a missed outbreak. ★ Always carry and follow the **current national programme guidelines (NCVBDC / IDSP / NCDC)**, since doses, formats and thresholds are revised.
+
+## Before every field activity ★
+1. ★ **Inform and obtain permission** — the medical officer, panchayat or ward office, and the household at each door; explain who you are and why you have come.
+2. ★ Carry: **identity card**, forms and registers, pen, **torch**, **dipper/pipette and specimen vials**, labels and marker, **hand sanitiser and soap**, drinking water, **map**, mobile/GPS, and the relevant **PPE**.
+3. ★ Check equipment before leaving — pump pressure and nozzle, machine fuel, measuring cylinder, weighing balance, test kit expiry.
+4. ★ **Record in the field as you go**, not from memory afterwards; write **nil** rather than leaving a blank.
+5. ★ Respect the household — remove footwear where customary, do not enter where women are alone if this is culturally unacceptable, ask before handling vessels, and ★ **do not empty a drinking-water container without explaining and getting agreement**.
+6. ★ Wash hands after each house; ★ never eat, drink or smoke while handling insecticide.
+
+## Practical 1 – Larval survey and index calculation
+**Aim**: conduct an *Aedes* larval survey and calculate HI, CI and BI.
+1. Define the **survey area** and select ★ **at least 100 houses** (random or cluster), and mark them on your map.
+2. At each house, ★ obtain consent, then ★ systematically inspect **every** water-holding container, indoors and out — ★ tanks (overhead and underground), drums, pots, buckets, ★ **coolers**, vases and plant trays, refrigerator trays, pet bowls, ★ **tyres**, tins, bottles, coconut shells, gutters, wells, construction tanks, tree holes, bamboo stumps.
+3. Use a ★ **torch and dipper/ladle**; look for ★ **larvae and pupae**; note the ★ **container type** for every positive container.
+4. Collect a sample of larvae into a ★ **labelled vial** (locality, house number, container type, date) for identification.
+5. Record per house: ★ **containers with water** and ★ **containers positive**.
+6. ★ **Calculate**:
+   - **HI** = (positive houses ÷ houses inspected) × 100
+   - **CI** = (positive containers ÷ containers with water) × 100
+   - **BI** = (positive containers ÷ houses inspected) × 100
+7. ★ **Identify the key container type** producing most positives — ★ this is what the programme must target.
+8. ★ **Act immediately** — teach the household, empty and ★ **scrub** the positive containers, cover tanks, apply larvicide where emptying is impossible, and ★ **set a dry day**.
+9. ★ Compare with previous surveys and ★ report the indices with the date and area; ★ flag HI > 1 or BI > 5 to the medical officer.
+
+## Practical 2 – Identification of vectors
+**Aim**: identify the common vectors from specimens.
+1. Set up a ★ **stereo microscope or hand lens**, a white tile, fine forceps and a ★ **current identification key**.
+2. ★ **Mosquito larvae** – examine at the water surface: ★ ***Anopheles*** lies **parallel and flush**, no siphon; ★ ***Culex*** hangs head-down with a **long slender siphon**; ★ ***Aedes*** hangs with a **short stout siphon** and wriggles actively.
+3. ★ **Mosquito adults** – ★ ***Anopheles*** rests at **45°** with **palps as long as the proboscis** and spotted wings; ★ ***Aedes aegypti*** is **black with white markings** and a **lyre-shaped thoracic pattern**, resting parallel; ★ ***Culex*** is **uniform brown**, resting parallel.
+4. ★ **Sandfly** – ★ **1.5–3 mm**, hairy, ★ **wings held erect in a V**, yellowish-brown.
+5. ★ **Housefly** – 6–9 mm, grey thorax with **four dark longitudinal stripes**, sponging mouthparts.
+6. ★ **Rat flea (*Xenopsylla cheopis*)** – laterally flattened, wingless, long hind legs; ★ **no genal or pronotal combs** (distinguishing it from cat and dog fleas).
+7. ★ **Ticks** – eight legs, hard tick with a **scutum**; **mites** much smaller.
+8. ★ **Label and preserve** specimens (70 % alcohol for adults, hot water then alcohol for larvae), record ★ locality, date, collector and habitat, and ★ send doubtful specimens to the referral entomologist.
+
+## Practical 3 – Spraying equipment demonstration
+**Aim**: prepare, calibrate and use a hand-compression sprayer for IRS, and demonstrate a fogging machine.
+1. ★ **Inspect the sprayer** – tank, pump, hose, trigger, ★ **nozzle (8002E flat fan for IRS)**, ★ **pressure gauge/control flow valve**, washers and strainer; ★ reject leaking or worn equipment.
+2. ★ **Wear full PPE** – overalls, hat, ★ **face shield**, ★ **mask**, ★ **gloves**, ★ **boots with trousers outside**.
+3. ★ **Calculate the dose** – the required ★ **g a.i./m²**, the ★ **sprayable surface area per house**, the ★ **tank output**, and therefore the ★ **number of sachets per tank** (follow the programme's calculation sheet); ★ **never estimate by eye**.
+4. ★ **Mix outdoors, standing upwind** — part-fill the tank with water, add the measured insecticide, ★ **stir with a stick, never the hand**, top up, close and shake.
+5. ★ **Pressurise** to the marked pressure (★ commonly about 55 psi, re-pumped when it falls to about 25 psi, or use a **control flow valve**).
+6. ★ **Spray technique** – ★ **nozzle 45 cm from the wall**, ★ **swath 75 cm**, ★ **5 cm overlap**, ★ **downward vertical strokes at about 1 m per 2.5 seconds**, ★ **up to 6 feet (1.8 m)** or full height per protocol, covering ★ **all rooms, kitchen, store and cattle shed**, including ★ **eaves and under ceilings**.
+7. ★ **Household preparation** before you start and ★ **advice afterwards** (keep closed 2 hours, ventilate, ★ **do not re-plaster or wash the walls**, sweep dead insects).
+8. ★ **Fogging demonstration** – check fuel and insecticide, ★ correct dilution, ★ operate **early morning or evening only**, ★ **never in strong wind or rain**, ★ direct the fog **into houses with doors and windows open**, keep people and animals away, ★ beware the **hot barrel (fire risk)** and reduced road visibility.
+9. ★ **After work** – triple-rinse the tank, ★ dispose of washings in a ★ **soakage pit away from water bodies**, clean and dry the equipment, ★ **record** insecticide used and houses sprayed, ★ bathe and change clothes, and ★ **store insecticide in the locked store in labelled original containers**.
+
+## Practical 4 – Outbreak investigation exercise
+**Aim**: carry out the field steps of an outbreak investigation.
+> **Scenario** – Over four days, 24 people in one hamlet develop acute watery diarrhoea; two have been admitted with severe dehydration and one elderly man has died. Most live along one lane that uses a shared hand pump near an overflowing drain.
+1. ★ **Verify** – visit the patients, review records, ★ **confirm the clinical picture**, and ★ **collect stool specimens in Cary–Blair medium before antibiotics**, with a cold box.
+2. ★ **Confirm the outbreak** – compare with the usual number of diarrhoea cases for that hamlet and week.
+3. ★ **Write the case definition** — e.g. "any resident of X hamlet with **three or more loose or watery stools in 24 hours** since 1 September".
+4. ★ **Active case search** – house-to-house in the hamlet and the lanes around it; check the PHC, private clinics and chemists; ★ **prepare the line list** (name, age, sex, address, ★ **date of onset**, symptoms, water source, treatment, outcome).
+5. ★ **Describe** – draw the ★ **epidemic curve by date of onset**, the ★ **spot map** showing houses and water sources, and ★ **calculate attack rates** by lane and by water source.
+6. ★ **Hypothesise** – state the likely source and route (★ "contamination of the shared hand pump by the adjacent overflowing drain").
+7. ★ **Test** – compare attack rates among users and non-users of the pump (★ cohort) or exposures of cases and controls; ★ carry out a **sanitary survey** of the pump and drain, ★ **test residual chlorine**, and ★ **collect water samples** for bacteriology (H₂S strip/culture).
+8. ★ **Control from day one** – ★ **ORS corner and treatment point**, ★ **chlorinate the source**, ★ **supply chlorine tablets and ORS to every household**, ★ **repair the drain and the pump platform**, ★ **ban use of the pump if necessary and arrange an alternative supply**, ★ **health education on boiling water and hand washing**, and ★ **report immediately**.
+9. ★ **Report** – ★ preliminary report within 24–48 hours; ★ final report with ★ **attack rate, case fatality rate, curve, map, laboratory and environmental results, and time-bound recommendations to named departments**.
+10. ★ **Declare over** after ★ twice the maximum incubation period with no new cases, ★ continue surveillance, ★ debrief, and ★ **follow up the recommendations**.
+
+## Practical 5 – IDSP form filling
+**Aim**: complete IDSP reporting forms correctly.
+1. ★ Identify ★ **which form applies to you** — ★ **S form** (health worker, syndromes), ★ **P form** (medical officer, clinically diagnosed), ★ **L form** (laboratory, confirmed).
+2. Enter the ★ **reporting unit, block, district, state** and ★ **reporting week (Monday–Sunday) with dates**.
+3. Record cases ★ **by syndrome or disease**, ★ **disaggregated as the format requires** (age group, sex), with ★ **deaths** recorded separately.
+4. ★ **Fill every row** — enter ★ **"0" or "nil"** where there are no cases; ★ **never leave a blank**.
+5. ★ **Avoid duplication** — ★ check that a patient referred onward is not counted twice at sub-centre, PHC and hospital level.
+6. ★ **Flag any unusual event** in the designated section — a cluster, an unusual death, a rumour, ★ **rat fall or dead birds**.
+7. ★ **Report immediately by phone or portal** for any outbreak or alert ★ **without waiting for the weekly form**.
+8. ★ **Sign, date and designate**; ★ keep the counterfoil/copy; ★ submit on time via **IHIP/portal or the prescribed route**.
+9. ★ **Analyse your own data** — plot weekly cases, compare with previous weeks and the same week last year, and ★ **discuss with the medical officer**.
+10. ★ **Maintain confidentiality** — ★ never share patient names or addresses publicly or on WhatsApp.
+
+## Self-check list
+- [ ] I can identify *Anopheles*, *Aedes* and *Culex* larvae and adults and state their breeding sites and biting times.
+- [ ] I can identify sandflies, houseflies, rat fleas, ticks and mites.
+- [ ] I can state which disease each vector transmits.
+- [ ] I can conduct a larval survey and calculate and interpret HI, CI and BI.
+- [ ] I can calculate Per Man Hour Density, trap success and the flea index.
+- [ ] I can interpret insecticide susceptibility test results.
+- [ ] I can draw a breeding-site spot map and explain risk stratification.
+- [ ] I can list the three types of environmental management and run a dry-day campaign.
+- [ ] I can use larvivorous fish, Bti, temephos, IGRs, oils and EPS beads appropriately.
+- [ ] I can prepare, calibrate and use a sprayer with the correct dose, nozzle distance, swath and stroke speed.
+- [ ] I can prepare a household for IRS and advise it afterwards.
+- [ ] I can state when fogging is and is not appropriate.
+- [ ] I can teach correct LLIN use, washing, drying and disposal.
+- [ ] I can list insecticide safety rules, recognise poisoning and name the antidote.
+- [ ] I can explain the four mechanisms of insecticide resistance and how to manage them.
+- [ ] I can calculate attack rate, case fatality rate and API.
+- [ ] I can complete the S, P and L forms and explain nil reporting.
+- [ ] I can state the case definitions for diarrhoea, dengue, malaria, AES and AFP.
+- [ ] I can recognise early warning signals and know whom to inform immediately.
+- [ ] I can carry out the ten steps of an outbreak investigation and prepare a line list.
+- [ ] I can disinfect a well, test residual chlorine and advise on household water treatment.
+- [ ] I can deliver clear risk communication messages and counter rumours.
+- [ ] I can write an outbreak report with time-bound recommendations.
+
+## References and further reading
+- National Centre for Vector Borne Diseases Control (NCVBDC, formerly NVBDCP), Government of India — operational guidelines and manuals for **malaria**, **dengue and chikungunya**, **kala-azar**, **lymphatic filariasis** and **Japanese encephalitis**; *National Framework for Malaria Elimination in India*.
+- World Health Organization. *Global Vector Control Response 2017–2030*; *Handbook for Integrated Vector Management*; *Manual on Practical Entomology in Malaria*.
+- World Health Organization. *Dengue: Guidelines for Diagnosis, Treatment, Prevention and Control*; *Operational Guide for Assessing the Productivity of Aedes aegypti Breeding Sites*.
+- World Health Organization. *Test Procedures for Insecticide Resistance Monitoring in Malaria Vector Mosquitoes*; *Prequalified Vector Control Products* list.
+- World Health Organization. *Guidelines for Drinking-water Quality*; *Communicable Disease Control in Emergencies: A Field Manual*.
+- World Health Organization. *Outbreak Communication Guidelines* / *Communicating Risk in Public Health Emergencies*.
+- Integrated Disease Surveillance Programme (IDSP) / **Integrated Health Information Platform (IHIP)** manuals and **National Centre for Disease Control (NCDC)** outbreak investigation guidelines and *CD Alert*.
+- Park K. *Park's Textbook of Preventive and Social Medicine*. Banarsidas Bhanot.
+- Gordis L. *Epidemiology*; CDC. *Principles of Epidemiology in Public Health Practice* (self-study course).
+- International Health Regulations (2005), World Health Organization.
+
+**Alignment:** WHO Global Vector Control Response 2017–2030 and integrated vector management standards; WHO insecticide resistance monitoring and prequalification standards; WHO drinking-water quality and outbreak communication guidance; International Health Regulations (2005) core capacities; India's Integrated Disease Surveillance Programme / IHIP standards and NCVBDC operational guidelines for malaria, dengue, kala-azar, filariasis and Japanese encephalitis.

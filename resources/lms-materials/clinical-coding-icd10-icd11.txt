@@ -1,0 +1,1187 @@
+SUBJECT: Clinical Coding (ICD-10 / ICD-11)
+
+=== Unit 1 – Classification Systems: Study Notes
+## What you will learn in this unit
+- What clinical coding is and why it matters
+- The history and purpose of the International Classification of Diseases (ICD)
+- The structure of ICD-10 – volumes, chapters and code format
+- ICD-11 – structure, code format, post-coordination and the coding tool
+- Procedure classifications – ICD-10-PCS, CPT and others (awareness)
+- ICF and the WHO Family of International Classifications
+
+> Why this matters to you: every diagnosis and procedure written in a patient's record can be turned into a standard code. These codes tell governments what people are dying of, help hospitals get paid correctly, support research and planning, and allow health data to be compared across the world. A clinical coder is the bridge between clinical words and reliable health data.
+
+## 1. What is clinical coding?
+- **Clinical coding** – the **translation of medical terminology** (diagnoses, problems, procedures and other health information) written in a patient's medical record into **standard alphanumeric codes** using an **approved classification system** – most commonly the **WHO International Classification of Diseases (ICD)**.
+- **Classification vs terminology**:
+  - **Classification** (e.g. **ICD**) – groups conditions into **mutually exclusive categories** according to established criteria, designed for **statistics** – counting, comparing, analysing. Every condition must fit **one and only one** category (with residual categories such as "other" and "unspecified").
+  - **Clinical terminology** (e.g. **SNOMED CT** – Systematized Nomenclature of Medicine – Clinical Terms) – a large set of **precise clinical concepts** with relationships, designed for **recording detail** in electronic health records. Terminologies can be **mapped** to classifications (e.g. SNOMED CT to ICD-10). India's **National Release Centre for SNOMED CT** (under the MoHFW/ABDM ecosystem) supports its use in Indian digital health systems.
+- **Uses of coded data**:
+  - **Mortality statistics** – causes of death for a country (e.g. India's **Medical Certification of Cause of Death – MCCD** reports, **Civil Registration System**).
+  - **Morbidity statistics** – diseases treated in hospitals and clinics; **disease surveillance**.
+  - **Health planning** – resource allocation, service planning (e.g. how many dialysis units or cancer beds a region needs).
+  - **Reimbursement and claims** – insurance, government schemes (e.g. **PM-JAY**), **case-mix** and **Diagnosis-Related Group (DRG)** funding systems used in many countries.
+  - **Clinical audit and quality improvement** – e.g. complication rates, mortality by condition.
+  - **Research and epidemiology** – identifying patient groups, trends, outcomes.
+  - **International comparison** – the **Global Burden of Disease** study, WHO reports, **Sustainable Development Goal** monitoring.
+  - **Public health emergencies** – rapid tracking of new diseases (e.g. **COVID-19** emergency codes).
+- **The clinical coder's role** – **read and analyse** the medical record (discharge summary, case notes, operation notes, investigation reports), **identify** the diagnoses and procedures to be coded, **assign accurate codes** following **classification rules and national standards**, **query clinicians** when documentation is unclear, maintain **confidentiality**, support **data quality** and **audits**.
+- **Qualities of a good coder** – knowledge of **medical terminology, anatomy, physiology, pathology and pharmacology**, attention to detail, analytical skills, knowledge of classification rules, ethics, communication with clinicians, and continuous learning (classifications are updated regularly).
+
+## 2. History and purpose of the ICD
+- **Early history**:
+  - **John Graunt** (London, **1662**) analysed the **Bills of Mortality** – an early attempt to count causes of death.
+  - **William Farr** (England, 19th century) and **Marc d'Espine** (Geneva) developed classifications of causes of death; the **First International Statistical Congress (1853)** asked them to prepare an internationally applicable classification.
+  - **Jacques Bertillon** (Paris) prepared the **Bertillon Classification of Causes of Death**, adopted by the **International Statistical Institute** in **1893** – later known as the **International List of Causes of Death** – the forerunner of the ICD.
+  - **Revisions** were held roughly every **10 years** (1900, 1909, 1920, 1929, 1938) to keep up with medical progress.
+- **WHO era**:
+  - **ICD-6 (1948)** – the **newly formed WHO** took responsibility; it was the first to include **morbidity** (non-fatal diseases) as well as mortality, and introduced **international rules for selecting the underlying cause of death** and the **international form of medical certificate of cause of death**.
+  - **ICD-7 (1955)**, **ICD-8 (1965)**, **ICD-9 (1975)** – ICD-9 introduced the **dagger and asterisk system** and optional fifth digits.
+  - **ICD-10** – endorsed by the **43rd World Health Assembly in May 1990**; came into use in WHO Member States from **1994**; introduced an **alphanumeric** code structure; WHO has issued regular **updates** (the last major update of ICD-10 was the **2019 version**). ICD-10 is still the **most widely used** version worldwide, including in **India**.
+  - **ICD-11** – adopted by the **72nd World Health Assembly in May 2019**; came into effect for reporting on **1 January 2022**; countries are transitioning at different speeds.
+- **Purpose of the ICD (WHO)** – "**the international standard for systematic recording, reporting, analysis, interpretation and comparison of mortality and morbidity data**". It enables **health information** to be **comparable** across countries and over time.
+- **Variants and national modifications** – some countries develop **clinical modifications** with more detail:
+  - **ICD-10-CM** (USA – Clinical Modification, up to **7 characters**, introduced 2015 for morbidity).
+  - **ICD-10-AM** (Australia – Australian Modification, with the **Australian Classification of Health Interventions (ACHI)** and the **Australian Coding Standards**) – also used in some other countries.
+  - **ICD-10-CA** (Canada), **ICD-10-GM** (Germany), and others.
+  - **India** uses the **WHO version of ICD-10** for mortality (MCCD) and morbidity coding in most hospitals and national programmes, and is preparing for ICD-11.
+- **Specialty adaptations** – **ICD-O-3** (oncology – topography and morphology), **ICD-10 Classification of Mental and Behavioural Disorders (blue book)**, **ICD-MM** (maternal deaths), **ICD-PM** (perinatal deaths), ICD-10 for dentistry.
+
+## 3. ICD-10 structure – volumes and chapters
+- **The three volumes of ICD-10**:
+
+| Volume | Name | Contents |
+|---|---|---|
+| **Volume 1** | **Tabular List** | The main classification – **chapters, blocks, three-character categories and four-character subcategories** with titles, **inclusion and exclusion notes**; also the **morphology of neoplasms**, special tabulation lists for mortality and morbidity, definitions and nomenclature regulations |
+| **Volume 2** | **Instruction Manual** | **How to use ICD-10** – description, **coding conventions**, **rules and guidelines for mortality coding** (selection and modification rules for the underlying cause of death) and **morbidity coding** (selection of the main condition), statistical presentation, history |
+| **Volume 3** | **Alphabetical Index** | **Section I** – index of **diseases and nature of injury**; **Section II** – **external causes of injury**; **Section III** – **Table of drugs and chemicals** (for poisonings and adverse effects) |
+
+- **Code format** – ICD-10 codes are **alphanumeric**:
+  - A **letter** (A–Z, except U which is reserved) followed by **two digits** → a **three-character category** (e.g. **J18** Pneumonia, organism unspecified).
+  - A **decimal point** and a **fourth character** → a **four-character subcategory** (e.g. **J18.9** Pneumonia, unspecified).
+  - Some chapters have **optional fifth characters** (e.g. musculoskeletal site, open/closed fracture, place and activity for external causes).
+  - Range: **A00.0 – Z99.9**, plus **U00–U85** for special purposes.
+- **Chapters of ICD-10 (22 chapters)**:
+
+| Chapter | Code range | Title |
+|---|---|---|
+| I | A00–B99 | Certain infectious and parasitic diseases |
+| II | C00–D48 | Neoplasms |
+| III | D50–D89 | Diseases of the blood and blood-forming organs and certain disorders involving the immune mechanism |
+| IV | E00–E90 | Endocrine, nutritional and metabolic diseases |
+| V | F00–F99 | Mental and behavioural disorders |
+| VI | G00–G99 | Diseases of the nervous system |
+| VII | H00–H59 | Diseases of the eye and adnexa |
+| VIII | H60–H95 | Diseases of the ear and mastoid process |
+| IX | I00–I99 | Diseases of the circulatory system |
+| X | J00–J99 | Diseases of the respiratory system |
+| XI | K00–K93 | Diseases of the digestive system |
+| XII | L00–L99 | Diseases of the skin and subcutaneous tissue |
+| XIII | M00–M99 | Diseases of the musculoskeletal system and connective tissue |
+| XIV | N00–N99 | Diseases of the genitourinary system |
+| XV | O00–O99 | Pregnancy, childbirth and the puerperium |
+| XVI | P00–P96 | Certain conditions originating in the perinatal period |
+| XVII | Q00–Q99 | Congenital malformations, deformations and chromosomal abnormalities |
+| XVIII | R00–R99 | Symptoms, signs and abnormal clinical and laboratory findings, not elsewhere classified |
+| XIX | S00–T98 | Injury, poisoning and certain other consequences of external causes |
+| XX | V01–Y98 | External causes of morbidity and mortality |
+| XXI | Z00–Z99 | Factors influencing health status and contact with health services |
+| XXII | U00–U85 | Codes for special purposes |
+
+- **Types of chapters**:
+  - **"Special group" chapters** – bring together conditions that would otherwise be scattered, because of their importance for public health (e.g. **infectious diseases, neoplasms, pregnancy, perinatal, congenital, injuries**); these generally **take priority** over body-system chapters.
+  - **Body-system chapters** – e.g. circulatory, respiratory, digestive.
+  - **Residual chapters** – symptoms and signs (Chapter XVIII), factors influencing health status (Chapter XXI).
+  - **Chapter XX** – external causes (used as **additional codes** with injuries in morbidity, and as the **underlying cause** in mortality).
+- **Hierarchy within a chapter** – **Chapter → Block** (a group of related categories, e.g. **I20–I25 Ischaemic heart diseases**) **→ Category** (three characters, e.g. **I21 Acute myocardial infarction**) **→ Subcategory** (four characters, e.g. **I21.0 Acute transmural myocardial infarction of anterior wall**).
+- **Residual subcategories** – **.8 "Other"** (other specified conditions not classified elsewhere in the category) and **.9 "Unspecified"** – used only when documentation is insufficient.
+- **Special purpose codes (Chapter XXII)** – used by WHO for **provisional assignment of new diseases** and emergencies – e.g. **U07.1 COVID-19, virus identified**, **U07.2 COVID-19, virus not identified** (clinically or epidemiologically diagnosed), **U09.9 post COVID-19 condition**, U10.9 multisystem inflammatory syndrome associated with COVID-19; **U82–U85** for resistance to antimicrobial drugs.
+
+## 4. ICD-11 – structure and coding tool
+- **Key features of ICD-11**:
+  - **Fully digital** – designed for **electronic use**: online **ICD-11 Browser** and **Coding Tool**, an **API** for integration into electronic health records, available in multiple languages; free to use (**Creative Commons licence**).
+  - **Updated clinical content** – reflects modern medicine (e.g. new chapters for **sleep–wake disorders**, **conditions related to sexual health**, **immune system**; updated mental health classification; **antimicrobial resistance**; **patient safety** coding; **gaming disorder**; **traditional medicine**).
+  - **Foundation and linearisations** – the **Foundation** is a large semantic network of all ICD entities; a **linearisation** is a classification derived from it for a purpose – the main one is the **ICD-11 for Mortality and Morbidity Statistics (ICD-11 MMS)**.
+  - **Single integrated Reference Guide** replacing the three volumes.
+  - About **17,000 diagnostic categories** and over **100,000 index terms** (vs about 14,400 codes in ICD-10).
+- **ICD-11 MMS chapters (26 chapters plus supplementary sections)**:
+
+| No. | Chapter | No. | Chapter |
+|---|---|---|---|
+| 01 | Certain infectious or parasitic diseases | 14 | Diseases of the skin |
+| 02 | Neoplasms | 15 | Diseases of the musculoskeletal system or connective tissue |
+| 03 | Diseases of the blood or blood-forming organs | 16 | Diseases of the genitourinary system |
+| 04 | Diseases of the immune system | 17 | Conditions related to sexual health |
+| 05 | Endocrine, nutritional or metabolic diseases | 18 | Pregnancy, childbirth or the puerperium |
+| 06 | Mental, behavioural or neurodevelopmental disorders | 19 | Certain conditions originating in the perinatal period |
+| 07 | Sleep-wake disorders | 20 | Developmental anomalies |
+| 08 | Diseases of the nervous system | 21 | Symptoms, signs or clinical findings, not elsewhere classified |
+| 09 | Diseases of the visual system | 22 | Injury, poisoning or certain other consequences of external causes |
+| 10 | Diseases of the ear or mastoid process | 23 | External causes of morbidity or mortality |
+| 11 | Diseases of the circulatory system | 24 | Factors influencing health status or contact with health services |
+| 12 | Diseases of the respiratory system | 25 | Codes for special purposes |
+| 13 | Diseases of the digestive system | 26 | Supplementary Chapter Traditional Medicine Conditions (Module 1) |
+
+  - Plus **Section V – Supplementary section for functioning assessment** and **Section X – Extension codes**.
+  - **Traditional medicine** – Chapter 26 (Module 1) covers conditions from **traditional medicine originating in ancient China** (used in China, Japan, Korea); WHO and India launched work on **Traditional Medicine Module 2** covering **Ayurveda, Siddha and Unani** (2024) – for **supplementary** use, not for international mortality statistics.
+- **ICD-11 code structure**:
+  - Codes are **alphanumeric**, from **1A00.00 to ZZ9Z.ZZ**.
+  - **First character** – indicates the **chapter** (e.g. **1** = chapter 1, **2** = chapter 2… then **A** = chapter 10, **B** = chapter 11, **C** = 12, and so on).
+  - **Second character** – **always a letter** (this distinguishes ICD-11 codes from ICD-10 codes).
+  - **Third character** – **always a number**.
+  - **Fourth character** – letter or number; further levels after a **decimal point**.
+  - Letters **"O" and "I" are not used** to avoid confusion with numbers 0 and 1.
+  - **Examples** – **1A00 Cholera**; **5A11 Type 2 diabetes mellitus**; **BA00 Essential hypertension**; **CA40 Pneumonia**; **RA01.0 COVID-19, virus identified**.
+  - Codes ending in **Y** – "**other specified**"; ending in **Z** – "**unspecified**" (residual categories).
+- **Stem codes and extension codes – post-coordination**:
+  - **Stem codes** – can be used **alone** (they describe a complete clinical concept, e.g. a disease).
+  - **Extension codes (Chapter X)** – **cannot be used alone**; they **add detail** to stem codes – e.g. **severity**, **temporality** (acute/chronic), **laterality** (right/left), **anatomical site**, **histopathology**, **causing agent** (medicaments), **diagnosis timing** (present on admission), **consciousness**, **injury details**.
+  - **Post-coordination** – **linking** codes to describe a clinical picture fully:
+    - **"&" (ampersand)** – links a **stem code with extension codes** (e.g. a fracture code & laterality extension).
+    - **"/" (slash)** – links **two or more stem codes** that describe one clinical concept (**cluster**) – e.g. a **disease and its manifestation**, or an **injury and its external cause**.
+  - **Pre-coordination** – where a single code already contains the combined concept (e.g. a combination code).
+  - Post-coordination **replaces the dagger–asterisk system** of ICD-10 with a more flexible approach.
+- **The ICD-11 Coding Tool** – a web-based search tool (and embeddable in software) that lets users **type clinical terms in natural language** (including synonyms and spelling variants); it suggests matching entities and codes, shows the **hierarchy**, **inclusions, exclusions, coding notes**, and helps **build post-coordinated clusters**. Coders must still **check the Browser entity** and **coding notes** before finalising.
+- **ICD-11 Reference Guide** – the official instructions for using ICD-11 (conventions, morbidity and mortality rules).
+- **Transition to ICD-11** – WHO provides **mapping tables** (ICD-10 ↔ ICD-11), training materials and implementation guidance; countries plan transition (training coders and clinicians, software updates, dual coding studies, revision of statistical systems). **India** has begun preparations (e.g. training through the **WHO Collaborating Centre** for the Family of International Classifications at the **Central Bureau of Health Intelligence (CBHI)**, MoHFW); ICD-10 remains in widespread use – coders should know both.
+
+## 5. Procedure classifications – awareness
+- **The WHO ICD classifies diagnoses**, not procedures; procedures are classified separately:
+  - **ICD-10-PCS (Procedure Coding System)** – developed for the **USA** (used for **inpatient procedures** since 2015).
+    - **Seven-character alphanumeric codes**; each character has a meaning: **(1) Section** (e.g. medical and surgical), **(2) Body system**, **(3) Root operation** (e.g. excision, resection, bypass, replacement, insertion), **(4) Body part**, **(5) Approach** (open, percutaneous, endoscopic), **(6) Device**, **(7) Qualifier**.
+    - Very detailed and logical; codes are built from tables.
+  - **CPT (Current Procedural Terminology)** – published by the **American Medical Association (AMA)**; **five-character** (mostly numeric) codes used in the USA for **physician and outpatient services** and procedures (Category I – procedures and services; Category II – performance measures; Category III – emerging technology); **HCPCS Level II** codes for supplies, drugs and services not in CPT.
+  - **ACHI** (Australia), **OPCS-4** (UK – Office of Population Censuses and Surveys Classification of Interventions and Procedures), **CCI** (Canada).
+  - **ICHI – International Classification of Health Interventions** – developed by **WHO** as the **international reference classification** for health interventions (medical, surgical, nursing, functioning, public health interventions); structured on **three axes** – **target**, **action** and **means**; released for use in recent years and being tested by countries.
+- **India** – there is no single national procedure classification in universal use; **PM-JAY** uses its own **Health Benefit Package (HBP)** procedure/package codes; some hospitals use ICD-9-CM Volume 3, ICD-10-PCS or CPT for internal or international purposes; ICHI is a likely future option.
+- **Medicine classifications** – **Anatomical Therapeutic Chemical (ATC) classification with Defined Daily Doses (DDD)** – WHO's system for drug utilisation research.
+
+## 6. ICF and the WHO Family of International Classifications
+- **WHO Family of International Classifications (WHO-FIC)** – a suite of **integrated classifications** that together describe health and health systems:
+  - **Reference classifications** – **ICD** (diseases), **ICF** (functioning and disability), **ICHI** (health interventions).
+  - **Derived classifications** – based on reference classifications, e.g. **ICD-O-3** (oncology), ICD-10 mental and behavioural disorders, **ICF-CY** (children and youth version, now merged into ICF).
+  - **Related classifications** – partially linked, e.g. **ATC/DDD**, **ISO 9999** (assistive products), **International Classification for Nursing Practice (ICNP)**, **International Classification of External Causes of Injury (ICECI)**.
+- **International Classification of Functioning, Disability and Health (ICF)** – endorsed by the **World Health Assembly in 2001**:
+  - Describes **health and disability** not just as diseases but in terms of **functioning** in the context of the person's **environment** – the **biopsychosocial model**.
+  - **Components and code prefixes**:
+    - **Body functions (b)** – physiological and psychological functions (e.g. **b280 sensation of pain**, b730 muscle power functions).
+    - **Body structures (s)** – anatomical parts (e.g. s750 structure of lower extremity).
+    - **Activities and participation (d)** – execution of tasks and involvement in life situations (e.g. **d450 walking**, d510 washing oneself, d850 remunerative employment).
+    - **Environmental factors (e)** – physical, social and attitudinal environment, as **facilitators or barriers** (e.g. e120 products and technology for personal mobility, e310 immediate family).
+    - **Personal factors** – age, gender, coping style (**not classified**).
+  - **Qualifiers** – generic scale **0–4**: **0 = no problem** (0–4 %), **1 = mild** (5–24 %), **2 = moderate** (25–49 %), **3 = severe** (50–95 %), **4 = complete** (96–100 %); plus 8 = not specified, 9 = not applicable. Environmental factors use "+" for facilitators.
+  - **Uses** – rehabilitation planning and outcomes, **disability assessment and certification**, social policy, research; complements ICD (**ICD gives the diagnosis; ICF describes functioning**). ICD-11 includes a **functioning section (V)** derived from ICF.
+  - **India** – the **Rights of Persons with Disabilities Act, 2016** and disability assessment guidelines reflect the biopsychosocial approach; the **UDID (Unique Disability ID)** system records disability types.
+
+## Summary
+- Clinical coding translates diagnoses and procedures in medical records into standard codes, mainly using the WHO ICD; classifications (ICD) group conditions for statistics while terminologies (SNOMED CT) record clinical detail; coded data support mortality and morbidity statistics, planning, reimbursement, audit, research, international comparison and emergency tracking, and coders need clinical knowledge, rules, ethics and communication skills.
+- The ICD developed from Graunt, Farr and Bertillon's 1893 list through regular revisions; WHO's ICD-6 (1948) added morbidity and death certification rules; ICD-10 (endorsed 1990, used from 1994, last updated 2019) is still most widely used, including in India; ICD-11 was adopted in 2019 and effective from 1 January 2022; national modifications include ICD-10-CM, AM, CA and GM.
+- ICD-10 has three volumes – Tabular List, Instruction Manual and Alphabetical Index (diseases, external causes, table of drugs and chemicals) – and 22 chapters (A00–Z99 plus U codes), structured into blocks, three-character categories and four-character subcategories, with .8 other and .9 unspecified residual codes; special group chapters generally take priority.
+- ICD-11 is fully digital (Browser, Coding Tool, API), built from a Foundation with the MMS linearisation, has 26 chapters plus functioning and extension code sections, uses codes from 1A00.00 to ZZ9Z.ZZ (second character a letter, third a number, no O or I), and uses stem codes with extension codes and post-coordination ("&" and "/") instead of dagger–asterisk; transition is under way.
+- Procedures are classified separately – ICD-10-PCS (seven characters), CPT (five characters), ACHI, OPCS-4, CCI and WHO's ICHI (target, action, means); India's PM-JAY uses its own package codes; ATC/DDD classifies medicines.
+- The WHO Family of International Classifications comprises reference (ICD, ICF, ICHI), derived and related classifications; ICF (2001) describes functioning in body functions (b), body structures (s), activities and participation (d) and environmental factors (e) with qualifiers 0–4, complementing ICD diagnoses.
+
+## Check your understanding
+1. Define clinical coding.
+2. Distinguish a classification from a clinical terminology.
+3. List eight uses of coded data.
+4. Who prepared the classification adopted in 1893 and what did it become?
+5. What were the important changes introduced in ICD-6?
+6. When was ICD-10 endorsed and when did ICD-11 come into effect?
+7. Name and describe the three volumes of ICD-10.
+8. Describe the ICD-10 code format with an example.
+9. List the code ranges for the chapters on neoplasms, circulatory diseases, pregnancy and injuries.
+10. What are special group chapters and why do they generally take priority?
+11. What are U07.1 and U07.2?
+12. Describe the ICD-11 code structure and give two examples.
+13. Explain stem codes, extension codes and post-coordination.
+14. What does the ICD-11 Coding Tool do?
+15. Describe the seven characters of ICD-10-PCS.
+16. What are the components of the ICF and its qualifiers?
+
+## Answers
+1. The translation of diagnoses, procedures and other health information written in medical records into standard alphanumeric codes using an approved classification such as ICD.
+2. A classification groups conditions into mutually exclusive categories for statistics; a terminology such as SNOMED CT contains detailed clinical concepts and relationships for recording care, and can be mapped to classifications.
+3. Any eight: mortality statistics, morbidity statistics, health planning, reimbursement and claims, case-mix funding, clinical audit, research, international comparison, surveillance, emergency tracking.
+4. Jacques Bertillon; it became the International List of Causes of Death, the forerunner of the ICD.
+5. WHO took responsibility, morbidity was included, and international rules for selecting the underlying cause of death and the international death certificate were introduced.
+6. ICD-10 was endorsed by the World Health Assembly in May 1990 (used from 1994); ICD-11 came into effect on 1 January 2022.
+7. Volume 1 Tabular List (the classification with notes), Volume 2 Instruction Manual (conventions and coding rules), Volume 3 Alphabetical Index (diseases and injuries, external causes, table of drugs and chemicals).
+8. A letter and two digits form a three-character category, followed by a decimal point and a fourth character subcategory – e.g. J18.9 Pneumonia, unspecified.
+9. Neoplasms C00–D48, circulatory I00–I99, pregnancy O00–O99, injuries S00–T98.
+10. Chapters such as infectious diseases, neoplasms, pregnancy, perinatal, congenital and injuries that bring together conditions of public health importance; they take priority over body-system chapters to keep these groups together for statistics.
+11. Emergency codes: U07.1 COVID-19, virus identified; U07.2 COVID-19, virus not identified (clinical or epidemiological diagnosis).
+12. Codes from 1A00.00 to ZZ9Z.ZZ; the first character shows the chapter, the second is always a letter, the third always a number, O and I are not used – e.g. 1A00 Cholera, 5A11 Type 2 diabetes mellitus.
+13. Stem codes stand alone; extension codes add details such as severity, laterality or agent and cannot stand alone; post-coordination links them with "&" (stem plus extension) or "/" (stem plus stem) to describe a clinical picture.
+14. It lets users search in natural language, suggests matching entities and codes with hierarchy, notes and exclusions, and helps build post-coordinated clusters.
+15. Section, body system, root operation, body part, approach, device and qualifier.
+16. Body functions (b), body structures (s), activities and participation (d) and environmental factors (e), with personal factors unclassified; qualifiers 0 no problem, 1 mild, 2 moderate, 3 severe, 4 complete (8 not specified, 9 not applicable).
+
+=== Unit 2 – Coding Conventions: Study Notes
+## What you will learn in this unit
+- How to use the Alphabetical Index and the Tabular List together
+- Inclusion and exclusion notes
+- The dagger and asterisk system
+- NEC and NOS
+- Punctuation and instructional notes
+- The basic steps of coding
+
+> Why this matters to you: ICD uses a special "language" of symbols, abbreviations and notes. If you ignore a single exclusion note or a bracket, you may assign the wrong code – and wrong codes mean wrong statistics, wrong payments and wrong research findings. Mastering the conventions is the foundation of accurate coding.
+
+## 1. The Alphabetical Index and the Tabular List
+- **Golden rule** – **never code directly from the Alphabetical Index alone**; always **verify the code in the Tabular List**, because the Tabular List contains **notes, inclusions, exclusions** and **additional character requirements** that the Index does not show.
+- **The Alphabetical Index (Volume 3 in ICD-10)**:
+  - Organised by **"lead terms" (main terms)** – usually the **name of the disease or condition** (e.g. *Pneumonia*, *Fracture*, *Diabetes*, *Ulcer*), **not** the anatomical site. (For example, "gastric ulcer" is found under **Ulcer → stomach**, not under "Gastric".)
+  - Exceptions – some conditions are indexed by **adjectival** or **eponymous** terms (e.g. *Parkinson's disease*, *Down syndrome*), and some under general terms such as *Disease*, *Syndrome*, *Disorder*, *Complication*, *Pregnancy*, *Delivery*, *Puerperal*, *Injury*.
+  - **Indented "modifiers" (sub-terms)** under the lead term describe **site, type, cause or other qualifications**; each level of indentation refines the term.
+  - **Nonessential modifiers** in **parentheses ( )** after a term do **not** affect the code (they may or may not be present in the diagnosis).
+  - **Cross-references**:
+    - **"see"** – an **explicit direction** to look elsewhere (e.g. *Inflammation, bone – see Osteomyelitis*).
+    - **"see also"** – look elsewhere **if** the term is not found under the current entry.
+    - **"see condition"** – the term searched is an adjective or site – look under the **condition** instead.
+  - **Section II** – **external causes** (indexed by the type of accident or event – e.g. *Fall*, *Collision*, *Burn*, *Poisoning*).
+  - **Section III – Table of drugs and chemicals** – lists substances with codes for **poisoning (Chapter XIX T36–T65)** and **external causes** – **accidental**, **intentional self-harm**, **undetermined intent**, and **adverse effect in therapeutic use**.
+  - **Neoplasm** – the index directs coders to the morphology and site; WHO ICD-10 index includes a **table of neoplasms** by site and behaviour.
+- **The Tabular List (Volume 1)** – arranged by **chapter and code**; contains:
+  - **Titles** of blocks, categories and subcategories.
+  - **Inclusion terms** and **exclusion notes**.
+  - **Instructional notes** (e.g. "Use additional code…").
+  - **Glossary descriptions** (e.g. in mental disorders).
+  - **Definitions** and **special requirements** for fourth and fifth characters.
+
+## 2. Inclusion and exclusion notes
+- **Inclusion terms ("Incl.")** – lists of **terms included in a category or subcategory** – they are **examples** of conditions classified there (synonyms or related conditions). The list is **not exhaustive**; other terms in the Index may also lead to the code.
+  - Example: **J18 Pneumonia, organism unspecified** – *Excl.* lung abscess with pneumonia, etc.; **J18.0 Bronchopneumonia, unspecified** – inclusion terms list related terms.
+  - **Category-level inclusions** apply to all subcategories under that category.
+- **Exclusion terms ("Excl.")** – conditions that **look similar** or might be expected there but are **classified elsewhere**; the code in brackets after the excluded term shows **where to code it**.
+  - Example: under **J45 Asthma** – *Excl.* **acute severe asthma (J46)**, chronic asthmatic (obstructive) bronchitis (J44.-), chronic obstructive asthma (J44.-), eosinophilic asthma (J82), lung diseases due to external agents (J60–J70), status asthmaticus (J46).
+  - **Excludes notes at chapter or block level** apply to everything within.
+  - **ICD-10-CM** (USA) distinguishes **Excludes1** ("**NOT CODED HERE**" – the two conditions cannot occur together; never code both) and **Excludes2** ("**Not included here**" – the condition is not part of this code, but the patient may have both – code both if present). WHO ICD-10 uses a single type of exclusion note.
+- **ICD-11** uses **Inclusions**, **Exclusions** and **Coding notes** in each entity; the **Coding Tool** displays them – they must be read before assigning a code.
+
+## 3. The dagger and asterisk system
+- **Purpose** – in ICD-10 (and ICD-9), some diagnostic statements contain **two pieces of information**: the **underlying generalised disease (aetiology)** and a **manifestation in a particular organ or site**. The dagger–asterisk system allows **both** to be coded.
+  - **Dagger (†)** code – the **aetiology/underlying disease** – the **primary code**; it is used for **mortality** and **main statistics**.
+  - **Asterisk (*)** code – the **manifestation** – an **optional additional code**; it must **never be used alone**; always **paired** with the dagger code.
+- **Sequence** – in morbidity coding, the **dagger code is normally sequenced first** (WHO ICD-10 Volume 2 allows the asterisk to be used as the main condition in some national systems where the manifestation is the focus of care – follow national rules).
+- **Asterisk categories** – there are **82 asterisk-only three-character categories** in ICD-10 (e.g. **G01*** Meningitis in bacterial diseases classified elsewhere, **G63*** Polyneuropathy in diseases classified elsewhere, **H36*** Retinal disorders in diseases classified elsewhere, **M14*** Arthropathies in other diseases classified elsewhere, **N08*** Glomerular disorders in diseases classified elsewhere) – usually titled "**…in diseases classified elsewhere**".
+- **Examples**:
+
+| Diagnosis | Dagger code (aetiology) | Asterisk code (manifestation) |
+|---|---|---|
+| **Tuberculous meningitis** | **A17.0†** Tuberculous meningitis | **G01*** Meningitis in bacterial diseases classified elsewhere |
+| **Diabetic retinopathy** (type 2 diabetes) | **E11.3†** Type 2 diabetes mellitus with ophthalmic complications | **H36.0*** Diabetic retinopathy |
+| **Diabetic polyneuropathy** (type 2) | **E11.4†** Type 2 diabetes mellitus with neurological complications | **G63.2*** Diabetic polyneuropathy |
+| **Diabetic nephropathy** (type 2) | **E11.2†** Type 2 diabetes mellitus with renal complications | **N08.3*** Glomerular disorders in diabetes mellitus |
+| **Measles pneumonia** | **B05.2†** Measles complicated by pneumonia | **J17.1*** Pneumonia in viral diseases classified elsewhere |
+
+- **How to recognise** – in the Alphabetical Index, entries show **both codes** (the dagger code first and the asterisk code in square brackets – e.g. *Meningitis, tuberculous* **A17.0† [G01*]**); in the Tabular List, the dagger code entry lists the corresponding asterisk code.
+- **ICD-11** – replaces dagger–asterisk with **post-coordination** (linking the underlying disease and manifestation codes with "/") and specific combination entities.
+
+## 4. NEC and NOS
+- **NEC – "Not Elsewhere Classified"** – means "**other specified**": the condition is **specified** in the documentation, but the classification **does not provide a specific code** for it, so it is placed in a residual "other" category (often the **.8** subcategory).
+  - Example: a specified variant of a disease without its own code → "**Other specified…**" code.
+  - In the Index, "NEC" after a term warns that **specified forms** of the condition are classified elsewhere – coders should check whether a more specific index entry exists.
+- **NOS – "Not Otherwise Specified"** – means "**unspecified**": the **documentation does not give enough information** to assign a more specific code (often the **.9** subcategory).
+  - Example: "**Pneumonia**" with no organism or type → **J18.9 Pneumonia, unspecified**.
+  - Coders should **review the whole record** (laboratory, imaging, notes) and **query the clinician** before using an unspecified code when specificity is likely available.
+- **Remember** – **NEC = documentation is specific but the classification is not**; **NOS = classification is specific but the documentation is not**.
+
+## 5. Punctuation and instructional notes
+- **ICD-10 conventions (WHO)**:
+
+| Symbol/term | Meaning | Example |
+|---|---|---|
+| **( ) Parentheses** | Enclose **supplementary words** that may or may not be present without affecting the code (**nonessential modifiers**); also enclose the **code of an excluded term** and the **dagger/asterisk counterpart** in some lists | "Pneumonia (acute) (double) (migratory) (purulent) (septic)…" |
+| **[ ] Square brackets** | Enclose **synonyms, alternative words or explanatory phrases**; refer to previous notes; in the Index, enclose the **asterisk code** | "Cholera [due to] *Vibrio cholerae* 01, biovar cholerae" |
+| **: Colon** | Used in inclusion and exclusion lists when the preceding word is **not a complete term** – it needs one of the **modifiers** that follow to be assigned to that rubric | "Gastritis: acute, chronic…" |
+| **} Brace** | Indicates that **none of the words before or after it is a complete term** – all terms before the brace must be qualified by one of the terms after it | Used in inclusion/exclusion lists |
+| **"and"** in titles | Stands for **"and/or"** | "Tuberculosis of bones and joints" includes TB of bones, joints, or both |
+| **Point dash (.-)** | Indicates that a **fourth character exists** and must be selected from the category | "J44.-" means choose a fourth character |
+| **NEC / NOS** | Not elsewhere classified / not otherwise specified | See Section 4 |
+| **"Use additional code"** | Instruction to **add another code** for more information (e.g. to identify the **infectious organism**, **drug** causing an adverse effect, or **external cause**) | "Use additional code (B95–B98) if desired to identify infectious agent" |
+| **"Code also"** (ICD-10-CM/ICD-11) | Two codes may be needed; sequencing depends on circumstances | — |
+| **"Code first"** | The **underlying condition** must be coded first | Often with manifestation codes |
+| **"With"/"in"** | In the Index and titles, link conditions (e.g. "diabetes with complications"); in ICD-10-CM "with" implies a causal link unless documentation says otherwise | — |
+| **"Due to"/"Secondary to"** | Indicates a **causal relationship** | — |
+
+- **Fourth and fifth character instructions** – read notes at the beginning of chapters or blocks (e.g. **fourth characters for diabetes E10–E14**, fifth characters for **site in Chapter XIII**, **open/closed** for fractures in Chapter XIX, **place of occurrence** and **activity** codes in Chapter XX).
+- **Morphology codes (M codes)** – for neoplasms (ICD-O based) may be added (Unit 4).
+- **ICD-11 conventions** – coding notes, "**code also**", "**use additional code, if desired**", and **post-coordination** rules; **"Other specified" (Y)** and **"Unspecified" (Z)** residual codes; **"in diseases classified elsewhere"** handled by clustering.
+
+## 6. The basic steps of coding
+1. **Read the entire medical record** – discharge summary, admission notes, progress notes, operation and procedure notes, anaesthesia records, pathology and laboratory reports, imaging reports, consultation notes – to understand the **episode of care**.
+2. **Identify the diagnoses and procedures** to be coded – **main condition**, **other conditions** (comorbidities, complications), **procedures** – according to **coding rules** (Unit 3).
+3. **Identify the lead term** for each condition (the condition, not the site).
+4. **Look up the lead term in the Alphabetical Index**; follow **indented modifiers**, **cross-references** and notes to find the **tentative code**.
+5. **Verify the code in the Tabular List** – read **inclusion and exclusion notes**, **instructional notes**, chapter and block notes; select the **fourth (and fifth) characters** to the **highest level of specificity** supported by documentation.
+6. **Check for dagger/asterisk** pairs, **combination codes**, **additional codes** (organism, external cause, drug, morphology).
+7. **Sequence the codes** correctly (main condition first, following rules).
+8. **Query the clinician** if documentation is **incomplete, unclear, conflicting** or uses **non-standard abbreviations** – never **assume** a diagnosis not documented.
+9. **Record** the codes and **validate** (coding software edits, audits).
+- **ICD-11 coding steps** – search the term in the **Coding Tool**, select the best-matching entity, **check the Browser** for inclusions/exclusions and **coding notes**, add **extension codes** or **cluster** stem codes where required, and record the final code or cluster.
+- **Important principles**:
+  - **Code from documentation** written by the **treating clinician** – not from guesses, not only from test results (an abnormal lab value should not be coded as a diagnosis unless the clinician documents its clinical significance).
+  - **Code to the highest specificity** documented.
+  - **Do not code** "**probable**", "**suspected**", "**query**", "**rule out**" diagnoses as confirmed in **outpatient** settings (in some inpatient systems, uncertain diagnoses documented at discharge may be coded as if established – **follow national/organisational standards**).
+  - **Do not code** conditions from **previous episodes** that no longer affect care (but history or status codes from Chapter XXI may be used where relevant).
+  - Follow **national coding standards** (e.g. Australian Coding Standards, US Official Guidelines) where applicable, and **WHO rules** for international reporting.
+
+## Summary
+- Codes are found by looking up the lead term (the condition, not the site) in the Alphabetical Index (diseases and injuries, external causes, table of drugs and chemicals) with its modifiers, nonessential parentheses and cross-references (see, see also, see condition), and are always verified in the Tabular List with its notes and character requirements.
+- Inclusion terms are non-exhaustive examples of conditions classified in a category; exclusion terms show similar conditions classified elsewhere (with the correct code); ICD-10-CM distinguishes Excludes1 and Excludes2, and ICD-11 lists inclusions, exclusions and coding notes for each entity.
+- The dagger (†) code represents the aetiology and is primary, the asterisk (*) code the manifestation and is optional and never used alone (82 asterisk categories, e.g. A17.0† G01*, E11.3† H36.0*); ICD-11 replaces this with post-coordination.
+- NEC means the documentation is specific but the classification has no specific code ("other specified", .8); NOS means the documentation is not specific ("unspecified", .9) and should prompt record review and queries.
+- Conventions include parentheses (nonessential words), square brackets (synonyms, asterisk codes), colons and braces (incomplete terms), "and" meaning and/or, point dash (choose a fourth character), "use additional code", "code first", "with", "due to" and chapter-level character instructions.
+- Coding steps are: read the whole record, identify diagnoses and procedures, find the lead term, search the index, verify in the tabular list to the highest specificity, check dagger/asterisk, combination and additional codes, sequence correctly, query clinicians and record and validate – coding only from clinician documentation and following national standards for uncertain diagnoses.
+
+## Check your understanding
+1. Why must codes never be assigned from the Alphabetical Index alone?
+2. What is a lead term? Under which term would you find "gastric ulcer"?
+3. What do "see", "see also" and "see condition" mean?
+4. What is the Table of Drugs and Chemicals used for?
+5. Distinguish inclusion and exclusion notes.
+6. What is the difference between Excludes1 and Excludes2 in ICD-10-CM?
+7. Explain the dagger and asterisk system with two examples.
+8. Can an asterisk code be used alone? Why?
+9. Distinguish NEC and NOS.
+10. What do parentheses, square brackets and a colon mean in ICD-10?
+11. What does a point dash (.-) indicate?
+12. List the basic steps of coding.
+13. When should a coder query a clinician?
+14. Should an abnormal laboratory value be coded as a diagnosis? Explain.
+
+## Answers
+1. The Index does not show the inclusion and exclusion notes, instructional notes and character requirements that appear in the Tabular List, so the code must be verified there.
+2. The main term in the Index, usually the name of the condition; "gastric ulcer" is found under Ulcer → stomach.
+3. "See" – an explicit direction to look elsewhere; "see also" – look elsewhere if the term is not found here; "see condition" – look under the condition rather than the adjective or site.
+4. To find codes for poisoning by drugs and chemicals and the external cause codes for accidental, intentional, undetermined and adverse-effect circumstances.
+5. Inclusion notes list examples of conditions classified in a category; exclusion notes list similar conditions classified elsewhere with their correct codes.
+6. Excludes1 means the conditions cannot be coded together (not coded here); Excludes2 means the condition is not part of this code but both may be coded if present.
+7. The dagger code records the underlying disease and the asterisk the manifestation – e.g. tuberculous meningitis A17.0† G01*; type 2 diabetic retinopathy E11.3† H36.0*.
+8. No – it is an optional additional code describing a manifestation and must always be paired with its dagger code.
+9. NEC (not elsewhere classified) – documentation is specific but there is no specific code, so "other specified" is used; NOS (not otherwise specified) – documentation lacks detail, so "unspecified" is used.
+10. Parentheses enclose nonessential words that do not affect the code; square brackets enclose synonyms, alternative words or the asterisk code; a colon shows the preceding word is incomplete and needs one of the following modifiers.
+11. That a fourth character exists and must be selected.
+12. Read the whole record, identify diagnoses and procedures, identify lead terms, search the Index, verify in the Tabular List to the highest specificity, check dagger/asterisk, combination and additional codes, sequence, query unclear documentation, record and validate.
+13. When documentation is incomplete, unclear, conflicting, uses non-standard abbreviations or when greater specificity is likely available.
+14. Not unless the clinician documents its clinical significance as a diagnosis; coders do not interpret test results themselves.
+
+=== Unit 3 – Morbidity Coding Rules: Study Notes
+## What you will learn in this unit
+- Selecting the main condition (principal diagnosis) and other (additional) diagnoses
+- Coding signs and symptoms
+- Combination codes
+- Coding sequelae (late effects)
+- Coding external causes of injury and poisoning
+- Procedures – awareness of coding principles
+
+> Why this matters to you: in a single hospital stay, a patient may have many conditions. Coding rules decide which one is the main reason for the stay and which others should be recorded. These choices affect hospital statistics, funding and research – so they must be made consistently, following the rules rather than personal judgement.
+
+## 1. Main condition and other diagnoses
+- **Episode of care** – a hospital admission (inpatient stay) or an outpatient/day-care contact; codes are assigned **at the end of the episode**, based on the **final documentation**.
+- **Main condition (WHO ICD-10 definition)** – "**the condition, diagnosed at the end of the episode of health care, primarily responsible for the patient's need for treatment or investigation**. If there is more than one such condition, the one held most responsible for the **greatest use of resources** should be selected. If no diagnosis was made, the **main symptom, abnormal finding or problem** should be selected as the main condition."
+  - **Principal diagnosis (US UHDDS definition)** – "the condition **established after study** to be chiefly responsible for occasioning the **admission** of the patient to the hospital for care." Note the different emphasis (reason for admission vs greatest resources) – **follow the definition used in your country/system**.
+- **Other conditions (additional diagnoses)** – "**conditions that coexist or develop during the episode of health care and affect the management of the patient**" – i.e. they require:
+  - **Clinical evaluation**, or
+  - **Therapeutic treatment**, or
+  - **Diagnostic procedures**, or
+  - **Extended length of stay**, or
+  - **Increased nursing care and/or monitoring**.
+  - Conditions **related to an earlier episode** that have **no bearing** on the current episode are **not** recorded.
+- **Responsibility for documentation** – the **treating clinician** is responsible for recording the main condition and other conditions; the coder applies the rules and, where the clinician's selection appears inconsistent with the rules, may **reselect** (WHO rules MB1–MB5) or **query**.
+- **WHO reselection rules (when the main condition is recorded incorrectly) – summary**:
+  - **MB1 – Minor condition recorded as main condition, more significant condition recorded as other condition** → reselect the more significant condition as main if it was responsible for the treatment/specialty.
+  - **MB2 – Several conditions recorded as main condition** → if they cannot be coded together, select the one that the documentation shows as the main reason for care (or the first mentioned, or the condition relevant to the specialty).
+  - **MB3 – Condition recorded as main condition is presenting symptom of diagnosed, treated condition** → reselect the **diagnosed condition** as main.
+  - **MB4 – Specificity** → where the main condition is recorded in general terms and a more precise term is recorded elsewhere, reselect the precise term.
+  - **MB5 – Alternative main diagnoses** ("A or B") → select the first-mentioned (or as national rules state).
+- **Examples**:
+  1. A patient admitted with **acute appendicitis**, has an **appendicectomy**; also has **type 2 diabetes** controlled with insulin during the stay (monitored) → **Main: K35.8 (acute appendicitis, other and unspecified)**; **Other: E11.9** (type 2 diabetes without complications) – as it affected management.
+  2. **Fever and cough** recorded as main; the final diagnosis is **lobar pneumonia** treated with antibiotics → **Main: J18.1 Lobar pneumonia, unspecified** (MB3 – symptoms are part of the diagnosed condition).
+  3. A patient with a **past history of appendicectomy** 10 years ago, now admitted for **cataract** surgery → code **cataract** only; the old appendicectomy is not relevant (a history Z code is not needed).
+
+## 2. Signs and symptoms
+- **Chapter XVIII (R00–R99)** – "**Symptoms, signs and abnormal clinical and laboratory findings, not elsewhere classified**".
+- **When to use R codes**:
+  - When **no more specific diagnosis** can be made **even after investigation** (e.g. "chest pain, cause not found").
+  - When signs or symptoms existing at the time of initial encounter proved to be **transient** and their causes could not be determined.
+  - **Provisional diagnoses** in patients who **failed to return** for further investigation or care.
+  - Cases **referred elsewhere** for investigation or treatment before a diagnosis was made.
+  - When a symptom is an **important problem in its own right** in medical care.
+- **When NOT to code a symptom separately**:
+  - When the symptom is **integral to (routinely associated with)** a confirmed diagnosis – e.g. **do not code fever** with **pneumonia**, **do not code abdominal pain** with **acute appendicitis**, **do not code chest pain** with **myocardial infarction**.
+  - Symptoms that are **not routinely associated** with the diagnosis **may be coded** as additional codes **if they affect management** (e.g. **convulsions** in a patient with fever where the seizure required specific care – follow rules and national standards).
+- **Abnormal findings** – **laboratory, imaging and other abnormal findings** are coded **only when the clinician indicates their clinical significance** (e.g. further investigation or treatment required) – coders do not interpret results.
+- **Symptom-coded main conditions** are common in **outpatient** and **emergency** settings where a definitive diagnosis may not be reached.
+
+## 3. Combination codes
+- **Combination code** – a **single code** that classifies **two diagnoses**, or a **diagnosis with an associated manifestation or complication**, or a **diagnosis with an associated secondary process**.
+- **Rule** – when a combination code **fully describes** the conditions, **use it instead of separate codes**; use additional codes only if the combination code **lacks necessary specificity** (and the classification instructs or allows).
+- **Examples (WHO ICD-10)**:
+
+| Conditions documented | Combination code |
+|---|---|
+| **Hypertension with heart failure** (hypertensive heart disease) | **I11.0** Hypertensive heart disease with (congestive) heart failure |
+| **Hypertension with chronic kidney disease** (hypertensive renal disease) | **I12.-** Hypertensive renal disease (with **N18** additional code for CKD stage where national rules allow) |
+| **Hypertensive heart and renal disease** | **I13.-** |
+| **COPD with acute lower respiratory infection** | **J44.0** Chronic obstructive pulmonary disease with acute lower respiratory infection (use additional code to identify the infection, e.g. pneumonia) |
+| **COPD with acute exacerbation** | **J44.1** Chronic obstructive pulmonary disease with acute exacerbation, unspecified |
+| **Type 2 diabetes with peripheral circulatory complications** | **E11.5** |
+| **Type 2 diabetes with multiple complications** | **E11.7** (with dagger–asterisk codes for individual manifestations as appropriate) |
+| **Acute appendicitis with generalised peritonitis** | **K35.2** (current WHO ICD-10 version) |
+| **Influenza with pneumonia, seasonal influenza virus identified** | **J10.0** |
+| **Gastric ulcer, acute, with haemorrhage** | **K25.0** |
+
+- **Note** – codes and subdivisions change in classification updates (e.g. appendicitis and dengue categories were revised in recent WHO ICD-10 versions) – always use the **version officially adopted** in your country/system and check the current Tabular List.
+- **ICD-11** – many combinations are **pre-coordinated** (single entities) or built through **post-coordination** clusters.
+
+## 4. Sequelae (late effects)
+- **Sequela** – a **condition that is the result of a previous disease or injury** that is **no longer in its active phase** – a "**late effect**" (e.g. **hemiplegia after a stroke**, **scar contracture after a burn**, **malunion of a fracture**, **post-polio paralysis**, **deformity after tuberculosis of the spine**).
+- **ICD-10 sequelae categories** – "**Sequelae of…**" codes:
+  - **B90–B94** – sequelae of **infectious and parasitic diseases** (e.g. **B90** sequelae of tuberculosis, **B91** sequelae of poliomyelitis).
+  - **E64** – sequelae of malnutrition; **E68** – sequelae of hyperalimentation.
+  - **G09** – sequelae of inflammatory diseases of the central nervous system.
+  - **I69** – sequelae of **cerebrovascular disease** (e.g. **I69.4** sequelae of stroke, not specified as haemorrhage or infarction).
+  - **O97** – death from sequelae of obstetric causes.
+  - **T90–T98** – sequelae of **injuries, poisoning** and other external causes (e.g. **T90** sequelae of injuries of the head, **T95** sequelae of burns).
+  - **Y85–Y89** – sequelae of **external causes** (in Chapter XX).
+- **Coding rule (morbidity, WHO)** – when the **current condition being treated** is the result of a previous disease, **code the nature of the current condition (the residual effect) as the main condition**, and **add the "sequelae of" code** as an optional additional code to indicate the cause.
+  - Example: **hemiplegia due to an old cerebral infarction** (stroke 1 year ago) admitted for rehabilitation → **G81.9 Hemiplegia, unspecified** + **I69.3** Sequelae of cerebral infarction.
+  - Example: **contracture of the hand due to an old burn** → code the **contracture** (e.g. M24.5- or L90.5 scar conditions, depending on the documentation) + **T95.2** Sequelae of burn of upper limb.
+- **When is a condition a sequela?** – it is described as a **sequela**, **late effect**, **old**, **no longer present**, "**due to previous**", "**healed**" – or, in many rules, when the original condition occurred **a year or more ago** (for some conditions, ICD-10 instructions specify time limits – e.g. a stroke is considered a sequela after the acute phase; follow the notes).
+- **Mortality** – sequelae codes are used as the **underlying cause** when death results from a late effect (with time limits – e.g. sequelae of TB, sequelae of injuries).
+
+## 5. External causes of injury and poisoning
+- **Chapter XIX (S00–T98)** classifies the **nature of the injury** (e.g. fracture, wound, burn, poisoning); **Chapter XX (V01–Y98)** classifies the **external cause** (how and where it happened – **mechanism, intent, place, activity**).
+- **Morbidity rule** – for injuries and poisonings, the **Chapter XIX code (nature of injury)** is the **main condition**; the **Chapter XX code (external cause)** is used as an **additional code**. (In **mortality** coding, the **external cause** is the **underlying cause of death**.)
+- **Chapter XX structure**:
+  - **V01–V99 Transport accidents** – coded by the **victim's mode of transport** and the **counterpart** (e.g. **V43** car occupant injured in collision with car, pick-up truck or van; **V23** motorcycle rider injured in collision with car, pick-up truck or van; **V03** pedestrian injured in collision with car); fourth characters show **driver/passenger/traffic or non-traffic**.
+  - **W00–X59 Other external causes of accidental injury** – **falls (W00–W19)**, exposure to mechanical forces, **drowning (W65–W74)**, smoke, fire and flames (X00–X09), **contact with venomous animals** (X20–X29 – e.g. **X20 venomous snakes**), **accidental poisoning (X40–X49)**, overexertion, natural forces.
+  - **X60–X84 Intentional self-harm** (e.g. **X68** intentional self-poisoning by pesticides, **X70** hanging).
+  - **X85–Y09 Assault** (e.g. X99 sharp object, Y04 bodily force).
+  - **Y10–Y34 Event of undetermined intent**.
+  - **Y35–Y36** Legal intervention and operations of war.
+  - **Y40–Y84 Complications of medical and surgical care** (e.g. **Y40–Y59 drugs causing adverse effects in therapeutic use**, Y60–Y69 misadventures, Y83 surgical procedures as cause of abnormal reaction).
+  - **Y85–Y89** Sequelae of external causes; **Y90–Y98** supplementary factors.
+- **Place of occurrence (fourth character for W00–Y34)** – **.0 Home**, **.1 Residential institution**, **.2 School, other institution and public administrative area**, **.3 Sports and athletics area**, **.4 Street and highway**, **.5 Trade and service area**, **.6 Industrial and construction area**, **.7 Farm**, **.8 Other specified places**, **.9 Unspecified place**.
+- **Activity code (optional fifth character)** – e.g. while engaged in sports, leisure, **working for income**, other types of work, resting/sleeping/eating, other, unspecified.
+- **Coding injuries**:
+  - Code **each injury** separately where possible; **multiple injuries** – sequence the **most severe** first (as main condition) or use **T00–T07** (multiple body regions) when details are insufficient – follow rules.
+  - Injury categories by **body region** (S00–S09 head, S10–S19 neck… S90–S99 ankle and foot), and by **type** (fourth character: superficial, open wound, fracture, dislocation, nerve, vessel, muscle, crushing, amputation…).
+  - **Fractures** – optional fifth character for **closed (0)** or **open (1)**; if not specified as open or closed, code as **closed**.
+  - **Burns** – **T20–T25** by **site** and **depth** (first, second, third degree), **T29** multiple regions, and **T31** for **extent (percentage of body surface)** – use T31 as an additional code when the site is specified (or as the main code when site is unspecified).
+- **Poisoning vs adverse effect** – an important distinction:
+  - **Poisoning** – the **wrong substance**, **wrong dose (overdose)**, **wrong person**, **wrong route**, or a medicine taken **with alcohol or non-prescribed drugs**, or **intentional overdose** → code the **poisoning (T36–T50** for drugs, **T51–T65** for toxic effects of non-medicinal substances) as main, plus the **manifestation(s)** and the **external cause** (accidental **X40–X49**, intentional **X60–X69**, undetermined **Y10–Y19**).
+    - Example: **intentional ingestion of an organophosphate pesticide** → **T60.0** Toxic effect of organophosphate and carbamate insecticides + **X68** Intentional self-poisoning by pesticides (with place code) – plus manifestations as needed.
+  - **Adverse effect** – a **correct drug, correctly prescribed and properly administered** causes an **unwanted reaction** → code the **nature of the adverse effect** (e.g. **rash L27.0**, **gastric bleeding**, **hypoglycaemia**) as main, plus **Y40–Y59** to identify the **drug** (from the Table of Drugs and Chemicals, "therapeutic use" column).
+    - Example: **urticaria due to penicillin, correctly prescribed** → **L50.0** Allergic urticaria + **Y40.0** Penicillins causing adverse effect in therapeutic use.
+- **Snakebite** (very common in India) – **T63.0 Toxic effect of snake venom** + **X20** Contact with venomous snakes and lizards (with place code, e.g. .7 farm).
+- **Dog bite** – open wound code (e.g. S81.8 open wound of lower leg) + **W54** Bitten or struck by dog; rabies prophylaxis may require **Z20.3** (contact with and exposure to rabies) / **Z24.2** (need for immunisation against rabies) per national rules.
+
+## 6. Procedures – awareness
+- **Why code procedures?** – to describe **resource use**, support **funding** (DRGs, package rates), **audit** (e.g. number of caesarean sections, complication rates after joint replacement), **planning** (theatre capacity) and **research**.
+- **What to code** – **significant procedures**: surgical procedures, procedures needing **anaesthesia**, procedures carrying **risk**, requiring **specialised training or equipment**, and as required by national standards (e.g. dialysis, chemotherapy, ventilation, blood transfusion, major imaging in some systems); minor routine procedures (e.g. routine blood tests, routine nursing care) are usually **not** coded for inpatient statistics.
+- **Principal procedure** – the procedure performed for **definitive treatment** (rather than diagnostic or exploratory), or the one **most related to the principal diagnosis**.
+- **Key information needed from documentation** – **what was done** (root operation – excision, repair, replacement), **body site** and **laterality**, **approach** (open, laparoscopic/endoscopic, percutaneous), **devices** (implants, grafts, stents), **reason**, **anaesthesia**, **date**, **surgeon** – usually from the **operation note**.
+- **Classifications** – **ICD-10-PCS**, **CPT**, **ACHI**, **OPCS-4**, **ICHI**, or national/scheme procedure codes (e.g. **PM-JAY HBP package codes** in India) – coders follow the system adopted by their organisation (Unit 1).
+- **Common pitfalls** – coding a **planned procedure** that was **not performed** (code only procedures actually done; if cancelled, code the reason with Z53 in ICD-10), **unbundling** (coding separate components of a procedure that should be coded as one), missing **laterality** or **approach**.
+
+## Summary
+- Codes are assigned at the end of an episode of care; the WHO main condition is the condition primarily responsible for treatment or investigation (or greatest resources), while the US principal diagnosis is the condition chiefly responsible for admission; other diagnoses are coded when they affect management (evaluation, treatment, investigation, longer stay or more care); WHO reselection rules MB1–MB5 correct poorly recorded main conditions.
+- Chapter XVIII symptom codes are used when no definitive diagnosis is made, for transient or unexplained symptoms, unreturned or referred patients, or important problems in their own right; symptoms integral to a confirmed diagnosis are not coded separately, and abnormal findings are coded only when the clinician documents their significance.
+- Combination codes (e.g. I11.0, J44.0, J44.1, E11.5, K25.0) classify two conditions or a condition with its complication in one code and are used instead of separate codes; categories change with updates, so the adopted version must be used.
+- Sequelae (late effects) are coded with the current residual condition as main and the "sequelae of" category (B90–B94, I69, T90–T98, Y85–Y89 and others) as additional, e.g. G81.9 + I69.3.
+- For injuries and poisonings, the Chapter XIX nature-of-injury code is main and the Chapter XX external cause (transport, falls, drowning, venomous animals, self-harm, assault, undetermined, complications of care) is additional, with place and activity characters; poisoning (wrong substance, dose, person or route, or overdose) is coded with T codes plus intent, while adverse effects of correctly used drugs are coded by their manifestation plus Y40–Y59.
+- Significant procedures are coded from operation notes (root operation, site, laterality, approach, device), with the principal procedure chosen for definitive treatment, using the adopted procedure classification and avoiding coding procedures not done or unbundling.
+
+## Check your understanding
+1. Define the main condition according to WHO.
+2. How does the US definition of principal diagnosis differ?
+3. When should another condition be coded as an additional diagnosis?
+4. Explain reselection rule MB3 with an example.
+5. When may symptom codes be used as the main condition?
+6. Should fever be coded with pneumonia? Why or why not?
+7. What is a combination code? Give three examples.
+8. Define a sequela and give the coding rule with an example.
+9. Which chapter code is the main condition for injuries in morbidity coding, and which in mortality coding?
+10. What do place of occurrence codes .0, .4 and .7 represent?
+11. Distinguish poisoning from adverse effect and give the coding approach for each.
+12. Code an intentional organophosphate ingestion at home.
+13. Code a snakebite on a farm.
+14. What information is needed from an operation note to code a procedure?
+
+## Answers
+1. The condition, diagnosed at the end of the episode, primarily responsible for the patient's need for treatment or investigation, or if more than one, the one responsible for the greatest use of resources; if no diagnosis, the main symptom or problem.
+2. It is the condition established after study to be chiefly responsible for the admission.
+3. When it coexists or develops during the episode and affects management through clinical evaluation, treatment, diagnostic procedures, extended stay or increased care and monitoring.
+4. When the recorded main condition is a presenting symptom of a diagnosed and treated condition, the diagnosed condition is reselected as main – e.g. fever and cough recorded, but lobar pneumonia diagnosed and treated, so J18.1 is main.
+5. When no more specific diagnosis is made after investigation, symptoms are transient, the patient did not return, was referred before diagnosis, or the symptom is an important problem in its own right.
+6. No – fever is integral to pneumonia and is included in the pneumonia code.
+7. A single code classifying two conditions or a condition with its complication – e.g. I11.0 hypertensive heart disease with heart failure, J44.0 COPD with acute lower respiratory infection, K25.0 acute gastric ulcer with haemorrhage.
+8. A residual condition resulting from a previous disease or injury no longer active; code the current residual condition as main and add the "sequelae of" code – e.g. hemiplegia after an old cerebral infarction: G81.9 + I69.3.
+9. In morbidity, the Chapter XIX nature-of-injury code is main with the Chapter XX external cause additional; in mortality, the external cause is the underlying cause.
+10. .0 home, .4 street and highway, .7 farm.
+11. Poisoning is wrong substance, dose, person or route, or intentional overdose – code T36–T65 plus manifestations and intent (X40–X49, X60–X69 or Y10–Y19); an adverse effect is a reaction to a correctly prescribed and administered drug – code the manifestation plus Y40–Y59.
+12. T60.0 toxic effect of organophosphate insecticides + X68.0 intentional self-poisoning by pesticides at home (plus manifestations as needed).
+13. T63.0 toxic effect of snake venom + X20.7 contact with venomous snakes on a farm.
+14. The root operation performed, body site and laterality, approach, devices used, reason, anaesthesia, date and surgeon.
+
+
+=== Unit 4 – Coding by Chapter: Study Notes
+## What you will learn in this unit
+- Coding infectious and parasitic diseases (tuberculosis, HIV, sepsis, malaria, dengue, COVID-19)
+- Coding neoplasms – site, behaviour and morphology
+- Coding endocrine diseases, especially diabetes mellitus
+- Coding circulatory diseases – hypertension, ischaemic heart disease, stroke
+- Coding respiratory diseases – pneumonia, COPD, asthma
+- Coding injuries and poisoning in detail
+- Coding pregnancy, childbirth and the puerperium
+
+> Why this matters to you: each chapter of the ICD has its own notes, special rules and common traps. The conditions in this unit – infections, cancers, diabetes, heart disease, stroke, lung disease, injuries and pregnancy – make up most of the hospital records you will code. Knowing their chapter rules is what separates a fast, accurate coder from one who just searches the index.
+
+## 1. Certain infectious and parasitic diseases (A00–B99)
+- **Chapter priority** – diseases that are **communicable or transmissible** are classified here **in preference to** the body-system chapters (e.g. **tuberculosis of the lung** is **A15–A16**, not J chapter; **typhoid fever** is A01.0, not K chapter). Exclusions: **influenza and other acute respiratory infections** (J chapter), **certain localised infections** (classified to body systems), and infections **complicating pregnancy** (O98) or the **perinatal period** (P35–P39).
+- **Blocks** – intestinal infectious diseases (A00–A09), tuberculosis (A15–A19), certain zoonotic bacterial diseases (A20–A28), other bacterial diseases (A30–A49), sexually transmitted infections (A50–A64), viral infections of the CNS (A80–A89), arthropod-borne viral fevers and viral haemorrhagic fevers (A90–A99), viral infections with skin lesions (B00–B09), viral hepatitis (B15–B19), **HIV disease (B20–B24)**, mycoses (B35–B49), protozoal diseases (B50–B64), helminthiases (B65–B83), **sequelae of infectious diseases (B90–B94)**, **bacterial, viral and other infectious agents (B95–B98)** – used as **additional codes** to identify the organism in conditions classified elsewhere (e.g. urinary tract infection N39.0 + **B96.2** *Escherichia coli*).
+- **Tuberculosis**:
+  - **A15** Respiratory TB, **bacteriologically and histologically confirmed** (e.g. **A15.0** TB of lung, confirmed by sputum microscopy with or without culture).
+  - **A16** Respiratory TB, **not confirmed** bacteriologically or histologically (e.g. **A16.2** TB of lung without mention of confirmation).
+  - **A17** TB of the nervous system (A17.0† tuberculous meningitis); **A18** TB of other organs (e.g. **A18.0†** TB of bones and joints – spine, Pott's disease, with M49.0*); **A19** miliary TB.
+  - **Drug resistance** – add **U84.3** (resistance to tuberculostatic drugs) or the specific resistance codes in the WHO version used; ICD-11 has specific entities for **rifampicin-resistant** and **multidrug-resistant TB**.
+  - **Sequelae of TB** – **B90.-**.
+- **HIV disease**:
+  - **B20–B24** – **HIV disease** with manifestations: **B20** resulting in infectious and parasitic diseases (e.g. **B20.0** with mycobacterial infection – HIV with TB), **B21** resulting in malignant neoplasms, **B22** resulting in other specified diseases, **B23** resulting in other conditions, **B24** unspecified HIV disease.
+  - **Z21** – **asymptomatic HIV infection status**; **R75** – inconclusive laboratory evidence of HIV; **Z20.6** – contact with or exposure to HIV; **O98.7** – HIV disease complicating pregnancy.
+  - Code **HIV only when confirmed** by the clinician (do not code on the basis of a single positive screening result) – **confidentiality** is especially important.
+- **Sepsis** – **A40** streptococcal sepsis, **A41** other sepsis (e.g. **A41.9** sepsis, unspecified; **A41.5** other Gram-negative sepsis); with the **localised infection** as additional (e.g. pneumonia), and **R65.1** (SIRS of infectious origin with organ failure) or shock codes **R57.2** (septic shock) where the version used provides them. Sepsis in pregnancy, after abortion, in the newborn and after procedures has **its own codes** (O85, O03–O07, P36, T81.4) – check exclusions.
+- **Malaria** – **B50** *Plasmodium falciparum* (e.g. **B50.0** with cerebral complications), **B51** *P. vivax*, **B52** *P. malariae*, **B53** other parasitologically confirmed, **B54** unspecified (clinically diagnosed without confirmation).
+- **Dengue** – earlier ICD-10 versions used **A90 Dengue fever** and **A91 Dengue haemorrhagic fever**; the **2019 WHO ICD-10 update** introduced **A97 Dengue** – **A97.0** dengue without warning signs, **A97.1** dengue with warning signs, **A97.2** severe dengue, **A97.9** unspecified (matching the WHO 2009 clinical classification). Use the **version adopted** by your country; in ICD-11 the equivalents are **1D20, 1D21, 1D22**.
+- **Other common conditions** – **A01.0** typhoid fever, **A00.9** cholera, **A09** infectious gastroenteritis and colitis, **A27** leptospirosis, **A75.3** scrub typhus, **A82** rabies, **A92.0** chikungunya, **B15–B19** viral hepatitis (B16 acute hepatitis B, B18.1 chronic hepatitis B, B17.1/B18.2 hepatitis C), **B01** varicella, **B05** measles, **A30** leprosy.
+- **COVID-19** – **U07.1** (virus identified by laboratory test), **U07.2** (clinical or epidemiological diagnosis, laboratory not available or inconclusive), **U08.9** personal history of COVID-19, **U09.9** post-COVID-19 condition, **U10.9** multisystem inflammatory syndrome, **U11.9/U12.9** vaccination-related codes in the WHO version; in ICD-11 **RA01.0/RA01.1** and related codes.
+
+> In India: notifiable and programme diseases (tuberculosis under the **National TB Elimination Programme** – notified on **Ni-kshay**; malaria, dengue, chikungunya and kala-azar under the **National Centre for Vector Borne Diseases Control**; outbreaks reported through the **Integrated Health Information Platform (IHIP)**) all depend on accurate diagnosis capture. Coded hospital data help cross-check programme notifications.
+
+## 2. Neoplasms (C00–D48)
+- **Neoplasms are classified by behaviour and site**:
+
+| Behaviour | Code range | Notes |
+|---|---|---|
+| **Malignant, primary – stated or presumed, of specified sites** | **C00–C75** | By site (e.g. **C50** breast, **C34** bronchus and lung, **C53** cervix uteri, **C18** colon, **C16** stomach, **C22** liver, **C61** prostate, **C02** tongue, **C06** other mouth) |
+| **Malignant – ill-defined, secondary and unspecified sites** | **C76–C80** | **C77** secondary of lymph nodes, **C78** secondary of respiratory and digestive organs (e.g. C78.7 liver), **C79** secondary of other sites (e.g. C79.3 brain, C79.5 bone), **C80** without specification of site |
+| **Malignant, lymphoid, haematopoietic and related tissue** | **C81–C96** | Hodgkin lymphoma (C81), non-Hodgkin lymphoma (C82–C85), multiple myeloma (C90.0), leukaemias (C91–C95) |
+| **Malignant, independent (primary) multiple sites** | **C97** | Used in mortality/when required |
+| **In situ** | **D00–D09** | e.g. **D06** carcinoma in situ of cervix uteri, **D05** of breast |
+| **Benign** | **D10–D36** | e.g. **D25** leiomyoma of uterus (fibroid), **D24** benign neoplasm of breast |
+| **Uncertain or unknown behaviour** | **D37–D48** | Histology cannot determine benign or malignant (e.g. **D46** myelodysplastic syndromes) |
+
+- **Morphology** – the **histological type** is described with **ICD-O-3 morphology codes** (**M** code), e.g. **M8140/3** adenocarcinoma, **M8070/3** squamous cell carcinoma, **M8500/3** infiltrating duct carcinoma, **M9680/3** diffuse large B-cell lymphoma.
+  - The **behaviour code** after the slash: **/0** benign, **/1** uncertain whether benign or malignant (borderline), **/2** in situ, **/3** malignant primary site, **/6** malignant metastatic (secondary) site, **/9** malignant, uncertain whether primary or metastatic.
+  - A sixth digit for **grade or differentiation** (1 well differentiated … 4 undifferentiated; 5–8 for cell lineage in lymphomas/leukaemias).
+  - **ICD-10 morphology** is optional in hospital coding but **mandatory in cancer registries**; the **morphology determines the behaviour** and therefore the code range (e.g. a "**tumour of the ovary**" is not malignant unless the histology says so).
+- **Coding steps for neoplasms** – (1) find the **morphology** in the Alphabetical Index (e.g. *Adenocarcinoma*), which gives the M code and directs to the **neoplasm site and behaviour**; (2) look up the **site** under the correct behaviour column; (3) verify in the Tabular List.
+- **Primary and secondary**:
+  - "**Metastatic from** the breast" → the **breast** is the **primary** (C50.-); the site where it has spread is secondary.
+  - "**Metastatic to** the liver" → the **liver** is **secondary** (C78.7).
+  - "**Metastatic carcinoma of the liver**" (no other information) – follow the Index/Volume 2 rules (some sites, such as liver, are presumed secondary when the primary is not stated; WHO lists sites commonly treated as secondary).
+  - **Unknown primary** with secondary deposits → **C80** for the primary (or C80.0 malignant neoplasm, primary site unknown, in the version adopted) plus the secondary code.
+- **Sequencing in morbidity**:
+  - When treatment is directed at the **primary** malignancy → primary as main.
+  - When treatment is directed at a **secondary** (e.g. radiotherapy to bone metastases only) → secondary as main, primary as additional (if still present).
+  - **Admission for chemotherapy or radiotherapy** – **Z51.1** (chemotherapy session for neoplasm) and **Z51.0** (radiotherapy session) are available; **national standards differ** on whether the Z code or the neoplasm is sequenced first – follow your system's rule, but always code the **neoplasm** too.
+  - **Complications of treatment** (e.g. **anaemia due to chemotherapy** – D61.1 drug-induced aplastic anaemia or D64.8, plus **Y43.3** other antineoplastic drugs; **febrile neutropenia** – D70 + R50.8; **radiation proctitis** K62.7) – code the complication.
+  - **History of malignancy** (treatment completed, no evidence of disease) → **Z85.-** personal history; **follow-up examination** after treatment → **Z08.-**.
+- **ICD-11** – neoplasms are in **Chapter 02**; **histopathology** is added as an **extension code** (from the **XH** codes), allowing site and morphology in a single cluster.
+
+> In India: the **National Cancer Registry Programme (NCRP)** of **ICMR-NCDIR**, Bengaluru, runs **population-based** and **hospital-based cancer registries** using **ICD-10 and ICD-O-3**. The most common cancers coded in Indian men include **lip/oral cavity (C00–C06)** and **lung (C34)**, and in women **breast (C50)** and **cervix uteri (C53)** – so these codes appear daily in Indian coding work.
+
+## 3. Endocrine, nutritional and metabolic diseases (E00–E90) – diabetes
+- **Diabetes mellitus categories (WHO ICD-10)**:
+
+| Category | Type |
+|---|---|
+| **E10** | **Type 1** (insulin-dependent) diabetes mellitus |
+| **E11** | **Type 2** (non-insulin-dependent) diabetes mellitus |
+| **E12** | **Malnutrition-related** diabetes mellitus |
+| **E13** | **Other specified** diabetes mellitus (e.g. due to pancreatic disease, drug-induced) |
+| **E14** | **Unspecified** diabetes mellitus |
+
+- **Fourth characters (common to E10–E14)**:
+
+| Fourth character | Meaning |
+|---|---|
+| **.0** | With **coma** (e.g. hyperosmolar, hypoglycaemic coma) |
+| **.1** | With **ketoacidosis** (without coma) |
+| **.2†** | With **renal** complications (+ N08.3*) |
+| **.3†** | With **ophthalmic** complications (+ H28.0* cataract, H36.0* retinopathy) |
+| **.4†** | With **neurological** complications (+ G63.2* polyneuropathy, G59.0* mononeuropathy, G99.0* autonomic neuropathy) |
+| **.5** | With **peripheral circulatory** complications (e.g. diabetic peripheral angiopathy, diabetic gangrene) |
+| **.6** | With **other specified** complications (e.g. diabetic arthropathy M14.2*, hypoglycaemia without coma) |
+| **.7** | With **multiple** complications |
+| **.8** | With **unspecified** complications |
+| **.9** | **Without** complications |
+
+- **Rules and tips**:
+  - **Type** – code the type documented; **"insulin-treated"** does **not** mean type 1 (many type 2 patients use insulin) – code E11 if documented as type 2; if the type is not documented, query or use **E14**.
+  - **Diabetic foot ulcer** – E11.5 (if due to peripheral angiopathy) or **E11.6/E11.7** with the ulcer code **L97** (ulcer of lower limb) as additional – follow national standards; **gangrene** – E11.5.
+  - **Multiple complications** – **.7** with individual asterisk codes for each manifestation (or national rules that allow coding each complication separately with the relevant fourth character).
+  - **Diabetes in pregnancy** – pre-existing diabetes **O24.0–O24.3** (+ E10–E14 in some systems), **gestational diabetes O24.4** (onset in pregnancy); not E codes alone.
+  - **Neonatal effects** – infant of a diabetic mother **P70.1**.
+  - **Drug-induced diabetes** (e.g. steroids) – **E13.-** + external cause **Y42.0** (glucocorticoids, adverse effect in therapeutic use).
+  - **Hypoglycaemia** – in a diabetic, the diabetes code with the appropriate fourth character; in a non-diabetic, **E16.0–E16.2**.
+- **Other important codes** – **E03.9** hypothyroidism, unspecified; **E05.-** thyrotoxicosis; **E04.-** goitre; **E40–E46** malnutrition (**E43** severe protein-energy malnutrition, **E44.0** moderate); **E55.9** vitamin D deficiency; **E66.-** obesity (with **Z68** BMI in some versions); **E78.-** lipid disorders (e.g. E78.0 pure hypercholesterolaemia); **E86** volume depletion (dehydration); **E87.-** electrolyte disorders (E87.1 hyponatraemia, E87.6 hypokalaemia).
+- **ICD-11** – **5A10** type 1, **5A11** type 2, **5A13** malnutrition-related, **5A14** unknown type; complications are **post-coordinated** with codes from other chapters (e.g. diabetic retinopathy **9B71.0**).
+
+> In India: India has an estimated **more than 100 million people with diabetes** (ICMR-INDIAB study, 2023), so diabetes codes appear in a very large share of hospital records, usually as additional diagnoses. Coding the **type and complications** precisely improves NCD statistics under the **National Programme for Prevention and Control of Non-Communicable Diseases (NP-NCD)**.
+
+## 4. Diseases of the circulatory system (I00–I99)
+- **Hypertension (I10–I15)**:
+  - **I10** – **essential (primary) hypertension**.
+  - **I11** – **hypertensive heart disease** (I11.0 with heart failure, I11.9 without).
+  - **I12** – **hypertensive renal disease** (I12.0 with renal failure).
+  - **I13** – **hypertensive heart and renal disease**.
+  - **I15** – **secondary hypertension** (code the underlying cause too, e.g. renovascular).
+  - **Hypertension in pregnancy** → **O10–O16** (Chapter XV).
+  - **Causal link** – in **WHO ICD-10**, code hypertensive heart or renal disease (I11–I13) **only when the clinician states a link** (e.g. "hypertensive heart disease", "heart failure due to hypertension"); otherwise code separately (e.g. I10 + I50.0). (ICD-10-CM **presumes** a link between hypertension and heart/kidney disease – a key national difference.)
+- **Ischaemic heart diseases (I20–I25)**:
+  - **I20** – **angina pectoris** (I20.0 unstable angina).
+  - **I21** – **acute myocardial infarction** – specified as acute or with a stated duration of **4 weeks (28 days) or less** from onset (e.g. **I21.0** acute transmural MI of anterior wall, **I21.1** of inferior wall, **I21.4** acute subendocardial MI – often used for **NSTEMI**, **I21.9** unspecified).
+  - **I22** – **subsequent MI** (a new MI within 4 weeks of a previous one).
+  - **I24** – other acute IHD; **I25** – **chronic IHD** (**I25.2** **old MI** – healed, diagnosed by ECG or history, no current symptoms; I25.1 atherosclerotic heart disease).
+  - **Complications** – I23.- certain current complications following acute MI.
+- **Other heart disease** – **I05–I09** chronic **rheumatic** heart diseases (e.g. **I05.0** mitral stenosis – rheumatic presumed for mitral stenosis), **I01** acute rheumatic fever with heart involvement; **I26** pulmonary embolism; **I42** cardiomyopathy; **I48** atrial fibrillation and flutter; **I46** cardiac arrest (**not** to be used as the main condition when the cause is known); **I50** heart failure (I50.0 congestive, I50.1 left ventricular, I50.9 unspecified).
+- **Cerebrovascular diseases (I60–I69)**:
+  - **I60** subarachnoid haemorrhage, **I61** intracerebral haemorrhage, **I62** other non-traumatic intracranial haemorrhage (e.g. subdural, non-traumatic).
+  - **I63** – **cerebral infarction** (ischaemic stroke; fourth character by mechanism – thrombosis, embolism, occlusion).
+  - **I64** – **stroke, not specified as haemorrhage or infarction** – use **only** when imaging is not available or not documented (query first).
+  - **G45** – transient ischaemic attack (TIA) – Chapter VI, not I chapter.
+  - **I69** – **sequelae** of cerebrovascular disease (Unit 3).
+  - **Traumatic** haemorrhage (e.g. traumatic subdural) is coded in **Chapter XIX (S06.-)**, not I chapter.
+- **ICD-11** – **BA00** essential hypertension, **BA41** acute myocardial infarction, **BA52** coronary atherosclerosis, **BD10** congestive heart failure, **8B11** cerebral ischaemic stroke (note: stroke moved to the **nervous system chapter 08** in ICD-11).
+
+## 5. Diseases of the respiratory system (J00–J99)
+- **Blocks** – acute upper respiratory infections (**J00–J06**), **influenza and pneumonia (J09–J18)**, other acute lower respiratory infections (**J20–J22**), other diseases of upper respiratory tract (J30–J39), **chronic lower respiratory diseases (J40–J47)**, lung diseases due to external agents (J60–J70 – e.g. **J62** silicosis, **J69.0** aspiration pneumonia), other respiratory diseases (J80–J84 – **J80** ARDS), suppurative and necrotic conditions (J85–J86 – **J86** empyema), pleura (J90–J94 – **J90** pleural effusion NEC, **J93** pneumothorax), other (J95–J99 – **J96** respiratory failure).
+- **Pneumonia coding** – code to the **organism** where documented:
+  - **J09–J11** influenza with pneumonia (J09 identified zoonotic or pandemic influenza virus, J10 seasonal influenza virus identified, J11 virus not identified).
+  - **J12** viral pneumonia NEC, **J13** pneumonia due to *Streptococcus pneumoniae*, **J14** *Haemophilus influenzae*, **J15** bacterial pneumonia NEC (e.g. **J15.1** *Pseudomonas*, **J15.2** *Staphylococcus*, **J15.0** *Klebsiella*), **J16** other infectious organisms, **J17*** pneumonia in diseases classified elsewhere, **J18** organism unspecified (**J18.0** bronchopneumonia, **J18.1** lobar pneumonia, **J18.9** pneumonia, unspecified).
+  - **Organism documented only in a laboratory report** – the clinician must confirm its significance (query rather than code from culture results).
+  - **Aspiration pneumonia** → **J69.0**; **ventilator-associated pneumonia** → J95.8 or the specific code in the version adopted, plus the organism.
+  - **COVID-19 pneumonia** → **U07.1 + J12.8** (other viral pneumonia) per WHO guidance.
+  - **TB of lung** → A15/A16, not J chapter.
+- **COPD and asthma**:
+  - **J44** – **other chronic obstructive pulmonary disease**: **J44.0** with acute lower respiratory infection, **J44.1** with **acute exacerbation**, **J44.9** unspecified.
+  - **J45** – **asthma** (J45.0 predominantly allergic, J45.9 unspecified); **J46** – **status asthmaticus / acute severe asthma**.
+  - **J47** – bronchiectasis.
+  - **Asthma with COPD** – follow the inclusion/exclusion notes (chronic obstructive asthma is included in J44).
+- **Respiratory failure** – **J96.0** acute, **J96.1** chronic, **J96.9** unspecified; sequence according to the main-condition rules (the underlying cause, e.g. pneumonia or COPD exacerbation, is usually the main condition unless respiratory failure was the main focus of care – follow national standards).
+- **ICD-11** – **CA40** pneumonia (CA40.0 bacterial), **CA22** chronic obstructive pulmonary disease, **CA23** asthma, **CB41** respiratory failure.
+
+## 6. Injury, poisoning and certain other consequences of external causes (S00–T98)
+- **Structure** – **S codes** by **body region** (S00–S09 head; S10–S19 neck; S20–S29 thorax; S30–S39 abdomen, lower back, lumbar spine and pelvis; S40–S49 shoulder and upper arm; S50–S59 elbow and forearm; S60–S69 wrist and hand; S70–S79 hip and thigh; S80–S89 knee and lower leg; S90–S99 ankle and foot); **T codes** for multiple or unspecified regions, foreign bodies, burns, frostbite, poisoning, toxic effects, other effects, complications of care and sequelae.
+- **Fourth characters in S codes** follow a common pattern – **.0 superficial injury**, **.1 open wound**, **.2 fracture**, **.3 dislocation, sprain and strain**, **.4 injury of nerves**, **.5 injury of blood vessels**, **.6 injury of muscle and tendon**, **.7 crushing injury**, **.8 traumatic amputation**, **.9 other and unspecified** – but this varies by block, so always check the Tabular List (e.g. **S72.0** fracture of **neck of femur**, **S72.1** pertrochanteric fracture, **S06.-** intracranial injury – S06.0 concussion, S06.5 traumatic subdural haemorrhage).
+- **Head injury** – **S06** intracranial injuries; **S02** fracture of skull and facial bones; **S09.9** unspecified injury of head (use only when no detail).
+- **Burns and corrosions (T20–T32)**:
+  - **T20–T25** – burns by **site** with **depth** (fourth character: **.1 first degree**, **.2 second degree**, **.3 third degree**, .0 unspecified degree) – code the **highest degree** for each site.
+  - **T26–T28** – burns of eye and internal organs.
+  - **T29–T30** – multiple or unspecified regions.
+  - **T31** – burns classified by **extent of body surface involved** (e.g. **T31.3** 30–39 %), **T32** corrosions by extent – used as additional codes for statistics on extent, and important for **mortality risk**.
+- **Poisoning and toxic effects** – **T36–T50** poisoning by **drugs, medicaments and biological substances**; **T51–T65** **toxic effects** of substances chiefly non-medicinal (**T51** alcohol, **T52** organic solvents, **T56** metals, **T58** carbon monoxide, **T60** **pesticides** – T60.0 organophosphate and carbamate insecticides, T60.3 herbicides and fungicides (e.g. paraquat), **T63** **venomous animals** – T63.0 snake venom, T63.2 scorpion, T63.4 venom of other arthropods such as bees and wasps).
+- **Other effects of external causes (T66–T78)** – **T67** effects of **heat and light** (T67.0 heatstroke), **T68–T69** hypothermia and other effects of reduced temperature, **T71** asphyxiation, **T75.1** drowning and non-fatal submersion, **T75.4** effects of electric current, **T78.2** anaphylactic shock, unspecified (**T78.0** anaphylactic shock due to adverse food reaction; T88.6 due to an adverse effect of a correct drug).
+- **Complications of surgical and medical care, NEC (T80–T88)** – e.g. **T80.3** ABO incompatibility reaction, **T81.0** haemorrhage complicating a procedure, **T81.3** disruption of operation wound, **T81.4** infection following a procedure, **T82** complications of cardiac and vascular devices, **T84** complications of internal orthopaedic devices, **T85** complications of other devices, **T86** failure and rejection of transplanted organs, **T88** other complications of surgical and medical care (T88.6 anaphylactic shock due to adverse effect of correct drug). Add **Y83–Y84** (procedure as cause of abnormal reaction) or **Y60–Y69** (misadventure) as the external cause, as appropriate.
+  - **Important** – many post-procedural conditions are classified in **body-system chapters** (e.g. **E89** postprocedural endocrine disorders, **I97** circulatory, **J95** respiratory, **K91** digestive, **N99** genitourinary) – check exclusions in T80–T88.
+  - Only code a complication when the clinician documents that the condition is **a complication of care**, not just because it occurred after a procedure.
+- **Worked examples**:
+  1. A **motorcycle driver** collides with a **car** on a highway and sustains a **closed fracture of the shaft of the left femur** → **S72.3** (fracture of shaft of femur; closed .30 where fifth characters are used) + **V23.4** (motorcycle rider injured in collision with car, pick-up truck or van – driver injured in traffic accident).
+  2. An elderly woman **falls at home** while walking and has a **fracture of the neck of femur** → **S72.0** + **W19** (unspecified fall) or **W01** (fall on same level from slipping, tripping and stumbling) if documented, with place **.0 home** (e.g. W01.0).
+  3. A farmer **accidentally inhales** an organophosphate pesticide while spraying crops → **T60.0** + **X48.7** (accidental poisoning by and exposure to pesticides, farm) – plus manifestations if documented.
+  4. **Paracetamol overdose, intentional** → **T39.1** (poisoning by 4-aminophenol derivatives) + **X60** (intentional self-poisoning by non-opioid analgesics, antipyretics and antirheumatics) with place.
+  5. **Wound infection after appendicectomy** → **T81.4** + **Y83.6** (removal of other organ as cause of abnormal reaction) – plus organism (B95–B96) if documented.
+
+> In India: **road traffic injuries**, **falls**, **burns**, **snakebite** and **pesticide poisoning** are major causes of hospital admission and death. Accurate **V, W, X and Y codes** feed injury surveillance and road-safety policy (e.g. MoRTH's annual "Road Accidents in India" report uses police data, while hospital coded data add the health dimension). Medico-legal cases (MLC) must also be documented and reported under law, separate from coding.
+
+## 7. Pregnancy, childbirth and the puerperium (O00–O99)
+- **Chapter priority** – Chapter XV codes **take precedence** over codes from other chapters for conditions occurring during **pregnancy, childbirth or the puerperium** (up to **42 days** after delivery, and O96–O97 for later). If a condition is **pregnancy-related or complicates pregnancy**, use the O code (with an additional code from another chapter if more detail is needed).
+  - **Exception** – if the record clearly states the condition is **incidental** to the pregnancy and **does not affect it**, code the condition with **Z33** (pregnant state, incidental) per WHO rules.
+- **Blocks**:
+
+| Block | Content | Examples |
+|---|---|---|
+| **O00–O08** | **Pregnancy with abortive outcome** | **O00** ectopic pregnancy, **O02.1** missed abortion, **O03** spontaneous abortion, **O04** medical abortion (MTP), **O08** complications following abortion, ectopic and molar pregnancy |
+| **O10–O16** | **Oedema, proteinuria and hypertensive disorders** | **O10** pre-existing hypertension, **O13** gestational hypertension, **O14** pre-eclampsia (**O14.1** severe; HELLP syndrome in the version adopted), **O15** **eclampsia** |
+| **O20–O29** | Other maternal disorders predominantly related to pregnancy | **O20** haemorrhage in early pregnancy, **O21** excessive vomiting (hyperemesis), **O24** diabetes in pregnancy, **O26** other conditions |
+| **O30–O48** | Maternal care related to the fetus and amniotic cavity and possible delivery problems | **O30** multiple gestation, **O32** malpresentation, **O33** disproportion, **O34.2** uterine scar from previous surgery (previous caesarean), **O36** other fetal problems, **O42** premature rupture of membranes, **O44** placenta praevia, **O45** premature separation of placenta (abruption), **O48** prolonged pregnancy |
+| **O60–O75** | Complications of labour and delivery | **O60** preterm labour, **O62** abnormalities of forces of labour, **O63** long labour, **O64–O66** obstructed labour, **O68** fetal stress (distress), **O70** perineal laceration, **O71** other obstetric trauma (e.g. O71.0/O71.1 rupture of uterus), **O72** **postpartum haemorrhage** |
+| **O80–O84** | **Delivery** | **O80** single spontaneous delivery, **O81** forceps/vacuum, **O82** **caesarean section**, **O83** other assisted, **O84** multiple delivery |
+| **O85–O92** | Complications predominantly related to the puerperium | **O85** **puerperal sepsis**, **O86** other puerperal infections, **O90** complications of the puerperium NEC, **O91–O92** breast and lactation |
+| **O94–O99** | Other obstetric conditions | **O95** obstetric death of unspecified cause, **O96** **late maternal death**, **O97** death from sequelae, **O98** maternal infectious diseases complicating pregnancy, **O99** other maternal diseases (e.g. **O99.0** anaemia complicating pregnancy) |
+
+- **Key rules**:
+  - **O80–O84 (delivery) codes** – in WHO morbidity coding, use them as the main condition **only if no other condition from Chapter XV** is recorded (e.g. a normal delivery without complications → O80.0); when a complication is present, the complication is the main condition (national systems may also use these codes to describe the method of delivery).
+  - **Outcome of delivery** – **Z37.-** (e.g. **Z37.0** single live birth, Z37.1 single stillbirth) is added **on the mother's record**.
+  - **The baby's record** – **Z38.-** liveborn infant by place of birth (e.g. Z38.0 born in hospital) and **P codes** for neonatal conditions (e.g. **P07** short gestation/low birth weight, **P22** respiratory distress, **P59** neonatal jaundice); **P00–P04** for maternal conditions affecting the newborn.
+  - **Antenatal visits** without complications – **Z34** (supervision of normal pregnancy), **Z35** (supervision of high-risk pregnancy); **postnatal care** – **Z39**.
+  - **Anaemia in pregnancy** – **O99.0** + the specific anaemia code (e.g. D50.9) for detail.
+  - **Previous caesarean** affecting management → **O34.2**; caesarean delivery → **O82**.
+- **ICD-11** – **Chapter 18** (codes starting with **JA–JB**), e.g. **JA24** pre-eclampsia (JA24.1 severe), **JA43** postpartum haemorrhage; ICD-11 adds clearer sub-types and extension codes.
+
+> In India: the **Pregnancy, childbirth and newborn** codes support programmes such as **Janani Suraksha Yojana**, **PMSMA**, **LaQshya** and **SUMAN**, and **Maternal and Child Death Reviews**. India's **caesarean section rate** and **postpartum haemorrhage** statistics from facilities (HMIS) depend on accurate O80–O84 and O72 recording.
+
+## Summary
+- Infectious diseases (A00–B99) take priority over body systems – TB (A15 confirmed, A16 not confirmed, A17–A19, B90 sequelae), HIV (B20–B24, Z21 asymptomatic), sepsis (A40–A41), malaria (B50–B54), dengue (A90/A91 or A97 in the 2019 version), COVID-19 (U07.1/U07.2) – with B95–B98 used to identify organisms.
+- Neoplasms are coded by behaviour (C00–C75 primary, C76–C80 secondary and unspecified, C81–C96 lymphoid, D00–D09 in situ, D10–D36 benign, D37–D48 uncertain) and site, with ICD-O-3 morphology and behaviour codes (/0, /1, /2, /3, /6, /9); "metastatic from" identifies the primary and "metastatic to" the secondary; Z51.0/Z51.1, Z85 and Z08 support treatment and history coding.
+- Diabetes is coded by type (E10 type 1, E11 type 2, E12 malnutrition-related, E13 other, E14 unspecified) and complication (.0–.9, with dagger–asterisk pairs for renal, ophthalmic and neurological complications); insulin use does not mean type 1; pregnancy diabetes uses O24.
+- Circulatory coding covers hypertension (I10–I15, link to heart/kidney stated by the clinician in WHO ICD-10), ischaemic heart disease (I21 acute MI within 4 weeks, I22 subsequent, I25.2 old MI), heart failure (I50), rheumatic heart disease and stroke (I60–I64, I69 sequelae, G45 TIA, traumatic bleeds in S06).
+- Respiratory coding is organism-specific for pneumonia (J09–J18), uses J44.0/J44.1 for COPD with infection or exacerbation, J45/J46 for asthma and J96 for respiratory failure, with TB, aspiration and COVID-19 pneumonias coded by their rules.
+- Injuries use S codes by region with common fourth-character patterns, burns use T20–T25 by depth plus T31 for extent, poisoning T36–T50, toxic effects T51–T65, other effects T66–T78 and complications of care T80–T88 (plus body-system postprocedural codes), always with Chapter XX external cause codes.
+- Pregnancy codes (O00–O99) take precedence for conditions during pregnancy and the puerperium, with blocks for abortive outcomes, hypertensive disorders, fetal-related maternal care, labour complications (O72 PPH), delivery (O80–O84), puerperium (O85) and other conditions (O96, O98, O99); Z37 records the outcome on the mother's record and Z38/P codes are used for the baby.
+
+## Check your understanding
+1. Why is pulmonary tuberculosis coded to Chapter I and not Chapter X?
+2. Distinguish A15 from A16.
+3. How is asymptomatic HIV infection coded?
+4. Which codes identify the organism in a urinary tract infection?
+5. What changed in dengue coding in the 2019 WHO ICD-10 version?
+6. List the ICD-10 code ranges for neoplasms by behaviour.
+7. What do ICD-O-3 behaviour codes /2, /3 and /6 mean?
+8. How would you code "carcinoma of the lung metastatic to the brain"?
+9. List the fourth characters for diabetes .2, .3, .4, .5 and .9.
+10. A type 2 diabetic patient is on insulin. Which category is used?
+11. When can hypertensive heart disease (I11) be coded in WHO ICD-10?
+12. Define acute MI for coding purposes and the code for old MI.
+13. When should I64 be used?
+14. Code COPD with acute exacerbation and COPD with pneumonia.
+15. Code an intentional paracetamol overdose.
+16. When should a delivery code (O80–O84) be the main condition?
+17. Which code records the outcome of delivery on the mother's record?
+
+## Answers
+1. Communicable diseases are classified to the infectious diseases chapter in preference to body-system chapters (A15–A16).
+2. A15 is respiratory TB confirmed bacteriologically or histologically; A16 is respiratory TB not confirmed.
+3. Z21 asymptomatic HIV infection status.
+4. N39.0 urinary tract infection, site not specified, plus a B95–B98 code such as B96.2 *E. coli*.
+5. A97 Dengue was introduced with A97.0 without warning signs, A97.1 with warning signs, A97.2 severe dengue and A97.9 unspecified, replacing A90/A91.
+6. C00–C75 malignant primary specified sites; C76–C80 ill-defined, secondary and unspecified; C81–C96 lymphoid and haematopoietic; C97 multiple independent primaries; D00–D09 in situ; D10–D36 benign; D37–D48 uncertain or unknown behaviour.
+7. /2 in situ, /3 malignant primary site, /6 malignant metastatic (secondary) site.
+8. Primary lung C34.9 (or more specific site) and secondary brain C79.3, sequenced according to the focus of treatment.
+9. .2 renal complications, .3 ophthalmic, .4 neurological, .5 peripheral circulatory, .9 without complications.
+10. E11 type 2 – insulin treatment does not change the type.
+11. Only when the clinician documents a causal link between the hypertension and the heart disease.
+12. An MI specified as acute or with a stated duration of 4 weeks (28 days) or less from onset; old (healed) MI is I25.2.
+13. Only when a stroke is not specified as haemorrhage or infarction, e.g. when imaging is not available or not documented – after querying.
+14. J44.1 COPD with acute exacerbation; J44.0 COPD with acute lower respiratory infection plus the pneumonia code (e.g. J18.9).
+15. T39.1 poisoning by 4-aminophenol derivatives + X60 intentional self-poisoning by non-opioid analgesics (with place), plus manifestations.
+16. Only when no other condition classifiable to Chapter XV is recorded (e.g. an uncomplicated spontaneous delivery, O80.0).
+17. Z37.- outcome of delivery (e.g. Z37.0 single live birth).
+
+=== Unit 5 – Mortality Coding: Study Notes
+## What you will learn in this unit
+- The Medical Certificate of Cause of Death (MCCD) – the international form
+- The underlying cause of death and why it matters
+- Basics of the selection and modification rules
+- Common certification errors and how to prevent them
+- Basics of maternal and perinatal death coding
+
+> Why this matters to you: the cause-of-death statistics a country publishes – how many people die of heart disease, TB, road injuries or childbirth – are built one certificate at a time. If certificates are filled wrongly or coded wrongly, governments will target the wrong problems. Mortality coding uses its own international rules, which differ from morbidity rules.
+
+## 1. The Medical Certificate of Cause of Death (MCCD)
+- **International form** – recommended by **WHO** since **ICD-6 (1948)** and updated in later revisions (an updated WHO form was published with **2016** revisions, adding information on surgery, autopsy, manner of death, fetal/infant and maternal details).
+- **Frame A – Medical data: Part I and Part II**:
+
+| Part | Line | What is written | Time interval from onset to death |
+|---|---|---|---|
+| **Part I** | **(a)** | **Disease or condition directly leading to death** (immediate cause) | e.g. 2 days |
+| | **(b)** | **Due to (or as a consequence of)** – antecedent cause | e.g. 3 weeks |
+| | **(c)** | **Due to (or as a consequence of)** – antecedent cause | e.g. 5 years |
+| | **(d)** | **Due to (or as a consequence of)** – antecedent cause (**the underlying cause** is on the **lowest used line**) | e.g. 10 years |
+| **Part II** | — | **Other significant conditions contributing to death**, but **not related** to the disease or condition causing it | — |
+
+- **Certification principles (for the certifying doctor)**:
+  - Write **one condition per line**, in a **causal sequence** – each condition on a line should be a **consequence** of the condition on the line below.
+  - The **lowest used line of Part I** should be the **underlying cause**.
+  - Give **time intervals** (approximate) for each condition.
+  - **Do not** write only the **mode of dying** (e.g. **cardiac arrest, cardiorespiratory failure, respiratory arrest, asystole, shock, old age/senility**) – these are not causes; if used, they must be followed by the disease causing them.
+  - Be **specific** – site of cancer and histology, type of diabetes, organism of infection, type of stroke.
+  - For **injuries**, state **how** the injury occurred (external cause: e.g. "pedestrian hit by a bus", "fall from a ladder at a construction site") and the **manner** (accident, suicide, homicide, undetermined).
+  - For **women of reproductive age**, record whether the woman was **pregnant** or had been pregnant within **42 days** (and up to 1 year).
+  - **Avoid abbreviations** and illegible handwriting.
+- **Frame B** (WHO 2016 form) – surgery within 4 weeks, autopsy, manner of death, external cause details, fetal or infant death details (multiple pregnancy, birth weight, gestation, mother's age), pregnancy status for women.
+
+> In India: under the **Registration of Births and Deaths Act, 1969** (Section 10(3)), medical certification of cause of death is required in notified areas; the **Registration of Births and Deaths (Amendment) Act, 2023** strengthens digital registration and requires **medical institutions** to issue the cause-of-death certificate to the **Registrar** and the nearest relative. **Form 4** is used for **hospital (institutional) deaths** and **Form 4A** for **non-institutional deaths** attended by a medical practitioner. The **Office of the Registrar General of India (ORGI)** publishes the annual **Report on Medical Certification of Cause of Death**; only around a **fifth of registered deaths** are medically certified, so national cause-of-death estimates also use **verbal autopsy** (e.g. in the **Sample Registration System**). Coders in hospitals often code Form 4 certificates with ICD-10.
+
+## 2. The underlying cause of death
+- **Definition (WHO)** – the **underlying cause of death** is "**(a) the disease or injury which initiated the train of morbid events leading directly to death, or (b) the circumstances of the accident or violence which produced the fatal injury**".
+- **Why the underlying cause?** – from a **public health** viewpoint, prevention means **breaking the chain** at its start (e.g. preventing **diabetes** or **hypertension** prevents the resulting heart attack or stroke; preventing **road crashes** prevents head injuries).
+- **Single-cause tabulation** – national mortality statistics are traditionally tabulated by the **underlying cause** only (one cause per death); **multiple-cause** analysis (all conditions on the certificate) is increasingly used for research.
+- **Mortality vs morbidity coding** – mortality uses **different rules** (selection and modification rules in ICD-10 Volume 2 / ICD-11 Reference Guide); for **injuries**, mortality tabulates the **external cause (V01–Y89)** as the underlying cause, whereas morbidity uses the nature of injury as main condition.
+- **Automated mortality coding** – many countries use software such as **Iris** (an international automated coding system) and WHO's **ANACoD** tool for analysing mortality data quality; coders review cases the software cannot resolve. **DORIS** is WHO's online tool for ICD-11 underlying-cause determination.
+
+## 3. Selection and modification rules – basics
+- **Starting point** – the coder first codes **every condition** on the certificate, then applies the rules to select the **tentative starting point** and then the **underlying cause**.
+- **Classical ICD-10 rules (Volume 2)** – used for decades and still taught as the foundation:
+  - **General Principle** – when more than one condition is entered on the certificate, select the condition entered **alone on the lowest used line of Part I** **only if it could have given rise to all the conditions entered above it**.
+  - **Rule 1** – if the General Principle does not apply and there is a **reported sequence terminating in the condition first entered** on the certificate (line Ia), select the **originating cause of this sequence**; if there is more than one such sequence, select the originating cause of the **first-mentioned** sequence.
+  - **Rule 2** – if there is **no reported sequence** ending in the condition first entered, **select this first-mentioned condition**.
+  - **Rule 3** – if the condition selected by the General Principle or Rules 1 or 2 is **obviously a direct consequence** of another reported condition (in Part I or Part II), select this **primary condition**.
+  - **Modification rules** – applied after selection to improve the usefulness of statistics:
+    - **Rule A – Senility and other ill-defined conditions** – if the selected cause is ill-defined (R00–R99, including senility) and a **condition classified elsewhere** is reported, reselect as if the ill-defined condition had not been reported.
+    - **Rule B – Trivial conditions** – a trivial condition unlikely to cause death (e.g. a minor skin condition) is not selected if a more serious condition is reported.
+    - **Rule C – Linkage** – when the selected cause is linked by a provision in the classification with one or more other conditions on the certificate, code the **combination** (e.g. hypertension + heart disease → hypertensive heart disease; atherosclerosis + IHD → IHD).
+    - **Rule D – Specificity** – when the selected cause describes a condition in **general terms** and a term giving more **precise information** about its site or nature is reported, prefer the more informative term.
+    - **Rule E – Early and late stages** – when the selected cause is an **early stage** of a disease and a more advanced stage is reported, code the advanced stage (e.g. syphilis primary and tertiary → tertiary).
+    - **Rule F – Sequelae** – when the selected cause is an early form of a condition for which the classification provides a "**sequelae of**" category and death was due to residual effects, code the sequela category.
+- **Updated WHO presentation (from the 2016 ICD-10 Volume 2 onwards)** – the same logic is organised into **steps**: **SP1–SP8** to find the **starting point** (e.g. SP1 single cause, SP2 only one line used, SP3 lowest line can cause all above, SP4–SP6 sequences, SP7 ill-defined conditions, SP8 conditions unlikely to cause death) and **M1–M4** for **modification** (special instructions, specificity, rechecking). Coders should train on the version their country uses; the principles are the same.
+- **Plausibility** – WHO publishes **tables** in Volume 2 of conditions that are or are not acceptable as causes of others ("**due to**" relationships – e.g. a cancer cannot be accepted as due to another unrelated condition, an infectious disease is generally not accepted as due to an unrelated chronic disease except where stated).
+- **Worked examples**:
+  1. **Ia** Intracerebral haemorrhage (6 hours) – **Ib** Essential hypertension (10 years) → the General Principle points to hypertension, but **Rule C (linkage)** applies: hypertension reported with cerebrovascular disease is coded to the **cerebrovascular disease** → **UCOD: I61.9**.
+  2. **Ia** Cardiac arrest – **Ib** Acute anterior wall myocardial infarction; **Part II** Hypertension → General Principle selects MI; cardiac arrest is a mode of dying → **UCOD: I21.0**. (Linkage between hypertension in Part II and MI does not change the selection in ICD-10.)
+  3. **Ia** Septicaemia – **Ib** Bronchopneumonia – **Ic** Carcinoma of left upper lobe of lung → **UCOD: C34.1** (malignant neoplasm of upper lobe, bronchus or lung).
+  4. **Ia** Haematemesis – **Ib** Bleeding oesophageal varices – **Ic** Alcoholic cirrhosis of liver (8 years) → **UCOD: K70.3** alcoholic cirrhosis of liver.
+  5. **Ia** Intracranial haemorrhage – **Ib** Fracture of skull – **Ic** Motorcycle driver hit by a bus on a highway → **UCOD: V24.4** (motorcycle rider injured in collision with heavy transport vehicle or bus – driver in traffic accident); the nature of injury (S06, S02) is coded as a **multiple-cause** code.
+  6. **Ia** Old age (only) → **R54** senility – ill-defined; the certificate should be **returned to the certifier** for clarification where possible.
+
+## 4. Common certification errors
+- **Mode of dying only** – "cardiopulmonary arrest", "cardiac arrest", "respiratory failure", "shock", "multi-organ failure" with no underlying disease.
+- **Reversed sequence** – e.g. Ia diabetes, Ib MI (the cause written above its consequence).
+- **More than one condition on a line** – e.g. "MI and diabetes" on Ia.
+- **Ill-defined or vague causes** – "old age", "fever", "sudden death", "natural causes", "cancer" without site, "stroke" without type, "sepsis" without source.
+- **Missing time intervals** – makes the sequence hard to assess.
+- **Missing external cause** – injuries certified as "head injury" without how it happened (accident, suicide, homicide, undetermined).
+- **Conditions not linked to death** put in Part I instead of Part II, or contributing conditions omitted.
+- **Not recording pregnancy** in deaths of women of reproductive age – maternal deaths are missed.
+- **Abbreviations** (e.g. "CVA", "CKD", "COPD", "MI") and **illegible** writing – may be misread; WHO recommends writing terms in full.
+- **Garbage codes** – causes that are **not useful for public health** (e.g. R codes, heart failure I50, unspecified sepsis, injury of undetermined intent) – the **Global Burden of Disease** study redistributes them; a high percentage of garbage codes signals poor certification.
+- **Prevention** – **training of doctors** in certification (WHO and national **MCCD training modules**), **query** to the certifier, **audit** of certificates, use of **electronic certificates** with prompts, and feedback reports to hospitals.
+
+> In India: ORGI's MCCD reports have repeatedly found high proportions of certificates with **mode of death** or **ill-defined causes**. Hospitals are encouraged to set up **MCCD committees** to audit certificates, and medical colleges include MCCD training in the curriculum. A trained coder can improve quality by checking every Form 4 before it is sent.
+
+## 5. Maternal and perinatal death coding – basics
+- **Maternal death (WHO definition)** – "the death of a woman while **pregnant or within 42 days of termination of pregnancy**, irrespective of the duration and site of the pregnancy, from **any cause related to or aggravated by the pregnancy or its management**, but **not from accidental or incidental causes**".
+  - **Direct obstetric deaths** – from **obstetric complications** of pregnancy, labour or the puerperium, from interventions, omissions, incorrect treatment or a chain of events resulting from any of these (e.g. **haemorrhage O72**, **eclampsia O15**, **sepsis O85**, obstructed labour, complications of abortion).
+  - **Indirect obstetric deaths** – from **previously existing disease** or disease that developed during pregnancy, **not due to direct obstetric causes** but **aggravated by the physiological effects of pregnancy** (e.g. heart disease, anaemia, malaria, HIV – coded to **O98–O99**).
+  - **Late maternal death** – death from direct or indirect obstetric causes **more than 42 days but less than one year** after termination of pregnancy – **O96**; **O97** – death from **sequelae** of obstetric causes (one year or more).
+  - **Pregnancy-related death** – death during pregnancy or within 42 days **regardless of cause** (including accidental) – a broader term.
+  - **Maternal mortality ratio (MMR)** – **maternal deaths per 100,000 live births**.
+- **ICD-MM (WHO application of ICD-10 to deaths during pregnancy, childbirth and the puerperium, 2012)** – groups maternal deaths into **nine groups**: (1) pregnancy with **abortive outcome**, (2) **hypertensive disorders**, (3) **obstetric haemorrhage**, (4) **pregnancy-related infection**, (5) **other obstetric complications**, (6) **unanticipated complications of management**, (7) **non-obstetric complications** (indirect), (8) **unknown/undetermined**, (9) **coincidental** causes (not maternal deaths – e.g. road traffic accident).
+  - **Rule** – when a woman dies during pregnancy or within 42 days and the certificate shows a pregnancy-related or aggravated cause, the **underlying cause is coded to Chapter XV (O codes)** – not to the body-system chapter.
+- **Perinatal deaths**:
+  - **Perinatal period** – commences at **22 completed weeks (154 days) of gestation** (when birth weight is normally about 500 g) and ends **7 completed days after birth**.
+  - **Stillbirth/fetal death** and **early neonatal death** (within 7 days); **neonatal period** – first 28 days.
+  - **WHO perinatal death certificate** – a different format: **(a)** main disease or condition in the **fetus or infant**, **(b)** other diseases or conditions in the fetus or infant, **(c)** main **maternal** disease or condition affecting the fetus or infant, **(d)** other maternal conditions affecting the fetus or infant, **(e)** other relevant circumstances.
+  - **Coding** – infant conditions with **P05–P96** (and Q codes for congenital anomalies), maternal conditions affecting the fetus with **P00–P04** (e.g. **P00.0** newborn affected by maternal hypertensive disorders, **P02.1** affected by placental separation and haemorrhage, **P03.4** affected by caesarean delivery). Each section is coded separately; selection follows special perinatal rules.
+  - **ICD-PM (WHO, 2016)** – classifies perinatal deaths by **timing** (**antepartum**, **intrapartum**, **neonatal**) and by **cause groups**, and links each death to the **maternal condition** (M1 complications of placenta, cord and membranes; M2 maternal complications of pregnancy; M3 other complications of labour and delivery; M4 maternal medical and surgical conditions; M5 no maternal condition) – supporting **perinatal audit**.
+
+> In India: the **Maternal Mortality Ratio** fell from **130 (SRS 2014–16)** to **93 per 100,000 live births (SRS 2019–21)**. **Maternal Death Surveillance and Response (MDSR)** guidelines require **facility-based and community-based reviews** of every maternal death, and **Child Death Review (CDR)** covers neonatal and child deaths. Accurate O and P coding supports these reviews and the Sustainable Development Goal target of an MMR below 70.
+
+## Summary
+- The international MCCD has Part I (lines a–d in a causal "due to" sequence, with the underlying cause on the lowest used line and time intervals) and Part II (other significant contributing conditions), plus Frame B details since 2016; certifiers should avoid modes of dying, be specific, state external causes and pregnancy status, and avoid abbreviations; in India Form 4 and 4A under the RBD Act 1969 (amended 2023) are used and ORGI publishes MCCD reports.
+- The underlying cause of death is the disease or injury that initiated the chain of events, or the circumstances of the accident or violence; statistics are tabulated by it because prevention targets the start of the chain, and injury deaths are coded to the external cause.
+- Selection uses the General Principle, Rules 1–3 and modification Rules A–F (senility and ill-defined, trivial, linkage, specificity, early/late stages, sequelae), now presented as steps SP1–SP8 and M1–M4, supported by plausibility tables and automated tools such as Iris and DORIS.
+- Common certification errors include modes of dying only, reversed sequences, several conditions per line, vague causes, missing intervals, missing external causes, unreported pregnancy, abbreviations and "garbage codes"; training, queries, audit and electronic certificates prevent them.
+- Maternal deaths (during pregnancy or within 42 days, related to or aggravated by pregnancy) are direct (obstetric complications) or indirect (aggravated pre-existing disease) and coded to Chapter XV, with O96 late and O97 sequelae deaths and ICD-MM grouping; perinatal deaths (22 weeks to 7 days) use a special certificate coded with P and Q codes and ICD-PM timing and maternal-condition groups.
+
+## Check your understanding
+1. Describe Parts I and II of the MCCD.
+2. Why should "cardiac arrest" not be written alone on a death certificate?
+3. Define the underlying cause of death.
+4. Why are mortality statistics tabulated by the underlying cause?
+5. State the General Principle.
+6. State Rules 1, 2 and 3.
+7. Explain modification Rules A and C with examples.
+8. Find the UCOD: Ia Septicaemia, Ib Bronchopneumonia, Ic Carcinoma of upper lobe of lung.
+9. How is the underlying cause selected for a fatal road injury?
+10. List six common certification errors.
+11. What are "garbage codes"?
+12. Define maternal death and distinguish direct from indirect obstetric deaths.
+13. What is a late maternal death and its code?
+14. What is the perinatal period?
+15. Describe the sections of the WHO perinatal death certificate.
+
+## Answers
+1. Part I lists the condition directly leading to death on line (a) and its antecedent causes on lines (b), (c) and (d) in a "due to" sequence, with the underlying cause on the lowest used line and time intervals; Part II lists other significant conditions contributing to death but not part of the sequence.
+2. It is a mode of dying that occurs in every death and gives no information about the disease that caused it.
+3. The disease or injury which initiated the train of morbid events leading directly to death, or the circumstances of the accident or violence which produced the fatal injury.
+4. Because prevention aims to break the chain of events at its start, so the initiating cause is the most useful for public health.
+5. When more than one condition is entered, select the condition entered alone on the lowest used line of Part I only if it could have given rise to all the conditions entered above it.
+6. Rule 1: if there is a reported sequence ending in the condition first entered, select the originating cause of that sequence (the first-mentioned sequence if more than one); Rule 2: if there is no such sequence, select the first-mentioned condition; Rule 3: if the selected condition is obviously a direct consequence of another reported condition, select the primary condition.
+7. Rule A: if an ill-defined condition (R00–R99, e.g. senility) is selected and another condition is reported, reselect ignoring the ill-defined one; Rule C (linkage): combine conditions linked by the classification, e.g. hypertension with heart disease becomes hypertensive heart disease.
+8. C34.1 malignant neoplasm of upper lobe, bronchus or lung.
+9. The external cause (e.g. V24.4 motorcycle driver in collision with a bus, traffic) is the underlying cause; the injuries are coded as multiple causes.
+10. Any six: mode of dying only, reversed sequence, several conditions on one line, vague or ill-defined causes, missing time intervals, missing external cause or manner, pregnancy status not recorded, contributory conditions in the wrong part, abbreviations, illegible handwriting.
+11. Codes for causes that are not useful for public health analysis, such as ill-defined symptoms, unspecified heart failure, unspecified sepsis or injuries of undetermined intent.
+12. The death of a woman while pregnant or within 42 days of termination of pregnancy from any cause related to or aggravated by the pregnancy or its management, but not accidental or incidental causes; direct deaths result from obstetric complications and their management, indirect deaths from pre-existing or developing diseases aggravated by pregnancy.
+13. Death from direct or indirect obstetric causes more than 42 days but less than one year after the end of pregnancy – O96.
+14. From 22 completed weeks (154 days) of gestation to 7 completed days after birth.
+15. (a) main disease in the fetus/infant, (b) other diseases in the fetus/infant, (c) main maternal condition affecting the fetus/infant, (d) other maternal conditions affecting the fetus/infant, (e) other relevant circumstances.
+
+=== Unit 6 – Coding Quality & Use: Study Notes
+## What you will learn in this unit
+- Clinical documentation and how to query clinicians correctly
+- Coding audit – methods, accuracy measures and error analysis
+- Coding for health insurance and PM-JAY claims
+- Coding ethics and confidentiality
+- How coded data are used – statistics, funding, quality and research
+
+> Why this matters to you: a code is only as good as the documentation behind it and the honesty of the person who assigns it. Coders work closely with doctors, auditors, insurers and data users, so they need to know how to ask good questions, how to check their own accuracy, and how to stay ethical when money depends on codes.
+
+## 1. Clinical documentation and queries
+- **Documentation is the source of truth** – coders can **only code what is documented** by the **treating clinicians** (doctors and, for some items, other authorised practitioners). Good documentation should be **complete, accurate, legible, timely, consistent, specific** and **clinically reliable**.
+- **Key documents for coding** – **discharge summary** (final diagnoses, procedures, course), **admission notes and history**, **progress notes**, **operation and procedure notes**, **anaesthesia record**, **consultation notes**, **pathology/histology reports** (confirm diagnoses such as malignancy when the clinician has documented them), **imaging reports**, **medication charts**, **nursing notes** (support, but not usually the source of diagnoses), **death certificate**.
+- **Clinical Documentation Improvement (CDI)** – a programme in which **CDI specialists or coders review records** (often concurrently, during the stay) to identify gaps and ask clinicians to clarify, so that the record **accurately reflects the patient's condition and care**. Benefits – accurate statistics, correct funding, better quality measurement, reduced claim denials, medico-legal protection.
+- **When to query** – documentation that is:
+  - **Conflicting** (e.g. discharge summary says "type 1 diabetes", progress notes say "type 2").
+  - **Incomplete or vague** (e.g. "anaemia" without type when lab results and treatment suggest a specific type; "pneumonia" when sputum culture is positive and treatment targets an organism).
+  - **Clinical indicators without a diagnosis** (e.g. low sodium treated with IV saline but no diagnosis written).
+  - **Unclear cause–effect** relationships (e.g. is the renal failure due to diabetes?).
+  - **Present-on-admission** status unclear (needed in some systems).
+  - **Illegible** or uses **non-standard abbreviations**.
+- **Compliant query principles** (based on AHIMA/ACDIS "Guidelines for Achieving a Compliant Query Practice"):
+  - **Non-leading** – do not **suggest** a particular diagnosis without clinical indicators; do not mention **financial impact** (e.g. "this would increase reimbursement").
+  - Include the **clinical indicators** from the record (lab values, findings, treatment).
+  - Use **open-ended** questions or **multiple-choice** formats that include **clinically reasonable options**, plus "**other**" and "**clinically undetermined**".
+  - **Yes/no** questions are generally only acceptable for limited purposes (e.g. present on admission, confirming a documented diagnosis in a pathology report).
+  - The query and response should be **documented** (in the record or a retained query log) per organisational policy.
+- **Example of a compliant query**:
+  - *Clinical indicators*: serum sodium 124 mmol/L on admission, 131 after 48 hours of IV normal saline; patient confused on admission.
+  - *Question*: "Based on these clinical indicators, please document the condition being evaluated and treated: ☐ Hyponatraemia ☐ Dehydration ☐ Other (please specify) ☐ Clinically undetermined."
+- **Non-compliant example** – "Please document hyponatraemia so the case can be grouped to a higher DRG." (leading, financial).
+
+## 2. Coding audit
+- **Purpose** – to measure and improve **coding accuracy and completeness**, identify **training needs**, detect **documentation problems**, reduce **financial and legal risk** (claim denials, fraud allegations) and ensure **data quality** for statistics.
+- **Types of audit**:
+  - **Internal** (by the organisation's own auditors) or **external** (by insurers, government schemes, accreditation bodies, consultants).
+  - **Prospective / pre-bill** (before the claim is submitted) or **retrospective** (after).
+  - **Random sample** audits (overall accuracy) and **targeted** audits (high-risk areas – e.g. high-value packages/DRGs, frequently denied claims, specific coders, new classifications, complex specialties such as oncology and obstetrics, sepsis, respiratory failure, malnutrition).
+- **Audit process**:
+  1. **Plan** – define scope, sample size, criteria, auditors (experienced, certified coders), tools.
+  2. **Select the sample** – random or targeted (e.g. 30 records per coder per quarter or a statistically valid sample).
+  3. **Re-code blindly** from the medical record (or review the original codes against the record).
+  4. **Compare** auditor codes with original codes and **classify discrepancies**.
+  5. **Analyse** – accuracy rates, error types, **root causes** (coder knowledge, documentation gaps, software problems, rules misunderstood).
+  6. **Report and feedback** – to coders and clinicians; **education**, **query process improvement**, **documentation templates**.
+  7. **Re-audit** to check improvement (a **PDSA** cycle).
+- **Accuracy measures**:
+  - **Main condition (principal diagnosis) accuracy** = number of records with correct main condition ÷ records audited × 100.
+  - **Code-level accuracy** = number of correct codes ÷ total codes that should have been assigned × 100.
+  - **Procedure accuracy**, **sequencing accuracy**, **DRG/package accuracy** (where funding depends on codes).
+  - **Benchmarks** – many organisations aim for **≥ 95 %** accuracy for main diagnosis and **≥ 90–95 %** for all codes (follow local policy).
+- **Error categories (examples)**:
+
+| Error type | Example |
+|---|---|
+| **Wrong main condition** | Symptom coded as main when a diagnosis was confirmed |
+| **Missed (omitted) code** | Comorbid diabetes that was treated not coded |
+| **Unnecessary (redundant) code** | Fever coded with pneumonia |
+| **Lack of specificity** | J18.9 used when the clinician documented lobar pneumonia (J18.1) |
+| **Incorrect sequencing** | Asterisk code before dagger, or external cause as main in morbidity |
+| **Wrong classification rule** | Hypertensive heart disease coded without a documented link (WHO version) |
+| **Missing external cause/organism/morphology** | Injury coded without V–Y code |
+| **Documentation-related** | Coded from a lab report without clinician confirmation |
+| **Data entry/clerical** | Transposed characters (e.g. I12 entered as I21) |
+
+- **Root cause analysis** and **trend monitoring** (e.g. by coder, specialty, error type) turn audit results into improvements.
+- **Data quality dimensions** (used by WHO and national health information agencies) – **accuracy, completeness, timeliness, consistency, validity, relevance, accessibility**.
+
+## 3. Coding for insurance and PM-JAY claims
+- **How codes drive payment**:
+  - **Case-mix / Diagnosis-Related Groups (DRGs)** – many countries pay hospitals a fixed amount per admission based on the **DRG**, which is derived from **diagnosis codes, procedure codes, age, complications and comorbidities**; coding accuracy directly affects revenue (e.g. US **MS-DRGs**, Australian **AR-DRGs**, Germany's **G-DRG**, Thailand's **Thai DRG**).
+  - **Fee-for-service** – each service/procedure is coded and billed (e.g. CPT in the USA).
+  - **Package rates** – a pre-defined price for a treatment package (e.g. **PM-JAY**).
+  - **Private health insurance** – claims include diagnosis (ICD) and procedure details; insurers check medical necessity and policy coverage (exclusions, waiting periods, pre-existing diseases).
+- **Claim cycle (general)** – **eligibility check** → **pre-authorisation** (for planned treatment, with diagnosis and proposed procedure) → **treatment** → **documentation and coding** → **claim submission** with discharge summary, bills, reports → **adjudication** (medical and financial review) → **payment, query or denial** → **appeal**.
+- **Common reasons for claim denial related to coding/documentation** – diagnosis not supporting the procedure (**medical necessity**), mismatch between pre-authorisation and final diagnosis, missing documents (operation notes, investigation reports), unspecified codes, coding a pre-existing excluded condition, duplicate claims.
+- **Fraud, waste and abuse** – coders must **never** participate in:
+  - **Upcoding** – assigning codes for more serious or expensive conditions/procedures than documented.
+  - **Unbundling** – billing components separately when a single combined code/package applies.
+  - **Coding undocumented** conditions or procedures; **phantom billing** (services not provided).
+  - **Downcoding** to avoid scrutiny (also inaccurate).
+  - **"DRG creep"** – gradual inflation of case-mix by coding changes not reflecting true severity.
+
+> In India: **Ayushman Bharat – Pradhan Mantri Jan Arogya Yojana (PM-JAY)**, launched in **2018** and run by the **National Health Authority (NHA)**, gives cover of up to **₹5 lakh per family per year** for secondary and tertiary hospitalisation. Treatment is claimed through **Health Benefit Packages (HBP)** – each package has its own **code** and rate – via the NHA's **Transaction Management System (TMS)**, with **pre-authorisation**, documentation and **claim adjudication**. The NHA's **anti-fraud** unit (NAFU) uses analytics to detect suspicious claims. For private insurance, the **IRDAI** regulates insurers and the **National Health Claims Exchange (NHCX)**, launched under the **Ayushman Bharat Digital Mission (ABDM)**, standardises claim exchange using **FHIR** formats in which diagnoses are coded (ICD-10). The MoHFW **Electronic Health Record (EHR) Standards** recommend **ICD-10** for classification and **SNOMED CT** for clinical terms. Coders therefore need to link the **ICD-coded diagnosis** to the correct **package or procedure code**.
+
+## 4. Coding ethics
+- **Professional codes** – **AHIMA Standards of Ethical Coding** (USA), the **IFHIMA** (International Federation of Health Information Management Associations) code of ethics, and national HIM association codes. Core principles:
+  1. Apply **accurate, complete and consistent** coding practices, following **official classifications, rules and guidelines**.
+  2. **Report all and only** diagnoses and procedures **supported by documentation**.
+  3. **Query** providers when documentation is unclear – using **compliant, non-leading** queries.
+  4. **Refuse** to change codes or documentation to **misrepresent** a patient's condition or to **maximise payment** improperly; refuse to participate in fraud.
+  5. **Protect confidentiality** and privacy of health information.
+  6. **Report** non-compliant practices through proper channels.
+  7. **Maintain competence** through **continuing education** (classifications change; e.g. annual WHO updates, ICD-11 transition).
+  8. Act with **integrity**, **honesty** and **objectivity**, independent of financial pressure.
+- **Confidentiality and data protection**:
+  - Coders see sensitive information (HIV status, mental health, abortion, substance use, genetic conditions, sexual violence) – access only what is **needed for the job** ("**need to know**"), never discuss cases outside work, log out of systems, do not copy records.
+  - Comply with law – e.g. **HIPAA** (USA), **GDPR** (EU), and in **India** the **Digital Personal Data Protection Act, 2023**, the **HIV/AIDS (Prevention and Control) Act, 2017** (confidentiality of HIV status), the **Mental Healthcare Act, 2017**, the **MTP Act** (confidentiality of abortion records) and **ABDM** consent-based data sharing.
+  - **De-identification** before data are used for research or released.
+- **Ethical dilemmas – examples**:
+  - A manager asks the coder to add "**sepsis**" because "the patient was very sick" but the clinician never documented sepsis → **refuse**; query the clinician with indicators if appropriate.
+  - A doctor asks to change a code so that an **excluded** condition is covered by insurance → **refuse**; explain the coding rules; escalate if pressured.
+  - A colleague's high coding volume is achieved by **skipping record review** → report through supervision; support training.
+
+## 5. Use of coded data
+- **Statistics and epidemiology** – national **mortality statistics** (cause-of-death tables), **morbidity** statistics from hospitals, **cancer registries**, **disease surveillance**, burden-of-disease measures (**DALYs**, YLLs – Global Burden of Disease).
+- **Health system planning and management** – bed and workforce planning, service distribution, **case-mix** analysis, length-of-stay benchmarking, budgeting.
+- **Funding and reimbursement** – DRGs, package rates, insurance claims, capitation adjustments.
+- **Quality and patient safety** – indicators such as **in-hospital mortality by condition**, **hospital-acquired complications** (e.g. pressure injuries, falls with fracture, hospital-acquired infections), **readmissions**, **caesarean section rates**; patient safety indicators (e.g. AHRQ PSIs) depend on accurate codes and **present-on-admission** flags.
+- **Clinical research** – identifying patient cohorts, outcomes research, pharmacovigilance, real-world evidence; coded data are often combined with **electronic health records** and **registries**.
+- **Public health policy** – monitoring **SDG targets** (maternal mortality, NCD mortality, road traffic deaths, suicide), evaluating programmes.
+- **International comparison and reporting** – WHO **mortality database**, **World Health Statistics**.
+- **Limitations** – coded data are only as good as **documentation and coding**; **changes in classification** (ICD-9 → ICD-10 → ICD-11) and **coding rules** can create **breaks in time series** (use **comparability ratios** and bridge-coding studies); different national modifications reduce comparability; **under-reporting** and **garbage codes**.
+- **The future** – **ICD-11** digital integration, **AI-assisted (computer-assisted) coding** – natural language processing suggests codes from clinical text, but **coders validate** the output (human review remains essential for rules, sequencing and queries); greater use of **SNOMED CT** at the point of care with automatic mapping to ICD.
+
+> In India: coded hospital data feed the **Health Management Information System (HMIS)**, the **Central Bureau of Health Intelligence (CBHI)** – which publishes the **National Health Profile** and runs ICD-10 training as the **WHO Collaborating Centre for the Family of International Classifications** in India – the **NCRP** cancer registries, ORGI's MCCD reports, IHIP surveillance and PM-JAY analytics. The **ABDM** ecosystem (ABHA health IDs, health facility and professional registries) is making standardised coded data more important every year.
+
+## Summary
+- Coders code only what treating clinicians document; good documentation is complete, specific and consistent, and CDI programmes improve it; queries are needed for conflicting, vague, incomplete or unclear documentation and must be compliant – non-leading, based on clinical indicators, with reasonable options including "other" and "clinically undetermined", never mentioning money.
+- Coding audits (internal or external, pre-bill or retrospective, random or targeted) re-code samples, compare results, calculate main-condition and code-level accuracy (often ≥ 95 % targets), classify errors (wrong main condition, missed, unnecessary, unspecific, sequencing, rule, documentation and clerical errors), analyse root causes, feed back and re-audit.
+- Codes drive payment through DRGs, fee-for-service, package rates and insurance; claims pass through eligibility, pre-authorisation, coding, submission, adjudication and payment or denial; upcoding, unbundling, coding undocumented services, downcoding and DRG creep are unethical; in India PM-JAY (₹5 lakh per family per year) uses HBP package codes through the NHA TMS, while NHCX standardises insurance claims with ICD-coded FHIR data.
+- Coding ethics (AHIMA, IFHIMA) require accurate coding of all and only documented conditions, compliant queries, refusal to misrepresent, confidentiality under laws such as India's DPDP Act 2023, HIV Act 2017 and MTP Act, reporting non-compliance and continuing education.
+- Coded data support mortality and morbidity statistics, planning, funding, quality and safety indicators, research, SDG monitoring and international comparison, but are limited by documentation quality, classification changes and garbage codes; AI-assisted coding is growing but still needs coder validation.
+
+## Check your understanding
+1. Why can a coder not code a diagnosis that appears only in a laboratory report?
+2. What is Clinical Documentation Improvement?
+3. List five situations that require a clinician query.
+4. State four principles of a compliant query.
+5. Write a compliant query for possible hyponatraemia.
+6. List the steps of a coding audit.
+7. How is main-condition accuracy calculated?
+8. List six types of coding error with an example of each.
+9. Explain how DRGs link coding and payment.
+10. What are upcoding and unbundling?
+11. How are treatments claimed under PM-JAY?
+12. State five principles of ethical coding.
+13. Which Indian laws protect the confidentiality of health information?
+14. List five uses of coded data and two limitations.
+
+## Answers
+1. Coders do not interpret clinical results; a diagnosis must be documented by the treating clinician, who determines its clinical significance.
+2. A programme in which specialists review records, often during the stay, and query clinicians so that documentation accurately and completely reflects the patient's condition and care.
+3. Conflicting documentation, vague or incomplete diagnoses, clinical indicators without a documented diagnosis, unclear cause-and-effect relationships, unclear present-on-admission status, illegible entries or non-standard abbreviations.
+4. Non-leading, based on clinical indicators in the record, offering clinically reasonable options with "other" and "clinically undetermined", not mentioning financial impact, and documented per policy.
+5. "Clinical indicators: sodium 124 mmol/L on admission, 131 after 48 hours of IV saline, confusion on admission. Please document the condition evaluated and treated: hyponatraemia / dehydration / other (specify) / clinically undetermined."
+6. Plan, select the sample, re-code from the record, compare codes, classify discrepancies, analyse accuracy and root causes, report and give feedback and education, re-audit.
+7. Records with the correct main condition divided by records audited, times 100.
+8. Wrong main condition (symptom as main), missed code (treated diabetes omitted), unnecessary code (fever with pneumonia), lack of specificity (J18.9 instead of J18.1), incorrect sequencing (asterisk before dagger), missing external cause (injury without V–Y code), clerical (I12 typed as I21).
+9. DRGs group admissions by diagnoses, procedures, age and complications, and each group has a fixed payment, so the codes assigned decide the payment.
+10. Upcoding assigns codes for more serious or expensive conditions or procedures than documented; unbundling bills components separately when one combined code or package applies.
+11. Through Health Benefit Package codes on the NHA's Transaction Management System, with eligibility verification, pre-authorisation, documentation, claim submission and adjudication.
+12. Code accurately following official rules; report all and only documented conditions; use compliant queries; refuse to misrepresent or commit fraud; protect confidentiality; report non-compliance; maintain competence.
+13. The Digital Personal Data Protection Act 2023, the HIV/AIDS (Prevention and Control) Act 2017, the Mental Healthcare Act 2017 and the MTP Act, along with ABDM consent rules.
+14. Uses: mortality and morbidity statistics, planning, funding, quality indicators, research, SDG monitoring; limitations: dependence on documentation and coding quality, breaks in time series from classification changes, garbage codes, reduced comparability between national modifications.
+
+=== Practical Guide – Clinical Coding (ICD-10 / ICD-11)
+## How to use this guide
+This guide turns the theory of the six units into coding practice. Work through each exercise with the **WHO ICD-10 Volumes 1–3** (online browser at icd.who.int/browse10) and the **ICD-11 Browser and Coding Tool** (icd.who.int). Code first, then compare with the model answers. Items marked ★ are **critical** – an error in them changes statistics or payments.
+
+> Note: code answers below follow the **WHO ICD-10 (2019 version)**. If your hospital or country uses another version or a national modification (e.g. ICD-10-CM, ICD-10-AM), the rules and some codes differ – always follow the version adopted by your organisation.
+
+## Practical 1 – Coding exercises from case notes
+**Method for each case** – read the whole case, list the conditions, decide the **main condition** and **other conditions**, find each lead term in the Index, **verify in the Tabular List**, add **dagger/asterisk**, **organism**, **external cause** or **morphology** codes, and sequence.
+
+| Case | Documentation (summary) | Model answer |
+|---|---|---|
+| 1 | Admitted with fever and right lower abdominal pain; **acute appendicitis with localised peritonitis**; laparoscopic appendicectomy; known **type 2 diabetes** on metformin, sugars monitored | **K35.3** (acute appendicitis with localised peritonitis) + **E11.9**; fever and pain not coded (integral) |
+| 2 | Cough, fever; chest X-ray consolidation; sputum grows *Streptococcus pneumoniae*; clinician documents "**pneumococcal pneumonia**" | **J13** |
+| 3 | Known **COPD**, admitted with **acute exacerbation**; nebulisers and steroids | **J44.1** |
+| 4 | **Type 2 diabetes with diabetic retinopathy and diabetic nephropathy** | **E11.7** + **H36.0*** + **N08.3*** (or national rule for multiple complications) |
+| 5 | **Tuberculous meningitis** | **A17.0† G01*** |
+| 6 | **Left-sided hemiplegia** from a **cerebral infarction 2 years ago**, admitted for rehabilitation | **G81.9** + **I69.3** |
+| 7 | **Closed fracture of shaft of right tibia**; pedestrian hit by a car on a street | **S82.2** + **V03.1** (pedestrian injured in collision with car, traffic) |
+| 8 | **Snakebite** of right foot while working in a paddy field; envenomation, anti-snake venom given | **T63.0** + **X20.7** (farm) |
+| 9 | **Urticaria** due to **amoxicillin** prescribed correctly | **L50.0** + **Y40.0** |
+| 10 | **Intentional overdose of diazepam** at home | **T42.4** (benzodiazepines) + **X61.0** (intentional self-poisoning by antiepileptic, sedative-hypnotic … drugs, home) |
+| 11 | **Infiltrating duct carcinoma of the left breast**, upper outer quadrant, with **metastases to bone**; admitted for chemotherapy | **C50.4** + **C79.5**, **Z51.1** (sequence per national rule), morphology **M8500/3** |
+| 12 | **Primigravida, 39 weeks**, **spontaneous vaginal delivery** of a single live baby, no complications | **O80.0** + **Z37.0** |
+| 13 | **Postpartum haemorrhage** (atonic) after vaginal delivery; single live birth | **O72.1** (other immediate postpartum haemorrhage) + **Z37.0** |
+| 14 | **Severe pre-eclampsia** at 34 weeks, **emergency caesarean** | **O14.1** + **Z37.0** (caesarean recorded as procedure; O82 used as main only when no other O condition) |
+| 15 | **Plasmodium falciparum malaria** with **cerebral malaria** | **B50.0** |
+| 16 | **Dengue with warning signs**, confirmed by NS1 | **A97.1** (2019 version; A90/A91 in older versions) |
+
+- **Self-review** – for each error, write **why** (wrong lead term, missed note, wrong sequence, missing additional code) and the **rule** you should have applied.
+
+## Practical 2 – ICD-11 Coding Tool practice
+**Steps**:
+1. Open the **ICD-11 Coding Tool** (icd.who.int/ct) and the **ICD-11 Browser** (icd.who.int/browse) for the **MMS** linearisation.
+2. **Type the diagnosis** in natural language (e.g. "type 2 diabetes with retinopathy").
+3. Review the **suggested entities**; open the best match in the **Browser**.
+4. Read **inclusions, exclusions and coding notes** ("code also", "use additional code").
+5. Add **extension codes** where needed (laterality, severity, histopathology, causing agent) using "**&**", or **cluster** stem codes using "**/**".
+6. Record the **final code or cluster** and compare with the **ICD-10 code** using the WHO **mapping tables**.
+
+**Practice terms** (find the ICD-11 codes yourself, then check the hierarchy and notes):
+
+| Term | ICD-10 code | ICD-11 starting point |
+|---|---|---|
+| Cholera | A00.9 | **1A00** |
+| Type 2 diabetes mellitus | E11.9 | **5A11** |
+| Essential hypertension | I10 | **BA00** |
+| Acute myocardial infarction | I21.9 | **BA41** |
+| Cerebral ischaemic stroke | I63.9 | **8B11** (note the new chapter) |
+| Pneumonia, unspecified | J18.9 | **CA40.Z** |
+| COVID-19, virus identified | U07.1 | **RA01.0** |
+| Malignant neoplasm of breast | C50.9 | **2C6Z** (check the hierarchy – breast neoplasms 2C60–2C6Z) |
+| Fracture of shaft of femur, right | S72.3 | Find the fracture entity in Chapter 22 and add a **laterality** extension code |
+
+- **Checklist** – ★ always confirm in the Browser, not only in the search result; ★ do not use an extension code alone; check the **"Y – other specified"** and **"Z – unspecified"** residual options last.
+
+## Practical 3 – Coding deaths from certificates
+**Method** – code each condition on the certificate; identify the **sequence**; apply the **General Principle / Rules 1–3**; apply **modification rules**; record the **UCOD**; note **certification errors** for feedback.
+
+| Certificate | UCOD (model answer) | Comment |
+|---|---|---|
+| Ia Pulmonary embolism (1 day) – Ib Deep vein thrombosis of leg (5 days) – Ic Fracture of neck of femur (10 days) – Id Fall from a chair at home | **W07.0** (fall from chair, home) | Injury death – external cause is the UCOD; S72.0, I80.2, I26.9 are multiple-cause codes |
+| Ia Uraemia – Ib Chronic kidney disease – Ic Diabetic nephropathy – Id Type 2 diabetes (15 yrs) | **E11.2** | Diabetes started the chain |
+| Ia Cardiorespiratory arrest (only) | **I46.9** (treated as ill-defined) | ★ Return to certifier – mode of dying only |
+| Ia Haemorrhagic shock – Ib Postpartum haemorrhage – Ic Retained placenta; woman delivered 6 hours before death | **O72.0** (third-stage haemorrhage) | Direct maternal death – ICD-MM group 3 |
+| Ia Respiratory failure – Ib Pneumonia; Part II: Carcinoma of pancreas | **Apply rules** – pneumonia is often accepted as a consequence of cancer → **C25.9** by Rule 3 / plausibility tables | Check Volume 2 instructions |
+| Ia Septicaemia – Ib Pressure ulcer – Ic Hemiplegia – Id Cerebral infarction 3 years ago | **I69.3** | Rule F / sequelae |
+
+- **Error analysis** – for each certificate, list **certification errors** (mode of dying, missing intervals, vague terms, missing external cause) and write a **short feedback note** to the certifier.
+
+## Practical 4 – Coding audit and error analysis
+**Exercise** – a sample of **20 inpatient records** coded by a colleague is re-coded by you. Results:
+- Main condition correct in **18** records → **main-condition accuracy = 18/20 × 100 = 90 %**.
+- **96** codes expected, **84** correct → **code-level accuracy = 84/96 × 100 = 87.5 %**.
+
+**Discrepancy log**:
+
+| Record | Original codes | Audited codes | Error type | Root cause | Action |
+|---|---|---|---|---|---|
+| 3 | R50.9, J18.9 | J18.9 | Unnecessary code | Integral symptom rule not applied | Training on symptom rules |
+| 7 | E14.9 | E11.9 | Lack of specificity | Type 2 documented in progress notes | Read whole record |
+| 9 | S72.0 | S72.0, W01.0 | Missing external cause | Chapter XX not used | Checklist reminder |
+| 12 | I10, I50.0 | I11.0 | Rule (linkage documented) | Clinician wrote "hypertensive heart failure" | Training on hypertension rules |
+| 15 | N39.0 | N39.0, B96.2 | Missing organism | Culture result confirmed by clinician | Training on B95–B98 |
+| 18 | J96.0 (main), J44.1 | J44.1 (main), J96.0 | Sequencing | Main condition definition | Review national standard |
+
+- **Report** – summarise **accuracy**, **top three error types**, **root causes** (knowledge, documentation, process), **actions** (education, query templates, checklists) and the **re-audit date**.
+- ★ Never change codes in an audit without **documentation support**; ★ audit feedback must be **educational**, not punitive.
+
+## Self-check list
+- ☐ I can explain classification vs terminology and the uses of coded data.
+- ☐ I can describe the structure of ICD-10 (volumes, chapters, codes) and ICD-11 (code format, stem and extension codes, post-coordination). ★
+- ☐ I always verify Index codes in the Tabular List. ★
+- ☐ I can apply inclusion/exclusion notes, dagger–asterisk, NEC/NOS and punctuation conventions. ★
+- ☐ I can select the main condition and other conditions according to WHO rules and reselection rules MB1–MB5. ★
+- ☐ I can code symptoms, combination codes, sequelae, injuries with external causes, poisoning and adverse effects correctly. ★
+- ☐ I can code infections, neoplasms (with morphology), diabetes, circulatory, respiratory, injury and obstetric conditions.
+- ☐ I can identify the underlying cause of death using the General Principle, Rules 1–3 and modification rules. ★
+- ☐ I can recognise common certification errors and write feedback.
+- ☐ I can code maternal and perinatal deaths using Chapter XV, ICD-MM and ICD-PM principles.
+- ☐ I can write a compliant, non-leading clinician query. ★
+- ☐ I can run a coding audit, calculate accuracy and analyse errors.
+- ☐ I understand coding for insurance and PM-JAY claims and never upcode or unbundle. ★
+- ☐ I maintain confidentiality and follow ethical coding standards. ★
+
+## References and further reading
+- World Health Organization. *International Statistical Classification of Diseases and Related Health Problems, 10th Revision (ICD-10)*, Volume 1 Tabular List, Volume 2 Instruction Manual, Volume 3 Alphabetical Index – 2019 edition (and online browser).
+- World Health Organization. *ICD-11 Reference Guide* and *ICD-11 for Mortality and Morbidity Statistics* – Browser and Coding Tool (icd.who.int).
+- World Health Organization. *The WHO Application of ICD-10 to Deaths during Pregnancy, Childbirth and the Puerperium: ICD-MM* (2012) and *ICD-PM* (2016).
+- World Health Organization. *International Classification of Functioning, Disability and Health (ICF)* (2001).
+- World Health Organization. *International Classification of Diseases for Oncology, 3rd edition (ICD-O-3)*.
+- Buck, C. J. *Step-by-Step Medical Coding*. Elsevier (latest edition).
+- AHIMA. *Standards of Ethical Coding*; AHIMA/ACDIS *Guidelines for Achieving a Compliant Query Practice*.
+- Office of the Registrar General, India. *Report on Medical Certification of Cause of Death* (annual); Registration of Births and Deaths Act, 1969 (as amended 2023).
+- Central Bureau of Health Intelligence (MoHFW). *National Health Profile* and ICD-10 training materials.
+- National Health Authority. *PM-JAY Health Benefit Package* guidelines; ABDM *National Health Claims Exchange* documentation.
+
+Alignment: WHO ICD-10 and ICD-11 standards (Volumes 1–3, ICD-11 Reference Guide), WHO ICD-MM/ICD-PM guidance, and the AHIMA Certified Coding Associate (CCA) content outline; India-specific content follows ORGI MCCD, CBHI, NHA PM-JAY and ABDM guidance.

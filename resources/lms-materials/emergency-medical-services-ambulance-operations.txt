@@ -1,0 +1,1292 @@
+SUBJECT: Emergency Medical Services & Ambulance Operations
+
+=== Unit 1 – EMS System: Study Notes
+## What you will learn in this unit
+- What an emergency medical services (EMS) system is and its components
+- The history and development of EMS worldwide and in India
+- Emergency numbers in India – 108, 102 and 112
+- EMS models – Anglo-American and Franco-German
+- Levels of EMS providers – first responder, EMT and paramedic
+- Medical direction, protocols and standing orders
+- The role of EMS in disasters
+
+> Why this matters to you: for many patients, the first health worker they meet is not a doctor in a hospital but an ambulance crew at the roadside or at home. What happens in those first minutes – how fast help arrives, how well the scene is managed, and which hospital the patient is taken to – often decides whether they survive. Understanding the whole EMS system helps you do your part well.
+
+## 1. What is an EMS system?
+- **Emergency medical services (EMS)** – an organised system that provides **emergency care outside hospital** (pre-hospital care) and **transport to definitive care**. The WHO describes emergency care systems as covering the **whole chain from the scene to the hospital** – "**the right care, at the right time, at the right place**".
+- **The chain of survival in EMS** (adapted from cardiac arrest care to all emergencies):
+  1. **Recognition** of the emergency by the public.
+  2. **Access** – calling for help through an **emergency number**.
+  3. **Bystander care** – first aid and **CPR** while help is on the way.
+  4. **Dispatch** – the control room sends the **right resource** (BLS, ALS, motorcycle responder).
+  5. **Pre-hospital care** – assessment, treatment and **safe transport**.
+  6. **Hospital emergency care** – handover to the emergency department.
+  7. **Definitive care and rehabilitation**.
+- **Components of an EMS system** (based on the US NHTSA **"EMS Agenda"** and WHO guidance):
+
+| Component | What it includes |
+|---|---|
+| **Legislation and regulation** | Laws, licensing of ambulances and staff, standards (e.g. India's **National Ambulance Code AIS-125**) |
+| **Resource management** | Number and distribution of ambulances, stations, staff |
+| **Human resources and training** | First responders, EMTs, paramedics, dispatchers, drivers – curricula and certification |
+| **Transportation** | Road ambulances, motorcycle responders, boat and air ambulances |
+| **Facilities** | Receiving hospitals categorised by capability (trauma, stroke, cardiac, burns, paediatric, obstetric) |
+| **Communication** | Universal emergency number, **emergency response centre (control room)**, radio and data links |
+| **Public information and education** | Awareness of the emergency number, bystander first aid and CPR training |
+| **Medical direction** | Doctors who write protocols and oversee quality (Section 6) |
+| **Trauma and specialist systems** | Networks for trauma, stroke, heart attack (STEMI), maternal and newborn emergencies |
+| **Evaluation and quality** | Response times, clinical outcomes, audits, patient feedback |
+
+- **Key performance measures**:
+  - **Response time** – time from call answered to ambulance arrival at the scene (made up of **call processing time**, **activation (chute) time** and **travel time**).
+  - **On-scene time**, **transport time**, **total pre-hospital time**.
+  - **Clinical indicators** – e.g. return of spontaneous circulation (ROSC) after cardiac arrest, aspirin given in chest pain, stroke patients taken to a stroke-ready hospital, pain scores.
+- **Time-critical concepts**:
+  - **The "golden hour"** – a term associated with **Dr R Adams Cowley** (Maryland Shock Trauma, USA), describing the importance of getting severely injured patients to definitive (often surgical) care quickly. The exact "60 minutes" is not scientifically fixed, but **delays increase deaths** from bleeding and brain injury.
+  - **The "platinum ten minutes"** – the target to limit on-scene time for critically injured trauma patients to about **10 minutes** where possible.
+  - Other time-critical conditions: **cardiac arrest** (every minute without CPR and defibrillation reduces survival by about **7–10 %**), **STEMI** ("time is muscle"), **stroke** ("time is brain"), **sepsis**, **anaphylaxis**, **obstetric haemorrhage**.
+
+## 2. History and development of EMS
+- **Ancient and military origins**:
+  - Carts and litters for the sick and wounded have been used for centuries.
+  - **Baron Dominique-Jean Larrey** (Napoleon's surgeon, 1790s) introduced "**flying ambulances**" (*ambulances volantes*) – light horse-drawn carriages that went onto the battlefield to collect the wounded quickly – and the principle of **triage**.
+  - **American Civil War (1860s)** – organised ambulance corps (Jonathan Letterman).
+  - **World Wars, Korea and Vietnam** – faster evacuation (including **helicopters** in Korea and Vietnam) showed that rapid transport and field care reduce deaths.
+- **Civilian ambulance services**:
+  - **1865** – one of the first civilian hospital-based ambulance services in **Cincinnati, USA**; London's **Metropolitan Asylums Board** ambulances (1867) for infectious patients.
+  - **St John Ambulance** (1877, UK) and **Red Cross** societies trained volunteers in first aid.
+- **Modern EMS (1960s onwards)**:
+  - **1966** – the US National Academy of Sciences report "**Accidental Death and Disability: The Neglected Disease of Modern Society**" (the "**White Paper**") showed that a soldier wounded in Vietnam had a better chance of survival than a person injured on an American highway – this led to the **Highway Safety Act (1966)**, the first **EMT curriculum**, and the **EMS Systems Act (1973)**.
+  - **1966** – **Professor Frank Pantridge** in **Belfast** started the first **mobile coronary care unit**, bringing defibrillation to cardiac arrest patients outside hospital (he later developed a portable defibrillator).
+  - **France** – **SAMU** (*Service d'Aide Médicale Urgente*) developed from the late 1960s, with **doctors on ambulances** and medical regulation of calls (formalised by law in 1986).
+  - The **"Star of Life"** – the blue six-pointed star with a staff and serpent – became the international EMS symbol; its six points represent **detection, reporting, response, on-scene care, care in transit and transfer to definitive care**.
+  - **WHO** – the **World Health Assembly resolution WHA72.16 (2019)** on "**Emergency care systems for universal health coverage**" urged countries to strengthen emergency care, and WHO developed the **Emergency Care System Framework** and the **Basic Emergency Care (BEC)** course.
+- **History of EMS in India**:
+  - Earlier – police vans, hospital ambulances (often just transport vehicles without trained staff), **St John Ambulance** and **Red Cross** volunteers.
+  - **1989** – **Centralised Accident and Trauma Services (CATS)** started in **Delhi**.
+  - **Supreme Court – Pt. Parmanand Katara v. Union of India (1989)** – held that **every doctor, government or private, must give immediate medical aid** to an injured person to preserve life, **without waiting for police formalities**.
+  - **2005** – the **108 emergency service** started in **Andhra Pradesh** (by the **Emergency Management and Research Institute – EMRI**, as a public–private partnership), with a **free, toll-free number, centralised call centre and GPS-tracked ambulances** staffed by **EMTs**.
+  - **National Rural Health Mission (2005), later National Health Mission** – supported states to adopt **108** (emergency response) and **102** (patient transport) services; today almost every state and union territory runs 108/102 services.
+  - **2013** – the **National Ambulance Code (AIS-125)** by the Ministry of Road Transport and Highways set **design and equipment standards** for road ambulances (Unit 2).
+  - **2019 onwards** – **Emergency Response Support System (ERSS) – 112** – single number for police, fire, ambulance and other emergencies.
+  - **National Commission for Allied and Healthcare Professions Act, 2021** – recognises **emergency medical technologists** as allied health professionals with defined education and registration.
+  - Recent developments – **motorcycle first responders** ("bike ambulances") in congested cities and remote areas, **boat ambulances** (e.g. Assam, Kerala, Sundarbans), **air ambulances** and **drone delivery** of medicines and blood in some states, and the **cashless treatment scheme for road accident victims (2025)** (Unit 6).
+
+## 3. Emergency numbers – 108, 102 and 112
+- **Universal emergency numbers worldwide** – **911** (USA, Canada), **999** (UK), **112** (European Union and many other countries, including India), **000** (Australia), **119** (Japan – fire and ambulance).
+- **India**:
+
+| Number | Service | Key features |
+|---|---|---|
+| **108** | **Emergency response service** – medical, also police and fire in some states | **Free, 24×7**; **centralised Emergency Response Centre** with call takers, dispatchers and **emergency response physicians** who give advice by phone; **GPS-tracked BLS and ALS ambulances**; attends **medical emergencies, trauma, pregnancy complications, cardiac emergencies**, etc.; takes patients to the **nearest appropriate (usually public) hospital** |
+| **102** | **Patient transport service** | Free transport mainly for **pregnant women** (to and from health facilities for delivery – under **Janani Shishu Suraksha Karyakram, JSSK**), **sick infants** (up to 1 year) and other non-emergency patients – drop-back home after delivery; vehicles are usually **patient transport ambulances** |
+| **112** | **Emergency Response Support System (ERSS)** | **Single pan-India number** for **police (100), fire (101), ambulance (108), women's helpline (1091/181)** and other emergencies; reachable by **call, SMS, email, the "112 India" app** and a **panic button** on mobile phones; location-based dispatch; integrated with state emergency response centres |
+| **Other helplines** | — | **1033** – National Highways Authority helpline (accidents on national highways), **1098** – CHILDLINE (child protection; integrated with 112), **14416** – Tele-MANAS mental health, **1800-11-6117** – National Poisons Information Centre (AIIMS) – check current numbers locally |
+
+- **What happens when someone calls 108/112 (typical flow)**:
+  1. **Call taker** answers, confirms **location** (often with automatic location from the network), **callback number**, **nature of the emergency**, number of patients.
+  2. **Call prioritisation** using a structured protocol (some systems use international tools such as the **Medical Priority Dispatch System – MPDS**; Indian 108 services use their own protocols).
+  3. **Dispatcher** assigns the **nearest suitable ambulance** using GPS/computer-aided dispatch (**CAD**).
+  4. **Pre-arrival instructions** to the caller – e.g. **telephone CPR (T-CPR)**, bleeding control, positioning, keeping the patient warm, delivering a baby.
+  5. Ambulance crew is informed; they **acknowledge** and travel to the scene, with updates from the control room.
+  6. The control room **pre-alerts the receiving hospital** where needed and records all timings.
+- **Response time targets** – national and state contracts set targets (commonly around **20 minutes in urban** and **30 minutes in rural** areas for 108 services in India); targets in high-income countries are shorter (e.g. the UK aims for an **average of 7 minutes for the most life-threatening (Category 1) calls**).
+- **Public education** – the public must know to **call early**, **give the exact location** (landmarks), **stay on the line**, follow instructions and **not hang up first**; **prank and hoax calls** waste resources and are punishable.
+
+## 4. EMS models worldwide
+- **Two classical models**:
+
+| Feature | **Anglo-American model** | **Franco-German model** |
+|---|---|---|
+| **Countries** | USA, UK, Canada, Australia, New Zealand, **India (108)**, many Asian and African countries | France, Germany, Belgium, Austria, other European countries, Russia |
+| **Philosophy** | "**Bring the patient to the hospital**" – **rapid assessment, stabilisation and transport** ("**scoop and run**", "**load and go**" for critical trauma) | "**Bring the hospital to the patient**" – **advanced treatment at the scene** ("**stay and play**") |
+| **Staff** | **EMTs and paramedics** working under **protocols** and medical direction | **Doctors** (emergency physicians, anaesthetists) with nurses or paramedics on medical vehicles |
+| **Destination** | Patients taken mainly to **hospital emergency departments** | Many patients treated at the scene; others admitted **directly to specialist wards** or ICUs, bypassing the ED |
+| **Linked to** | Public safety (fire, police) or health services | **Health system** (hospitals) – medical regulation of calls by doctors (e.g. **SAMU** in France) |
+| **Strengths** | Fewer doctors needed, faster transport, cost-effective, good for trauma needing surgery | Advanced care early, may reduce unnecessary hospital visits, good for medical emergencies |
+| **Limitations** | Limited scene interventions; reliance on transport | Expensive, needs many doctors; prolonged scene times may delay surgery in trauma |
+
+- **Modern trends** – most systems are now **mixed**:
+  - **Tiered response** – first responders (fire, police, volunteers, motorcycle responders, **community first responders** with AEDs) arrive first; **BLS** and **ALS** ambulances follow; **physician-led teams or helicopter EMS (HEMS)** for selected critical cases (e.g. UK air ambulances carry doctors and paramedics).
+  - **"Treat and release"** and **"see and treat"** by advanced paramedics; **telephone triage** ("**hear and treat**") and referral to alternative services (primary care, mental health crisis teams) to reduce unnecessary transport.
+  - **Destination protocols** – taking patients directly to **trauma centres, stroke centres or cath-lab-capable hospitals** even if not the nearest.
+  - **Community paramedicine** – paramedics providing follow-up and preventive care at home.
+  - **Dispatch of bystander volunteers** via smartphone apps to nearby cardiac arrests (e.g. GoodSAM in the UK).
+- **"Scoop and run" vs "stay and play" – the evidence**: for **penetrating trauma and uncontrolled internal bleeding**, rapid transport to surgery is generally best; for **cardiac arrest**, high-quality CPR and defibrillation **on scene** are usually better than transporting during CPR; for most cases, the right balance is "**treat what kills first, then go**" – **critical interventions only** at the scene, others en route.
+- **Low- and middle-income countries** – many lack formal EMS; patients arrive by private vehicles, taxis, auto-rickshaws or police vehicles. WHO promotes **lay first-responder training**, basic emergency care at first-level facilities and gradual development of EMS.
+
+## 5. Levels of EMS providers
+- **Levels in the USA (National EMS Scope of Practice Model, NHTSA, 2019)**:
+
+| Level | Training (typical) | Scope (examples) |
+|---|---|---|
+| **Emergency Medical Responder (EMR)** | About 50–60 hours | Basic life support, **CPR, AED**, bleeding control, oxygen, basic airway, splinting, emergency childbirth assistance |
+| **Emergency Medical Technician (EMT)** | About 150–190 hours | All EMR skills plus **patient assessment**, airway adjuncts, **BVM ventilation**, oxygen, **spinal motion restriction**, assisting with some medicines (e.g. **aspirin, oral glucose, adrenaline auto-injector, inhaled bronchodilator, naloxone**), transport |
+| **Advanced EMT (AEMT)** | Additional ~150–250 hours | **IV/IO access and fluids**, supraglottic airways, some additional medicines (e.g. **dextrose**, nitroglycerin per protocol) |
+| **Paramedic** | Usually 1,200–1,800 hours or a **degree/diploma** | **Advanced life support** – **ECG interpretation (12-lead)**, **manual defibrillation**, pacing, **endotracheal intubation**, wide range of medicines, advanced assessment |
+
+- **UK** – **Emergency Care Assistants**, **Associate Ambulance Practitioners**, **Paramedics** (a **registered profession** with the **Health and Care Professions Council – HCPC**, usually requiring a **university degree**), **Specialist and Advanced Paramedics** (critical care, urgent care), and **Emergency Medical Dispatchers**. Clinical guidance comes from **JRCALC** (Joint Royal Colleges Ambulance Liaison Committee).
+- **India**:
+  - **First responders** – trained volunteers, police, community members (first aid, CPR, bleeding control); NDMA "**Aapda Mitra**" volunteers; motorcycle responders.
+  - **EMT – Basic** – staff on BLS ambulances (108); typical training includes BLS, patient assessment, trauma and medical emergencies, obstetric emergencies, ambulance operations.
+  - **EMT – Advanced / paramedic** – ALS ambulance staff with additional skills (IV access, ECG, defibrillation, advanced airway as per protocols and medical direction).
+  - **Pilot/driver** – trained in **safe emergency driving**, basic first aid and lifting.
+  - **Emergency response officer (call taker/dispatcher)** and **emergency response physician** at the control room.
+  - **Diploma, B.Sc. and M.Sc. Emergency Medical Technology** programmes; the **NCAHP Act 2021** lists **emergency medical technologists** among allied health professions, with national standards for curricula and registration being developed.
+- **Common principles for all levels**:
+  - **Work within your scope of practice** – only do what you are **trained, certified and authorised** to do.
+  - **Continuing education** and **skill re-certification** (e.g. BLS every 2 years).
+  - **Team approach** – crew members support each other; the most qualified person usually leads patient care.
+
+## 6. Medical direction, protocols and standing orders
+- **Medical direction (medical oversight)** – physician involvement in **all aspects of patient care** delivered by EMS; the **medical director** (often an emergency physician) is responsible for clinical quality.
+  - **Indirect (offline/prospective and retrospective) medical direction**:
+    - **Prospective** – writing **protocols**, standing orders, training, selection of equipment and medicines, credentialing of staff.
+    - **Retrospective** – **reviewing patient care reports**, **clinical audits**, case reviews, feedback, remedial training.
+  - **Direct (online) medical direction** – **real-time advice** by a physician via **phone or radio** during a call – e.g. for medicines outside standing orders, **refusal of care** in high-risk patients, decisions on **termination of resuscitation**, unusual situations. In Indian 108 services, **emergency response physicians (ERCPs)** at the control centre provide this support.
+- **Protocols** – **written, evidence-based guidelines** describing how to assess and manage specific conditions (e.g. chest pain, stroke, trauma, cardiac arrest, obstetric emergencies, paediatric emergencies). They are usually based on **international resuscitation guidelines** (ILCOR, AHA, ERC) and national guidance (e.g. **JRCALC** in the UK).
+- **Standing orders** – the part of protocols that **authorises EMS staff to carry out specific treatments without first contacting a doctor** (e.g. giving **aspirin 300 mg** (chewed) for suspected acute coronary syndrome if there is no contraindication, **oxygen** for hypoxia, **glucose** for hypoglycaemia, **defibrillation** for VF).
+- **Why protocols matter**: **consistency**, **safety**, **legal protection** when followed, **quality measurement**, training base. They must be **regularly updated** as evidence changes.
+- **Using protocols well**:
+  - Know your protocols thoroughly; carry quick-reference cards or apps.
+  - Follow them, but **use clinical judgement**; when a situation is not covered or you are unsure, **seek online medical direction**.
+  - **Document** what you did and why, including any **deviation** from protocol and the advice received (name of the physician, time).
+- **Clinical governance in EMS** – audits (e.g. cardiac arrest registry, response times), **incident reporting** (Unit 5), learning from complaints, **feedback** from hospitals, continuing professional development.
+
+## 7. EMS in disasters
+- **Role of EMS in mass casualty incidents (MCIs) and disasters**:
+  - **First on scene** – the first crew to arrive **does not start treating the first patient**; instead it **assesses the scene**, sends a **METHANE report** to the control room, and takes on **command, triage and communication** roles until more resources arrive (Unit 3).
+  - **Triage** – START/JumpSTART (or local system) with **triage tags**.
+  - **Casualty clearing station** – treatment and transport organisation.
+  - **Transport officer** – distributes patients among hospitals, preventing overload of the nearest one.
+  - **Control room surge** – extra call takers, **ambulance redeployment** from neighbouring districts, coordination with the **District Emergency Operations Centre (DEOC)**.
+- **Integration with the Incident Response System (IRS)** – EMS works within the **Operations Section** (medical branch) under the incident commander; the ambulance service also has its own **major incident plan**.
+- **Business continuity** – keeping normal emergency services running during a major incident (other heart attacks and accidents still happen).
+- **Special situations** – floods (boat ambulances, water rescue by NDRF), chemical incidents (EMS stays in the **cold zone**; decontamination by hazmat teams), epidemics (e.g. dedicated **COVID-19 ambulances**, PPE, decontamination between patients).
+- **Staff welfare** – rest, food, rotation, psychological support after traumatic incidents.
+
+> In India: NDMA's **Guidelines on Medical Preparedness and Mass Casualty Management (2007)** call for integrated EMS, trained first responders, communication networks and hospital linkages; 108 services have been used extensively in cyclones (Odisha), floods (Kerala, Assam), and during the **COVID-19 pandemic** for patient transport and vaccination support; the **ERSS-112** platform links police, fire and ambulance in emergencies.
+
+## Summary
+- An EMS system provides out-of-hospital emergency care and transport along a chain from recognition, access and bystander care to dispatch, pre-hospital care, hospital care and rehabilitation, built on legislation, resources, training, transport, facilities, communication, public education, medical direction, specialist networks and evaluation; response times and clinical indicators measure performance, and time-critical conditions demand speed.
+- EMS grew from military origins (Larrey's flying ambulances) to civilian services; the 1966 White Paper, Pantridge's mobile coronary care, France's SAMU, the Star of Life and WHA72.16 shaped modern EMS; in India, Parmanand Katara (1989), 108 (2005), NHM support, AIS-125 (2013), ERSS-112 and the NCAHP Act 2021 mark key steps.
+- India uses 108 for emergencies, 102 for patient transport (pregnant women and infants under JSSK) and 112 as the single integrated emergency number; call takers confirm location and nature, prioritise, dispatch the nearest suitable ambulance, give pre-arrival instructions such as telephone CPR and pre-alert hospitals.
+- The Anglo-American model (paramedics, rapid transport to EDs) and the Franco-German model (doctors treating at the scene) are converging into tiered, mixed systems with destination protocols, see-and-treat and hear-and-treat options and community responders; the rule is to treat what kills first, then go.
+- Provider levels range from emergency medical responder through EMT and advanced EMT to paramedic; in India, first responders, EMT-Basic, EMT-Advanced, pilots and control-room staff work in 108/102 services, and everyone must work within their scope of practice.
+- Medical direction is indirect (protocols, standing orders, training, audit) or direct (online advice); protocols ensure consistency, safety and legal protection and must be followed with judgement and documentation; in disasters EMS provides first-on-scene command, triage, METHANE reports, casualty clearing, hospital distribution and control-room surge within the IRS.
+
+## Check your understanding
+1. List the links in the EMS chain of survival.
+2. Name eight components of an EMS system.
+3. What makes up the response time?
+4. What are the "golden hour" and the "platinum ten minutes"?
+5. Why was the 1966 "White Paper" important?
+6. What did the Supreme Court decide in Parmanand Katara v. Union of India (1989)?
+7. Compare the 108, 102 and 112 services.
+8. Describe what a call taker does when a 108 call is received.
+9. Compare the Anglo-American and Franco-German EMS models.
+10. What is a tiered response?
+11. Describe the four US provider levels and give two skills for each.
+12. What is the difference between direct and indirect medical direction?
+13. What are standing orders? Give two examples.
+14. What should the first ambulance crew at a mass casualty incident do?
+
+## Answers
+1. Recognition, access (calling the emergency number), bystander care, dispatch, pre-hospital care, hospital emergency care, definitive care and rehabilitation.
+2. Any eight: legislation and regulation, resource management, human resources and training, transportation, facilities, communication, public information and education, medical direction, trauma and specialist systems, evaluation and quality.
+3. Call processing time, activation (chute) time and travel time – from call answered to arrival at the scene.
+4. The golden hour stresses that severely injured patients need definitive care quickly because delays increase deaths; the platinum ten minutes is the target of limiting on-scene time for critical trauma patients to about 10 minutes.
+5. It showed that injured civilians on US highways had worse survival chances than soldiers in Vietnam, leading to the Highway Safety Act, the first EMT curriculum and the EMS Systems Act.
+6. Every doctor, government or private, must give immediate medical aid to an injured person to preserve life without waiting for police formalities.
+7. 108 is the free emergency response service with GPS-tracked BLS and ALS ambulances; 102 is free patient transport mainly for pregnant women and sick infants under JSSK; 112 is the single integrated number for police, fire, ambulance and other emergencies.
+8. Confirms the location, callback number, nature of the emergency and number of patients, prioritises the call, passes it to dispatch for the nearest suitable ambulance, and gives pre-arrival instructions such as telephone CPR.
+9. Anglo-American – paramedics and EMTs under protocols, rapid assessment and transport to emergency departments; Franco-German – doctors on ambulances providing advanced care at the scene, often admitting patients directly to specialist wards.
+10. A system in which first responders arrive first, followed by BLS and ALS ambulances and, for selected critical cases, physician-led or helicopter teams.
+11. EMR – CPR and AED, bleeding control; EMT – patient assessment, BVM ventilation, assisting with aspirin or adrenaline auto-injector; AEMT – IV/IO access, supraglottic airways; paramedic – 12-lead ECG interpretation, manual defibrillation, intubation, wide range of medicines.
+12. Direct medical direction is real-time advice from a physician by phone or radio during a call; indirect medical direction includes writing protocols, training and retrospective review and audit of care.
+13. Written authorisations for EMS staff to give specific treatments without first contacting a doctor – e.g. aspirin for suspected acute coronary syndrome, glucose for hypoglycaemia, defibrillation for VF.
+14. Assess the scene, send a METHANE report, request resources and take on command, triage and communication roles rather than treating the first patient.
+
+=== Unit 2 – Ambulance & Equipment: Study Notes
+## What you will learn in this unit
+- Types of ambulance under the National Ambulance Code (AIS-125)
+- Mandatory equipment and medicines in BLS and ALS ambulances
+- The daily vehicle and equipment check
+- The oxygen system and cylinder safety
+- Cleaning and decontamination after each call
+- Stock and expiry management
+
+> Why this matters to you: in an emergency there is no time to look for a missing suction catheter or find that the oxygen cylinder is empty. A ready ambulance – checked, clean, stocked and safe – is the foundation of good pre-hospital care. The daily check is not paperwork; it is patient safety.
+
+## 1. Types of ambulance
+- **National Ambulance Code – AIS-125 (Part 1)**, published by the **Ministry of Road Transport and Highways (MoRTH)** in **2013**, prescribes the **construction, design, equipment and functional requirements** for **road ambulances** in India (mandatory for new ambulances under the Central Motor Vehicles Rules). It classifies ambulances into four types:
+
+| AIS-125 type | Category | Purpose | Staff (typical) |
+|---|---|---|---|
+| **Type A** | **First Responder** | **Fast, small vehicle** (e.g. car or two-/three-wheeler type responders as allowed) to **reach patients quickly**, provide first aid and BLS until a transport ambulance arrives; usually **not** for patient transport | Trained first responder/EMT |
+| **Type B** | **Patient Transport Ambulance** | **Non-emergency transport** of **stable patients** (e.g. to and from hospitals, 102 services for pregnant women) – basic first aid and oxygen | Driver plus attendant trained in first aid |
+| **Type C** | **Basic Life Support (BLS) Ambulance** | **Emergency care and transport** of patients who need **basic life support** – airway management, oxygen, **AED**, splinting, spinal immobilisation, bleeding control | **EMT-Basic** and pilot (driver) |
+| **Type D** | **Advanced Life Support (ALS) Ambulance** | Emergency care and transport of **critically ill or injured** patients needing **advanced life support** – cardiac monitoring and **defibrillator/monitor**, **transport ventilator**, **infusion pumps**, advanced airway, a wider range of emergency medicines | **Paramedic/advanced EMT, nurse or doctor** and pilot |
+
+- **Other ambulance types**:
+  - **Neonatal transport ambulance** – with a **transport incubator**, neonatal ventilator, warmth and monitoring.
+  - **Mobile ICU / critical care transfer** – for inter-facility transfer of ICU patients.
+  - **Motorcycle (bike) first responders** – in congested urban or hilly areas.
+  - **Boat ambulances** (flood-prone and riverine areas), **air ambulances** (helicopters and fixed-wing aircraft).
+  - **Mortuary vans** (hearse) – **not** ambulances.
+- **Key AIS-125 design features (overview)**:
+  - **Patient compartment** with enough **space and headroom** to work, **easy-to-clean, non-slip, fluid-resistant surfaces**, rounded edges, **secured cabinets**.
+  - **Stretcher mounting** and secure fixing of all equipment (loose items become **missiles in a crash**).
+  - **Lighting**, ventilation, air-conditioning or heating.
+  - **Oxygen system** – piped oxygen with fixed cylinders plus **portable cylinders**.
+  - **Communication** – two-way radio/mobile, GPS.
+  - **Warning devices** – **flashing lights** (red and blue in India) and **siren**; reflective markings, the word "**AMBULANCE**" written in **mirror image on the front** (so drivers can read it in their rear-view mirror), **Star of Life** symbol.
+  - **Seats with seat belts** for the crew and attendants.
+- **International comparisons** – the European standard **EN 1789** (types A1/A2 patient transport, B emergency ambulance, C mobile intensive care unit), the US **KKK-A-1822 / NFPA 1917** standards and **GVS** (Ground Vehicle Standard).
+
+## 2. Mandatory equipment and medicines
+- **Equipment lists** are set by **AIS-125**, by **state health departments/NHM contracts** and by service protocols. **Always use your service's current checklist**. Typical contents:
+
+| Category | BLS ambulance (Type C) – typical | ALS ambulance (Type D) – additional |
+|---|---|---|
+| **Airway** | **Suction** (portable and fixed) with rigid (Yankauer) and flexible catheters; **oropharyngeal (OPA)** and **nasopharyngeal (NPA)** airways (all sizes); **bag-valve-mask (BVM)** – adult, child, infant with reservoir and masks | **Laryngoscope** with blades, **endotracheal tubes**, stylet, bougie, **supraglottic airways** (i-gel/LMA), **capnography** (EtCO₂), Magill forceps, cricothyroidotomy kit (as per protocol) |
+| **Breathing/oxygen** | **Oxygen** (fixed and portable cylinders), regulators, **flowmeters**, **non-rebreather masks**, **nasal cannulae**, simple face masks (adult and paediatric), **pulse oximeter** | **Transport ventilator**, **nebuliser**, CPAP (in some services) |
+| **Circulation** | **AED**, **BP apparatus** (adult and child cuffs), stethoscope, dressings, **haemostatic gauze**, **tourniquets**, pressure bandages, **glucometer** | **Defibrillator–monitor** with **12-lead ECG** and pacing, **IV cannulae and fluids**, giving sets, **intraosseous (IO) device**, **syringe/infusion pumps** |
+| **Trauma and immobilisation** | **Cervical collars** (sizes), **long spine board** or **scoop stretcher**, **vacuum mattress** (some services), head blocks and straps, **extrication device (KED)**, **splints** (rigid, vacuum, traction), **pelvic binder**, triangular bandages, burn dressings, **cling film** | Same plus advanced trauma supplies |
+| **Patient handling** | **Main stretcher (trolley cot)**, **carrying chair (stair chair)**, scoop stretcher, blankets, sheets | Same |
+| **Obstetric** | **Delivery kit** (sterile gloves, cord clamps, sterile blade/scissors, towels, baby wrap, mucus extractor, plastic bag for placenta) | Same plus neonatal BVM and warming |
+| **Infection control and PPE** | Gloves, **masks (surgical and N95)**, **eye protection**, gowns/aprons, **hand rub**, **biomedical waste bins** (colour-coded) and **sharps container**, spill kit, disinfectants | Same |
+| **Others** | Thermometer, torch/pen-torch, scissors (trauma shears), **triage tags**, **vomit bags**, bedpan/urinal, **fire extinguisher**, **reflective jackets**, helmets, safety gloves, warning triangles, flashlights, **patient care report forms** | Same |
+
+- **Medicines (examples – the list depends on provider level and protocols)**:
+  - **BLS (EMT-Basic)** – **oxygen**, **aspirin** (chewable), **oral glucose gel**, **ORS**, **salbutamol inhaler/nebules** (assist), **adrenaline (epinephrine) auto-injector** (assist), activated charcoal (some services), **paracetamol**, **normal saline/Ringer's lactate** (for ALS staff to start), **naloxone** (in some systems).
+  - **ALS (paramedic)** – additional injectable and resuscitation medicines, e.g. **adrenaline 1 mg/10 mL**, **amiodarone**, **atropine**, **adenosine**, **50 % or 10 % dextrose**, **glyceryl trinitrate (GTN) spray/tablets**, **ondansetron**, **hydrocortisone**, **diazepam/midazolam** for seizures, **magnesium sulphate**, **oxytocin**, **morphine or other analgesics** (subject to controlled-drug rules), **furosemide**, **tranexamic acid (TXA)**, **ceftriaxone** (some systems).
+- **Controlled medicines** (e.g. morphine, midazolam) – must be stored in a **locked box**, with **register entries** for each dose given, witnessed **wastage** and daily stock checks, as required by the **NDPS Act and rules**.
+- **Medicine storage** – protect from **heat** (ambulance interiors can become very hot in summer – some medicines lose potency), sunlight and freezing; **cold-chain** items (e.g. some insulin, vaccines) in a refrigerator or cold box if carried.
+
+## 3. Daily vehicle and equipment check
+- **When** – at the **start of every shift** (handover check), after **every call** (restock), and a more detailed **weekly/monthly check** as per service policy.
+- **Who** – the crew (EMT and pilot), with **signatures** on the checklist; problems reported to the supervisor and recorded.
+- **Vehicle check (pilot leads)** – often remembered as a walk-around:
+  - **Fuel** (at least ¾ full at the start of shift), **engine oil, coolant, brake fluid**, power steering, **battery**.
+  - **Tyres** (pressure, tread, damage), **spare tyre**, jack and tools.
+  - **Lights** – headlights, indicators, brake lights, **emergency lights**, interior lights; **siren** and horn.
+  - **Wipers**, mirrors, windscreen.
+  - **Brakes**, steering, seat belts, doors and locks, **stretcher lock and mounting**.
+  - **Documents** – registration, **fitness certificate**, insurance, **pollution certificate**, permit, driver's licence, logbook.
+  - **Communication** – radio/mobile, **GPS device** working; **mobile data terminal** logged in.
+  - **Cleanliness** of the cab and exterior.
+- **Equipment check (EMT leads)**:
+  - **Systematic** – follow the checklist **compartment by compartment** in the same order every time.
+  - **Function tests**:
+    - **Suction** – switch on and check it reaches the required vacuum (e.g. **at least 300 mmHg** for portable suction in many standards); tubing and canister clean.
+    - **AED/defibrillator** – run the **self-test**, check **battery charge**, spare battery, **pads in date** (adult and paediatric), razor, towel.
+    - **Oxygen** – cylinder **pressure/contents** (fixed and portable), regulators, flowmeters, **no leaks** (Section 4).
+    - **BVM** – check valves and reservoir; **squeeze test** with mask blocked.
+    - **Monitor, pulse oximeter, glucometer** (control solution as per policy), **thermometer**, BP apparatus.
+    - **Laryngoscope** – blades **click on** and **light is bright**; spare batteries/bulbs (ALS).
+    - **Ventilator** (ALS) – self-test.
+    - **Stretcher** – wheels, locks, belts, height adjustment, mattress.
+  - **Stock** – quantities as per checklist, **sterile packs intact**, **expiry dates** (Section 6).
+  - **Medicines** – correct quantity, in date, **controlled drug count** and sign-off.
+  - **PPE and infection-control supplies**.
+  - **Documentation** – enough PCR forms/tablet charged.
+- **If something is missing or faulty** – **replace it before going on duty**; if a critical item (defibrillator, suction, oxygen) **cannot be replaced**, inform the supervisor and **control room** – the ambulance may need to be taken **off the road** until fixed. **Never** sign a checklist for items you did not check.
+
+## 4. Oxygen system and cylinder safety
+- **Medical oxygen** – a **medicine** (prescribed and documented); in India it is regulated as a drug, supplied in cylinders or produced by **oxygen concentrators/PSA plants**.
+- **Cylinder identification**:
+  - In **India**, medical oxygen cylinders are traditionally **black with a white shoulder (neck)** (Indian Standard colour code under the Gas Cylinder Rules).
+  - The **international standard (ISO 32)** used in Europe and many countries is **white** body (or white shoulder) for oxygen.
+  - The USA uses **green**. Always **read the label** – do not rely only on colour.
+  - Check the **label for "Medical Oxygen" / "Oxygen I.P."**, contents, **hydrostatic test date**, and that the cylinder is **sealed** (tamper seal) when full.
+- **Ambulance oxygen system**:
+  - **Main (fixed) supply** – large cylinders secured in a compartment, connected by a **regulator** to **piped outlets** in the patient compartment.
+  - **Portable cylinders** with **regulator and flowmeter** for carrying to the patient.
+  - **Pressure gauge** shows the cylinder pressure (full cylinders are typically around **137–150 bar (about 2,000–2,200 psi)**, depending on the cylinder).
+- **Estimating how long a cylinder will last**:
+  - **Volume of oxygen (litres) ≈ water capacity of the cylinder (litres) × pressure (bar)**.
+    - Example: a cylinder of **10-litre water capacity** at **150 bar** holds about **1,500 litres** of oxygen; at **10 L/min** this lasts about **150 minutes** (less the safe reserve).
+  - **US method** – **duration (minutes) = (gauge pressure in psi − safe residual pressure 200 psi) × cylinder factor ÷ flow rate (L/min)**; cylinder factors – **D: 0.16, E: 0.28, M: 1.56, G: 2.41, H/K: 3.14**.
+    - Example: an **E cylinder at 2,000 psi** at **10 L/min** → (2,000 − 200) × 0.28 ÷ 10 = **about 50 minutes**.
+  - **Change the cylinder** before it falls to the **safe residual pressure** (about **200 psi / 14 bar**, or as per service policy) – never run a cylinder completely empty (moisture and contaminants can enter).
+- **Changing an oxygen cylinder (steps)**:
+  1. Confirm the new cylinder is **oxygen**, **medical grade** and **full** (check label and seal).
+  2. **Close** the valve of the empty cylinder; **bleed** the regulator (open the flowmeter until the gauge reads zero), then close the flowmeter.
+  3. Remove the regulator (do not use tools on the regulator unless designed for it).
+  4. Remove the seal/cap from the new cylinder; **"crack" the valve** – open it briefly **pointing away from people** to blow out dust, then close it.
+  5. Check the **washer/O-ring (Bodok seal)** on the regulator – replace if damaged.
+  6. Fit the regulator (**pin-index system** for small cylinders ensures only the correct gas regulator fits; **bull-nose** fittings on large cylinders) and tighten **by hand** (or with the correct key).
+  7. **Open the valve slowly** (one full turn is usually enough); check the **pressure gauge** and listen/feel for **leaks** (use leak-detection solution if needed – **never** use oil or grease).
+  8. Label the empty cylinder "**EMPTY**", secure it and return it for refilling; record the change.
+- **Oxygen safety rules**:
+  - **No smoking, naked flames or sparks** near oxygen – oxygen **does not burn but makes other things burn much more fiercely**.
+  - **No oil, grease, petroleum jelly or alcohol-based products** on cylinders, valves, regulators or hands (risk of **spontaneous ignition** under high pressure) – patients' lips can be moistened with **water-based** products.
+  - **Secure cylinders** at all times – a falling cylinder can **break its valve** and become a **dangerous projectile**.
+  - **Store** cylinders upright or as designed, in a **cool, ventilated area**, away from heat and sunlight; **full and empty cylinders separate**.
+  - Open valves **slowly**; **never** force valves or repair regulators yourself.
+  - **Turn off** oxygen when not in use; **ventilate** the ambulance – oxygen-enriched air in a closed compartment increases fire risk.
+  - **Defibrillation** – remove oxygen masks or move free-flowing oxygen at least **1 metre** away from the chest during shocks (closed circuits such as a BVM attached to an airway can stay connected).
+  - **Handling** – use trolleys for large cylinders; carry small cylinders by the body, not the valve.
+- **Clinical use** – give oxygen according to **target saturations** (e.g. **94–98 %** for most acutely ill patients, **88–92 %** for those at risk of **hypercapnic respiratory failure** such as many COPD patients – BTS guideline); **avoid unnecessary oxygen** in patients with normal saturations (e.g. uncomplicated heart attack or stroke).
+
+## 5. Cleaning and decontamination after each call
+- **Why** – ambulances transport patients with infections (**TB, influenza, COVID-19, MRSA, hepatitis B and C, HIV, diarrhoeal illness**); **contaminated surfaces and equipment** can transmit infection to the next patient and to the crew.
+- **Standard precautions** for every patient – **hand hygiene**, **PPE** according to risk, **respiratory hygiene**, **safe sharps handling**, **cleaning of equipment and environment**, **waste management**, safe handling of linen.
+- **Levels of cleaning**:
+  - **Routine cleaning after every patient** – clean **all touched surfaces and equipment** (stretcher, rails, seat belts, door handles, monitor, BP cuff, oximeter, stethoscope, suction, grab handles, clipboard/tablet).
+  - **Deep (scheduled) cleaning** – the whole patient compartment, cupboards, floors, walls and ceiling, every **week or month** as per policy, or after high-risk patients.
+  - **Enhanced/terminal decontamination** – after patients with **highly infectious diseases** (e.g. viral haemorrhagic fever, open TB, COVID-19 in some protocols) or **heavy contamination** (blood, body fluids, chemicals) – may take the ambulance out of service until complete.
+- **Steps for routine cleaning (typical)**:
+  1. **Wear PPE** (gloves, apron; eye protection if splashing is likely); **ventilate** the vehicle (open doors).
+  2. **Remove** used linen (to laundry bag) and **waste** (to colour-coded bins); **dispose of sharps** in the sharps container.
+  3. **Clean first** – remove visible dirt with **detergent and water** (disinfectants do not work well on dirty surfaces).
+  4. **Disinfect** using an approved disinfectant at the **correct concentration and contact time** (e.g. **sodium hypochlorite** solutions, **70 % alcohol** for small surfaces and equipment that tolerate it, **quaternary ammonium compounds** or combined detergent–disinfectant wipes – follow the manufacturer's instructions for each piece of equipment).
+  5. **Work from clean to dirty and top to bottom**; do not forget the **stretcher mattress** (check for tears – replace if damaged).
+  6. **Blood and body fluid spills** – contain with absorbent material/granules, apply disinfectant (e.g. **hypochlorite solution** as per policy – commonly **1 % available chlorine** for blood spills in Indian hospital guidelines), wait the contact time, wipe up, discard as infectious waste, clean again.
+  7. **Single-use items** – discard; **never reuse**.
+  8. **Reusable items** (e.g. laryngoscope blades, BVM if reusable) – send for **reprocessing (CSSD)** or clean and disinfect as per manufacturer.
+  9. **Remove PPE** correctly and perform **hand hygiene**.
+  10. **Restock** and **record** cleaning on the log.
+- **Biomedical waste in ambulances** (India – **Bio-Medical Waste Management Rules, 2016**, as amended):
+  - **Yellow** – soiled dressings, cotton, body fluid-contaminated items (anatomical and soiled waste), expired medicines (as per rules).
+  - **Red** – contaminated **recyclable plastics** (tubing, catheters, IV sets, gloves).
+  - **White (translucent) puncture-proof container** – **sharps** (needles, blades).
+  - **Blue** – **glassware** (broken vials, ampoules).
+  - Hand over waste at the hospital or base to the **authorised common biomedical waste treatment facility** system – **never** throw it in public bins.
+- **Linen** – soiled linen in a separate bag, exchanged at hospitals or sent to laundry.
+- **Crew hygiene** – hand hygiene after every patient, **vaccination** (hepatitis B, influenza, COVID-19 as recommended), **uniform changed** if contaminated, **needle-stick injury protocol** (wash, report immediately, **post-exposure prophylaxis** assessment – ideally within **2 hours** for HIV PEP).
+
+## 6. Stock and expiry management
+- **Goals** – the right items in the **right quantity**, **in date**, **sterile** and **easy to find**.
+- **Practices**:
+  - **Standard stock list** (par levels) for each compartment and bag – the same layout in every ambulance so staff can work in any vehicle.
+  - **Restock after every call** from the station store or hospital exchange.
+  - **FEFO – First Expiry, First Out** (and FIFO – first in, first out): place items with the **earliest expiry at the front**.
+  - **Monthly expiry check** – record items expiring in the next **1–3 months** and replace them in time; **expired items are removed** and disposed of correctly (or returned).
+  - **Sealed bags/kits** with **tamper tags** (numbered) – if the seal is intact, the contents are complete (saves time during checks); open bags are fully checked and resealed.
+  - **Stock records** – issue and receipt registers or electronic inventory; **controlled drugs** in separate registers.
+  - **Report shortages** early; avoid **hoarding** extra items in one ambulance.
+  - **Storage** – protect from heat, moisture and damage; heavy items low, secured.
+  - **Equipment maintenance** – **planned preventive maintenance** and **calibration** of defibrillators, monitors, ventilators, suction units, and **hydrostatic testing** of cylinders, by biomedical engineering; **asset register** and service labels.
+- **Audit** – supervisors carry out **random checks** of ambulances, stock and cleanliness and give feedback.
+
+## Summary
+- AIS-125 (MoRTH, 2013) classifies road ambulances into Type A first responder, Type B patient transport, Type C basic life support and Type D advanced life support, with design features such as secure fittings, easy-clean surfaces, oxygen systems, communication, warning lights and mirror-image "AMBULANCE" marking; other types include neonatal, critical care, bike, boat and air ambulances.
+- BLS ambulances carry suction, airways, BVMs, oxygen, AED, BP and glucose monitoring, immobilisation and splinting equipment, delivery kits, PPE and waste containers with basic medicines; ALS ambulances add advanced airway, monitor–defibrillator, ventilator, IV/IO and infusion equipment and a wider range of medicines, with controlled drugs locked and recorded.
+- The daily check covers the vehicle (fuel, fluids, tyres, lights, siren, brakes, documents, communication) and equipment (suction, defibrillator, oxygen, BVM, monitors, laryngoscope, ventilator, stretcher, stock, medicines and PPE), with faults fixed or reported before going on duty.
+- Medical oxygen cylinders are identified by label (black with white shoulder in India, white under ISO 32); cylinder duration is estimated from capacity and pressure; cylinders are changed safely before the reserve pressure, kept away from flames, oil and grease, secured and opened slowly, and oxygen is given to target saturations.
+- Ambulances are cleaned after every call (clean then disinfect, clean to dirty, top to bottom), with spill management, colour-coded biomedical waste segregation under the BMW Rules 2016, linen handling, crew vaccination and needle-stick protocols, plus scheduled deep and enhanced decontamination.
+- Stock management uses standard lists, restocking after every call, FEFO, monthly expiry checks, sealed kits with tamper tags, records, proper storage, preventive maintenance and calibration, and supervisory audits.
+
+## Check your understanding
+1. List the four AIS-125 ambulance types and their purposes.
+2. Why is "AMBULANCE" written in mirror image on the front of the vehicle?
+3. List ten items of equipment carried in a BLS ambulance.
+4. What additional equipment does an ALS ambulance carry?
+5. How should controlled medicines be managed in an ambulance?
+6. List eight items in a vehicle check.
+7. How do you check a suction unit, an AED and a BVM?
+8. What should you do if the defibrillator fails its self-test at the start of the shift?
+9. How do you identify a medical oxygen cylinder in India?
+10. Estimate how long a 10-litre cylinder at 150 bar will last at 15 L/min.
+11. List the steps for changing an oxygen cylinder.
+12. Give six oxygen safety rules.
+13. Describe routine cleaning of an ambulance after a call.
+14. Which colour-coded containers are used for biomedical waste in India?
+15. Explain FEFO and the use of tamper tags.
+
+## Answers
+1. Type A – first responder for rapid first aid and BLS; Type B – patient transport for stable patients; Type C – basic life support emergency ambulance; Type D – advanced life support for critically ill or injured patients.
+2. So that drivers ahead can read it correctly in their rear-view mirrors and give way.
+3. Any ten: suction, OPA and NPA airways, BVMs, oxygen cylinders and masks, pulse oximeter, AED, BP apparatus, glucometer, dressings and tourniquets, cervical collars, spine board or scoop stretcher, splints, pelvic binder, stretcher and carry chair, delivery kit, PPE, waste bins and sharps container, triage tags, fire extinguisher.
+4. Laryngoscope, endotracheal tubes and supraglottic airways, capnography, monitor–defibrillator with 12-lead ECG and pacing, transport ventilator, IV and IO equipment, infusion pumps, nebuliser and a wider range of emergency medicines.
+5. Kept in a locked box, every dose recorded in a register, wastage witnessed and stock counted and signed daily as required by NDPS rules.
+6. Any eight: fuel, engine oil, coolant, brake fluid, battery, tyres and spare, lights and emergency lights, siren, wipers and mirrors, brakes and steering, seat belts and doors, stretcher mounting, documents, radio and GPS.
+7. Suction – switch on and confirm adequate vacuum with clean tubing and canister; AED – run the self-test, check battery and in-date pads; BVM – check valves and reservoir and squeeze with the mask blocked.
+8. Replace it with a working unit before going on duty; if impossible, inform the supervisor and control room – the ambulance may have to be taken off the road.
+9. By the label stating medical oxygen/Oxygen I.P., traditionally a black cylinder with a white shoulder, plus the tamper seal and test date – never by colour alone.
+10. 10 × 150 = 1,500 litres; at 15 L/min about 100 minutes, minus the safe reserve.
+11. Confirm the new cylinder; close the empty valve and bleed the regulator; remove the regulator; remove the seal and crack the new valve pointing away from people; check the washer; fit the regulator by hand; open the valve slowly; check pressure and leaks; label and secure the empty cylinder and record the change.
+12. Any six: no smoking or flames, no oil or grease, secure cylinders, store cool and ventilated with full and empty separate, open valves slowly, never repair regulators, turn off when not in use, ventilate the vehicle, keep free-flowing oxygen away during defibrillation, carry by the body not the valve.
+13. Wear PPE and ventilate, remove linen and waste, dispose of sharps, clean with detergent then disinfect at the correct concentration and contact time from clean to dirty and top to bottom, manage spills, discard single-use items, reprocess reusable items, remove PPE, perform hand hygiene, restock and record.
+14. Yellow for soiled and anatomical waste, red for contaminated recyclable plastics, white translucent puncture-proof containers for sharps, and blue for glassware.
+15. FEFO means items with the earliest expiry are placed in front and used first; tamper tags show that a sealed kit is complete and unopened, saving checking time.
+
+=== Unit 3 – Scene Management: Study Notes
+## What you will learn in this unit
+- Using dispatch information to prepare
+- Scene size-up and standard precautions
+- Recognising and managing scene hazards – traffic, fire, electricity, chemicals and violence
+- Determining the number of patients and calling for extra help
+- Working with police and fire services
+- Crowd control
+
+> Why this matters to you: every year, EMS workers around the world are injured or killed at emergency scenes – hit by passing vehicles, attacked, electrocuted or poisoned. You cannot help anyone if you become a casualty yourself. Scene management protects you, your crew, the patient and the public, and sets up everything that follows.
+
+## 1. Dispatch information
+- Preparation begins **as soon as the call is assigned**. The control room provides:
+  - **Location** – exact address, landmarks, GPS coordinates, access route, floor/flat number.
+  - **Nature of the call** – medical complaint or **mechanism of injury** (e.g. "two-wheeler versus truck", "fall from second floor", "chest pain", "woman in labour").
+  - **Number of patients** (if known) and their ages.
+  - **Priority/category** of the call.
+  - **Hazards reported** – fire, gas leak, violence, weapons, dogs, flooding, chemicals.
+  - **Other agencies** already dispatched or on scene (police, fire).
+  - **Caller's details** and callback number; updates as the caller gives more information.
+- **Use travel time well**:
+  - **Plan the route** (GPS, local knowledge), consider traffic.
+  - **Anticipate** – discuss with your partner what you may find and **which equipment to take** to the patient (e.g. for a cardiac arrest: AED/defibrillator, airway bag, oxygen, suction; for trauma: trauma bag, collar, splints, scoop or board; for childbirth: delivery kit, neonatal BVM, warm towels).
+  - **Assign roles** in advance (who leads, who manages the airway).
+  - **Put on PPE** appropriate to the likely risk before arrival.
+  - **Request more information or resources** early if the information suggests danger or multiple casualties.
+  - **Keep an open mind** – dispatch information may be **incomplete or wrong**.
+- **Safe emergency driving**:
+  - The **pilot is responsible** for safe driving; **seat belts for everyone**, including crew in the back whenever possible and secured patients.
+  - **Lights and siren** are used only when the call priority justifies it – they **do not give an absolute right of way**; other drivers may not hear or see you.
+  - **Speed** appropriate to conditions; **slow down at junctions and red lights**, stop if needed and proceed only when safe; beware of overtaking on the left, pedestrians and two-wheelers.
+  - Most ambulance crashes happen at **intersections**.
+  - Under the **Motor Vehicles Act**, emergency vehicles have priority and other drivers must give way – but **failure to drive with due care** still creates legal liability.
+  - **Fatigue management** – rest breaks, maximum shift limits.
+
+## 2. Scene size-up and standard precautions
+- **Scene size-up** – the **first part of patient assessment**, done in the **first moments** at the scene and **continuously** throughout the call.
+- **Components of scene size-up (NAEMT/AAOS EMT curriculum)**:
+  1. **Standard precautions (body substance isolation)** – PPE appropriate to the situation.
+  2. **Scene safety** – is it safe for you, your crew, bystanders and the patient?
+  3. **Mechanism of injury (MOI)** or **nature of illness (NOI)**.
+  4. **Number of patients**.
+  5. **Need for additional resources** (more ambulances, ALS, fire, police, hazmat, specialised rescue).
+  6. **Consider spinal motion restriction** if the mechanism suggests spinal injury.
+- **Standard precautions and PPE**:
+  - **Gloves** for every patient contact (carry spare pairs in your pocket; change between patients).
+  - **Eye protection and mask** – when splashing is possible (airway suction, vomiting, major bleeding, childbirth).
+  - **Gown/apron** – heavy contamination, childbirth.
+  - **N95 respirator** – suspected airborne infection (TB, measles, some respiratory pandemics), aerosol-generating procedures.
+  - **Scene safety PPE** – **high-visibility reflective jacket** (roads, night), **helmet** (rescue, construction sites, collapsed structures), **heavy-duty gloves** (glass, metal at crashes), **safety boots**.
+- **Scene safety – the approach**:
+  - **Observe before entering** – look, listen and smell from a distance as you arrive (smoke, fuel smell, gas smell, raised voices, weapons, animals, unstable vehicles or structures, downed wires).
+  - **Do not enter** an unsafe scene; **make it safe** if you can do so without danger (e.g. switching off a vehicle's ignition), or **wait for specialist services** (police, fire).
+  - **Stay alert throughout** – scenes change (crowd becomes hostile, fire spreads).
+  - **Escape route** – always know how you will leave; park so the ambulance can leave quickly.
+- **Mechanism of injury (MOI)** – how the injury happened helps predict injuries:
+  - **Significant MOI (high-energy)** examples – **ejection** from a vehicle; **death of another occupant** in the same vehicle; **fall from more than 3 metres (or more than 2–3 times the patient's height)**; **rollover**; **high-speed** collision; **pedestrian or cyclist struck** by a vehicle; **motorcycle crash** (especially at speed or without a helmet); **penetrating injuries** of the head, neck, chest, abdomen or groin; **blast injuries**.
+  - **Look for clues** – **vehicle damage** (steering wheel deformity, broken windscreen "**bull's-eye**", intrusion into the passenger compartment), **helmet damage**, height of fall and landing surface, type of weapon.
+  - **Field triage guidelines** (e.g. the US **National Guideline for the Field Triage of Injured Patients, 2021**) use **physiology, anatomy, mechanism and special considerations** (older age, pregnancy, anticoagulants) to decide which patients should go to a **trauma centre**.
+- **Nature of illness (NOI)** – ask the patient, family and bystanders what happened; look for clues – **medicine bottles**, oxygen equipment at home, **medical alert bracelets**, alcohol, drug paraphernalia, the environment (heat, cold).
+
+## 3. Hazards at the scene
+- **Traffic (road traffic collisions)** – the **commonest and most deadly hazard** for EMS crews:
+  - **Positioning** – if fire or police vehicles are present, they may create a **protective "block"** (fend-off position) upstream of the scene; the ambulance usually parks **beyond (downstream of) the incident** in a safe position for loading, with the rear (loading doors) protected. Follow your service's guidance.
+  - **Warning devices** – **emergency lights**, hazard lights, **reflective triangles or cones** placed well back from the scene to warn approaching traffic (further on high-speed roads and around bends).
+  - **High-visibility clothing** – always on roads; work **facing traffic** when possible; never turn your back on oncoming traffic.
+  - **Vehicle stabilisation** – ensure the crashed vehicle is **stable** (handbrake, gear in park, wheel chocks) and the **ignition is off**; be aware of **undeployed airbags** (keep clear of their deployment path – the commonly taught "5-10-20 rule": stay at least about 13 cm (5 in) from side airbags, 25 cm (10 in) from driver airbags and 50 cm (20 in) from passenger airbags), **battery**, leaking **fuel**, and **electric/hybrid vehicles** (high-voltage cables are usually orange – do not cut or touch; they may move silently).
+  - **Glass and metal** – use heavy-duty gloves; cover patients during glass removal by fire services.
+- **Fire and smoke**:
+  - Do not enter burning buildings or vehicles – leave rescue to **fire services** with breathing apparatus.
+  - Look for **smoke inhalation, carbon monoxide** and **cyanide** risk in patients; give **high-flow oxygen**.
+  - **Fuel leaks** – no smoking or flames, ambulance parked **upwind** and at a safe distance.
+- **Electricity**:
+  - **Downed power lines** – treat **all wires as live**; keep a **safe distance** (commonly at least **10 metres**, more for high-voltage lines) – electricity can spread through the ground (**step potential**) and water.
+  - **Do not touch** a person or vehicle in contact with a live wire; wait for the **electricity board** to **isolate the supply**.
+  - Indoor electrocution – switch off at the mains if safe; do not use bare hands; use **non-conducting** dry materials only if the voltage is low and it is safe.
+  - **Lightning** – victims do not carry a charge and can be touched safely; lightning can strike the same place again – move to safety.
+- **Chemicals and hazardous materials (hazmat)**:
+  - **Clues** – **hazard warning labels/placards** on vehicles (India – **Hazchem/emergency information panels** on vehicles carrying dangerous goods under the **Central Motor Vehicles Rules**, with **UN numbers** and class labels), unusual smells, clouds, multiple people collapsed, dead animals.
+  - **Approach upwind and uphill**, stay at a safe distance (use binoculars to read placards), use the **Emergency Response Guidebook (ERG)** for isolation distances.
+  - **Do not enter** the hazard zone – **hazmat teams and fire services** do rescue and **decontamination**; EMS works in the **cold zone** and receives **decontaminated** patients (unless specially trained and equipped).
+  - Consider **confined spaces** (wells, sewers, tanks, silos) – toxic gases (**hydrogen sulphide**, methane) and **lack of oxygen** kill rescuers; **never enter** without breathing apparatus and training – a common cause of multiple deaths in India (sewer and septic tank deaths).
+- **Violence and crime scenes**:
+  - **Warning signs** – reports of fights, weapons, domestic violence, intoxicated or aggressive people, angry crowds, drug use, previous attacks at the address.
+  - **Stage safely** – wait at a **safe distance** until the **police declare the scene safe** (for shootings, stabbings, riots, domestic violence).
+  - **Approach carefully** – observe, avoid enclosed spaces, keep exits clear, do not stand in doorways.
+  - **Verbal de-escalation** – calm voice, respect, explain what you are doing, avoid arguments, **do not make threats**; leave if the situation becomes dangerous.
+  - **Crime scenes** – treat the patient first, but **preserve evidence**: disturb as little as possible, cut clothing **around** (not through) bullet or stab holes, keep clothing in **paper bags** for police, note what you touched and moved, **document** statements made by the patient (verbatim), inform police.
+  - **Violence against health workers** – report every incident; many Indian states have laws protecting health workers (e.g. **Epidemic Diseases (Amendment) Act 2020** for epidemic periods, state **Medicare Service Persons and Medicare Service Institutions (Prevention of Violence and Damage to Property) Acts**).
+- **Other hazards** – **animals** (dogs – ask owners to secure them), **unstable structures** (collapsed buildings, scaffolding), **water** (floods, wells, swift water – never enter without training and equipment), **weather** (heat, cold, lightning), **sharps** at the scene (needles), **infectious diseases**, **heights**, **gas leaks** (LPG – no switches, no flames, ventilate, evacuate).
+
+## 4. Number of patients and need for extra help
+- **Count patients early** – look around the scene (e.g. a vehicle may have thrown a passenger out; a child may be hidden in a car seat; check under vehicles and in ditches; ask "**Was anyone else with you?**").
+- **Request additional resources early** – it is better to request and cancel than to delay:
+  - **More ambulances** – if there are more patients than your crew can manage.
+  - **ALS/paramedic** – for critical patients needing advanced care (if your unit is BLS).
+  - **Fire and rescue** – fire, entrapment (**extrication**), hazmat, water rescue, rope rescue, heavy lifting.
+  - **Police** – violence, crime, traffic control, crowd control, deaths.
+  - **Utilities** – electricity, gas.
+  - **Specialised teams** – NDRF/SDRF in disasters, hazmat, confined space rescue.
+- **Mass casualty incident (MCI)** – when the number of patients **exceeds the resources** immediately available:
+  - The **first crew** declares (or advises the control room of) a **possible MCI**, sends a **METHANE** report, establishes **command** until relieved, and starts **triage** (START/JumpSTART).
+  - **Do not get "tunnel vision"** by treating the first patient – organise first; the first crew's job is to **assess, report and organise**.
+- **Triage at multiple-casualty scenes** – quickly decide who needs care first; use triage tags; **re-triage** as more resources arrive.
+- **Situation report (SITREP)** – update the control room regularly with the number and condition of patients, resources needed, and estimated transport needs.
+
+## 5. Working with police and fire services
+- **Roles at a typical scene**:
+
+| Agency | Main responsibilities |
+|---|---|
+| **Police** | **Scene security**, **traffic control**, **crowd control**, protection of crews, **investigation** (crime, road crash), **preservation of evidence**, identification of the dead, informing relatives in some cases, legal documentation (FIR, inquest) |
+| **Fire and rescue services** | **Fire suppression**, **rescue and extrication** (cutting vehicles, collapsed structures), **hazmat** and **decontamination**, water and rope rescue, lighting, **scene safety** (fuel spills, stabilisation) |
+| **EMS** | **Medical assessment, triage, treatment and transport**; medical advice to other agencies; casualty tracking and hospital liaison |
+| **Others** | Electricity and gas boards, municipal bodies, NDRF/SDRF, civil defence, highway authorities, volunteers |
+
+- **Principles of inter-agency working** (e.g. the UK **JESIP – Joint Emergency Services Interoperability Principles**: **co-locate, communicate, co-ordinate, jointly understand risk, shared situational awareness**):
+  - **Co-locate** – commanders of each agency meet at a single point (e.g. the incident command post).
+  - **Communicate** – plain language, no jargon.
+  - **Co-ordinate** – agree priorities and who does what.
+  - **Jointly understand risk** – share hazard information.
+  - **Shared situational awareness** – common picture (e.g. using **METHANE**).
+- **Extrication** – fire services lead the technical rescue; EMS leads **patient care during extrication**:
+  - One EMS member stays with the patient (**inside the vehicle** if safe – with protective equipment) to **maintain the airway, monitor, reassure and protect** from glass and noise.
+  - Agree the **extrication plan** jointly – **rapid extrication** for time-critical patients versus **controlled extrication** (e.g. roof removal to allow in-line spinal extraction) for stable patients.
+  - Communicate before each major action ("**Cutting now – patient covered**").
+- **Police and medico-legal duties** – EMS staff should **cooperate with the police**, give **factual information** about patient care when legally required, but **protect patient confidentiality** otherwise (Unit 5); **patient care must not be delayed** for police formalities (Parmanand Katara, Good Samaritan guidelines – Unit 6).
+
+## 6. Crowd control
+- **Why crowds are a problem** – bystanders gather quickly, especially in India; crowds can **block access**, **interfere with care**, **take photographs and videos** (privacy), become **aggressive** (e.g. after a road crash or a patient's death), or **put themselves at risk** (traffic, fire).
+- **Positive roles of bystanders** – they may have given **first aid** or **CPR**, can provide **information** (what happened, the patient's identity), help **carry equipment**, **hold lights**, or contact relatives – use their help where safe and appropriate, with **clear instructions**.
+- **Crowd management techniques**:
+  - **Police** are primarily responsible for crowd control – **request them early**.
+  - **Create space** – politely but firmly ask people to step back; use the **ambulance and equipment** to create a working area; use **cordon tape** if available.
+  - **Give the crowd a task** – e.g. "Please help by keeping the road clear for the second ambulance" – people are more cooperative when they have a role.
+  - **Calm communication** – speak confidently, explain that you are helping the patient and need space; **one person** speaks to relatives and bystanders.
+  - **Protect privacy** – screen the patient (blankets, ambulance doors), move the patient into the ambulance **as soon as it is safe** to continue care in private; politely ask people not to photograph the patient.
+  - **Watch for escalating aggression** – raised voices, pushing, threats – **retreat to the ambulance** and leave the scene if necessary, with the patient if possible, and call police.
+  - **Deaths at the scene** – cover the body respectfully, inform police, manage relatives sensitively; avoid statements that blame anyone.
+- **Large events and mass gatherings** (religious festivals, concerts, sports) – need **pre-planned medical cover** (first aid posts, ambulances, access routes, communication with event control), and awareness of **crowd crush** risk – early warning signs include high density (about **5 or more people per square metre** is dangerous), people being pushed, and difficulty moving; report immediately to event control.
+
+## Summary
+- Dispatch information (location, nature, number of patients, hazards, other agencies) is used during travel to plan the route, anticipate equipment and roles, put on PPE and request resources early, while keeping an open mind; safe emergency driving requires seat belts, appropriate use of lights and siren, caution at intersections and fatigue management.
+- Scene size-up includes standard precautions, scene safety, mechanism of injury or nature of illness, number of patients, need for additional resources and consideration of spinal motion restriction; crews observe before entering, never enter unsafe scenes, keep an escape route and use significant mechanisms and field triage guidelines to anticipate injuries.
+- Traffic is the commonest hazard (protective positioning, warning devices, high-visibility clothing, vehicle stabilisation, airbag and electric-vehicle awareness); fire, downed power lines (treat as live, keep at least 10 m away), hazardous materials (upwind and uphill, placards, ERG, cold zone), confined spaces, violence (stage until police clear the scene, de-escalate, preserve evidence) and other hazards require specific precautions.
+- Crews count all patients, request more ambulances, ALS, fire, police, utilities or specialist teams early, recognise mass casualty incidents, send METHANE reports, take command and start triage rather than treating the first patient, and give regular SITREPs.
+- Police secure the scene, control traffic and crowds and investigate; fire services suppress fires, rescue, extricate and decontaminate; EMS provides medical care and transport; JESIP principles (co-locate, communicate, co-ordinate, jointly understand risk, shared situational awareness) guide joint working, and EMS leads patient care during extrication.
+- Crowds can block access, invade privacy or become aggressive; police lead crowd control, while crews create space, give bystanders useful tasks, communicate calmly, protect privacy, watch for aggression and plan medical cover and crowd-crush awareness at mass gatherings.
+
+## Check your understanding
+1. What information does the control room give at dispatch?
+2. How should the crew use the travel time to the scene?
+3. Why do lights and siren not give an absolute right of way?
+4. List the six components of scene size-up.
+5. Give six examples of a significant mechanism of injury.
+6. Describe how to protect a road traffic collision scene.
+7. What precautions apply to electric and hybrid vehicles and undeployed airbags?
+8. How should you manage a scene with a downed power line?
+9. What clues suggest a hazardous materials incident and how should you approach it?
+10. Why are confined spaces dangerous?
+11. How should you approach a scene of violence and preserve evidence?
+12. What resources might you request, and when?
+13. What should the first crew do at a mass casualty incident?
+14. List the five JESIP principles.
+15. Describe five techniques for crowd control.
+
+## Answers
+1. Location and access, nature of the call or mechanism of injury, number and ages of patients, priority, reported hazards, other agencies dispatched and the caller's details, with updates.
+2. Plan the route, anticipate the likely situation and equipment, assign roles, put on PPE, request more information or resources early and keep an open mind.
+3. Other road users may not see or hear the ambulance, and the driver remains legally responsible for driving with due care.
+4. Standard precautions, scene safety, mechanism of injury or nature of illness, number of patients, need for additional resources and consideration of spinal motion restriction.
+5. Any six: ejection, death of another occupant, fall over 3 m or 2–3 times body height, rollover, high-speed collision, pedestrian or cyclist struck, motorcycle crash, penetrating injury to head, neck, chest, abdomen or groin, blast injury.
+6. Use protective vehicle positioning, emergency and hazard lights, cones or triangles placed well back, high-visibility clothing, face traffic, stabilise the crashed vehicle and switch off the ignition.
+7. Do not cut or touch orange high-voltage cables in electric or hybrid vehicles, which may move silently; keep out of the deployment path of undeployed airbags.
+8. Treat all wires as live, keep at least 10 metres away, do not touch the person or vehicle in contact and wait for the electricity board to isolate the supply.
+9. Hazard placards and labels, unusual smells or clouds, several collapsed people, dead animals; approach upwind and uphill, read placards from a distance, use the ERG and stay in the cold zone while hazmat teams rescue and decontaminate.
+10. They may contain toxic gases such as hydrogen sulphide or lack oxygen, killing would-be rescuers who enter without breathing apparatus and training.
+11. Stage safely until police declare the scene safe, approach carefully with exits clear, use verbal de-escalation, disturb as little as possible, cut around holes in clothing, bag clothing in paper bags, note what was moved and document statements.
+12. More ambulances, ALS, fire and rescue, police, utilities or specialist teams such as NDRF or hazmat – as early as possible, when the scene or patient numbers suggest they are needed.
+13. Recognise and declare a possible MCI, send a METHANE report, establish command and begin triage rather than treating the first patient.
+14. Co-locate, communicate, co-ordinate, jointly understand risk and shared situational awareness.
+15. Request police early, create space using the ambulance and cordon tape, give bystanders a useful task, communicate calmly through one person, protect privacy by screening and moving the patient into the ambulance, and withdraw if aggression escalates.
+
+
+=== Unit 4 – Communication & Handover: Study Notes
+## What you will learn in this unit
+- Radio and telephone procedures
+- Communicating with the control room and the receiving hospital
+- Structured handover tools – ATMIST and SBAR
+- Communicating with patients and relatives at the scene
+- Working with interpreters and overcoming language barriers
+
+> Why this matters to you: poor communication is one of the most common causes of harm in health care. In EMS, information has to travel quickly and accurately from the caller to the control room, from the crew to the hospital, and from one clinician to the next. A clear, structured handover means the hospital team is ready – and nothing important is lost.
+
+## 1. Radio and telephone procedures
+- **Communication systems in EMS**:
+  - **Two-way radio** (VHF/UHF, digital trunked radio such as **TETRA** in many countries) – between the control room, ambulances and other services; can be **simplex** (one person talks at a time, same frequency) or **duplex/repeater** systems.
+  - **Mobile phones** – widely used in India for 108 services; **mobile data terminals (MDTs)** and tablets for job details, GPS navigation and **electronic patient care reports (ePCR)**.
+  - **Telemetry** – transmission of **12-lead ECGs** to a cardiologist or cath lab for **pre-hospital STEMI diagnosis**.
+  - **Satellite phones** and **HAM radio** – backup in disasters.
+- **Radio procedure – principles**:
+  - **Think before you speak** – plan the message; keep it **brief, clear and complete**.
+  - **Listen** before transmitting to avoid interrupting others.
+  - **Press the push-to-talk (PTT) button**, **wait about 1 second** before speaking (so the first words are not cut off), hold the microphone **5–8 cm** from the mouth, speak **slowly and clearly** in a normal voice.
+  - **Identify** – "**Control, this is Ambulance 108-12**" (call sign of the station you are calling, then your own call sign).
+  - **Plain language** – avoid slang, codes not known by all, and **emotional language**.
+  - **Do not give patient names** or confidential details over open radio channels (they may be overheard); use age, sex and condition.
+  - **Numbers and spelling** – say numbers digit by digit for clarity ("one-zero-eight"); use the **NATO phonetic alphabet** for letters: **Alfa, Bravo, Charlie, Delta, Echo, Foxtrot, Golf, Hotel, India, Juliett, Kilo, Lima, Mike, November, Oscar, Papa, Quebec, Romeo, Sierra, Tango, Uniform, Victor, Whiskey, X-ray, Yankee, Zulu**.
+  - **Standard pro-words**:
+
+| Pro-word | Meaning |
+|---|---|
+| **Over** | I have finished speaking and expect a reply |
+| **Out** | I have finished and no reply is expected (never say "over and out") |
+| **Roger / Received** | I have received your message |
+| **Wilco** | I will comply |
+| **Say again** | Repeat your message (avoid "repeat", which has a military meaning) |
+| **Standby / Wait** | Pause – I will come back to you |
+| **Affirmative / Negative** | Yes / No |
+| **Correction** | I made an error; the correct version follows |
+| **Priority / Emergency** | Urgent message – clear the channel |
+
+  - **Closed-loop communication** – the receiver **repeats back** key information (e.g. "Copy – red patient, ETA 12 minutes to District Hospital"), and the sender confirms.
+  - **Emergency button** on some radios – for crew in danger (sends an alert to control).
+- **Telephone procedure** – identify yourself, your service and the patient's case number; speak clearly; confirm the name of the person you spoke to and **record the time**; for **online medical direction**, read back orders ("Confirm: give **aspirin 300 mg** chewed – correct?") and document them.
+- **Status updates to the control room** (typical sequence – often sent by MDT buttons or radio):
+  1. **Call received / mobile** (en route).
+  2. **On scene** (arrived).
+  3. **Patient contact** (in some systems).
+  4. **Leaving scene / transporting** to (hospital), with **patient priority**.
+  5. **At hospital** (arrived).
+  6. **Handover complete**.
+  7. **Clear / available** (ready for next call) or **out of service** (cleaning, restocking, fault).
+- **Accurate timings** are essential for **clinical records**, **medico-legal purposes** and **performance monitoring**.
+
+## 2. Communicating with the control room and the receiving hospital
+- **Control room communication** – keep the control room informed about:
+  - **Arrival** at scene and **scene situation** (especially hazards, violence, need for police).
+  - **Additional resources** required (ALS, more ambulances, fire, police).
+  - **Major incident** – **METHANE** report.
+  - **Patient priority** and **destination hospital**.
+  - **Delays** (traffic, extrication, patient refusal).
+  - **Crew safety concerns** – use agreed code words if necessary.
+- **Choosing the destination hospital** – based on **protocols**:
+  - **Nearest appropriate facility** – not always the nearest hospital: e.g. **STEMI** → hospital with **primary PCI (cath lab)**; **stroke** within the thrombolysis/thrombectomy window → **stroke-ready hospital**; **major trauma** → **trauma centre**; severe **burns** → burns unit; **obstetric emergencies** → facility with **emergency obstetric care (CEmONC)** and blood bank; **sick newborns** → **SNCU/NICU**; **paediatric** emergencies → paediatric facility.
+  - **Life-threatening problems that cannot be managed** (e.g. an obstructed airway that cannot be opened, uncontrollable bleeding) may need **diversion to the nearest hospital** for stabilisation.
+  - **Patient preference** (and insurance/scheme coverage) is considered when the patient is stable.
+- **Pre-alert (pre-notification) to the hospital** – for **time-critical patients**, the crew or control room alerts the receiving hospital so the team can **prepare** (trauma team, resuscitation room, cath lab, stroke team, blood, obstetric team, neonatal team).
+  - **When to pre-alert (examples)** – cardiac arrest/post-ROSC, airway compromise, major trauma, shock, **STEMI**, **acute stroke** (FAST positive within the treatment window), severe respiratory distress, status epilepticus, sepsis with shock, obstetric emergencies, critically ill children.
+  - **Content** – use a structured format such as **ATMIST** (trauma) or **ASHICE** (medical) – see Section 3 – plus **ETA** (estimated time of arrival).
+  - Keep it **short** (about 30–60 seconds); give the **most critical information first**.
+- **Example pre-alert (UK-style ASHICE)**:
+  - **A**ge – 64.
+  - **S**ex – male.
+  - **H**istory – sudden onset left-sided weakness and slurred speech, last seen well 40 minutes ago.
+  - **I**njuries/Illness – suspected stroke, FAST positive.
+  - **C**ondition – GCS 14, BP 178/96, pulse 88 regular, SpO₂ 97 % on air, blood glucose 6.8 mmol/L.
+  - **E**TA – 12 minutes.
+
+## 3. ATMIST and SBAR handover
+- **Handover** – the **transfer of professional responsibility and accountability** for a patient from the ambulance crew to the receiving clinician. A poor handover causes **lost information, delays, errors and duplication** (e.g. repeated medication doses).
+- **Principles of a good handover**:
+  - **Structured** (using an agreed tool), **concise** and **complete**.
+  - **Face to face**, to the **clinician who will take responsibility** (doctor or nurse in charge), not to whoever is passing.
+  - **"Hands off, eyes on"** – for critical patients, the receiving team **listens to the handover without touching the patient** for about **30–60 seconds** (unless an immediate life threat needs action) so that everyone hears the information once; then care proceeds.
+  - **Written record** handed over (copy of the **PCR**) – the verbal handover does not replace documentation.
+  - **Opportunity for questions** and **confirmation** of understanding.
+  - **Document the time** of handover and the **name** of the receiving clinician.
+- **ATMIST** – widely used for **trauma** (and adapted for medical patients):
+
+| Letter | Meaning | Example |
+|---|---|---|
+| **A** | **Age** (and sex) of the patient | "29-year-old male" |
+| **T** | **Time** of incident (and time of call/arrival) | "Injured at 21:10" |
+| **M** | **Mechanism** of injury | "Motorcyclist, no helmet, hit a stationary truck at about 60 km/h, thrown 5 metres" |
+| **I** | **Injuries** found or suspected (head to toe) | "Head laceration, suspected left femur fracture, abdominal tenderness" |
+| **S** | **Signs** – vital signs and trend | "RR 26, SpO₂ 95 % on 15 L oxygen, pulse 124, BP 96/60, GCS 13 (E3 V4 M6), pupils equal, glucose 7.2" |
+| **T** | **Treatment** given (and response) | "Oxygen, collar and scoop, pelvic binder, traction splint, 2 IV lines, 500 mL saline, TXA 1 g at 21:35; pulse came down to 112" |
+
+  - Some services add **E – ETA** (for pre-alerts) and **R/N – relevant history, allergies, next of kin**.
+- **SBAR** – a general structured communication tool (originally from the US Navy, adapted by **Kaiser Permanente**), recommended by the **WHO** and widely used in hospitals and for **medical** patients:
+
+| Letter | Meaning | Example (medical patient) |
+|---|---|---|
+| **S** | **Situation** – what is happening now | "This is Mrs Lakshmi, 72, with acute breathlessness for 2 hours." |
+| **B** | **Background** – relevant history | "Known heart failure and hypertension, on furosemide and ramipril; allergic to penicillin." |
+| **A** | **Assessment** – findings and your impression | "RR 30, SpO₂ 86 % on air, 94 % on oxygen; BP 180/100; bilateral crackles; I think this is acute pulmonary oedema." |
+| **R** | **Recommendation/Request** – what you need | "She needs urgent doctor review; we have given GTN spray and oxygen; please take over care." |
+
+- **Other tools** – **MIST** (Mechanism, Injuries, Signs, Treatment), **IMIST-AMBO** (Identification, Mechanism/medical complaint, Injuries/information, Signs, Treatment – Allergies, Medications, Background, Other – an Australian evidence-based tool), **SAMPLE** history (Signs/symptoms, Allergies, Medications, Past history, Last oral intake, Events) to collect background.
+- **Handover of belongings and documents** – patient's **medicines**, **previous medical records**, **valuables** (documented and signed for), **clothing** (police evidence – handed to police with documentation).
+- **Delays at handover ("ambulance offload delays")** – crowded emergency departments may delay handover; the crew remains responsible for the patient until handover; continue care and monitoring, inform the control room, and escalate according to policy.
+
+## 4. Communicating with patients and relatives at the scene
+- **Why it matters** – patients are often **frightened, in pain, confused or embarrassed**; good communication **reduces anxiety**, builds **trust**, helps obtain an **accurate history**, supports **consent**, and improves cooperation.
+- **Key skills**:
+  - **Introduce yourself** – name and role: "**Hello, my name is Ravi, I'm the emergency medical technician from the 108 ambulance.**" (The "**#hellomynameis**" campaign started by Dr Kate Granger highlighted the importance of introductions.)
+  - **Ask the patient's name** and how they would like to be addressed; use it.
+  - **Position** yourself at **eye level**, make appropriate **eye contact**, use **calm and confident tone**.
+  - **Open questions** first ("What happened?" "Tell me about the pain"), then **closed questions** to clarify ("Does it spread to your arm?").
+  - **Active listening** – nod, summarise, do not interrupt unnecessarily.
+  - **Explain** what you are doing before you do it ("I'm going to put this clip on your finger to check your oxygen").
+  - **Honesty** – do not give false reassurance ("You'll be fine") – instead: "We are taking good care of you and taking you to the hospital where the doctors can help."
+  - **Respect privacy and dignity** – cover the patient, examine in the ambulance where possible, ask permission before exposing.
+  - **Touch** – a reassuring hand on the shoulder may comfort, but be aware of cultural norms and gender sensitivities; **a female attendant** should be present for female patients where possible, especially for intimate examination (follow service policy).
+- **Special groups**:
+  - **Children** – speak to them at their level, involve **parents/carers**, explain simply, allow a toy or comfort item, keep the child with the parent where possible.
+  - **Older people** – may have **hearing or visual impairment**, dementia or confusion; speak clearly, face them, minimise background noise, involve carers.
+  - **People with hearing impairment** – face them, do not shout, write notes, use **sign language interpreters** (Indian Sign Language) or text-based tools.
+  - **People with intellectual disability or autism** – simple language, extra time, involve carers, reduce sensory overload (lights, siren).
+  - **Patients with mental health crises** – calm, non-threatening approach, listen, do not argue with delusions, ensure safety, consider police support if there is risk of violence.
+  - **Intoxicated patients** – may be unpredictable; maintain safety; remember that alcohol can **mask injuries** (e.g. head injury) and **hypoglycaemia**.
+- **Relatives and bystanders**:
+  - Keep them informed, appropriately (with the patient's consent if possible).
+  - Give **clear instructions** (which hospital, whether one relative can travel in the ambulance – usually **one** escort for children and vulnerable adults, subject to space and safety).
+  - **Breaking bad news at the scene** (e.g. death) – find a **private place**, use **clear words** ("I am very sorry, he has died" – avoid euphemisms like "passed on" or "we lost him"), allow silence and emotion, offer support, give information about the next steps (police, body, documentation), and do not leave the family alone if possible.
+- **Professional behaviour** – calm, respectful, non-judgemental; **no mobile phone use for personal reasons** in front of patients; never discuss patients in public or on **social media**; no photos of patients.
+
+## 5. Interpreters and language barriers
+- **India's challenge** – **22 scheduled languages** and **hundreds of dialects**; migrant workers, tourists and tribal communities may not share a language with the crew; language barriers increase **errors, delays and patient dissatisfaction**.
+- **Approaches**:
+  - **Professional interpreters** – best for accuracy and confidentiality; often available by **telephone** through some 108 control rooms or hospital services.
+  - **Telephone/video interpretation services** and **language line** facilities in control rooms (some state 108 services offer support in several languages).
+  - **Bilingual staff**.
+  - **Family members or bystanders** – may be used in emergencies, but be aware of **risks**: inaccurate translation, **omission of sensitive information** (domestic violence, sexual health, substance use), **breach of confidentiality**; **avoid using children** as interpreters except in a life-threatening emergency.
+  - **Translation apps** – may help with simple phrases but can be inaccurate for medical terms; confirm key information.
+  - **Pictorial communication boards** (body diagrams, pain scales with faces, yes/no cards).
+  - **Non-verbal communication** – gestures, demonstrations, facial expressions (but be aware that gestures differ between cultures).
+- **Tips for working with an interpreter**:
+  - Brief the interpreter: purpose, need for **word-for-word** interpretation, confidentiality.
+  - **Speak to the patient**, not to the interpreter ("**Where is your pain?**" – not "Ask her where her pain is").
+  - Use **short sentences**, pause for interpretation, avoid jargon and idioms.
+  - **Check understanding** with **teach-back** ("Can you tell me what we are going to do?").
+  - Document that an interpreter was used, and their name/ID.
+- **Cultural competence** – respect for **religious practices** (e.g. modesty, gender preferences for examination, dietary needs, prayer), **health beliefs**, family decision-making patterns – while protecting the **patient's own rights and wishes** (Unit 6).
+
+## Summary
+- EMS uses radios, phones, data terminals, telemetry and backup systems; radio procedure means thinking first, listening before transmitting, using call signs, plain language, no patient names, the NATO phonetic alphabet, standard pro-words and closed-loop repeat-back, with accurate status updates and timings to the control room.
+- Crews keep the control room informed of scene conditions, resources, priority, destination and delays; destination protocols send patients to the nearest appropriate facility (PCI, stroke, trauma, burns, obstetric, neonatal), and time-critical patients are pre-alerted briefly using ATMIST or ASHICE with ETA.
+- Handover transfers responsibility; it must be structured, face to face with the responsible clinician, "hands off, eyes on" for critical patients, backed by a written PCR, with questions and documented times and names; ATMIST (age, time, mechanism, injuries, signs, treatment) suits trauma and SBAR (situation, background, assessment, recommendation) suits medical patients, along with MIST, IMIST-AMBO and SAMPLE.
+- Good communication with patients includes introductions, using names, eye level positioning, open then closed questions, active listening, explaining actions, honesty without false reassurance, privacy and cultural sensitivity, with adapted approaches for children, older people, people with sensory or intellectual impairment, mental health crises and intoxication; relatives receive clear information, and bad news is given privately and clearly.
+- Language barriers are common in India; professional, telephone or video interpreters are best, family interpreters carry risks (avoid children), and apps, picture boards and non-verbal methods help; speak to the patient, use short sentences, check understanding with teach-back, document interpreter use and practise cultural competence.
+
+## Check your understanding
+1. List six principles of good radio procedure.
+2. What do the pro-words "over", "out", "say again" and "wilco" mean?
+3. Spell "EMT" using the NATO phonetic alphabet.
+4. What status updates are sent to the control room during a call?
+5. Give five examples of "nearest appropriate facility" choices.
+6. When should you pre-alert a hospital? Give six examples.
+7. What does ASHICE stand for?
+8. List six principles of a good handover.
+9. What does "hands off, eyes on" mean?
+10. Expand ATMIST and give an example for a road crash victim.
+11. Expand SBAR and give an example for a medical patient.
+12. List eight communication skills for use with patients at the scene.
+13. How would you break the news of a death to a relative at the scene?
+14. What are the risks of using family members as interpreters?
+15. List five tips for working with an interpreter.
+
+## Answers
+1. Any six: think before speaking, listen before transmitting, wait a second after pressing PTT, hold the microphone correctly and speak clearly, identify with call signs, use plain language, avoid patient names, use the phonetic alphabet, use pro-words, use closed-loop repeat-back.
+2. Over – finished, reply expected; out – finished, no reply expected; say again – repeat your message; wilco – I will comply.
+3. Echo – Mike – Tango.
+4. Mobile/en route, on scene, patient contact, leaving scene with destination and priority, at hospital, handover complete and clear/available or out of service.
+5. STEMI to a primary PCI hospital, stroke to a stroke-ready hospital, major trauma to a trauma centre, severe burns to a burns unit, obstetric emergencies to a CEmONC facility, sick newborns to an SNCU/NICU.
+6. Any six: cardiac arrest or post-ROSC, airway compromise, major trauma, shock, STEMI, acute stroke within the treatment window, severe respiratory distress, status epilepticus, septic shock, obstetric emergencies, critically ill children.
+7. Age, Sex, History, Injuries/Illness, Condition, ETA.
+8. Any six: structured tool, concise and complete, face to face to the responsible clinician, hands off eyes on for critical patients, written PCR provided, time for questions and confirmation, time and name of receiver documented, belongings and documents handed over.
+9. For critical patients, the receiving team listens to the handover for about 30–60 seconds without touching the patient (unless an immediate life threat needs action) so everyone hears the information once.
+10. Age, Time, Mechanism, Injuries, Signs, Treatment – e.g. 29-year-old male, injured at 21:10, unhelmeted motorcyclist hit a truck, head laceration and suspected femur fracture, pulse 124 and BP 96/60 with GCS 13, given oxygen, pelvic binder, traction splint, IV fluids and TXA.
+11. Situation, Background, Assessment, Recommendation – e.g. a 72-year-old woman acutely breathless, known heart failure, SpO₂ 86 % on air with crackles suggesting pulmonary oedema, given GTN and oxygen, needs urgent doctor review.
+12. Any eight: introduce yourself, use the patient's name, get to eye level, calm confident tone, open then closed questions, active listening, explain before acting, honesty without false reassurance, respect privacy and dignity, cultural sensitivity, appropriate touch.
+13. In a private place, using clear words such as "I am very sorry, he has died", allowing silence and emotion, offering support, explaining the next steps and not leaving the family alone.
+14. Inaccurate translation, omission of sensitive information such as abuse or sexual health, breach of confidentiality and burdening children.
+15. Brief the interpreter, speak directly to the patient, use short sentences and pause, avoid jargon, check understanding with teach-back and document the interpreter's use.
+
+=== Unit 5 – Documentation: Study Notes
+## What you will learn in this unit
+- Contents of the patient care report (PCR)
+- Electronic patient care reports (ePCR)
+- Documenting refusal of care and transport
+- Medico-legal cases and police intimation
+- Record keeping and confidentiality
+
+> Why this matters to you: the patient care report is the only permanent record of what you found and what you did. It guides the hospital team, protects the patient, supports quality improvement and research, and is a legal document that may be read in court years later. "If it is not documented, it was not done."
+
+## 1. The patient care report (PCR)
+- **Patient care report (PCR)** – also called the **ambulance call report** or **patient report form (PRF)** – the official **clinical and legal record** of every EMS response, whether or not the patient was transported.
+- **Purposes**:
+  - **Continuity of care** – information for the receiving hospital.
+  - **Legal record** – evidence in medico-legal cases, complaints, insurance claims, inquests and court proceedings.
+  - **Quality improvement and clinical audit** – reviewing care against protocols.
+  - **Administration and billing** – service records, scheme claims, performance reporting.
+  - **Research and planning** – epidemiology of emergencies (e.g. road traffic injuries, cardiac arrests).
+  - **Education** – case reviews and training.
+- **Contents of a PCR (typical minimum data set)**:
+
+| Section | Contents |
+|---|---|
+| **Run data** | **Case/incident number**, date, ambulance and crew identification, **times** (call received, dispatched, en route, at scene, patient contact, left scene, at hospital, handover, back in service), location of incident, **call type/priority**, odometer readings (some services) |
+| **Patient data** | Name, age/date of birth, sex, address, contact number, **identification** (if available), next of kin, scheme/insurance number if applicable, **unknown patient** labelling if unidentified |
+| **Chief complaint and history** | **Chief complaint** in the patient's words, **history of present illness** (e.g. **OPQRST** for pain – Onset, Provocation, Quality, Region/Radiation, Severity, Time), **SAMPLE** history, **mechanism of injury** |
+| **Assessment findings** | **Primary survey** (**ABCDE** – Airway, Breathing, Circulation, Disability, Exposure), **secondary survey** (head-to-toe), **vital signs with times** (at least **two full sets**, more for unstable patients), **GCS/AVPU**, pupils, **SpO₂**, **blood glucose**, temperature, **pain score**, ECG findings, early warning score (e.g. **NEWS2**) where used |
+| **Clinical impression** | Working diagnosis/provisional impression (e.g. "suspected acute coronary syndrome") |
+| **Treatment** | **All interventions** with **time**, **dose, route**, **who** performed them and the **patient's response** (e.g. "Aspirin 300 mg chewed at 10:42 – pain unchanged"); procedures (airway, IV, splints), **medical direction** received (physician's name and time) |
+| **Transport** | Destination hospital and **reason** for choice, **position** of patient during transport, **condition during transport**, pre-alert given, any changes |
+| **Handover** | **Time of handover**, **name and designation** of receiving clinician, condition at handover, **belongings and medicines** handed over |
+| **Consent/refusal** | Consent obtained; **refusal documentation** (Section 3) |
+| **Special situations** | **Medico-legal case** details (police informed, police station), crime scene observations, **safeguarding concerns**, interpreter used, **death at scene** (time, signs of death, police informed), **resuscitation decisions** (DNACPR/advance directive seen) |
+| **Signatures** | Crew members' names, IDs and signatures; patient/relative signatures where required |
+
+- **Principles of good documentation**:
+  - **Complete** – fill all relevant fields; write "**not applicable**" rather than leaving blanks where appropriate.
+  - **Accurate and objective** – record **what you saw, heard, measured and did**; record the patient's own words in **quotation marks** ("I drank a bottle of pesticide").
+  - **Avoid opinions and judgemental language** – e.g. write "**smell of alcohol on breath, slurred speech, unsteady gait**" rather than "drunk"; avoid words like "uncooperative" without describing behaviour.
+  - **Timely** – complete **as soon as possible** after the call (ideally before leaving the hospital) while memory is fresh.
+  - **Legible**, in **ink** (black or blue), with **standard, approved abbreviations only**.
+  - **Pertinent negatives** – record important things that are **absent** (e.g. "**No chest pain, no loss of consciousness, no neck pain**").
+  - **Errors** – in paper records **draw a single line through** the error, write the correction, **initial, date and time** it; **never** use correction fluid, scribble out, tear pages or rewrite the whole record; in ePCR, use the **addendum/amendment** function (the system keeps an audit trail).
+  - **Late entries** – clearly marked as "**late entry**" with the current time and the time the event occurred.
+  - **Never falsify** – recording vital signs you did not measure, treatments not given or altered times is **professional misconduct** and may be a **criminal offence**.
+- **Copies** – the PCR copy left at the hospital forms part of the patient's hospital record; the original is kept by the ambulance service.
+
+## 2. Electronic PCR (ePCR)
+- **ePCR** – the PCR completed on a **tablet, laptop or mobile data terminal**; increasingly used by ambulance services worldwide and in India's 108 services (often linked with GPS tracking and dispatch software).
+- **Advantages**:
+  - **Legible**, **structured** and more **complete** (mandatory fields, drop-down lists).
+  - **Automatic time stamps** from dispatch and devices; integration with **monitors/defibrillators** (vital signs and ECGs uploaded automatically).
+  - **Decision support** – prompts for protocols, drug dose calculators, alerts for allergies or abnormal vital signs.
+  - **Real-time transmission** to the receiving hospital (pre-arrival information) and **instant availability** to the control room.
+  - **Data analysis** for quality improvement, research and planning; **reduced paper storage**.
+  - Integration with national digital health systems (in India, the **Ayushman Bharat Digital Mission (ABDM)** – e.g. linking records with the patient's **ABHA (health ID)** where implemented).
+- **Disadvantages and risks**:
+  - **Device failure**, low battery, poor network coverage – **backup paper forms** must be carried.
+  - **Distraction** – focusing on the screen instead of the patient; documentation should not delay care.
+  - **Copy-paste and template errors**, "**default**" entries that do not reflect the actual patient.
+  - **Data security** – risk of loss, theft or hacking; requires **passwords, encryption, automatic log-off**, role-based access, audit trails.
+  - **Training** needs.
+- **Good practice** – log in with **your own credentials only** (never share passwords), **lock the device** when not in use, complete records promptly, check that automatic data (times, vitals) are correct, **sync/upload** at the end of each call, report device problems.
+
+## 3. Refusal of care and transport
+- **Adults with decision-making capacity have the right to refuse** assessment, treatment or transport, even if the decision seems unwise (Unit 6 – consent and capacity).
+- **Refusals are high-risk situations** – patients who refuse may deteriorate (e.g. head injury, chest pain, hypoglycaemia treated but not transported, intoxicated patients); refusal cases are a common source of **complaints and legal claims** against EMS.
+- **Steps when a patient refuses**:
+  1. **Assess decision-making capacity** – is the patient **able to understand** the information, **retain** it, **weigh it** to make a decision and **communicate** the decision? Check for factors affecting capacity: **head injury, hypoxia, hypoglycaemia, intoxication, shock, confusion, severe pain, mental illness**, age (minors).
+     - Check **blood glucose**, **SpO₂**, **GCS**, orientation.
+  2. **Find out why** the patient is refusing (fear, cost, family responsibilities, language, past experience, beliefs) – address concerns where possible.
+  3. **Give clear information** about the **likely diagnosis, the risks of refusing** (including **death or disability** if relevant, in simple language), the benefits of treatment and transport, and **alternatives** (e.g. visiting a GP or hospital by private transport, partial treatment).
+  4. **Try to persuade** – involve family members (with consent), **online medical direction** (the physician may speak to the patient), and allow time.
+  5. If the patient **still refuses and has capacity** – respect the decision:
+     - Offer **any treatment the patient will accept**.
+     - Give **advice on what to do if symptoms worsen** ("**Call 108 again immediately** if…") – **safety-netting** – preferably in writing.
+     - Encourage a **responsible adult** to stay with the patient.
+  6. **Document thoroughly**:
+     - **Capacity assessment** and findings (vital signs, GCS, glucose).
+     - **Information given** about risks (in the patient's language; interpreter used).
+     - The **patient's reasons** and **exact words** where possible.
+     - **Advice and safety-netting** given; **alternatives offered**.
+     - **Signature of the patient** on the **refusal form** (refusal of treatment/transport – "**Leaving Against Medical Advice**" style form) and a **witness signature** (family member, police officer, or crew partner); if the patient **refuses to sign**, document that and have a witness sign.
+     - **Medical direction** consulted (name, time, advice).
+  7. **If the patient lacks capacity** – act in the patient's **best interests** under the doctrine of **necessity/implied consent** for emergency treatment, involving relatives and police support if necessary; **document** the reasons. **Never** leave a patient who **lacks capacity** and is at risk.
+- **Minors** – a child's refusal or parents' refusal of necessary emergency care for a child is a special situation – seek **medical direction** and, if needed, **police/child protection** support; life-saving treatment should not be withheld.
+- **Patients who are not transported** for other reasons (e.g. **treat and release** under protocol, referral to other services, **death at scene**) also need full documentation.
+
+## 4. Medico-legal cases and police intimation
+- **Medico-legal case (MLC)** – a case of injury or illness where, in addition to treatment, **legal investigation by the police** is needed to establish **responsibility**. In India, the hospital (usually the treating doctor in the emergency department) registers the MLC and **informs the police**; EMS staff must **recognise MLCs** and **document carefully**.
+- **Common categories of MLC (India)**:
+  - **Road traffic accidents** and other vehicle-related injuries.
+  - **Assault**, **injuries by weapons**, firearm and blast injuries.
+  - **Burns** (especially suspicious burns in women – possible **dowry-related** violence).
+  - **Poisoning** (suspected suicidal, homicidal or accidental), **snakebite** (in some states), drug overdose.
+  - **Attempted suicide** or self-harm (note – under the **Mental Healthcare Act 2017**, a person attempting suicide is presumed to be under severe stress and should receive care rather than punishment; police information is still usually required).
+  - **Sexual assault** and **child abuse**.
+  - **Falls from height** or **industrial/workplace injuries** where negligence may be involved.
+  - **Electrocution**, drowning, hanging, **unknown cause of unconsciousness**.
+  - **Brought dead** cases, **sudden unexpected deaths**, deaths under suspicious circumstances.
+  - Injuries in **police custody**, **dog bites** (in some settings), **criminal abortion**.
+- **EMS responsibilities in MLCs**:
+  - **Treatment first** – never delay care for police formalities (Supreme Court **Parmanand Katara**, 1989; **Good Samaritan** directions – Unit 6).
+  - **Inform the control room**, which may inform police; the **receiving hospital registers the MLC**.
+  - **Document carefully and objectively** – **exact location and time**, **scene description**, **position of the patient** when found, **mechanism** as described, **injuries** (type, size, site – without guessing the weapon), **statements made by the patient** (in quotation marks – e.g. "**My husband poured kerosene on me**" – such statements may be important as evidence; a formal **dying declaration** is recorded by a magistrate or doctor according to the law, but your accurate record helps).
+  - **Preserve evidence** – clothing in **paper bags** (not plastic), do not wash off evidence unnecessarily (unless clinically needed), note **suicide notes**, poison containers (bring the **container/label** to the hospital for poisoning cases), weapons left untouched for police.
+  - **Chain of custody** – hand evidence to police or hospital staff with documentation (who, what, when).
+  - **Confidentiality** – share information **only with authorised persons** (treating clinicians, police for legal purposes).
+- **Police intimation** – the formal written or oral information sent to the police by the hospital about an MLC; EMS staff may be required to give **statements** or **appear in court** – your PCR is your memory, so it must be complete.
+- **Death at the scene** – **recognition of death** under protocol (e.g. obvious signs incompatible with life: **decapitation, decomposition, rigor mortis, hypostasis**, massive injuries; or after unsuccessful resuscitation under medical direction), **inform police** in unnatural or unexplained deaths, **do not move the body unnecessarily** (crime scene), respect the dead and the family.
+
+## 5. Record keeping and confidentiality
+- **Confidentiality** – a **legal and ethical duty**; patient information obtained in professional practice must be **kept private** and shared only:
+  - With **health professionals involved in the patient's care** (need-to-know basis).
+  - With the **patient's consent**.
+  - When **required by law** (e.g. court orders, police investigation of MLCs, notifiable diseases, **POCSO** reporting).
+  - In the **public interest** to prevent serious harm (e.g. risk of serious violence) – with careful judgement and documentation.
+- **Laws and codes in India**:
+  - **Digital Personal Data Protection Act, 2023** – governs processing of digital personal data, requires lawful purpose, consent or legitimate use, security safeguards and breach notification.
+  - **Information Technology Act, 2000** and rules on reasonable security practices for sensitive personal data (health data).
+  - Professional codes – e.g. the **NMC/MCI ethics regulations** for doctors and equivalent codes for nurses and allied professionals (**NCAHP**).
+  - **HIV/AIDS (Prevention and Control) Act, 2017** – confidentiality of HIV status.
+  - **Mental Healthcare Act, 2017** – confidentiality of mental health information.
+- **Practical confidentiality in EMS**:
+  - Do not discuss patients in public places, on open radio channels, or on **social media** (including WhatsApp groups); **no photographs or videos** of patients (except authorised clinical images per policy).
+  - Keep paper PCRs **secure** (not left on the dashboard); **lock** devices.
+  - Share with relatives only with the patient's consent (or in their best interests if they lack capacity).
+  - **Media enquiries** – refer to the service's **public relations/authorised spokesperson**.
+- **Record retention** – ambulance services keep records for the period required by law and policy (often **several years**; longer for **minors** and **medico-legal cases** – follow your state and organisational retention schedule). Records must be **retrievable** for audits and courts, and **disposed of securely** (shredding, secure deletion) after the retention period.
+- **Access requests** – patients have the right to **access their records** (through the service's procedure); requests from police and courts follow legal procedures.
+- **Other records** – vehicle logbooks, **equipment checklists**, **controlled drug registers**, cleaning logs, **incident reports** (near misses, adverse events, violence against staff, vehicle crashes) – all must be kept accurately.
+- **Incident reporting** – report **adverse events and near misses** (e.g. medication errors, equipment failure, patient falls from stretchers, delays) through the service's reporting system – a **no-blame, learning culture** improves safety.
+
+## Summary
+- The patient care report is the clinical and legal record of every response, supporting continuity of care, legal protection, audit, administration, research and education; it includes run data and times, patient data, complaint and history (OPQRST, SAMPLE), assessment and vital signs, impression, timed treatments and responses, transport, handover, consent or refusal, special situations and signatures.
+- Good documentation is complete, accurate, objective, timely, legible and uses approved abbreviations and pertinent negatives; errors are corrected by a single line with initials and time (or ePCR addenda), late entries are marked, and falsification is misconduct.
+- Electronic PCRs improve legibility, completeness, automatic times, decision support, real-time sharing and data analysis (with ABDM links), but bring risks of device failure, distraction, template errors and data security, so backup forms, personal log-ins, locked devices and prompt upload are needed.
+- Capable adults may refuse care; crews assess capacity (understand, retain, weigh, communicate; check glucose, SpO₂ and GCS), explore reasons, explain risks and alternatives, try to persuade with medical direction, respect capable refusals with safety-netting and thorough documentation and signatures, and act in the best interests of patients without capacity, with special care for minors.
+- Medico-legal cases (road crashes, assault, burns, poisoning, self-harm, sexual assault, unexplained unconsciousness, suspicious deaths) are registered by the hospital, which informs police; EMS gives treatment first, documents objectively including patients' exact statements, preserves evidence with chain of custody and follows death-at-scene protocols.
+- Confidentiality is a legal and ethical duty, with disclosure only for care, consent, law or serious public interest under the DPDP Act 2023, IT Act, professional codes and specific laws; records are secured, retained and disposed of according to policy, access requests follow procedures, and incident reporting supports a learning culture.
+
+## Check your understanding
+1. List six purposes of the patient care report.
+2. What run data and times should be recorded?
+3. What does OPQRST stand for?
+4. Give five principles of good documentation.
+5. How should you correct an error on a paper PCR?
+6. Give four advantages and four risks of ePCR.
+7. What are the four elements of decision-making capacity?
+8. Which clinical factors can affect a patient's capacity to refuse?
+9. List the steps for managing a patient who refuses transport.
+10. What should be documented in a refusal?
+11. List eight types of medico-legal cases in India.
+12. How should EMS staff preserve evidence?
+13. Why should patient statements be recorded in quotation marks?
+14. When may confidential information be disclosed?
+15. Why is incident reporting important?
+
+## Answers
+1. Any six: continuity of care, legal record, quality improvement and audit, administration and billing, research and planning, education.
+2. Case number, date, ambulance and crew, call received, dispatched, en route, at scene, patient contact, left scene, at hospital, handover and back in service times, location and call priority.
+3. Onset, Provocation, Quality, Region/Radiation, Severity, Time.
+4. Any five: complete, accurate and objective, timely, legible in ink, approved abbreviations only, pertinent negatives recorded, patient's words in quotation marks, no judgemental language, never falsified.
+5. Draw a single line through the error so it remains readable, write the correction, and initial, date and time it – never use correction fluid or destroy pages.
+6. Advantages – legible, complete, automatic time stamps, device integration, decision support, real-time sharing, data analysis; risks – device or network failure, distraction from the patient, copy-paste and default errors, data security breaches.
+7. Understanding the information, retaining it, weighing it to make a decision and communicating the decision.
+8. Head injury, hypoxia, hypoglycaemia, intoxication, shock, confusion, severe pain, mental illness and being a minor.
+9. Assess capacity, explore reasons, explain risks, benefits and alternatives, try to persuade with family and medical direction, then respect a capable refusal with any accepted treatment, safety-netting and a responsible adult, and document fully; act in best interests if capacity is lacking.
+10. Capacity assessment and vital signs, information given about risks and alternatives, interpreter use, the patient's reasons and words, advice and safety-netting, medical direction consulted, and signatures of the patient and a witness (or refusal to sign witnessed).
+11. Any eight: road traffic accidents, assault and weapon injuries, burns, poisoning, attempted suicide or self-harm, sexual assault, child abuse, falls or industrial injuries with possible negligence, electrocution, drowning, hanging, unexplained unconsciousness, brought-dead and suspicious deaths, custody injuries.
+12. Disturb the scene minimally, cut around holes in clothing, place clothing in paper bags, keep poison containers and notes, leave weapons for police, avoid washing off evidence unnecessarily and hand over items with chain-of-custody documentation.
+13. Exact words may be important evidence (for example about who caused an injury) and quotation marks show they are the patient's own words, not the crew's interpretation.
+14. To health professionals involved in care, with the patient's consent, when required by law, or in the public interest to prevent serious harm.
+15. Reporting adverse events and near misses in a no-blame culture allows the service to learn, fix system problems and prevent future harm.
+
+=== Unit 6 – Ethics & Law: Study Notes
+## What you will learn in this unit
+- Consent and decision-making capacity
+- Good Samaritan protection – India's 2015/2016 guidelines and the 2019 law
+- Duty to act
+- Negligence – elements and legal position in India
+- Child and adult protection (safeguarding)
+- Professional conduct and the wellbeing of EMS staff
+
+> Why this matters to you: EMS staff make fast decisions in difficult places – at roadsides, in homes, in crowds – often with frightened patients and anxious families. Knowing the law and ethical principles protects patients' rights, protects you, and helps you act with confidence when it matters.
+
+## 1. Ethical principles
+- **Four core principles of health care ethics** (Beauchamp and Childress):
+  - **Autonomy** – respecting the patient's right to make decisions about their own care.
+  - **Beneficence** – acting in the patient's best interests (doing good).
+  - **Non-maleficence** – "**first, do no harm**".
+  - **Justice** – fairness; providing care **without discrimination** (caste, religion, gender, economic status, nationality, disability) and fair use of resources.
+- **Other values** – **dignity**, **honesty**, **confidentiality**, **accountability**, **compassion**.
+
+## 2. Consent and capacity
+- **Consent** – the patient's **voluntary agreement** to assessment, treatment or transport, after receiving **adequate information**. For consent to be valid it must be:
+  - Given by a person with **capacity**.
+  - **Informed** – the person understands the nature, purpose, benefits, **risks** and **alternatives** (including no treatment).
+  - **Voluntary** – without pressure or coercion.
+  - **Specific** to the intervention and **continuing** – it can be **withdrawn at any time**.
+- **Types of consent**:
+  - **Expressed (explicit) consent** – verbal or written agreement ("Yes, you can check my blood pressure").
+  - **Implied consent** – shown by actions (e.g. holding out an arm for BP); and, in emergencies, the **legal assumption** that an **unconscious or incapacitated** person **would consent** to life-saving treatment (**doctrine of necessity**).
+  - **Informed written consent** – required for higher-risk procedures (mainly in hospitals).
+- **Decision-making capacity** – a person has capacity if they can:
+  1. **Understand** the information relevant to the decision.
+  2. **Retain** it long enough to make the decision.
+  3. **Use or weigh** it as part of the decision-making process.
+  4. **Communicate** their decision (by any means).
+  - This "**functional test**" is from the UK **Mental Capacity Act 2005**; India's **Mental Healthcare Act, 2017 (Section 4)** similarly says a person has capacity to make mental health care decisions if they can **understand the information**, **appreciate reasonably foreseeable consequences** and **communicate** their decision.
+  - **Capacity is decision-specific and time-specific** – a person may lack capacity during hypoglycaemia but regain it after glucose.
+  - **Presume capacity** in adults unless there is reason to doubt it; an **unwise decision** does not by itself mean a lack of capacity.
+- **Minors (children)**:
+  - In India, a **minor** is a person **under 18 years**; consent for treatment is usually given by a **parent or legal guardian**.
+  - **In emergencies**, life-saving treatment for a child must **not be delayed** to obtain parental consent (implied consent/doctrine of necessity).
+  - Involve the child in decisions according to **age and maturity** (assent).
+  - **Emancipated or older adolescents** – rules vary by jurisdiction; in India, **consent in sexual assault examination** and **medical termination of pregnancy** have specific legal provisions – follow protocols.
+- **Patients who lack capacity** – treat in their **best interests**, using the least restrictive option; consider any valid **advance directive** (recognised by the Supreme Court in *Common Cause v. Union of India*, 2018, with simplified procedures in 2023 – EMS protocols on **advance directives and DNACPR** vary; seek medical direction), and consult relatives about the patient's known wishes.
+- **Restraint** – physical restraint only to **prevent serious harm** to the patient or others, using the **minimum force** for the shortest time, with police support where needed, and careful **monitoring of breathing** (risk of **positional asphyxia** – never restrain face down with pressure on the back); document fully.
+
+## 3. Good Samaritan law in India
+- **Background** – in India, bystanders often hesitated to help road accident victims because of **fear of police harassment, legal hassles, being held responsible, repeated court appearances and hospitals demanding payment**. Many victims died who could have been saved in the "golden hour".
+- **Key developments**:
+  - **SaveLIFE Foundation v. Union of India** – a public interest litigation in the Supreme Court.
+  - **Ministry of Road Transport and Highways (MoRTH) guidelines** for the protection of Good Samaritans – notified in **May 2015**, with a **Standard Operating Procedure** for their examination by police (January 2016).
+  - **Supreme Court judgment (30 March 2016)** – gave the guidelines and SOP the **force of law**, binding on all states and union territories.
+  - **Motor Vehicles (Amendment) Act, 2019** – inserted **Section 134A** – "**Protection of Good Samaritans**", giving statutory protection: a Good Samaritan **shall not be liable for any civil or criminal action** for any injury to or death of the victim of an accident involving a motor vehicle, where the injury or death resulted from the Good Samaritan's **negligence in acting or failing to act while rendering emergency medical or non-medical care or assistance** (acting **in good faith, voluntarily and without expectation of reward**). The **Good Samaritan rules (2020)** set out further details.
+- **Definition** – a **Good Samaritan** is a person who, **in good faith, without expectation of payment or reward and without any duty of care or special relationship**, **voluntarily** comes forward to administer immediate assistance or emergency care to a person injured in an accident.
+- **Main protections (from the guidelines, judgment and rules)**:
+  - A Good Samaritan **may leave** after taking the victim to hospital or informing police/ambulance, **without being questioned** (except an eyewitness who chooses to give a statement).
+  - **No obligation** to disclose **name or personal details** to police or hospital staff (disclosure is voluntary).
+  - **Not liable** for any civil or criminal action.
+  - **Hospitals must not detain** Good Samaritans or **demand payment/deposit** from them for the victim's treatment.
+  - If the Good Samaritan **volunteers to be a witness**, the police should examine them **only once**, at a **time and place of their convenience** (or by **video conferencing**), in plain clothes; **no harassment or intimidation**.
+  - **Disciplinary action** against public officials who coerce or intimidate Good Samaritans.
+  - **Hospitals** (public and private) must **not delay treatment** for want of payment or police formalities; failure of a doctor to respond in such emergencies can be treated as **professional misconduct**.
+  - **Recognition and rewards** – MoRTH's scheme gives **cash awards and certificates** to Good Samaritans who save lives in road accidents (amounts revised from time to time).
+- **Related schemes** – the **Cashless Treatment of Road Accident Victims Scheme, 2025** (MoRTH) provides **cashless treatment** for road accident victims at designated hospitals **up to a specified limit (₹1.5 lakh per victim) for up to 7 days** from the accident – check the current notification for details.
+- **Relevance to EMS staff** – EMS staff have a **duty to act** (Section 4) and are **not** "Good Samaritans" when on duty, but they should **encourage and support bystanders**, **thank them**, and **not insist** on their personal details.
+- **Other countries** – many countries have Good Samaritan laws (e.g. all US states, Canadian provinces, Australian states); some (e.g. France, Germany) impose a **legal duty on citizens to assist** people in danger where it is safe to do so.
+
+## 4. Duty to act
+- **Duty to act** – a **legal or contractual obligation to provide care**. EMS personnel **on duty** (and services contracted to respond) have a duty to respond to calls and to provide care **within their scope of practice**.
+- **Duty begins** when the call is **accepted/dispatched** (in many interpretations) or when you begin to provide care.
+- **Abandonment** – **terminating care without the patient's consent** or **without handing over** to someone with **equal or higher** level of training – e.g. leaving a patient at the hospital without handover, leaving a scene before another crew arrives to take over, or refusing to treat. Abandonment is a form of **negligence** and professional misconduct.
+- **Off-duty situations** – in India, a person off duty generally has a **moral** but not always a **legal** duty to help (Good Samaritan protections apply to bystanders); however, registered **doctors** are expected to give emergency aid, and professional codes encourage all health professionals to assist within their competence.
+- **Limits** – **scene safety comes first** – the duty to act does not require you to enter a dangerous scene without protection (Unit 3).
+- **Cannot refuse on discriminatory grounds** – patients cannot be refused care because of **caste, religion, gender, HIV status, inability to pay**, nationality or any other discriminatory reason. The **Clinical Establishments Act** standards and the **Supreme Court** have affirmed the right to **emergency medical care** as part of the **right to life (Article 21 of the Constitution)** (e.g. **Paschim Banga Khet Mazdoor Samity v. State of West Bengal, 1996**).
+
+## 5. Negligence
+- **Negligence** – the failure to exercise the **degree of care and skill** that a **reasonably competent person with the same training** would exercise in similar circumstances, resulting in harm.
+- **Four elements** that must be proved (civil negligence):
+  1. **Duty of care** – a duty existed (e.g. you were on duty and responded).
+  2. **Breach of duty** – the care given fell **below the expected standard** (e.g. not following protocol, failing to assess, wrong medicine).
+  3. **Causation** – the breach **caused** (or materially contributed to) the harm.
+  4. **Damage/harm** – actual physical, psychological or financial harm resulted.
+- **Standard of care** – judged against what a **reasonable practitioner of the same level** would do, considering **protocols, training, equipment and circumstances** (emergency conditions are taken into account). The **Bolam test** (UK, 1957) – a practitioner is not negligent if they acted in accordance with a practice accepted as proper by a responsible body of professionals – has been applied by Indian courts (e.g. in **Jacob Mathew v. State of Punjab, 2005**).
+- **Types of legal consequences in India**:
+  - **Civil liability** – compensation through civil courts or **consumer commissions** under the **Consumer Protection Act, 2019** (health services provided for payment are covered; free services in government hospitals may also be covered in certain conditions).
+  - **Criminal liability** – under the **Bharatiya Nyaya Sanhita (BNS), 2023** (which replaced the Indian Penal Code from July 2024), **Section 106** deals with **causing death by negligence** (with a separate, lower punishment provision for registered medical practitioners during medical procedures). The Supreme Court in **Jacob Mathew (2005)** held that **criminal liability requires gross negligence or recklessness**, not a mere error of judgement, and laid down safeguards before prosecuting medical professionals.
+  - **Disciplinary action** – by the employer and the **professional council** (e.g. state allied health councils under the NCAHP Act, nursing councils, medical councils).
+- **Common causes of negligence claims in EMS** – **delayed response**, failure to assess or **missed diagnosis** (e.g. hypoglycaemia, stroke, spinal injury), **medication errors**, **improper lifting and patient drops**, **vehicle crashes**, **failure to transport** or improper refusal procedures, **abandonment**, **breach of confidentiality**, **failure to obtain consent**, poor documentation.
+- **Prevention** – follow protocols and scope of practice, keep skills up to date, check equipment, communicate clearly, obtain consent, handle refusals correctly, document fully and accurately, drive safely, report incidents and learn from them.
+- **Other legal wrongs**:
+  - **Assault** (threatening to touch without consent) and **battery** (touching without consent) – treating a capable adult **against their will** can amount to battery.
+  - **False imprisonment** – restraining or transporting a person against their will **without legal authority**.
+  - **Defamation** – making false statements that damage a person's reputation (e.g. in records or conversations).
+
+## 6. Child and adult protection (safeguarding)
+- **Safeguarding** – protecting people's **health, wellbeing and human rights**, enabling them to live **free from harm, abuse and neglect**. EMS staff enter homes and see family situations that others do not – they are in a **unique position to recognise abuse**.
+- **Types of abuse** – **physical**, **sexual**, **emotional/psychological**, **neglect** (failure to provide food, care, supervision, medical care), **financial** (especially in older adults), **domestic violence**, **child marriage**, **child labour**, **trafficking**, **online abuse**, **discriminatory abuse**, **institutional abuse**.
+- **Warning signs (red flags) of child abuse**:
+  - **Injuries inconsistent with the explanation** or with the child's **developmental stage** (e.g. a fracture in a baby who cannot yet roll over).
+  - **Delay in seeking help**.
+  - **Changing or vague stories**.
+  - **Patterned injuries** (belt or hand marks, cigarette burns, **immersion burns** with clear "glove and stocking" lines), bruises on **soft areas** (cheeks, ears, neck, abdomen, buttocks) or in babies who are not mobile ("**those who don't cruise rarely bruise**").
+  - **Repeated injuries**, multiple injuries of different ages.
+  - Signs of **neglect** – malnutrition, poor hygiene, untreated medical problems, unsafe home.
+  - **Child's behaviour** – fearful, withdrawn, overly compliant, or sexualised behaviour inappropriate for age.
+  - Disclosures by the child.
+- **Warning signs of adult (elder) abuse** – unexplained injuries, **pressure ulcers**, malnutrition, dehydration, poor hygiene, **over- or under-medication**, fear of a carer, isolation, missing money or belongings, a carer who **refuses to let the patient speak** alone.
+- **Domestic violence** – injuries to the face, breasts, abdomen (especially in **pregnancy**), defensive injuries, repeated emergency calls, a partner who answers for the patient; **burns** in women (kerosene, "stove-burst" explanations).
+- **What to do**:
+  - **Treat the patient** and ensure **immediate safety** – remove the patient from danger (transport to hospital) where possible.
+  - **Listen** without leading questions; **do not interrogate** or confront the suspected abuser (this may increase danger).
+  - **Do not promise to keep secrets** – explain that you may need to share information to keep them safe.
+  - **Document objectively** – injuries, explanations given (exact words), behaviour, home conditions.
+  - **Report** according to law and policy – inform the **receiving hospital**, your **supervisor/safeguarding lead**, and the appropriate authorities.
+- **Laws in India**:
+  - **Protection of Children from Sexual Offences (POCSO) Act, 2012** – **mandatory reporting**: **any person** (including health workers) who has knowledge or apprehension that a sexual offence against a child has been committed **must report** it to the **Special Juvenile Police Unit or local police**; **failure to report is an offence** (Section 21). Medical examination and care must be child-friendly.
+  - **Juvenile Justice (Care and Protection of Children) Act, 2015** – children in need of care and protection; **Child Welfare Committees**; **CHILDLINE 1098** (now integrated with **112**).
+  - **Prohibition of Child Marriage Act, 2006**; **Child and Adolescent Labour (Prohibition and Regulation) Act, 1986**.
+  - **Protection of Women from Domestic Violence Act, 2005** – Protection Officers, shelter homes, protection orders; **One Stop Centres (Sakhi)** and **Women Helpline 181**.
+  - **Maintenance and Welfare of Parents and Senior Citizens Act, 2007** – protection of older people; **Elder Line 14567**.
+  - **Rights of Persons with Disabilities Act, 2016** – protection from abuse, violence and exploitation of persons with disabilities.
+  - **Sexual assault** – victims must receive **free first aid and medical treatment** at all hospitals (public and private) under the criminal law (BNSS 2023 provisions, previously Section 357C CrPC); refusal is punishable.
+
+## 7. Professional conduct and wellbeing of EMS staff
+- **Professional conduct**:
+  - **Competence** – work within scope; maintain skills (CPD, re-certification).
+  - **Respect and non-discrimination** – treat every patient with dignity.
+  - **Honesty and integrity** – accurate records; **no acceptance of bribes or payments** from patients or hospitals (e.g. "commissions" for taking patients to particular private hospitals are unethical and often illegal).
+  - **Professional appearance** – clean uniform, ID card, personal hygiene.
+  - **Punctuality and reliability**.
+  - **Teamwork and respect** for colleagues and other services.
+  - **No alcohol or drugs** on duty; **no smoking** in or near the ambulance.
+  - **Appropriate use of social media** – no patient information, photos, or comments that bring the service into disrepute.
+  - **Speaking up** – report unsafe practice (whistle-blowing) through proper channels.
+  - **Boundaries** – no personal relationships with patients met through work.
+- **Occupational hazards in EMS**:
+  - **Musculoskeletal injuries** – lifting and moving patients is the **commonest cause of injury** to EMS staff → use **safe lifting techniques** (bend knees, keep the back straight, load close to the body, avoid twisting, **lift with a partner**, communicate "**ready, steady, lift**"), use **equipment** (stair chairs, scoops, powered stretchers), and ask for help (fire services) for heavy patients.
+  - **Vehicle crashes**.
+  - **Violence and aggression** from patients, relatives or crowds.
+  - **Infections** – needle-stick injuries, TB, hepatitis, COVID-19.
+  - **Environmental hazards** – heat, cold, noise, chemicals.
+  - **Shift work and fatigue** – long shifts, night work, irregular meals, sleep deprivation.
+- **Psychological wellbeing**:
+  - EMS staff are repeatedly exposed to **trauma, death, suffering, and difficult decisions** – risks include **acute stress**, **post-traumatic stress disorder (PTSD)**, **depression**, **anxiety**, **burnout**, **compassion fatigue**, **substance misuse** and **suicide** (higher rates are reported among emergency workers in several countries).
+  - **Warning signs** – sleep problems, flashbacks, irritability, withdrawal, increased alcohol use, loss of interest, cynicism, frequent sick leave.
+  - **Protective measures** – **peer support** and **team debriefing** (informal "hot debrief" after difficult calls – focused on support and learning, **not forced** psychological debriefing), **supervisor support**, access to **counselling and employee assistance programmes**, **Tele-MANAS (14416)**, rest and rotation, physical exercise, healthy diet, adequate sleep, time with family and friends, hobbies, **mindfulness and relaxation**.
+  - **Organisational responsibility** – reasonable working hours, breaks, safe equipment, protection from violence, recognition, fair management, and a culture where **seeking help is encouraged**, not stigmatised.
+- **Professional development** – career pathways (EMT → advanced EMT → paramedic → supervisor, trainer, control room, specialised roles such as critical care transfer, disaster response, air ambulance), higher education (B.Sc./M.Sc. in emergency medical technology), membership of professional associations.
+
+## Summary
+- EMS ethics rests on autonomy, beneficence, non-maleficence and justice, plus dignity, honesty, confidentiality, accountability and compassion.
+- Valid consent requires capacity, information, voluntariness and specificity and can be withdrawn; it may be expressed or implied (doctrine of necessity in emergencies); capacity is judged by understanding, retaining, weighing and communicating (UK MCA 2005; India MHCA 2017), is decision- and time-specific and presumed in adults; minors under 18 need parental consent except in emergencies; patients lacking capacity are treated in their best interests and restraint is a last resort with monitoring for positional asphyxia.
+- India's Good Samaritan protections – MoRTH guidelines (2015), Supreme Court judgment (2016), Section 134A of the Motor Vehicles Act (2019) and rules (2020) – protect bystanders from liability, questioning, detention and payment demands, with rewards for helpers and the 2025 cashless treatment scheme for road accident victims.
+- On-duty EMS staff have a duty to act within their scope and must not abandon patients or discriminate; scene safety comes first, and emergency care is part of the right to life under Article 21.
+- Negligence requires duty, breach, causation and damage, judged against a reasonable practitioner (Bolam test); consequences may be civil (Consumer Protection Act 2019), criminal (BNS 2023 Section 106 – gross negligence required per Jacob Mathew 2005) or disciplinary; assault, battery, false imprisonment and defamation are other legal wrongs, prevented by protocols, consent, documentation and safe practice.
+- Safeguarding means recognising red flags of child, adult and domestic abuse, ensuring safety, listening, documenting objectively and reporting under POCSO (mandatory reporting), the JJ Act, the Domestic Violence Act, the Senior Citizens Act and disability law; professional conduct and staff wellbeing require competence, integrity, safe lifting, protection from violence and infection, fatigue management, peer support, counselling and a supportive organisational culture.
+
+## Check your understanding
+1. Name the four core ethical principles.
+2. What makes consent valid?
+3. Distinguish expressed and implied consent.
+4. What is the functional test of capacity?
+5. How should EMS staff treat a child in an emergency when parents cannot be contacted?
+6. What precautions apply to physical restraint?
+7. Who is a Good Samaritan under Indian law?
+8. List six protections given to Good Samaritans in India.
+9. What is Section 134A of the Motor Vehicles Act?
+10. What is abandonment?
+11. List the four elements of negligence.
+12. What did the Supreme Court hold in Jacob Mathew v. State of Punjab (2005)?
+13. Give eight red flags of child abuse.
+14. What does the POCSO Act require of health workers?
+15. List six occupational hazards for EMS staff and six ways to protect psychological wellbeing.
+
+## Answers
+1. Autonomy, beneficence, non-maleficence and justice.
+2. It is given by a person with capacity, is informed about the nature, purpose, risks, benefits and alternatives, is voluntary, specific and can be withdrawn at any time.
+3. Expressed consent is a verbal or written agreement; implied consent is shown by actions or assumed by law for unconscious or incapacitated patients needing emergency care.
+4. A person has capacity if they can understand the relevant information, retain it, use or weigh it to decide and communicate their decision.
+5. Give life-saving treatment without delay under implied consent, involving the child according to maturity and contacting parents as soon as possible.
+6. Use only to prevent serious harm, with minimum force for the shortest time, police support where needed, never face down with pressure on the back, close monitoring of breathing and full documentation.
+7. A person who, in good faith, voluntarily and without expectation of reward or any duty of care, gives immediate assistance or emergency care to an accident victim.
+8. Any six: may leave without questioning, need not disclose identity, not liable for civil or criminal action, not detained by hospitals, not asked for payment, examined only once at a convenient time and place if they volunteer as a witness, protection from harassment, disciplinary action against officials who coerce them, rewards.
+9. A provision inserted in 2019 giving statutory protection to Good Samaritans from civil or criminal liability for injury or death of a motor accident victim resulting from their good-faith assistance.
+10. Ending care without the patient's consent or without handing over to someone of equal or higher training.
+11. Duty of care, breach of duty, causation and damage.
+12. Criminal liability of medical professionals requires gross negligence or recklessness, not a simple error of judgement, and safeguards are needed before prosecution; the Bolam test applies to the standard of care.
+13. Any eight: injuries inconsistent with explanation or development, delay in seeking help, changing stories, patterned injuries, immersion burns, bruises on soft areas or in non-mobile babies, repeated injuries of different ages, signs of neglect, fearful or sexualised behaviour, disclosure.
+14. Any person, including health workers, who knows or suspects that a child has been sexually abused must report it to the police or Special Juvenile Police Unit; failure to report is an offence.
+15. Hazards – musculoskeletal injuries from lifting, vehicle crashes, violence, infections and needle-stick injuries, environmental hazards, shift work and fatigue; wellbeing – peer support and informal debriefs, supervisor support, counselling and Tele-MANAS, rest and rotation, exercise and sleep, time with family and relaxation techniques.
+
+=== Practical Guide – Emergency Medical Services & Ambulance Operations
+## About this practical guide
+This guide turns the six units into **skills you can practise** in the skills lab, at an ambulance station and during supervised ambulance placements. Work through each activity with your trainer. Items marked ★ are **critical** – you must perform them correctly every time.
+
+> Safety first: practise in a safe environment; use training oxygen cylinders under supervision; never practise radio drills on live operational channels without permission; follow your service's own checklists and protocols, which take priority over the examples here.
+
+## Activity 1 – Full ambulance check with checklist
+- **Aim**: to complete a systematic start-of-shift check of a BLS ambulance in **about 20–30 minutes**.
+- **Steps**:
+  1. Collect the **checklist**, pen and keys; greet the off-going crew and receive **handover** of any issues.
+  2. ★ **Vehicle walk-around (with the pilot)** – fuel, fluids, tyres, lights, emergency lights, siren, wipers, mirrors, brakes, seat belts, doors, documents, communication and GPS.
+  3. ★ **Patient compartment** – clean, stretcher locked and working, belts, mattress intact, lighting, ventilation, oxygen outlets.
+  4. ★ **Oxygen** – fixed and portable cylinder pressures above minimum, regulators and flowmeters working, no leaks, masks and cannulae (adult and paediatric).
+  5. ★ **Suction** – switch on, check vacuum, tubing, canister, catheters.
+  6. ★ **AED/defibrillator** – self-test passed, battery charged, spare battery, adult and paediatric pads in date.
+  7. **Airway bag** – OPAs and NPAs (all sizes), BVMs (adult, child, infant) with masks and reservoirs – function-tested.
+  8. **Trauma and immobilisation** – collars, scoop/board, head blocks, straps, KED, splints, pelvic binder, dressings, tourniquets, haemostatic gauze.
+  9. **Diagnostics** – BP apparatus, stethoscope, pulse oximeter, glucometer (and strips in date), thermometer, torch.
+  10. **Medicines** – correct stock, expiry dates, storage temperature; controlled drug count (if applicable).
+  11. **Obstetric kit**, burns kit, PPE, hand rub, waste bins, sharps container, spill kit.
+  12. **Documentation** – PCR forms/tablet charged, triage tags.
+  13. ★ **Record and sign** the checklist; **report and replace** missing or faulty items before going on duty; inform control of availability.
+- **Performance standard**: all critical items checked and functional; discrepancies identified and acted upon.
+
+## Activity 2 – Oxygen cylinder change
+- **Aim**: to change a portable oxygen cylinder safely and calculate its duration.
+- **Steps** (★ all steps):
+  1. Check the new cylinder – **medical oxygen label**, full, sealed, in test date.
+  2. Close the empty cylinder valve; bleed the regulator; close the flowmeter.
+  3. Remove the regulator; inspect the **washer/O-ring**.
+  4. Remove the seal of the new cylinder; **crack** the valve pointing away from people; close it.
+  5. Fit the regulator (pin-index aligned) and tighten by hand.
+  6. Open the valve **slowly**; read the pressure; check for leaks.
+  7. Label the empty cylinder "**EMPTY**", secure both cylinders, record the change.
+- **Calculation practice**:
+  - A cylinder with 2-litre water capacity at 140 bar: volume = **280 L**; at **6 L/min** ≈ **46 minutes** (less reserve).
+  - An E cylinder at 1,800 psi at 15 L/min: (1,800 − 200) × 0.28 ÷ 15 ≈ **30 minutes**.
+- **Safety check**: no oil or grease on hands or equipment; no flames nearby; cylinders secured.
+
+## Activity 3 – Scene-safety drill
+- **Aim**: to perform a scene size-up and identify hazards before approaching patients.
+- **Set-up**: trainers create scenarios (e.g. a road crash with a leaking fuel tank and a downed cable; a domestic call with an aggressive relative; a well with a collapsed worker; a factory with a chemical smell). Use props and role players.
+- **Steps**:
+  1. Use dispatch information to anticipate hazards and equipment; put on PPE and hi-vis jacket.
+  2. ★ **Stop and observe** from a distance on arrival – look, listen, smell.
+  3. ★ **Identify hazards** and decide: **safe**, **make safe**, or **do not enter** (stage and request specialist help).
+  4. ★ Position the ambulance safely; set up warning devices.
+  5. Count patients; ★ **request additional resources** early (police, fire, electricity board, hazmat, more ambulances).
+  6. Consider mechanism of injury/nature of illness and spinal motion restriction.
+  7. ★ Report to control (METHANE if multiple casualties).
+- **Debrief**: hazards missed, timing of requests, communication quality.
+
+## Activity 4 – Radio communication drill
+- **Aim**: to use correct radio procedure and pro-words.
+- **Steps**:
+  1. Check the radio (battery, channel, volume).
+  2. Listen before transmitting; press PTT, wait 1 second, speak clearly.
+  3. ★ Use call signs: "Control, this is Ambulance 108-12, over."
+  4. Send status updates: mobile, on scene, leaving scene with destination, at hospital, clear.
+  5. Spell a patient's location or a vehicle number using the **NATO phonetic alphabet** (e.g. "KA 05" – Kilo Alfa Zero Five).
+  6. ★ Use **closed-loop** repeat-back for instructions from control.
+  7. Send a **METHANE** report for a simulated major incident.
+  8. ★ No patient names on open channels.
+- **Assessment**: clarity, brevity, correct pro-words, accuracy of repeated information.
+
+## Activity 5 – ATMIST handover practice
+- **Aim**: to give a structured handover in **under 60 seconds**.
+- **Steps**:
+  1. Read a case scenario card (e.g. pedestrian struck by a car; fall from a roof; a stroke patient; a breathless COPD patient).
+  2. Prepare the handover using **ATMIST** (trauma) or **SBAR/ASHICE** (medical).
+  3. ★ Deliver it **face to face** to the "receiving clinician" (trainer), with "**hands off, eyes on**".
+  4. ★ Include all critical information – vital signs with trend, treatments with times and doses, allergies.
+  5. Answer questions; hand over the written PCR, belongings and medicines.
+  6. ★ Record the handover time and the name of the receiving clinician.
+- **Example (trauma)**: "This is a **35-year-old woman**, **injured at 14:20**, **pedestrian struck by a car at about 40 km/h**, thrown onto the bonnet. **Injuries** – laceration to the forehead, tenderness in the right chest, deformed right lower leg. **Signs** – RR 24, SpO₂ 94 % on air, 98 % on oxygen, pulse 110, BP 118/76, GCS 15, glucose 6.1. **Treatment** – oxygen 15 L via NRB, collar and scoop, vacuum splint to the right leg, paracetamol 1 g IV at 14:45; pain down from 8 to 5."
+
+## Activity 6 – Writing a patient care report
+- **Aim**: to complete an accurate, objective PCR.
+- **Steps**:
+  1. Watch a recorded or live simulated call (or use a written case).
+  2. Complete all **run data** and **times**.
+  3. Record the **chief complaint** (patient's words), **history (OPQRST, SAMPLE)**, **assessment (ABCDE)** and at least **two sets of vital signs**.
+  4. Record **all treatments** with **time, dose, route and response**.
+  5. ★ Use **objective language** and **pertinent negatives**; quote the patient's statements.
+  6. Complete **handover** details and signatures.
+  7. Practise **correcting an error** properly and completing a **refusal form** for a second scenario.
+- **Peer review**: exchange reports and check completeness, accuracy, legibility and objectivity using a checklist.
+
+## Activity 7 – Decontamination of the ambulance
+- **Aim**: to clean and disinfect the patient compartment after a call.
+- **Steps**:
+  1. ★ Put on PPE; ventilate the vehicle.
+  2. Remove linen and waste; ★ dispose of sharps safely; segregate waste by colour.
+  3. ★ **Clean** surfaces and equipment with detergent, then **disinfect** with the approved product at the correct concentration and **contact time**.
+  4. Work **clean to dirty, top to bottom**; include stretcher, rails, belts, handles, monitors, cuffs, oximeter, suction, seats, floor.
+  5. Manage a simulated **blood spill** using the spill kit.
+  6. Send reusable items for reprocessing; discard single-use items.
+  7. ★ Remove PPE correctly; **hand hygiene**.
+  8. Restock and record cleaning in the log.
+- **Check**: use fluorescent marker gel (if available) on high-touch surfaces before cleaning, then check with UV light afterwards to see if it was removed.
+
+## Self-check – can you do these?
+- ☐ Describe the components of an EMS system and the chain of survival.
+- ☐ Explain the 108, 102 and 112 services and the EMS models.
+- ☐ Describe provider levels and the role of medical direction, protocols and standing orders.
+- ☐ Name the AIS-125 ambulance types and their equipment.
+- ☐ ★ Complete a full ambulance check.
+- ☐ ★ Change an oxygen cylinder safely and calculate its duration.
+- ☐ ★ Clean and decontaminate an ambulance after a call.
+- ☐ ★ Perform a scene size-up and identify hazards.
+- ☐ Explain how to work with police and fire services and manage crowds.
+- ☐ ★ Use correct radio procedure and the phonetic alphabet.
+- ☐ ★ Give an ATMIST or SBAR handover in under 60 seconds.
+- ☐ ★ Complete a patient care report accurately.
+- ☐ Manage and document a refusal of care.
+- ☐ Recognise medico-legal cases and preserve evidence.
+- ☐ Explain consent, capacity, Good Samaritan protections, duty to act and negligence.
+- ☐ Recognise and report safeguarding concerns.
+- ☐ Describe ways to protect your own physical and mental wellbeing.
+
+## References and further reading
+- American Academy of Orthopaedic Surgeons (AAOS). *Emergency Care and Transportation of the Sick and Injured*, 12th edition. Burlington: Jones & Bartlett Learning.
+- National Association of Emergency Medical Technicians (NAEMT). *PHTLS: Prehospital Trauma Life Support*, 10th edition. Burlington: Jones & Bartlett Learning.
+- National Highway Traffic Safety Administration (NHTSA). *National EMS Scope of Practice Model 2019* and *National EMS Education Standards*. Washington DC.
+- Joint Royal Colleges Ambulance Liaison Committee (JRCALC). *JRCALC Clinical Guidelines*. Class Professional Publishing (current edition).
+- World Health Organization. *Emergency Care System Framework* and *Basic Emergency Care: Approach to the Acutely Ill and Injured*. Geneva: WHO/ICRC; 2018.
+- World Health Assembly. *Resolution WHA72.16: Emergency care systems for universal health coverage*. Geneva: WHO; 2019.
+- Ministry of Road Transport and Highways. *AIS-125 (Part 1): Constructional and Functional Requirements for Road Ambulances (National Ambulance Code)*. 2013.
+- Ministry of Road Transport and Highways. *Guidelines for the Protection of Good Samaritans* (2015) and *Motor Vehicles (Amendment) Act, 2019 – Section 134A*.
+- Supreme Court of India. *SaveLIFE Foundation v. Union of India* (2016); *Pt. Parmanand Katara v. Union of India* (1989); *Jacob Mathew v. State of Punjab* (2005).
+- Ministry of Health and Family Welfare. *National Health Mission – National Ambulance Services operational guidelines*.
+- Government of India. *Bio-Medical Waste Management Rules, 2016* (as amended); *Protection of Children from Sexual Offences Act, 2012*; *Digital Personal Data Protection Act, 2023*.
+- British Thoracic Society. *BTS Guideline for Oxygen Use in Healthcare and Emergency Settings*. 2017.
+
+**Alignment**: This subject is aligned with the **NREMT/NAEMT** EMT curriculum and the **NHTSA National EMS Education Standards** (USA), **JRCALC** clinical guidance (UK), **WHO** Emergency Care System Framework and Basic Emergency Care, and India's **National Ambulance Code (AIS-125)**, **NHM** ambulance service guidelines, **Good Samaritan** law and related legislation.

@@ -1,0 +1,1195 @@
+SUBJECT: Quality Management & Accreditation
+
+=== Unit 1 – Quality Concepts: Study Notes
+## What you will learn in this unit
+- Definitions and dimensions of quality in health care
+- The Donabedian model – structure, process and outcome
+- Contributions of the quality pioneers – Shewhart, Deming, Juran, Crosby and Ishikawa
+- Total quality management (TQM)
+- The PDCA (PDSA) cycle and the Model for Improvement
+- Lean and Six Sigma – awareness
+
+> Why this matters to you: every patient deserves care that is safe, effective and respectful. Quality does not happen by chance – it is the result of good systems, measurement and continuous improvement by everyone, from the cleaner to the chief executive. Understanding quality concepts helps you see how your daily work fits into the bigger picture and how you can make things better.
+
+## 1. What is quality in health care?
+- **Quality (general)** – "the totality of features and characteristics of a product or service that bear on its ability to satisfy stated or implied needs" (older ISO definition); ISO 9000:2015 defines quality as the "**degree to which a set of inherent characteristics of an object fulfils requirements**".
+- **Quality of health care** – definitions:
+  - **US Institute of Medicine (IOM, 1990)** – "the **degree to which health services for individuals and populations increase the likelihood of desired health outcomes** and are **consistent with current professional knowledge**".
+  - **WHO** – "the **degree to which health services for individuals and populations increase the likelihood of desired health outcomes**"; quality health services should be **effective, safe and people-centred**, and to realise the benefits they must also be **timely, equitable, integrated and efficient**.
+- **IOM six aims for improvement ("Crossing the Quality Chasm", 2001) – STEEEP**:
+
+| Aim | Meaning | Example |
+|---|---|---|
+| **Safe** | Avoiding harm to patients from the care intended to help them | Correct patient identification before giving blood |
+| **Timely** | Reducing waits and harmful delays for those who receive and give care | Door-to-needle time for stroke thrombolysis under 60 minutes |
+| **Effective** | Providing services based on scientific knowledge to all who could benefit, and not to those unlikely to benefit (avoiding underuse and overuse) | Giving aspirin to heart attack patients; not giving antibiotics for viral colds |
+| **Efficient** | Avoiding waste of equipment, supplies, ideas and energy | Avoiding duplicate laboratory tests |
+| **Equitable** | Care that does not vary in quality because of gender, ethnicity, caste, geography or income | Same standard of delivery care in rural and urban facilities |
+| **Patient-centred** | Respecting and responding to individual preferences, needs and values | Involving patients in decisions; respecting privacy |
+
+- **Maxwell's six dimensions of quality (1984, UK)** – **access**, **relevance** to need, **effectiveness**, **equity**, **social acceptability** and **efficiency/economy**.
+- **Perspectives on quality**:
+  - **Patients** – courtesy, communication, waiting time, cleanliness, cost, outcome, being treated with respect.
+  - **Clinicians** – technical excellence, evidence-based care, good outcomes.
+  - **Managers and payers** – efficiency, cost, compliance, reputation.
+  - Good quality systems try to **meet all perspectives**.
+- **Related terms**:
+  - **Quality assurance (QA)** – activities to ensure that care **meets defined standards** (inspection, audits, compliance) – focus on **conformance**.
+  - **Quality control (QC)** – operational techniques to check that a product or process meets requirements (e.g. **laboratory internal quality control**).
+  - **Quality improvement (QI)** – **continuous, systematic efforts** to make measurable improvements in care processes and outcomes – focus on **improving systems**.
+  - **Quality management** – the **overall approach** including quality planning, assurance, control and improvement (ISO 9000).
+  - **Clinical governance** – (UK, 1998) "a framework through which organisations are **accountable for continuously improving the quality** of their services and **safeguarding high standards** of care" – pillars include clinical audit, clinical effectiveness, risk management, education and training, patient involvement, information use, and staff management.
+  - **Patient safety** – the absence of preventable harm (Unit 5).
+- **Why quality matters**:
+  - **Poor quality kills and harms** – WHO and World Bank estimate that **poor-quality care** causes **millions of deaths** each year in low- and middle-income countries, **more than lack of access** to care for many conditions (*Lancet Global Health Commission on High Quality Health Systems, 2018* estimated about **5 million deaths** a year from poor-quality care).
+  - **Waste** – a large share of health spending is wasted on unnecessary, duplicated or harmful care.
+  - **Trust** – patients avoid facilities they perceive as poor quality.
+  - **Universal health coverage (UHC)** – coverage without quality is an "empty vessel".
+  - **Legal and accreditation requirements**, insurance and scheme empanelment (e.g. **PM-JAY** incentives for accredited hospitals).
+
+## 2. The Donabedian model
+- Developed by **Avedis Donabedian** (1966; expanded in 1980s) – the most widely used framework for **assessing quality of care**. Quality is evaluated in three linked categories:
+
+| Element | Definition | Examples |
+|---|---|---|
+| **Structure** | The **setting and resources** in which care is delivered – physical, human and organisational | Buildings, beds, **equipment**, **staffing numbers and qualifications**, **policies and SOPs**, information systems, budget, accreditation status |
+| **Process** | **What is actually done** in giving and receiving care – the activities and interactions | **Assessment**, diagnosis, **treatment given according to guidelines**, **hand hygiene compliance**, timely antibiotics, **documentation**, communication, patient education |
+| **Outcome** | The **effects of care** on the health status of patients and populations | **Mortality**, complications, **infection rates**, readmissions, recovery, **quality of life**, **patient satisfaction**, cost |
+
+- **The logic** – **good structure increases the likelihood of good process**, and **good process increases the likelihood of good outcome**: Structure → Process → Outcome.
+- **Example – reducing surgical site infections (SSI)**:
+  - **Structure** – OT with proper ventilation, sterilisation facilities (CSSD), trained staff, SOPs for antibiotic prophylaxis.
+  - **Process** – **prophylactic antibiotic given within 60 minutes before incision**, correct skin preparation, hair removal by clippers (not razors), maintaining normothermia, surgical safety checklist completed.
+  - **Outcome** – **SSI rate** per 100 surgical procedures.
+- **Strengths** – simple, comprehensive, applicable at all levels, helps choose **indicators** (Unit 4).
+- **Limitations** – the links between structure, process and outcome are not always strong; outcomes are influenced by **patient factors** (age, severity) – need **risk adjustment**; outcomes may take a long time to measure. Process measures are often more **actionable** (directly under the team's control).
+- **Extensions** – some models add **inputs** and **context**, or **antecedent characteristics** (patient factors); the WHO and others include **"people-centred"** experience measures.
+
+## 3. The quality pioneers
+- **Walter Shewhart** (USA, 1920s–30s) – the "father of **statistical quality control**"; developed **control charts** to distinguish **common-cause** (random, inherent in the system) from **special-cause** (assignable) variation; originated the **Plan–Do–Check–Act** cycle (**Shewhart cycle**).
+- **W. Edwards Deming** (USA; famous for his work in **post-war Japan**):
+  - Emphasised that **most problems (about 85–94 %) are caused by systems, not individual workers** – management is responsible for improving the system.
+  - Popularised the **PDCA cycle** (later **PDSA – Plan–Do–Study–Act**, "Deming cycle").
+  - **System of Profound Knowledge** – appreciation of a system, knowledge of variation, theory of knowledge, psychology.
+  - **14 Points for Management** – e.g. create **constancy of purpose**, adopt the new philosophy, **cease dependence on mass inspection** (build quality in), **improve constantly and forever** the system, **institute training on the job**, **institute leadership**, **drive out fear**, **break down barriers between departments**, eliminate slogans and numerical quotas, remove barriers to **pride in workmanship**, **education and self-improvement for everyone**, everyone works on the transformation.
+  - Japan's national quality award is named the **Deming Prize** (from 1951).
+- **Joseph Juran** (USA):
+  - Defined quality as "**fitness for use**".
+  - **Juran Trilogy** – **quality planning**, **quality control**, **quality improvement**.
+  - Popularised the **Pareto principle** ("**vital few and trivial many**") in quality management (Unit 3).
+  - Stressed **top management involvement** and the **cost of poor quality**.
+- **Philip Crosby** (USA):
+  - "**Quality is free**" (1979) – the **cost of poor quality** (rework, waste, complaints, litigation) is much greater than the cost of doing it right the first time.
+  - **Zero defects** – "do it right the first time"; quality means **conformance to requirements**.
+  - **Cost of quality (COQ)** = **prevention costs** + **appraisal costs** (inspection, testing) + **failure costs** (internal failures – rework, repeated tests; external failures – complaints, litigation, readmissions).
+- **Kaoru Ishikawa** (Japan):
+  - **Cause-and-effect (fishbone / Ishikawa) diagram** (Unit 3).
+  - **Quality circles** – small groups of workers who meet regularly to identify and solve work problems.
+  - **Seven basic quality tools** – **check sheet, histogram, Pareto chart, cause-and-effect diagram, scatter diagram, control chart and flowchart (or stratification)**.
+  - **Company-wide quality control** – everyone is responsible for quality.
+- **Armand Feigenbaum** – introduced "**total quality control**" (1951).
+- **Avedis Donabedian** – structure–process–outcome (Section 2); "the **secret of quality is love**".
+- **Don Berwick** – founder of the **Institute for Healthcare Improvement (IHI)** (1991); promoted the **Model for Improvement** and the **Triple Aim** (better care for individuals, better health for populations, lower per-capita cost) – later expanded to the **Quadruple Aim** (adding **care team wellbeing**) and **Quintuple Aim** (adding **health equity**).
+
+## 4. Total quality management (TQM)
+- **Total quality management (TQM)** – an **organisation-wide management philosophy** in which **all members** participate in **continuously improving processes, products, services and culture** to meet or exceed **customer (patient) needs**.
+  - "**Total**" – everyone and every process is involved.
+  - "**Quality**" – meeting customer requirements.
+  - "**Management**" – led and supported by top management.
+- **Principles of TQM**:
+  1. **Customer (patient) focus** – internal customers (colleagues, other departments) and external customers (patients, families, payers).
+  2. **Leadership commitment** – top management sets the vision, provides resources and leads by example.
+  3. **Total employee involvement** – empowerment, teamwork, training, quality circles.
+  4. **Process-centred approach** – understanding and improving **processes** rather than blaming people.
+  5. **Integrated system** – all departments linked towards common goals.
+  6. **Strategic and systematic approach** – quality built into strategic planning.
+  7. **Continuous improvement (kaizen)** – small, ongoing improvements.
+  8. **Fact-based decision making** – using **data** and measurement.
+  9. **Communication** – open, at all levels.
+  10. **Prevention rather than inspection**.
+- **Implementation of TQM in a hospital (steps)**:
+  - Top management commitment and **quality policy**.
+  - **Quality council/committee** and **quality department** with a quality manager.
+  - **Training** of all staff in quality concepts and tools.
+  - Identifying **customers** and their needs (surveys, feedback).
+  - Mapping and **standardising key processes** (SOPs, clinical pathways).
+  - Selecting **indicators** and monitoring them.
+  - **Improvement projects** by multidisciplinary teams (PDSA).
+  - **Recognition** of achievements; sharing results.
+  - Linking with **accreditation** (NABH/NQAS/JCI) and **ISO** systems.
+- **Barriers** – lack of leadership commitment, resistance to change, **blame culture**, lack of time and resources, poor data systems, short-term focus, "**accreditation fatigue**" (preparing only for assessments rather than continuous improvement).
+- **Japanese quality concepts used in TQM and Lean**:
+  - **Kaizen** – "change for the better" – **continuous small improvements by everyone**.
+  - **Poka-yoke** – **error-proofing** – designing processes so that mistakes are impossible or immediately detected (e.g. **pin-index system** on gas cylinders, **non-interchangeable connectors** for enteral feeding (ENFit) and intravenous lines, oxygen flowmeters with different fittings).
+  - **Gemba** – "the real place" – managers go to where the work is done to observe and understand ("**Gemba walks**").
+  - **Jidoka** – stopping the process when a problem is detected.
+
+## 5. The PDCA cycle and the Model for Improvement
+- **PDCA (Plan–Do–Check–Act)** or **PDSA (Plan–Do–Study–Act)** – a **four-step iterative method** for **testing changes** and continuous improvement:
+
+| Step | What you do | Example – improving hand hygiene compliance in a ward |
+|---|---|---|
+| **Plan** | Define the problem and **objective**; analyse causes; **plan the change**; predict what will happen; plan data collection (who, what, when, where) | Baseline compliance 45 %; causes – hand rub not at bedside, lack of reminders; plan to place hand rub dispensers at every bed and display posters; predict compliance will rise to 70 % in 4 weeks |
+| **Do** | **Carry out the change on a small scale** (test); document problems and observations; collect data | Install dispensers in 10 beds of one ward; observe compliance for 2 weeks |
+| **Study/Check** | **Analyse the data**; compare results with predictions; summarise what was learned | Compliance rose to 68 %; staff said dispensers were sometimes empty |
+| **Act** | **Adopt** (standardise and spread), **adapt** (modify and test again) or **abandon** the change; plan the next cycle | Adopt dispensers; add a daily refilling check to housekeeping duties; spread to the whole ward; next cycle – add feedback of compliance data |
+
+- **Key features** – **small-scale, rapid tests** reduce risk and cost; **multiple cycles** build knowledge ("**ramps**" of PDSA cycles); learning from failure is valuable; data guide decisions.
+- **IHI Model for Improvement** (Langley et al., Associates in Process Improvement) – **three fundamental questions** plus PDSA:
+  1. **What are we trying to accomplish?** – an **aim statement** that is **SMART** (Specific, Measurable, Achievable, Relevant, Time-bound) – e.g. "**Reduce the average door-to-ECG time for chest pain patients in our emergency department from 22 minutes to 10 minutes or less by 31 March.**"
+  2. **How will we know that a change is an improvement?** – **measures**:
+     - **Outcome measures** – the result (e.g. door-to-ECG time).
+     - **Process measures** – whether the steps are carried out (e.g. % of chest pain patients flagged at triage).
+     - **Balancing measures** – unintended effects elsewhere (e.g. delays for other patients waiting for ECG).
+  3. **What change can we make that will result in improvement?** – **change ideas** from evidence, best practice, staff and patients, and **change concepts** (e.g. eliminate waste, improve flow, error-proofing, standardise).
+  - Then test changes with **PDSA cycles**.
+- **Run charts** – plotting data over time to see whether changes lead to improvement (Unit 4).
+- **Other improvement methods** – **FOCUS-PDCA** (Find a process to improve, Organise a team, Clarify current knowledge, Understand causes of variation, Select the improvement – then PDCA); **Breakthrough Series Collaboratives** (IHI) where many teams learn together; **clinical audit** (Unit 3).
+
+## 6. Lean and Six Sigma – awareness
+- **Lean** – a management approach derived from the **Toyota Production System** (Taiichi Ohno), focusing on **maximising value for the customer while eliminating waste** (*muda*). Applied in health care to improve **patient flow**, reduce **waiting times** and **errors** (e.g. **Virginia Mason Medical Center, Seattle** – "Virginia Mason Production System"; many NHS trusts; Indian hospitals in OPD, pharmacy, laboratory and OT processes).
+- **Five Lean principles (Womack and Jones)**:
+  1. **Identify value** – from the **patient's perspective**.
+  2. **Map the value stream** – all steps in the process; identify **value-added** and **non-value-added** steps (**value stream mapping**).
+  3. **Create flow** – remove obstacles so the patient moves smoothly.
+  4. **Establish pull** – work is done when needed (e.g. supplies replenished as used – **kanban** cards).
+  5. **Seek perfection** – continuous improvement.
+- **The eight wastes – "DOWNTIME"** (healthcare examples):
+
+| Waste | Health care example |
+|---|---|
+| **D – Defects** | Medication errors, wrong test, repeat X-rays due to poor positioning, incomplete forms |
+| **O – Overproduction** | Ordering unnecessary tests, printing reports nobody reads |
+| **W – Waiting** | Patients waiting for doctors, results, beds or discharge; staff waiting for equipment |
+| **N – Non-utilised talent** | Not involving staff ideas; skilled nurses doing clerical work |
+| **T – Transportation** | Moving patients, samples or files unnecessarily between distant departments |
+| **I – Inventory** | Excess stock that expires; patients waiting in queues (patients as "inventory") |
+| **M – Motion** | Staff walking long distances to find supplies or equipment |
+| **E – Extra processing** | Duplicate documentation, repeated history taking, unnecessary approvals |
+
+- **Lean tools** – **value stream mapping**, **5S**, **standard work**, **visual management** (boards showing bed status), **kanban**, **one-piece flow**, **rapid improvement events (kaizen events)**, **Gemba walks**, **root cause analysis**, **mistake-proofing (poka-yoke)**.
+- **5S** – workplace organisation:
+  1. **Sort (Seiri)** – remove unnecessary items.
+  2. **Set in order (Seiton)** – a place for everything, labelled, easy to find.
+  3. **Shine (Seiso)** – clean and inspect.
+  4. **Standardise (Seiketsu)** – standard procedures and checklists for the first three S's.
+  5. **Sustain (Shitsuke)** – discipline and habit; audits.
+  - **Example** – 5S of a ward's emergency (crash) cart: remove expired and unnecessary items, arrange drawers in a standard labelled layout, clean, use a checklist and seal, audit daily.
+- **Six Sigma** – a data-driven method developed at **Motorola (1986)** and popularised by **General Electric**, aiming to **reduce variation and defects** in processes.
+  - **"Six Sigma" quality** = no more than **3.4 defects per million opportunities (DPMO)** – sigma (σ) is the statistical symbol for standard deviation.
+  - **DMAIC** – the improvement roadmap for existing processes:
+    1. **Define** – the problem, goal, customers, project scope (project charter).
+    2. **Measure** – current performance (baseline data).
+    3. **Analyse** – root causes of defects and variation (statistical tools).
+    4. **Improve** – develop and test solutions.
+    5. **Control** – sustain the gains (control charts, standard procedures, monitoring).
+  - **DMADV** (Define, Measure, Analyse, Design, Verify) – for designing new processes.
+  - **Belt system** – trained roles: **Yellow Belt** (basic awareness), **Green Belt** (part-time project leaders), **Black Belt** (full-time experts), **Master Black Belt** (coaches); **Champions** (senior sponsors).
+  - **Health care examples** – reducing **laboratory turnaround time**, reducing **medication errors**, reducing **billing errors**, reducing **door-to-balloon time**.
+- **Lean Six Sigma** – combines Lean's focus on **speed and waste** with Six Sigma's focus on **variation and defects**.
+- **Cautions** – methods must be adapted to health care (patients are not cars); require **leadership support**, staff engagement and time; should not become a cost-cutting exercise that harms quality or staff.
+
+## Summary
+- Health care quality is the degree to which services increase the likelihood of desired outcomes consistent with current knowledge; WHO calls for effective, safe, people-centred, timely, equitable, integrated and efficient care, and the IOM's six aims are safe, timely, effective, efficient, equitable and patient-centred (STEEEP), alongside Maxwell's dimensions; QA, QC, QI, quality management and clinical governance are related terms, and poor quality causes millions of deaths and much waste.
+- Donabedian's model links structure (resources), process (what is done) and outcome (effects), helping to choose indicators while recognising the need for risk adjustment and the actionability of process measures.
+- Quality pioneers include Shewhart (control charts, PDCA), Deming (system causes, PDSA, 14 points), Juran (fitness for use, trilogy, Pareto), Crosby (quality is free, zero defects, cost of quality), Ishikawa (fishbone, quality circles, seven basic tools), Feigenbaum, Donabedian and Berwick (IHI, Triple to Quintuple Aim).
+- TQM is an organisation-wide philosophy built on patient focus, leadership, employee involvement, process orientation, integration, strategy, continuous improvement, data and communication, using kaizen, poka-yoke and Gemba, and facing barriers such as blame culture and accreditation fatigue.
+- PDCA/PDSA tests changes in small, rapid cycles (plan, do, study, act – adopt, adapt or abandon); the IHI Model for Improvement asks what we are trying to accomplish (SMART aim), how we will know a change is an improvement (outcome, process and balancing measures) and what changes to try.
+- Lean (Toyota) maximises value and removes the eight wastes (DOWNTIME) using value stream mapping, 5S, standard work, visual management and kaizen; Six Sigma (Motorola) reduces variation to 3.4 defects per million using DMAIC and trained belts; Lean Six Sigma combines both, and all need adaptation and leadership support in health care.
+
+## Check your understanding
+1. Define quality of health care according to the IOM.
+2. List the IOM's six aims (STEEEP) with one example each.
+3. Distinguish quality assurance, quality control and quality improvement.
+4. Explain the Donabedian model with an example.
+5. Why may process measures be more useful than outcome measures?
+6. What did Deming mean when he said most problems are caused by systems?
+7. What is the Juran Trilogy?
+8. What are the components of the cost of quality?
+9. List Ishikawa's seven basic quality tools.
+10. List eight principles of TQM.
+11. What is poka-yoke? Give two health care examples.
+12. Describe the PDSA cycle with an example.
+13. What are the three questions of the Model for Improvement?
+14. What are outcome, process and balancing measures?
+15. Expand DOWNTIME and give a health care example of each waste.
+16. What are the 5S steps?
+17. What does Six Sigma mean and what is DMAIC?
+
+## Answers
+1. The degree to which health services for individuals and populations increase the likelihood of desired health outcomes and are consistent with current professional knowledge.
+2. Safe (correct patient identification), timely (stroke door-to-needle within 60 minutes), effective (aspirin for heart attack, no antibiotics for colds), efficient (avoiding duplicate tests), equitable (same delivery care in rural and urban areas), patient-centred (shared decisions and privacy).
+3. Quality assurance checks that care meets defined standards; quality control checks that a process or product meets requirements (e.g. laboratory QC); quality improvement makes continuous, systematic improvements to systems.
+4. Structure (resources such as OT ventilation and trained staff) supports process (antibiotic prophylaxis within 60 minutes, checklists), which leads to outcome (SSI rate).
+5. They are directly under the team's control, are measured quickly and need less risk adjustment than outcomes influenced by patient factors.
+6. Most errors and poor performance come from the design of processes and conditions set by management rather than from individual workers, so management must improve the system.
+7. Quality planning, quality control and quality improvement.
+8. Prevention costs, appraisal costs and failure costs (internal and external).
+9. Check sheet, histogram, Pareto chart, cause-and-effect diagram, scatter diagram, control chart and flowchart (or stratification).
+10. Any eight: patient focus, leadership commitment, total employee involvement, process-centred approach, integrated system, strategic approach, continuous improvement, fact-based decisions, communication, prevention rather than inspection.
+11. Error-proofing processes so mistakes are impossible or immediately detected – e.g. pin-index gas cylinder fittings, non-interchangeable enteral feeding connectors.
+12. Plan a change with a prediction and data plan, do a small-scale test, study the results against prediction, act by adopting, adapting or abandoning – e.g. bedside hand rub dispensers to improve hand hygiene.
+13. What are we trying to accomplish? How will we know that a change is an improvement? What change can we make that will result in improvement?
+14. Outcome measures show the result, process measures show whether steps are done, and balancing measures detect unintended effects elsewhere.
+15. Defects (medication errors), Overproduction (unnecessary tests), Waiting (for results or beds), Non-utilised talent (ignoring staff ideas), Transportation (moving samples unnecessarily), Inventory (expiring stock), Motion (walking to find supplies), Extra processing (duplicate documentation).
+16. Sort, set in order, shine, standardise and sustain.
+17. A data-driven method to reduce variation and defects to no more than 3.4 per million opportunities; DMAIC is Define, Measure, Analyse, Improve, Control.
+
+=== Unit 2 – Accreditation: Study Notes
+## What you will learn in this unit
+- What accreditation is and how it differs from licensing and certification
+- NABH accreditation standards for hospitals
+- National Quality Assurance Standards (NQAS), LaQshya, MusQan and Kayakalp
+- Joint Commission International (JCI) – awareness
+- ISO 9001 and other ISO standards in health care
+- The accreditation process – from preparation to surveillance
+
+> Why this matters to you: accreditation tells patients, insurers and the government that a hospital meets recognised standards of quality and safety. Preparing for accreditation involves every department and every staff member. When you understand the standards, you understand what "good practice" looks like – and you can contribute confidently during assessments.
+
+## 1. Accreditation, licensing and certification
+- **Licensing (registration)** – a **mandatory, government-granted permission** to operate, based on **minimum standards** (e.g. registration under the **Clinical Establishments (Registration and Regulation) Act, 2010** in adopting states, or state nursing home acts; licences for blood banks, pharmacies, radiology (AERB) and biomedical waste authorisation).
+- **Certification** – recognition by an authorised body that an organisation or individual **meets specific requirements** (e.g. **ISO 9001 certification**, NQAS certification, certification of professionals).
+- **Accreditation** – a **voluntary** (usually), **external peer-review process** in which an **independent body** assesses a health care organisation against **published, optimal and achievable standards** of quality and safety and grants recognition for a **defined period**.
+- **Benefits of accreditation**:
+  - **Patients** – safer, higher-quality care; rights respected; confidence in the hospital.
+  - **Staff** – clear roles, training, safer work environment, professional development, pride.
+  - **Organisation** – **continuous quality improvement culture**, standardised processes, risk reduction, **better reputation**, **eligibility for insurance and government schemes** (e.g. higher package rates or incentives for NABH-accredited hospitals under **PM-JAY** and **CGHS** empanelment norms), medical tourism.
+  - **Government and payers** – benchmark of quality, informed purchasing.
+- **Limitations** – cost and effort; risk of **"preparing for the inspection"** rather than sustaining quality; documentation burden; evidence of impact on outcomes is mixed, though many studies show **improvements in processes and safety culture**.
+- **ISQua (International Society for Quality in Health Care)** – an international organisation that **accredits the accrediting bodies** and their standards through its **International Accreditation Programme (IAP)** – "**accrediting the accreditors**". NABH's standards and organisation have received ISQua accreditation, which gives them **international recognition**.
+
+## 2. NABH standards
+- **National Accreditation Board for Hospitals and Healthcare Providers (NABH)** – a **constituent board of the Quality Council of India (QCI)**, set up in **2006**, to establish and operate accreditation programmes for health care organisations.
+- **NABH programmes** – accreditation of **hospitals**, **small health care organisations (SHCOs)**, **blood banks/blood centres**, **medical imaging services**, **dental**, **AYUSH hospitals**, **primary health centres and community health centres**, **eye care**, **wellness centres**, **allopathic clinics**, **medical laboratory (in coordination with NABL)**, **"Entry Level" certification** for hospitals and SHCOs (a stepping stone), and certification programmes (e.g. **nursing excellence**, **emergency department**, **medical tourism**, **digital health**).
+- **NABH Accreditation Standards for Hospitals – 5th edition (2020)** – organised into **10 chapters**, **100 standards** and **639 objective elements** (check the NABH website for any newer edition and changes):
+
+| Chapter | Code | Focus (examples) |
+|---|---|---|
+| **Access, Assessment and Continuity of Care** | **AAC** | Registration and admission, **initial assessment** by doctors and nurses within defined times, laboratory and imaging services, **care continuity**, transfer and referral, **discharge** with summary |
+| **Care of Patients** | **COP** | Uniform care, **emergency** and **ambulance** services, **code blue** (resuscitation), care of **vulnerable patients**, high-risk patients and procedures, **blood transfusion**, ICU, **surgery and anaesthesia**, obstetric and paediatric care, **pain management**, **nutrition**, **end-of-life care**, **restraints**, organ donation |
+| **Management of Medication** | **MOM** | **Formulary**, storage, **high-risk medications**, **look-alike sound-alike (LASA)** drugs, prescription, dispensing, administration, **adverse drug event monitoring**, narcotics, **pharmacovigilance**, antimicrobial stewardship |
+| **Patient Rights and Education** | **PRE** | **Patient and family rights** (information, privacy, confidentiality, **informed consent**, complaints), **education** of patients and families, **cost estimates** and billing transparency |
+| **Hospital Infection Control** | **HIC** | Infection control programme and committee, **surveillance** of HAIs, **hand hygiene**, **sterilisation (CSSD)**, **biomedical waste management**, **antimicrobial stewardship**, outbreak management, staff health |
+| **Patient Safety and Quality Improvement** | **PSQ** | **Quality improvement programme**, **patient safety programme**, **key performance indicators**, **incident reporting**, **sentinel events**, **root cause analysis**, clinical audits, risk management |
+| **Responsibilities of Management** | **ROM** | Governance, **leadership**, vision, mission, ethics, **organisational structure**, statutory compliance, **patient-safety culture**, contracts |
+| **Facility Management and Safety** | **FMS** | **Safe and secure facility**, **fire safety**, **disaster management**, **medical equipment management** (maintenance and calibration), **utilities** (water, electricity, medical gases), **hazardous materials**, **safety rounds** |
+| **Human Resource Management** | **HRM** | Staffing plan, recruitment, **credentialing and privileging** of doctors and nurses, **induction and training**, **performance appraisal**, **staff health and safety** (vaccination, needle-stick management), **workplace violence** prevention, grievance handling |
+| **Information Management System** | **IMS** | **Medical records** (content, confidentiality, retention), **information security**, data management, **document control**, IT systems |
+
+- **Categories of objective elements (5th edition)** – a **graded approach**:
+  - **Core** – essential for **patient safety**; must be met for accreditation (about **102** elements).
+  - **Commitment** – basic requirements expected during the assessment (the majority – about **432**).
+  - **Achievement** – higher-level quality requirements (about **82**).
+  - **Excellence** – aspirational, best practice (about **23**).
+- **Scoring** – each objective element is assessed and scored (e.g. **10 – fully met, 5 – partially met, 0 – not met**, or "not applicable"); accreditation requires meeting core elements and minimum scores for standards and chapters as specified in the NABH assessment guide.
+- **Key documentation in an NABH hospital** – **quality manual**, **policies and SOPs** for each department, **scope of services**, **job descriptions**, **registers and records**, **KPIs and monitoring reports**, **committee minutes** (quality, infection control, pharmacy and therapeutics, safety, ethics), training records, **patient feedback** analysis, audit reports.
+- **Key committees** – **Quality Improvement/Patient Safety Committee**, **Hospital Infection Control Committee**, **Pharmacy and Therapeutics Committee**, **Medical Records Committee**, **Safety (FMS) Committee**, **Ethics Committee**, **Blood Transfusion Committee**, **Antimicrobial Stewardship Committee**, **Grievance Committee**, **Internal Complaints Committee** (prevention of sexual harassment – POSH Act 2013).
+
+## 3. NQAS, LaQshya, MusQan and Kayakalp
+- **National Quality Assurance Standards (NQAS)** – developed by the **Ministry of Health and Family Welfare (MoHFW)** with the **National Health Systems Resource Centre (NHSRC)** in **2013** for **public health facilities** (**district hospitals, sub-district hospitals, CHCs, PHCs, urban PHCs** and **Ayushman Arogya Mandirs (health and wellness centres)**). NQAS standards are **accredited by ISQua**.
+- **NQAS structure – eight "Areas of Concern"**:
+
+| Area | Code | Focus |
+|---|---|---|
+| **Service Provision** | **A** | Availability of services as per the facility's level (clinical, diagnostic, national programmes) |
+| **Patient Rights** | **B** | Accessibility, information, privacy, dignity, **free services** under schemes (JSSK, free drugs and diagnostics), grievance redressal |
+| **Inputs** | **C** | Infrastructure, **human resources**, equipment, drugs and consumables |
+| **Support Services** | **D** | Maintenance, laundry, dietary, **security**, water and power, **records** |
+| **Clinical Services** | **E** | Clinical care processes – OPD, emergency, IPD, **labour room**, OT, laboratory, maternal and child health, **national health programmes** |
+| **Infection Control** | **F** | Hand hygiene, PPE, **disinfection and sterilisation**, **biomedical waste** management |
+| **Quality Management** | **G** | **Quality team**, SOPs, **internal assessments**, patient satisfaction, **PDCA**, risk management |
+| **Outcome** | **H** | **Indicators** – productivity, efficiency, clinical care and service quality (e.g. bed occupancy, C-section rate, LAMA rate, patient satisfaction score) |
+
+- **Hierarchy** – Areas of Concern → **Standards** → **Measurable elements** → **Checkpoints** (in departmental **checklists**).
+- **Assessment methods** – **observation (OB)**, **staff interview (SI)**, **patient interview (PI)** and **record review (RR)**; each checkpoint scored **2 (full compliance), 1 (partial) or 0 (non-compliance)**.
+- **Certification** – after internal (facility) and state-level assessment, a **national assessment** by external assessors; facilities achieving the required scores (e.g. **at least 70 % overall** along with minimum scores in each area of concern and standard, as specified in current guidelines) are **certified** – state and national level certification with **financial incentives** for facilities under NHM; certification is valid for a defined period with **annual surveillance**.
+- **LaQshya (Labour Room Quality Improvement Initiative), 2017** – improves quality of care in **labour rooms and maternity operation theatres**, reducing preventable **maternal and newborn deaths**, stillbirths and morbidity; promotes **respectful maternity care**; facilities are certified using NQAS-based checklists.
+- **MusQan (2021)** – quality initiative for **child-friendly services** in public health facilities (paediatric OPD, ward, SNCU, NRC) for children up to 12 years.
+- **Kayakalp** – launched by MoHFW on **15 May 2015** under the **Swachh Bharat Abhiyan** to promote **cleanliness, hygiene and infection control** in public health facilities through **awards**:
+  - **Thematic areas (assessment criteria)** – **hospital/facility upkeep**, **sanitation and hygiene**, **waste management**, **infection control**, **support services**, **hygiene promotion**, and **beyond the hospital boundary** (cleanliness of surroundings, coordination with local bodies) – later additions include **eco-friendly facility** criteria.
+  - **Three-stage assessment** – **internal assessment** by the facility, **peer assessment** by another facility, and **external assessment** by an independent team.
+  - **Awards** – for the best district hospitals, SDH/CHCs, PHCs and urban facilities, with **cash prizes** used for further improvement; also **"Swachh Swasth Sarvatra"** linking Kayakalp facilities with **open-defecation-free** blocks.
+- **Other national initiatives** – **Mera Aspataal** (patient feedback system, 2016), **Free Drugs and Diagnostics Service Initiatives**, **Clinical Establishments Act** minimum standards, **Indian Public Health Standards (IPHS, revised 2022)** – norms for infrastructure, HR, equipment and services at each level of public facility.
+
+## 4. Joint Commission International (JCI) – awareness
+- **The Joint Commission (TJC)** – the oldest and largest accrediting body in the **USA** (founded **1951**), accrediting thousands of US health care organisations.
+- **Joint Commission International (JCI)** – established in **1994** to provide **international accreditation**; has accredited hospitals in **over 70 countries**, including several Indian hospitals (often those serving **medical tourists**).
+- **JCI Accreditation Standards for Hospitals** – the **8th edition** took effect in **January 2024**; organised into **patient-centred** and **health care organisation management** sections, beginning with the **International Patient Safety Goals (IPSG)**:
+
+| IPSG | Goal |
+|---|---|
+| **1** | **Identify patients correctly** (at least **two identifiers**, e.g. name and date of birth – **never room/bed number**) |
+| **2** | **Improve effective communication** (verbal and telephone orders – **read-back**; critical results reporting; handover) |
+| **3** | **Improve the safety of high-alert medications** (and look-alike sound-alike drugs, concentrated electrolytes) |
+| **4** | **Ensure safe surgery** (correct site, correct procedure, correct patient – site marking, time-out) |
+| **5** | **Reduce the risk of health care–associated infections** (hand hygiene programme – WHO/CDC guidelines) |
+| **6** | **Reduce the risk of patient harm resulting from falls** |
+
+- Other chapters include access to care, patients' and families' rights, assessment, care of patients, anaesthesia and surgery, medication management, education, quality and patient safety, infection prevention, governance, facility safety, staff qualifications and education, and information management.
+- **Survey methodology** – the **tracer methodology**: surveyors **follow (trace) individual patients' journeys** through the hospital (e.g. from emergency to ward to discharge) and **system tracers** (e.g. medication management, infection control, data use), interviewing staff and reviewing records **in the actual places of care** – staff must be able to explain their work, not just show documents.
+- **Accreditation cycle** – **three years**, with **unannounced or intra-cycle** monitoring in some programmes.
+
+## 5. ISO 9001 and other ISO standards
+- **International Organization for Standardization (ISO)** – Geneva-based body that publishes international standards; in India, the **Bureau of Indian Standards (BIS)** is the national standards body (adopting ISO standards as **IS/ISO**).
+- **ISO 9001:2015 – Quality management systems – Requirements** – the world's most widely used **QMS standard**, applicable to **any organisation** including hospitals, laboratories and diagnostic centres. **Certification** is granted by **certification bodies** accredited by national accreditation bodies (in India, the **National Accreditation Board for Certification Bodies – NABCB**, a QCI board).
+- **Seven quality management principles (ISO 9000)**:
+  1. **Customer focus**.
+  2. **Leadership**.
+  3. **Engagement of people**.
+  4. **Process approach**.
+  5. **Improvement**.
+  6. **Evidence-based decision making**.
+  7. **Relationship management** (with suppliers, partners).
+- **Structure of ISO 9001:2015** (High-Level Structure – Clauses 4–10 contain requirements):
+  - **4 Context of the organisation** – internal and external issues, interested parties, scope, processes.
+  - **5 Leadership** – commitment, **quality policy**, roles and responsibilities.
+  - **6 Planning** – **risk-based thinking** (risks and opportunities), **quality objectives**, planning changes.
+  - **7 Support** – resources, competence, awareness, communication, **documented information** (control of documents and records).
+  - **8 Operation** – planning and control of service delivery, customer requirements, design, external providers, **control of non-conforming outputs**.
+  - **9 Performance evaluation** – monitoring and measurement, **customer satisfaction**, **internal audit**, **management review**.
+  - **10 Improvement** – **non-conformity and corrective action**, **continual improvement**.
+  - (An amendment in **2024** added consideration of **climate change** to the context clauses.)
+- **ISO 9001 vs NABH** – ISO 9001 is a **generic management-system** standard (focus on processes and documentation), whereas NABH/JCI are **health care–specific** with clinical and patient-safety standards. Many hospitals use both.
+- **Other ISO standards relevant to health care**:
+  - **ISO 15189** – **Medical laboratories – requirements for quality and competence** (accreditation in India by **NABL** – National Accreditation Board for Testing and Calibration Laboratories, a QCI board). Current version **ISO 15189:2022**.
+  - **ISO/IEC 17025** – testing and calibration laboratories.
+  - **ISO 14001** – environmental management.
+  - **ISO 45001** – occupational health and safety management.
+  - **ISO/IEC 27001** – information security management (important for **hospital IT and patient data**).
+  - **ISO 13485** – quality management for **medical device** manufacturers.
+  - **ISO 22000** – food safety management (hospital kitchens).
+  - **ISO 7101:2023** – **Healthcare organisation management – management systems for quality in healthcare organisations** – a new health care–specific management system standard.
+  - **ISO 50001** – energy management.
+
+## 6. The accreditation process
+- **Typical NABH hospital accreditation process** (other bodies follow similar steps):
+
+| Stage | Activities |
+|---|---|
+| **1. Decision and commitment** | Management decides to seek accreditation; appoints a **quality manager/coordinator**; forms a **quality steering committee** |
+| **2. Understanding the standards** | Obtain the standards and assessment guide; **training** of staff (NABH awareness and internal assessor courses) |
+| **3. Gap analysis** | **Self-assessment** against each objective element – identify gaps in structure, processes and documentation |
+| **4. Action plan and implementation** | Prepare **policies, SOPs and manuals**; train staff; correct infrastructure gaps; implement processes (e.g. consent, patient identification, high-risk medication storage, infection control, fire safety); start monitoring **indicators**; conduct **internal audits** and **mock drills** (code blue, fire, disaster) |
+| **5. Application** | Online application with fee and documents (e.g. **self-assessment toolkit**, statutory licences – fire NOC, BMW authorisation, AERB licence, pharmacy licence, blood bank licence) |
+| **6. Document review/desktop assessment** | NABH reviews submitted documents; may ask for clarifications |
+| **7. Pre-assessment** | An assessor visit to check readiness (as per scheme); **non-conformities (NCs)** are identified for correction |
+| **8. Final assessment** | Team of **assessors** (principal assessor and assessors) visit for several days; review documents, **observe practices**, **interview staff and patients**, trace patients; **NCs** raised |
+| **9. Corrective action** | Hospital submits evidence of **closure of NCs** within the specified time |
+| **10. Accreditation decision** | **Accreditation committee** reviews the report and grants accreditation (certificate valid for a defined period) |
+| **11. Surveillance and renewal** | **Surveillance assessments** during the accreditation cycle; continuous compliance; **renewal** assessment before expiry; NABH may also do **unannounced** visits or act on complaints |
+
+- **Preparing staff for an assessment** – staff should:
+  - **Know their job** and SOPs relevant to their area, and where to find them.
+  - Know the **hospital's mission, vision and quality policy**.
+  - Know **patient rights** and how complaints are handled.
+  - Know the **codes** (code blue, code red, etc.) and their roles.
+  - Know **hand hygiene** (WHO five moments), **biomedical waste segregation**, needle-stick injury management.
+  - Know how to report **incidents**.
+  - Know **fire safety** (RACE/PASS) and evacuation routes.
+  - Answer **honestly** – it is acceptable to say "I don't know, but I would find out from…".
+- **Sustaining accreditation** – the real goal is **continuous improvement**, not passing an assessment: maintain monitoring, audits, training and leadership commitment throughout the cycle.
+
+## Summary
+- Licensing is mandatory government permission, certification confirms specific requirements, and accreditation is a voluntary external peer review against published optimal standards for a defined period; it benefits patients, staff, organisations and payers (including scheme incentives) but must avoid inspection-only preparation; ISQua accredits the accreditors.
+- NABH (QCI board, 2006) runs many programmes; its hospital standards (5th edition, 2020) have 10 chapters – AAC, COP, MOM, PRE, HIC, PSQ, ROM, FMS, HRM and IMS – with 100 standards and 639 objective elements graded core, commitment, achievement and excellence, supported by manuals, SOPs, indicators and committees.
+- NQAS (MoHFW/NHSRC, 2013) certifies public facilities across eight areas of concern (service provision, patient rights, inputs, support services, clinical services, infection control, quality management, outcome) using checklists scored 2-1-0 by observation, staff and patient interviews and record review; LaQshya (labour rooms), MusQan (child-friendly services) and Kayakalp (cleanliness awards with internal, peer and external assessment) complement it.
+- JCI (1994) accredits hospitals internationally using standards (8th edition, 2024) headed by six International Patient Safety Goals – patient identification, communication, high-alert medications, safe surgery, infection risk and falls – and the tracer methodology over a three-year cycle.
+- ISO 9001:2015 is a generic QMS standard built on seven principles and clauses 4–10 (context, leadership, planning, support, operation, performance evaluation, improvement), certified via NABCB-accredited bodies; other relevant standards include ISO 15189 (NABL laboratories), 27001, 45001, 14001, 13485, 22000 and ISO 7101 for health care quality.
+- The accreditation process runs from commitment, training, gap analysis and implementation through application, document review, pre-assessment, final assessment, NC closure and decision to surveillance and renewal; staff must know their roles, SOPs, codes, safety practices and reporting, and organisations must sustain continuous improvement.
+
+## Check your understanding
+1. Distinguish licensing, certification and accreditation.
+2. List five benefits and three limitations of accreditation.
+3. What is ISQua's role?
+4. What is NABH and when was it established?
+5. Name the ten chapters of the NABH 5th edition hospital standards.
+6. Explain the four categories of NABH objective elements.
+7. List eight committees found in an NABH-accredited hospital.
+8. What are the eight areas of concern of NQAS?
+9. Describe the NQAS assessment methods and scoring.
+10. What are LaQshya and MusQan?
+11. Describe the Kayakalp award scheme.
+12. List the six JCI International Patient Safety Goals.
+13. What is the tracer methodology?
+14. List the seven ISO quality management principles.
+15. What does ISO 15189 cover?
+16. Describe the stages of the NABH accreditation process.
+17. What should staff know when preparing for an assessment?
+
+## Answers
+1. Licensing is mandatory government permission to operate based on minimum standards; certification is recognition that specific requirements are met (e.g. ISO 9001); accreditation is a usually voluntary external peer review against published optimal standards for a defined period.
+2. Benefits – safer care, patient confidence, staff training and clarity, quality culture, reputation, scheme and insurance eligibility; limitations – cost and effort, preparing only for inspection, documentation burden, mixed evidence on outcomes.
+3. It accredits accrediting bodies and their standards through its International Accreditation Programme.
+4. The National Accreditation Board for Hospitals and Healthcare Providers, a constituent board of the Quality Council of India, established in 2006.
+5. AAC, COP, MOM, PRE, HIC, PSQ, ROM, FMS, HRM and IMS.
+6. Core – essential safety elements that must be met; commitment – basic requirements; achievement – higher-level quality; excellence – aspirational best practice.
+7. Any eight: quality and patient safety, infection control, pharmacy and therapeutics, medical records, safety, ethics, blood transfusion, antimicrobial stewardship, grievance, internal complaints committees.
+8. Service provision, patient rights, inputs, support services, clinical services, infection control, quality management and outcome.
+9. Observation, staff interview, patient interview and record review; each checkpoint scored 2 for full, 1 for partial and 0 for non-compliance.
+10. LaQshya improves quality in labour rooms and maternity OTs; MusQan ensures child-friendly services for children up to 12 years in public facilities.
+11. Launched in 2015 under Swachh Bharat, it rewards public facilities for cleanliness, hygiene and infection control across thematic areas, using internal, peer and external assessments, with cash prizes.
+12. Identify patients correctly, improve effective communication, improve safety of high-alert medications, ensure safe surgery, reduce the risk of health care–associated infections, reduce the risk of harm from falls.
+13. Surveyors follow individual patients' care journeys and key systems through the hospital, interviewing staff and reviewing records where care happens.
+14. Customer focus, leadership, engagement of people, process approach, improvement, evidence-based decision making and relationship management.
+15. Requirements for quality and competence of medical laboratories, used by NABL for laboratory accreditation.
+16. Commitment, training, gap analysis, implementation, application, document review, pre-assessment, final assessment, closure of non-conformities, accreditation decision, surveillance and renewal.
+17. Their job and SOPs, the mission, vision and quality policy, patient rights and complaints, emergency codes, hand hygiene and waste segregation, needle-stick management, incident reporting, fire safety and evacuation, and to answer honestly.
+
+=== Unit 3 – Quality Tools: Study Notes
+## What you will learn in this unit
+- Flowcharts and process mapping
+- The fishbone (cause-and-effect) diagram
+- The Pareto chart
+- Root cause analysis (RCA) – 5 Whys and structured RCA
+- Audits – clinical audit and the audit cycle, internal audits and tracers
+- Other useful tools – check sheets, histograms, scatter diagrams, brainstorming and FMEA
+
+> Why this matters to you: quality tools turn opinions into facts. Instead of saying "the system is slow" or "staff are careless", these tools help a team see exactly where problems occur, why they occur and which fixes matter most. They are simple enough for anyone to use with paper and pen.
+
+## 1. Flowcharts and process mapping
+- **Flowchart** – a **diagram showing the sequence of steps** in a process, using standard symbols. It helps teams **understand how a process actually works**, identify **delays, duplication, unnecessary steps, bottlenecks and failure points**, and design a better process.
+- **Standard flowchart symbols**:
+
+| Symbol | Meaning |
+|---|---|
+| **Oval (terminator)** | **Start** or **end** of the process |
+| **Rectangle** | A **step/activity** |
+| **Diamond** | A **decision** (yes/no question) – two or more paths leave it |
+| **Arrow** | **Direction of flow** |
+| **Parallelogram** | **Input or output** (e.g. data, form) |
+| **Document symbol** (rectangle with a wavy base) | A **document** produced or used |
+| **Circle (connector)** | Connection to another part of the chart |
+
+- **Types**:
+  - **High-level (macro) flowchart** – main steps only (5–10 steps).
+  - **Detailed flowchart** – every step and decision.
+  - **Deployment (swim-lane) flowchart** – shows **who** does each step (each person or department has a "lane") – useful for **handoffs** between departments, where problems often arise.
+  - **Value stream map** (Lean) – adds **time** for each step and **waiting time** between steps, distinguishing value-added from non-value-added time.
+- **How to create a flowchart**:
+  1. Define the **process** and its **start and end points** (e.g. "from patient arrival at OPD registration to leaving the pharmacy with medicines").
+  2. Involve people who **actually do the work**.
+  3. **Walk the process** (Gemba) – observe what really happens, not what the SOP says.
+  4. List the steps in sequence; add decisions, loops and handoffs.
+  5. Draw the chart; check it with the team.
+  6. Analyse – where are delays, rework loops, unnecessary steps, unclear responsibilities?
+  7. Draw the **"should be"** (ideal) flowchart and plan changes.
+- **Example – OPD patient journey**:
+  - Start → **Registration** (queue, form) → **Vitals by nurse** → **Wait for doctor** → **Consultation** → Decision: tests needed? → Yes → **Billing** → **Sample collection/radiology** → **Wait for results** → **Return to doctor** → **Prescription** → **Pharmacy** → End.
+  - Analysis may show: patients **queue twice for billing**, **wait 90 minutes** for results, and walk between distant buildings → improvements: combined billing counter, point-of-care tests, results on the hospital information system, signage.
+
+## 2. The fishbone (cause-and-effect) diagram
+- **Fishbone (Ishikawa) diagram** – a tool to **identify, explore and display all possible causes** of a specific problem (effect), grouping them into **categories**. Created by **Kaoru Ishikawa** (1960s).
+- **Structure** – the **problem (effect)** is written at the **"head"** of the fish (right side); a horizontal "spine" leads to it; **major cause categories** form the main "bones"; specific causes are added as smaller bones, with sub-causes branching off.
+- **Common category sets**:
+  - **6 Ms (manufacturing origin)** – **Man (people), Machine (equipment), Method (procedures), Material, Measurement, Mother Nature (environment)**.
+  - **Health care adaptation** – **People (staff)**, **Patients**, **Policies/Procedures (methods)**, **Equipment/Supplies**, **Environment**, **Communication/Information**, **Management/Organisation**.
+  - **4 Ss (service)** – **Surroundings, Suppliers, Systems, Skills**.
+- **Steps to construct a fishbone**:
+  1. **Agree on the problem statement** – specific and measurable (e.g. "**Delay of more than 4 hours in discharge after the doctor's discharge order**").
+  2. Draw the **head and spine**; add the **main categories**.
+  3. **Brainstorm causes** with a multidisciplinary team for each category; ask "**Why does this happen?**" repeatedly to add sub-causes.
+  4. Review the diagram; **identify the most likely root causes** (by discussion, voting or data).
+  5. **Verify** the likely causes with **data** (e.g. check sheet, audit).
+  6. Plan **actions** for the verified causes (PDSA).
+- **Example – Fishbone: delayed discharge**:
+
+| Category | Possible causes |
+|---|---|
+| **People** | Doctor's discharge order written late in the afternoon; nurses busy with new admissions; staff unaware of discharge targets |
+| **Patients/families** | Relatives arrive late to pay or take the patient home; transport not arranged |
+| **Procedures** | Discharge summary prepared only after the order; billing starts only after summary; **sequential instead of parallel** steps; insurance/TPA approval needed |
+| **Equipment/IT** | Discharge summary typed manually; slow billing software; printer problems |
+| **Environment** | Pharmacy and billing far from wards; queues at billing counter |
+| **Communication** | Pharmacy not informed of planned discharges; no "expected date of discharge" shared the day before |
+| **Management** | No discharge coordinator; no monitoring of discharge time |
+
+- **Tips** – focus on **systems and processes**, not individuals; avoid jumping to solutions during brainstorming; keep the diagram visible for the team.
+
+## 3. The Pareto chart
+- **Pareto principle (80/20 rule)** – named after the Italian economist **Vilfredo Pareto** and applied to quality by **Joseph Juran**: about **80 % of problems come from about 20 % of causes** – "**the vital few and the trivial many**". (The exact numbers vary; the point is that **a few causes account for most problems**.)
+- **Pareto chart** – a **bar chart** in which categories are arranged in **descending order** of frequency (or cost), with a **cumulative percentage line** above the bars. It helps teams **prioritise** – focus effort on the categories that will have the greatest impact.
+- **Steps to construct a Pareto chart**:
+  1. Decide the problem and the **categories** (e.g. types of medication errors, reasons for patient complaints, causes of equipment downtime).
+  2. **Collect data** for a defined period (check sheet).
+  3. **Count** the frequency (or cost) in each category.
+  4. **Arrange categories** from largest to smallest; put small categories together as "**Others**" at the end.
+  5. Calculate the **percentage** and **cumulative percentage** for each category.
+  6. Draw **bars** (frequency on the left axis) and the **cumulative percentage line** (percentage on the right axis, 0–100 %).
+  7. Identify the **vital few** – the categories that together make up about **80 %** of the total.
+- **Worked example – patient complaints in one quarter (total 200)**:
+
+| Complaint category | Number | % | Cumulative % |
+|---|---|---|---|
+| Long waiting time in OPD | 84 | 42 % | 42 % |
+| Billing problems | 46 | 23 % | 65 % |
+| Staff behaviour | 30 | 15 % | 80 % |
+| Cleanliness of toilets | 16 | 8 % | 88 % |
+| Food quality | 12 | 6 % | 94 % |
+| Others | 12 | 6 % | 100 % |
+
+  - **Interpretation** – **waiting time, billing and staff behaviour** together account for **80 %** of complaints – the team should start improvement work there.
+- **Uses** – prioritising improvement projects, comparing **before and after** (a second Pareto chart after improvements should show the targeted bars shrinking).
+- **Caution** – frequency is not always the same as **severity** – a rare but **serious** problem (e.g. wrong-blood transfusion) may need priority even if it is not frequent; consider Pareto charts weighted by **cost or harm**.
+
+## 4. Root cause analysis (RCA)
+- **Root cause analysis (RCA)** – a **structured, systematic process** for identifying the **underlying (root) causes** of an **adverse event or near miss**, so that **effective actions** can be taken to **prevent recurrence**. The focus is on **systems and processes, not on blaming individuals**.
+- **When is RCA done?** – for **sentinel events** (unexpected events causing **death or serious harm** – e.g. wrong-site surgery, wrong-blood transfusion, infant abduction, patient suicide in hospital, retained foreign object after surgery), serious incidents, **significant near misses**, and recurring problems. NABH and JCI require RCA for sentinel events (often within **45 days**, per hospital policy and accreditation requirements).
+- **Key definitions**:
+  - **Root cause** – the **most basic cause** that, **if eliminated**, would prevent the problem from recurring – usually a **system or process** factor.
+  - **Contributing factors** – conditions that increased the likelihood or severity (e.g. fatigue, staffing, communication, equipment, environment, patient factors).
+- **The 5 Whys technique** (Toyota) – repeatedly asking "**Why?**" (about five times) to drill down from the problem to its root cause.
+  - **Example – a patient received the wrong drug**:
+    1. **Why** did the patient receive the wrong drug? – The nurse picked the wrong vial.
+    2. **Why** did the nurse pick the wrong vial? – Two drugs with **similar-looking labels** were stored **next to each other**.
+    3. **Why** were they stored next to each other? – The ward stock is arranged **alphabetically** and there is no **LASA (look-alike sound-alike)** separation policy.
+    4. **Why** is there no LASA policy for ward stock? – The hospital's LASA list was never **communicated to wards** and no audit checks ward storage.
+    5. **Why** was it not communicated? – There is **no system** for the pharmacy to update and audit ward storage after formulary changes.
+  - **Root cause**: lack of a system for LASA storage management on wards → **actions**: LASA list updated and distributed, **physical separation** and **"tall man" lettering** labels, pharmacy audit of ward stock monthly, barcode scanning (if available).
+  - **Limitations of 5 Whys** – may follow a **single path** while problems usually have **multiple causes**; depends on the team's knowledge; combine with the fishbone diagram.
+- **Structured RCA process (based on Joint Commission/NPSF "RCA²", NHS and NABH guidance)**:
+  1. **Immediate actions** – care for the patient, make the situation safe, **disclose** to the patient/family (open disclosure), preserve evidence (equipment, records), report the incident.
+  2. **Form a team** – 4–6 people with **relevant expertise** and **not directly involved** in the event (involved staff are interviewed); include a facilitator trained in RCA; leadership sponsor.
+  3. **Gather information** – **interviews** (supportive, non-blaming), **records review**, site visit, equipment checks, policies, **timeline** of events.
+  4. **Construct the sequence of events** (**chronology/timeline** or flowchart) – what happened vs what **should** have happened.
+  5. **Identify causal and contributing factors** – using **fishbone**, 5 Whys, **barrier analysis**, change analysis; consider **human factors** (fatigue, workload, distraction), **task factors**, **team and communication**, **equipment**, **environment**, **organisational culture**, **patient factors**.
+  6. **Identify root causes** and write **causal statements** (e.g. "**Lack of a standard handover process between the ICU and wards increased the likelihood that the pending blood culture result was missed, which led to delayed antibiotic treatment.**").
+  7. **Develop an action plan** using the **hierarchy of action strength**:
+
+| Action strength | Examples |
+|---|---|
+| **Stronger** (system design – do not rely on memory or vigilance) | **Forcing functions** (e.g. connectors that cannot be misconnected), **physical changes** (removing concentrated potassium chloride from wards), **standardised equipment**, **simplifying processes**, **automation** with checks (barcode medication administration), **tangible leadership involvement** |
+| **Intermediate** | **Checklists and cognitive aids**, **redundancy** (independent double checks), **standardised communication tools** (SBAR, read-back), **increased staffing**, software enhancements, eliminating look-alike packaging, **simulation training** |
+| **Weaker** (rely on people remembering) | **Training/education alone**, **new policies** or warnings, double checks alone, "be more careful" reminders, disciplinary action |
+
+  8. **Implement actions** with **responsible persons**, **timelines** and **measures** to check effectiveness.
+  9. **Monitor and share learning** – feedback to staff and the organisation ("**lessons learned**"), and report as required (e.g. to accreditation body).
+- **Just culture in RCA** – distinguish **human error** (console), **at-risk behaviour** (coach), and **reckless behaviour** (sanction); most events involve **system failures**.
+- **Swiss cheese model** (James Reason) – organisations have **multiple layers of defence** (like slices of Swiss cheese); each has **holes** (weaknesses – **latent conditions** such as poor design, staffing, and **active failures** – unsafe acts by people at the "sharp end"); an accident happens when holes in all layers **line up** – RCA seeks to identify and close the holes.
+
+## 5. Audits
+- **Audit** – a **systematic, independent and documented** examination to determine whether activities and results **comply with planned arrangements/standards**, and whether these arrangements are effective.
+- **Types of audits in hospitals**:
+  - **Clinical audit** – compares **clinical practice** against **explicit standards** to improve care.
+  - **Internal quality audits** – by trained internal auditors against NABH/ISO/hospital standards (e.g. **departmental audits**, **process audits**).
+  - **External audits** – by accreditation bodies, certification bodies, regulators, insurers.
+  - **Medical record (documentation) audits** – completeness of records, consent forms, discharge summaries.
+  - **Infection control audits** – **hand hygiene compliance** (WHO observation tool), **bundle compliance** (central line, catheter, ventilator), environmental cleaning, **biomedical waste** segregation.
+  - **Prescription and medication audits** – e.g. antibiotic prescribing, **high-alert medication** storage, **LASA** practices, legibility.
+  - **Facility/safety audits** – fire safety, electrical safety, **safety rounds**.
+  - **Financial/billing audits**, **clinical coding audits**.
+  - **Death audits / mortality reviews** – e.g. **maternal death review** (MDSR), **child death review**, morbidity and mortality (M&M) meetings.
+- **The clinical audit cycle** (NICE/HQIP):
+  1. **Select a topic** – high volume, high risk, high cost, or of concern (e.g. "**Time to antibiotics in patients with sepsis**").
+  2. **Set criteria and standards** – based on evidence or guidelines (e.g. "**100 % of patients with suspected sepsis should receive antibiotics within 1 hour of recognition**").
+  3. **Collect data** – define sample, period and data collection form (e.g. 50 consecutive sepsis cases).
+  4. **Compare performance with standards** – analyse (e.g. "**62 % received antibiotics within 1 hour**").
+  5. **Implement change** – action plan (e.g. sepsis kit with antibiotics in the ED, sepsis screening tool at triage, staff training, pharmacy fast-track).
+  6. **Re-audit** – repeat data collection to see if practice has improved ("**closing the audit loop**") – e.g. "**88 % within 1 hour**" → continue the cycle.
+- **Clinical audit vs research** – **audit** asks "**Are we doing what we should be doing?**" (measuring against standards); **research** asks "**What should we be doing?**" (creating new knowledge). Audit generally does not need ethics committee approval (but must protect confidentiality); research does.
+- **Internal audit process (quality system)**:
+  - **Audit plan/schedule** for the year covering all departments.
+  - **Trained auditors** who do not audit their own work.
+  - **Checklists** based on standards.
+  - **Opening meeting**, **evidence collection** (observation, interviews, records), **closing meeting**.
+  - **Audit report** with **findings** – **non-conformities (major/minor)**, observations, good practices.
+  - **Corrective and preventive action (CAPA)** by the department with deadlines.
+  - **Follow-up** to verify closure; summary presented in **management review**.
+- **Tracer audits** – following a patient's journey or a system (as in JCI methodology) to check compliance across departments.
+
+## 6. Other useful quality tools
+- **Check sheet** – a simple, structured **data collection form** for recording how often events occur (e.g. tally marks for types of incidents per day).
+- **Histogram** – a bar chart showing the **frequency distribution** of continuous data (e.g. distribution of patient waiting times) – shows shape, spread and outliers.
+- **Scatter diagram** – plots **two variables** to see whether there is a **relationship (correlation)** (e.g. nurse-to-patient ratio vs fall rate) – remember **correlation is not causation**.
+- **Run chart and control chart** – data plotted over **time** (Unit 4).
+- **Brainstorming** – a group technique to generate many ideas; rules – no criticism, quantity over quality, build on others' ideas, record everything; **nominal group technique** and **multi-voting** to prioritise.
+- **Affinity diagram** – grouping many ideas into natural themes.
+- **Failure Mode and Effects Analysis (FMEA)** – a **proactive** (before harm occurs) risk assessment of a process:
+  1. Select a **high-risk process** (e.g. blood transfusion, chemotherapy administration).
+  2. Map the process steps.
+  3. For each step, identify **failure modes** (what could go wrong) and their **effects**.
+  4. Score each failure mode for **Severity (S)**, **Occurrence (O)** and **Detectability (D)** (each typically 1–10).
+  5. Calculate the **Risk Priority Number (RPN) = S × O × D**.
+  6. Prioritise high RPN failure modes and **redesign** the process; re-score after changes.
+  - **RCA is reactive** (after an event); **FMEA is proactive** (before an event). JCI requires at least one proactive risk assessment (such as FMEA) of a high-risk process each year.
+- **Benchmarking** – comparing performance with the **best performers** (internal or external) to learn and set targets.
+- **Gantt chart** – a project planning tool showing tasks against time.
+
+## Summary
+- Flowcharts use standard symbols (oval, rectangle, diamond, arrow) to map processes at high-level, detailed or swim-lane level and, with value stream maps and Gemba walks, reveal delays, duplication and handoff problems so that ideal processes can be designed.
+- The fishbone diagram (Ishikawa) displays possible causes of a defined problem in categories such as people, patients, procedures, equipment, environment, communication and management; causes are brainstormed, then verified with data before acting.
+- The Pareto chart orders categories by frequency with a cumulative percentage line to identify the vital few causes (about 80/20), while remembering that rare severe events may still need priority.
+- Root cause analysis is a systematic, non-blaming investigation of serious events and near misses using a team, information gathering, timelines, fishbone and 5 Whys, causal statements and action plans that favour stronger system-level actions (forcing functions, simplification, automation) over weaker ones (training, policies), within a just culture and the Swiss cheese model.
+- Audits include clinical, internal, external, documentation, infection control, medication, facility and mortality audits; the clinical audit cycle selects a topic, sets standards, collects data, compares, implements change and re-audits, unlike research; internal audits use plans, trained auditors, checklists, reports, CAPA and follow-up, and tracers follow patient journeys.
+- Other tools include check sheets, histograms, scatter diagrams, run and control charts, brainstorming, affinity diagrams, proactive FMEA with RPN = severity × occurrence × detectability, benchmarking and Gantt charts.
+
+## Check your understanding
+1. What are the standard flowchart symbols for start/end, activity and decision?
+2. What is a swim-lane flowchart and why is it useful?
+3. List the steps to create a flowchart of a process.
+4. What categories are used in a health care fishbone diagram?
+5. Construct a fishbone outline for "high rate of patient falls in a medical ward".
+6. What is the Pareto principle?
+7. Complete the cumulative percentages for errors: A 50, B 25, C 15, D 10 (total 100). Which are the vital few?
+8. Why might a Pareto chart mislead?
+9. What is a sentinel event? Give four examples.
+10. Use the 5 Whys for "blood sample sent for the wrong patient".
+11. List the steps of a structured RCA.
+12. Classify these actions by strength: staff training, barcode scanning, new policy, removing concentrated KCl from wards, checklist.
+13. Explain the Swiss cheese model.
+14. Describe the clinical audit cycle with an example.
+15. How does clinical audit differ from research?
+16. What is FMEA and how is the RPN calculated?
+
+## Answers
+1. Oval for start/end, rectangle for an activity and diamond for a decision.
+2. A deployment flowchart in which each person or department has a lane, showing who does each step and highlighting handoffs where problems often occur.
+3. Define the process and its boundaries, involve those who do the work, walk the process, list steps, decisions and handoffs, draw and check the chart, analyse problems, design the ideal process.
+4. People, patients, policies and procedures, equipment and supplies, environment, communication/information and management.
+5. People – inadequate staffing at night, no falls training; patients – older age, sedatives, confusion, urgency; procedures – no falls risk assessment, no hourly rounding; equipment – beds without rails or low height, call bells not working; environment – wet floors, poor lighting, clutter; communication – risk not handed over; management – no monitoring of falls.
+6. A small number of causes (about 20 %) account for most problems (about 80 %) – the vital few and the trivial many.
+7. A 50 %, B 75 %, C 90 %, D 100 %; A and B (about 75–80 %) are the vital few.
+8. It counts frequency rather than severity, so rare but serious problems may appear unimportant.
+9. An unexpected event causing death or serious harm – e.g. wrong-site surgery, wrong-blood transfusion, infant abduction, inpatient suicide, retained foreign object.
+10. Wrong label on the sample → labels printed in batches in advance → labelling done at the nurse station, not at the bedside → no bedside labelling policy or printer → no system for positive patient identification at sample collection; actions include bedside labelling with two identifiers and barcode wristbands.
+11. Immediate safety actions and disclosure, form a team, gather information, build a timeline, identify causal and contributing factors, identify root causes and causal statements, develop a strong action plan, implement and measure, monitor and share learning.
+12. Stronger – barcode scanning, removing concentrated KCl; intermediate – checklist; weaker – staff training, new policy.
+13. Organisations have several layers of defence, each with weaknesses (latent conditions and active failures); harm occurs when the holes line up, so analysis should find and close holes in all layers.
+14. Select a topic, set standards, collect data, compare with standards, implement change and re-audit – e.g. sepsis antibiotics within one hour improved from 62 % to 88 % after a sepsis kit and screening tool.
+15. Audit measures current practice against existing standards; research creates new knowledge about what the best practice should be and needs ethics approval.
+16. A proactive risk assessment that identifies possible failure modes in a process and their effects; RPN = severity × occurrence × detectability.
+
+
+=== Unit 4 – Indicators: Study Notes
+## What you will learn in this unit
+- What quality indicators are and the characteristics of a good indicator
+- Clinical indicators and hospital efficiency indicators – definitions and calculation
+- Patient-safety indicators
+- Health care–associated infection rates – device-days and calculation
+- Measuring patient satisfaction and experience
+- Reporting – dashboards, run charts, control charts and benchmarking
+
+> Why this matters to you: "You cannot improve what you do not measure." Indicators tell a hospital how well it is doing, where problems are, and whether changes are working. Many indicators depend on data that you record every day – so accurate data collection is part of quality care.
+
+## 1. Quality indicators – basics
+- **Indicator** – a **measurable variable** used to **monitor** and **evaluate** the quality of important aspects of care; it **indicates** (points to) potential problems or good performance – it is not itself a direct measure of quality.
+- **Types of indicators (linked to Donabedian)**:
+  - **Structure indicators** – e.g. nurse-to-bed ratio, availability of a functioning defibrillator in every ward, percentage of staff trained in BLS.
+  - **Process indicators** – e.g. percentage of surgical patients receiving prophylactic antibiotics within 60 minutes before incision; hand hygiene compliance; percentage of discharge summaries completed within 24 hours.
+  - **Outcome indicators** – e.g. mortality rates, surgical site infection rate, re-admission rate, patient satisfaction.
+  - **Rate-based indicators** – events expressed as a proportion or rate (e.g. falls per 1,000 patient days).
+  - **Sentinel event indicators** – a single occurrence triggers investigation (e.g. wrong-site surgery, maternal death).
+- **Characteristics of a good indicator** – often summarised as **SMART** or "**RUMBA**" (Relevant, Understandable, Measurable, Behaviourable, Achievable):
+  - **Valid** – measures what it intends to measure.
+  - **Reliable** – gives consistent results when measured by different people.
+  - **Specific and sensitive** – detects true problems and changes.
+  - **Relevant** – linked to important aspects of care; useful for decisions.
+  - **Feasible** – data available at reasonable cost and effort.
+  - **Clearly defined** – exact **numerator**, **denominator**, inclusion and exclusion criteria, data source, frequency.
+  - **Actionable** – results can lead to improvement.
+  - **Risk-adjusted** where needed (for outcomes such as mortality).
+- **Indicator definition template (operational definition)**:
+
+| Element | Example – Surgical site infection rate |
+|---|---|
+| **Name** | Surgical site infection (SSI) rate |
+| **Rationale** | SSIs cause morbidity, longer stay and cost; largely preventable |
+| **Numerator** | Number of SSIs (per CDC/NHSN criteria) in patients undergoing clean surgeries in the month |
+| **Denominator** | Number of clean surgeries performed in the month |
+| **Formula** | (Numerator ÷ Denominator) × 100 |
+| **Unit** | Percentage (per 100 procedures) |
+| **Data source** | Infection control surveillance records, OT register |
+| **Frequency** | Monthly, reviewed quarterly |
+| **Responsibility** | Infection control nurse |
+| **Target/benchmark** | e.g. below the hospital's previous year rate or published benchmarks |
+
+- **NABH key performance indicators** – NABH standards require hospitals to monitor a set of **mandatory KPIs** (clinical, managerial, patient-safety and infection-related – e.g. time for initial assessment, medication errors, HAI rates, return to ICU, patient falls, transfusion reactions, waiting time, LAMA, discharge time, staff turnover) – check the current NABH list.
+
+## 2. Clinical indicators and hospital efficiency indicators
+- **Clinical indicators (examples)**:
+  - **Mortality rates** – **gross death rate** = (total deaths ÷ total discharges including deaths) × 100; **net death rate** (excluding deaths within 48 hours of admission) = (deaths after 48 h ÷ (discharges − deaths within 48 h)) × 100; condition-specific mortality (e.g. AMI, stroke) – needs **risk adjustment** (e.g. **standardised mortality ratio – SMR = observed deaths ÷ expected deaths**; SMR > 1 suggests more deaths than expected).
+  - **Unplanned re-admission within 30 days** (or 7/15 days) for the same condition = (re-admissions ÷ discharges) × 100.
+  - **Return to ICU within 48 hours of transfer out** = (returns ÷ ICU transfers out) × 100.
+  - **Return to OT** (unplanned re-exploration) rate.
+  - **Caesarean section rate** = (caesarean deliveries ÷ total deliveries) × 100 – WHO notes that rates above about **10–15 % at population level** are not associated with reduced mortality; facility rates depend on case mix (use the **Robson Ten-Group Classification** to compare).
+  - **Maternal mortality** (per 100,000 live births), **perinatal and neonatal mortality**.
+  - **Door-to-needle time** (thrombolysis in stroke – target ≤ **60 minutes**), **door-to-balloon time** (primary PCI in STEMI – target ≤ **90 minutes**), **door-to-ECG time** (≤ **10 minutes**).
+  - **Time to antibiotics in sepsis** (within 1 hour).
+  - **Percentage of patients with diabetes with HbA1c measured** (primary care).
+  - **Anaesthesia-related adverse events**, **unplanned intubation**.
+  - **Percentage of cases where the WHO surgical safety checklist was completed**.
+  - **Blood transfusion reactions** rate.
+- **Hospital efficiency (utilisation) indicators**:
+
+| Indicator | Formula | Example |
+|---|---|---|
+| **Bed occupancy rate (BOR)** | (Total inpatient days in a period ÷ (Number of beds × Number of days in the period)) × 100 | 100 beds, 30 days, 2,550 inpatient days → 2,550 ÷ 3,000 × 100 = **85 %** |
+| **Average length of stay (ALOS)** | Total inpatient days ÷ Number of discharges (including deaths) | 2,550 ÷ 600 = **4.25 days** |
+| **Bed turnover rate** | Number of discharges (including deaths) ÷ Number of beds | 600 ÷ 100 = **6 patients per bed per month** |
+| **Bed turnover interval** | (Available bed days − Inpatient days) ÷ Discharges | (3,000 − 2,550) ÷ 600 = **0.75 days** (time a bed lies empty between patients) |
+| **LAMA/DAMA rate** | (Patients leaving against medical advice ÷ total discharges) × 100 | Indicator of dissatisfaction or financial barriers |
+| **OPD waiting time** | Average time from registration to consultation | Target set by hospital |
+| **Discharge time** | Average time from discharge order to patient leaving | e.g. target under 3 hours |
+| **Laboratory turnaround time (TAT)** | Time from sample receipt (or collection) to result reporting | e.g. 90 % of emergency results within 1 hour |
+| **Equipment downtime** | Hours critical equipment is out of service ÷ total hours × 100 | |
+| **Staff turnover and absenteeism** | Staff leaving ÷ average staff × 100 | |
+
+- **Interpreting efficiency indicators** – a **very high BOR (> 90 %)** may mean overcrowding, infection risk and no surge capacity; a **low BOR** suggests under-use; **shorter ALOS** may indicate efficiency **or premature discharge** (check re-admissions – a **balancing measure**).
+
+## 3. Patient-safety indicators
+- **Patient-safety indicators (PSIs)** – measure **adverse events and harm** that are potentially **preventable**.
+  - The US **Agency for Healthcare Research and Quality (AHRQ) PSIs** use administrative data (e.g. pressure ulcer rate, iatrogenic pneumothorax, in-hospital fall with hip fracture, perioperative haemorrhage, postoperative sepsis, death among surgical patients with serious treatable complications ("failure to rescue")).
+  - **OECD Health Care Quality Indicators** include patient-safety measures for international comparison.
+- **Common patient-safety indicators in hospitals**:
+  - **Patient fall rate** = (number of inpatient falls ÷ total inpatient days) × **1,000** → falls per 1,000 patient days; also **falls with injury** rate.
+  - **Pressure injury (ulcer) incidence** = (new hospital-acquired pressure injuries (stage 2 and above) ÷ patients at risk or patient days) × 100 or × 1,000.
+  - **Medication error rate** – e.g. (number of medication errors ÷ number of prescriptions/doses/patient days) × 100 or × 1,000 – depends on reporting culture (a **rising reported rate** may reflect better reporting rather than worse safety).
+  - **Adverse drug reactions** reported.
+  - **Incidence of needle-stick injuries** (staff safety).
+  - **Wrong-patient, wrong-site, wrong-procedure events** (sentinel – target zero).
+  - **Retained foreign objects after surgery**.
+  - **Transfusion errors and reactions**.
+  - **Unplanned extubation**, **iatrogenic pneumothorax**.
+  - **Venous thromboembolism (VTE)** – % of patients assessed for VTE risk and given appropriate prophylaxis.
+  - **Patient identification errors**.
+  - **Restraint injuries**, **patient suicides/self-harm**.
+  - **Percentage of incidents reported as near misses** (a sign of a healthy reporting culture).
+- **Global Trigger Tool (IHI)** – a structured **review of a random sample of patient records** looking for "**triggers**" (e.g. naloxone given, transfusion, return to OT, sudden drop in haemoglobin, fall, re-admission) that suggest an adverse event – detects **many more adverse events** than voluntary reporting; expressed as **adverse events per 1,000 patient days**.
+
+## 4. Infection rates
+- **Health care–associated infections (HAIs)** – infections acquired during health care that were **not present or incubating at admission** (usually appearing **48 hours or more after admission**, or within defined periods after discharge or surgery). WHO estimates that in **acute-care hospitals**, about **7 in every 100 patients in high-income** and **15 in every 100 in low- and middle-income countries** acquire at least one HAI during their stay.
+- **HAI surveillance definitions** – hospitals commonly use the **US CDC National Healthcare Safety Network (NHSN)** definitions; India's **ICMR–AIIMS HAI surveillance network** and NABH guidance adapt these.
+- **Device-associated infection rates** – expressed **per 1,000 device-days** (because risk increases with each day the device is in place):
+
+| Indicator | Formula |
+|---|---|
+| **Central line–associated bloodstream infection (CLABSI) rate** | (Number of CLABSIs ÷ Number of **central line days**) × 1,000 |
+| **Catheter-associated urinary tract infection (CAUTI) rate** | (Number of CAUTIs ÷ Number of **urinary catheter days**) × 1,000 |
+| **Ventilator-associated pneumonia (VAP) / ventilator-associated event (VAE) rate** | (Number of VAPs ÷ Number of **ventilator days**) × 1,000 |
+| **Surgical site infection (SSI) rate** | (Number of SSIs ÷ Number of surgical procedures (of the specified type)) × 100 |
+| **Device utilisation ratio (DUR)** | Device days ÷ Patient days (e.g. central line days ÷ patient days) – shows how much devices are used |
+
+- **Device-days** – counted **daily at the same time** (e.g. every morning) by counting how many patients have the device in place; summed for the month.
+- **Worked example** – an ICU in one month has **420 central line days** and **3 CLABSIs**:
+  - CLABSI rate = 3 ÷ 420 × 1,000 = **7.1 per 1,000 central line days**.
+- **Worked example** – **500 urinary catheter days** and **2 CAUTIs** → 2 ÷ 500 × 1,000 = **4 per 1,000 catheter days**.
+- **Other infection-control indicators**:
+  - **Hand hygiene compliance** = (number of hand hygiene actions performed ÷ number of opportunities observed) × 100 – using the **WHO "My Five Moments for Hand Hygiene"** observation method (**before touching a patient**, **before clean/aseptic procedures**, **after body fluid exposure risk**, **after touching a patient**, **after touching patient surroundings**).
+  - **Bundle compliance** – percentage of patients in whom all elements of a **care bundle** were done (e.g. **central line insertion bundle** – hand hygiene, maximal sterile barrier precautions, **chlorhexidine** skin antisepsis, optimal site selection (avoid femoral in adults), daily review of line necessity with prompt removal).
+  - **Multidrug-resistant organism (MDRO) rates** – e.g. MRSA, carbapenem-resistant Enterobacterales (CRE) per 1,000 patient days.
+  - **Clostridioides difficile infection** rate.
+  - **Antibiotic consumption** – e.g. **days of therapy (DOT)** or **defined daily doses (DDD) per 1,000 patient days**; percentage of surgical prophylaxis stopped within 24 hours (antimicrobial stewardship).
+  - **Needle-stick injury rate** and **staff vaccination coverage** (hepatitis B).
+  - **Biomedical waste segregation compliance**.
+- **Use of infection data** – feedback to units (monthly), identify **outbreaks** (clusters above baseline), evaluate interventions (bundles), compare with **benchmarks** (e.g. NHSN, INICC, national network data) carefully because of differences in definitions and case mix.
+
+## 5. Patient satisfaction and experience
+- **Patient satisfaction** – the degree to which patients' **expectations** of care are met; **subjective** and influenced by expectations.
+- **Patient experience** – what **actually happened** during care (e.g. "Did the nurse explain your medicines?" "How long did you wait?") – more **actionable** than satisfaction.
+- **Patient-reported outcome measures (PROMs)** – patients' own reports of their **health status** (e.g. pain, function, quality of life after knee replacement – EQ-5D); **patient-reported experience measures (PREMs)** – patients' reports of **experience** of care.
+- **Dimensions of patient experience** (based on the Picker principles) – **respect for preferences**, **coordination of care**, **information and education**, **physical comfort**, **emotional support**, **involvement of family**, **continuity and transition**, **access to care**.
+- **Methods to measure**:
+  - **Questionnaires/surveys** – at discharge, by phone, SMS, online, or tablets in the facility; Likert scales (1–5); validated tools (e.g. the US **HCAHPS** survey, the UK **NHS Friends and Family Test** – "How likely are you to recommend our ward to friends and family?").
+  - **Net Promoter Score (NPS)** – "On a scale of 0–10, how likely are you to recommend us?" → **promoters (9–10)** minus **detractors (0–6)** as percentages; ranges from −100 to +100.
+  - **Comment cards**, suggestion boxes, **complaints and compliments**, **focus groups**, **patient interviews**, **"mystery patient"** visits, **social media and online reviews**, patient advisory councils.
+  - **India – Mera Aspataal ("My Hospital")** – launched by MoHFW in **2016**, collects patient feedback via **SMS, outbound calls, web portal and mobile app** from patients of public (and some private) facilities.
+- **Calculating a satisfaction score** – e.g. percentage of respondents rating "satisfied" or "very satisfied"; average score for each question; **response rate** must be reported (low response rates cause bias).
+- **Complaint management** – a **clear process**: easy ways to complain, acknowledgement (e.g. within 24–48 hours), investigation, response within defined time, **analysis of trends**, **learning and action**, feedback to the complainant; the **complaints register** is reviewed by management (NABH PRE chapter requirement).
+- **Using feedback** – share with staff, identify themes (e.g. Pareto of complaints), act on top issues, communicate "**You said, we did**" to patients.
+
+## 6. Reporting – presenting and using indicator data
+- **Data quality** – indicators are only useful if data are **accurate, complete, timely and consistent** – standard definitions, training for data collectors, validation checks, audits of data.
+- **Presentation methods**:
+  - **Tables** – exact values.
+  - **Bar charts** – compare categories (e.g. wards).
+  - **Run charts** – data plotted **over time** with the **median** line – used in improvement to detect non-random patterns. **Run chart rules (IHI)** for signals of change:
+    - **Shift** – **six or more consecutive points** all above or all below the median.
+    - **Trend** – **five or more consecutive points** all increasing or all decreasing.
+    - **Too few or too many runs** (crossings of the median) – suggests non-random pattern.
+    - **Astronomical point** – an obviously very different value.
+  - **Statistical process control (SPC) charts (control charts)** – run chart plus **mean** and **upper and lower control limits** (usually **±3 standard deviations** from the mean):
+    - **Common-cause variation** – random variation inherent in a **stable** process (points within limits, no patterns) – to improve, **change the system**.
+    - **Special-cause variation** – non-random, due to a specific cause (**points outside control limits**, shifts, trends) – **investigate** the specific cause.
+    - Types – **p-chart** (proportions), **u-chart** (rates such as infections per 1,000 device days), **XmR (I-chart)** (individual measurements such as waiting times), **c-chart** (counts).
+  - **Dashboards** – a single page or screen showing **key indicators** with **targets** and **traffic-light (RAG – red, amber, green)** status and trends; used by departments, quality committees and boards.
+  - **Balanced scorecard** – indicators in four perspectives: **financial**, **customer (patient)**, **internal processes**, **learning and growth**.
+- **Benchmarking** – comparing indicators **over time** (internal benchmarking), **between units**, and with **other hospitals or national/international data** (external benchmarking) – ensure **same definitions** and adjust for **case mix**.
+- **Reporting structure in a hospital**:
+  - Department collects data → **quality department** compiles and validates → **monthly/quarterly reports** to the **Quality and Patient Safety Committee** → **management review** and board → **actions** assigned → **feedback** to staff (notice boards, meetings).
+  - External reporting – to **NABH** (as required), **state health departments** (HMIS for public facilities), **disease surveillance (IDSP/IHIP)**, **pharmacovigilance (PvPI)**, **haemovigilance (HvPI)**, **materiovigilance (MvPI)** programmes, insurance schemes.
+- **Using indicators wisely** – avoid "**gaming**" (manipulating data to meet targets), avoid blame, look at **trends not single points**, use **balancing measures**, involve front-line staff in interpreting data, and link indicators to **improvement projects**.
+
+## Summary
+- Indicators are measurable variables that point to quality issues; they may be structure, process or outcome, rate-based or sentinel, and must be valid, reliable, relevant, feasible, clearly defined (numerator, denominator, source, frequency), actionable and risk-adjusted where needed, with NABH requiring a set of KPIs.
+- Clinical indicators include gross and net death rates, SMR, re-admissions, returns to ICU and OT, caesarean rates (Robson), maternal and perinatal mortality and door-to-needle, door-to-balloon, door-to-ECG and sepsis antibiotic times; efficiency indicators include bed occupancy, ALOS, bed turnover rate and interval, LAMA, waiting, discharge and turnaround times, interpreted together with balancing measures.
+- Patient-safety indicators include falls per 1,000 patient days, pressure injuries, medication errors (affected by reporting culture), sentinel events, transfusion and VTE measures and near-miss reporting, with AHRQ PSIs and the IHI Global Trigger Tool detecting more harm than voluntary reports.
+- HAI rates use CDC/NHSN definitions; CLABSI, CAUTI and VAP are expressed per 1,000 device-days and SSI per 100 procedures, alongside device utilisation, hand hygiene compliance (WHO five moments), bundle compliance, MDRO, antibiotic consumption and staff safety indicators.
+- Patient satisfaction and experience are measured with surveys (HCAHPS, Friends and Family Test, NPS), PROMs and PREMs, complaints, focus groups and India's Mera Aspataal, with robust complaint management and "you said, we did" feedback.
+- Reporting relies on good data quality and uses tables, bar charts, run charts (shift, trend, runs, astronomical point), SPC charts (common versus special cause; p, u, XmR, c charts), dashboards with RAG status, balanced scorecards and benchmarking, flowing through quality committees to action and staff feedback while avoiding gaming and blame.
+
+## Check your understanding
+1. Define a quality indicator and give one structure, one process and one outcome indicator.
+2. List six characteristics of a good indicator.
+3. What should an indicator definition include?
+4. Calculate the bed occupancy rate for a 50-bed ward with 1,240 inpatient days in a 31-day month.
+5. Calculate ALOS and bed turnover rate for 1,240 inpatient days and 310 discharges in 50 beds.
+6. What does an SMR of 1.3 suggest?
+7. Why might a rising medication error rate not mean care is getting worse?
+8. Calculate the fall rate for 6 falls in 4,000 patient days.
+9. Calculate the VAP rate for 2 VAPs in 250 ventilator days.
+10. What are the WHO five moments for hand hygiene?
+11. Distinguish patient satisfaction, patient experience, PROMs and PREMs.
+12. How is the Net Promoter Score calculated?
+13. What are the run chart rules for a shift and a trend?
+14. Distinguish common-cause and special-cause variation.
+15. What is a dashboard with RAG status?
+
+## Answers
+1. A measurable variable used to monitor and evaluate important aspects of care – e.g. structure: nurse-to-bed ratio; process: antibiotic prophylaxis within 60 minutes; outcome: surgical site infection rate.
+2. Any six: valid, reliable, specific and sensitive, relevant, feasible, clearly defined, actionable, risk-adjusted where needed.
+3. Name, rationale, numerator, denominator, formula, unit, inclusions and exclusions, data source, frequency, responsibility and target.
+4. 1,240 ÷ (50 × 31) × 100 = 1,240 ÷ 1,550 × 100 = 80 %.
+5. ALOS = 1,240 ÷ 310 = 4 days; bed turnover rate = 310 ÷ 50 = 6.2 patients per bed in the month.
+6. About 30 % more deaths than expected for the case mix, which needs investigation.
+7. It may reflect improved reporting in a better safety culture rather than more errors.
+8. 6 ÷ 4,000 × 1,000 = 1.5 falls per 1,000 patient days.
+9. 2 ÷ 250 × 1,000 = 8 per 1,000 ventilator days.
+10. Before touching a patient, before clean or aseptic procedures, after body fluid exposure risk, after touching a patient, after touching patient surroundings.
+11. Satisfaction is whether expectations were met; experience is what actually happened; PROMs are patients' reports of their health status; PREMs are patients' reports of their experience of care.
+12. Percentage of promoters (scores 9–10) minus percentage of detractors (scores 0–6).
+13. A shift is six or more consecutive points all above or all below the median; a trend is five or more consecutive points all increasing or all decreasing.
+14. Common-cause variation is random variation in a stable system that requires system change to improve; special-cause variation is non-random, from a specific cause, and should be investigated.
+15. A single display of key indicators with targets and trends, using red, amber and green colours to show performance status.
+
+=== Unit 5 – Patient Safety: Study Notes
+## What you will learn in this unit
+- The scale of unsafe care and the global patient safety movement
+- WHO patient safety initiatives and international patient safety goals
+- Incident reporting – types of incidents and the reporting process
+- Medication safety
+- The WHO Surgical Safety Checklist
+- Building a safety culture – just culture, human factors and teamwork
+
+> Why this matters to you: health care is meant to heal, yet unsafe care harms millions of patients every year – often through preventable errors such as wrong medicines, infections and falls. Every health worker can prevent harm by following safe practices, speaking up, and reporting incidents so that the system can learn.
+
+## 1. The scale of the problem and the patient safety movement
+- **Patient safety** – "**the absence of preventable harm to a patient** and reduction of risk of unnecessary harm associated with health care to an acceptable minimum" (WHO). WHO also describes patient safety as "**a framework of organised activities that creates cultures, processes, procedures, behaviours, technologies and environments in health care that consistently and sustainably lower risks, reduce the occurrence of avoidable harm, make error less likely and reduce its impact when it does occur**".
+- **Landmark evidence**:
+  - **"To Err is Human: Building a Safer Health System"** – US Institute of Medicine report (**1999**) – estimated that **44,000 to 98,000 people die each year in US hospitals** as a result of **medical errors**; it emphasised that most errors result from **faulty systems, not bad people**, and launched the modern patient safety movement.
+  - **Harvard Medical Practice Study** (1991) – adverse events in about **3.7 %** of hospitalisations.
+- **Global burden (WHO estimates)**:
+  - About **1 in 10 patients** is harmed in health care, and **over 3 million deaths** occur each year due to unsafe care; around **50 % of harm is preventable**.
+  - In **low- and middle-income countries**, as many as **4 in 100 people die** from unsafe care.
+  - **Medication errors** cost an estimated **US$42 billion** annually worldwide.
+  - **Leading sources of harm** – **medication errors**, **health care–associated infections**, **unsafe surgical care**, **diagnostic errors**, **patient falls**, **pressure injuries**, **venous thromboembolism**, **unsafe transfusions**, **patient misidentification**, **unsafe injection practices**, **sepsis**, **radiation errors**.
+- **WHO global initiatives**:
+  - **World Alliance for Patient Safety (2004)** – later the WHO Patient Safety Programme.
+  - **Global Patient Safety Challenges**:
+    1. "**Clean Care is Safer Care**" (**2005**) – hand hygiene and HAI prevention; **WHO Guidelines on Hand Hygiene in Health Care (2009)**; **5 May** is **World Hand Hygiene Day**.
+    2. "**Safe Surgery Saves Lives**" (**2007–2008**) – the **WHO Surgical Safety Checklist** (Section 5).
+    3. "**Medication Without Harm**" (**2017**) – goal to **reduce severe avoidable medication-related harm by 50 % in 5 years**; focus on **high-risk situations, polypharmacy and transitions of care**.
+  - **High 5s Project** – standard operating protocols for five safety problems (e.g. concentrated injectable medicines, medication accuracy at transitions (medication reconciliation), correct procedure at correct body site).
+  - **World Health Assembly resolution WHA72.6 (2019)** – "**Global action on patient safety**" – established **World Patient Safety Day** on **17 September** each year (themes have included health worker safety, safe maternal and newborn care, medication safety, patient engagement, diagnostic safety and child safety).
+  - **Global Patient Safety Action Plan 2021–2030** – vision "**a world in which no one is harmed in health care, and every patient receives safe and respectful care, every time, everywhere**"; **seven strategic objectives**: (1) policies to eliminate avoidable harm, (2) high-reliability systems, (3) safety of clinical processes, (4) patient and family engagement, (5) health worker education, skills and safety, (6) information, research and risk management, (7) synergy, partnership and solidarity.
+  - **Patient Safety Rights Charter (2024)** – WHO charter setting out patients' rights relating to safety.
+- **India**:
+  - **National Patient Safety Implementation Framework (2018–2025)** – MoHFW – covering policy, infrastructure, capacity, reporting and learning systems, patient engagement, research and monitoring.
+  - **Kayakalp**, **NQAS**, **NABH**, **Pharmacovigilance Programme of India (PvPI)**, **Haemovigilance Programme (HvPI)**, **Materiovigilance Programme (MvPI)**, the **Charter of Patients' Rights** (NHRC/MoHFW, 2018–2019), and **National Action Plan on Antimicrobial Resistance** support patient safety.
+  - **Society of Patient Safety** groups and hospital safety committees.
+
+## 2. WHO patient safety goals and international patient safety goals
+- **International Patient Safety Goals (IPSG)** – JCI (Unit 2) – widely adopted as the core safety practices in hospitals (also reflected in NABH standards):
+
+| Goal | Key practices |
+|---|---|
+| **1. Identify patients correctly** | Use **at least two identifiers** (e.g. **full name and date of birth or hospital ID number**) – **never** bed number or room; **identification wristbands**; verify identity **before** giving medicines, blood, taking samples, procedures and treatments; label samples **at the bedside in the presence of the patient**; special care with **same names**, newborns, unconscious and unknown patients |
+| **2. Improve effective communication** | **Read-back** of **verbal and telephone orders** and **critical test results**; avoid verbal orders except in emergencies; **standardised handover** (SBAR, I-PASS); **list of prohibited abbreviations** (e.g. "U" for units, "IU", "QD", trailing zeros "1.0 mg", lack of leading zero ".5 mg") |
+| **3. Improve safety of high-alert medications** | Lists of **high-alert medications**; **concentrated electrolytes** (e.g. **potassium chloride**, hypertonic saline) **removed from patient care areas** or stored securely and labelled; **LASA** management; **independent double checks** |
+| **4. Ensure safe surgery** | **Pre-procedure verification**, **site marking** by the person performing the procedure (with patient involvement), **time-out** before the procedure; WHO checklist |
+| **5. Reduce the risk of HAIs** | **Hand hygiene programme** based on WHO guidelines, compliance monitoring; bundles |
+| **6. Reduce the risk of harm from falls** | **Falls risk assessment** on admission and when condition changes (e.g. **Morse Fall Scale**), interventions for at-risk patients (low beds, non-slip footwear, call bells within reach, regular rounding, assistance with toileting, medication review), post-fall review |
+
+- **Other key safety areas** – **VTE prevention**, **pressure injury prevention** (risk assessment with **Braden scale**, repositioning, support surfaces, nutrition), **early warning scores** and **rapid response teams** for deteriorating patients (e.g. **NEWS2**), **safe blood transfusion**, **safe injection practices** (one needle, one syringe, only one time), **radiation safety**, **diagnostic safety** (follow-up of test results), **suicide prevention** in hospitals, **patient engagement** ("**Speak up**" campaigns encouraging patients to ask questions).
+
+## 3. Incident reporting
+- **Key definitions (based on WHO International Classification for Patient Safety)**:
+
+| Term | Definition | Example |
+|---|---|---|
+| **Patient safety incident** | An event or circumstance that **could have resulted, or did result**, in unnecessary harm to a patient | Any of below |
+| **Near miss ("good catch")** | An incident that **did not reach the patient** (caught in time) | Wrong drug dispensed but noticed by the nurse before administration |
+| **No-harm incident** | Incident **reached the patient** but **no discernible harm** resulted | Paracetamol given twice by mistake – no harm |
+| **Adverse event (harmful incident)** | Incident that **resulted in harm** to the patient | Fall resulting in hip fracture |
+| **Sentinel event** | An unexpected occurrence involving **death or serious physical or psychological injury**, or the risk thereof – signals need for immediate investigation (RCA) | Wrong-site surgery, wrong-blood transfusion, infant abduction, inpatient suicide, maternal death, unexpected death |
+| **Never event** (NHS term) | Serious, **largely preventable** incidents that **should never happen** if available preventive measures are in place | Wrong-site surgery, retained foreign object, wrong-route administration of chemotherapy, misplaced nasogastric tube not detected, transfusion of ABO-incompatible blood |
+| **Reportable circumstance** | A situation with significant potential for harm, but no incident occurred | Broken bed rail noticed on the ward |
+| **Adverse drug reaction (ADR)** | Unintended harmful response to a medicine at normal doses | Rash after antibiotic (report to PvPI) |
+| **Medication error** | Any **preventable** event that may cause or lead to inappropriate medication use or patient harm | Wrong dose, wrong patient |
+
+- **Severity classification** – e.g. **no harm, mild, moderate, severe, death** (WHO); hospitals often use a **risk matrix** (likelihood × consequence) to grade incidents and decide the level of investigation.
+- **Why report?** – to **learn and prevent recurrence**, identify **trends and system weaknesses**, share lessons, meet **legal and accreditation** requirements (NABH PSQ chapter), support **open disclosure** to patients. Studies show that **voluntary reporting captures only a small fraction** of incidents – so a **culture that encourages reporting** is vital.
+- **Characteristics of a good reporting system (WHO guidelines)** – **non-punitive**, **confidential**, **independent**, **timely** analysis, **expert analysis**, **systems-oriented**, **responsive** (feedback and action).
+- **The incident reporting process (typical)**:
+  1. **Immediate action** – ensure patient safety, provide care, inform the doctor in charge.
+  2. **Report** – complete the **incident report form** (paper or electronic) **as soon as possible** (e.g. within **24 hours**, sentinel events **immediately** to the quality department/management): what happened, when, where, who was involved (roles), immediate actions, outcome – **factual, objective, no blame**.
+  3. **Do not** record the incident report in the patient's medical record (record the **clinical facts** and care given in the medical record; the incident report is a separate quality document).
+  4. **Grading and review** by the quality/patient safety department – decide the level of investigation (local review, **RCA** for sentinel/serious events).
+  5. **Investigation and analysis** (Unit 3).
+  6. **Actions** and **feedback** to the reporter and staff – "**closing the loop**" encourages future reporting.
+  7. **Trend analysis** – monthly/quarterly reports to the patient safety committee.
+- **Open disclosure (duty of candour)** – honest communication with patients and families when harm occurs: acknowledge, **apologise** ("I am sorry this happened"), explain what happened (facts known so far), what is being done, and how recurrence will be prevented; support the patient and family; document the disclosure. Many countries have **legal duties of candour** (e.g. England).
+- **Second victims** – health workers involved in serious incidents often suffer **guilt, anxiety, depression and burnout**; organisations should provide **peer support** and avoid blame.
+
+## 4. Medication safety
+- **The medication use process** – **prescribing** → **transcribing** → **dispensing** → **administering** → **monitoring**; errors can occur at any stage (studies show most occur during **prescribing** and **administration**).
+- **Types of medication errors** – **wrong drug**, **wrong dose** (including **decimal point and unit errors** – e.g. 10-fold errors), **wrong route** (e.g. **intrathecal vincristine** – often fatal), **wrong patient**, **wrong time** or omitted dose, **wrong frequency**, **wrong duration**, **wrong dosage form**, **drug–drug interactions**, **allergy** not checked, **duplication**, **monitoring errors** (e.g. warfarin without INR), **expired drugs**.
+- **High-alert medications** (ISMP – Institute for Safe Medication Practices) – drugs with a **heightened risk of causing significant harm** when used in error:
+  - **Insulin**, **anticoagulants** (heparin, warfarin, DOACs), **concentrated electrolytes** (**potassium chloride concentrate**, **hypertonic sodium chloride**, magnesium sulphate concentrate), **opioids**, **sedatives** (IV midazolam), **neuromuscular blocking agents**, **chemotherapy**, **inotropes and vasopressors** (adrenaline, noradrenaline, dopamine), **thrombolytics**, **oral methotrexate** (weekly dosing errors), **IV digoxin**, **epidural/intrathecal medications**.
+  - **Safety strategies** – restricted storage, **standard concentrations**, **pre-mixed infusions**, **smart infusion pumps** with dose limits, **independent double checks**, **distinct labels** ("HIGH ALERT" stickers), protocols, limiting access.
+- **Look-alike sound-alike (LASA) medicines** – similar names or packaging (e.g. **hydroxyzine–hydralazine**, **Losec–Lasix** (brand names), **dopamine–dobutamine**, **morphine–hydromorphone**, **vinblastine–vincristine**, **chlorpromazine–chlorpropamide**):
+  - **Tall man lettering** (e.g. DOPamine vs DOBUTamine, hydrOXYzine vs hydrALAZINE).
+  - **Separate storage**, LASA lists and alert labels.
+  - Prescribe with **generic names**, include **indication** on prescriptions.
+  - **Read-back** of verbal orders.
+- **The "rights" of medication administration** – traditionally **5 rights** (**right patient, right drug, right dose, right route, right time**), expanded to include **right documentation**, **right reason/indication**, **right response/monitoring**, **right to refuse**, **right education**, **right form**.
+- **Other medication safety practices**:
+  - **Legible prescriptions** – **capital letters** or electronic prescribing (**CPOE**) with **clinical decision support** (allergy and interaction alerts); India – **NMC** guidance recommends **generic names** and legible prescriptions.
+  - **Avoid dangerous abbreviations** (U, IU, QD, trailing zeros, missing leading zeros, "μg" – write "**micrograms**").
+  - **Medication reconciliation** – creating the **most accurate list of all medicines** the patient is taking and comparing it with orders **at admission, transfer and discharge** – reduces errors at **transitions of care**.
+  - **Barcode medication administration (BCMA)** – scanning patient wristband and medicine before giving.
+  - **Pharmacist involvement** – clinical pharmacists on ward rounds, prescription review.
+  - **Patient education** – encourage patients to know their medicines and ask questions ("**5 Moments for Medication Safety**" – WHO patient tool: starting a medication, taking it, adding a medication, reviewing it, stopping it).
+  - **Safe storage** – temperature, expiry checks, **narcotics** in double-locked cupboards with registers (NDPS rules).
+  - **Antimicrobial stewardship** – right antibiotic, dose and duration to reduce resistance (India – **ICMR Antimicrobial Stewardship Programme**, **Chennai Declaration**).
+  - **Reporting ADRs** to the **Pharmacovigilance Programme of India (PvPI)** – through ADR monitoring centres, the **ADR reporting form**, mobile app or **toll-free helpline 1800-180-3024**.
+
+## 5. The WHO Surgical Safety Checklist
+- **Background** – an estimated **over 300 million surgical operations** are performed worldwide each year; complications are common and many are preventable. WHO's **"Safe Surgery Saves Lives"** challenge developed the **Surgical Safety Checklist (2008)**.
+- **Evidence** – a landmark study in **eight hospitals in eight countries** (including **India**) (Haynes et al., *New England Journal of Medicine*, **2009**) found that using the checklist reduced **deaths from 1.5 % to 0.8 %** and **inpatient complications from 11 % to 7 %**.
+- **Structure – 19 items in three phases** (can be adapted locally, but core items should not be removed):
+
+| Phase | When | Key checks (led by a checklist coordinator, usually the circulating nurse) |
+|---|---|---|
+| **Sign In** | **Before induction of anaesthesia** (nurse and anaesthetist, at least) | Patient has **confirmed identity, site, procedure and consent**; **site marked** (or not applicable); **anaesthesia machine and medication check** complete; **pulse oximeter** on the patient and functioning; does the patient have a **known allergy**? **difficult airway or aspiration risk** (equipment/assistance available)? **risk of > 500 mL blood loss** (> 7 mL/kg in children) – adequate IV access and fluids planned? |
+| **Time Out** | **Before skin incision** (nurse, anaesthetist and surgeon) | All team members **introduce themselves by name and role**; confirm **patient's name, procedure and where the incision will be made**; has **antibiotic prophylaxis** been given within the **last 60 minutes**? **Anticipated critical events** – surgeon: critical or non-routine steps, case duration, anticipated blood loss; anaesthetist: patient-specific concerns; nursing team: **sterility** (including indicator results) confirmed, equipment issues; is **essential imaging displayed**? |
+| **Sign Out** | **Before the patient leaves the operating room** (nurse, anaesthetist and surgeon) | Nurse verbally confirms: **name of the procedure** recorded; **instrument, sponge and needle counts** are correct; **specimen labelling** (read aloud including patient name); whether there are any **equipment problems** to be addressed; surgeon, anaesthetist and nurse review **key concerns for recovery and management** of the patient |
+
+- **Implementation tips** – leadership support, adapting to local context (without removing core items), training, a "**checklist champion**", making it a **real conversation** (not a tick-box exercise), auditing **compliance and quality** of checklist use, and feedback.
+- **Related practices** – **Universal Protocol** (JCI/TJC) for preventing wrong-site, wrong-procedure and wrong-person surgery – **pre-procedure verification**, **site marking** and **time-out**; also applied in **procedure rooms** (cath lab, endoscopy, interventional radiology, bedside procedures).
+- **Adaptations** – **WHO Safe Childbirth Checklist** (2015) for facility-based childbirth (four pause points – on admission, just before pushing/caesarean, within 1 minute after birth, before discharge); trauma and anaesthesia checklists.
+
+## 6. Building a safety culture
+- **Safety culture** – "**the product of individual and group values, attitudes, perceptions, competencies and patterns of behaviour** that determine the commitment to, and the style and proficiency of, an organisation's health and safety management" (UK Health and Safety Commission).
+- **Features of a positive safety culture**:
+  - **Leadership commitment** to safety (e.g. leadership **safety walk-rounds**).
+  - **Open communication** – staff feel free to **speak up** about concerns ("**psychological safety**" – Amy Edmondson).
+  - **Reporting culture** – incidents and near misses reported without fear.
+  - **Just culture** – balancing **accountability** and **learning** (Section below).
+  - **Learning culture** – learning from incidents and sharing lessons.
+  - **Teamwork** across professions and departments.
+  - **Patient and family engagement**.
+- **Just culture (David Marx)** – a fair approach to accountability:
+
+| Behaviour | Description | Response |
+|---|---|---|
+| **Human error** | Inadvertent action – slip, lapse, mistake (e.g. picked the wrong vial) | **Console** the person; **fix the system** |
+| **At-risk behaviour** | A choice where risk is not recognised or is believed justified (e.g. **shortcuts**, workarounds that have become normal – "normalisation of deviance") | **Coach** – understand why, remove incentives for the shortcut, make the safe way easier |
+| **Reckless behaviour** | **Conscious disregard** of a substantial and unjustifiable risk (e.g. working under the influence of alcohol) | **Sanction/discipline** |
+
+  - Tools such as the **NHS "Just Culture Guide"** ask: was there intent to harm? incapacity (health, substance)? did the person follow agreed protocols? would others in the same situation have acted similarly (**substitution test**)? are there mitigating circumstances?
+- **Human factors (ergonomics)** – the science of how **people interact with systems, equipment, environments and each other**; designing systems that make it **easy to do the right thing and hard to do the wrong thing**:
+  - **Contributing human factors** – **fatigue**, stress, **workload**, **interruptions and distractions** (e.g. "**do not disturb**" vests during medication rounds), poor equipment design, poor lighting, **communication failures**, **hierarchy** (junior staff afraid to speak up).
+  - **Types of human error (Reason)** – **slips** (doing the wrong action – attention failure), **lapses** (forgetting – memory failure), **mistakes** (wrong plan – knowledge or rule-based), and **violations** (deliberate deviations).
+  - **Design solutions** – **standardisation**, **simplification**, **checklists**, **forcing functions**, **automation**, **visual cues**, reducing reliance on memory.
+- **Teamwork and communication tools**:
+  - **SBAR** (Situation, Background, Assessment, Recommendation).
+  - **Read-back/check-back** and **closed-loop communication**.
+  - **Briefings and debriefings** (e.g. before and after surgery or shifts – "**safety huddles**").
+  - **CUS** – "**I am Concerned – I am Uncomfortable – this is a Safety issue**" (escalating concern), and the "**two-challenge rule**" – voice a concern at least twice; if ignored, escalate.
+  - **TeamSTEPPS** (AHRQ/US Department of Defense) – a teamwork system with four core skills: **team leadership, situation monitoring, mutual support and communication**.
+  - **Crew resource management (CRM)** – originally from **aviation**, adapted to health care (OT, ICU, emergency).
+- **High-reliability organisations (HROs)** – organisations (e.g. aviation, nuclear power) that operate in high-risk environments with **very few accidents**. Five principles (Weick and Sutcliffe): **preoccupation with failure**, **reluctance to simplify**, **sensitivity to operations**, **commitment to resilience**, **deference to expertise**.
+- **Measuring safety culture** – validated surveys such as the **AHRQ Hospital Survey on Patient Safety Culture (HSOPSC)** and the **Safety Attitudes Questionnaire (SAQ)** – results guide improvement.
+- **Patient engagement** – involving patients in their own safety (asking about identity, medicines and hand hygiene), in incident disclosure, and as partners in improvement (**WHO Patients for Patient Safety** programme).
+- **Health worker safety** – "**Health worker safety: a priority for patient safety**" (World Patient Safety Day 2020) – protection from infection, violence, musculoskeletal injury and burnout, since unsafe conditions for staff create unsafe care.
+
+## Summary
+- Patient safety is the absence of preventable harm; the IOM's "To Err is Human" (1999) showed that errors arise mainly from faulty systems; WHO estimates that 1 in 10 patients is harmed and over 3 million die annually from unsafe care, with medication errors, HAIs, unsafe surgery, diagnostic errors, falls and other harms; WHO's challenges (Clean Care, Safe Surgery, Medication Without Harm), World Patient Safety Day (17 September), the Global Patient Safety Action Plan 2021–2030 and India's National Patient Safety Implementation Framework drive action.
+- The six International Patient Safety Goals – two-identifier patient identification, effective communication with read-back and banned abbreviations, high-alert medication safety, safe surgery with site marking and time-out, hand hygiene and fall risk reduction – are complemented by VTE, pressure injury, deterioration, transfusion, injection, diagnostic and patient engagement practices.
+- Incidents range from reportable circumstances and near misses to no-harm incidents, adverse events, sentinel events and never events; good reporting systems are non-punitive, confidential, timely, expert, systems-oriented and responsive, with immediate action, factual reporting separate from the medical record, grading, investigation, feedback, trend analysis, open disclosure and support for second victims.
+- Medication safety covers the whole medication use process, error types, high-alert medicines with restricted storage and double checks, LASA strategies such as tall man lettering, the expanded rights of administration, legible or electronic prescribing, avoiding dangerous abbreviations, medication reconciliation, barcode administration, pharmacist and patient involvement, antimicrobial stewardship and PvPI reporting.
+- The WHO Surgical Safety Checklist (2008) – Sign In before anaesthesia, Time Out before incision and Sign Out before leaving the OR – reduced deaths from 1.5 % to 0.8 % and complications from 11 % to 7 %, and should be a real team conversation; related tools include the Universal Protocol and the Safe Childbirth Checklist.
+- A safety culture combines leadership commitment, psychological safety, reporting, just culture (console human error, coach at-risk behaviour, sanction recklessness), learning, teamwork tools (SBAR, read-back, huddles, CUS, two-challenge rule, TeamSTEPPS, CRM), human factors design, high-reliability principles, culture surveys, patient engagement and health worker safety.
+
+## Check your understanding
+1. Define patient safety.
+2. What was the significance of "To Err is Human"?
+3. List WHO's three Global Patient Safety Challenges.
+4. When is World Patient Safety Day and what is the vision of the Global Patient Safety Action Plan?
+5. List the six International Patient Safety Goals.
+6. Why should bed numbers never be used to identify patients?
+7. Distinguish a near miss, a no-harm incident, an adverse event and a sentinel event.
+8. Give four examples of never events.
+9. What are the characteristics of a good incident reporting system?
+10. Why should the incident report not be filed in the medical record?
+11. What is open disclosure?
+12. List eight high-alert medications.
+13. What is tall man lettering? Give two examples.
+14. What is medication reconciliation and when is it done?
+15. Describe the three phases of the WHO Surgical Safety Checklist with two checks in each.
+16. Explain the just culture responses to human error, at-risk behaviour and reckless behaviour.
+17. List the five principles of high-reliability organisations.
+
+## Answers
+1. The absence of preventable harm to a patient and reduction of the risk of unnecessary harm associated with health care to an acceptable minimum.
+2. The 1999 IOM report estimated 44,000–98,000 deaths a year in US hospitals from medical errors and showed that most errors come from faulty systems rather than bad people, launching the patient safety movement.
+3. Clean Care is Safer Care, Safe Surgery Saves Lives and Medication Without Harm.
+4. 17 September; a world in which no one is harmed in health care and every patient receives safe and respectful care, every time, everywhere.
+5. Identify patients correctly, improve effective communication, improve safety of high-alert medications, ensure safe surgery, reduce the risk of HAIs and reduce the risk of harm from falls.
+6. Patients move between beds and rooms, so bed numbers do not reliably identify the person and lead to wrong-patient errors.
+7. A near miss does not reach the patient; a no-harm incident reaches the patient without harm; an adverse event causes harm; a sentinel event involves death or serious injury and needs immediate investigation.
+8. Any four: wrong-site surgery, retained foreign object, wrong-route chemotherapy, undetected misplaced nasogastric tube, ABO-incompatible transfusion.
+9. Non-punitive, confidential, independent, timely, expert analysis, systems-oriented and responsive with feedback and action.
+10. It is a confidential quality-improvement document; the medical record should contain the clinical facts and care given, not the incident analysis.
+11. Honest communication with the patient and family after harm – acknowledging, apologising, explaining what happened and what is being done to prevent recurrence, with support and documentation.
+12. Any eight: insulin, heparin, warfarin, concentrated potassium chloride, hypertonic saline, opioids, IV sedatives, neuromuscular blockers, chemotherapy, inotropes and vasopressors, thrombolytics, oral methotrexate, epidural or intrathecal medicines.
+13. Using upper-case letters to highlight the different parts of look-alike drug names – e.g. DOPamine/DOBUTamine, hydrOXYzine/hydrALAZINE.
+14. Creating the most accurate list of a patient's medicines and comparing it with current orders at admission, transfer and discharge to prevent errors at transitions.
+15. Sign In before induction – identity, site, procedure and consent confirmed, pulse oximeter working, allergy and airway risk checked; Time Out before incision – team introductions, patient and procedure confirmed, antibiotics within 60 minutes, critical events discussed; Sign Out before leaving – procedure recorded, counts correct, specimens labelled, recovery concerns reviewed.
+16. Human error – console the person and fix the system; at-risk behaviour – coach and make the safe way easier; reckless behaviour – sanction.
+17. Preoccupation with failure, reluctance to simplify, sensitivity to operations, commitment to resilience and deference to expertise.
+
+=== Practical Guide – Quality Management & Accreditation
+## About this practical guide
+This guide turns the five units into **skills you can practise** in the classroom and during supervised placements in the quality department, wards and operation theatres. Work through each activity with your trainer. Items marked ★ are **critical** – you must perform them correctly every time.
+
+> Confidentiality first: when using real hospital data or incident reports for practice, remove all patient and staff identifiers, and follow the hospital's rules on data access.
+
+## Activity 1 – Fishbone diagram exercise
+- **Aim**: to identify root causes of a quality problem using a fishbone diagram.
+- **Problem (example)**: "**Patients in the medical OPD wait more than 2 hours from registration to consultation.**"
+- **Steps**:
+  1. ★ Write a **clear, specific problem statement** at the head of the fish.
+  2. Draw the main bones: **People, Patients, Procedures, Equipment/IT, Environment, Communication, Management**.
+  3. Brainstorm causes in a group of 5–6 (10–15 minutes), asking "Why?" for each cause to add sub-causes.
+  4. ★ Focus on **system causes** – do not name or blame individuals.
+  5. Use **multi-voting** (each member gets 3 votes) to select the most likely root causes.
+  6. ★ Plan how to **verify** the top causes with data (e.g. time-and-motion study, check sheet of doctor arrival times, patient arrival pattern by hour).
+  7. Suggest change ideas and design a first **PDSA** test.
+- **Sample causes** – doctors start late due to ward rounds; all patients given the same appointment time (8 a.m.); single registration counter; manual records retrieval; patients sent back and forth for billing; no queue management system; lack of signage.
+- **Output**: completed fishbone, voted root causes, verification plan and a PDSA plan.
+
+## Activity 2 – Indicator calculation
+- **Aim**: to calculate and interpret common indicators accurately.
+- **Data set (one month, 31 days, 120-bed hospital)**:
+  - Inpatient days: **3,348**; discharges (including deaths): **930**; deaths: **19** (6 within 48 hours of admission).
+  - ICU: central line days **460**, CLABSIs **2**; urinary catheter days **610**, CAUTIs **3**; ventilator days **280**, VAPs **2**.
+  - Falls: **5**; medication errors reported: **14** (of which 9 near misses).
+  - Hand hygiene audit: **312** actions in **400** opportunities.
+  - Patient survey: 250 respondents – 175 rated 9–10, 50 rated 7–8, 25 rated 0–6.
+- **Tasks and answers**:
+
+| Indicator | Calculation | Result |
+|---|---|---|
+| Bed occupancy rate | 3,348 ÷ (120 × 31) × 100 = 3,348 ÷ 3,720 × 100 | **90 %** |
+| ALOS | 3,348 ÷ 930 | **3.6 days** |
+| Bed turnover rate | 930 ÷ 120 | **7.75 per bed** |
+| Turnover interval | (3,720 − 3,348) ÷ 930 | **0.4 days** |
+| Gross death rate | 19 ÷ 930 × 100 | **2.04 %** |
+| Net death rate | (19 − 6) ÷ (930 − 6) × 100 = 13 ÷ 924 × 100 | **1.41 %** |
+| CLABSI rate | 2 ÷ 460 × 1,000 | **4.3 per 1,000 line days** |
+| CAUTI rate | 3 ÷ 610 × 1,000 | **4.9 per 1,000 catheter days** |
+| VAP rate | 2 ÷ 280 × 1,000 | **7.1 per 1,000 ventilator days** |
+| Fall rate | 5 ÷ 3,348 × 1,000 | **1.5 per 1,000 patient days** |
+| Hand hygiene compliance | 312 ÷ 400 × 100 | **78 %** |
+| Net Promoter Score | (175 ÷ 250 × 100) − (25 ÷ 250 × 100) = 70 − 10 | **+60** |
+
+- ★ **Interpretation**: a BOR of 90 % suggests high pressure and limited surge capacity; the high proportion of near misses among medication errors suggests a healthy reporting culture; compare infection rates with previous months and benchmarks.
+- **Extension**: plot 12 months of a given indicator on a **run chart** with the median and check for shifts and trends.
+
+## Activity 3 – Mock NABH audit
+- **Aim**: to experience an internal audit of a ward against selected NABH requirements.
+- **Preparation**: in teams of three (auditor, co-auditor, recorder), prepare a **checklist** of 20–25 items from different chapters, for example:
+
+| Chapter | Sample audit item | Method |
+|---|---|---|
+| AAC | Initial nursing assessment documented within the defined time | Record review (5 files) |
+| COP | Crash cart checked daily and sealed; defibrillator tested | Observation, register |
+| MOM | High-alert medicines labelled and stored separately; LASA drugs separated | Observation |
+| MOM | Multi-dose vials labelled with date and time of opening | Observation |
+| PRE | Patient rights displayed in local language; consent forms complete with signatures | Observation, record review |
+| HIC | Hand rub at point of care; staff can state the 5 moments; BMW segregation correct | Observation, staff interview |
+| PSQ | Staff know how to report an incident | Staff interview |
+| FMS | Fire extinguisher in date; staff know RACE/PASS; exit routes clear | Observation, interview |
+| HRM | Staff BLS training records up to date | Record review |
+| IMS | Medical records stored securely; no unapproved abbreviations | Observation, record review |
+
+- **Steps**:
+  1. ★ Hold an **opening meeting** with the ward in-charge – explain scope and method.
+  2. Collect evidence by **observation, staff and patient interviews, and record review**.
+  3. ★ Record findings **objectively** with evidence (e.g. "2 of 5 files lacked initial nursing assessment within 2 hours").
+  4. Classify findings – **conformity**, **non-conformity (major/minor)**, **observation**, **good practice**.
+  5. ★ Hold a **closing meeting** – present findings respectfully, agree on **corrective actions** and timelines.
+  6. Write a short **audit report** and a **CAPA** table.
+- **Reflection**: what did staff know well? what documents were missing? what was the most important safety risk?
+
+## Activity 4 – Incident-report analysis
+- **Aim**: to analyse an incident report and develop strong system actions.
+- **Case (anonymised)**: "At 22:30, an 82-year-old patient on a medical ward was found on the floor beside the bed. She had tried to go to the toilet alone. She sustained a hip fracture. The falls risk assessment on admission showed high risk, but no falls care plan was documented. The call bell was out of reach and the bed was in a high position. Night staffing was 1 nurse for 18 patients."
+- **Steps**:
+  1. ★ Identify the **incident type** and **severity** (adverse event – severe harm; may be treated as a sentinel event per policy).
+  2. Describe the **immediate actions** that should have been taken (patient assessment, doctor informed, imaging, family informed, open disclosure, incident report).
+  3. Build a **timeline** from admission to the fall.
+  4. ★ Identify **contributing factors** using a fishbone (patient, task, staff, team, environment, organisation).
+  5. Write **causal statements**.
+  6. ★ Propose actions using the **hierarchy of action strength** – e.g. stronger: **low-low beds** for high-risk patients, **bed-exit alarms**; intermediate: **falls bundle checklist** linked to the risk score, **purposeful hourly rounding** (including toileting), staffing review; weaker: staff re-education.
+  7. Define **measures** (falls per 1,000 patient days, falls with injury, % high-risk patients with care plan).
+- **Discussion**: how would a just culture approach view the nurse involved?
+
+## Activity 5 – Surgical safety checklist use
+- **Aim**: to use the WHO Surgical Safety Checklist correctly as a team.
+- **Set-up**: role-play in a simulated OT with roles – **checklist coordinator (circulating nurse)**, **surgeon**, **anaesthetist**, **scrub nurse**, **patient** (for Sign In).
+- **Steps**:
+  1. ★ **Sign In** (before induction) – confirm with the patient: identity, site, procedure, consent; site marked; anaesthesia safety check; pulse oximeter on and working; allergy; difficult airway/aspiration risk; risk of blood loss.
+  2. ★ **Time Out** (before incision) – all team members introduce themselves by name and role; confirm patient, procedure and incision site; antibiotic prophylaxis within 60 minutes; anticipated critical events from surgeon, anaesthetist and nurse; sterility confirmed; imaging displayed.
+  3. ★ **Sign Out** (before the patient leaves) – procedure name recorded; **instrument, sponge and needle counts correct**; specimens labelled (read aloud); equipment problems; key concerns for recovery.
+  4. Introduce a **deliberate discrepancy** (e.g. the consent form says "left knee" but the list says "right knee", or the sponge count is wrong) – the coordinator must **stop the process** and resolve it before proceeding.
+  5. Debrief – was the checklist a real conversation? did everyone feel able to speak up?
+- **Audit exercise**: observe (or review) 10 checklist uses and measure **completion** and **quality** (e.g. whether the Time Out was performed with the whole team paused and attentive).
+
+## Self-check – can you do these?
+- ☐ Define quality and explain the IOM six aims and the Donabedian model.
+- ☐ Describe the contributions of Deming, Juran, Crosby and Ishikawa.
+- ☐ Explain TQM, kaizen, poka-yoke and the PDSA cycle with an example.
+- ☐ Describe Lean (DOWNTIME, 5S) and Six Sigma (DMAIC) at awareness level.
+- ☐ Explain the difference between licensing, certification and accreditation.
+- ☐ Name the NABH chapters, the NQAS areas of concern and the JCI patient safety goals.
+- ☐ Describe ISO 9001 principles and the accreditation process.
+- ☐ ★ Draw a flowchart and a fishbone diagram for a hospital problem.
+- ☐ ★ Construct and interpret a Pareto chart.
+- ☐ ★ Conduct a 5 Whys analysis and propose strong system actions.
+- ☐ Describe the clinical audit cycle and conduct an internal audit.
+- ☐ ★ Calculate BOR, ALOS, bed turnover, death rates, device-associated infection rates, fall rates and hand hygiene compliance.
+- ☐ Interpret run charts and control charts.
+- ☐ ★ Report a patient safety incident correctly and explain open disclosure.
+- ☐ ★ Apply medication safety practices (high-alert medicines, LASA, rights, reconciliation).
+- ☐ ★ Use the WHO Surgical Safety Checklist as a team member.
+- ☐ Explain just culture and the features of a positive safety culture.
+
+## References and further reading
+- National Accreditation Board for Hospitals and Healthcare Providers (NABH). *Accreditation Standards for Hospitals*, 5th edition. New Delhi: Quality Council of India; 2020 (and any later edition).
+- Ministry of Health and Family Welfare / NHSRC. *National Quality Assurance Standards for Public Health Facilities* (assessor's guidebooks, current versions); *LaQshya*, *MusQan* and *Kayakalp* guidelines.
+- Joint Commission International. *JCI Accreditation Standards for Hospitals*, 8th edition. Oak Brook: JCI; 2024.
+- International Organization for Standardization. *ISO 9001:2015 Quality management systems – Requirements*; *ISO 9000:2015 Fundamentals and vocabulary*; *ISO 15189:2022*; *ISO 7101:2023*.
+- Institute of Medicine. *To Err is Human: Building a Safer Health System* (1999) and *Crossing the Quality Chasm* (2001). Washington DC: National Academies Press.
+- Donabedian A. *Evaluating the quality of medical care*. Milbank Memorial Fund Quarterly 1966;44:166–206.
+- Langley GJ et al. *The Improvement Guide: A Practical Approach to Enhancing Organizational Performance*, 2nd edition. San Francisco: Jossey-Bass; 2009.
+- World Health Organization. *Global Patient Safety Action Plan 2021–2030*. Geneva: WHO; 2021.
+- World Health Organization. *WHO Guidelines for Safe Surgery* and *Surgical Safety Checklist*. Geneva: WHO; 2009.
+- Haynes AB et al. *A surgical safety checklist to reduce morbidity and mortality in a global population*. New England Journal of Medicine 2009;360:491–499.
+- World Health Organization. *Medication Without Harm – Global Patient Safety Challenge*. Geneva: WHO; 2017.
+- World Health Organization. *Conceptual Framework for the International Classification for Patient Safety*. Geneva: WHO; 2009.
+- Ministry of Health and Family Welfare. *National Patient Safety Implementation Framework 2018–2025*. New Delhi.
+- Institute for Healthcare Improvement. *IHI Global Trigger Tool for Measuring Adverse Events*; *QI Essentials Toolkit*.
+- Reason J. *Human error: models and management*. BMJ 2000;320:768–770.
+
+**Alignment**: This subject is aligned with **NABH** hospital accreditation standards, **NQAS**, **JCI** standards and International Patient Safety Goals, **ISQua** principles for health care quality and accreditation, **ISO 9001**, and **WHO** patient safety frameworks (Global Patient Safety Action Plan, Surgical Safety Checklist, Medication Without Harm).

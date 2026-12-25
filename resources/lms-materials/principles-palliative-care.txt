@@ -1,0 +1,936 @@
+SUBJECT: Principles of Palliative Care
+
+=== Unit 1 – Concept & Philosophy: Study Notes
+## What you will learn in this unit
+- The WHO and international definitions of palliative care
+- The history of the hospice and palliative care movement worldwide and in India
+- The concept of total pain
+- Quality of life and how it is assessed
+- How palliative care, supportive care, end-of-life care and hospice care differ
+- Common myths and misconceptions about palliative care
+
+> Why this matters to you: millions of people live with serious illnesses that cannot be cured – cancer, heart and lung failure, kidney failure, dementia and many others. Palliative care makes sure they do not suffer unnecessarily: it relieves pain and other symptoms, supports families, and helps people live as well as possible for as long as possible. Every health worker can learn its principles and apply them.
+
+## 1. What is palliative care?
+- **Origin of the word** – from the Latin *pallium*, a **cloak** – palliative care "cloaks" or covers symptoms and suffering when the underlying disease cannot be cured.
+- **WHO definition (2002)** – "**Palliative care is an approach that improves the quality of life of patients (adults and children) and their families who are facing problems associated with life-threatening illness. It prevents and relieves suffering through the early identification, correct assessment and treatment of pain and other problems, whether physical, psychosocial or spiritual.**" (wording as updated by WHO).
+- **According to WHO, palliative care**:
+  - Provides **relief from pain and other distressing symptoms**.
+  - **Affirms life** and regards **dying as a normal process**.
+  - Intends **neither to hasten nor to postpone death**.
+  - Integrates the **psychological and spiritual aspects** of patient care.
+  - Offers a **support system to help patients live as actively as possible until death**.
+  - Offers a **support system to help the family cope** during the patient's illness and in their own **bereavement**.
+  - Uses a **team approach** to address the needs of patients and their families, including bereavement counselling if indicated.
+  - Will **enhance quality of life**, and may also **positively influence the course of illness**.
+  - Is **applicable early in the course of illness**, **in conjunction with other therapies** intended to prolong life (e.g. chemotherapy, radiotherapy), and includes investigations needed to better understand and manage distressing complications.
+- **WHO definition of palliative care for children** – the **active total care of the child's body, mind and spirit**, also involving **support to the family**; it begins **when illness is diagnosed** and continues regardless of whether the child receives treatment directed at the disease; it can be provided in tertiary care facilities, community health centres and even in children's homes.
+- **IAHPC consensus definition (International Association for Hospice and Palliative Care, 2019)** – "**Palliative care is the active holistic care of individuals across all ages with serious health-related suffering due to severe illness, and especially of those near the end of life. It aims to improve the quality of life of patients, their families and their caregivers.**"
+- **Serious health-related suffering (SHS)** – a concept from the **Lancet Commission on Global Access to Palliative Care and Pain Relief (2017)** – suffering that **cannot be relieved without medical intervention** and that compromises physical, social or emotional functioning.
+- **Palliative care as a human right** – the **World Health Assembly resolution WHA67.19 (2014)** "**Strengthening of palliative care as a component of comprehensive care throughout the life course**" called on all countries to integrate palliative care into health systems, especially **primary health care** and **community/home-based care**, and to ensure access to essential medicines including **opioids**. Palliative care is part of **universal health coverage (UHC)** and the **Astana Declaration on Primary Health Care (2018)**.
+- **Global need (WHO estimates)**:
+  - Each year about **56.8 million people** need palliative care, including **25.7 million in the last year of life**.
+  - Only about **14 %** of people who need palliative care currently receive it.
+  - **Most adults in need have non-cancer illnesses** – **cardiovascular diseases** (about 38 %), **cancer** (about 34 %), **chronic respiratory diseases** (about 10 %), **HIV/AIDS** (about 6 %) and **diabetes** (about 5 %); many other conditions (kidney failure, liver disease, dementia, neurological diseases, drug-resistant TB, congenital anomalies) also need it.
+  - About **78 %** of adults in need live in **low- and middle-income countries**.
+  - Worldwide, **lack of access to oral morphine** and other opioids for pain relief is one of the greatest barriers – the Lancet Commission described an "**access abyss**" in which high-income countries use most of the world's medical morphine.
+
+## 2. History – the hospice movement and modern palliative care
+- **Early hospices** – the word **hospice** comes from the Latin *hospitium* (hospitality, guest house); medieval **religious orders** offered shelter and care to travellers, pilgrims and the sick and dying.
+- **19th and early 20th century** – homes for the dying were set up by religious groups (e.g. **Our Lady's Hospice, Dublin, 1879**, and **St Joseph's Hospice, London, 1905**, by the Irish Sisters of Charity).
+- **Dame Cicely Saunders (1918–2005)** – founder of the **modern hospice movement**:
+  - Trained as a nurse, medical social worker and later doctor.
+  - Founded **St Christopher's Hospice, London**, in **1967** – the first modern hospice combining **expert clinical care, research and teaching**.
+  - Introduced **regular ("by the clock") oral morphine** for cancer pain instead of "as needed" injections.
+  - Developed the concept of "**total pain**" (Section 3).
+  - Famous quote: "**You matter because you are you, and you matter to the end of your life. We will do all we can not only to help you die peacefully, but also to live until you die.**"
+- **Elisabeth Kübler-Ross** – psychiatrist; *On Death and Dying* (**1969**) described **five stages of grief** (denial, anger, bargaining, depression, acceptance) based on interviews with dying patients – raised public awareness, although later research shows grief does not follow fixed stages.
+- **Dr Balfour Mount** (Canada) – coined the term "**palliative care**" (around **1974–1975**) and established a **palliative care service in a general hospital** – the **Royal Victoria Hospital, Montreal** – showing that hospice principles could be applied in hospitals.
+- **Home care and hospital support teams** spread in the UK, USA and elsewhere in the 1970s–1980s; the **US Medicare hospice benefit** began in **1982**.
+- **WHO** – **Cancer Pain Relief (1986)** introduced the **WHO three-step analgesic ladder** (now used more flexibly); first WHO definition of palliative care (**1990**), revised in **2002**.
+- **Palliative medicine** became a recognised **medical specialty** in the **UK in 1987** and later in other countries.
+- **Paediatric palliative care** – **Helen House, Oxford (1982)** – the first children's hospice.
+- **Recent milestones** – **WHA67.19 (2014)**; **Lancet Commission (2017)**; WHO guidelines on **cancer pain management (2018)**; WHO "**Integrating palliative care and symptom relief into primary health care**" (2018); **Astana Declaration (2018)**.
+- **History in India**:
+  - **1986** – **Shanti Avedna Ashram**, **Mumbai** (Bandra) – often cited as India's **first hospice** (later centres in Goa and Delhi).
+  - **1993** – **Pain and Palliative Care Society (PPCS), Calicut (Kozhikode), Kerala**, started by **Dr M. R. Rajagopal**, **Dr Suresh Kumar** and colleagues – a pioneering **community-supported outpatient and home care** model.
+  - **1994** – **Indian Association of Palliative Care (IAPC)** formed.
+  - **2001** – **Neighbourhood Network in Palliative Care (NNPC)** in **Malappuram, Kerala** – trained **community volunteers** identify and support patients in their neighbourhoods (Unit 3).
+  - **2003** – **Pallium India** founded by Dr M. R. Rajagopal (Thiruvananthapuram) – training, advocacy (especially for **opioid access**) and services.
+  - **2008** – **Kerala State Palliative Care Policy** – the **first state government palliative care policy in India** (and among the first in Asia).
+  - **2012** – **National Programme for Palliative Care (NPPC)** launched by the **Ministry of Health and Family Welfare** (Unit 3).
+  - **2014** – **NDPS (Amendment) Act** – improving access to opioids (Unit 5).
+  - **2018** – **Supreme Court judgment** recognising **advance directives (living wills)** and **passive euthanasia** (*Common Cause v. Union of India*), simplified in **2023** (Unit 5).
+  - Palliative care is part of the expanded service packages of **Ayushman Arogya Mandirs** (health and wellness centres) under **Comprehensive Primary Health Care**.
+  - **Quality of Death Index (Economist Intelligence Unit, 2015)** ranked India **67th of 80 countries** – showing large gaps; Kerala, with less than 3 % of India's population, has a large share of India's palliative care services.
+
+## 3. The concept of total pain
+- **Total pain** – a concept developed by **Dame Cicely Saunders** in the 1960s after listening to patients describe their suffering ("**All of me is wrong**" – a patient's words). Pain is not only a physical sensation but an experience shaped by **physical, psychological, social and spiritual** factors – each can **increase or reduce** the overall suffering.
+
+| Dimension | Examples of contributing factors | Examples of interventions |
+|---|---|---|
+| **Physical** | Pain from the disease (tumour, bone metastases, nerve damage), other symptoms (**breathlessness, nausea, constipation, fatigue, insomnia**), treatment side effects, pressure sores, immobility | **Analgesics** (WHO approach), treating other symptoms, **radiotherapy** for bone pain, positioning, physiotherapy, nursing care |
+| **Psychological (emotional)** | **Fear** (of pain, of dying, of the unknown), **anxiety**, **depression**, anger, **loss of control**, loss of role and body image, uncertainty, guilt | **Listening**, information, counselling, **psychological support**, treatment of **depression and anxiety**, relaxation techniques, involving patients in decisions |
+| **Social** | **Financial problems** (cost of treatment, loss of income – "**financial toxicity**"), worry about **family and children**, loss of job and social status, **isolation**, family conflict, stigma (e.g. HIV, cancer), caregiver burden, legal matters (property, will) | **Social work support**, linking to **government schemes** (PM-JAY, state schemes, pensions, disability benefits), family meetings, practical help (transport, equipment), volunteer support |
+| **Spiritual** | **Search for meaning** ("Why me?"), **guilt and regret**, feeling **punished**, loss of hope, **fear of what happens after death**, **unfinished business**, need for forgiveness and reconciliation, religious concerns | **Being present and listening**, exploring meaning and hope, **life review**, enabling **religious rituals** and contact with faith leaders (pandit, imam, priest, granthi, monk), reconciliation, legacy work (letters, memories) |
+
+- **Interactions** – the dimensions are **interconnected**: e.g. **uncontrolled physical pain** causes anxiety, insomnia and depression; **financial worry** and **fear** lower the pain threshold and increase the perception of pain; **feeling heard** can reduce pain.
+- **Clinical lesson** – if pain is not responding to appropriate analgesics, **ask about the other dimensions** ("Is anything worrying you?"). Increasing opioid doses will not relieve **existential distress**.
+- **"Total suffering"** – the concept extends to **all symptoms** and to **families** (who also experience total suffering).
+- **Holistic assessment** – palliative care assessment always covers **physical, psychological, social and spiritual** needs of the **patient and family**.
+
+## 4. Quality of life
+- **Quality of life (QoL)** – WHO defines it as "**an individual's perception of their position in life in the context of the culture and value systems in which they live and in relation to their goals, expectations, standards and concerns**".
+  - **Subjective** – only the person can judge their own QoL; health workers' and families' views may differ.
+  - **Multidimensional** – physical, psychological, social, spiritual, functional, financial and environmental domains.
+  - **Dynamic** – changes over time; people adapt ("**response shift**").
+  - **Health-related quality of life (HRQoL)** – aspects of QoL affected by health and illness.
+- **Calman's gap (Sir Kenneth Calman, 1984)** – quality of life is good when the **gap between a person's expectations and their actual experience is small**; palliative care can improve QoL by **improving the actual situation** (relieving symptoms, maintaining function) and by **helping people adjust their expectations** and find new goals.
+- **Goals of care in palliative care** – often shift as illness progresses: from **cure and life prolongation** towards **comfort, function, dignity, relationships, being at home, preparing for death** – decided **with** the patient (Unit 5). Many patients also maintain **hope** – for good days, for comfort, for seeing a family event, for a peaceful death; palliative care supports **realistic hope**.
+- **Assessing QoL and symptoms – commonly used tools**:
+  - **Edmonton Symptom Assessment System – revised (ESAS-r)** – the patient rates **nine symptoms** (pain, tiredness, drowsiness, nausea, lack of appetite, shortness of breath, depression, anxiety, wellbeing) on a **0–10 scale** (plus an optional "other problem").
+  - **Integrated Palliative care Outcome Scale (IPOS)** – covers physical symptoms, emotional concerns, information needs, practical problems and family anxiety; patient and staff versions.
+  - **EORTC QLQ-C30** and **QLQ-C15-PAL** (cancer patients in palliative care), **FACT-G**, **McGill Quality of Life Questionnaire** (includes existential wellbeing), **WHOQOL-BREF**.
+  - **Functional status scales** – **Karnofsky Performance Status (KPS)** (100 = normal to 0 = dead), **ECOG/WHO performance status** (0 = fully active to 4 = completely disabled, 5 = dead), **Palliative Performance Scale (PPS)** (100 % to 0 %, based on ambulation, activity and evidence of disease, self-care, intake and consciousness level) – used for **prognosis** and planning.
+  - **Pain scales** – **Numerical Rating Scale (0–10)**, **Visual Analogue Scale**, **Wong-Baker FACES** (children), **FLACC** (non-verbal children), **PAINAD** (advanced dementia).
+- **Measuring quality of dying and death** – e.g. **Quality of Dying and Death (QODD)** questionnaire (completed by families after death), and population measures such as the **Quality of Death Index**.
+
+## 5. Palliative care versus end-of-life care and related terms
+- **Key terms**:
+
+| Term | Meaning |
+|---|---|
+| **Palliative care** | Holistic care for people with **serious, life-limiting illness** and their families, **from diagnosis onwards** (can be provided **alongside curative or life-prolonging treatment**), focused on **quality of life** and relief of suffering |
+| **Supportive care** | Care to help patients and families cope with cancer (or other serious illness) and its treatment **from diagnosis, through treatment, to cure, continuing illness or death and bereavement** – includes managing side effects of chemotherapy (overlaps with palliative care; sometimes used as a more acceptable term) |
+| **End-of-life care** | Care in the **last phase of life** – commonly defined as the **last 12 months** (UK definitions) – including the last days |
+| **Terminal care / care of the dying** | Care in the **last days or hours** of life (dying phase) |
+| **Hospice care** | (1) A **philosophy** of care for the dying; (2) a **place** (inpatient hospice); (3) in some countries (e.g. USA), a **service** for patients with a **prognosis of 6 months or less** who choose to forgo curative treatment |
+| **Bereavement care** | Support for families **after the death** |
+| **Life-limiting illness** | An illness for which there is **no reasonable hope of cure** and that will ultimately lead to death (may be years) |
+| **Life-threatening illness** | An illness with a **high probability of death** but for which curative treatment may be possible and may fail (e.g. cancer) |
+| **Specialist palliative care** | Care by **specialist multidisciplinary teams** for patients with **complex needs** |
+| **Generalist (primary) palliative care** | Basic palliative care given by **all health professionals** (GPs, nurses, oncologists, physicians, ASHAs and community health officers with training) |
+
+- **Old model vs modern model**:
+  - **Old model** – palliative care starts **only when curative treatment stops** ("nothing more can be done") – a sudden switch.
+  - **Modern integrated model** – palliative care **begins at diagnosis** of a serious illness and **increases gradually** as disease progresses, **alongside** disease-modifying treatment, continuing to death and into **bereavement**.
+- **Evidence for early palliative care** – in a landmark randomised trial (**Temel et al., NEJM 2010**) of patients with metastatic non-small-cell lung cancer, **early palliative care** alongside oncology care led to **better quality of life, less depression, less aggressive care at the end of life** and **longer median survival** (about **2.7 months** longer) compared with standard care.
+- **Illness trajectories (Lynn, Murray and colleagues)** – three typical patterns of decline that help plan care:
+  1. **Cancer** – relatively **good function for a long time**, then a **short period of evident decline** (weeks to months) before death.
+  2. **Organ failure** (heart failure, COPD, liver failure, kidney failure) – **gradual decline with acute exacerbations** (hospital admissions), each followed by incomplete recovery; death may occur **suddenly** during an exacerbation – **prognosis is uncertain**.
+  3. **Frailty and dementia** – **low baseline function** with a **prolonged, gradual decline** over years ("**prolonged dwindling**").
+  - Also **sudden death** (no trajectory) – e.g. sudden cardiac death, accidents.
+- **"There is always something that can be done"** – even when cure is not possible, health workers can relieve symptoms, comfort, support the family and accompany the patient.
+
+## 6. Myths and misconceptions
+| Myth | Reality |
+|---|---|
+| "Palliative care is **only for cancer**." | Most adults needing palliative care have **non-cancer** conditions (heart, lung, kidney, liver disease, dementia, stroke, HIV, neurological diseases). |
+| "Palliative care is **only for the last few days** of life." | It is appropriate **from diagnosis** of a serious illness and can last **months or years**. |
+| "Palliative care means **giving up** / nothing more can be done." | It is **active** care – **intensive symptom control**, support and planning – and can be given **with** curative treatment. |
+| "Palliative care **hastens death**." | It intends **neither to hasten nor postpone** death; studies show it may **prolong survival** (Temel, 2010). |
+| "**Morphine** is only for the dying / causes **addiction** / **shortens life** / causes **breathing to stop**." | Morphine is a **safe and effective** medicine when **correctly prescribed and titrated**; **addiction is rare** when used for pain in serious illness; it does **not** hasten death when used appropriately; tolerance to respiratory depression develops quickly. It also relieves **breathlessness**. |
+| "Palliative care is only **in hospices**." | It is provided **in hospitals, clinics, homes, nursing homes and communities**; most people in India receive it **at home**. |
+| "Talking about **death** will **take away hope** or make the patient die sooner." | Honest, sensitive communication **reduces anxiety**, allows **planning** and **realistic hope**. |
+| "Palliative care is **only for adults**." | **Children** with life-limiting conditions and their families need palliative care too. |
+| "Palliative care is **expensive**." | Community and home-based palliative care is **low-cost** and can **reduce** costly, unwanted hospital admissions and futile treatments. |
+| "Palliative care is the same as **euthanasia**." | Palliative care **does not** intentionally end life; euthanasia (intentional killing) is a **different** practice and is **illegal in India** (Unit 5). |
+| "Only **doctors** provide palliative care." | It is a **team** effort – nurses, social workers, counsellors, physiotherapists, volunteers and families all contribute. |
+| "Pain is an **inevitable** part of cancer / dying." | **Most pain can be relieved** – over **80–90 %** of cancer pain can be controlled with simple oral medicines (WHO). |
+
+## Summary
+- Palliative care (from *pallium*, cloak) is an approach that improves quality of life of patients and families facing life-threatening illness through early identification, assessment and treatment of pain and physical, psychosocial and spiritual problems; it affirms life, neither hastens nor postpones death, uses a team approach, supports families into bereavement and applies early alongside other treatments; IAHPC defines it as active holistic care for serious health-related suffering, and WHA67.19 (2014) recognised it as part of UHC.
+- WHO estimates 56.8 million people need palliative care each year but only about 14 % receive it; most have non-cancer conditions and live in low- and middle-income countries, with poor access to opioids.
+- The modern hospice movement began with Cicely Saunders and St Christopher's Hospice (1967), Kübler-Ross, Balfour Mount (term "palliative care", Montreal) and the WHO analgesic ladder (1986); in India, Shanti Avedna (1986), Calicut PPCS (1993), IAPC (1994), NNPC (2001), Pallium India (2003), Kerala's policy (2008), NPPC (2012), the NDPS amendment (2014) and the advance directive judgments (2018, 2023) are milestones.
+- Total pain has physical, psychological, social and spiritual dimensions that interact, so holistic assessment and multi-dimensional interventions are needed for patients and families.
+- Quality of life is subjective, multidimensional and dynamic (Calman's gap); goals of care shift towards comfort, function and dignity with realistic hope; tools include ESAS-r, IPOS, EORTC, McGill, KPS, ECOG, PPS and pain scales.
+- Palliative care differs from supportive, end-of-life, terminal and hospice care; the modern model integrates it from diagnosis (Temel 2010 showed better QoL and survival); illness trajectories (cancer, organ failure, frailty/dementia) guide planning; many myths – cancer only, last days only, giving up, hastening death, morphine dangers, hospice only, adults only – are false.
+
+## Check your understanding
+1. State the WHO definition of palliative care.
+2. List eight principles of palliative care according to WHO.
+3. What is the IAHPC consensus definition?
+4. How many people need palliative care each year and what proportion receive it?
+5. What were Cicely Saunders' main contributions?
+6. Who coined the term "palliative care" and where?
+7. List six milestones in the development of palliative care in India.
+8. Explain total pain with an example of each dimension.
+9. Why might pain not respond to increasing doses of morphine?
+10. Define quality of life and explain Calman's gap.
+11. Name four tools used to assess symptoms, function or quality of life.
+12. Distinguish palliative care, end-of-life care, terminal care and hospice care.
+13. What did Temel et al. (2010) show?
+14. Describe the three illness trajectories.
+15. Correct five common myths about palliative care.
+
+## Answers
+1. An approach that improves the quality of life of patients and families facing problems associated with life-threatening illness by preventing and relieving suffering through early identification, correct assessment and treatment of pain and other physical, psychosocial and spiritual problems.
+2. Any eight: relieves pain and symptoms, affirms life and regards dying as normal, neither hastens nor postpones death, integrates psychological and spiritual care, helps patients live as actively as possible, supports families including bereavement, uses a team approach, enhances quality of life and may influence the course of illness, applies early alongside other therapies.
+3. The active holistic care of individuals across all ages with serious health-related suffering due to severe illness, especially near the end of life, aiming to improve the quality of life of patients, families and caregivers.
+4. About 56.8 million people (25.7 million in the last year of life); only about 14 % receive it.
+5. She founded St Christopher's Hospice in 1967 combining care, research and teaching, introduced regular oral morphine, developed the concept of total pain and founded the modern hospice movement.
+6. Dr Balfour Mount, at the Royal Victoria Hospital, Montreal, Canada, around 1974–1975.
+7. Shanti Avedna Ashram (1986), Calicut PPCS (1993), IAPC (1994), NNPC (2001), Pallium India (2003), Kerala policy (2008), NPPC (2012), NDPS amendment (2014), Supreme Court advance directive judgment (2018, simplified 2023).
+8. Physical – bone metastasis pain; psychological – fear and depression; social – financial worries and concern for children; spiritual – asking "why me?" or fearing what happens after death.
+9. Because unaddressed psychological, social or spiritual distress contributes to the suffering and is not relieved by opioids.
+10. An individual's perception of their position in life in the context of their culture and values and in relation to their goals and concerns; Calman's gap means QoL is good when the gap between expectations and actual experience is small.
+11. Any four: ESAS-r, IPOS, EORTC QLQ-C15-PAL, McGill QoL questionnaire, Karnofsky, ECOG, Palliative Performance Scale, numerical rating scale, PAINAD, FLACC.
+12. Palliative care – holistic care from diagnosis of serious illness, alongside other treatments; end-of-life care – care in the last phase, commonly the last 12 months; terminal care – the last days or hours; hospice care – a philosophy, a place or, in some countries, a service for those with a prognosis of six months or less.
+13. Early palliative care for metastatic lung cancer patients improved quality of life and mood, reduced aggressive end-of-life care and was associated with longer survival.
+14. Cancer – good function then a short evident decline; organ failure – gradual decline with acute exacerbations and uncertain timing of death; frailty/dementia – low function with prolonged gradual decline.
+15. Any five: it is not only for cancer, not only for the last days, not giving up, does not hasten death, morphine is safe when titrated, it is not only in hospices, talking about death does not destroy hope, it includes children, it is not euthanasia, it is a team effort.
+
+=== Unit 2 – Who Needs Palliative Care: Study Notes
+## What you will learn in this unit
+- How to identify patients who may need palliative care – general indicators and tools
+- Palliative needs in cancer
+- Palliative needs in heart, lung, kidney and liver failure
+- Palliative needs in neurological diseases – stroke, dementia, motor neurone disease and others
+- Palliative care in HIV/AIDS
+- Frailty in older people
+- Children with life-limiting conditions
+
+> Why this matters to you: many patients who would benefit from palliative care are never identified – especially those with non-cancer illnesses – and so they suffer unnecessarily or receive burdensome treatments they do not want. Learning to recognise who needs palliative care is the first step to helping them.
+
+## 1. Identifying patients who need palliative care
+- **The aim** – identify patients **early**, based on **needs** rather than only on prognosis, so that symptoms are managed, **advance care planning** can take place and families can be supported.
+- **The "surprise question"** – "**Would I be surprised if this patient died in the next 12 months?**" If the answer is "**No**", the patient may benefit from a palliative care assessment. It is simple and widely used (e.g. in the UK **Gold Standards Framework**), though its accuracy varies; it should prompt **assessment of needs**, not labelling.
+- **General indicators of deteriorating health** (from tools such as the **Supportive and Palliative Care Indicators Tool – SPICT™** and the GSF Proactive Identification Guidance):
+  - **Performance status poor or deteriorating** – in bed or chair **50 % or more of the day**; increasing dependence for personal care.
+  - **Two or more unplanned hospital admissions** in the past 6 months.
+  - **Significant weight loss** (e.g. 5–10 % over 3–6 months) and/or low body mass index.
+  - **Persistent troublesome symptoms** despite optimal treatment of underlying conditions.
+  - **Patient (or family) asks for supportive and palliative care**, or chooses to reduce, stop or not have disease-directed treatment.
+  - **Carer needs more help and support**.
+  - **Living in a care home** or needing care at home.
+  - **Multimorbidity** and **frailty**.
+- **Clinical indicators of specific conditions** (Sections 2–6), e.g. advanced heart failure, COPD needing long-term oxygen, end-stage kidney disease, cirrhosis with complications, advanced dementia, motor neurone disease.
+- **Other tools** – **NECPAL** (Spain), **RADPAC** (Netherlands), the **Palliative Performance Scale (PPS)** and **Karnofsky/ECOG** status (Unit 1), and disease-specific prognostic scores.
+- **Prognosis is uncertain** – clinicians often **overestimate** survival; prognostic tools help but are not exact; it is better to **plan for uncertainty** ("hope for the best, prepare for the worst").
+- **Needs-based approach** – the presence of **serious health-related suffering** (uncontrolled symptoms, psychosocial distress, caregiver burden, complex decisions) is reason enough to provide palliative care, **regardless of prognosis**.
+- **Levels of need**:
+  - **Generalist palliative care** – most patients can be cared for by their usual health team with basic palliative skills.
+  - **Specialist palliative care** – referral for **complex** physical, psychological, social or spiritual needs (e.g. refractory pain, complex family situations, ethical dilemmas).
+
+## 2. Cancer
+- **Burden** – cancer is a leading cause of death worldwide (about **9.7 million deaths in 2022**, according to the International Agency for Research on Cancer – GLOBOCAN); in **India**, about **1.4–1.5 million new cases** are estimated each year, and a large proportion are diagnosed at an **advanced stage**, when cure is not possible.
+- **Common cancers in India** – **breast**, **cervix**, **oral cavity and lip** (linked to **tobacco**, including smokeless tobacco and areca nut), **lung**, **stomach**, **colorectal**, **oesophagus**, **gall bladder**, **liver**, **prostate**, **blood cancers**; in children, **leukaemias**, **lymphomas**, **brain tumours**.
+- **Indicators for palliative care in cancer**:
+  - **Metastatic or locally advanced** cancer that is **progressing** despite treatment, or where the patient is **too frail** for treatment.
+  - **Deteriorating performance status** (ECOG 3–4, KPS ≤ 50 %).
+  - Treatment is mainly for **symptom control** (palliative chemotherapy, radiotherapy).
+  - Persistent symptoms – **pain**, breathlessness, fatigue, weight loss, bowel obstruction, bleeding.
+  - **Oncological emergencies** – spinal cord compression, hypercalcaemia, superior vena cava obstruction, neutropenic sepsis – recognising and managing them is part of palliative care.
+- **Common symptoms in advanced cancer** – **pain** (in about **two-thirds** of patients with advanced cancer), **fatigue**, **anorexia–cachexia**, **breathlessness**, **nausea and vomiting**, **constipation**, **depression and anxiety**, **insomnia**, **delirium** near the end of life, **malignant wounds** (fungating tumours – e.g. advanced **breast** or **head and neck cancers**), **lymphoedema**, **bleeding**.
+- **Palliative oncological treatments** – **palliative radiotherapy** (e.g. a **single fraction** for painful bone metastases), **palliative chemotherapy**, **hormone therapy**, **targeted therapy and immunotherapy**, **palliative surgery** (e.g. bypass for obstruction, stents, fixation of pathological fractures) – decisions should weigh **benefit vs burden** and the patient's goals.
+- **Psychosocial issues** – fear of cancer and stigma, **financial toxicity** (catastrophic out-of-pocket expenditure is common in India), effects on young families, body image changes (mastectomy, facial disfigurement in head and neck cancer).
+
+## 3. Heart, lung, kidney and liver failure
+- **Why these patients are under-served** – the **unpredictable trajectory** (exacerbations and recoveries) makes it hard to recognise the end of life; patients and doctors may focus on **disease-directed treatment** until very late. Yet the **symptom burden** of advanced organ failure is often **as high as in advanced cancer**.
+- **Advanced heart failure**:
+  - **Indicators** – **NYHA class III–IV** symptoms (breathless at rest or on minimal exertion) despite optimal treatment; **repeated admissions** for decompensation; poor ejection fraction; **cardiac cachexia**; hypotension and renal dysfunction limiting medicines; not a candidate for advanced therapies (transplant, ventricular assist devices).
+  - **Symptoms** – **breathlessness**, **fatigue**, **oedema**, pain, **depression and anxiety**, insomnia, poor appetite, cognitive impairment.
+  - **Palliative issues** – continuing **heart failure medicines** that relieve symptoms (e.g. diuretics), **opioids** (low-dose morphine) for refractory breathlessness, discussions about **deactivating implantable cardioverter-defibrillators (ICDs)** to avoid painful shocks at the end of life, advance care planning.
+- **Advanced chronic obstructive pulmonary disease (COPD) and other chronic lung diseases** (interstitial lung disease – e.g. idiopathic pulmonary fibrosis, post-TB lung disease, bronchiectasis):
+  - **Indicators** – severe airflow limitation (e.g. **FEV₁ < 30 % predicted**), **breathlessness at rest or on minimal exertion**, need for **long-term oxygen therapy**, **frequent exacerbations and admissions** (including need for **non-invasive ventilation**), weight loss, **cor pulmonale**.
+  - **Symptoms** – **breathlessness** (often severe and frightening), cough, fatigue, **anxiety and panic**, depression, social isolation (housebound).
+  - **Palliative approaches** – optimising inhalers, **pulmonary rehabilitation**, **breathing techniques**, **fan therapy** (a handheld fan blowing on the face reduces breathlessness), **low-dose oral morphine** for chronic refractory breathlessness, **anxiety management**, energy conservation, oxygen only when hypoxaemic, **advance care planning about ventilation**.
+- **Chronic kidney disease (CKD) stage 5 / end-stage kidney disease (ESKD)**:
+  - **Indicators** – **eGFR < 15 mL/min/1.73 m²** in patients who **choose not to start dialysis** (**conservative kidney management**), are **stopping dialysis**, or are deteriorating despite dialysis (especially **older, frail patients with multiple comorbidities**, for whom dialysis may not prolong life or improve quality of life).
+  - **Symptoms** – **fatigue**, **pruritus (itching)**, breathlessness, **oedema**, nausea, anorexia, restless legs, pain, **insomnia**, depression.
+  - **Palliative issues** – **choosing appropriate medicines** (many drugs accumulate in kidney failure – e.g. **morphine** metabolites accumulate; safer options such as **fentanyl** or low-dose **oxycodone/hydromorphone** may be used under specialist advice), conservative kidney management pathways, discussing **dialysis withdrawal**, financial burden of dialysis (the **Pradhan Mantri National Dialysis Programme** provides free dialysis for the poor in public facilities).
+- **Advanced liver disease (cirrhosis)**:
+  - **Indicators** – decompensated cirrhosis with complications – **ascites** (refractory), **hepatic encephalopathy**, **variceal bleeding**, **hepatorenal syndrome**, **spontaneous bacterial peritonitis**, **jaundice**, **Child–Pugh class C**, high **MELD** score; not a candidate for liver transplantation.
+  - **Common causes in India** – **alcohol**, **hepatitis B and C**, **metabolic dysfunction-associated steatotic liver disease (MASLD/NAFLD)**.
+  - **Symptoms** – fatigue, abdominal distension and discomfort, **pruritus**, muscle cramps, confusion, bleeding, poor appetite, depression.
+  - **Palliative issues** – **careful prescribing** (avoid sedatives that worsen encephalopathy; reduce opioid doses; avoid NSAIDs), management of ascites (e.g. **therapeutic paracentesis**), prevention of encephalopathy (**lactulose**, rifaximin), stigma related to alcohol, advance care planning.
+
+## 4. Neurological diseases
+- **Stroke**:
+  - **Indicators** – severe stroke with **persistent reduced consciousness** or **dense paralysis**; **dysphagia** with recurrent aspiration pneumonia; **poor functional recovery** and progressive decline; recurrent strokes; **vascular dementia**.
+  - **Issues** – decisions about **artificial nutrition** (nasogastric or PEG feeding), **swallowing difficulties**, communication problems (**aphasia**), pain (post-stroke pain, shoulder pain), spasticity, pressure injuries, **depression**, caregiver burden.
+- **Dementia** (Alzheimer's disease, vascular, Lewy body, frontotemporal):
+  - **Indicators of advanced dementia** – unable to **walk, dress or bathe** without help; **incontinence**; **unable to communicate meaningfully** (few words); **difficulty eating and swallowing**; **weight loss**; **recurrent infections** (aspiration pneumonia, UTIs) and febrile episodes; **FAST (Functional Assessment Staging Tool) stage 7** (in the US hospice criteria).
+  - **Issues** – **decision-making capacity** declines → **advance care planning early** while the person can still express wishes; **feeding problems** (evidence shows **tube feeding does not prolong life, prevent aspiration or improve comfort** in advanced dementia – **careful hand feeding** is recommended); **behavioural and psychological symptoms**; pain assessment using observational tools (**PAINAD**); **caregiver burden** (families provide most care in India); avoiding burdensome hospital transfers.
+- **Motor neurone disease (MND)/amyotrophic lateral sclerosis (ALS)**:
+  - Progressive degeneration of motor neurones → **weakness of limbs, speech (dysarthria), swallowing (dysphagia) and breathing muscles**; cognition usually preserved (some develop frontotemporal dementia); median survival about **2–4 years** from symptom onset.
+  - **Issues** – early **palliative care referral** from diagnosis; decisions about **gastrostomy (PEG/RIG)**, **non-invasive ventilation (NIV)** and invasive ventilation (tracheostomy); **communication aids**; **sialorrhoea (drooling)**, cramps, spasticity, pain, **breathlessness**, choking fear, depression; **advance directives** regarding ventilation; caregiver support.
+- **Other neurological conditions** – **Parkinson's disease** and related disorders (in advanced stages – falls, swallowing problems, dementia, hallucinations), **multiple sclerosis** (advanced progressive), **muscular dystrophies**, **brain tumours** (glioblastoma), **Huntington's disease**, **severe traumatic brain injury**, **persistent vegetative state/prolonged disorders of consciousness**.
+- **Common needs across neurological conditions** – **communication** (speech and language therapy, alternative communication devices), **swallowing and nutrition**, **mobility and equipment**, **spasticity** and **pain**, **respiratory support**, **cognitive and behavioural changes**, **complex decisions** about life-sustaining treatments, **long duration** of care → high caregiver burden.
+
+## 5. HIV/AIDS
+- **Historical role** – in the 1980s–1990s, before effective treatment, **palliative care for people with AIDS** was a major part of hospice work worldwide (and in India).
+- **Today** – with **antiretroviral therapy (ART)**, HIV is a **chronic, manageable condition**; India's **National AIDS Control Programme** provides **free ART**. However, palliative care is still needed for:
+  - People **diagnosed late** with **advanced HIV disease** (CD4 < 200 cells/mm³ or WHO stage 3–4) and serious **opportunistic infections** (TB, cryptococcal meningitis, Pneumocystis pneumonia).
+  - **Treatment failure** or poor adherence; drug resistance.
+  - **HIV-associated cancers** (Kaposi sarcoma, lymphomas, cervical cancer).
+  - **Chronic symptoms** – **neuropathic pain** (HIV or drug-related neuropathy), **chronic diarrhoea**, fatigue, weight loss, skin problems, depression.
+  - **Comorbidities** – TB (including **drug-resistant TB**, which also has palliative care needs), hepatitis B/C, cardiovascular disease as people age.
+- **Psychosocial and social issues** – **stigma and discrimination**, disclosure decisions, **confidentiality** (protected by the **HIV/AIDS (Prevention and Control) Act, 2017**), **orphaned children**, poverty, substance use, care of other family members with HIV.
+- **Palliative care in HIV** is **integrated with ART** (not instead of it) – managing symptoms and side effects, supporting adherence, psychosocial support, and end-of-life care when needed.
+
+## 6. Frailty
+- **Frailty** – a **clinical state of increased vulnerability** resulting from **age-associated decline in reserve and function** across multiple physiological systems, so that the ability to cope with everyday or acute stressors is compromised (e.g. a minor infection leads to delirium, falls or loss of independence).
+- **Recognising frailty**:
+  - **Fried frailty phenotype** – frail if **3 or more** of: **unintentional weight loss**, **self-reported exhaustion**, **weak grip strength**, **slow walking speed**, **low physical activity**.
+  - **Clinical Frailty Scale (CFS – Rockwood)** – **1 (very fit)** to **9 (terminally ill)**; **5 = mildly frail**, **6 = moderately frail**, **7 = severely frail** (completely dependent for personal care), **8 = very severely frail** (approaching end of life), **9 = terminally ill** (life expectancy < 6 months).
+  - **Frailty index** (accumulation of deficits).
+- **Palliative needs in frailty** – multiple chronic conditions, **falls**, **immobility**, **incontinence**, **cognitive decline**, **polypharmacy**, **social isolation**, **caregiver needs**; prognosis is uncertain ("prolonged dwindling").
+- **Approaches** – **comprehensive geriatric assessment**, **deprescribing** (stopping medicines that no longer benefit – e.g. statins or tight diabetes control in the last year of life), falls prevention, **advance care planning**, avoiding **burdensome interventions** that do not match goals, support for carers.
+- **India's ageing population** – about **10 %** of the population (over 100 million) is aged 60+ and this share is rising; the **National Programme for Health Care of the Elderly (NPHCE)** includes palliative care elements; most older people are cared for by **families at home**.
+
+## 7. Children with life-limiting illness
+- **Paediatric palliative care** – differs from adult palliative care: **wider range of rare conditions**, **longer duration** (sometimes many years), care for the **whole family** (parents, siblings), **child development** and **education**, decisions involving parents and the child's own voice, and care may begin **before birth** (perinatal palliative care).
+- **Categories of life-limiting and life-threatening conditions in children (Together for Short Lives/ACT)**:
+
+| Category | Description | Examples |
+|---|---|---|
+| **1** | **Life-threatening conditions for which curative treatment may be feasible but can fail** | **Cancer**, irreversible organ failure of heart, liver or kidney (before transplant), complex congenital heart disease |
+| **2** | Conditions where **premature death is inevitable**, but there may be **long periods of intensive treatment** aimed at prolonging life and allowing normal activities | **Cystic fibrosis**, **Duchenne muscular dystrophy**, **HIV** (where treatment is limited) |
+| **3** | **Progressive conditions without curative treatment options**, where treatment is **exclusively palliative** and may extend over many years | **Batten disease**, **mucopolysaccharidoses**, other **metabolic and neurodegenerative disorders**, **spinal muscular atrophy type 1** (without disease-modifying therapy) |
+| **4** | **Irreversible but non-progressive conditions** causing **severe disability**, leading to susceptibility to health complications and likelihood of premature death | **Severe cerebral palsy**, **severe brain injury** (including hypoxic–ischaemic encephalopathy), multiple disabilities after brain or spinal cord injury |
+
+- **Also** – **perinatal palliative care** for babies diagnosed **antenatally** with life-limiting conditions (e.g. **anencephaly**, **trisomy 13 or 18**, severe renal agenesis) and **neonatal palliative care** for extremely premature or severely ill newborns.
+- **Global need** – an estimated **over 21 million children** worldwide need palliative care each year (about 8 million of them need specialist services), most in **low- and middle-income countries**; in India, the need is large and services are limited.
+- **Common needs** – **pain** (including **procedural pain**), **seizures**, **feeding difficulties**, **breathing problems**, **spasticity**, **sleep problems**; **communication** with children about illness according to age; **sibling support**; **school and play**; **respite care** for parents; **financial and social support**; **bereavement support** for families.
+- **Principles** – child- and family-centred care; honest age-appropriate communication; **shared decision-making** with parents; **best interests of the child**; care at home where possible; continuity across hospital and community.
+
+## Summary
+- Patients are identified early using needs-based approaches – the surprise question, general indicators such as declining performance, repeated admissions, weight loss, persistent symptoms and carer strain (SPICT, GSF, NECPAL), and condition-specific indicators – remembering that prognosis is uncertain and that generalist and specialist palliative care serve different levels of need.
+- Advanced cancer (common in India, often diagnosed late) brings pain, fatigue, cachexia, breathlessness, malignant wounds and oncological emergencies; palliative radiotherapy, chemotherapy and surgery are weighed for benefit and burden, alongside financial and psychosocial support.
+- Advanced heart failure, COPD and other lung diseases, ESKD and cirrhosis have unpredictable trajectories but high symptom burdens (breathlessness, fatigue, oedema, pruritus, encephalopathy); care includes optimised disease treatment, opioids and fans for breathlessness, careful prescribing in organ failure, ICD deactivation discussions, conservative kidney management and advance care planning.
+- Neurological conditions – stroke, advanced dementia (hand feeding preferred over tube feeding), MND/ALS (early referral, decisions about gastrostomy and ventilation), Parkinson's, MS and brain tumours – share needs for communication, swallowing, mobility, spasticity and complex decisions.
+- HIV palliative care is integrated with ART for advanced disease, treatment failure, associated cancers and chronic symptoms, with attention to stigma and confidentiality; frailty (Fried phenotype, Clinical Frailty Scale) calls for comprehensive geriatric assessment, deprescribing and planning.
+- Children's palliative care covers four ACT categories (curable but may fail, inevitable premature death, progressive without cure, non-progressive severe disability), plus perinatal and neonatal care, with family-centred, developmentally appropriate care, sibling support, respite and bereavement care.
+
+## Check your understanding
+1. What is the surprise question and how should it be used?
+2. List six general indicators that a patient may need palliative care.
+3. Why is a needs-based approach preferred to a prognosis-based approach?
+4. List eight common symptoms in advanced cancer.
+5. Why are patients with organ failure often referred late to palliative care?
+6. Give indicators for palliative care in advanced heart failure and COPD.
+7. What palliative measures help breathlessness in COPD?
+8. What is conservative kidney management?
+9. Why is careful prescribing important in kidney and liver failure?
+10. List five indicators of advanced dementia.
+11. Why is tube feeding generally not recommended in advanced dementia?
+12. What are the main palliative care issues in motor neurone disease?
+13. Why do people with HIV still need palliative care in the ART era?
+14. Describe the Fried frailty phenotype and the Clinical Frailty Scale.
+15. List the four categories of life-limiting conditions in children with examples.
+
+## Answers
+1. "Would I be surprised if this patient died in the next 12 months?" – if not, the patient should have a palliative care needs assessment; it prompts assessment rather than labelling.
+2. Any six: poor or declining performance status, two or more unplanned admissions in six months, significant weight loss, persistent symptoms despite optimal treatment, patient or family request, carer needing more help, care home residence, multimorbidity and frailty.
+3. Prognosis is uncertain and often overestimated, while suffering can be present at any stage – needs should trigger care.
+4. Any eight: pain, fatigue, anorexia–cachexia, breathlessness, nausea and vomiting, constipation, depression, anxiety, insomnia, delirium, malignant wounds, lymphoedema, bleeding.
+5. Their trajectory is unpredictable with exacerbations and recoveries, making the end of life hard to recognise, and the focus stays on disease-directed treatment.
+6. Heart failure – NYHA III–IV symptoms despite optimal treatment, repeated admissions, cachexia, hypotension or renal dysfunction limiting treatment; COPD – FEV₁ below 30 %, breathlessness at rest, long-term oxygen, frequent exacerbations needing NIV, weight loss, cor pulmonale.
+7. Optimised inhalers, pulmonary rehabilitation, breathing techniques, a handheld fan, low-dose oral morphine, anxiety management, energy conservation and oxygen only for hypoxaemia.
+8. A planned approach for patients with stage 5 CKD who choose not to have dialysis, focusing on symptom control, preserving kidney function and quality of life.
+9. Many drugs and their metabolites accumulate or worsen complications (e.g. morphine metabolites in kidney failure, sedatives causing encephalopathy in liver failure), so drugs and doses must be chosen carefully.
+10. Any five: unable to walk, dress or bathe without help, incontinence, unable to communicate meaningfully, eating and swallowing difficulties, weight loss, recurrent infections.
+11. Evidence shows it does not prolong life, prevent aspiration or improve comfort, and it may cause distress, restraint and complications; careful hand feeding is preferred.
+12. Early referral, decisions on gastrostomy and ventilation, communication aids, drooling, cramps, spasticity, pain, breathlessness and choking fear, depression, advance directives and caregiver support.
+13. Because of late diagnosis with advanced disease, treatment failure, HIV-associated cancers, chronic symptoms such as neuropathic pain, comorbidities such as drug-resistant TB, and stigma-related psychosocial needs.
+14. Fried – frail with three or more of weight loss, exhaustion, weak grip, slow walking and low activity; CFS – 1 very fit to 9 terminally ill, with 5–8 showing increasing frailty.
+15. Category 1 – curative treatment may fail (cancer); 2 – premature death inevitable with long periods of treatment (cystic fibrosis, Duchenne); 3 – progressive without cure (Batten disease, mucopolysaccharidoses); 4 – irreversible non-progressive severe disability (severe cerebral palsy).
+
+=== Unit 3 – Models & Settings: Study Notes
+## What you will learn in this unit
+- Hospital-based palliative care – consultation teams and palliative care units
+- Hospice care
+- Home-based palliative care
+- Community-based palliative care – the Kerala model
+- Integration of palliative care with primary health care
+- India's National Programme for Palliative Care
+
+> Why this matters to you: palliative care can be given almost anywhere – in a large hospital, a hospice, a primary health centre, or a patient's own home. Each setting has strengths and limits. Knowing the models helps you guide patients to the right service and understand how your own role fits into a bigger network of care.
+
+## 1. Hospital-based palliative care
+- **Why in hospitals?** – many people with serious illness are **diagnosed and treated** in hospitals and many die there; hospital palliative care helps with **complex symptoms**, **difficult decisions** (e.g. limiting ICU treatment), **discharge planning** and **avoiding futile treatment**.
+- **Models**:
+  - **Palliative care consultation (support) team** – a multidisciplinary team (doctor, nurse, social worker, sometimes counsellor and pharmacist) that **advises** the primary treating team on symptom control, communication, goals of care and discharge; the patient stays under the primary team.
+  - **Inpatient palliative care unit (PCU)** – dedicated beds for patients with **complex needs** (uncontrolled symptoms, end-of-life care, respite) managed by the palliative care team.
+  - **Outpatient palliative care clinic** – for ambulatory patients (e.g. in cancer centres), often running alongside oncology clinics ("**embedded**" clinics).
+  - **Day care** – patients attend for a day for symptom review, therapies, social activities and carer respite.
+  - **Integration with ICU and emergency departments** – palliative care triggers and consultations for patients with poor prognosis; **compassionate extubation** and end-of-life care in ICU.
+- **Activities of a hospital palliative care service**:
+  - **Symptom assessment and management** (pain, breathlessness, nausea, delirium).
+  - **Communication** – breaking bad news, **family meetings**, **goals-of-care discussions**.
+  - **Advance care planning**, documentation of resuscitation decisions.
+  - **Discharge planning** and **linkage to home care** services, with medicines (including **oral morphine**) and education for families.
+  - **Psychosocial and spiritual support**, **bereavement** follow-up.
+  - **Education** of hospital staff and **audit**.
+- **In India** – **Tata Memorial Hospital (Mumbai)**, **AIIMS (New Delhi)**, regional cancer centres and many medical colleges have palliative medicine departments; **MD Palliative Medicine** was recognised as a postgraduate specialty in **2010–2012** (first courses in 2012); NABH standards include **end-of-life care** and **pain management**.
+- **Benefits** – better symptom control, reduced length of stay and costs, fewer ICU deaths with unwanted interventions, better family satisfaction.
+
+## 2. Hospice
+- **Hospice** – a philosophy and model of care focused on **comfort, dignity and quality of life** for people with **advanced, life-limiting illness** and their families. The term may refer to:
+  - **Inpatient hospice** – a **dedicated facility** (often homelike, with gardens, family areas) for patients needing **symptom control**, **end-of-life care** or **respite**.
+  - **Hospice home care** – hospice teams visiting patients at home.
+  - **Hospice day care**.
+- **Features of hospice care**:
+  - **Holistic and family-centred** care with a **homelike environment**, flexible visiting, privacy.
+  - **Multidisciplinary team** including **volunteers**.
+  - Focus on **comfort**, not on investigations and aggressive treatments.
+  - **Bereavement support** for families.
+- **Admission** – in some countries (e.g. **USA**), hospice under insurance (Medicare) is for patients with an expected **prognosis of 6 months or less** who choose comfort-focused care; in the UK and India, hospices admit patients based on **need**, often for short stays for symptom control, then discharge home.
+- **India** – hospices such as **Shanti Avedna Sadan** (Mumbai, Goa, Delhi), **Karunashraya** (Bengaluru, 1999), **CanSupport** (Delhi – mainly home care), **Jeevodaya** (Chennai), **Sneha** and others; many are run by **charities and NGOs**. Hospice beds are **limited** – most patients are cared for at home.
+- **Respite care** – short stays that give family caregivers a **break** – an important hospice function.
+
+## 3. Home-based palliative care
+- **Why home?** – **most people prefer to be cared for and to die at home**, surrounded by family, in familiar surroundings; home care also **reduces costs** and hospital crowding. In India, **families are the main caregivers** and home is where most dying takes place.
+- **How it works**:
+  - A **home care team** (doctor, nurse, and/or trained volunteers, social worker) visits patients at home **regularly** (e.g. weekly or as needed), often with a vehicle carrying **medicines and supplies**.
+  - **Assessment** of symptoms and needs, **medication adjustment** (including **oral morphine**), **nursing procedures** (catheter care, wound care, stoma care, **nasogastric tube** care, lymphoedema care, pressure injury prevention), **caregiver training**, emotional support, practical help.
+  - **Telephone support** between visits (24-hour advice where possible).
+  - **Equipment loan** – air mattresses, wheelchairs, commodes, walkers, oxygen concentrators, suction machines.
+  - **Coordination** with hospitals for admissions when needed and with primary care.
+  - **End-of-life care at home** – preparing the family for what to expect, **anticipatory medicines** (for pain, breathlessness, agitation, secretions), what to do when death occurs (death certificate, rituals).
+- **Training family caregivers** – giving medicines (including **subcutaneous injections** using a butterfly cannula), **mouth care**, **positioning and turning**, **feeding**, **hygiene**, recognising **warning signs**, **safe handling of morphine** (storage, records, disposal).
+- **Challenges** – long distances and travel costs, shortage of trained staff, **caregiver burden and burnout**, **lack of oral morphine** in many areas, poverty and housing conditions, **24-hour support** difficulties, emergencies at night.
+
+## 4. Community-based palliative care – the Kerala model
+- **Background** – the **Pain and Palliative Care Society, Calicut (1993)** began as an outpatient clinic in the Calicut Medical College and quickly recognised that hospitals alone could not meet the needs of thousands of bedbound patients at home.
+- **Neighbourhood Network in Palliative Care (NNPC)** – started in **2001** in **Malappuram** and spread across **Kerala**:
+  - **Community volunteers** from the neighbourhood (students, homemakers, workers, retired people, religious and political groups) receive **short training** (e.g. a **16-hour basic course** with clinical exposure) to **identify patients** with chronic and incurable illnesses in their area, visit them, provide **emotional and social support** and **basic care**, and **link them** with trained doctors and nurses.
+  - **Community ownership** – groups of volunteers run **local palliative care units/clinics**, raise **local funds** (small donations, boxes in shops, events), and organise **home visits** with **trained palliative nurses** and doctors.
+  - **Holistic support** – beyond medical care: **food kits**, **education support for patients' children**, help with **livelihoods**, transport, house repairs, social events, **rehabilitation** for paraplegic patients (vocational training).
+  - **Inclusive** – serves patients with cancer, **paraplegia**, **stroke**, **chronic kidney disease**, **mental illness**, **frail older people** and others with long-term needs.
+- **Government involvement** – **Kerala Palliative Care Policy (2008)** made palliative care part of **primary health care**:
+  - **Local self-government institutions (panchayats)** fund **home care projects**, employing **palliative care nurses** (trained through a **Basic Certificate Course in Community Nursing** – e.g. 3 months) and using primary health centres as bases.
+  - **Primary health centres** provide home care with trained nurses and doctors, supported by **secondary-level** palliative units in taluk/district hospitals and **tertiary** centres in medical colleges.
+  - **Volunteers** remain central, together with government services.
+- **Achievements** – Kerala has a very large share of India's palliative care services (hundreds of palliative care units), wide coverage of **home care**, better **access to oral morphine**, and has been studied internationally as a **model for low-resource settings** (featured by WHO as a public health model).
+- **Key lessons** – **community participation** and **ownership**, **task sharing** with volunteers and nurses, **integration with primary care and local government**, **low cost**, **sustainability** through local funding, and **holistic (medical and social) care**.
+- **Compassionate communities** – a related international public health approach (e.g. "**Compassionate Cities**" – Allan Kellehear) in which communities take responsibility for supporting people who are dying, caring or bereaved.
+
+## 5. Integration with primary health care
+- **Why integrate with primary care?** – most people in need live **far from specialist centres**; primary care teams know patients and families, provide **continuity** and are **affordable** and **accessible**. WHO recommends palliative care be integrated at **all levels**, especially **primary health care**.
+- **WHO guide "Integrating palliative care and symptom relief into primary health care" (2018)** describes:
+  - An **essential package** of palliative care for primary health care: **essential medicines** (including **oral and injectable morphine**), **simple equipment** (pressure-reducing mattresses, catheters, adult diapers, opioid lock boxes, flashlights with rechargeable batteries), **social support**, and **trained staff** (doctors, nurses, community health workers, volunteers).
+  - **Task sharing** – community health workers and nurses provide basic palliative care with support from doctors and specialists.
+  - **Referral networks** – links between primary, secondary and tertiary levels.
+- **Roles at different levels (illustrative for India)**:
+
+| Level | Palliative care role |
+|---|---|
+| **Community (ASHA, Anganwadi worker, volunteers)** | Identify patients, home visits, basic care and comfort, support families, link to services, **report symptoms**, help with medicines and appointments |
+| **Ayushman Arogya Mandir – Sub-centre/PHC (CHO, ANM, MPW, medical officer)** | Basic symptom management, **regular home visits**, dressing and nursing care, **dispensing medicines** (including oral morphine where authorised), counselling, record keeping, referral |
+| **CHC/sub-district hospital** | Secondary-level palliative care – outpatient clinic, inpatient beds, training and supervision of PHC teams |
+| **District hospital** | **District palliative care unit** – specialist team, inpatient beds, outreach and home care, **morphine stocking (Recognised Medical Institution)**, training |
+| **Medical colleges and cancer centres** | **Tertiary specialist** palliative care, complex cases, **training** (MD, fellowships, certificate courses), research |
+
+- **Comprehensive Primary Health Care (CPHC)** – under **Ayushman Bharat**, the **Ayushman Arogya Mandirs** provide an **expanded range of 12 service packages**, including **basic palliative care**, along with **elderly care**, NCDs, mental health and others; **Community Health Officers (CHOs)** receive training in palliative care.
+- **Challenges** – lack of training, **opioid availability**, workload, **record systems**, referral linkages, funding.
+
+## 6. National Programme for Palliative Care (NPPC)
+- **Launched** – **2012** by the **Ministry of Health and Family Welfare (MoHFW)**, during the 12th Five-Year Plan; later implemented as part of the **National Health Mission** and linked with the **National Programme for Prevention and Control of Non-Communicable Diseases (NP-NCD, earlier NPCDCS)** and the **National Programme for Health Care of the Elderly (NPHCE)**.
+- **Vision** – **availability and accessibility of rational, quality pain relief and palliative care** to the needy, as an **integral part of health care at all levels**, in alignment with the community's needs.
+- **Objectives (summarised)**:
+  - Improve the **capacity to provide palliative care service delivery** within government health programmes (NCD, cancer, elderly, HIV, TB, etc.).
+  - **Refine the legal and regulatory systems** and support implementation to ensure **access and availability of opioids** for medical and scientific use while maintaining safeguards against diversion.
+  - Encourage **attitudinal shifts** among health care professionals by **strengthening in-service and pre-service education**.
+  - Promote **behaviour change in the community** through increasing public awareness and improved skills and knowledge regarding pain relief and palliative care, leading to **community-owned palliative care services**.
+  - Develop **national standards** for palliative care services and continuously evolve the policy based on implementation experience.
+- **Components (as described in operational guidelines)**:
+  - **District palliative care units** in district hospitals – doctor, nurses (trained), multipurpose workers/social workers; **outpatient, inpatient (e.g. 10 beds) and home-based care**.
+  - **Training** – **certificate courses** for doctors and nurses (e.g. through **Pallium India**, **IAPC**, **AIIMS**, **Tata Memorial**), **ECHO tele-mentoring** programmes, inclusion in **MBBS and nursing curricula**.
+  - **Availability of oral morphine** – helping hospitals become **Recognised Medical Institutions (RMIs)** under the **NDPS rules** (Unit 5).
+  - **Information, education and communication (IEC)**.
+  - **Monitoring and evaluation**.
+- **Progress and gaps** – the programme expanded services in many states, but access remains **very uneven**; Kerala, Maharashtra, Karnataka, Tamil Nadu and some others have more services; **opioid consumption** remains **far below need**; **paediatric** and **non-cancer** palliative care are especially under-served.
+- **Professional bodies and NGOs** – **Indian Association of Palliative Care (IAPC)** (annual conferences, certificate courses), **Pallium India**, **CanSupport**, **Karunashraya**, **Cipla Palliative Care and Training Centre (Pune)**, **Two Worlds Cancer Collaboration**, and others.
+- **International** – the **Worldwide Hospice Palliative Care Alliance (WHPCA)** organises **World Hospice and Palliative Care Day** on the **second Saturday of October** each year; the **European Association for Palliative Care (EAPC)** sets **core competencies** for palliative care education.
+
+## Summary
+- Hospital-based palliative care includes consultation teams, inpatient palliative units, outpatient and day care and ICU/emergency integration, providing symptom control, communication, family meetings, advance care planning, discharge planning with medicines and education, psychosocial and bereavement support; India has hospital departments and MD Palliative Medicine since about 2012.
+- Hospice is a philosophy and model of comfort-focused, family-centred care in homelike inpatient units, at home or in day care, with volunteers, bereavement support and respite; Indian hospices are mostly NGO-run with limited beds.
+- Home-based palliative care, preferred by most patients, involves regular team visits, symptom and medicine management including oral morphine, nursing procedures, caregiver training, telephone support, equipment loans and end-of-life preparation, with challenges of distance, staffing, morphine access and caregiver burden.
+- The Kerala model (Calicut PPCS 1993, NNPC 2001, state policy 2008) uses trained community volunteers, local funding and ownership, holistic medical and social support and panchayat-funded nurse-led home care integrated with primary health centres – a low-cost model studied internationally, related to compassionate communities.
+- WHO recommends integration into primary health care with an essential package of medicines (including morphine), equipment, social support, trained staff, task sharing and referral; in India, ASHAs, CHOs at Ayushman Arogya Mandirs, CHCs, district hospitals and medical colleges have defined roles, and basic palliative care is one of the 12 CPHC packages.
+- The National Programme for Palliative Care (2012) aims at accessible, rational pain relief and palliative care at all levels, through service capacity, opioid access (RMIs), education, community awareness and standards, with district palliative units, training and IEC; access remains uneven, especially for children and non-cancer patients.
+
+## Check your understanding
+1. Describe four models of hospital-based palliative care.
+2. List six activities of a hospital palliative care team.
+3. What are the different meanings of "hospice"?
+4. What is respite care and why is it important?
+5. Why do most patients prefer home-based care?
+6. List six skills taught to family caregivers in home care.
+7. What are the challenges of home-based palliative care in India?
+8. Describe the Neighbourhood Network in Palliative Care.
+9. How did the Kerala government support palliative care through its 2008 policy?
+10. What are the key lessons from the Kerala model?
+11. Why should palliative care be integrated with primary health care?
+12. What does the WHO essential package for primary health care include?
+13. Describe palliative care roles at community, PHC and district levels in India.
+14. When was the NPPC launched and what is its vision?
+15. List four objectives of the NPPC.
+
+## Answers
+1. Consultation (support) teams advising primary teams, inpatient palliative care units, outpatient clinics (often embedded in oncology) and day care, plus ICU and emergency integration.
+2. Any six: symptom management, breaking bad news, family meetings, goals-of-care discussions, advance care planning, discharge planning and linkage to home care, psychosocial and spiritual support, bereavement follow-up, staff education and audit.
+3. A philosophy of care for the dying, a place (inpatient hospice facility) and, in some countries, a service for patients with a prognosis of six months or less who choose comfort care.
+4. Short-term care for the patient that gives family caregivers a break, preventing caregiver exhaustion and enabling continued home care.
+5. They are in familiar surroundings with family, retain control and dignity, and avoid costs and hospital stays.
+6. Any six: giving medicines including subcutaneous injections, mouth care, positioning and turning, feeding, hygiene, recognising warning signs, safe storage and recording of morphine.
+7. Long distances and travel costs, shortage of trained staff, caregiver burden, lack of oral morphine, poverty and housing, and difficulty providing 24-hour and night-time support.
+8. Started in Malappuram in 2001, it trains community volunteers to identify and support patients with incurable illnesses in their neighbourhood, run local palliative units with local funds and link patients with nurses and doctors, providing holistic medical and social support.
+9. It made palliative care part of primary health care, with panchayats funding home care projects employing trained palliative nurses based at primary health centres, supported by secondary and tertiary units and volunteers.
+10. Community participation and ownership, task sharing with volunteers and nurses, integration with primary care and local government, low cost, local sustainability and holistic care.
+11. Most people in need live far from specialist centres, and primary care is accessible, affordable, continuous and familiar with patients and families.
+12. Essential medicines including oral and injectable morphine, simple equipment, social support and trained staff, with task sharing and referral networks.
+13. Community – ASHAs and volunteers identify patients, visit and link to services; PHC/AAM – CHOs, ANMs and medical officers manage basic symptoms, visit homes, dispense medicines and refer; district hospital – specialist palliative unit with beds, outreach, morphine stocking and training.
+14. In 2012; to make rational, quality pain relief and palliative care available and accessible to the needy as an integral part of health care at all levels.
+15. Any four: build service capacity within government programmes, refine legal and regulatory systems for opioid access, strengthen pre- and in-service education, promote community awareness and community-owned services, develop national standards.
+
+
+=== Unit 4 – Palliative Care Team: Study Notes
+## What you will learn in this unit
+- The multidisciplinary palliative care team – roles of the doctor, nurse, social worker, counsellor, volunteer and others
+- The role of the palliative care worker
+- Communication within the team
+- The family as part of care – family meetings and caregiver support
+- Volunteer programmes
+
+> Why this matters to you: no single person can meet all the physical, emotional, social and spiritual needs of a seriously ill patient and their family. Palliative care works because people with different skills work together – and the family is part of that team. Knowing who does what, and how to communicate well, makes the team stronger.
+
+## 1. Why a team?
+- **Total pain** (Unit 1) has **physical, psychological, social and spiritual** dimensions – addressing them needs **different skills**.
+- **Families** have their own needs (information, training, emotional support, respite, bereavement).
+- Care must continue across **settings** (hospital, home, hospice) and over **time** (diagnosis to bereavement).
+- **Multidisciplinary** – professionals from different disciplines work alongside each other; **interdisciplinary** – they **plan and work together** with shared goals, meetings and decision-making (the palliative care ideal); **transdisciplinary** – roles overlap and members share skills across boundaries (common in community teams where a nurse or volunteer may address several needs).
+- **The patient and family are at the centre** of the team, as partners in planning care.
+
+## 2. Members of the palliative care team and their roles
+| Team member | Main roles |
+|---|---|
+| **Palliative care doctor (physician)** | Medical assessment and diagnosis; **prescribing** (including **opioids** and other symptom medicines); managing complex symptoms and emergencies; leading **goals-of-care** and **advance care planning** discussions; **breaking bad news**; liaising with other specialists; **certifying death**; teaching and research |
+| **Palliative care nurse** | Often the **key worker and coordinator**; holistic **assessment** of symptoms and needs; **administering medicines** (including subcutaneous infusions via **syringe drivers**); **nursing care** – mouth care, pressure care, **wound and stoma care**, catheter care, lymphoedema care; **teaching family caregivers**; emotional support; home visits; **recognising dying** and care in the last days; liaison and advocacy |
+| **Medical social worker** | **Psychosocial assessment**; **financial support** and access to **government schemes** (PM-JAY, state health schemes, **pensions**, **disability certificates and benefits**, free medicines, transport concessions); help with **legal matters** (wills, guardianship of children, property); family counselling; **discharge planning**; **bereavement support**; linking with NGOs and community resources |
+| **Counsellor/psychologist** | **Emotional support** for patients and families; managing **anxiety, depression, fear, anger, grief**; **anticipatory grief** and **bereavement counselling**; support for **children** in the family; psychological interventions (e.g. **cognitive behavioural approaches**, relaxation, **dignity therapy**, **meaning-centred therapy**) |
+| **Psychiatrist** (when needed) | Diagnosis and treatment of **severe depression**, **delirium**, **suicidal thoughts**, psychiatric illness |
+| **Spiritual care provider (chaplain/faith leader)** | **Spiritual assessment and support**, exploring **meaning, hope, forgiveness**, religious rituals and prayers, support at the time of death – respecting all faiths and none |
+| **Physiotherapist** | Maintaining **mobility and function**; **positioning**; **breathing exercises** and **breathlessness management**; **lymphoedema** management (with trained therapists); pain relief techniques (TENS, heat, cold); **energy conservation**; prevention of contractures and pressure injuries; **fall prevention**; equipment advice |
+| **Occupational therapist** | Maintaining **independence** in daily activities; **assistive devices** (bathing, toileting aids, wheelchairs); home adaptations; **fatigue management**; meaningful activities |
+| **Speech and language therapist** | **Swallowing assessment** (dysphagia) and safe feeding advice; **communication aids** (e.g. in MND, stroke, head and neck cancer) |
+| **Dietitian/nutritionist** | **Nutritional assessment**; advice for **anorexia–cachexia**, dysphagia and taste changes; **comfort feeding** near the end of life; counselling families who worry about the patient not eating |
+| **Pharmacist** | **Medication review**, **drug interactions**, **opioid conversions**, compatibility in syringe drivers, availability and **safe storage of opioids**, NDPS documentation, **deprescribing** |
+| **Palliative care volunteers** | Companionship, **emotional support**, practical help (shopping, transport, paperwork), **identifying patients** in the community, **fundraising**, awareness campaigns, supporting home care teams, **bereavement** follow-up (Section 6) |
+| **Community health workers (ASHA, ANM, CHO)** | Identifying patients, home visits, basic care, linking to services, supporting families, reporting deterioration |
+| **Other** | **Oncologists**, cardiologists, nephrologists, neurologists, **general practitioners**, **anaesthetists** (interventional pain procedures), **radiotherapists**, **dentists**, **wound care specialists**, **art and music therapists**, **administrative staff**, **drivers** of home care vehicles (often an important part of the team in India) |
+
+## 3. The role of the palliative care worker
+- **Palliative care worker / palliative care assistant** – a trained care worker (e.g. in **community palliative care programmes**, **home care teams**, **hospices** and **hospital units**) who works **under the supervision** of nurses and doctors. Typical training in India includes **certificate courses** (e.g. **IAPC/Pallium India certificate courses**, **Kerala's Basic Certificate Course in Community Palliative Nursing**, and allied health/skill council programmes).
+- **Roles and responsibilities (within scope of practice)**:
+  - **Identifying patients** who may need palliative care in the community and **reporting** to the team.
+  - **Basic assessment and observation** – recording **symptoms** (using simple scales – e.g. pain 0–10), **vital signs**, **functional status**, **intake and output**, **bowel habits**, skin condition, mood; noticing **changes** and **warning signs** (new or worse pain, breathlessness, confusion, bleeding, inability to swallow, signs of spinal cord compression – back pain with leg weakness or numbness) and **reporting promptly**.
+  - **Personal care and comfort** – **bathing**, **mouth care**, hair and nail care, **toileting and continence care**, **positioning and turning** (pressure injury prevention), **feeding assistance**, **bed making**, **care of the dying**.
+  - **Supporting medication** – reminding and **assisting with medicines** as per care plan (the worker should **not** prescribe or change doses), keeping **medicine charts**, ensuring **safe storage of opioids** and reporting side effects (e.g. constipation, drowsiness).
+  - **Simple nursing procedures** as trained and permitted – **basic wound dressing**, **catheter care**, **nasogastric tube care**, **stoma care**, **lymphoedema care** (skin care, simple exercises).
+  - **Teaching and supporting family caregivers** – demonstrating care skills, giving information, encouraging them, recognising **caregiver strain**.
+  - **Emotional support** – **active listening**, **being present**, respecting feelings and beliefs, giving hope realistically, **not giving false reassurance**.
+  - **Communication** – with patients, families and team members; **documenting** visits accurately.
+  - **Practical and social support** – helping families access **schemes**, **equipment loans**, transport; linking with social workers.
+  - **Care around death** – recognising signs of dying, supporting the family, **care after death** (last offices) according to culture and religion, informing the team.
+  - **Bereavement visits** with the team.
+- **Personal qualities** – **compassion**, **patience**, **respect for dignity**, **non-judgemental attitude**, **cultural sensitivity**, **confidentiality**, reliability, teamwork, **emotional resilience** and **self-awareness**.
+- **Boundaries** – maintain **professional boundaries** (no gifts of money, no personal relationships, no involvement in family property matters); know your **scope of practice**; ask for help when unsure.
+- **Self-care** – exposure to suffering and death can cause **compassion fatigue**, **moral distress** and **burnout**; protective factors include **team support**, **debriefing** after difficult deaths, **reflective practice**, supervision, rest, hobbies, spiritual practices and **remembering successes** (a comfortable death and a supported family are achievements).
+
+## 4. Communication within the team
+- **Why it matters** – the team must share **one coherent plan**; poor communication causes **conflicting messages** to families, **missed symptoms**, duplication and errors.
+- **Methods**:
+  - **Multidisciplinary team (MDT) meetings** – regular (e.g. weekly) meetings to **review patients**, plan care, share concerns, discuss **complex cases and ethical issues**, plan discharges and home visits, and review **deaths** and bereavement needs.
+  - **Handover** between shifts and between hospital and home teams – using structured tools such as **SBAR** (Situation, Background, Assessment, Recommendation).
+  - **Shared documentation** – **care plans**, **symptom charts**, **medication charts**, **advance care planning** documents, **key worker** details; **home-held records** that families keep and show to any visiting professional or hospital.
+  - **Telephone and messaging** – for urgent updates (respecting **confidentiality** – secure messaging, no patient photos on personal apps without consent and policy).
+  - **Registers** of patients under care (e.g. **palliative care registers** in primary care).
+- **Good team communication practices**:
+  - **Clear roles** – each patient has a **key worker** or coordinator.
+  - **Respect** for every member's contribution (including volunteers and drivers, who often know families well).
+  - **Agreed messages** – agree what has been discussed with the family (e.g. **prognosis**, **resuscitation decisions**) so that everyone gives **consistent information**.
+  - **Speak up** about concerns; **escalate** urgent problems.
+  - **Resolve conflicts** openly and professionally (e.g. disagreements about treatment between specialists and the palliative team).
+  - **Debriefing** after difficult events (e.g. distressing deaths, conflicts) – support and learning.
+  - **Joint visits** for training (e.g. a doctor and a nurse, or a nurse and a volunteer).
+- **Communication with other services** – **referral letters** with clear information and questions; **discharge summaries** that include symptom plans, medicines (including opioid doses), goals of care and contacts; **GP/PHC communication**; out-of-hours information.
+
+## 5. The family as part of care
+- **The family is both a provider and a recipient of care**:
+  - **Provider** – in India especially, families provide most **day-to-day care** – feeding, hygiene, medicines, emotional support, decision-making.
+  - **Recipient** – families experience **distress**, **anticipatory grief**, **fatigue**, **financial strain**, **sleep loss**, **role changes**, **social isolation**, and later **bereavement**.
+- **"Family" is defined by the patient** – it may include relatives, partners, friends or neighbours who are important to them.
+- **Family assessment** – who is in the family, who is the **main caregiver**, **family dynamics** (support, conflict), **understanding of the illness**, **cultural and religious beliefs**, **financial and practical situation**, **vulnerable members** (children, older people, people with disabilities), **caregiver's own health**, **bereavement risk factors**.
+- **Family meetings (family conferences)** – a structured meeting between the team, the patient (if able and willing) and family members:
+  - **Purposes** – share information about the **illness and prognosis**, clarify **goals of care**, discuss **treatment options** and **decisions** (e.g. hospital vs home care, artificial nutrition, resuscitation), plan **discharge**, address **conflicts**, provide **emotional support**.
+  - **Steps (example)**:
+    1. **Prepare** – review the case, agree on goals of the meeting and key messages within the team, decide who leads, invite the right people (with the patient's consent), arrange a **quiet, private room** with enough chairs, switch off phones.
+    2. **Introductions** and purpose of the meeting.
+    3. **Find out what the patient and family know** ("What is your understanding of the illness?") and what they want to know.
+    4. **Share information** clearly, in simple language, in small amounts; check understanding.
+    5. **Respond to emotions** – acknowledge, allow silence, show empathy ("I can see this is very hard to hear").
+    6. **Discuss goals, values and options**; make **recommendations** based on the patient's values.
+    7. **Summarise** and **agree on a plan**, including follow-up.
+    8. **Document** the meeting and **communicate** the outcome to the whole team.
+  - **The "VALUE" approach** (from ICU research) – **V**alue what the family says, **A**cknowledge emotions, **L**isten, **U**nderstand the patient as a person, **E**licit questions.
+- **Collusion (non-disclosure requests)** – common in India and many other cultures, families may ask the team **not to tell the patient** the diagnosis or prognosis, wishing to protect them.
+  - **Approach** – **acknowledge the family's love and concern**, explore their **fears** ("What do you worry would happen if he knew?"), explain the **costs of collusion** (isolation, mistrust, loss of opportunity to plan, say goodbye or settle affairs), and agree to **find out what the patient wants to know** – many patients already suspect the truth. **Never lie** to the patient; respect the patient's **right to know and right not to know**.
+- **Caregiver support**:
+  - **Information and training** in care skills.
+  - **Respite** (hospice day care, volunteer sitting, short admissions).
+  - **Emotional support** and counselling; peer support groups.
+  - **Financial and practical help** (schemes, equipment, transport).
+  - **Attention to caregiver health** (sleep, back pain, depression).
+  - **Recognising caregiver strain** – tools such as the **Zarit Burden Interview** may be used.
+- **Children in the family** – children should be given **honest, age-appropriate information**, included where appropriate, supported at school, and helped to say goodbye; their grief may be shown through behaviour.
+- **Bereavement support** – contact after death (call, letter, visit), **bereavement visits**, **memorial services**, identifying those at risk of **complicated (prolonged) grief** and referring for counselling.
+
+## 6. Volunteer programmes
+- **Why volunteers?** – volunteers bring **compassion, time, local knowledge and community links**; they extend the reach of services in resource-limited settings, provide **psychosocial support** and **social connection**, and represent the community's **ownership** of care (as in the **Kerala NNPC model** – Unit 3).
+- **Roles of palliative care volunteers**:
+  - **Patient and family support** – **companionship**, listening, reading, playing with children, accompanying to appointments.
+  - **Practical help** – shopping, cooking, transport, **paperwork for schemes**, collecting medicines, **equipment delivery**.
+  - **Community identification** of patients and needs.
+  - **Home care support** – accompanying nurses on visits (after training).
+  - **Day care activities** – organising recreation, arts and crafts, outings.
+  - **Fundraising** and **awareness programmes** (schools, colleges, religious places, workplaces).
+  - **Administrative support** at clinics.
+  - **Bereavement support** (trained volunteers).
+  - **Rehabilitation and livelihood** support (vocational training, self-help groups).
+  - **Student volunteers** (e.g. college **Students in Palliative Care** groups in Kerala).
+- **Managing a volunteer programme**:
+  - **Recruitment** – from all sections of the community; motivations explored.
+  - **Selection and screening** – interview, references, suitability for emotionally demanding work.
+  - **Training** – **basic course** (e.g. 16 hours in the Kerala model) covering the **concept of palliative care**, **communication skills**, **basic care skills** (positioning, mouth care, bed bath, feeding), **role and boundaries**, **confidentiality**, **psychosocial and spiritual needs**, **self-care**, and **supervised field visits**; ongoing training.
+  - **Clear role descriptions** and **boundaries** – volunteers do **not** give medicines or medical advice unless trained and authorised; they **refer** concerns to professionals.
+  - **Supervision and support** – a **volunteer coordinator**, regular meetings, **debriefing** after deaths, recognition and appreciation (certificates, events).
+  - **Code of conduct** – confidentiality, respect, no acceptance of money or gifts, no religious or political pressure on patients, safeguarding.
+  - **Records** of volunteer activities and hours.
+- **International examples** – UK hospices rely heavily on volunteers (in shops, day centres, bereavement services); **compassionate community** programmes worldwide.
+
+## Summary
+- Palliative care needs a team because total pain and family needs span physical, psychological, social and spiritual domains across settings and time; teams may be multidisciplinary, interdisciplinary (ideal) or transdisciplinary, with the patient and family at the centre.
+- Team members include doctors (assessment, prescribing, difficult conversations), nurses (often key workers – assessment, medicines, nursing procedures, caregiver teaching), social workers (schemes, finances, legal matters), counsellors and psychiatrists, spiritual care providers, physiotherapists, occupational and speech therapists, dietitians, pharmacists, volunteers, community health workers and others.
+- The palliative care worker identifies patients, observes and reports symptoms and warning signs, provides personal care and comfort, assists with medicines and simple procedures within scope, teaches families, offers emotional and practical support, cares for the dying and supports bereavement, with compassion, boundaries and self-care.
+- Team communication uses MDT meetings, structured handovers (SBAR), shared and home-held records, registers and secure messaging, with clear roles, key workers, agreed messages, speaking up, conflict resolution and debriefing, plus good communication with other services.
+- The family is both provider and recipient of care; family assessment, structured family meetings (prepare, explore understanding, share information, respond to emotions, discuss goals, plan, document), handling collusion without lying, caregiver training, respite and support, attention to children and bereavement care are essential.
+- Volunteers extend care through companionship, practical help, identification of patients, home and day care support, fundraising, awareness and bereavement support, and need careful recruitment, screening, training, clear roles and boundaries, supervision, a code of conduct and recognition.
+
+## Check your understanding
+1. Why does palliative care need a team approach?
+2. Distinguish multidisciplinary, interdisciplinary and transdisciplinary teams.
+3. Describe the roles of the palliative care nurse and the medical social worker.
+4. What do physiotherapists contribute to palliative care?
+5. List eight responsibilities of a palliative care worker.
+6. Which warning signs should a palliative care worker report promptly?
+7. What boundaries should a palliative care worker maintain?
+8. List five methods of communication within the palliative care team.
+9. Why must team members give consistent information to families?
+10. Why is the family both a provider and a recipient of care?
+11. Describe the steps of a family meeting.
+12. What is collusion and how should it be handled?
+13. List six ways to support family caregivers.
+14. List six roles of palliative care volunteers.
+15. What should a volunteer training programme include?
+
+## Answers
+1. Total pain and family needs cover physical, psychological, social and spiritual domains across settings and over time, requiring different skills.
+2. Multidisciplinary – professionals work alongside each other; interdisciplinary – they plan and work together with shared goals and decisions; transdisciplinary – roles overlap and skills are shared across boundaries.
+3. The nurse assesses needs, gives medicines and nursing care, teaches caregivers, provides emotional support, coordinates care and cares for the dying; the social worker assesses psychosocial needs, accesses schemes and benefits, helps with legal and financial matters, plans discharge and supports bereavement.
+4. Mobility and function, positioning, breathing and breathlessness management, lymphoedema care, non-drug pain relief, energy conservation, contracture and fall prevention, equipment advice.
+5. Any eight: identifying patients, observing and recording symptoms and vital signs, reporting changes, personal care and comfort, assisting with medicines, simple procedures such as wound and catheter care, teaching caregivers, emotional support, documentation, linking to schemes and equipment, care of the dying and after death, bereavement visits.
+6. New or worsening pain, breathlessness, confusion, bleeding, inability to swallow, and back pain with leg weakness or numbness suggesting spinal cord compression.
+7. No money gifts or personal relationships, no involvement in family property matters, working within scope of practice and asking for help when unsure.
+8. Any five: MDT meetings, structured handovers such as SBAR, shared care plans and charts, home-held records, palliative care registers, secure messaging and telephone updates, joint visits.
+9. Conflicting messages confuse and distress families, damage trust and can lead to wrong decisions.
+10. Families provide most daily care, especially in India, while also experiencing distress, fatigue, financial strain and later bereavement.
+11. Prepare and agree key messages, introduce and state the purpose, explore what the family knows, share information clearly, respond to emotions, discuss goals and options with recommendations, summarise and agree a plan, document and inform the team.
+12. A family request not to tell the patient the truth; acknowledge their concern, explore their fears, explain the costs of non-disclosure, find out what the patient wants to know, never lie and respect the patient's right to know or not know.
+13. Any six: information and skills training, respite, emotional support and counselling, peer groups, financial and practical help, attention to their own health, recognising caregiver strain, bereavement support.
+14. Any six: companionship, practical help, identifying patients, accompanying home visits, day care activities, fundraising and awareness, administrative support, bereavement support, rehabilitation support.
+15. The concept of palliative care, communication skills, basic care skills, role and boundaries, confidentiality, psychosocial and spiritual needs, self-care and supervised field visits, with ongoing training.
+
+=== Unit 5 – Ethics & Law: Study Notes
+## What you will learn in this unit
+- Core ethical principles in serious illness – autonomy, beneficence, non-maleficence, justice and dignity
+- Truth-telling and informed decision-making
+- Advance care planning, advance directives and living wills – the Supreme Court judgments of 2018 and 2023
+- Withholding and withdrawing life-sustaining treatment, and the principle of double effect
+- Euthanasia and physician-assisted dying – the legal position in India and worldwide
+- Opioid access and the NDPS (Amendment) Act, 2014
+
+> Why this matters to you: palliative care often involves difficult questions – Should the patient be told the truth? Should a feeding tube be inserted? Should the ventilator be switched off? Is giving morphine safe when someone is dying? Understanding ethical principles and the law helps the team make decisions that respect the patient, protect them from harm, and stay within the law.
+
+## 1. Ethical principles in serious illness
+- **Four principles (Beauchamp and Childress)**:
+  - **Autonomy** – respecting the right of a person with **decision-making capacity** to make informed decisions about their own care, including **refusing treatment** – based on **truthful information**.
+  - **Beneficence** – acting in the **patient's best interests**; doing good (e.g. relieving pain).
+  - **Non-maleficence** – **avoiding harm** – including the harm of **burdensome, futile treatments** that prolong dying without benefit, and the harm of **untreated pain**.
+  - **Justice** – **fair distribution** of resources; **equitable access** to palliative care and pain relief regardless of income, caste, gender, diagnosis or place.
+- **Dignity** – treating each person as **valuable** in themselves until the end of life; **dignity-conserving care** (Chochinov) – attention to **illness-related concerns** (symptoms, independence), **dignity-conserving repertoire** (the person's own perspectives and practices – continuity of self, role preservation, hope, autonomy, acceptance) and the **social dignity inventory** (privacy, social support, care tenor, burden to others, aftermath concerns). Simple acts – knocking before entering, addressing the person by name, covering the body during care, involving them in decisions – preserve dignity.
+- **Other ethical considerations** – **truth-telling**, **confidentiality**, **respect for cultural and religious values**, **proportionality** (benefits vs burdens of treatment), **futility**, **sanctity of life** and **quality of life** perspectives.
+- **Approach to ethical dilemmas** – a structured method, e.g. the **"four boxes" approach (Jonsen, Siegler and Winslade)**:
+  1. **Medical indications** – diagnosis, prognosis, treatment options, goals, likelihood of benefit.
+  2. **Patient preferences** – capacity, informed wishes, advance directives, surrogate decision-maker.
+  3. **Quality of life** – expected quality of life with and without treatment, the patient's own view.
+  4. **Contextual features** – family, cultural, religious, financial, legal and institutional factors.
+  - Discuss as a **team**, with the **patient and family**, and seek help from the **clinical ethics committee** when needed.
+
+## 2. Truth-telling and informed decisions
+- **Patients' right to information** – patients with capacity have the right to know their **diagnosis, prognosis, treatment options and risks**, in order to make **informed decisions** and plan their lives. The **Charter of Patients' Rights** (NHRC/MoHFW, 2018–2019) in India includes the right to **information** and **informed consent**.
+- **Cultural context** – in India, families often wish to **protect** the patient from bad news (collusion – Unit 4); patients themselves may prefer **family involvement** in decisions. Good practice: **ask the patient** how much they want to know and **who** they want involved ("Some people like to know all the details; others prefer their family to handle the details. What would you prefer?").
+- **Breaking bad news – SPIKES protocol (Baile and Buckman, 2000)**:
+  - **S – Setting** – private, quiet, seated, tissues available, the patient chooses who is present, enough time, no interruptions.
+  - **P – Perception** – find out what the patient already knows ("What have the doctors told you so far?").
+  - **I – Invitation** – find out how much the patient wants to know.
+  - **K – Knowledge** – give a **warning shot** ("I'm afraid the results are not as we hoped"), then information in **small chunks**, in **plain language**, checking understanding.
+  - **E – Emotions/Empathy** – respond to emotions with **empathic responses**; allow silence.
+  - **S – Strategy and Summary** – summarise, agree a plan, give realistic hope, arrange follow-up.
+- **Prognosis discussions** – honest but sensitive, often using **ranges** ("weeks to months") and acknowledging uncertainty; **"hope for the best, prepare for the worst"**.
+- **Informed consent** – for any significant intervention, the patient (or legal representative if the patient lacks capacity) needs information about **benefits, risks, burdens and alternatives**, including the option of **no treatment** or **comfort-focused care**.
+- **Capacity** – the patient must be able to **understand, retain, weigh** the information and **communicate** a decision; capacity can fluctuate (e.g. delirium) – reassess. India's **Mental Healthcare Act, 2017** includes a similar test for mental health decisions.
+
+## 3. Advance care planning, advance directives and living wills
+- **Advance care planning (ACP)** – a **process** of discussing and recording a person's **values, goals and preferences** for future care, so that care can follow their wishes if they **lose the capacity** to decide. It includes:
+  - Understanding the person's **values** ("What matters most to you?").
+  - **Preferences** – place of care and death (home/hospital/hospice), **life-sustaining treatments** (CPR, ventilation, dialysis, artificial nutrition), comfort priorities.
+  - Naming a **surrogate decision-maker** (healthcare proxy/attorney).
+  - **Documentation** (e.g. ACP form, **advance directive**, **Do Not Attempt CPR (DNACPR)** order).
+  - **Regular review** as health changes.
+- **Advance directive (living will)** – a **written document** in which a person with capacity **states their wishes** about medical treatment (especially **refusal of life-sustaining treatment**) in a future situation where they are **terminally ill** or in a **persistent vegetative state** and **unable to make decisions**.
+- **Legal position in India**:
+  - ***Aruna Ramchandra Shanbaug v. Union of India* (2011)** – the Supreme Court **allowed passive euthanasia** (withdrawal of life support) in principle, subject to **High Court approval** in each case, but **rejected active euthanasia**.
+  - ***Common Cause (A Regd. Society) v. Union of India* (9 March 2018)** – a **five-judge Constitution Bench** held that the **right to die with dignity** is part of the **right to life under Article 21**, recognised **advance directives (living wills)**, and permitted **passive euthanasia** (withholding or withdrawing life-sustaining treatment) under **strict procedural safeguards**.
+  - **Modification of guidelines (24 January 2023)** – the Supreme Court **simplified the procedure** because the 2018 process was too cumbersome. Key points of the revised procedure:
+    - An adult **of sound mind** can make an advance directive **voluntarily**, in writing, **signed in the presence of two attesting witnesses** (preferably independent) and **attested before a notary or gazetted officer** (the earlier requirement of a **Judicial Magistrate** was removed).
+    - The directive should state clearly when treatment may be **withheld or withdrawn**, and may name a **guardian or close relative** to give consent when the person loses capacity.
+    - The document is to be kept as part of the **national health record/digital health records** where possible and a copy given to the family doctor and the **custodian** designated by the local government.
+    - When the person becomes **terminally ill** and life-sustaining treatment is being considered, the treating hospital constitutes a **Primary Medical Board** (treating physician and at least **two experts** with at least **five years' experience** – the earlier 20-year requirement was reduced) to certify whether to carry out the directive, and a **Secondary Medical Board** (a registered medical practitioner nominated by the **Chief Medical Officer** and at least two experts) to **confirm** the decision – each board giving its opinion **within 48 hours**.
+    - The **Judicial Magistrate** is **informed** (not asked for prior approval).
+    - If the boards refuse, the family/guardian can approach the **High Court**.
+    - The same **two-board process** applies when there is **no advance directive**, with the **consent of the guardian or close relative**.
+  - **Implementation** – awareness and uptake are still low; some states and hospitals have begun setting up processes; the MoHFW released **draft guidelines on withdrawal of life support in terminally ill patients (2024)**, and professional societies (e.g. **Indian Society of Critical Care Medicine**, **IAPC**) have published guidance on end-of-life care. Check current hospital and state procedures.
+- **Do Not Attempt Cardiopulmonary Resuscitation (DNACPR/DNR)** – a decision, documented in advance, **not to attempt CPR** if the heart or breathing stops, where CPR is **unlikely to succeed** or would **not be in the patient's best interests** or the patient has **refused** it. CPR in advanced terminal illness has very low success and may cause harm (rib fractures, undignified death). A DNACPR decision **does not mean "do not treat"** – all other appropriate care, including symptom control, continues. In India, **"Allow Natural Death"** or similar terms are increasingly used, within the framework of the Supreme Court judgments and hospital policies.
+- **International** – advance directives are legally recognised in many countries (e.g. **USA – Patient Self-Determination Act 1990**, advance directives and **POLST** forms; **UK – Mental Capacity Act 2005** – advance decisions to refuse treatment and lasting power of attorney; Australia, Canada, many European countries).
+
+## 4. Withholding and withdrawing treatment
+- **Withholding** – **not starting** a treatment (e.g. deciding not to intubate, not to start dialysis).
+- **Withdrawing** – **stopping** a treatment that has already started (e.g. stopping ventilation, dialysis, artificial nutrition, vasopressors).
+- **Ethical consensus** – in most ethical frameworks and professional guidance, **there is no moral difference between withholding and withdrawing** a treatment that is **not benefiting** the patient or that the patient **refuses**; emotionally, withdrawing often **feels harder** for families and staff, which should be acknowledged and supported. A **time-limited trial** of treatment (e.g. ICU care for a defined period, reviewed against agreed goals) is a reasonable approach when outcomes are uncertain.
+- **When may life-sustaining treatment be withheld or withdrawn?**
+  - When a patient **with capacity refuses** it.
+  - When a valid **advance directive** refuses it in the relevant situation.
+  - When treatment is **futile** (cannot achieve its physiological goal) or **non-beneficial/disproportionate** (burdens outweigh benefits, prolongs dying), decided through proper **process** (team, family, documentation, and in India the **medical board process** where required).
+- **Artificial nutrition and hydration (ANH)** – regarded in law and ethics as **medical treatment** that can be withheld or withdrawn when not beneficial; in the **dying phase**, reduced intake is **natural**, and artificial nutrition does not usually improve comfort or survival; **careful comfort feeding**, **mouth care** and **sips** are offered. Families' concerns ("He will starve") need sensitive explanation.
+- **What is never withdrawn** – **care**: comfort, symptom control, hygiene, mouth care, dignity, emotional and spiritual support, and family support.
+- **Process for withdrawal (example – ICU)** – team consensus, family meeting, documentation and legal process, **plan for comfort** (premedication for breathlessness or distress – e.g. opioids, midazolam), stopping monitors and alarms, **compassionate extubation** or terminal weaning, family presence, religious rituals, follow-up and bereavement support.
+- **The principle of double effect** – an action with **two effects**, one good (intended) and one harmful (foreseen but not intended), is ethically acceptable if:
+  1. The action itself is **good or morally neutral** (e.g. giving an analgesic).
+  2. The **intention** is only the **good effect** (relief of suffering), not the harmful effect.
+  3. The **harmful effect is not the means** to the good effect.
+  4. There is a **proportionate reason** (serious suffering justifies the risk).
+  - **Application** – giving **opioids and sedatives** in doses **titrated to relieve pain, breathlessness or distress** in dying patients is **ethical and legal** even if there were a theoretical risk of shortening life. In fact, research shows that **appropriately titrated opioids do not shorten survival** in palliative care patients.
+- **Palliative sedation** – the **monitored use of medicines** (e.g. **midazolam**) to **reduce consciousness** in order to relieve **refractory suffering** (symptoms that cannot be controlled by other means) in the **last days** of life, **proportionate** to the symptom, with consent and good documentation (EAPC framework). It is **not euthanasia** – the intention is relief of suffering, not death, and doses are titrated to comfort.
+
+## 5. Euthanasia – legal position
+- **Definitions**:
+  - **Euthanasia (active euthanasia)** – the **intentional killing** of a person by a doctor (or other person), at the person's **voluntary and competent request**, by administration of drugs, to end suffering.
+  - **Physician-assisted suicide/assisted dying** – a doctor **provides** lethal medication at the patient's request, which the **patient self-administers**.
+  - **"Passive euthanasia"** – the term used by Indian courts for **withholding or withdrawing life-sustaining treatment** – many palliative care experts prefer not to call this euthanasia, because **allowing a natural death** when treatment is futile or refused is **standard ethical medical practice**, not killing.
+  - **Voluntary, non-voluntary, involuntary** – at the person's request; when the person cannot express a wish; against the person's wishes (always murder).
+- **India**:
+  - **Active euthanasia and assisted suicide are illegal** – they may be prosecuted as **murder or culpable homicide** and **abetment of suicide** under the **Bharatiya Nyaya Sanhita (BNS), 2023** (which replaced the IPC).
+  - **Passive euthanasia** (withholding/withdrawing life support) is **permitted** under the **Supreme Court's 2018 judgment and 2023 guidelines** (Section 3).
+  - The **Mental Healthcare Act, 2017 (Section 115)** presumes that a person who **attempts suicide** is under **severe stress** and should not be punished, and requires the government to provide care and rehabilitation; under the BNS (2023), attempt to suicide is not generally an offence (except in specific circumstances such as attempts to compel or restrain a public servant).
+- **International** – **euthanasia and/or assisted dying** are legal under specific conditions in some countries and jurisdictions, e.g. the **Netherlands** and **Belgium** (both 2002), **Luxembourg**, **Canada** (Medical Assistance in Dying – MAID, 2016), **Colombia**, **Spain**, **New Zealand**, several **Australian states**; **assisted suicide** in **Switzerland** (non-medical, under criminal law provisions) and some **US states** (starting with **Oregon, 1997**). Laws are being debated in other countries. These practices remain **ethically controversial**; **palliative care organisations (e.g. WHO definition, IAHPC, EAPC)** state that palliative care **does not intend to hasten death**.
+- **Responding to a request to die** ("Please give me something to end this"):
+  - **Do not dismiss or judge** – **listen** and explore: "Can you tell me more about what is making you feel this way?"
+  - Requests often reflect **uncontrolled symptoms**, **depression**, **fear of being a burden**, **loss of control or dignity**, **existential distress** or **family problems**.
+  - **Address the underlying causes** – symptom control, treat depression, psychosocial and spiritual support, family meeting.
+  - Explain the **legal position** honestly and that the team will **not abandon** the patient and will do everything to relieve suffering; involve the team.
+  - **Assess suicide risk** and refer for psychiatric help if needed.
+
+## 6. Opioid access – the NDPS Act and the 2014 amendment
+- **Why opioids matter** – **morphine** and other strong opioids are **essential medicines** (on the **WHO Model List of Essential Medicines** and India's **National List of Essential Medicines**) for **moderate to severe pain** and **breathlessness** in serious illness. Without them, millions die in **avoidable pain**.
+- **The problem in India**:
+  - The **Narcotic Drugs and Psychotropic Substances (NDPS) Act, 1985** was designed to prevent drug misuse and trafficking, with **harsh penalties**. Each state had its own rules requiring **multiple licences** (manufacture, transport, possession, sale) from different departments (excise, drug control) for hospitals and pharmacies to stock morphine – many licences valid for short periods.
+  - As a result, **medical morphine consumption in India fell by about 97 %** between the mid-1980s and the late 1990s; most hospitals and pharmacies stopped stocking morphine; doctors feared legal trouble ("**opiophobia**"). India, a major **producer** of licit opium, had among the **lowest medical opioid consumption** in the world.
+  - Advocacy by **Pallium India** (Dr M. R. Rajagopal), the **IAPC**, the **Pain and Policy Studies Group (Wisconsin)**, WHO and others led to reform.
+- **NDPS (Amendment) Act, 2014** – passed by Parliament in **February 2014** and in force from **1 May 2014**; key changes:
+  - Introduced the category of **"Essential Narcotic Drugs" (ENDs)** – narcotic drugs for **medical use** notified by the central government – initially **morphine**, **fentanyl**, **methadone**, **oxycodone**, **codeine** and **hydrocodone**.
+  - **Uniform national regulation** – the **central government** makes the rules for ENDs, replacing the varied and complex **state rules**; this **simplified** procurement, possession and use.
+  - **Single licensing authority** – **State Drugs Controllers** grant recognition to **Recognised Medical Institutions (RMIs)** – hospitals and clinics authorised to **stock and dispense** ENDs; the need for multiple licences from different departments was removed.
+  - **Objective of the Act widened** – the Act now explicitly includes **promoting the medical and scientific use** of narcotic drugs and psychotropic substances, and allows the government to establish facilities for **identification, treatment, education, after-care, rehabilitation and social reintegration** of drug-dependent people.
+  - **NDPS (Amendment) Rules, 2015** – laid down procedures for **RMIs**: application to the State Drugs Controller, appointment of a **qualified doctor** responsible for ENDs (trained in pain management/palliative care), **storage** in secure locked cabinets, **record-keeping** (stock registers, prescription records), **prescription** requirements, and **annual reporting**.
+- **Safe use of opioids in practice**:
+  - **Prescribing** by authorised doctors; **titrating** to effect (e.g. **oral immediate-release morphine every 4 hours** with **breakthrough doses**, then converting to modified-release); always prescribe a **laxative**; warn about initial drowsiness and nausea; **review** regularly.
+  - **Storage and records** – locked storage, **registers** of receipt and dispensing, **patient booklets** or cards for home use, **safe disposal** of unused morphine (return to the RMI).
+  - **Patient and family education** – correct dosing, not sharing, safe storage away from children, myths about addiction.
+  - **Monitoring** – effectiveness, side effects (constipation, nausea, drowsiness, rarely respiratory depression or opioid toxicity – especially in **kidney failure**), and **misuse** (rare in palliative care but should be watched for).
+- **Remaining challenges** – many states and hospitals have **few RMIs**; **lack of trained doctors**; **supply chain** problems (manufacturers, stock-outs); persistent **opiophobia** among professionals and the public; limited availability in **rural areas** and for **non-cancer** and **paediatric** patients. Health workers can help by **knowing the law**, **advocating** for RMI status in their facilities, and **educating** patients and families.
+- **Global** – the **International Narcotics Control Board (INCB)** monitors licit opioid use; the **Lancet Commission (2017)** proposed an **Essential Package** of palliative care medicines (including **oral and injectable morphine**) to be available universally at low cost; WHO's **2018 cancer pain guidelines** emphasise **access to opioids** as essential.
+
+## Summary
+- Ethical palliative care rests on autonomy, beneficence, non-maleficence, justice and dignity (dignity-conserving care), with structured approaches such as the four boxes (medical indications, patient preferences, quality of life, contextual features), team discussion and ethics committees.
+- Patients have a right to information; truth-telling is adapted to cultural context by asking how much patients want to know; SPIKES guides breaking bad news; prognosis is discussed honestly with uncertainty; informed consent and capacity (which can fluctuate) are essential.
+- Advance care planning records values, preferences and surrogates; in India, Aruna Shanbaug (2011) and Common Cause (2018) recognised the right to die with dignity, passive euthanasia and living wills, and the 2023 modification simplified attestation (notary or gazetted officer), medical boards (5 years' experience, 48-hour decisions) and magistrate intimation; DNACPR decisions do not mean "do not treat".
+- Withholding and withdrawing non-beneficial or refused treatment are ethically equivalent, including artificial nutrition; care is never withdrawn; the principle of double effect supports titrated opioids and sedatives, which do not shorten life when used appropriately; palliative sedation for refractory suffering is not euthanasia.
+- Active euthanasia and assisted suicide are illegal in India (BNS 2023), while passive euthanasia is permitted under the Supreme Court guidelines; some countries allow euthanasia or assisted dying, and requests to die should be explored and underlying suffering addressed without abandonment.
+- The NDPS Act 1985 led to a 97 % fall in medical morphine use; the NDPS (Amendment) Act 2014 created Essential Narcotic Drugs (morphine, fentanyl, methadone, oxycodone, codeine, hydrocodone), uniform central rules and Recognised Medical Institutions approved by State Drugs Controllers (Rules 2015), with safe prescribing, storage, records, education and monitoring, though access gaps remain.
+
+## Check your understanding
+1. Explain the four ethical principles with a palliative care example of each.
+2. What is dignity-conserving care? Give four practical examples.
+3. Describe the four boxes approach to ethical dilemmas.
+4. Expand SPIKES and explain each step.
+5. What is advance care planning and what does it include?
+6. What did the Supreme Court decide in Common Cause v. Union of India (2018)?
+7. What changes did the 2023 modification make to the advance directive procedure?
+8. What does a DNACPR decision mean and not mean?
+9. Is there an ethical difference between withholding and withdrawing treatment?
+10. What care is never withdrawn?
+11. Explain the principle of double effect.
+12. How is palliative sedation different from euthanasia?
+13. What is the legal position of active and passive euthanasia in India?
+14. How should you respond when a patient asks you to end their life?
+15. Why did morphine use fall in India after 1985?
+16. What were the main changes made by the NDPS (Amendment) Act, 2014?
+17. What is a Recognised Medical Institution?
+
+## Answers
+1. Autonomy – respecting a capable patient's refusal of chemotherapy; beneficence – relieving pain; non-maleficence – avoiding futile ventilation that prolongs dying; justice – equitable access to morphine regardless of income or diagnosis.
+2. Care that preserves a person's sense of worth by addressing illness concerns, their own perspectives and social factors – e.g. knocking before entering, using their name, covering the body during care, involving them in decisions.
+3. Consider medical indications, patient preferences, quality of life and contextual features (family, culture, religion, finance, law) to reach a decision.
+4. Setting (private, prepared), Perception (what the patient knows), Invitation (how much they want to know), Knowledge (warning shot, small chunks, plain language), Emotions/Empathy (respond to feelings), Strategy and Summary (plan, follow-up).
+5. A process of discussing and recording values, goals and preferences for future care – including preferred place of care, life-sustaining treatment choices, a surrogate decision-maker, documentation and regular review.
+6. The right to die with dignity is part of Article 21; advance directives (living wills) are recognised and passive euthanasia is permitted with safeguards.
+7. Attestation before a notary or gazetted officer instead of a magistrate, medical board experts with five instead of twenty years' experience, decisions by primary and secondary boards within 48 hours, and the magistrate informed rather than approving.
+8. It means CPR will not be attempted if the heart or breathing stops; it does not mean other treatment and care, including symptom control, are withheld.
+9. No – ethically they are equivalent when treatment is non-beneficial or refused, although withdrawing may feel harder emotionally.
+10. Comfort, symptom control, hygiene, mouth care, dignity, emotional and spiritual support and family support.
+11. An action with a good intended effect and a foreseen but unintended harmful effect is acceptable if the action is good or neutral, only the good effect is intended, the harm is not the means to the good, and there is a proportionate reason.
+12. Palliative sedation uses titrated medicines to relieve refractory suffering with the intention of comfort; euthanasia intends to end life.
+13. Active euthanasia and assisted suicide are illegal; passive euthanasia (withholding or withdrawing life-sustaining treatment) is permitted under the Supreme Court's 2018 judgment and 2023 guidelines.
+14. Listen without judging, explore reasons, address underlying symptoms, depression, fears and family issues, explain the legal position, promise not to abandon the patient, involve the team and assess suicide risk.
+15. The NDPS Act 1985 and complex state rules required multiple licences and carried harsh penalties, so hospitals and pharmacies stopped stocking morphine and doctors feared legal trouble.
+16. It created the category of Essential Narcotic Drugs, brought uniform central rules, made State Drugs Controllers the single authority for Recognised Medical Institutions, and added the promotion of medical and scientific use to the Act's objectives.
+17. A hospital or clinic recognised by the State Drugs Controller under the NDPS rules to stock and dispense Essential Narcotic Drugs, with a responsible trained doctor, secure storage and records.
+
+=== Practical Guide – Principles of Palliative Care
+## About this practical guide
+This guide turns the five units into **skills you can practise** in the classroom, in palliative care units, hospices and during supervised home visits. Work through each activity with your trainer. Items marked ★ are **critical** – you must perform them correctly every time.
+
+> Respect first: when you meet real patients and families, always introduce yourself, ask permission, protect privacy and confidentiality, and never take photographs. Remove all identifying details from case notes used for learning.
+
+## Activity 1 – Identifying palliative care needs using case studies
+- **Aim**: to recognise patients who need palliative care and assess their needs holistically.
+- **Cases (examples)**:
+  1. **Mr A, 68**, COPD, on home oxygen, three admissions in 6 months, breathless when dressing, wife exhausted.
+  2. **Mrs B, 52**, breast cancer with bone metastases, severe back pain, worried about her two school-going children and loan repayments.
+  3. **Mr C, 81**, advanced dementia, bedbound, eating very little, recurrent chest infections; son asks about a feeding tube.
+  4. **Ms D, 35**, HIV with drug-resistant TB, painful peripheral neuropathy, afraid neighbours will find out her diagnosis.
+  5. **Baby E, 2 years**, severe cerebral palsy with seizures and feeding difficulties; parents struggling to cope.
+- **Steps for each case**:
+  1. ★ Apply the **surprise question** and **general and specific indicators** (SPICT).
+  2. ★ Assess needs in all four dimensions of **total pain** – physical, psychological, social and spiritual – and the **family's needs**.
+  3. Rate key symptoms using **ESAS-r** (or a simple 0–10 scale) – role-play the assessment.
+  4. Assess **performance status** (ECOG/PPS).
+  5. Identify **priorities** and **which team members** should be involved.
+  6. Note any **ethical issues** (e.g. feeding tube decision, disclosure, confidentiality).
+- **Output**: a one-page **needs assessment and plan** for each case.
+
+## Activity 2 – Visit to a palliative care unit or hospice
+- **Aim**: to observe how a palliative care service works.
+- **Before the visit**: prepare questions; learn the service's rules; agree on confidentiality.
+- **During the visit – observe and note**:
+  - **Model** of care (inpatient, outpatient, home care, day care), **team members** and their roles.
+  - **Patient groups** served (cancer, non-cancer, children).
+  - **Environment** – homelike features, family areas, privacy, prayer spaces.
+  - **Symptom management** practices – e.g. availability of **oral morphine** (is the facility an **RMI**?), syringe drivers, wound care.
+  - **Communication** – MDT meeting, family meeting (if permitted to observe).
+  - **Volunteer** involvement and **bereavement** services.
+  - **Records** – assessment forms, symptom charts, ACP documents.
+- ★ **Conduct** – introduce yourself, be quiet and respectful, do not interrupt care, follow staff instructions, maintain confidentiality.
+- **After the visit**: write a **reflective report** (what you saw, what you learned, what moved you, how it will change your practice).
+
+## Activity 3 – Mapping local palliative services
+- **Aim**: to create a **directory of palliative care resources** in your district.
+- **Steps**:
+  1. Identify **hospital palliative care units**, **district palliative care units (NPPC)**, **hospices**, **home care teams**, **NGOs**, **PHCs/Ayushman Arogya Mandirs** providing palliative care.
+  2. Find which facilities are **Recognised Medical Institutions** for **oral morphine**.
+  3. List **support services** – oncology centres, dialysis centres, physiotherapy, equipment banks, **government schemes** (PM-JAY empanelled hospitals, state schemes, pensions, disability benefits), helplines (e.g. **Tele-MANAS 14416**).
+  4. Record **contact details, services offered, timings, eligibility and costs**.
+  5. ★ **Verify** information by phone or visit (directories become outdated quickly).
+  6. Present the map/directory to the class and discuss **gaps** (e.g. no paediatric services, no morphine access in rural blocks).
+- **Output**: a district palliative care resource map and directory.
+
+## Activity 4 – Ethics case discussion
+- **Aim**: to apply ethical principles and Indian law to real-life dilemmas.
+- **Cases (examples)**:
+  1. **Collusion** – the son of a 70-year-old man with advanced pancreatic cancer asks the team not to tell his father the diagnosis. The father keeps asking why he is losing weight.
+  2. **Artificial nutrition** – a family insists on a nasogastric tube for their 85-year-old mother with end-stage dementia who coughs while eating.
+  3. **Withdrawal of ventilation** – a 45-year-old man with severe hypoxic brain injury after cardiac arrest has been on a ventilator for 3 weeks with no improvement; his wife says he had written a living will.
+  4. **Request to die** – a patient with severe uncontrolled pain says, "Please give me an injection to end everything."
+  5. **Opioid fear** – a patient refuses morphine because "it is only given to people who are about to die and it is addictive".
+- **Steps**:
+  1. ★ Identify the **ethical principles** involved (autonomy, beneficence, non-maleficence, justice, dignity).
+  2. Use the **four boxes** – medical indications, patient preferences, quality of life, contextual features.
+  3. ★ Identify the **legal position** (e.g. **advance directive** process – 2023 guidelines; **euthanasia** illegal; **NDPS** rules for morphine).
+  4. Discuss **communication strategies** (e.g. handling collusion, explaining comfort feeding, exploring a request to die).
+  5. Agree on a **plan** and how it would be **documented**.
+- ★ **Ground rules** – respectful discussion, no judgement of differing views, confidentiality.
+
+## Activity 5 – Communication role-play: breaking bad news and family meeting
+- **Aim**: to practise SPIKES and a family meeting.
+- **Set-up**: groups of 3–4 – clinician, patient, family member, observer.
+- **Scenario**: a 58-year-old woman's scan shows that her cancer has spread to the liver; her husband wants to "protect" her.
+- **Steps**:
+  1. ★ **Setting** – private, seated, phone off, patient chooses who is present.
+  2. **Perception** – "What is your understanding of what is happening?"
+  3. **Invitation** – "How much would you like to know about the scan results?"
+  4. ★ **Knowledge** – warning shot, small chunks, plain words, check understanding.
+  5. ★ **Empathy** – name the emotion, allow silence, offer tissues.
+  6. **Strategy and summary** – agree next steps, symptom plan, follow-up, contact numbers.
+- **Observer checklist** – eye contact; jargon avoided; silence allowed; emotions acknowledged; no false reassurance; plan agreed.
+- **Debrief** – how did each role feel? what helped?
+
+## Self-check – can you do these?
+- ☐ State the WHO definition and principles of palliative care.
+- ☐ Describe the history of palliative care worldwide and in India.
+- ☐ Explain total pain and assess all four dimensions.
+- ☐ Use simple tools to assess symptoms, function and quality of life (ESAS-r, PPS, ECOG).
+- ☐ Distinguish palliative, supportive, end-of-life, terminal and hospice care.
+- ☐ Correct common myths about palliative care and morphine.
+- ☐ ★ Identify patients who need palliative care (surprise question, SPICT indicators) across cancer and non-cancer conditions, frailty and children.
+- ☐ Describe hospital, hospice, home-based and community (Kerala) models and the NPPC.
+- ☐ Describe the roles of team members and of the palliative care worker.
+- ☐ ★ Communicate within the team using structured handover and records.
+- ☐ ★ Support families – participate in a family meeting and recognise caregiver strain.
+- ☐ ★ Apply SPIKES when supporting bad-news conversations (within your role).
+- ☐ Explain advance directives and the 2018/2023 Supreme Court procedures.
+- ☐ Explain withholding/withdrawing treatment, double effect and palliative sedation.
+- ☐ State the legal position on euthanasia in India.
+- ☐ ★ Explain the NDPS 2014 amendment, RMIs and safe handling of oral morphine.
+
+## References and further reading
+- World Health Organization. *Integrating Palliative Care and Symptom Relief into Primary Health Care: A WHO Guide for Planners, Implementers and Managers*. Geneva: WHO; 2018.
+- World Health Organization. *Palliative care – fact sheet* (current version) and *Global Atlas of Palliative Care*, 2nd edition (WHPCA/WHO, 2020).
+- World Health Assembly. *Resolution WHA67.19: Strengthening of palliative care as a component of comprehensive care throughout the life course*. Geneva: WHO; 2014.
+- Knaul FM et al. *Alleviating the access abyss in palliative care and pain relief – an imperative of universal health coverage: the Lancet Commission report*. Lancet 2018;391:1391–1454.
+- Cherny N, Fallon M, Kaasa S, Portenoy R, Currow D (eds). *Oxford Textbook of Palliative Medicine*, 6th edition. Oxford: Oxford University Press; 2021.
+- Temel JS et al. *Early palliative care for patients with metastatic non-small-cell lung cancer*. New England Journal of Medicine 2010;363:733–742.
+- Pallium India. *Training resources and handbooks* (e.g. *Handbook of Palliative Care* and certificate course materials).
+- Indian Association of Palliative Care (IAPC). *Certificate Course in Essentials of Palliative Care* materials.
+- Ministry of Health and Family Welfare. *National Programme for Palliative Care – Strategies and Operational Guidelines*. New Delhi.
+- Supreme Court of India. *Common Cause (A Regd. Society) v. Union of India* (2018) and order modifying guidelines (2023); *Aruna Ramchandra Shanbaug v. Union of India* (2011).
+- Government of India. *Narcotic Drugs and Psychotropic Substances (Amendment) Act, 2014* and *NDPS (Amendment) Rules, 2015*.
+- European Association for Palliative Care (EAPC). *Core competencies in palliative care: an EAPC White Paper on palliative care education*. 2013.
+- Highet G et al. / University of Edinburgh. *Supportive and Palliative Care Indicators Tool (SPICT™)*.
+- Together for Short Lives. *A Guide to Children's Palliative Care*, 4th edition. Bristol; 2018.
+- Baile WF et al. *SPIKES – a six-step protocol for delivering bad news*. The Oncologist 2000;5:302–311.
+
+**Alignment**: This subject is aligned with **WHO** palliative care standards and the WHO guide on integrating palliative care into primary health care, **WHA67.19**, the **EAPC** (European Association for Palliative Care) core competencies, the **IAHPC** consensus definition, and India's **National Programme for Palliative Care**, Supreme Court judgments on advance directives and the **NDPS (Amendment) Act, 2014**.

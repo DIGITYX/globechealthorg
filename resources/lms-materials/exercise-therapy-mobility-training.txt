@@ -1,0 +1,1115 @@
+SUBJECT: Exercise Therapy & Mobility Training
+
+=== Unit 1 – Principles of Exercise Therapy: Study Notes
+## What you will learn in this unit
+- What exercise therapy is and its aims
+- Musculoskeletal anatomy relevant to movement – bones, joints, muscles and levers
+- Types of muscle work – isometric, concentric, eccentric and isokinetic
+- Fundamental and derived starting positions
+- Planes and axes of movement
+- Basics of measuring range of motion (goniometry) and muscle power (MRC/Oxford scale)
+
+> Why this matters to you: movement is life. After injury, surgery, stroke or long illness, carefully chosen exercises restore strength, flexibility, balance and independence. As a member of the rehabilitation team working under the physiotherapist's guidance, you need to understand how the body moves and how exercise is planned, so that every exercise you supervise is safe and effective.
+
+## 1. What is exercise therapy?
+- **Exercise therapy (therapeutic exercise)** – the **systematic, planned performance of bodily movements, postures or physical activities** intended to **remediate or prevent impairments**, **improve or restore function**, **reduce risk factors**, and **optimise overall health, fitness and wellbeing** (Kisner & Colby, based on the APTA definition).
+- **Aims of exercise therapy**:
+  - **Increase or maintain range of motion (ROM)** and **flexibility**.
+  - **Increase muscle strength, power and endurance**.
+  - **Improve balance, coordination and motor control**.
+  - **Improve cardiovascular and respiratory fitness** (aerobic capacity).
+  - **Improve function** – walking, transfers, climbing stairs, self-care, work and sport.
+  - **Relieve pain** and **reduce swelling**.
+  - **Prevent complications** of immobility – **contractures**, **muscle wasting**, **pressure injuries**, **deep vein thrombosis (DVT)**, **chest infections**, **osteoporosis**, constipation, low mood.
+  - **Promote relaxation** and **reduce stress**.
+  - **Educate** patients for **self-management** and **injury prevention**.
+- **Who benefits** – patients after **fractures and orthopaedic surgery** (e.g. joint replacement), **sports injuries**, **back and neck pain**, **arthritis**, **neurological conditions** (stroke, spinal cord injury, Parkinson's disease, cerebral palsy), **cardiac and respiratory conditions** (cardiac and pulmonary rehabilitation), **older adults** (falls prevention), **women's health** (antenatal and postnatal), **children** with developmental delay, people with **obesity, diabetes**, and **critically ill** patients (early mobilisation in ICU).
+- **The role of the physiotherapy assistant/exercise therapy worker** – working **under the direction and supervision of a qualified physiotherapist**, who **assesses** the patient, sets **goals** and prescribes the **exercise programme**; the assistant **carries out** exercises safely, **monitors** the patient's response, **encourages** and **educates** the patient, **documents** and **reports** changes or problems. (World Physiotherapy describes **physiotherapy support workers/assistants** as working under the delegation of physiotherapists.)
+- **Principles of planning an exercise programme**:
+  - **Assessment first** – identify impairments, functional limitations and goals.
+  - **SMART goals** – e.g. "**Walk 50 metres independently with a walker within 2 weeks.**"
+  - **Specificity** – training improves the specific quality trained (strength training increases strength; balance training improves balance); practise **functional tasks**.
+  - **Overload** – the body adapts when exercise is **more than it is used to** (by increasing **intensity, duration, frequency** or **difficulty**).
+  - **Progression** – gradually increase the load as the patient improves.
+  - **Reversibility** – gains are lost if exercise stops ("**use it or lose it**").
+  - **Individualisation** – adapted to age, condition, fitness, pain and preferences.
+  - **FITT** – **F**requency, **I**ntensity, **T**ime (duration), **T**ype of exercise.
+  - **Motivation and adherence** – clear explanations, feedback, home programmes, goal setting.
+  - **Safety** – monitoring, correct technique and stopping criteria (Unit 5).
+
+## 2. Musculoskeletal anatomy relevant to movement
+- **Bones** – **206** bones in the adult skeleton; act as **levers**, protect organs, store minerals and produce blood cells. Divided into the **axial skeleton** (skull, vertebral column, ribs, sternum) and **appendicular skeleton** (shoulder girdle, upper limbs, pelvic girdle, lower limbs).
+- **Joints (articulations)**:
+  - **Fibrous** (immovable – skull sutures), **cartilaginous** (slightly movable – intervertebral discs, pubic symphysis) and **synovial** (freely movable).
+  - **Synovial joint structure** – **articular (hyaline) cartilage** covering bone ends, **joint capsule**, **synovial membrane** producing **synovial fluid** (lubrication and nutrition), **ligaments** (stability), sometimes **menisci** or discs (knee) and **bursae**.
+  - **Types of synovial joints**:
+
+| Type | Movement | Examples |
+|---|---|---|
+| **Hinge** | Flexion and extension (one axis) | **Elbow (humero-ulnar)**, **knee** (modified hinge with some rotation), interphalangeal joints, ankle (talocrural) |
+| **Pivot** | Rotation | **Atlanto-axial joint** (head rotation), **proximal radio-ulnar joint** (pronation–supination) |
+| **Condyloid (ellipsoid)** | Flexion–extension and abduction–adduction (two axes) | **Wrist (radiocarpal)**, metacarpophalangeal joints |
+| **Saddle** | Two axes plus some rotation | **Carpometacarpal joint of the thumb** |
+| **Ball and socket** | Movement in all planes (three axes) – flexion–extension, abduction–adduction, rotation, circumduction | **Shoulder (glenohumeral)**, **hip** |
+| **Plane (gliding)** | Gliding | Intercarpal, intertarsal, acromioclavicular, facet joints |
+
+- **Skeletal muscle** – attached to bones by **tendons**; the **origin** is usually the more fixed attachment and the **insertion** the more mobile attachment.
+  - **Functional roles of muscles in a movement**:
+    - **Prime mover (agonist)** – the main muscle producing the movement (e.g. **biceps brachii** in elbow flexion).
+    - **Antagonist** – the muscle that opposes the movement and **relaxes** to allow it (e.g. **triceps** during elbow flexion) – **reciprocal inhibition**.
+    - **Synergist** – assists the prime mover or eliminates unwanted movement (e.g. **brachialis**, **brachioradialis** in elbow flexion).
+    - **Fixator (stabiliser)** – stabilises the proximal joint so the prime mover can act effectively (e.g. **rotator cuff and scapular muscles** stabilise the shoulder during arm movements).
+  - **Muscle fibre types** – **type I (slow-twitch)** – endurance, postural muscles, resistant to fatigue; **type II (fast-twitch)** – power and speed, fatigue quickly.
+  - **Length–tension relationship** – a muscle generates the **greatest force** at about its **resting length**; force is lower when the muscle is fully shortened or fully lengthened ("**active insufficiency**" of two-joint muscles – e.g. weak grip with the wrist fully flexed).
+- **Major muscle groups and their actions (key examples)**:
+
+| Region | Movement | Main muscles |
+|---|---|---|
+| **Shoulder** | Flexion | Anterior deltoid, pectoralis major (clavicular head), coracobrachialis |
+| | Abduction | **Middle deltoid**, **supraspinatus** |
+| | Extension | Latissimus dorsi, teres major, posterior deltoid |
+| | Lateral rotation | Infraspinatus, teres minor |
+| | Medial rotation | Subscapularis, pectoralis major, latissimus dorsi, teres major |
+| **Elbow** | Flexion | **Biceps brachii**, brachialis, brachioradialis |
+| | Extension | **Triceps brachii** |
+| **Wrist and hand** | Flexion / extension | Forearm flexors (flexor carpi radialis and ulnaris) / extensors (extensor carpi radialis, extensor carpi ulnaris) |
+| **Hip** | Flexion | **Iliopsoas**, rectus femoris |
+| | Extension | **Gluteus maximus**, hamstrings |
+| | Abduction | **Gluteus medius** and minimus (stabilise the pelvis in walking) |
+| | Adduction | Adductor longus, brevis and magnus, gracilis |
+| **Knee** | Extension | **Quadriceps femoris** (rectus femoris, vastus lateralis, medialis and intermedius) |
+| | Flexion | **Hamstrings** (biceps femoris, semitendinosus, semimembranosus), gastrocnemius |
+| **Ankle** | Dorsiflexion | **Tibialis anterior** |
+| | Plantarflexion | **Gastrocnemius and soleus** (triceps surae – via the Achilles tendon) |
+| | Inversion / eversion | Tibialis posterior and anterior / peroneus (fibularis) longus and brevis |
+| **Trunk** | Flexion / extension | **Rectus abdominis** / **erector spinae** |
+| | Core stabilisation | **Transversus abdominis**, multifidus, pelvic floor, diaphragm |
+
+- **Levers in the body** – bones act as **levers**, joints as **fulcrums (F)**, muscles provide the **effort (E)** and body weight or external objects are the **load/resistance (R)**:
+  - **First-class lever** – fulcrum in the middle (**E–F–R**) – e.g. **nodding the head** on the atlanto-occipital joint.
+  - **Second-class lever** – load in the middle (**F–R–E**) – e.g. **rising on the toes** (fulcrum at the metatarsophalangeal joints, body weight in the middle, calf muscles lifting the heel) – **force advantage**.
+  - **Third-class lever** – effort in the middle (**F–E–R**) – e.g. **elbow flexion** by biceps – the **commonest** lever in the body; favours **speed and range** over force.
+  - **Practical application** – a **longer lever arm** (e.g. straight leg vs bent leg) increases the **resistance**; therapists change lever length to **progress** exercises (e.g. bent-knee then straight-leg raises; weights placed further from the joint are harder).
+
+## 3. Types of muscle contraction
+- **Isometric (static) contraction** – muscle tension increases but there is **no change in muscle length** and **no joint movement** (e.g. **static quadriceps contraction** – pressing the back of the knee into the bed; **gluteal squeezes**; holding a plank).
+  - **Uses** – early after injury or surgery when movement is not allowed (e.g. in a **plaster cast**), to **prevent muscle wasting**, **pain-free strengthening**, joint stabilisation.
+  - **Precaution** – breath-holding (**Valsalva manoeuvre**) during strong isometric contractions raises **blood pressure** – instruct patients to **breathe normally** (count aloud), especially those with hypertension or heart disease.
+- **Isotonic (dynamic) contraction** – the muscle **changes length** and produces **joint movement**:
+  - **Concentric** – the muscle **shortens** while contracting (e.g. **biceps** lifting a weight – elbow flexion; **quadriceps** when standing up from a chair).
+  - **Eccentric** – the muscle **lengthens** while contracting, **controlling** movement against gravity or a load (e.g. **biceps** lowering a weight slowly; **quadriceps** when **sitting down** slowly or walking **downstairs**).
+    - Eccentric contractions generate **more force** with **less energy**, but cause more **delayed-onset muscle soreness (DOMS)**; used in **tendinopathy** rehabilitation (e.g. eccentric heel drops for Achilles tendinopathy).
+  - (Strictly, "isotonic" means constant tension – in reality tension varies with joint angle, so "dynamic" contraction is a more accurate term.)
+- **Isokinetic contraction** – the muscle contracts at a **constant speed (angular velocity)** throughout the range, using special **isokinetic dynamometer** machines that adjust resistance to match the force produced – used for **testing and training** in sports and research.
+- **Open and closed kinetic chain exercises**:
+  - **Open kinetic chain (OKC)** – the **distal segment (hand or foot) moves freely** (e.g. **knee extension in sitting**, arm raises).
+  - **Closed kinetic chain (CKC)** – the **distal segment is fixed** on a surface and the body moves over it (e.g. **squats**, **step-ups**, push-ups, wall slides) – more **functional**, involve co-contraction, often used in knee and ankle rehabilitation.
+- **Muscle work in groups** – in daily activities, muscles work concentrically, eccentrically and isometrically in coordinated patterns (e.g. walking).
+
+## 4. Fundamental and derived starting positions
+- **Starting position** – the **position from which an exercise begins**; correct starting positions provide **stability**, **support**, **proper alignment**, allow the correct muscles to work, and determine the effect of **gravity** on the exercise.
+- **The five fundamental starting positions (Gardiner)**:
+
+| Fundamental position | Description | Base of support / features |
+|---|---|---|
+| **Standing** | Erect, feet together (or slightly apart), arms by the sides, head and trunk upright | Small base of support – **least stable**; high centre of gravity; requires balance |
+| **Kneeling** | Kneeling with knees together, trunk and thighs upright (hips extended) | Base is the knees and lower legs; requires hip and trunk control |
+| **Sitting** | Sitting on a chair or stool with back upright, hips and knees at about 90°, feet flat on the floor, hands on thighs | **Stable**; trunk and arms free |
+| **Lying** | **Supine** (lying on the back), legs straight, arms by the sides | **Largest base of support – most stable**; minimal muscle work |
+| **Hanging** | Hanging from a wall bar or bar with arms extended overhead, body vertical | Strong demand on shoulder girdle and grip; used mainly in fit individuals (rare in clinical practice) |
+
+- **Derived positions** – variations obtained by **changing the position of the arms, legs or trunk** from a fundamental position, to **alter the base of support, the stability, the leverage or the muscle work**. Examples:
+  - **From standing** – **stride standing** (feet apart sideways – wider base, more stable), **walk standing** (one foot forward), **toe standing** (on the toes – less stable), **half standing** (on one leg), **lean standing** (leaning against a wall), **step standing** (one foot on a step), arm positions (**wing** – hands on hips; **yard** – arms abducted to the side; **reach** – arms forward; **stretch** – arms overhead).
+  - **From kneeling** – **kneel sitting** (sitting back on the heels), **half kneeling** (one knee down, the other foot forward), **prone kneeling (four-point kneeling, "all fours")** – on hands and knees – used for **trunk stability**, back exercises and early balance work.
+  - **From sitting** – **long sitting** (legs straight out on the bed), **crook sitting** (knees bent, feet flat), **stride sitting** (astride a bench), **cross sitting** (cross-legged).
+  - **From lying** – **crook lying** (supine with knees bent and feet flat – relaxes the abdominal muscles and lower back), **half lying** (trunk raised to about 45° – comfortable for breathless patients), **prone lying** (on the front), **side lying**, **high side lying** (side lying with the trunk raised – for breathlessness), **lax stoop** and others.
+- **Choosing a starting position** – consider the **patient's condition** (e.g. breathless patients in half lying or high side lying; patients with back pain in crook lying), **purpose** (e.g. prone lying for hip extension against gravity), **gravity** (exercise **with gravity eliminated** in the horizontal plane for weak muscles), **stability** (wider base for balance-impaired patients), **comfort** and **safety**.
+- **Gravity and positioning** – e.g. to work weak hip abductors (MRC grade 2), the patient lies **supine** so that abduction occurs in a **horizontal plane** (gravity eliminated); to strengthen them against gravity (grade 3+), the patient lies on the **side** and lifts the upper leg upwards.
+
+## 5. Planes and axes of movement
+- **Anatomical position** – the reference position: **standing upright**, **facing forward**, **feet together**, **arms by the sides** with **palms facing forward**. All movements and joint angles are described from this position (0°).
+- **Three cardinal planes and their axes**:
+
+| Plane | Divides the body into | Axis (perpendicular to plane) | Movements | Examples |
+|---|---|---|---|---|
+| **Sagittal (median) plane** | **Right and left** parts | **Frontal (coronal, transverse/medial-lateral) axis** – runs side to side | **Flexion and extension** (dorsiflexion and plantarflexion at the ankle) | Elbow flexion, knee flexion, shoulder flexion, nodding the head, sit-ups |
+| **Frontal (coronal) plane** | **Front (anterior) and back (posterior)** parts | **Sagittal (anteroposterior) axis** – runs front to back | **Abduction and adduction**, **lateral flexion** of the trunk/neck, **inversion and eversion** of the foot, **elevation and depression** of the scapula | Shoulder abduction (raising the arm sideways), hip abduction, jumping jacks |
+| **Transverse (horizontal) plane** | **Upper (superior) and lower (inferior)** parts | **Vertical (longitudinal) axis** – runs top to bottom | **Rotation** (medial/lateral), **pronation and supination** of the forearm, **horizontal abduction and adduction** | Turning the head, trunk rotation, forearm pronation |
+
+- **Definitions of movements**:
+  - **Flexion** – bending; decreasing the angle between body segments (e.g. elbow flexion).
+  - **Extension** – straightening; increasing the angle (beyond anatomical position = **hyperextension**).
+  - **Abduction** – movement **away from the midline**.
+  - **Adduction** – movement **towards the midline**.
+  - **Medial (internal) rotation** – turning towards the midline; **lateral (external) rotation** – turning away.
+  - **Circumduction** – a combination of flexion, abduction, extension and adduction (circular movement – e.g. at the shoulder and hip).
+  - **Pronation** – turning the palm **down** (forearm); **supination** – turning the palm **up**.
+  - **Dorsiflexion** – bringing the top of the foot towards the shin; **plantarflexion** – pointing the toes down.
+  - **Inversion** – turning the sole **inwards**; **eversion** – turning the sole **outwards**.
+  - **Protraction/retraction** – forward/backward movement (scapula, jaw); **elevation/depression** – upward/downward (scapula – shrugging).
+  - **Opposition** – thumb tip touching the tips of other fingers.
+- **Clinical relevance** – exercises are described and progressed by plane (e.g. "shoulder abduction in the frontal plane"); functional movements usually involve **combinations of planes** (e.g. **PNF diagonal patterns** – Unit 2).
+
+## 6. Measuring range of motion and muscle power – basics
+- **Range of motion (ROM)** – the **amount of movement** available at a joint, measured in **degrees**.
+  - **Active ROM (AROM)** – the range the patient can move **by their own muscle effort**.
+  - **Passive ROM (PROM)** – the range achieved when the **joint is moved by another person** without the patient's muscle effort – usually **slightly greater** than active ROM.
+  - **End-feel** – the feeling at the end of passive range (e.g. **soft** – soft tissue approximation, as in knee flexion; **firm** – capsular or ligamentous stretch; **hard** – bone-to-bone, as in elbow extension); abnormal end-feels suggest pathology (e.g. **empty** end-feel due to pain).
+- **Goniometry** – measurement of joint angles using a **goniometer** (a protractor with two arms – a **stationary arm**, a **moving arm** and a **fulcrum/axis**). Other tools – **inclinometers**, smartphone apps, **tape measure** (e.g. for spinal flexion – **modified Schober test**; finger-to-floor distance).
+- **General goniometry procedure**:
+  1. **Explain** the procedure and obtain consent.
+  2. Position the patient in the **standard testing position** (usually anatomical position, with the segment stabilised).
+  3. **Stabilise** the proximal segment to prevent substitution (trick movements).
+  4. Identify **bony landmarks** – align the **fulcrum** over the **joint axis**, the **stationary arm** along the **proximal segment** and the **moving arm** along the **distal segment**.
+  5. Record the **starting position** (usually 0°), ask the patient to move actively (AROM) or move the limb passively (PROM) through the range.
+  6. Re-align and **read the goniometer** at the end of range.
+  7. **Record** – joint, movement, AROM or PROM, **starting and ending degrees** (e.g. "**Right knee flexion AROM 0–95°**"), position, any pain, and compare with the **other side** and **normal values**.
+- **Typical normal adult ROM values (approximate – AAOS)**:
+
+| Joint | Movement | Approximate normal range |
+|---|---|---|
+| **Shoulder** | Flexion | 0–180° |
+| | Extension | 0–60° |
+| | Abduction | 0–180° |
+| | Medial rotation / lateral rotation | 0–70° / 0–90° |
+| **Elbow** | Flexion | 0–150° |
+| **Forearm** | Pronation / supination | 0–80° / 0–80° |
+| **Wrist** | Flexion / extension | 0–80° / 0–70° |
+| **Hip** | Flexion | 0–120° |
+| | Extension | 0–30° (often 0–20° in other references) |
+| | Abduction / adduction | 0–45° / 0–30° |
+| **Knee** | Flexion | 0–135° (up to 150° in some references) |
+| **Ankle** | Dorsiflexion / plantarflexion | 0–20° / 0–50° |
+
+  - **Note** – normal values vary between references, with **age, sex and body build**; always compare with the **unaffected side**.
+- **Muscle power testing – the Medical Research Council (MRC) scale / Oxford scale (0–5)**:
+
+| Grade | Description |
+|---|---|
+| **0** | **No contraction** (no visible or palpable contraction) |
+| **1** | **Flicker or trace** of contraction (palpable/visible contraction, no movement) |
+| **2** | **Active movement with gravity eliminated** (full range in a horizontal plane) |
+| **3** | **Active movement against gravity** (full range, no added resistance) |
+| **4** | **Active movement against gravity and some resistance** (often subdivided 4−, 4, 4+) |
+| **5** | **Normal power** (full range against gravity and full resistance) |
+
+- **Manual muscle testing (MMT) procedure (basics)** – explain; position the patient appropriately for the grade being tested (gravity eliminated or against gravity); **stabilise** the proximal part; ask the patient to move through range; if they can move against gravity, apply resistance **gradually** at the distal end of the segment (**"make" or "break" test**); compare sides; record grade and observations (pain, substitution).
+- **Why measure?** – to establish a **baseline**, set **goals**, **plan exercises** (e.g. grade 1–2 muscles need assisted or gravity-eliminated exercises; grade 3 – free active against gravity; grade 4 – resisted exercises), monitor **progress** and **document** outcomes.
+- **Other measures** – **girth measurement** (muscle bulk, swelling), **dynamometry** (hand-grip strength), **functional tests** (Timed Up and Go, sit-to-stand tests), **pain scales**, **endurance tests** (6-minute walk test).
+
+## Summary
+- Exercise therapy is the planned performance of movements, postures and activities to improve ROM, strength, balance, fitness and function, relieve pain, prevent complications of immobility and educate; assistants carry out programmes prescribed by physiotherapists, following principles of assessment, SMART goals, specificity, overload, progression, reversibility, individualisation, FITT, motivation and safety.
+- Movement depends on bones (levers), synovial joints (hinge, pivot, condyloid, saddle, ball and socket, plane), and muscles acting as prime movers, antagonists, synergists and fixators; key muscle groups act on each joint, and lever classes (first, second, third) and lever length influence exercise difficulty.
+- Muscle contraction may be isometric (no length change; avoid Valsalva), concentric (shortening), eccentric (lengthening, controlling) or isokinetic (constant speed); exercises may be open or closed kinetic chain.
+- The five fundamental starting positions are standing, kneeling, sitting, lying and hanging, with many derived positions (stride standing, prone kneeling, crook lying, half lying, side lying) chosen for stability, purpose, gravity, comfort and safety.
+- From the anatomical position, sagittal-plane movements (flexion/extension) occur about a frontal axis, frontal-plane movements (abduction/adduction, lateral flexion, inversion/eversion) about a sagittal axis, and transverse-plane movements (rotation, pronation/supination) about a vertical axis.
+- ROM (active and passive, with end-feel) is measured with a goniometer by aligning the fulcrum, stationary and moving arms over landmarks and recording degrees against normal values and the other side; muscle power is graded 0–5 on the MRC/Oxford scale, guiding the choice of assisted, free or resisted exercises.
+
+## Check your understanding
+1. Define exercise therapy and list eight of its aims.
+2. Explain the principles of specificity, overload, progression and reversibility.
+3. What does FITT stand for?
+4. Name the types of synovial joints with an example of each.
+5. Describe the roles of prime mover, antagonist, synergist and fixator in elbow flexion.
+6. Give an example of each class of lever in the body.
+7. Distinguish isometric, concentric and eccentric contractions with examples.
+8. Why should patients breathe normally during isometric exercise?
+9. Distinguish open and closed kinetic chain exercises.
+10. List the five fundamental starting positions and two derived positions from each of lying and kneeling.
+11. Why might you choose half lying or crook lying?
+12. Which movements occur in the sagittal, frontal and transverse planes, and about which axes?
+13. Describe how to measure knee flexion with a goniometer.
+14. Give the normal ranges for shoulder abduction, hip flexion and ankle dorsiflexion.
+15. Describe the MRC/Oxford muscle power grades.
+
+## Answers
+1. The systematic, planned performance of movements, postures or activities to remediate impairments, restore function, reduce risk and optimise health; aims include increasing ROM, strength, endurance, balance, coordination, fitness and function, relieving pain and swelling, preventing complications, promoting relaxation and educating patients.
+2. Specificity – training improves the specific quality trained; overload – adaptation needs more than usual demand; progression – gradual increase in load; reversibility – gains are lost when exercise stops.
+3. Frequency, Intensity, Time and Type.
+4. Hinge – elbow; pivot – atlanto-axial; condyloid – wrist; saddle – thumb carpometacarpal; ball and socket – hip or shoulder; plane – intercarpal joints.
+5. Biceps is the prime mover, triceps the antagonist that relaxes, brachialis and brachioradialis are synergists, and shoulder and scapular muscles act as fixators.
+6. First class – nodding the head; second class – rising on the toes; third class – elbow flexion by biceps.
+7. Isometric – tension without length change (static quadriceps); concentric – shortening (biceps lifting a weight); eccentric – lengthening under control (quadriceps when sitting down slowly).
+8. Breath-holding (Valsalva) during strong isometric contractions raises blood pressure, which is risky for patients with hypertension or heart disease.
+9. In open chain exercises the distal segment moves freely (knee extension in sitting); in closed chain exercises it is fixed and the body moves over it (squats).
+10. Standing, kneeling, sitting, lying and hanging; lying – crook lying, half lying, prone lying, side lying; kneeling – kneel sitting, half kneeling, prone kneeling.
+11. Half lying eases breathing in breathless patients; crook lying relaxes the abdominal muscles and lower back.
+12. Sagittal plane – flexion and extension about a frontal axis; frontal plane – abduction, adduction, lateral flexion, inversion and eversion about a sagittal axis; transverse plane – rotation, pronation and supination about a vertical axis.
+13. Position the patient (e.g. supine), stabilise the thigh, place the fulcrum over the lateral femoral epicondyle, align the stationary arm with the greater trochanter and the moving arm with the lateral malleolus, record the start, move through range, re-align, read and record.
+14. Shoulder abduction about 0–180°, hip flexion about 0–120°, ankle dorsiflexion about 0–20°.
+15. 0 no contraction; 1 flicker; 2 movement with gravity eliminated; 3 movement against gravity; 4 against gravity and some resistance; 5 normal power.
+
+=== Unit 2 – Therapeutic Exercises: Study Notes
+## What you will learn in this unit
+- Passive movements – types, techniques, indications and precautions
+- Active-assisted and active (free) exercises
+- Resisted exercises – manual, weights and elastic bands, and progressive resistance training
+- Stretching techniques
+- Balance and coordination training
+- Relaxation techniques
+
+> Why this matters to you: different patients need different kinds of exercise – a paralysed limb needs passive movements, a weak muscle needs help, a recovering athlete needs resistance. Choosing and performing the right exercise correctly makes the difference between progress and harm.
+
+## 1. Passive movements
+- **Passive movements** – movements of a joint or body part produced **entirely by an external force** (therapist, carer, machine or the patient's other limb) **without voluntary muscle contraction** by the patient.
+- **Types**:
+  - **Relaxed passive movements (passive ROM exercises)** – moving joints through their **available range** smoothly and rhythmically **within the pain-free range**.
+  - **Accessory movements** – small movements that cannot be performed voluntarily (glides, rolls, distraction) – part of **joint mobilisation**, performed by **qualified physiotherapists**.
+  - **Passive stretching** – movement **beyond** the available range to lengthen shortened tissues (Section 4).
+  - **Continuous passive motion (CPM)** – a machine that moves a joint (e.g. the **knee after total knee replacement**) slowly and continuously through a set range.
+- **Indications for relaxed passive movements**:
+  - Patients **unable to move actively** – **unconscious** patients, **paralysis** (stroke, spinal cord injury, Guillain–Barré syndrome), **severe weakness**, patients on **ventilators** or sedated.
+  - When active movement is **contraindicated** or painful.
+- **Effects** – **maintain ROM** and **prevent contractures**, maintain **joint integrity** and **soft tissue elasticity**, assist **circulation** and reduce **oedema**, help **prevent DVT** (with other measures), maintain **awareness of movement** (proprioceptive input), and **comfort**. Passive movements do **not** increase muscle strength or endurance.
+- **Technique (principles)**:
+  1. **Explain** to the patient (even if unconscious – speak to them) and obtain consent.
+  2. **Position** the patient comfortably and expose the part as needed, maintaining **dignity**.
+  3. Therapist uses **good posture** (avoid back strain; adjust bed height).
+  4. **Support** the limb **above and below** the joint being moved (hand holds); **stabilise** the proximal segment.
+  5. Move **slowly, smoothly and rhythmically** through the **full available, pain-free range**, in the **anatomical planes** or **functional diagonal patterns**.
+  6. Perform **about 5–10 repetitions** per movement, usually **2–3 times a day** (or as prescribed).
+  7. **Observe** the patient's face and response (pain, spasm); **do not force** movement.
+  8. **Document** the movements and any limitations.
+- **Precautions and contraindications**:
+  - **Acute inflammation**, **unhealed fractures** (without medical clearance), **recent surgery** (follow surgical protocols – e.g. hip replacement precautions), **joint instability**, **DVT** (until anticoagulated and cleared), **myositis ossificans**, **severe pain**, **hypermobile joints**.
+  - In **paralysed/insensate limbs**, be extra careful – the patient cannot feel or protect the joint (e.g. the **hemiplegic shoulder** is prone to injury – **support the scapula** and avoid pulling the arm; limit shoulder flexion/abduction to about 90° unless the scapula is moving).
+  - **Osteoporosis** – gentle handling.
+
+## 2. Active-assisted and active movements
+- **Active-assisted exercise (AAROM)** – the patient **contracts muscles** to move, but **assistance** is given by the therapist, a device or the patient's other limb, to **complete the range**.
+  - **Indications** – **weak muscles** (MRC **grade 1–2+**), pain limiting movement, early post-operative stages, fear of movement.
+  - **Methods of assistance** – **manual assistance** (therapist), **self-assistance** (e.g. using the strong arm to lift the weak arm, clasped-hands exercises), **pulleys** (overhead shoulder pulleys), **sliding boards** or **powder boards** (reduce friction), **suspension therapy** (slings and springs that eliminate gravity), **hydrotherapy** (buoyancy assists), **wand/stick exercises**, **skateboard** under the foot for hip and knee movements, **CPM** combined with active effort.
+  - **Principle** – assist **only as much as necessary**; **gradually reduce** assistance as the patient improves.
+- **Active (free) exercise (AROM)** – the patient performs the movement **independently** using their own muscles **without assistance or external resistance** (other than gravity).
+  - **Indications** – muscles of **grade 3** (against gravity) or better, to maintain ROM and function, improve coordination and circulation, early strengthening, warm-up.
+  - **Types** –
+    - **Localised exercises** – specific joints and muscle groups (e.g. ankle pumps, shoulder flexion).
+    - **General (whole-body) exercises** – walking, cycling, aerobic exercises, group exercise classes.
+    - **Functional exercises** – sit-to-stand, reaching, stair stepping, rolling in bed.
+  - **Ankle pumps** – repeated dorsiflexion and plantarflexion of the ankles – a simple **active exercise** used for all bed-bound and post-operative patients to **promote venous return** and help **prevent DVT** (along with early mobilisation and prescribed prophylaxis).
+  - **Progression** – increase repetitions, speed, range, change of position (e.g. from gravity-eliminated to against gravity), longer lever.
+
+## 3. Resisted exercises
+- **Resisted exercise (resistance training)** – any active exercise in which a **dynamic or static muscle contraction is resisted by an external force** – applied **manually** or **mechanically** – to **increase muscle strength, power and endurance** (indicated for muscles of **grade 3+ to 4** and above).
+- **Manual resistance** – applied by the therapist's hands:
+  - **Advantages** – can be **adjusted** throughout the range, controls **speed and range**, protects healing tissues, useful early in rehabilitation and for weak muscles; allows **PNF patterns**.
+  - **Limitations** – resistance limited by the therapist's strength, cannot be measured exactly, not suitable for home programmes without a helper.
+  - **Technique** – explain; position and stabilise; apply resistance **distally** on the segment (gradually, not suddenly); match resistance to the patient's ability so the movement is **smooth and pain-free**; give clear commands ("**Push… push… and relax**"); avoid breath-holding; 8–12 repetitions.
+- **Mechanical resistance**:
+  - **Free weights** – **dumbbells**, **ankle and wrist weights (sand bags/cuff weights)**, barbells.
+  - **Elastic resistance** – **resistance bands and tubing** (e.g. Thera-Band® – colour-coded by resistance, commonly progressing from **lighter** (yellow, red) to **heavier** (green, blue, black, silver, gold) – colours vary by manufacturer); resistance increases as the band stretches.
+  - **Weight machines**, **pulley systems** (with weights), **springs**, **isokinetic dynamometers**.
+  - **Body weight** – e.g. **squats, step-ups, push-ups, bridging, heel raises**.
+  - **Water resistance** (hydrotherapy).
+- **Progressive resistance exercise (PRE)** – resistance is **gradually increased** as strength improves (applying the **overload principle**).
+  - **Repetition maximum (RM)** – the **maximum load** a person can lift a given number of times with correct technique (e.g. **1RM** – maximum for one lift; **10RM** – maximum for 10 lifts).
+  - **DeLorme technique** (1940s) – based on the **10RM**: **set 1** – 10 repetitions at **50 %** of 10RM; **set 2** – 10 repetitions at **75 %**; **set 3** – 10 repetitions at **100 %** – increasing the load weekly as the 10RM increases.
+  - **Oxford technique** – the reverse: starts at **100 %** of 10RM, then 75 %, then 50 % (to reduce fatigue).
+  - **Modern guidelines (American College of Sports Medicine – ACSM)** for healthy adults: train **major muscle groups 2–3 days per week**; novices **8–12 repetitions** at about **60–70 % of 1RM**, **1–3 sets**, with **48 hours** rest between sessions for the same muscle group; older adults and deconditioned patients may start at **lighter loads (40–50 % 1RM)** with **10–15 repetitions**.
+- **Key principles of safe resistance training**:
+  - **Warm-up** before and **cool-down** after.
+  - **Correct technique** and **alignment** before increasing load.
+  - **Controlled speed** (e.g. 2 seconds up, 2–3 seconds down).
+  - **Breathe out during effort** (exhale while lifting), avoid **Valsalva**.
+  - **Full or prescribed range**, pain-free.
+  - **Progress gradually** (e.g. increase load by about **5–10 %** when the patient can complete 1–2 repetitions more than the target in two consecutive sessions).
+  - Expect mild **muscle soreness** (DOMS) 24–48 hours after new exercise; **sharp pain** means stop.
+- **Precautions/contraindications** – **acute inflammation**, **severe pain**, **unstable joints**, **recent fractures or surgery** (follow protocols), **uncontrolled hypertension** or **cardiac disease**, **hernia**, **osteoporosis** (avoid heavy loads and spinal flexion with load), **haemophilia** (caution), **post-retinal surgery** (avoid straining).
+- **Core stability and functional strengthening** – exercises such as **bridging**, **pelvic tilts**, **abdominal bracing** (transversus abdominis activation), **four-point kneeling arm/leg lifts ("bird-dog")**, **planks** (progressed carefully), **sit-to-stand** practice, **step-ups**, **wall squats**.
+
+## 4. Stretching techniques
+- **Flexibility** – the ability to move a joint through its **full ROM**; limited by **muscle tightness**, **joint capsule** and **ligament** restrictions, **scar tissue** and **contractures**.
+- **Contracture** – an **adaptive shortening** of muscle, tendon or other soft tissues that **limits ROM** (e.g. **knee flexion contracture** after prolonged sitting or bed rest; **ankle plantarflexion contracture (equinus)** in bedridden patients; **elbow and wrist flexion** contractures after stroke).
+- **Stretching** – therapeutic manoeuvres designed to **lengthen (elongate) shortened soft tissues** and **increase ROM**.
+- **Types of stretching**:
+
+| Type | Description | Notes |
+|---|---|---|
+| **Static stretching** | Tissue is lengthened to the point of **mild tension (not pain)** and **held** | ACSM recommends holding **10–30 seconds** (older adults **30–60 seconds**), repeated **2–4 times** (about **60 seconds total per muscle**), at least **2–3 days per week** (daily is most effective); safest and most commonly used |
+| **Manual passive stretching** | The therapist applies the stretch, controlling direction, speed and duration | Used when the patient cannot stretch independently; **stabilise** the proximal segment |
+| **Self-stretching** | The patient stretches using body weight, positioning, or the other limb | For **home programmes** (e.g. hamstring stretch in long sitting, calf stretch against a wall) |
+| **Prolonged mechanical stretching** | Low-load, long-duration stretch using **splints, serial casting**, positioning, tilt tables, weights | For established **contractures** (e.g. serial casting for ankle contracture) |
+| **Dynamic stretching** | Controlled, active movements through full range (e.g. leg swings, arm circles) | Used in **warm-ups** before sport |
+| **Ballistic stretching** | Rapid **bouncing** movements at the end of range | Generally **avoided** in rehabilitation – risk of injury and it triggers the stretch reflex |
+| **PNF stretching (proprioceptive neuromuscular facilitation)** | Uses **muscle contraction** to enhance relaxation and stretch – e.g. **hold–relax** (isometric contraction of the tight muscle for about 5–10 seconds, relax, then move further into range), **contract–relax**, and **hold–relax with agonist contraction** | Often produces **greater gains** in ROM; requires training |
+
+- **Principles of safe stretching**:
+  - **Warm up** tissues first (light activity, warm packs) – warm tissues stretch more easily.
+  - **Position** comfortably, **stabilise** the proximal segment, ensure correct alignment.
+  - Stretch **slowly** and **gently** to the point of **tension**, not pain; **hold** and **breathe normally**.
+  - **Do not bounce**.
+  - Avoid **overstretching weak muscles** or **hypermobile joints**.
+  - **Maintain** gains through **active use** of the new range (functional activities, strengthening).
+- **Contraindications/precautions** – **bony block**, **recent fracture** without union, **acute inflammation or infection**, **sharp pain** during stretch, **haematoma**, **hypermobility**, **osteoporosis** (gentle), **contractures that provide function or stability** (e.g. **tenodesis grip** in tetraplegia – some finger flexor tightness is useful; **do not stretch** without the physiotherapist's direction).
+- **Common stretches (examples)** – **hamstrings** (long sitting reach, supine with straight leg raised and held), **calf (gastrocnemius and soleus)** (wall stretch with knee straight and bent), **quadriceps** (side lying or standing heel to buttock), **hip flexors** (Thomas position, half-kneeling lunge), **pectorals** (doorway stretch), **upper trapezius** (side neck bend), **lumbar extensors** (knees-to-chest).
+
+## 5. Balance and coordination training
+- **Balance** – the ability to **maintain the centre of mass (COM)/centre of gravity (COG) within the base of support (BOS)**:
+  - **Static balance** – maintaining a position without moving (e.g. standing still).
+  - **Dynamic balance** – maintaining balance while moving (e.g. walking, reaching, turning).
+  - **Reactive balance** – recovering from an unexpected disturbance (e.g. a push or a slip) – using **ankle, hip and stepping strategies**.
+  - **Anticipatory balance** – preparing for a planned movement (e.g. before lifting an object).
+- **Systems contributing to balance** – **sensory inputs**: **vision**, **vestibular system** (inner ear), **somatosensory/proprioception** (joint position and pressure from the feet); **central processing** (brain, cerebellum); **motor output** (muscle strength, ROM, coordination); also **cognition** and **medications**.
+- **Balance assessment tools (commonly used)** –
+  - **Romberg test** (standing with feet together, eyes open then closed).
+  - **Berg Balance Scale (BBS)** – 14 tasks, score **0–56**; scores **below about 45** indicate **increased fall risk** (higher-risk threshold varies by study).
+  - **Timed Up and Go (TUG)** – time to stand from a chair, walk **3 metres**, turn, walk back and sit; **12 seconds or more** suggests increased fall risk (CDC STEADI).
+  - **Single-leg stance time**, **Functional Reach Test**, **Tinetti Performance-Oriented Mobility Assessment (POMA)**.
+- **Principles of balance training**:
+  - **Safety first** – use a **gait belt**, stand close to the patient (on the weaker side), use parallel bars or a stable surface, clear the area, appropriate footwear.
+  - **Progress from stable to less stable** by:
+    - **Reducing the base of support** – feet apart → feet together → **tandem stance** (heel-to-toe) → **single-leg stance**.
+    - **Raising the centre of gravity** – lying → sitting → kneeling → standing.
+    - **Changing the surface** – firm floor → **foam mat**, wobble board, balance cushion.
+    - **Reducing visual input** – eyes open → **eyes closed**.
+    - **Adding movement** – static → **weight shifting**, reaching, turning the head, stepping, walking, obstacle courses.
+    - **Adding dual tasks** – counting or carrying objects while walking (cognitive and motor dual tasks).
+    - **Reducing support** – from two hands holding → one hand → fingertip → no hands.
+  - **Specific exercises** – sitting balance (reaching in sitting for stroke patients), **weight shifting** in standing, **heel and toe raises**, **tandem walking**, **sideways walking**, **step-ups**, **sit-to-stand**, **Tai Chi**, **yoga**, **dance**.
+- **Evidence** – exercise programmes that include **balance and functional exercises** (e.g. the **Otago Exercise Programme** – home-based strength and balance exercises for older adults) **reduce falls** in older people by about **23 %** (Cochrane review, 2019); the WHO recommends **multicomponent physical activity** emphasising balance and strength **3 or more days a week** for older adults.
+- **Coordination** – the ability to produce **smooth, accurate, controlled movements** using the right muscles at the right time with the correct force.
+  - **Incoordination** – e.g. **ataxia** (cerebellar disorders, multiple sclerosis, stroke), loss of proprioception (sensory ataxia).
+  - **Coordination tests** – **finger–nose test**, **heel–shin test**, **rapid alternating movements** (dysdiadochokinesia).
+  - **Frenkel's exercises** – a series of **slow, precise, repeated movements** (in lying, sitting and standing) performed under **visual guidance** to improve coordination, particularly in **sensory (proprioceptive) ataxia**; the patient watches the limb and follows commands or targets; progress from simple to complex, slow to faster, large to small range, eyes open to closed.
+  - Other approaches – task-specific practice, **PNF patterns**, weight-bearing activities, **rhythmic stabilisation**, use of weights (in some cerebellar ataxias), activities such as stacking cones, tracing patterns.
+
+## 6. Relaxation techniques
+- **Purpose** – reduce **muscle tension**, **anxiety**, **pain**, **breathlessness** and **fatigue**; improve **sleep** and **wellbeing**; useful for patients with chronic pain, anxiety, respiratory disease, hypertension, cancer, pre- and post-operative stress, and in antenatal care.
+- **Preparation** – **quiet, warm, comfortable environment**, dim lighting, loose clothing, a **supported position** (e.g. **crook lying** with pillows, **half lying**, or **forward-lean sitting** supported on a table for breathless patients); calm, slow, soothing voice.
+- **Techniques**:
+  - **Jacobson's progressive muscular relaxation (PMR)** (Edmund Jacobson, 1930s) – the patient **contracts** a muscle group firmly for about **5–10 seconds**, notices the tension, then **releases and relaxes** for about **20–30 seconds**, noticing the difference – working systematically through the body (e.g. feet → legs → buttocks → abdomen → hands → arms → shoulders → face). Teaches awareness of tension. (Avoid strong contractions in patients where they may cause pain or raise BP excessively.)
+  - **Mitchell's physiological relaxation** (Laura Mitchell) – based on **reciprocal relaxation**: the patient moves each body part **away from the typical tense posture** (e.g. "**pull your shoulders towards your feet**" – then stop and feel the new position), using the **antagonists** to relax tense muscles; no strong contractions.
+  - **Diaphragmatic (abdominal) breathing** – slow, relaxed breathing using the diaphragm (Unit 3); breathing **out slowly** promotes relaxation.
+  - **Guided imagery/visualisation** – imagining a peaceful scene.
+  - **Autogenic training** – self-suggestions of warmth and heaviness ("My arms are heavy and warm").
+  - **Mindfulness and meditation**, **yoga**-based relaxation (e.g. **shavasana**, **pranayama**), **massage**, **warmth**, **music**.
+- **Signs of relaxation** – slower breathing, relaxed face and jaw, heavy limbs, reduced fidgeting, lower heart rate.
+- **Teaching for self-management** – practise **daily** (e.g. 10–20 minutes), use in stressful situations, record or app-guided sessions.
+
+## Summary
+- Passive movements are performed entirely by an external force to maintain ROM, prevent contractures, aid circulation and provide sensory input in patients who cannot move (unconscious, paralysed); limbs are supported above and below the joint and moved slowly, smoothly and pain-free, with precautions for acute inflammation, unhealed fractures, surgery protocols, DVT, insensate limbs and the hemiplegic shoulder; they do not build strength.
+- Active-assisted exercises help weak muscles (grades 1–2) complete range through manual or self-assistance, pulleys, slings, sliding boards or water, reducing help as strength improves; active (free) exercises (grade 3+) maintain ROM and function, including localised, general and functional exercises such as ankle pumps.
+- Resisted exercises use manual or mechanical resistance (weights, bands, machines, body weight, water) to increase strength, power and endurance, progressed by overload (DeLorme 50–75–100 % of 10RM, Oxford reverse; ACSM 8–12 repetitions at 60–70 % 1RM, 2–3 days per week), with warm-up, correct technique, controlled speed, exhaling during effort and precautions for inflammation, cardiac disease, osteoporosis and recent surgery.
+- Stretching lengthens shortened tissues using static (10–30 s, 2–4 repetitions), manual, self, prolonged mechanical, dynamic and PNF (hold–relax, contract–relax) techniques, avoiding ballistic stretching, pain, hypermobility and useful contractures such as tenodesis.
+- Balance (static, dynamic, reactive, anticipatory) depends on vision, vestibular and somatosensory systems, central processing and motor output; it is assessed with Romberg, Berg (below about 45 = risk), TUG (≥12 s = risk) and others, and trained safely by progressively reducing base and support, raising the COG, changing surfaces, closing eyes, adding movement and dual tasks (Otago reduces falls); coordination is trained with Frenkel's exercises and task practice.
+- Relaxation techniques – Jacobson's PMR, Mitchell's physiological relaxation, diaphragmatic breathing, imagery, autogenic training, mindfulness and yoga – reduce tension, anxiety, pain and breathlessness when taught in a calm, supported setting for daily self-management.
+
+## Check your understanding
+1. Define passive movements and list four indications.
+2. What are the effects of relaxed passive movements and what can they not do?
+3. Describe the technique for performing passive movements.
+4. What special care is needed for the hemiplegic shoulder?
+5. List five methods of providing assistance in active-assisted exercise.
+6. Why are ankle pumps taught to bed-bound patients?
+7. Compare manual and mechanical resistance.
+8. Describe the DeLorme technique.
+9. What are the ACSM recommendations for resistance training in novices?
+10. List six principles of safe resistance training.
+11. Define contracture and give two examples.
+12. Compare static, ballistic and PNF stretching.
+13. When should a contracture not be stretched?
+14. List the systems that contribute to balance.
+15. How would you progress balance exercises safely?
+16. What are Frenkel's exercises?
+17. Describe Jacobson's and Mitchell's relaxation techniques.
+
+## Answers
+1. Movements produced entirely by an external force without the patient's voluntary muscle contraction; indications – unconsciousness, paralysis, severe weakness, sedation or ventilation, painful or contraindicated active movement.
+2. They maintain ROM and joint integrity, prevent contractures, aid circulation, help prevent DVT and provide movement awareness; they cannot increase strength or endurance.
+3. Explain, position comfortably, use good posture, support the limb above and below the joint and stabilise proximally, move slowly and rhythmically through the pain-free range 5–10 times, observe the patient and document.
+4. Support the scapula, avoid pulling the arm, and limit flexion and abduction to about 90° unless the scapula is moving, to prevent injury.
+5. Any five: manual assistance, self-assistance with the other limb, pulleys, sliding or powder boards, suspension slings, hydrotherapy, wand exercises, skateboards, CPM with active effort.
+6. To promote venous return and help prevent DVT along with early mobilisation and prophylaxis.
+7. Manual resistance is adjustable, controls speed and range and protects healing tissues but cannot be measured or used alone at home; mechanical resistance (weights, bands, machines) is measurable, progressive and suitable for home programmes.
+8. Based on the 10RM: 10 repetitions at 50 %, then 10 at 75 %, then 10 at 100 % of the 10RM, increasing the load as strength improves.
+9. Major muscle groups 2–3 days a week, 8–12 repetitions at about 60–70 % of 1RM, 1–3 sets, with 48 hours rest between sessions for the same group.
+10. Any six: warm-up and cool-down, correct technique, controlled speed, exhale during effort and avoid Valsalva, pain-free prescribed range, gradual progression, distinguish soreness from sharp pain, observe precautions.
+11. Adaptive shortening of soft tissues that limits ROM – e.g. knee flexion contracture, ankle plantarflexion (equinus) contracture.
+12. Static stretching holds the stretch at mild tension and is safest; ballistic uses bouncing and is generally avoided; PNF uses muscle contraction (hold–relax) to enhance relaxation and gain more range.
+13. When it provides function or stability (e.g. finger flexor tightness for tenodesis grip in tetraplegia), when there is a bony block, unhealed fracture, acute inflammation or infection, or unless directed by the physiotherapist.
+14. Vision, vestibular system, somatosensory/proprioception, central processing (brain and cerebellum), motor output (strength, ROM, coordination), plus cognition.
+15. Ensure safety with a gait belt and support, then reduce the base of support, raise the centre of gravity, use softer surfaces, close the eyes, add movement and dual tasks, and reduce hand support gradually.
+16. Slow, precise, repeated movements under visual guidance in lying, sitting and standing to improve coordination, especially in sensory ataxia, progressed in complexity, speed and precision.
+17. Jacobson's – tense a muscle group for 5–10 seconds then relax and notice the difference, systematically through the body; Mitchell's – move each part away from the tense posture using reciprocal relaxation without strong contractions.
+
+=== Unit 3 – Respiratory Physiotherapy: Study Notes
+## What you will learn in this unit
+- Basic respiratory mechanics relevant to breathing exercises
+- Breathing exercises – diaphragmatic breathing, pursed-lip breathing and thoracic expansion
+- Incentive spirometry
+- Airway clearance – huffing, coughing and the active cycle of breathing techniques
+- Postural drainage, percussion and vibration – basics
+- Positioning for breathlessness
+
+> Why this matters to you: patients after surgery, people with lung disease, and those confined to bed are at risk of chest infections and breathlessness. Simple breathing techniques, effective coughing and good positioning can prevent complications, clear secretions and make breathing easier – and you can teach them.
+
+## 1. Basic respiratory mechanics
+- **Inspiration** – an **active** process: the **diaphragm** (main muscle of inspiration – innervated by the **phrenic nerve, C3–C5**) contracts and **descends**, and the **external intercostal muscles** lift the ribs, **increasing the volume** of the thorax → pressure inside the lungs falls → air flows in.
+- **Expiration** – at rest, **passive** (elastic recoil of lungs and chest wall); during exercise or coughing, **active** (abdominal muscles, internal intercostals).
+- **Accessory muscles of inspiration** – **sternocleidomastoid**, **scalenes**, **upper trapezius**, **pectoralis major and minor** – used in **breathlessness** (e.g. COPD, asthma attack); use of accessory muscles is a sign of **respiratory distress**.
+- **Lung volumes (approximate adult values)** – **tidal volume** about **500 mL**; **vital capacity** about **4–5 L**; **functional residual capacity (FRC)** – volume remaining after a normal breath out.
+- **Why patients develop chest problems**:
+  - **Surgery** (especially **upper abdominal and thoracic**) – pain limits deep breathing and coughing; anaesthesia and opioids reduce breathing and cough → **atelectasis** (collapse of alveoli), **retained secretions**, **post-operative pneumonia**.
+  - **Immobility and bed rest**, **supine position** (reduces FRC).
+  - **Chronic lung disease** – **COPD** (chronic bronchitis, emphysema), **bronchiectasis**, **cystic fibrosis**, **asthma**, **interstitial lung disease**, post-TB lung damage.
+  - **Neuromuscular weakness** – stroke, spinal cord injury, motor neurone disease, muscular dystrophy → weak cough.
+  - **Obesity**, **smoking**, **older age**.
+- **Aims of respiratory physiotherapy** – **improve ventilation**, **re-expand collapsed lung**, **clear secretions**, **reduce work of breathing** and **breathlessness**, **improve exercise tolerance**, **prevent complications**, and **teach self-management**.
+- **Signs to observe** – **respiratory rate** (normal adult 12–20/min), **pattern** (shallow, laboured, use of accessory muscles), **oxygen saturation (SpO₂)**, **cough** (effective or weak), **sputum** (amount, colour, consistency – e.g. green/yellow suggests infection, **blood (haemoptysis)** must be reported), **chest expansion** (symmetry), **breath sounds** (if trained), **colour** (cyanosis), **ability to speak in full sentences**.
+
+## 2. Breathing exercises
+- **Diaphragmatic (abdominal) breathing / breathing control**:
+  - **Purpose** – promote **efficient breathing** using the diaphragm, reduce the use of **accessory muscles**, **reduce breathlessness** and **anxiety**, increase **tidal volume** at a **slower rate**, promote **relaxation**.
+  - **Technique**:
+    1. Patient in a **comfortable, supported position** – **half lying** or **sitting** with back supported, shoulders and neck relaxed (or crook lying).
+    2. Place one hand on the **upper abdomen** (just below the ribs) and one on the **upper chest**.
+    3. **Breathe in gently through the nose**, allowing the **abdomen to rise** under the hand while the upper chest remains **relatively still**.
+    4. **Breathe out gently and slowly** through the mouth (or nose) – the abdomen falls.
+    5. Keep breathing **relaxed** – **avoid forced** or exaggerated breaths.
+    6. Practise for a few minutes, several times a day; use during activities and episodes of breathlessness.
+  - **"Breathing control"** in the active cycle of breathing (Section 4) is **gentle, relaxed tidal breathing** with the lower chest, using the least effort.
+  - **Caution** – in patients with severe hyperinflation (advanced COPD), forced diaphragmatic breathing may increase breathlessness – the physiotherapist will adapt the technique.
+- **Pursed-lip breathing (PLB)**:
+  - **Purpose** – mainly for **COPD/emphysema** – creates a gentle **back-pressure** in the airways that **keeps small airways open** during expiration, **reducing air trapping**, **slowing the breathing rate**, improving **gas exchange**, and **reducing breathlessness**, especially **during exertion**.
+  - **Technique**:
+    1. Relax the neck and shoulders.
+    2. **Breathe in slowly through the nose** (e.g. for a **count of 2**).
+    3. **Purse the lips** as if whistling or blowing out a candle.
+    4. **Breathe out slowly and gently through pursed lips** (e.g. for a **count of 4** – **expiration about twice as long as inspiration**) – **do not force** the air out.
+    5. Use during activities such as walking and climbing stairs ("**blow as you go**").
+- **Thoracic expansion exercises (deep breathing exercises)**:
+  - **Purpose** – **increase lung volume**, re-expand collapsed areas (**atelectasis**), loosen secretions (air moves behind secretions via **collateral ventilation**).
+  - **Technique** – a **deep, slow breath in** (often through the nose), with an optional **3-second hold** at the top (**inspiratory hold**), followed by a **relaxed breath out**; usually **3–4 deep breaths** then a return to breathing control (to avoid fatigue and **hyperventilation/dizziness**).
+  - The therapist's or patient's **hand placed on the chest wall** (e.g. lower ribs) gives **proprioceptive feedback** to encourage expansion of that area (**localised basal expansion**).
+  - **"Sniff"** at the end of inspiration can help further expansion.
+- **Segmental breathing** – encourages expansion of specific lung segments using hand pressure (by trained physiotherapists).
+- **Inspiratory muscle training (IMT)** – breathing through a **resistive device** to strengthen inspiratory muscles (selected patients, under physiotherapist guidance).
+
+## 3. Incentive spirometry
+- **Incentive spirometer** – a hand-held device that gives **visual feedback** (a rising ball, piston or indicator) to encourage patients to take **slow, deep, sustained breaths** (**sustained maximal inspiration – SMI**).
+  - **Volume-oriented** devices (a piston rises to show the volume inhaled) and **flow-oriented** devices (balls rise in chambers with inspiratory flow).
+- **Purpose** – encourage **deep breathing** to **prevent and treat atelectasis**, especially **after surgery** (abdominal, thoracic, cardiac), in **immobile** patients and those with **rib fractures** or neuromuscular weakness; provides **motivation** and allows **progress monitoring**.
+- **Technique (typical instructions)**:
+  1. **Sit upright** (in a chair or upright in bed) – support any incision with a **pillow** (splinting).
+  2. Hold the device **upright** at eye level.
+  3. **Breathe out normally**.
+  4. **Seal the lips** around the mouthpiece.
+  5. **Breathe in slowly and deeply** through the mouth, making the piston/ball rise steadily (keep the flow indicator in the target zone – not too fast).
+  6. **Hold the breath** for about **3–5 seconds** (if possible) at the top, keeping the piston/ball raised.
+  7. Remove the mouthpiece and **breathe out slowly**; **rest** and breathe normally for a few breaths.
+  8. **Repeat about 10 times every hour while awake** (or as prescribed).
+  9. After the set, **cough or huff** to clear secretions.
+  10. **Record** the volume or level achieved; set **goals** (the physiotherapist may mark a target).
+- **Precautions** – stop if **dizzy or light-headed** (hyperventilation); patients who cannot follow instructions or seal the lips may not benefit; clean the device and keep it **for single-patient use**.
+- **Evidence** – incentive spirometry is widely used, but evidence shows it is **most effective as part of a package** with early mobilisation, deep breathing exercises, effective pain control and coughing, rather than alone.
+
+## 4. Airway clearance – huffing and coughing
+- **Cough** – a protective reflex: **deep breath in** → **closure of the glottis** → **contraction of expiratory muscles** (pressure builds) → **sudden opening of the glottis** → **forceful expulsion** of air and secretions.
+- **Effective coughing technique (post-operative)**:
+  1. Sit upright, leaning slightly forward, feet supported.
+  2. **Support (splint) the wound** firmly with a **pillow, folded towel or hands** – reduces pain and fear.
+  3. Take **2–3 deep breaths** (breathing control between).
+  4. Take a **deep breath in**, then give **one or two strong coughs** from the abdomen (not repeated weak throat coughs).
+  5. **Spit out** sputum into a tissue or sputum pot; observe and report sputum characteristics.
+  6. **Rest** with breathing control.
+  - **Adequate pain relief** before coughing and breathing exercises is essential.
+- **Huffing (forced expiration technique – FET)**:
+  - A **huff** is a **forced but not violent expiration** through an **open mouth and open glottis** ("like **fogging a mirror**" or saying "**ha**"), using the abdominal muscles.
+  - **Purpose** – moves secretions from **smaller, peripheral airways** towards the **larger central airways** with **less effort and less airway collapse** than coughing; less tiring and less painful; useful in **COPD, bronchiectasis, cystic fibrosis** and post-operative patients.
+  - **Types** –
+    - **Low-volume (long) huff** – a **small to medium breath in**, then a **long, slow huff** out – moves secretions from **lower/peripheral** airways.
+    - **High-volume (short) huff** – a **deep breath in**, then a **short, sharp huff** – clears secretions from **upper/central** airways (when secretions are felt in the throat), followed by a **cough** if needed.
+  - Always **combine with breathing control** to prevent tiredness and bronchospasm.
+- **Active cycle of breathing techniques (ACBT)** – a flexible cycle used to **clear secretions** (developed in the UK; widely used):
+  1. **Breathing control** (relaxed tidal breathing) – rest.
+  2. **Thoracic expansion exercises** (3–4 deep breaths, optional hold) – loosen secretions.
+  3. **Breathing control**.
+  4. (Repeat thoracic expansion and breathing control if needed.)
+  5. **Forced expiration technique** – 1–2 **huffs** (low then high volume) followed by **breathing control**.
+  6. **Cough** if secretions are in the central airways.
+  - The cycle is **repeated** until the chest feels clear or the patient tires (e.g. 10–30 minutes); it can be performed in sitting or in **postural drainage** positions; patients can learn it for **self-treatment**.
+- **Other airway clearance aids (awareness)** – **positive expiratory pressure (PEP) devices**, **oscillating PEP** (e.g. "flutter" or Acapella-type devices), **autogenic drainage**, **high-frequency chest wall oscillation** vests, **mechanical insufflation–exsufflation (cough assist)** for neuromuscular patients, **manually assisted cough** (abdominal thrust in spinal cord injury – trained staff), **suction** (by trained nurses/physiotherapists).
+- **Hydration and humidification** help thin secretions; **nebulised saline** may be prescribed.
+
+## 5. Postural drainage and percussion – basics
+- **Postural drainage (gravity-assisted positioning)** – placing the patient in positions in which **gravity helps drain secretions** from specific **lung segments** towards the central airways, from where they can be huffed or coughed out.
+  - Based on the **anatomy of the bronchial tree** – the segment being drained is placed **uppermost**, with its bronchus pointing **downwards**.
+- **Examples of positions (simplified)**:
+
+| Lung area | Position (simplified) |
+|---|---|
+| **Upper lobes – apical segments** | **Sitting upright** (leaning slightly back or forward depending on the segment) |
+| **Upper lobes – anterior segments** | **Lying supine** (flat), pillows under knees |
+| **Right middle lobe / left lingula** | **Lying supine, quarter-turned** to the opposite side, foot of bed raised about **35 cm (about 15°)** |
+| **Lower lobes – lateral basal segments** | **Side lying** on the opposite side, foot of bed raised about **45 cm (about 20°)** |
+| **Lower lobes – posterior basal segments** | **Prone lying**, pillow under hips, foot of bed raised about **45 cm (about 20°)** |
+| **Lower lobes – apical (superior) segments** | **Prone lying** flat with a pillow under the hips |
+
+  - **Modified postural drainage** – **head-down tilt is often avoided or modified** (e.g. flat side lying instead) in many patients because it can cause **gastro-oesophageal reflux**, **breathlessness**, **raised intracranial pressure** and **cardiovascular stress**.
+  - Usually performed **before meals** (or at least 1–2 hours after food) for **10–20 minutes** per position, as tolerated, combined with ACBT.
+- **Manual techniques** (performed by **physiotherapists** or trained staff):
+  - **Percussion (clapping)** – rhythmic clapping on the chest wall over the affected segment with **cupped hands** (fingers and thumb together, creating an air cushion), **over a thin towel or clothing**, during **thoracic expansion** – to loosen secretions; should **not** be painful.
+  - **Vibrations** – fine oscillations of the chest wall during **expiration** (hands flat on the chest, arms tensed) after a deep breath.
+  - **Shaking** – coarser, rhythmic compressions during expiration.
+- **Contraindications and precautions for postural drainage and percussion** – **unstable cardiovascular status**, **recent myocardial infarction**, **pulmonary oedema**, **haemoptysis** (active), **untreated pneumothorax**, **rib fractures** and **osteoporosis** (no percussion), **recent spinal or head surgery or injury**, **raised intracranial pressure** (no head-down tilt), **severe hypertension**, **gastro-oesophageal reflux**, **recent meals**, **bleeding disorders/low platelet count** (no percussion), **bony metastases** in the area, **over skin grafts, burns, wounds or chest drains**, **frail or very breathless** patients (modify).
+- **Monitoring during treatment** – **SpO₂**, **breathlessness**, **heart rate**, **colour**, **pain**, **fatigue**; **stop** if the patient becomes **distressed**, **desaturates**, has **chest pain**, **haemoptysis** or **dizziness**, and report.
+
+## 6. Positioning for breathlessness
+- **Breathlessness (dyspnoea)** – a frightening symptom in **COPD, heart failure, lung cancer, anxiety** and others. Positions that **support the arms and shoulders** and **lean the trunk forward** allow the **diaphragm** to work more efficiently (abdominal contents push the diaphragm into a better dome shape) and allow the **accessory muscles** to help, reducing the work of breathing.
+- **Positions of ease**:
+  - **Forward lean sitting** – sitting on a chair, leaning forward with **forearms resting on the thighs**, or leaning forward onto a **table with pillows**, head resting on the arms.
+  - **High side lying** – lying on the side with the **trunk raised** on several pillows (or bed head raised), the head supported, and the top leg slightly bent – useful at night and for rest.
+  - **Forward lean standing** – leaning forward with **forearms resting on a wall, windowsill or railing**, or with hands on the thighs.
+  - **Relaxed standing** – leaning back against a wall with feet slightly apart and away from the wall, shoulders relaxed and arms hanging loosely.
+  - **Supported sitting upright** in bed or chair (orthopnoea in heart failure – patients cannot lie flat).
+- **Combined with** – **breathing control** and **pursed-lip breathing**, **relaxation**, a **hand-held fan** blowing cool air on the face (reduces the sensation of breathlessness), **pacing** activities and **energy conservation** (sitting for tasks, planning rest), **recovery techniques** after exertion.
+- **Positioning to improve ventilation and oxygenation** –
+  - **Upright positions** (sitting out of bed) **increase lung volumes** compared with lying flat – **early mobilisation** after surgery is one of the most effective ways to prevent chest complications.
+  - In **unilateral lung disease**, positioning with the **good lung down** may improve oxygenation in adults (gravity increases blood flow to the dependent lung) – as directed by the physiotherapist.
+  - **Prone positioning** is used in ICU for severe ARDS (specialist decision).
+  - **Regular position changes** (e.g. every 2 hours) in immobile patients help ventilation and prevent pressure injuries.
+- **Pulmonary rehabilitation** – a comprehensive programme (exercise training, education, breathing techniques, self-management) for **chronic lung disease**, proven to **reduce breathlessness**, **improve exercise capacity and quality of life**, and **reduce hospital admissions** – the respiratory exercises in this unit are part of it.
+
+## Summary
+- Inspiration is active (diaphragm, external intercostals; accessory muscles in distress) and resting expiration passive; surgery, immobility, chronic lung disease, neuromuscular weakness, obesity and smoking predispose to atelectasis and retained secretions; respiratory physiotherapy aims to improve ventilation, clear secretions and reduce breathlessness, with observation of rate, pattern, SpO₂, cough, sputum and expansion.
+- Diaphragmatic breathing/breathing control is gentle, relaxed lower-chest breathing; pursed-lip breathing (in through the nose for 2, out through pursed lips for 4) reduces air trapping in COPD; thoracic expansion exercises (3–4 deep breaths with an optional hold and hand feedback) re-expand the lung and loosen secretions.
+- Incentive spirometry encourages slow, deep, sustained breaths with visual feedback – upright, wound splinted, breathe out, seal lips, inhale slowly, hold 3–5 seconds, repeat about 10 times each waking hour, then huff or cough – best as part of a package with mobilisation and pain control.
+- Effective coughing (upright, wound splinted, deep breath, strong cough, adequate analgesia) and huffing (open-glottis forced expiration – low-volume for peripheral, high-volume for central secretions) clear airways; the active cycle of breathing techniques combines breathing control, thoracic expansion and huffs, with other aids such as PEP devices and cough assist.
+- Postural drainage places the affected segment uppermost so gravity aids drainage (often modified to avoid head-down tilt), combined with percussion, vibrations and shaking by trained staff, with many contraindications and careful monitoring.
+- Positions of ease for breathlessness – forward lean sitting and standing, high side lying, relaxed standing and supported upright sitting – combined with breathing control, pursed-lip breathing, a hand-held fan, pacing and early mobilisation, form part of pulmonary rehabilitation.
+
+## Check your understanding
+1. Describe the mechanics of inspiration and expiration.
+2. Why do patients develop chest complications after upper abdominal surgery?
+3. List eight things to observe when assessing a patient's breathing.
+4. Describe the technique of diaphragmatic breathing.
+5. Explain how pursed-lip breathing helps patients with COPD and how it is done.
+6. What is the purpose of thoracic expansion exercises and why are only 3–4 deep breaths done at a time?
+7. Describe how to use an incentive spirometer.
+8. How should a post-operative patient be taught to cough effectively?
+9. What is a huff and how do low-volume and high-volume huffs differ?
+10. List the components of the active cycle of breathing techniques.
+11. Describe the postural drainage positions for the posterior basal segments and the right middle lobe.
+12. Why is the head-down tilt often modified or avoided?
+13. List eight contraindications or precautions for postural drainage and percussion.
+14. Describe four positions of ease for breathlessness.
+15. Why is early mobilisation important for preventing chest complications?
+
+## Answers
+1. In inspiration the diaphragm contracts and descends and external intercostals lift the ribs, increasing thoracic volume so air flows in; resting expiration is passive elastic recoil, while forced expiration uses abdominal and internal intercostal muscles.
+2. Pain limits deep breathing and coughing, and anaesthesia, opioids and immobility reduce ventilation, leading to atelectasis, retained secretions and pneumonia.
+3. Any eight: respiratory rate, breathing pattern, accessory muscle use, SpO₂, cough effectiveness, sputum amount and colour, haemoptysis, chest expansion symmetry, colour/cyanosis, ability to speak in sentences.
+4. In a supported half-lying or sitting position with relaxed shoulders, one hand on the upper abdomen and one on the chest, breathe in gently through the nose so the abdomen rises while the chest stays still, then breathe out slowly, without forcing.
+5. Breathing out through pursed lips creates back-pressure that keeps small airways open, reduces air trapping and slows breathing; breathe in through the nose for about 2 counts and out gently through pursed lips for about 4 counts, especially during exertion.
+6. To increase lung volume, re-expand collapsed areas and loosen secretions; limiting to 3–4 breaths avoids fatigue and hyperventilation.
+7. Sit upright, splint any wound, breathe out, seal lips around the mouthpiece, breathe in slowly and deeply keeping the indicator in the target zone, hold 3–5 seconds, breathe out and rest, repeat about 10 times each waking hour, then huff or cough and record the level.
+8. Ensure pain relief, sit upright leaning forward, splint the wound with a pillow, take 2–3 deep breaths, then a deep breath and one or two strong coughs, spit out sputum and rest.
+9. A forced but not violent expiration through an open mouth and glottis; a low-volume (long) huff after a small breath moves peripheral secretions, a high-volume (short) huff after a deep breath clears central secretions.
+10. Breathing control, thoracic expansion exercises, breathing control, forced expiration technique (huffs) and coughing, repeated as needed.
+11. Posterior basal – prone lying with a pillow under the hips and the foot of the bed raised about 45 cm; right middle lobe – supine quarter-turned to the left with the foot of the bed raised about 35 cm.
+12. It can cause reflux, breathlessness, raised intracranial pressure and cardiovascular stress.
+13. Any eight: unstable cardiovascular status, recent MI, pulmonary oedema, active haemoptysis, untreated pneumothorax, rib fractures or osteoporosis, recent spinal or head surgery, raised intracranial pressure, severe hypertension, reflux, recent meals, low platelets or bleeding disorders, bony metastases, wounds, burns or chest drains.
+14. Forward lean sitting with forearms on thighs or a table, high side lying, forward lean standing against a wall or rail, relaxed standing leaning back against a wall.
+15. Upright positions and movement increase lung volumes and help clear secretions, preventing atelectasis and pneumonia.
+
+
+=== Unit 4 – Gait & Walking Aids: Study Notes
+## What you will learn in this unit
+- The normal gait cycle – phases, events and parameters
+- Common gait abnormalities and their causes
+- Walking aids – canes, crutches and walkers – choosing, measuring and fitting
+- Gait patterns with walking aids
+- Stair climbing with walking aids
+- Wheelchair propulsion and transfers
+
+> Why this matters to you: walking is one of the most important goals for patients and their families – it means independence, dignity and getting back to life. Correctly fitted walking aids and safe training prevent falls and injuries, and help patients regain confidence. Wrongly sized aids cause pain, poor posture and falls.
+
+## 1. The normal gait cycle
+- **Gait** – the manner or pattern of walking. **Normal gait** is efficient, smooth, symmetrical and requires **ROM**, **muscle strength**, **balance**, **coordination**, **sensation** (proprioception) and an intact **nervous system**.
+- **Gait cycle** – the sequence of events from the **initial contact of one foot** to the **next initial contact of the same foot** (one **stride**).
+- **Two main phases**:
+  - **Stance phase** – the foot is **in contact with the ground** – about **60 %** of the gait cycle.
+  - **Swing phase** – the foot is **off the ground**, moving forward – about **40 %**.
+  - **Double support** – both feet are on the ground – about **20 %** of the cycle (two periods of about **10 %** each) at normal walking speed; **double support increases** in slow walking, older adults and unsteady patients; **running** has **no double support** (it has a flight phase).
+- **Sub-phases (Rancho Los Amigos terminology)**:
+
+| Phase | Sub-phase | Description (right leg example) |
+|---|---|---|
+| **Stance** | **Initial contact** (heel strike) | The **heel** of the right foot touches the ground |
+| | **Loading response** (foot flat) | Body weight is transferred onto the right leg; foot lowers to the ground; knee flexes slightly to absorb shock |
+| | **Mid-stance** | The body passes over the stationary right foot; the left leg swings past; single-limb support |
+| | **Terminal stance** (heel off) | The right **heel rises**; body moves ahead of the foot |
+| | **Pre-swing** (toe off) | The right toes push off; weight shifts to the left leg |
+| **Swing** | **Initial swing** (acceleration) | The right foot lifts off; hip and knee flex |
+| | **Mid-swing** | The right leg swings forward under the body; ankle dorsiflexes to **clear the ground** |
+| | **Terminal swing** (deceleration) | The right leg slows down, knee extends, preparing for the next heel contact |
+
+- **Traditional terms** – heel strike, foot flat, mid-stance, heel off, toe off, acceleration, mid-swing, deceleration.
+- **Key muscle actions in gait (simplified)**:
+  - **Ankle dorsiflexors (tibialis anterior)** – control foot lowering after heel strike (eccentric) and **clear the foot** in swing.
+  - **Ankle plantarflexors (calf)** – control forward movement of the tibia in mid-stance and **push off** in terminal stance.
+  - **Quadriceps** – absorb shock at loading response (eccentric) and stabilise the knee.
+  - **Hamstrings** – decelerate the swinging leg in terminal swing.
+  - **Hip extensors (gluteus maximus)** – stabilise the hip at initial contact.
+  - **Hip abductors (gluteus medius)** – **stabilise the pelvis** in single-limb stance (prevent the opposite side of the pelvis from dropping).
+  - **Hip flexors** – pull the leg forward in swing.
+- **Gait parameters (approximate adult values)**:
+  - **Step length** – distance from the heel contact of one foot to the heel contact of the **other** foot (about **70 cm**).
+  - **Stride length** – distance from heel contact of one foot to the **next heel contact of the same foot** (= two steps, about **1.4 m**).
+  - **Cadence** – number of **steps per minute** (about **100–120 steps/min**).
+  - **Walking speed (velocity)** – about **1.2–1.4 m/s** in healthy adults; slower walking speed (e.g. **< 0.8 m/s**) is associated with **frailty**, falls and poorer outcomes – walking speed is sometimes called the "**sixth vital sign**".
+  - **Base of support (step width)** – distance between the feet (about **5–10 cm**).
+  - **Arm swing** – opposite to the leg (reciprocal), helps balance.
+  - **Pelvic rotation, pelvic tilt, knee flexion in stance, ankle and knee mechanisms** – **determinants of gait** that minimise vertical and lateral displacement of the centre of gravity, saving energy.
+- **Observational gait analysis** – observe the patient walking from the **front, back and side**; note **symmetry**, step length, speed, base of support, posture, arm swing, foot clearance, use of aids, pain, and **each joint** through the phases; record and report to the physiotherapist. Instrumented analysis (force plates, motion capture) is used in gait laboratories.
+
+## 2. Common gait abnormalities
+| Gait abnormality | Features | Common causes |
+|---|---|---|
+| **Antalgic gait** | **Shortened stance phase** on the painful leg (patient quickly takes weight off it); shorter step on the opposite side; limping | **Pain** in the hip, knee, ankle or foot – arthritis, injury, fracture, infection |
+| **Trendelenburg gait (gluteus medius gait)** | During stance on the affected leg, the **pelvis drops on the opposite (swing) side**; in **compensated** form, the patient **leans the trunk over the affected (stance) leg** | **Weak hip abductors** (gluteus medius) – **superior gluteal nerve** injury, hip arthritis, **developmental dysplasia of the hip**, after hip replacement, muscular dystrophy |
+| **Hemiplegic (circumduction) gait** | Affected arm held **flexed** against the body; affected leg **stiff in extension** with **plantarflexed and inverted foot** – the leg **swings outwards in a semicircle (circumduction)** to clear the ground; reduced stance on the affected side | **Stroke**, brain injury (upper motor neurone lesion with spasticity) |
+| **Parkinsonian gait** | **Stooped posture**, **small shuffling steps**, reduced arm swing, **difficulty starting (start hesitation)** and **"freezing"**, **festination** (steps get faster and shorter, as if chasing the centre of gravity), **en bloc turning** (turning the whole body in many small steps), risk of falls | **Parkinson's disease** and parkinsonism |
+| **Ataxic (cerebellar) gait** | **Wide-based**, **unsteady**, **staggering**, irregular steps, like a "drunk" gait; difficulty walking in a straight line (tandem) | **Cerebellar disease** (stroke, multiple sclerosis, alcohol, tumours) |
+| **Sensory ataxic (stamping) gait** | Wide-based, **high-stepping and stamping** feet, watches the feet; **worse with eyes closed** (positive Romberg) | Loss of proprioception – **posterior column disease** (vitamin B12 deficiency, tabes dorsalis), **peripheral neuropathy** |
+| **High-stepping (steppage) gait – foot drop** | The patient **lifts the knee high** to clear the dropped foot; the foot **slaps** down at initial contact | **Weak dorsiflexors** – **common peroneal (fibular) nerve palsy**, L5 radiculopathy, peripheral neuropathy |
+| **Scissor gait** | Legs **cross** in front of each other due to **strong hip adductor spasticity**, with knees flexed and on the toes | **Spastic diplegia (cerebral palsy)**, spinal cord lesions |
+| **Waddling gait** | Wide-based, **side-to-side swaying** of the trunk and pelvis (bilateral Trendelenburg) | **Bilateral hip abductor weakness** – **muscular dystrophy**, myopathies, bilateral hip dysplasia, late pregnancy |
+| **Short-leg gait** | Dipping of the shoulder and pelvis on the short side; vaulting on the long leg | **Leg length discrepancy** (fracture, surgery, polio) |
+| **Vaulting gait** | Patient **rises on the toes** of the unaffected leg to clear the affected leg in swing | Inability to shorten the affected leg (stiff knee, long leg) |
+| **Gluteus maximus (lurching) gait** | Patient **throws the trunk backwards** at initial contact to keep the hip extended | **Weak hip extensors** |
+| **Quadriceps-avoidance gait** | Patient pushes on the thigh with the hand or locks the knee in hyperextension | **Weak quadriceps** (e.g. polio, femoral nerve injury) |
+| **Frailty/cautious gait** | Slow, short steps, wide base, increased double support, fear of falling | Older age, fear of falling, multiple impairments |
+
+- **Recognising gait abnormalities** helps identify **impairments** (pain, weakness, spasticity, sensory loss) and select **treatment** (strengthening, orthoses such as an **ankle–foot orthosis (AFO)** for foot drop, walking aids, balance training) – always **report** new or worsening gait changes.
+
+## 3. Walking aids – choosing, measuring and fitting
+- **Purposes of walking aids** – **improve balance and stability** (widen the base of support), **reduce weight-bearing** on an injured or painful leg (**off-loading**), **relieve pain**, **compensate for weakness**, increase **confidence** and **independence**, and **reduce falls**.
+- **Weight-bearing status (prescribed by the doctor/physiotherapist)**:
+  - **Non-weight-bearing (NWB)** – no weight at all on the affected leg (foot does not touch the ground).
+  - **Toe-touch/touch-down weight-bearing (TTWB/TDWB)** – the toes may touch the ground for balance but bear almost no weight.
+  - **Partial weight-bearing (PWB)** – a specified amount (e.g. **25–50 % of body weight** or a set number of kg – practised on **bathroom scales**).
+  - **Weight-bearing as tolerated (WBAT)** – as much as comfortable.
+  - **Full weight-bearing (FWB)**.
+- **Types of walking aids (from most to least support)**:
+
+| Aid | Support/stability | Typical users |
+|---|---|---|
+| **Parallel bars** | Maximum – used in the gym for early standing and walking training | Early rehabilitation (stroke, amputees, after surgery) |
+| **Walking frame (walker) – standard (pick-up/Zimmer frame)** | High stability; patient lifts the frame forward with each step; can bear weight through arms | Older adults, after hip/knee surgery, NWB/PWB patients with poor balance |
+| **Wheeled walker (two-wheeled or front-wheeled)** | Pushed forward without lifting – smoother gait, less energy, but less stable than a standard frame | Patients who cannot lift a frame; Parkinson's disease (sometimes) |
+| **Rollator (four-wheeled walker with brakes and seat)** | Good for endurance and community walking; requires **good hand function** to use brakes; less stable for heavy weight-bearing | Community ambulation, COPD (seat for rests) |
+| **Axillary crutches** | Allow NWB or PWB; require **good balance, upper body strength and coordination** | Younger patients with leg injuries (fractures, ligament injuries) |
+| **Elbow (forearm/Lofstrand) crutches** | Allow NWB/PWB; easier for stairs; long-term use | Long-term users (e.g. polio, paraplegia with orthoses), active patients |
+| **Quadripod (quad) cane / tripod** | Four (or three) legs – more stable than a single cane; must be used with all legs flat on the ground | Stroke (hemiplegia), patients needing more stability than a stick |
+| **Walking stick (cane)** | Least support; improves balance and reduces load on the opposite leg slightly (about **10–20 %**) | Mild balance problems, mild pain (e.g. knee or hip arthritis) |
+
+- **Checking walking aids before use** – **rubber ferrules (tips)** intact (not worn smooth), **height adjustment pins/clips** secure, no cracks or loose parts, handgrips firm, **brakes** working (rollators), **wheels** turning freely.
+- **Measuring and fitting**:
+  - **General rule for handgrip height (walking sticks, walkers, crutch handgrips)** – with the patient **standing upright** in their usual **footwear**, arms relaxed by the sides, the handgrip should be at the level of the **wrist crease** (or the **greater trochanter**), so that when holding the grip the **elbow is flexed about 15–30°**.
+  - **Walking stick (cane)**:
+    - Measure from the **wrist crease** to the floor (about 15 cm lateral to the foot).
+    - Held in the hand **opposite to the affected (painful or weak) leg** – this widens the base of support and reduces load on the affected hip (mimics normal reciprocal arm swing).
+  - **Walker (walking frame)**:
+    - Stand inside the frame; handgrips at **wrist crease** height; elbows flexed about **15–30°**; the patient should stand **upright** within the frame (not stooped or too far behind it).
+  - **Axillary crutches**:
+    - **Length** – with the patient standing, crutch tips placed about **5 cm (2 in) in front of** and **15 cm (6 in) to the side of** the foot; the top of the crutch (axillary pad) should be **about 5 cm (2–3 finger-widths) below the axilla (armpit)**. (In lying – measure from the anterior axillary fold to a point about 15–20 cm lateral to the heel; a rough estimate is the patient's height minus about 40 cm.)
+    - **Handgrip** – at **wrist crease** level so that the elbow is flexed about **15–30°**.
+    - **Teach**: **weight is taken through the hands**, **not the armpits** – pressure on the axilla can damage the **radial nerve** and axillary vessels ("**crutch palsy**"); squeeze the crutch tops against the **side of the chest** for stability.
+  - **Elbow (forearm) crutches**:
+    - **Handgrip** at **wrist crease** height (elbow flexed 15–30°).
+    - **Forearm cuff** – about **2.5–4 cm (1–1.5 in) below the olecranon (elbow)**, so it does not restrict elbow movement.
+- **Teaching use** – demonstrate first; ensure safe environment; use a **gait belt**; stand on the **affected/weaker side** slightly behind the patient; practise **sit-to-stand** with the aid (**push up from the chair arms, not by pulling on the walker** – frames can tip); practise **turning** (small steps, turn towards the stronger side where possible); teach **safety** at home (remove rugs, good lighting, non-slip footwear).
+
+## 4. Gait patterns with walking aids
+- **Walking frame (walker) gait (for NWB/PWB/FWB)**:
+  1. **Move the frame forward** about one step length (all four legs down firmly).
+  2. **Step forward with the affected leg** (into the frame – not beyond the front bar), bearing only the permitted weight (taking weight through the arms).
+  3. **Step forward with the unaffected leg** – to (or just past) the affected leg.
+  4. Repeat. ("**Frame – bad leg – good leg**".)
+  - For **NWB** – move the frame, then **hop** forward on the good leg while keeping the affected leg off the ground, taking weight through the arms.
+- **Crutch gait patterns**:
+
+| Gait pattern | Sequence | Use |
+|---|---|---|
+| **Three-point gait** (NWB or PWB) | **Both crutches and the affected leg** move forward together (affected leg NWB or PWB), then the **unaffected leg** steps through or to the crutches | One leg injured – fractures, ankle/knee injuries |
+| **Two-point gait** | **One crutch and the opposite leg** move forward together, then the other crutch and other leg (like normal reciprocal walking) | Patients who can bear some weight on both legs but need support for balance; faster |
+| **Four-point gait** | **Right crutch → left leg → left crutch → right leg** (one point at a time) | Very slow but **most stable** – patients with weakness or poor coordination in both legs |
+| **Swing-to gait** | Both crutches forward, then **both legs swing to** the level of the crutches | Bilateral leg paralysis (e.g. paraplegia with orthoses) |
+| **Swing-through gait** | Both crutches forward, then **both legs swing through** beyond the crutches | Faster; requires good upper body strength and balance (paraplegia with orthoses) |
+
+- **Walking stick gait** – the stick is held in the hand **opposite** the affected leg; **stick and affected leg move forward together**, then the unaffected leg steps through ("**stick – bad leg – good leg**" or stick and bad leg together, then good leg).
+- **Quadripod cane (e.g. hemiplegia)** – held on the **unaffected side**; sequence: **cane → affected leg → unaffected leg**.
+- **Progression** – from parallel bars → frame → crutches/quad cane → stick → independent, as balance and strength improve and weight-bearing restrictions allow.
+
+## 5. Stair climbing
+- **Golden rule** – "**Up with the good, down with the bad**" (the **unaffected ("good") leg leads going up**; the **affected ("bad") leg leads going down**, together with the aid).
+  - Going **up**, the strong leg lifts the body; going **down**, the strong leg lowers the body under control (eccentric).
+- **Stairs with crutches (no rail)**:
+  - **Going up**: (1) stand close to the bottom step; (2) take weight through the crutches and **step up with the unaffected leg**; (3) bring the **affected leg and both crutches** up to the same step.
+  - **Going down**: (1) stand near the edge of the step; (2) place **both crutches and the affected leg** down onto the lower step; (3) step down with the **unaffected leg**.
+- **Stairs with a rail and one crutch/stick** (safer):
+  - Hold the **rail with one hand** and **both crutches (or the stick)** in the other hand (the second crutch held horizontally in the same hand, or carried by a helper).
+  - **Up**: good leg → bad leg and crutch. **Down**: crutch and bad leg → good leg.
+- **Helper position** – **behind** (slightly to the affected side) the patient going **up**; **in front of** (one step below, slightly to the affected side) the patient going **down** – using a gait belt.
+- **Safety** – practise first on a **training staircase** or single step in the gym; ensure lighting, non-slip surfaces and no obstacles; **one step at a time**; rest when needed; do not rush. **Walking frames should not be used on stairs**.
+
+## 6. Wheelchair propulsion and transfers
+- **Wheelchair parts** – **frame**, **seat and backrest**, **armrests** (fixed or removable), **footrests/footplates** (swing-away or removable), **large rear wheels** with **hand rims** (push rims), **small front castors**, **brakes**, **push handles**, **anti-tip bars**, **cushion** (pressure-relieving).
+- **Types** – **self-propelling** (large rear wheels with push rims), **attendant-propelled (transit)** (small wheels), **lightweight active user** chairs, **tilt-in-space** and **reclining** chairs (postural support), **powered (electric)** wheelchairs.
+- **Measuring a wheelchair (basic principles)**:
+  - **Seat width** – hip width (widest point) **plus about 5 cm** (2 in) – about 2.5 cm each side.
+  - **Seat depth** – from the back of the buttocks to the back of the knee (popliteal fossa) **minus about 5 cm** (2–3 finger-widths) – so the seat edge does not press behind the knee.
+  - **Seat height/footrest height** – footplate at least about **5 cm above the floor**; thighs supported evenly on the seat with feet flat on the footplates (knees and hips about 90°).
+  - **Backrest height** – depends on trunk control (e.g. just below the shoulder blades for active users; higher for poor trunk control).
+  - **Armrest height** – elbow height (with arms by the side) plus about 2.5 cm.
+  - A **pressure-relieving cushion** is essential for patients who sit for long periods or have poor sensation (e.g. spinal cord injury).
+- **Pressure relief** – patients who sit in wheelchairs for long periods must **relieve pressure regularly** (e.g. every **15–30 minutes** – **push-up lifts**, leaning forward or side to side for about 1–2 minutes, as advised) to prevent **pressure injuries** over the **ischial tuberosities** and **sacrum**.
+- **Wheelchair propulsion (self-propelling)**:
+  - Sit upright, well back in the seat.
+  - Grip the **push rims** at the top/back (about the 10–11 o'clock position), push forward in a **long, smooth stroke**, release and let the hands return along a **low semicircular path** (efficient, reduces shoulder strain).
+  - **Turning** – push one wheel forward while holding or pulling back the other.
+  - **Hemiplegic propulsion** – using the **unaffected arm and leg** (lowered seat height so the foot reaches the floor; the foot steers and pulls).
+  - **Ramps** – **up**: lean forward, short strong pushes; **down**: lean back slightly, control the speed by letting the rims slide through the hands (gloves); steep ramps are descended **backwards** by an attendant.
+  - **Kerbs (attendant)** – **up**: tip the chair back on its rear wheels (using the tipping lever), place the castors on the kerb, then push the rear wheels up; **down**: go **backwards** down the kerb, lowering the rear wheels then the castors.
+- **Transfers** – moving a patient from one surface to another (bed ↔ wheelchair, wheelchair ↔ toilet, chair, car).
+  - **Principles of safe transfers**:
+    - **Assess** the patient (weight-bearing ability, strength, balance, cognition, cooperation) and follow the **care plan**; use **equipment** when needed (**sliding/transfer boards**, **turning discs**, **standing aids**, **hoists**) – **never lift a patient manually** beyond safe limits (follow **manual handling policies**).
+    - **Explain** the procedure and encourage the patient to help.
+    - **Prepare the environment** – clear space, **bed at the correct height** (level with or slightly above the wheelchair seat), **brakes ON** on the bed and wheelchair, **footplates swung away or removed**, armrest removed on the transfer side (for sliding transfers), non-slip footwear.
+    - **Position the wheelchair** at about **30–45°** to the bed, on the patient's **stronger side** (patients usually transfer **towards their stronger side**).
+    - **Good body mechanics** for the helper – wide base of support, bend knees and hips (not the back), keep the patient close, avoid twisting, use a **gait belt**.
+    - **Clear commands** – "**Ready, steady, stand**".
+  - **Stand-pivot transfer** (for patients who can bear weight on at least one leg):
+    1. Patient sits at the edge of the bed, feet flat on the floor, **slightly apart**, stronger foot slightly back.
+    2. Patient leans forward ("**nose over toes**") and **pushes up** from the bed with the hands.
+    3. Patient stands, **pivots** (turns) on the stronger leg towards the wheelchair, reaches back for the far armrest.
+    4. Patient lowers slowly into the chair (bending forward slightly), with the helper guarding.
+  - **Sliding board transfer** (for patients who cannot stand but have good sitting balance and arm strength – e.g. paraplegia):
+    1. Remove the armrest on the transfer side; place the **sliding board** under the thigh/buttock bridging the two surfaces.
+    2. Patient **slides** across the board in small movements (lifting and shifting using the arms – "**head–hips relationship**": move the head in the opposite direction to the hips).
+    3. Remove the board once seated.
+  - **Hoist (mechanical lift) transfer** – for patients who cannot bear weight or assist; needs **two trained staff**, correct **sling** type and size, checked equipment, and the hoist's safe working load.
+  - **Car transfers** – seat pushed back and reclined, patient sits first then swings legs in.
+- **Wheelchair safety** – **brakes on** when stationary and during transfers; **footplates up** before standing; check **tyres, brakes and cushion** regularly; **anti-tip bars**; seat belts where needed; avoid leaning too far forward or sideways; never tip a chair without training.
+
+## Summary
+- Normal gait is a cycle from initial contact to the next contact of the same foot, with stance (about 60 %) and swing (about 40 %) phases, about 20 % double support, eight sub-phases (initial contact, loading response, mid-stance, terminal stance, pre-swing, initial swing, mid-swing, terminal swing), key muscle actions and parameters such as step length (~70 cm), stride length (~1.4 m), cadence (100–120 steps/min) and speed (1.2–1.4 m/s; below 0.8 m/s suggests frailty).
+- Gait abnormalities include antalgic (pain), Trendelenburg (weak gluteus medius), hemiplegic circumduction (stroke), Parkinsonian (shuffling, festination, freezing), ataxic (wide-based, unsteady), sensory ataxic (stamping), high-stepping (foot drop), scissor (adductor spasticity), waddling (bilateral hip weakness), short-leg, vaulting, gluteus maximus, quadriceps-avoidance and cautious gaits.
+- Walking aids (parallel bars, frames, wheeled walkers, rollators, axillary and elbow crutches, quad canes, sticks) improve stability, off-load legs and increase independence according to weight-bearing status; aids are checked and fitted with handgrips at wrist-crease height (elbow 15–30° flexed), axillary pads about 5 cm below the axilla with tips 5 cm forward and 15 cm lateral, forearm cuffs 2.5–4 cm below the elbow, and sticks held opposite the affected leg.
+- Gait patterns include frame–bad leg–good leg (hop for NWB), three-point, two-point, four-point, swing-to and swing-through crutch gaits, stick with the affected leg, and quad cane–affected leg–unaffected leg, progressing as recovery allows.
+- On stairs, the good leg leads up and the bad leg (with the aid) leads down, using a rail when available, with the helper behind going up and in front going down; frames are not used on stairs.
+- Wheelchairs are measured for seat width, depth, height, backrest and armrests, with pressure-relieving cushions and regular pressure relief; propulsion uses long smooth strokes, with techniques for turning, ramps, kerbs and hemiplegic use; safe transfers (stand-pivot, sliding board, hoist) need assessment, equipment, brakes on, footplates away, chair at 30–45° on the stronger side, good body mechanics and clear commands.
+
+## Check your understanding
+1. Define the gait cycle and give the percentages of stance, swing and double support.
+2. Name the eight sub-phases of gait.
+3. What is the role of gluteus medius and tibialis anterior in gait?
+4. Distinguish step length and stride length and give normal cadence and walking speed.
+5. Describe antalgic and Trendelenburg gaits and their causes.
+6. Describe the hemiplegic and Parkinsonian gaits.
+7. What causes a high-stepping gait and how can it be helped?
+8. List the levels of weight-bearing status.
+9. List walking aids from most to least supportive.
+10. How do you measure axillary crutches?
+11. Why must patients not lean on the axillary pads of crutches?
+12. In which hand is a walking stick held and why?
+13. Describe the walker gait sequence and the three-point crutch gait.
+14. Explain "up with the good, down with the bad" with crutches.
+15. How do you measure seat width and depth of a wheelchair?
+16. Describe a stand-pivot transfer from bed to wheelchair.
+
+## Answers
+1. The sequence from initial contact of one foot to the next initial contact of the same foot; stance about 60 %, swing about 40 %, double support about 20 %.
+2. Initial contact, loading response, mid-stance, terminal stance, pre-swing, initial swing, mid-swing and terminal swing.
+3. Gluteus medius stabilises the pelvis in single-limb stance; tibialis anterior controls foot lowering after heel strike and lifts the foot to clear the ground in swing.
+4. Step length is from heel contact of one foot to heel contact of the other (about 70 cm); stride length is from heel contact to the next contact of the same foot (about 1.4 m); cadence is about 100–120 steps per minute and speed about 1.2–1.4 m/s.
+5. Antalgic – shortened stance on the painful leg, caused by pain from arthritis or injury; Trendelenburg – opposite pelvis drops (or the trunk leans over the stance leg) due to weak hip abductors, e.g. superior gluteal nerve injury or hip dysplasia.
+6. Hemiplegic – flexed arm and stiff extended leg with plantarflexed foot swung outwards in circumduction; Parkinsonian – stooped, shuffling small steps, reduced arm swing, start hesitation, freezing, festination and en bloc turning.
+7. Weak ankle dorsiflexors (foot drop) from common peroneal nerve palsy, L5 radiculopathy or neuropathy; helped by an ankle–foot orthosis and strengthening.
+8. Non-weight-bearing, toe-touch/touch-down, partial, weight-bearing as tolerated and full weight-bearing.
+9. Parallel bars, standard walking frame, wheeled walker, rollator, axillary crutches, elbow crutches, quad cane, walking stick (rollators and crutches vary in support depending on use).
+10. With the patient standing, tips about 5 cm in front of and 15 cm to the side of the foot, axillary pad about 5 cm (2–3 finger-widths) below the armpit and handgrip at wrist-crease level with elbows flexed 15–30°.
+11. Pressure on the axilla can damage the radial nerve and axillary vessels (crutch palsy); weight should be taken through the hands.
+12. In the hand opposite the affected leg, to widen the base of support, reduce load on the affected side and mimic reciprocal arm swing.
+13. Walker – move the frame forward, step with the affected leg, then the unaffected leg; three-point – both crutches and the affected leg forward together, then the unaffected leg.
+14. Going up, the unaffected leg steps up first, followed by the affected leg and crutches; going down, the crutches and affected leg go down first, followed by the unaffected leg.
+15. Seat width – hip width plus about 5 cm; seat depth – back of buttocks to back of knee minus about 5 cm.
+16. Brakes on, footplates away, chair at 30–45° on the stronger side; the patient sits at the bed edge with feet flat, leans forward, pushes up with the hands, stands, pivots on the stronger leg, reaches for the far armrest and lowers slowly with the helper guarding using a gait belt.
+
+=== Unit 5 – Safety in Exercise: Study Notes
+## What you will learn in this unit
+- Indications and contraindications for exercise
+- Monitoring vital signs and exertion – heart rate, blood pressure, SpO₂ and the Borg scale
+- When to stop exercise – warning signs
+- Falls prevention in the exercise setting and at home
+- Infection control in the gym
+- Documentation of exercise sessions
+
+> Why this matters to you: exercise is powerful medicine, but like any medicine it has risks if given to the wrong person, at the wrong dose, or without monitoring. Knowing when not to exercise, how to monitor, and when to stop keeps patients safe and builds their confidence.
+
+## 1. Indications and contraindications
+- **Indications for exercise therapy** – almost everyone benefits from appropriate exercise: musculoskeletal conditions (fractures, sprains, arthritis, back pain, post-surgery), neurological conditions (stroke, spinal cord injury, Parkinson's, MS, cerebral palsy), cardiopulmonary conditions (cardiac rehabilitation after MI or heart surgery, COPD), metabolic conditions (diabetes, obesity), older adults (frailty, falls prevention, osteoporosis), cancer survivors, pregnancy and post-partum (with guidance), mental health (depression, anxiety), and prevention of complications in bed-bound and ICU patients.
+- **WHO physical activity guidelines (2020)** – adults should do at least **150–300 minutes of moderate-intensity** or **75–150 minutes of vigorous-intensity** aerobic activity per week, plus **muscle-strengthening activities on 2 or more days** a week; older adults should also do **multicomponent activity emphasising balance and strength on 3 or more days** a week; people with chronic conditions and disabilities should follow these guidelines **as able**; "**some physical activity is better than none**".
+- **Pre-exercise screening** – the physiotherapist assesses the patient before prescribing exercise: medical history, diagnosis, **surgical precautions** (e.g. **hip precautions** after posterior-approach hip replacement – avoid hip flexion beyond 90°, adduction past the midline and internal rotation, for the period advised by the surgeon), medications (beta-blockers lower heart rate response; insulin and sulphonylureas – hypoglycaemia risk; anticoagulants – bleeding and bruising), cardiovascular risk, vital signs, pain, cognition, fall risk. Tools such as the **PAR-Q+** (Physical Activity Readiness Questionnaire) are used for general populations.
+- **Absolute contraindications (do not exercise – refer to doctor)** – examples:
+  - **Unstable angina** or chest pain at rest, **recent myocardial infarction** (unless in a supervised cardiac rehabilitation protocol), **uncontrolled arrhythmias**, **acute heart failure (decompensated)**, **severe symptomatic aortic stenosis**, **acute myocarditis or pericarditis**, **acute pulmonary embolism or untreated DVT** (exercise of the affected limb), **suspected or known dissecting aneurysm**.
+  - **Acute systemic illness or fever** (e.g. temperature **above about 38 °C**).
+  - **Uncontrolled hypertension** – resting **systolic BP > 200 mmHg** or **diastolic > 110 mmHg** (common clinical thresholds – follow local protocol).
+  - **Uncontrolled diabetes** – e.g. blood glucose **very high with ketones**, or **hypoglycaemia** (blood glucose **< 70 mg/dL (3.9 mmol/L)** – treat first, then reassess).
+  - **Unstable fractures**, **acute joint inflammation** (for exercise of that joint), **acute soft tissue injury** in the first hours (follow protocol – e.g. **PEACE & LOVE** principles).
+  - **Severe resting breathlessness** or **SpO₂ below the patient's target** at rest without oxygen.
+- **Relative contraindications/precautions (proceed with caution, modified exercise, after discussion)** – controlled hypertension, stable heart disease, **resting tachycardia (e.g. > 100–120 bpm)** or **bradycardia**, **anaemia**, **electrolyte abnormalities**, **osteoporosis** (avoid heavy spinal flexion and high-impact loading), **pregnancy** (follow obstetric advice), **recent surgery** (protocols), **severe arthritis**, **cognitive impairment**, **peripheral neuropathy** (foot care, balance), **retinopathy** (avoid heavy straining), **hernia**, **low platelet count** (avoid high-impact and resistance if very low), **lymphoedema** (compression), **cancer with bone metastases** (avoid loading affected bones).
+
+## 2. Monitoring vital signs and exertion
+- **Why monitor?** – to ensure the patient's response is **safe and appropriate**, detect **warning signs**, guide **intensity** and **progression**, and build the patient's **self-monitoring** skills.
+- **Before, during and after exercise** – check **heart rate (pulse)**, **blood pressure**, **respiratory rate**, **SpO₂** (in respiratory and cardiac patients), **blood glucose** (diabetics on insulin or sulphonylureas – before exercise; carry fast-acting glucose), **pain level**, **perceived exertion**, **colour, sweating and general appearance**.
+- **Normal resting adult values (approximate)** – **heart rate 60–100 bpm**; **BP** below about **120/80 mmHg** (optimal); **respiratory rate 12–20/min**; **SpO₂ 95–100 %** on room air (lower targets e.g. **88–92 %** for some COPD patients as prescribed); **temperature 36.5–37.5 °C**.
+- **Normal responses to aerobic exercise** – **heart rate rises** in proportion to intensity; **systolic BP rises** (about **8–12 mmHg per MET** – gradual increase); **diastolic BP stays the same or falls slightly**; **respiratory rate rises**; **SpO₂ stays stable** in healthy people. After exercise, values return towards baseline within a few minutes (**recovery**).
+- **Abnormal responses** – **fall in systolic BP** with increasing exercise (**drop > 10 mmHg** below baseline – may indicate **cardiac dysfunction**), **excessive BP rise** (e.g. **systolic > 250 mmHg or diastolic > 115 mmHg** – stop exercise), **heart rate failing to rise** or **irregular pulse**, **disproportionate breathlessness**, **SpO₂ falling** (e.g. **below 88 %** or a **drop of 4 % or more** from baseline – or below the patient's prescribed target).
+- **Estimating exercise intensity by heart rate**:
+  - **Age-predicted maximum heart rate (HRmax)** ≈ **220 − age** (or the more accurate **208 − 0.7 × age**).
+  - **Moderate intensity** ≈ **64–76 % of HRmax**; **vigorous** ≈ **77–95 %** (ACSM).
+  - **Heart rate reserve (Karvonen) method** – target HR = **[(HRmax − resting HR) × intensity %] + resting HR**.
+    - Example: age 60, resting HR 70 → HRmax ≈ 160; HRR = 90; at **50–60 %** intensity → target = (90 × 0.5) + 70 = **115** to (90 × 0.6) + 70 = **124 bpm**.
+  - **Caution** – **beta-blockers** blunt the heart rate response – use **perceived exertion** instead; atrial fibrillation makes HR unreliable.
+- **Rating of perceived exertion (RPE) – the Borg scales**:
+  - **Borg RPE scale (6–20)** – developed by **Gunnar Borg**; **6 = no exertion at all**, **7 = extremely light**, **9 = very light**, **11 = light**, **13 = somewhat hard**, **15 = hard (heavy)**, **17 = very hard**, **19 = extremely hard**, **20 = maximal exertion**. The scale roughly correlates with heart rate (**RPE × 10 ≈ HR** in healthy young adults).
+    - **Moderate intensity** for most rehabilitation ≈ **RPE 12–14** ("**somewhat hard**").
+  - **Borg CR10 scale (0–10)** – **category-ratio scale** – used for **breathlessness (dyspnoea)** and exertion: **0 = nothing at all**, **0.5 = very, very slight**, **1 = very slight**, **2 = slight**, **3 = moderate**, **4 = somewhat severe**, **5 = severe**, **7 = very severe**, **10 = maximal**. In pulmonary rehabilitation, patients commonly exercise at a **breathlessness level of about 3–4 (moderate to somewhat severe)**.
+  - **Teaching RPE** – explain the scale, ask the patient to rate **how hard the exercise feels overall** (breathing, muscle fatigue, effort), record ratings during sessions.
+- **Talk test** – during **moderate** exercise, a person can **talk but not sing**; during **vigorous** exercise, they **cannot say more than a few words** without pausing for breath – a simple way to judge intensity.
+- **Pain monitoring** – use a **0–10 pain scale**; some discomfort during rehabilitation may be acceptable (e.g. up to an agreed level that settles within a set time after exercise – a "**pain-monitoring model**" used in tendon and joint rehabilitation), but **sharp, increasing or new pain** is a reason to stop and report.
+
+## 3. When to stop exercise – warning signs
+- **Stop exercise immediately and seek help (report to the physiotherapist/nurse/doctor) if the patient has**:
+  - **Chest pain**, pressure or tightness (possible angina or MI).
+  - **Severe or unusual breathlessness**, wheeze, or **inability to speak**.
+  - **Dizziness**, light-headedness, **fainting** or near-fainting, **confusion**.
+  - **Pallor, cyanosis, cold clammy skin**, excessive sweating.
+  - **Palpitations** or a **new irregular pulse**, or very fast/slow heart rate.
+  - **Fall in systolic BP > 10 mmHg** with increasing workload, or **excessive rise** (systolic **> 250** / diastolic **> 115 mmHg**).
+  - **SpO₂ falling** below the prescribed target (e.g. **< 88 %**).
+  - **Nausea or vomiting**.
+  - **Severe fatigue** or the patient asks to stop.
+  - **Sharp or increasing pain**, new **joint swelling**, or **muscle cramps** that do not settle.
+  - **Signs of hypoglycaemia** – shakiness, sweating, hunger, confusion, palpitations (check glucose; give **15–20 g fast-acting carbohydrate** if low and recheck after 15 minutes).
+  - **Calf pain, swelling, redness** (possible **DVT**) or sudden breathlessness and chest pain (possible **pulmonary embolism**) – urgent medical review.
+  - **Neurological signs** – sudden weakness, slurred speech, facial droop (possible **stroke** – call for emergency help using **FAST**).
+  - **Equipment failure** or unsafe environment.
+- **Immediate actions** – stop the exercise, **help the patient sit or lie down** safely (lie flat with legs raised if faint, unless breathless – then sit upright), **check vital signs**, **call for help**, give prescribed treatments (e.g. **GTN** for known angina if prescribed, **inhaler** for wheeze, glucose for hypoglycaemia), start **BLS** if the patient becomes unresponsive and not breathing normally (**call the emergency team**, start CPR, use **AED**), **document** and report.
+- **Emergency preparedness in the gym** – **emergency call system**, **AED** and **resuscitation equipment** nearby and checked, **oxygen**, **glucose**, **first aid kit**, staff trained in **BLS**, emergency plan known to all.
+
+## 4. Falls prevention
+- **Falls** – a leading cause of **injury, loss of independence and death** in older adults; WHO estimates about **684,000 fall deaths** worldwide each year; about **one in three people aged over 65** falls each year. In hospitals and rehabilitation settings, falls are among the commonest **patient safety incidents**.
+- **Risk factors**:
+  - **Intrinsic** – **older age**, **previous falls**, **muscle weakness** (especially legs), **balance and gait problems**, **poor vision**, **cognitive impairment/delirium**, **dizziness and postural (orthostatic) hypotension**, **urinary urgency and incontinence**, **foot problems**, **chronic diseases** (stroke, Parkinson's, arthritis, diabetes), **fear of falling**, **polypharmacy** (especially **sedatives, antidepressants, antipsychotics, antihypertensives, diuretics**).
+  - **Extrinsic (environmental)** – **wet or slippery floors**, **loose rugs and clutter**, **poor lighting**, **unsuitable footwear**, **inappropriate or poorly maintained walking aids**, **beds at the wrong height**, lack of **grab rails**, **stairs without rails**, unfamiliar environments.
+- **Falls risk assessment** – using tools such as the **Morse Fall Scale** (hospital), **STRATIFY**, the **TUG test**, **Berg Balance Scale**, **30-second chair stand test**, and the **CDC STEADI** algorithm (Stopping Elderly Accidents, Deaths and Injuries); the **World Falls Guidelines (2022)** recommend opportunistic case-finding and **multifactorial assessment** for those at high risk.
+- **Falls prevention in the exercise setting**:
+  - **Supervision** appropriate to the patient's risk; **gait belt** for unsteady patients; stand on the **weaker side**, slightly behind.
+  - **Clear, dry, well-lit** floors; equipment stored safely; **non-slip mats**.
+  - **Appropriate footwear** – well-fitting, **non-slip soles**, closed heel (no loose slippers).
+  - **Check walking aids** (ferrules, height) and **wheelchair brakes**.
+  - **Check for postural hypotension** (measure BP lying/sitting and after standing – a fall of **≥ 20 mmHg systolic or ≥ 10 mmHg diastolic** within 3 minutes of standing is significant) – stand up **slowly**, sit on the bed edge first, ankle pumps before standing.
+  - **Exercise progression** – start within the patient's ability, progress carefully, ensure **rest breaks**.
+  - **Call bells** within reach; never leave unsteady patients unattended in standing.
+- **Falls prevention at home (patient education)** – **strength and balance exercise** programmes (e.g. **Otago**, Tai Chi), **home hazard modification** (remove rugs and clutter, **grab rails** in the bathroom and toilet, **night lights**, raised toilet seats, non-slip bathmats, handrails on stairs), **medication review**, **vision check**, **footwear and foot care**, **vitamin D** (where deficient – medical advice), **personal alarm** for those living alone, **how to get up from the floor** (backward chaining technique) and what to do after a fall.
+- **After a fall in the gym/ward** – **do not rush to lift** the patient; check for **injury** (head injury, hip pain, inability to move a limb – suspect **fracture**), **vital signs**, **consciousness**; call for help; use **appropriate lifting equipment** (e.g. hoist or inflatable lifting cushion) if the patient cannot get up independently; **report** the incident and review the **falls risk plan**.
+
+## 5. Infection control in the gym
+- **Why** – physiotherapy gyms and rehabilitation areas are **shared spaces** where many patients (some with infections or open wounds, some immunocompromised) touch the **same equipment** – mats, plinths, parallel bars, weights, bands, exercise bikes, walking aids.
+- **Standard precautions**:
+  - **Hand hygiene** – staff before and after each patient contact (**WHO five moments**), using **alcohol-based hand rub** or soap and water; encourage **patients to clean their hands** before and after using equipment.
+  - **Cleaning equipment between patients** – **wipe down plinths, mats, bars, handles, weights, bikes and other high-touch surfaces** with an approved **detergent/disinfectant** (e.g. **70 % alcohol wipes** for small items, or hospital-approved disinfectant) after each use, following the product's **contact time**.
+  - **Plinth covers/paper rolls** or **clean linen** changed between patients; pillows with **wipeable covers**.
+  - **Single-patient use** for some items – e.g. **resistance bands** (or cleaned according to policy), **incentive spirometers**, **mouthpieces**, **foam blocks** that cannot be cleaned.
+  - **PPE** – gloves and aprons when contact with **blood, body fluids, wounds or non-intact skin** is expected; masks for respiratory infections; **contact precautions** (gloves and gowns) for patients with **MRSA or other MDROs** – such patients may be **treated at the bedside** or **last in the gym session**, with **dedicated equipment**, followed by thorough cleaning.
+  - **Respiratory hygiene** – patients with coughs wear **masks**; ensure **ventilation**.
+  - **Wounds and dressings** – cover open wounds; check dressings before exercise.
+  - **Spills** – blood or body fluid spills managed with a **spill kit** per hospital policy.
+  - **Hydrotherapy pools** – strict **water quality** monitoring (chlorine, pH), **showering before use**, exclusion of patients with incontinence or open wounds (unless covered as per policy), infection control protocols.
+  - **Laundry** – towels used once and sent to laundry.
+  - **Staff health** – vaccination (influenza, hepatitis B), not working when infectious, covering cuts.
+  - **Biomedical waste** – disposed per **BMW Rules 2016** (yellow, red, white, blue categories).
+- **Cleaning schedule** – daily cleaning of floors and surfaces, weekly deep cleaning of equipment, with **signed logs**; regular **audits**.
+
+## 6. Documentation
+- **Why document?** – a **legal record** of care, **communication** with the team, **monitoring progress**, **continuity** (others can continue the programme), **quality audit**, insurance and medico-legal purposes. "**If it is not written, it was not done.**"
+- **What to document in an exercise session**:
+  - **Date, time** and **duration** of the session; **location** (ward, gym, home).
+  - **Patient identification** (two identifiers).
+  - **Pre-exercise status** – vital signs, pain score, how the patient feels, any changes since the last session (falls, new symptoms, medication changes).
+  - **Exercises performed** – type, **starting position**, **repetitions and sets**, **resistance** (weight in kg, band colour), **range**, **distance walked**, **walking aid** used, **level of assistance** (independent, supervision, minimal/moderate/maximal assistance), **weight-bearing status** maintained.
+  - **Patient response** – vital signs during and after, **RPE/Borg breathlessness**, **SpO₂**, pain, fatigue, any **adverse events** (and actions taken).
+  - **Progress** towards goals (e.g. "walked 20 m with frame and supervision – previous session 10 m").
+  - **Education** given (e.g. home exercise programme, use of walking aid, falls prevention) and the patient's understanding.
+  - **Plan** for the next session; **issues reported** to the physiotherapist.
+  - **Signature, name and designation** of the person who supervised the session.
+- **SOAP format** (commonly used by physiotherapists):
+  - **S – Subjective** – what the patient reports ("Knee less painful today, pain 3/10; slept well").
+  - **O – Objective** – measurable findings (ROM, MMT grades, vital signs, distance walked, exercises done, assistance level).
+  - **A – Assessment** – interpretation/progress (completed by the qualified physiotherapist; the assistant reports observations).
+  - **P – Plan** – next steps (progress exercises, review aid, discharge planning).
+- **Principles** – **accurate, objective, legible, timely** (immediately after the session), **chronological**, using **approved abbreviations**; errors corrected with a single line, initials and date (paper) or amendments (electronic); **confidentiality** of records; **incident reports** for falls or adverse events in addition to clinical notes.
+- **Home exercise programmes (HEP)** – written and illustrated instructions (pictures or videos), number of repetitions and sets, frequency, precautions, **when to stop and whom to contact** – given in the patient's **language**, with **teach-back** to confirm understanding; a copy filed in the record.
+
+## Summary
+- Exercise is indicated for most musculoskeletal, neurological, cardiopulmonary, metabolic, older adult, cancer, pregnancy and mental health conditions, with WHO 2020 guidelines (150–300 minutes moderate activity, strength 2+ days, balance for older adults 3+ days); pre-exercise screening covers history, surgical precautions, medicines, risk and vital signs; absolute contraindications include unstable cardiac conditions, acute illness or fever, uncontrolled hypertension (>200/110) or diabetes, hypoglycaemia, unstable fractures and acute inflammation, with many relative precautions.
+- Monitoring before, during and after exercise covers HR, BP, RR, SpO₂, glucose, pain and RPE; normal responses include rising HR and systolic BP with stable diastolic BP; intensity can be set with HRmax (220 − age), the Karvonen method, the Borg 6–20 scale (12–14 moderate), the CR10 breathlessness scale and the talk test, remembering beta-blockers blunt HR.
+- Exercise stops immediately for chest pain, severe breathlessness, dizziness, pallor, palpitations, BP falling >10 mmHg or exceeding 250/115, SpO₂ below target, nausea, severe fatigue, sharp pain, hypoglycaemia, DVT/PE or stroke signs; staff position the patient, check vitals, call for help, give prescribed treatments, start BLS if needed, document and report, with emergency equipment ready.
+- Falls are common and serious; intrinsic and extrinsic risk factors are assessed with Morse, TUG, Berg and STEADI tools; prevention includes supervision, gait belts, clear floors, footwear, aid checks, postural hypotension checks, careful progression, strength and balance programmes, home modifications, medication review and safe post-fall management.
+- Gym infection control relies on hand hygiene, cleaning equipment between patients with approved disinfectants, clean linen, single-patient items, PPE and contact precautions for MDROs, respiratory hygiene, wound cover, spill management, hydrotherapy water quality, laundry, staff health and BMW segregation with cleaning schedules and audits.
+- Documentation of each session records date, identification, pre-exercise status, exercises with parameters, assistance level, patient response, progress, education, plan and signature, often in SOAP format, following accurate, objective, timely and confidential recording, with written home exercise programmes checked by teach-back.
+
+## Check your understanding
+1. Summarise the WHO 2020 physical activity recommendations for adults and older adults.
+2. What should pre-exercise screening include?
+3. List six absolute contraindications to exercise.
+4. Describe the normal heart rate and blood pressure response to aerobic exercise.
+5. Calculate the target heart rate at 60 % intensity for a 50-year-old with a resting heart rate of 80 using the Karvonen method.
+6. Why is heart rate unreliable in patients on beta-blockers, and what can be used instead?
+7. Describe the Borg RPE (6–20) and CR10 scales and the target ranges for moderate exercise.
+8. What is the talk test?
+9. List ten warning signs for stopping exercise.
+10. What should you do if a patient becomes faint during exercise?
+11. List six intrinsic and six extrinsic falls risk factors.
+12. How do you check for postural hypotension and what result is significant?
+13. What should you do if a patient falls in the gym?
+14. List eight infection control measures in the physiotherapy gym.
+15. What should be documented after an exercise session?
+16. Expand SOAP.
+
+## Answers
+1. Adults – 150–300 minutes of moderate or 75–150 minutes of vigorous aerobic activity weekly plus muscle strengthening on 2 or more days; older adults – also multicomponent activity emphasising balance and strength on 3 or more days.
+2. Medical history and diagnosis, surgical precautions, medications, cardiovascular risk, vital signs, pain, cognition and fall risk (and tools such as PAR-Q+).
+3. Any six: unstable angina, recent MI outside supervised rehabilitation, uncontrolled arrhythmias, decompensated heart failure, severe aortic stenosis, acute myocarditis, acute PE or untreated DVT, fever or acute illness, resting BP above about 200/110, hypoglycaemia or uncontrolled diabetes, unstable fractures, acute joint inflammation.
+4. Heart rate rises with intensity, systolic BP rises gradually, diastolic BP stays the same or falls slightly, and values return towards baseline during recovery.
+5. HRmax = 220 − 50 = 170; HRR = 170 − 80 = 90; target = (90 × 0.6) + 80 = 134 bpm.
+6. Beta-blockers blunt the heart rate response to exercise; use the Borg RPE or the talk test.
+7. RPE 6–20 rates overall exertion from no exertion to maximal, with 12–14 (somewhat hard) for moderate exercise; CR10 rates breathlessness or exertion 0–10, with about 3–4 commonly targeted in pulmonary rehabilitation.
+8. During moderate exercise a person can talk but not sing; during vigorous exercise they can say only a few words without pausing.
+9. Any ten: chest pain, severe breathlessness, dizziness or fainting, confusion, pallor or cyanosis, cold clammy skin, palpitations or irregular pulse, BP drop over 10 mmHg or rise above 250/115, SpO₂ below target, nausea, severe fatigue, sharp or increasing pain, hypoglycaemia signs, DVT or PE signs, stroke signs.
+10. Stop, help the patient lie down with legs raised (or sit if breathless), check vital signs and glucose, call for help, start BLS if unresponsive and not breathing normally, document and report.
+11. Intrinsic – age, previous falls, leg weakness, balance and gait problems, poor vision, cognitive impairment, postural hypotension, incontinence, foot problems, chronic disease, fear of falling, polypharmacy; extrinsic – wet floors, rugs and clutter, poor lighting, poor footwear, faulty walking aids, wrong bed height, no grab rails, stairs without rails.
+12. Measure BP lying or sitting, then within 3 minutes of standing; a fall of 20 mmHg or more systolic or 10 mmHg or more diastolic is significant.
+13. Do not rush to lift; check for injury, consciousness and vital signs; call for help; use lifting equipment if needed; report the incident and review the falls plan.
+14. Any eight: hand hygiene, cleaning equipment between patients, clean plinth covers, single-patient items, PPE, contact precautions and dedicated equipment for MDROs, masks for coughing patients, covered wounds, spill kits, hydrotherapy water monitoring, single-use towels, staff vaccination, BMW segregation, cleaning logs and audits.
+15. Date, time and duration, patient identifiers, pre-exercise status, exercises and parameters, assistance level and aids, patient response and vital signs, adverse events, progress, education, plan and signature.
+16. Subjective, Objective, Assessment, Plan.
+
+=== Practical Guide – Exercise Therapy & Mobility Training
+## About this practical guide
+This guide turns the five units into **skills you can practise** in the skills lab and during supervised placements in physiotherapy departments and wards. Work through each activity with your trainer, always **under the supervision of a qualified physiotherapist** when working with patients. Items marked ★ are **critical** – you must perform them correctly every time.
+
+> Safety first: before any session, check the patient's identity, the prescribed programme and precautions, vital signs and pain; use a gait belt for unsteady patients; know where the emergency bell, AED and first aid kit are.
+
+## Activity 1 – ROM and stretching practice
+- **Aim**: to perform passive, active-assisted and active ROM exercises and safe static stretching.
+- **Steps (on a partner, then patients under supervision)**:
+  1. ★ Explain, obtain consent, position comfortably with dignity, check precautions (e.g. hip precautions, fractures).
+  2. ★ Support the limb **above and below the joint**; stabilise proximally.
+  3. Perform **passive ROM** for the shoulder (flexion, abduction, rotations), elbow, wrist, fingers, hip (flexion, abduction, rotation), knee and ankle – **5–10 repetitions**, slow and smooth, within the pain-free range.
+  4. Progress to **active-assisted** (e.g. pulley for shoulder flexion, sliding board for hip abduction) and **active** exercises.
+  5. Perform **static stretches** – hamstrings (supine straight-leg raise held), calf (standing wall stretch), quadriceps (side lying) – **hold 30 seconds, 2–4 repetitions**, to mild tension, no bouncing.
+  6. Measure **knee flexion** and **shoulder abduction** with a **goniometer** before and after; record.
+- **Check**: smooth technique, correct hand holds, patient comfort, accurate goniometer alignment and recording.
+
+## Activity 2 – Strengthening with weights and bands
+- **Aim**: to teach and supervise progressive resistance exercises safely.
+- **Steps**:
+  1. Test the muscle group with the **MRC scale** (e.g. quadriceps grade 4).
+  2. Select the exercise and starting position – e.g. **seated knee extension with a cuff weight**, **straight-leg raise** in supine, **sit-to-stand**, **bridging**, **elbow flexion with a dumbbell**, **shoulder external rotation with a resistance band**.
+  3. ★ Demonstrate correct technique; check alignment; **exhale during effort**; controlled speed (2 s up, 2–3 s down).
+  4. Determine the load – e.g. a weight the patient can lift **10–12 times** with good form, feeling "somewhat hard" (RPE 13–14).
+  5. Perform **2–3 sets** of 8–12 repetitions with rest between sets.
+  6. ★ Monitor pain, fatigue, vital signs (if indicated); stop if warning signs appear.
+  7. **Progress** – when the patient can do 2 extra repetitions in two sessions, increase load by 5–10 % or use the next band colour.
+  8. Teach a **home programme** with written/pictorial instructions; check by **teach-back**.
+- **Record**: exercise, load (kg/band colour), sets × repetitions, RPE, response.
+
+## Activity 3 – Balance training
+- **Aim**: to assess and train balance safely.
+- **Steps**:
+  1. ★ Prepare a safe area – parallel bars or a stable support, clear floor, gait belt, helper on the weaker side.
+  2. Perform a **Timed Up and Go** test and record the time.
+  3. Progress through exercises: **static standing** (feet apart → together → tandem → single leg), **eyes open → closed**, **firm → foam surface**, **weight shifting** forward/backward and side to side, **reaching**, **step-ups**, **heel and toe raises**, **tandem walking**, **sideways walking**, **turning**, **dual-task walking** (e.g. counting backwards).
+  4. ★ Progress one variable at a time; keep support within reach; observe for fatigue or dizziness.
+  5. Teach a simple home balance programme (e.g. selected Otago exercises) with safety advice (holding a kitchen counter).
+- **Record**: TUG time, exercises, level of support, progress.
+
+## Activity 4 – Breathing exercises and incentive spirometry
+- **Aim**: to teach breathing techniques to a post-operative or COPD patient (simulated).
+- **Steps**:
+  1. Position in **half lying** or **supported sitting**; record RR and SpO₂.
+  2. ★ Teach **diaphragmatic breathing** with hands on chest and abdomen.
+  3. Teach **pursed-lip breathing** (in through the nose for 2, out through pursed lips for 4).
+  4. Teach **thoracic expansion exercises** (3–4 deep breaths with 3-second hold) alternating with breathing control.
+  5. ★ Teach **incentive spirometry** – upright, wound splinted, breathe out, seal lips, slow deep breath, hold 3–5 seconds, 10 times per hour while awake; record the level.
+  6. Teach **huffing** and an **effective supported cough** (pillow over the wound).
+  7. Demonstrate **positions of ease** for breathlessness (forward lean sitting, high side lying, forward lean standing).
+  8. ★ Monitor for dizziness (hyperventilation), SpO₂, fatigue.
+- **Record**: techniques taught, patient's performance, spirometer volume, sputum (if any), SpO₂.
+
+## Activity 5 – Crutch and walker measurement and training
+- **Aim**: to measure, fit and teach the use of a walking frame and axillary crutches.
+- **Steps**:
+  1. ★ Check the aid – ferrules intact, adjustment pins secure, no damage.
+  2. ★ **Walker** – patient standing in usual footwear: handgrips at **wrist crease**; elbows flexed **15–30°**.
+  3. ★ **Axillary crutches** – tips **5 cm forward and 15 cm lateral** to the foot; axillary pads **about 5 cm (2–3 finger-widths) below the armpit**; handgrips at wrist crease (elbow 15–30°).
+  4. Teach **sit-to-stand** (push up from the chair, then hold the aid), and **stand-to-sit** (feel the chair behind the legs, reach back for the armrests).
+  5. Teach the prescribed **gait pattern** – walker: frame → affected leg → unaffected leg; crutches: **three-point NWB/PWB** (crutches and affected leg, then unaffected leg); for PWB, practise the permitted load on **bathroom scales**.
+  6. ★ Teach **weight through the hands, not the armpits**; correct posture; small steps when turning.
+  7. Guard with a **gait belt**, standing on the affected side, slightly behind.
+- **Record**: aid type and height settings, gait pattern, weight-bearing status, distance, assistance level.
+
+## Activity 6 – Stair training
+- **Aim**: to teach safe stair climbing with crutches or a stick.
+- **Steps**:
+  1. Practise on a **training staircase** with rails; ensure the patient is competent on level ground first.
+  2. ★ Explain "**up with the good, down with the bad**".
+  3. **Going up** – hold the rail (if available) and crutch/stick; step up with the **good leg**; bring the **bad leg and crutch** up.
+  4. **Going down** – place the **crutch and bad leg** down first; then step down with the **good leg**.
+  5. ★ Helper stands **behind** (affected side) going up and **in front/below** (affected side) going down, with a gait belt.
+  6. One step at a time; rest as needed; progress to a full flight.
+- **Record**: number of steps, technique, assistance level, rail use.
+
+## Additional practice – Wheelchair transfers
+- ★ Brakes on, footplates away, chair at 30–45° on the stronger side; stand-pivot transfer with gait belt; sliding board transfer for a simulated paraplegic patient; correct body mechanics; "Ready, steady, stand".
+
+## Self-check – can you do these?
+- ☐ Explain the aims and principles of exercise therapy and the assistant's role.
+- ☐ Describe joint types, muscle roles, levers and types of muscle contraction.
+- ☐ Name the fundamental starting positions and use derived positions appropriately.
+- ☐ Describe movements in the three planes and their axes.
+- ☐ ★ Measure ROM with a goniometer and grade muscle power with the MRC scale.
+- ☐ ★ Perform passive, active-assisted and active exercises safely.
+- ☐ ★ Supervise progressive resistance exercises with weights and bands.
+- ☐ ★ Perform safe static stretching.
+- ☐ ★ Conduct balance training with appropriate progression and safety.
+- ☐ Teach relaxation techniques.
+- ☐ ★ Teach breathing exercises, incentive spirometry, huffing and effective coughing.
+- ☐ Demonstrate positions of ease for breathlessness.
+- ☐ Describe the normal gait cycle and recognise common gait abnormalities.
+- ☐ ★ Measure and fit walking frames, crutches and sticks; teach gait patterns.
+- ☐ ★ Teach stair climbing safely.
+- ☐ ★ Perform safe wheelchair transfers.
+- ☐ ★ Monitor vital signs and RPE, and stop exercise when warning signs appear.
+- ☐ Apply falls prevention and gym infection control measures.
+- ☐ Document exercise sessions accurately.
+
+## References and further reading
+- Kisner C, Colby LA, Borstad J. *Therapeutic Exercise: Foundations and Techniques*, 8th edition. Philadelphia: F.A. Davis; 2022.
+- Gardiner MD. *The Principles of Exercise Therapy*, 4th edition. New Delhi: CBS Publishers.
+- Hough A. *Hough's Cardiorespiratory Care: An Evidence-Based, Problem-Solving Approach*, 5th edition. Elsevier; 2017.
+- Perry J, Burnfield JM. *Gait Analysis: Normal and Pathological Function*, 2nd edition. Thorofare: SLACK; 2010.
+- Norkin CC, White DJ. *Measurement of Joint Motion: A Guide to Goniometry*, 5th edition. Philadelphia: F.A. Davis; 2016.
+- American College of Sports Medicine. *ACSM's Guidelines for Exercise Testing and Prescription*, 11th edition. Philadelphia: Wolters Kluwer; 2021.
+- World Health Organization. *WHO Guidelines on Physical Activity and Sedentary Behaviour*. Geneva: WHO; 2020.
+- World Health Organization. *Step Safely: Strategies for Preventing and Managing Falls Across the Life-Course*. Geneva: WHO; 2021.
+- Montero-Odasso M et al. *World guidelines for falls prevention and management for older adults: a global initiative*. Age and Ageing 2022;51:afac205.
+- Sherrington C et al. *Exercise for preventing falls in older people living in the community*. Cochrane Database of Systematic Reviews 2019.
+- Borg G. *Borg's Perceived Exertion and Pain Scales*. Champaign: Human Kinetics; 1998.
+- World Physiotherapy. *Policy statement: Support personnel for physiotherapy practice* and entry-level education guidance.
+
+**Alignment**: This subject is aligned with **World Physiotherapy** guidance on the role of physiotherapy support personnel (physiotherapy assistants) and entry-level competencies, **ACSM** exercise prescription guidelines, **WHO** physical activity and falls prevention guidance, and standard international texts on therapeutic exercise (Kisner & Colby, Gardiner).

@@ -1,0 +1,941 @@
+SUBJECT: Health Data Privacy & Security
+
+=== Unit 1 – Privacy Principles: Study Notes
+## What you will learn in this unit
+- The meaning of confidentiality, privacy and security, and how they relate
+- Patients' rights over their health data
+- Consent – valid consent for collecting, using and sharing health information
+- Purpose limitation, data minimisation and other data protection principles
+- The ethics of using health data, including new technologies such as AI
+
+> Why this matters to you: patients tell health workers things they may not tell anyone else. That trust depends on their information being kept private and safe. A single careless disclosure – a photo on social media, a report left on a counter, a conversation in a lift – can harm a patient for life and break the law.
+
+## 1. Confidentiality, privacy and security
+- **Privacy** – the **right of an individual** to control **information about themselves** – who collects it, how it is used and with whom it is shared – and to be free from unwanted intrusion. In health care it also includes **physical privacy** (e.g. during examination).
+- **Confidentiality** – the **duty of the person or organisation** who receives information in confidence (e.g. a health worker) **not to disclose** it without authorisation. It is one of the oldest principles of medical ethics – found in the **Hippocratic Oath** ("whatever I see or hear… I will keep secret") and the **WMA Declaration of Geneva**.
+- **Security** – the **technical, physical and administrative measures** that **protect information** from unauthorised access, change, loss or destruction.
+- **Relationship**: privacy is the **right**, confidentiality is the **duty**, and security is the **means** of protecting both.
+- **The CIA triad of information security**:
+
+| Element | Meaning | Health example |
+|---|---|---|
+| **Confidentiality** | Only **authorised** people can access information | A clerk cannot open a celebrity patient's record out of curiosity |
+| **Integrity** | Information is **accurate, complete** and not altered without authorisation | A laboratory result cannot be changed without an audit trail |
+| **Availability** | Information is **accessible when needed** by authorised users | The doctor can see the allergy list at 3 a.m. in the emergency department |
+
+- Additional principles often added: **authenticity** (data comes from a genuine source), **accountability** (actions can be traced to individuals) and **non-repudiation** (people cannot deny actions they took, e.g. through digital signatures).
+- **What is health data?** – any information relating to a person's **physical or mental health**, health services received, **genetic and biometric data**, and information collected in the course of providing care: diagnoses, test results, images, prescriptions, notes, insurance details, appointment history, and even the **fact that a person is a patient** at a particular clinic (e.g. an HIV, mental health or fertility clinic).
+- **Sensitive personal data** – most laws give health, genetic, biometric, sexual orientation and similar data **extra protection** because misuse can lead to **discrimination, stigma, loss of employment or insurance, family conflict, violence, or identity fraud**.
+- **Personally identifiable information (PII)** – name, address, phone number, date of birth, photographs, ID numbers (Aadhaar, ABHA, UHID), email, IP address, and combinations of details that can identify someone indirectly.
+
+## 2. Patients' rights over their data
+- Internationally recognised rights (reflected in the **GDPR**, **HIPAA** and India's **DPDP Act 2023** – Unit 2):
+
+| Right | Meaning |
+|---|---|
+| **Right to be informed (notice)** | To know what data is collected, why, how it will be used, with whom it is shared and how long it is kept |
+| **Right of access** | To see and obtain a copy of their own health records (subject to limited legal exceptions) |
+| **Right to correction (rectification)** | To have inaccurate or incomplete data corrected or completed |
+| **Right to erasure** | To have data deleted when it is no longer needed for the purpose or consent is withdrawn – **limited for health records**, which must be kept for legal and care reasons |
+| **Right to withdraw consent** | To withdraw consent as easily as it was given (does not affect processing already done lawfully) |
+| **Right to restrict or object** | To limit or object to certain uses (e.g. marketing) |
+| **Right to data portability** | To receive data in a usable electronic format and move it to another provider (e.g. through ABHA-linked PHR apps) |
+| **Right to grievance redressal** | To complain to the organisation and then to a regulator |
+| **Right to nominate** | Under India's DPDP Act, to nominate another person to exercise rights in case of death or incapacity |
+
+- **Patients' rights charters** – the **NHRC Charter of Patients' Rights (2019)**, adopted by MoHFW for states, includes the **right to information, records and reports** (copies of case papers and investigation reports – within **72 hours** during admission and **24 hours after discharge**, on request), the **right to confidentiality, human dignity and privacy**, and the right to a second opinion.
+- **Access by others**: relatives do **not** have an automatic right to a patient's records; access requires the **patient's consent**, a **legal authority** (e.g. guardian of a minor, court order) or specific legal provisions (e.g. legal heirs after death, as per law and policy).
+- **Special groups**:
+  - **Children** – parents/guardians generally exercise rights; older adolescents' confidentiality should be respected where the law permits (e.g. sexual and reproductive health); mandatory reporting (e.g. POCSO) still applies.
+  - **Persons lacking capacity** – nominated representatives or legal guardians.
+  - **Mental health** – the **Mental Healthcare Act, 2017** gives persons with mental illness the **right to confidentiality** of information and restricts release of information (including photographs) to the media without consent.
+  - **HIV** – the **HIV and AIDS (Prevention and Control) Act, 2017** prohibits disclosure of HIV status without informed consent, except in specified circumstances.
+
+## 3. Consent
+- **Consent** – a person's **agreement** to the collection, use or sharing of their data (or to treatment). For data protection, valid consent should be:
+  - **Free** – given voluntarily, without pressure; not a condition for a service unless the data is necessary for that service.
+  - **Specific** – for a **clear, defined purpose**.
+  - **Informed** – the person understands **what data, for what purpose, who will receive it, how long it will be kept and their rights**.
+  - **Unambiguous and clear affirmative action** – e.g. ticking a box, signing, clicking "I agree"; **silence, pre-ticked boxes or inactivity are not consent**.
+  - **Unconditional** and **capable of being withdrawn** easily.
+  - **Documented** – the organisation must be able to show that consent was obtained.
+  - In **clear and plain language**; in India, under the DPDP Act, the notice and consent request must be available in **English or any of the 22 languages in the Eighth Schedule** of the Constitution.
+- **Consent for treatment vs consent for data**: consent to treatment (implied, verbal or written) is a separate concept, though related. Data needed for providing care, for legal obligations or for emergencies may be processed on other **lawful grounds** (e.g. "legitimate uses" under DPDP, "vital interests" or "provision of health care" under GDPR) without separate consent, but patients must still be informed.
+- **When specific (explicit) consent is usually required**:
+  - Sharing records with **third parties** not involved in care (e.g. employers, insurers beyond the claim, relatives).
+  - **Research** using identifiable data (unless an ethics committee approves a waiver under specified conditions).
+  - **Teaching** using identifiable cases, **photographs and videos**.
+  - **Marketing** or fundraising communications.
+  - **Media** – interviews, photographs, publicity.
+  - **Health information exchange** under ABDM (consent artefact).
+- **Consent for photographs and recordings**: written consent stating the purpose (clinical record, teaching, publication), the right to refuse without affecting care, and whether the face or identifying features will be visible. **Never** take photos of patients on **personal phones** unless policy explicitly allows a secure app.
+- **Consent from minors and those lacking capacity**: under India's DPDP Act, processing a child's (under **18 years**) personal data requires **verifiable consent of a parent or lawful guardian**, and **tracking, behavioural monitoring or targeted advertising** directed at children is prohibited; health-care exemptions are provided in the rules for clinical establishments acting for the child's health.
+- **Withdrawal of consent**: must be as easy as giving it; the organisation must **stop processing** for that purpose within a reasonable time (unless another lawful basis applies, such as legal retention of medical records).
+- **Consent managers** – under the DPDP Act, registered **consent managers** can help individuals give, manage, review and withdraw consent (ABDM's HIE-CM is a health example).
+
+## 4. Purpose limitation and data minimisation
+- These and related principles are found in the **OECD Privacy Guidelines (1980, revised 2013)**, **GDPR Article 5**, **APEC Privacy Framework** and the **DPDP Act 2023**:
+
+| Principle | Meaning | Health example |
+|---|---|---|
+| **Lawfulness, fairness and transparency** | Process data legally, fairly and openly; tell people what you do | Privacy notice at registration and on the website |
+| **Purpose limitation** | Collect for **specified, explicit purposes**; do not use later for incompatible purposes | Data collected for treatment is not given to a pharmaceutical company for marketing |
+| **Data minimisation** | Collect only data that is **adequate, relevant and necessary** | A dental clinic does not need a patient's full HIV history unless relevant; a visitor register does not need Aadhaar numbers |
+| **Accuracy** | Keep data accurate and up to date; correct errors | Update address and phone number at each visit |
+| **Storage limitation** | Keep identifiable data **no longer than necessary** | Destroy records after the legal retention period securely (Unit 5) |
+| **Integrity and confidentiality (security)** | Protect with appropriate security | Access control, encryption, audit trails (Unit 3) |
+| **Accountability** | The organisation must be able to **demonstrate compliance** | Policies, records of processing, training, audits, a Data Protection Officer |
+
+- **Need-to-know principle** – staff should access **only the information they need for their role** and the patient in front of them; accessing records of family members, colleagues, celebrities or neighbours **out of curiosity is a breach**, even if the system allows it.
+- **De-identification and anonymisation**:
+  - **Anonymised data** – irreversibly altered so that individuals **cannot be identified** by any reasonable means; usually no longer "personal data".
+  - **Pseudonymised data** – identifiers replaced with codes; can be re-linked with a key; still personal data and must be protected.
+  - **De-identification techniques** – removing direct identifiers (name, ID numbers, address, phone, photographs), generalising (age bands instead of date of birth, district instead of address), suppressing rare values, aggregation.
+  - The **HIPAA Safe Harbor** method lists **18 identifiers** to remove; **re-identification risk** remains when datasets are combined, so anonymisation must be done carefully.
+- **Privacy by design and by default** – build privacy into systems and processes from the start (e.g. role-based access, minimal data fields, default settings that share the least information), rather than adding it later. **Privacy impact assessments (PIAs / DPIAs)** are done for new systems or high-risk processing.
+
+## 5. Ethics of health data
+- **Ethical principles** applied to health data:
+  - **Respect for autonomy** – people's right to decide about their own information.
+  - **Beneficence** – use data to benefit patients and public health (e.g. surveillance, research, quality improvement).
+  - **Non-maleficence** – avoid harm from disclosure, discrimination or misuse.
+  - **Justice** – fair distribution of benefits and burdens; avoid bias against groups; inclusive digital systems.
+  - **Trust and transparency** – openness about how data is used.
+- **When confidentiality may be breached** (ethically and legally recognised exceptions – always follow law and policy and involve senior staff):
+  - **Consent** of the patient.
+  - **Required by law** – notifiable diseases (e.g. TB, cholera), births and deaths, **medico-legal cases** reported to police, **POCSO** reporting, court orders.
+  - **Public interest / serious harm to others** – e.g. risk of serious violence; informing a partner at significant risk of a serious infection in specified circumstances and procedures (as provided in law, such as the HIV Act's provisions for partner notification by the healthcare provider after counselling).
+  - **Care team sharing** – information shared on a need-to-know basis within the team providing care.
+  - Only the **minimum necessary** information should be disclosed, and the disclosure should be **documented**.
+- **Ethics of secondary use** – using health data for **research, AI development, commercial products or policy**:
+  - Requires a **lawful basis**, ethics committee approval, de-identification where possible, security, transparency and community engagement.
+  - **ICMR National Ethical Guidelines for Biomedical and Health Research (2017)** and **ICMR Ethical Guidelines for Application of Artificial Intelligence in Biomedical Research and Healthcare (2023)** in India; the **WHO guidance "Ethics and governance of artificial intelligence for health" (2021, with 2024 guidance on large multi-modal models)** internationally.
+  - **AI-specific concerns**: bias in training data, lack of transparency ("black box"), accountability for errors, consent for data use, re-identification, data being sent to external AI tools.
+- **Practical rule**: **never enter identifiable patient information into public AI chatbots, translation sites, personal email or messaging apps** unless the organisation has approved the tool for that purpose with proper safeguards.
+- **Everyday privacy behaviours**:
+  - Do not discuss patients in **lifts, canteens, corridors or on social media**.
+  - Use **screen locks**, position screens away from the public, log out when leaving.
+  - Keep paper records **covered and secured**; do not leave reports on counters.
+  - Call patients in waiting areas discreetly (e.g. by token number).
+  - Verify identity before giving information on the **telephone**.
+  - **Never post** patient photos, X-rays or stories on social media, even without names – patients can be recognised from details.
+  - Dispose of paper with patient data by **shredding**, not ordinary bins.
+
+## Summary
+- Privacy is the patient's right to control their information, confidentiality is the health worker's duty not to disclose it, and security protects it; the CIA triad is confidentiality, integrity and availability.
+- Health data, including genetic and biometric data and even the fact of attending a clinic, is sensitive and its misuse causes stigma and discrimination.
+- Patients have rights to information, access, correction, erasure (limited for health records), withdrawal of consent, restriction, portability, grievance redressal and nomination; the NHRC Charter gives the right to copies of records; special laws protect mental health and HIV information.
+- Valid consent is free, specific, informed, unambiguous, unconditional, documented and easy to withdraw; explicit consent is needed for third-party sharing, research, teaching, photographs, media and marketing; children's data needs verifiable parental consent under DPDP.
+- Data protection principles: lawfulness and transparency, purpose limitation, data minimisation, accuracy, storage limitation, security and accountability, plus need-to-know access, de-identification and privacy by design.
+- Ethical use of health data balances autonomy, beneficence, non-maleficence and justice; confidentiality may be breached only with consent, legal requirement, serious risk to others or for care team sharing, disclosing the minimum and documenting it; never put patient data into unapproved tools or social media.
+
+## Check your understanding
+1. Distinguish privacy, confidentiality and security.
+2. Explain the CIA triad with health examples.
+3. Why is health data considered sensitive? Give four possible harms of misuse.
+4. List eight rights of individuals over their personal data.
+5. What does the NHRC Charter of Patients' Rights say about access to records?
+6. List the characteristics of valid consent.
+7. Give five situations in which explicit consent is usually needed.
+8. What does the DPDP Act require for processing children's data?
+9. Explain purpose limitation and data minimisation with examples.
+10. What is the need-to-know principle? Give an example of a breach.
+11. Distinguish anonymised and pseudonymised data.
+12. When may confidentiality be breached?
+13. List eight everyday privacy behaviours for health workers.
+
+## Answers
+1. Privacy – the individual's right to control information about themselves; confidentiality – the duty of the recipient not to disclose information shared in confidence; security – technical, physical and administrative measures protecting information.
+2. Confidentiality – only authorised access (no curiosity browsing); integrity – accurate, unaltered data (results changed only with audit trail); availability – accessible when needed (allergy list available at night).
+3. Misuse can lead to stigma, discrimination in employment or insurance, family conflict or violence, identity fraud, emotional distress and loss of trust in health services.
+4. Information, access, correction, erasure, withdrawal of consent, restriction/objection, portability, grievance redressal, nomination.
+5. Patients have the right to copies of case papers and investigation reports – within 72 hours during admission and 24 hours after discharge, on request.
+6. Free, specific, informed, unambiguous with a clear affirmative action, unconditional, easy to withdraw, documented and in clear, plain language (in English or a scheduled language in India).
+7. Any five: sharing with third parties not involved in care, research with identifiable data, teaching with identifiable cases, photographs or videos, media and publicity, marketing, ABDM health information exchange.
+8. Verifiable consent of a parent or lawful guardian for anyone under 18, and a ban on tracking, behavioural monitoring and targeted advertising directed at children (with specified exemptions such as health care).
+9. Purpose limitation – use data only for the specified purpose (treatment data not given to a drug company for marketing); data minimisation – collect only what is necessary (no Aadhaar number in a visitor register).
+10. Staff access only the information they need for their role and current patients; breach example – a clerk looking up a neighbour's or celebrity's record out of curiosity.
+11. Anonymised – irreversibly altered so individuals cannot be identified; pseudonymised – identifiers replaced with codes that can be re-linked with a key, so still personal data.
+12. With the patient's consent, when required by law (notifiable diseases, MLC, POCSO, court orders), to prevent serious harm to others in legally specified circumstances, and within the care team on a need-to-know basis – disclosing the minimum necessary and documenting it.
+13. Any eight: no discussing patients in public places or social media, screen locks and logging out, screens away from public view, securing paper records, discreet calling of patients, verifying identity on the phone, never posting images, shredding paper, not using unapproved apps or AI tools, accessing only what is needed.
+
+=== Unit 2 – Law & Regulation: Study Notes
+## What you will learn in this unit
+- The Digital Personal Data Protection Act, 2023 – key definitions, duties and rights
+- The Information Technology Act, 2000 and its rules on sensitive data and cyber incidents
+- The ABDM Health Data Management Policy
+- Medical records requirements under the Clinical Establishments Act and related regulations
+- International awareness – HIPAA (USA) and GDPR (European Union)
+
+> Why this matters to you: privacy is not only good practice – it is the law. Hospitals and individual staff can face heavy penalties, disciplinary action and loss of reputation for mishandling data. Knowing the main rules helps you do the right thing and recognise when to ask for advice.
+
+## 1. Digital Personal Data Protection Act, 2023 (DPDP Act)
+- **India's first comprehensive data protection law**, passed by Parliament and given **Presidential assent on 11 August 2023**. The **Digital Personal Data Protection Rules, 2025** were notified in **November 2025**, with provisions coming into force in **phases** (the Data Protection Board immediately, and most obligations on data fiduciaries after a transition period of up to about 18 months). Always check the current status.
+- **Background**: the **Supreme Court in Justice K.S. Puttaswamy (Retd.) v. Union of India (2017)** declared that **privacy is a fundamental right** under **Article 21** of the Constitution; the Justice **B.N. Srikrishna Committee (2018)** proposed a data protection law, leading eventually to the DPDP Act.
+- **Scope**: applies to processing of **digital personal data** within India (collected in digital form, or collected non-digitally and later digitised), and to processing outside India if it relates to offering goods or services to people in India. It does **not** apply to personal data that is **made publicly available** by the person, or to purely personal or domestic purposes.
+- **Key definitions**:
+
+| Term | Meaning | Hospital example |
+|---|---|---|
+| **Data Principal** | The individual to whom the data relates (for a child or a person with disability, includes parent/lawful guardian) | The patient |
+| **Data Fiduciary** | Person or organisation that **determines the purpose and means** of processing | The hospital, clinic, diagnostic lab |
+| **Significant Data Fiduciary (SDF)** | A data fiduciary notified by government based on volume and sensitivity of data, risk, etc. – has extra duties | A large hospital chain or health platform may be notified |
+| **Data Processor** | Processes data **on behalf of** a data fiduciary | Cloud HIS vendor, billing outsourcing company, lab software provider |
+| **Consent Manager** | Registered entity enabling principals to manage consent | ABDM-like consent platforms |
+| **Personal data breach** | Unauthorised processing, accidental disclosure, acquisition, sharing, use, alteration, destruction or loss of access that compromises confidentiality, integrity or availability | Ransomware attack, lost laptop, records sent to wrong person |
+| **Data Protection Board of India (DPBI)** | The adjudicating body that inquires into breaches and imposes penalties | — |
+
+- **Grounds for processing**:
+  1. **Consent** – free, specific, informed, unconditional, unambiguous, with a clear affirmative action, limited to necessary data, preceded by a **notice** (what data, purpose, how to exercise rights and complain).
+  2. **Certain legitimate uses** (without consent), including: data **voluntarily provided** for a specified purpose where the principal has not objected; performance of state functions (e.g. subsidies, benefits); legal obligations and court orders; **medical emergency involving a threat to life or immediate threat to health**; providing medical treatment or health services **during an epidemic, outbreak or other threat to public health**; ensuring safety during disasters or public order breakdown; and employment purposes.
+- **Duties of Data Fiduciaries (hospitals)**:
+  - Give a clear **notice** and obtain valid **consent** where required.
+  - Ensure **completeness, accuracy and consistency** of data used for decisions or shared.
+  - Implement **reasonable security safeguards** to prevent breaches (the Rules list measures such as encryption, masking, access control, logs and monitoring, backups, and contracts with processors).
+  - **Notify** the **Data Protection Board** and **each affected Data Principal** of any personal data breach (the Rules require intimation without delay and a detailed report within **72 hours** to the Board).
+  - **Erase** data when the purpose is served or consent is withdrawn, unless retention is required by law (medical record retention laws continue to apply).
+  - Publish the contact of a **Data Protection Officer** or person who can answer questions.
+  - Establish an effective **grievance redressal** mechanism (respond within the time set by the Rules – up to 90 days).
+  - Take **verifiable parental consent** for children; no tracking or targeted advertising of children.
+  - Engage **Data Processors only under a valid contract**, remaining responsible for their actions.
+- **Additional duties of Significant Data Fiduciaries**: appoint a **Data Protection Officer based in India**, appoint an **independent data auditor**, conduct periodic **Data Protection Impact Assessments** and audits.
+- **Rights of Data Principals**: **access** to information about processing (summary of data and with whom shared), **correction, completion, updating and erasure**, **grievance redressal**, and **nomination**.
+- **Duties of Data Principals**: comply with laws, **not impersonate** others, **not suppress material information** when providing data for official documents, **not file false or frivolous complaints**, and provide **authentic information** when exercising the right to correction. Penalty up to **₹10,000** for breach of these duties.
+- **Cross-border transfer**: allowed except to countries **restricted** by government notification (a "negative list" approach); sector-specific laws with stricter requirements continue to apply.
+- **Penalties** (imposed by the Data Protection Board after inquiry) – up to **₹250 crore** for failure to take reasonable security safeguards to prevent a breach; up to **₹200 crore** for failure to notify a breach or for breach of obligations relating to children; up to **₹150 crore** for breach of SDF obligations; up to **₹50 crore** for other breaches.
+- **Relationship with other laws**: the DPDP Act **replaced Section 43A** of the IT Act and the **SPDI Rules 2011** (Unit 2.2), and amended the **RTI Act** regarding personal information.
+
+## 2. Information Technology Act, 2000 and rules
+- The **Information Technology Act, 2000** (amended **2008**) provides legal recognition for **electronic records and digital signatures** (important for EHRs and e-prescriptions) and defines **cyber offences**.
+- **Key provisions relevant to health care**:
+
+| Section | Provision |
+|---|---|
+| **Sec. 3 and 3A** | Authentication of electronic records using **digital signatures / electronic signatures** |
+| **Sec. 4** | **Legal recognition of electronic records** – where law requires information in writing, electronic form is acceptable |
+| **Sec. 7** | **Retention of electronic records** satisfies legal retention requirements if accessible, in original format and with origin, destination and date details |
+| **Sec. 43** | **Civil liability** (compensation) for unauthorised access, downloading, introducing viruses, damage, denial of access, etc. |
+| **Sec. 43A** (omitted by DPDP Act) | Compensation for failure to protect **sensitive personal data** by a body corporate (previously the main data protection provision, with the **SPDI Rules 2011** defining medical records and history, biometric data, sexual orientation, passwords and financial information as sensitive) |
+| **Sec. 66** | **Computer-related offences** (dishonestly or fraudulently doing acts in Sec. 43) – imprisonment up to 3 years and/or fine |
+| **Sec. 66C** | **Identity theft** – fraudulent use of another person's password or electronic signature |
+| **Sec. 66D** | **Cheating by personation** using computer resources (e.g. phishing) |
+| **Sec. 66E** | **Violation of privacy** – capturing, publishing or transmitting images of a person's **private areas** without consent |
+| **Sec. 66F** | **Cyber terrorism** – including attacks on critical information infrastructure |
+| **Sec. 67, 67A, 67B** | Publishing obscene or sexually explicit material, including of children |
+| **Sec. 69, 69A, 69B** | Government powers of interception, blocking and monitoring for specified purposes |
+| **Sec. 70** | Protection of **critical information infrastructure** (CII) – via **NCIIPC** |
+| **Sec. 70B** | **CERT-In** as the national agency for **cyber incident response** |
+| **Sec. 72** | **Breach of confidentiality and privacy** by a person who has secured access to records under the Act – imprisonment up to 2 years and/or fine |
+| **Sec. 72A** | **Disclosure of information in breach of lawful contract** – imprisonment up to 3 years and/or fine up to ₹5 lakh |
+
+- **CERT-In Directions (28 April 2022)** under Section 70B:
+  - Report specified **cyber security incidents** (e.g. ransomware, data breaches, data leaks, unauthorised access, attacks on applications and databases, phishing attacks, malicious code) to **CERT-In within 6 hours** of noticing them.
+  - Maintain **logs of ICT systems for 180 days** within India.
+  - **Synchronise clocks** with NTP servers of NIC or NPL (for accurate log timestamps).
+  - Designate a **point of contact** to interface with CERT-In.
+- **Electronic records as evidence**: the **Bharatiya Sakshya Adhiniyam, 2023** (which replaced the Indian Evidence Act, 1872 from 1 July 2024) treats electronic records as documents and specifies certificates for their admissibility – important for EHRs in medico-legal cases.
+- **Telemedicine Practice Guidelines (2020)** (Board of Governors, MCI – now NMC) require practitioners to maintain records of teleconsultations, follow privacy and confidentiality principles and data protection laws.
+
+## 3. ABDM Health Data Management Policy
+- The **Health Data Management Policy (HDMP)** of the **National Digital Health Mission/ABDM** was **first approved in December 2020** and **updated in 2022**; issued by the **National Health Authority**. It sets out the **minimum standard for data privacy and protection** for all entities participating in the ABDM ecosystem.
+- **Key features**:
+  - **Applies to** all entities in the ABDM ecosystem – health information providers and users, consent managers, PHR app providers, registries, NHA itself – and to individuals using ABHA.
+  - **Privacy by design**, **consent-based** sharing through consent managers, **federated** storage (no central health record repository).
+  - **Consent artefacts** specifying purpose, data types, providers, period and expiry (Unit 3 of the HIS subject).
+  - **Data principal rights** – access, correction, erasure (of ABHA data), restriction, portability, and the right to **opt out** of ABDM.
+  - **Purpose limitation, data minimisation, storage limitation** and **accuracy** obligations.
+  - **Security safeguards** – encryption, access control, audit logs, compliance with **ISO 27001** and other standards and with the **ABDM security guidelines**.
+  - **Data breach** – reporting to the **NHA** (and CERT-In) and notification of affected individuals.
+  - **Anonymisation and aggregation** for **research and policy** – sharing only **de-identified or anonymised data** for secondary use, according to **NHA Data Sharing / Anonymisation guidelines**.
+  - **Grievance redressal** – each entity appoints a **grievance officer**; escalation to the NHA.
+  - **Data protection officers** in participating entities and periodic **audits**.
+- The HDMP must be read **together with the DPDP Act 2023** – where the Act applies, its requirements prevail; the HDMP adds health-specific and ABDM-specific obligations.
+
+## 4. Clinical Establishments Act and medical records rules
+- **Clinical Establishments (Registration and Regulation) Act, 2010** – a central Act (adopted by several states and union territories; other states have their own laws, e.g. the **Kerala Clinical Establishments Act 2018**, **Maharashtra Nursing Homes Registration Act**, **West Bengal Clinical Establishments Act 2017**).
+  - **Section 12** – conditions for registration include that every clinical establishment shall **maintain and provide Electronic Medical Records (EMR) or Electronic Health Records (EHR)** of every patient **as may be determined and issued by the Central or State Government**, and follow **standard treatment guidelines**.
+  - **Clinical Establishments (Central Government) Rules, 2012 – Rule 9** – conditions include **maintenance of medical records and health information and statistics**, display of rates, and providing **copies of records** to patients.
+- **Medical Council / NMC regulations**:
+  - **Indian Medical Council (Professional Conduct, Etiquette and Ethics) Regulations, 2002** – doctors must maintain **indoor patient records for 3 years** from the start of treatment, and supply **copies within 72 hours** of a request by the patient or authorised person; maintain **confidentiality**; efforts to **computerise** records for quick retrieval.
+  - The **NMC Registered Medical Practitioner (Professional Conduct) Regulations, 2023** were notified but kept **in abeyance**; follow the regulations currently in force and their updates.
+- **Other relevant Indian laws and regulations**:
+  - **PCPNDT Act, 1994** – records of ultrasound and pre-natal diagnostic procedures (Form F) must be kept for **2 years** and shown to authorities.
+  - **MTP Act, 1971 (amended 2021)** – confidentiality of women undergoing termination; records kept in a confidential register; name of the woman not to be revealed except to authorised persons.
+  - **Mental Healthcare Act, 2017** – right to confidentiality; restrictions on release of information.
+  - **HIV and AIDS (Prevention and Control) Act, 2017** – informed consent for HIV testing and disclosure; data protection measures by establishments.
+  - **Surrogacy (Regulation) Act, 2021** and **Assisted Reproductive Technology (Regulation) Act, 2021** – confidentiality of records.
+  - **Right to Information Act, 2005** – personal information exemption (Section 8(1)(j), as amended by the DPDP Act) – public hospitals must not disclose patients' personal information under RTI.
+  - **Consumer Protection Act, 2019** – complaints about deficiency in service, including privacy breaches.
+  - **NABH standards** – IMS chapter: confidentiality, security, integrity and retention of records; policies for release of information.
+
+## 5. International awareness – HIPAA and GDPR
+### HIPAA (USA)
+- **Health Insurance Portability and Accountability Act, 1996** – US federal law; the **Privacy Rule (2000/2003)**, **Security Rule (2003/2005)** and **Breach Notification Rule** (from the **HITECH Act 2009**), enforced by the **Office for Civil Rights (OCR)** of the Department of Health and Human Services.
+- **Applies to "covered entities"** – health plans, health-care clearing houses and health-care providers who conduct standard electronic transactions – and their **business associates** (vendors handling PHI, bound by **business associate agreements**).
+- **Protected health information (PHI)** – individually identifiable health information in any form (electronic PHI = **ePHI**).
+- **Key rules**:
+  - **Privacy Rule** – PHI may be used and disclosed for **treatment, payment and health-care operations (TPO)** without authorisation; other uses need **written authorisation** or a specific exception (e.g. public health, law enforcement, court orders); the **minimum necessary** standard; patient rights (access, amendment, accounting of disclosures, restrictions, confidential communications); **Notice of Privacy Practices**.
+  - **Security Rule** – **administrative, physical and technical safeguards** for ePHI (risk analysis, workforce training, access control, audit controls, integrity, transmission security).
+  - **Breach Notification Rule** – notify affected individuals **without unreasonable delay and within 60 days**; notify HHS (and media if more than 500 residents of a state are affected).
+- **Penalties** – civil penalties up to about **US$2 million per violation category per year** (inflation-adjusted) and criminal penalties for knowing misuse.
+
+### GDPR (European Union)
+- **General Data Protection Regulation (EU) 2016/679**, applicable from **25 May 2018**; applies to processing of personal data of people in the EU by organisations in or outside the EU offering goods/services to them or monitoring their behaviour. The **UK GDPR** applies in the United Kingdom after Brexit.
+- **Health data** is a **"special category" of personal data** (Article 9) – processing is prohibited unless a condition applies, such as **explicit consent**, **vital interests**, **health or social care provision** by professionals under a duty of confidentiality, **public health**, or **scientific research** with safeguards.
+- **Principles (Article 5)**: lawfulness, fairness, transparency; purpose limitation; data minimisation; accuracy; storage limitation; integrity and confidentiality; **accountability**.
+- **Key obligations**: lawful basis (Article 6), **Data Protection Officer** for large-scale health data processing, **Data Protection Impact Assessments**, records of processing activities, **privacy by design and default**, processor contracts, restrictions on international transfers.
+- **Breach notification** – to the supervisory authority **within 72 hours** of becoming aware (if there is a risk), and to individuals without undue delay if there is a **high risk**.
+- **Rights** – information, access, rectification, erasure ("right to be forgotten"), restriction, portability, objection, and rights related to **automated decision-making**.
+- **Penalties** – up to **€20 million or 4 % of global annual turnover**, whichever is higher.
+- **Comparison table**:
+
+| Feature | DPDP Act 2023 (India) | GDPR (EU) | HIPAA (USA) |
+|---|---|---|---|
+| **Scope** | Digital personal data of all sectors | All personal data, all sectors | Health information held by covered entities and business associates |
+| **Health data special category** | No separate category in the Act (all personal data treated alike; health-specific laws and HDMP add protection) | Yes – special category | The whole law is about health data (PHI) |
+| **Breach reporting** | To Data Protection Board and affected individuals (detailed report within 72 hours under the Rules); CERT-In within 6 hours for cyber incidents | Authority within 72 hours; individuals if high risk | Individuals within 60 days; HHS |
+| **Maximum penalty** | ₹250 crore per instance | €20 million or 4 % of turnover | About US$2 million per category per year (civil) plus criminal penalties |
+| **Regulator** | Data Protection Board of India | National data protection authorities | HHS Office for Civil Rights |
+
+## Summary
+- The DPDP Act 2023 (Rules 2025, phased commencement) protects digital personal data; key roles are data principal, data fiduciary, significant data fiduciary, data processor and consent manager; processing needs consent with notice or a legitimate use (including medical emergencies and epidemics); fiduciaries must ensure accuracy, security, breach notification, erasure, grievance redressal and parental consent for children; penalties reach ₹250 crore.
+- The IT Act 2000 recognises electronic records and signatures and defines offences (Sec. 43, 66, 66C, 66D, 66E, 72, 72A); CERT-In directions require cyber incident reporting within 6 hours and 180-day log retention; Sec. 43A and SPDI Rules were replaced by the DPDP Act.
+- The ABDM Health Data Management Policy sets privacy and security standards for the digital health ecosystem: consent artefacts, federated storage, rights, security, breach reporting to NHA, anonymised secondary use and grievance officers.
+- The Clinical Establishments Act requires EMR/EHR maintenance and records; medical council regulations require indoor records for 3 years and copies within 72 hours; PCPNDT, MTP, MHCA, HIV Act, RTI and NABH add specific rules.
+- HIPAA (USA) protects PHI with Privacy, Security and Breach Notification Rules (60-day notice); GDPR (EU) treats health data as a special category with 72-hour breach notification and penalties up to €20 million or 4 % of turnover.
+
+## Check your understanding
+1. Which Supreme Court judgement recognised privacy as a fundamental right, and under which Article?
+2. Define data principal, data fiduciary, data processor and significant data fiduciary with hospital examples.
+3. What are the two grounds for processing personal data under the DPDP Act? Give three legitimate uses relevant to health care.
+4. List eight duties of a data fiduciary under the DPDP Act.
+5. What are the rights and duties of data principals?
+6. What is the maximum penalty under the DPDP Act and for what breach?
+7. List five sections of the IT Act relevant to health data and what they cover.
+8. What do the CERT-In directions of 2022 require?
+9. What are the key features of the ABDM Health Data Management Policy?
+10. What does the Clinical Establishments Act require about medical records?
+11. For how long must indoor patient records be kept under the medical council regulations and when must copies be provided?
+12. Name four other Indian laws with confidentiality provisions for health data.
+13. Compare the breach notification requirements of DPDP, GDPR and HIPAA.
+14. What is PHI and what does the HIPAA "minimum necessary" standard mean?
+
+## Answers
+1. Justice K.S. Puttaswamy (Retd.) v. Union of India (2017), under Article 21.
+2. Data principal – the patient; data fiduciary – the hospital deciding purposes and means; data processor – a vendor processing data on the hospital's behalf (cloud HIS, billing company); significant data fiduciary – a fiduciary notified by government due to volume and sensitivity of data, with extra duties (possibly a large hospital chain or health platform).
+3. Consent (with notice) and certain legitimate uses; health-related legitimate uses include medical emergencies threatening life or health, treatment or health services during epidemics or public health threats, disaster safety, legal obligations and data voluntarily provided for a specified purpose.
+4. Any eight: give notice and obtain valid consent, ensure accuracy and completeness, implement reasonable security safeguards, notify breaches to the Board and individuals, erase data when no longer needed (subject to law), publish DPO/contact details, provide grievance redressal, obtain verifiable parental consent for children, avoid tracking children, use processors only under contract.
+5. Rights – access to information, correction, completion, updating and erasure, grievance redressal, nomination; duties – comply with law, not impersonate, not suppress material information, not file false or frivolous complaints, give authentic information.
+6. Up to ₹250 crore for failing to take reasonable security safeguards to prevent a personal data breach.
+7. Any five: Sec. 3/3A (digital signatures), Sec. 4 (legal recognition of electronic records), Sec. 7 (retention of electronic records), Sec. 43 (compensation for unauthorised access and damage), Sec. 66 (computer offences), Sec. 66C (identity theft), Sec. 66D (personation/phishing), Sec. 66E (privacy violation by images), Sec. 70B (CERT-In), Sec. 72 (breach of confidentiality), Sec. 72A (disclosure in breach of contract).
+8. Reporting specified cyber incidents to CERT-In within 6 hours, keeping ICT logs for 180 days in India, synchronising clocks with NIC/NPL NTP servers and designating a point of contact.
+9. Applies to all ABDM participants; privacy by design; consent-based sharing through consent managers; federated storage; data principal rights including opt-out; purpose limitation, minimisation and storage limitation; security safeguards and audits; breach reporting to NHA; anonymised data for secondary use; grievance officers and DPOs.
+10. Every clinical establishment must maintain and provide EMR/EHR of every patient as determined by government, maintain medical records and health statistics and provide copies of records to patients.
+11. Three years from the start of treatment; copies within 72 hours of a request.
+12. Any four: PCPNDT Act, MTP Act, Mental Healthcare Act, HIV and AIDS Act, Surrogacy Act, ART Act, RTI Act personal information exemption, Consumer Protection Act.
+13. DPDP – Data Protection Board and affected individuals without delay with a detailed report within 72 hours (and CERT-In within 6 hours for cyber incidents); GDPR – supervisory authority within 72 hours and individuals without undue delay if high risk; HIPAA – individuals within 60 days, HHS and media for large breaches.
+14. Protected health information – individually identifiable health information held by covered entities in any form; minimum necessary means using or disclosing only the least PHI needed for the purpose.
+
+=== Unit 3 – Information Security: Study Notes
+## What you will learn in this unit
+- Access control – identification, authentication, authorisation and strong passwords
+- Role-based access control in hospital systems
+- Basics of encryption – at rest and in transit
+- Audit trails and monitoring of access
+- Backups and disaster recovery
+
+> Why this matters to you: most security failures start with something simple – a shared password, an unlocked screen, a missing backup. Every staff member who logs into a hospital system is part of its security. The controls in this unit protect patients and protect you, because your login is your signature.
+
+## 1. Information security management
+- **Information security** – protecting information and systems from unauthorised **access, use, disclosure, disruption, modification or destruction**, to ensure **confidentiality, integrity and availability**.
+- **Types of security controls**:
+
+| Type | Examples |
+|---|---|
+| **Administrative (policies and people)** | Security policies, risk assessments, staff training and awareness, confidentiality agreements, user access reviews, incident response plans, vendor contracts |
+| **Physical** | Locked server rooms, CCTV, ID badges, visitor control, locked record rooms and cupboards, screen privacy filters, secure disposal of paper and devices |
+| **Technical (logical)** | User IDs and passwords, multi-factor authentication, role-based access, encryption, firewalls, antivirus/endpoint protection, audit logs, backups, patching |
+
+- **Preventive, detective and corrective** controls – e.g. passwords (preventive), audit log monitoring (detective), restoring from backup (corrective).
+- **Frameworks and standards**: **ISO/IEC 27001** (information security management system – ISMS) and **ISO 27002** (controls), **ISO 27799** (health informatics – application of ISO 27002 to health), **NIST Cybersecurity Framework 2.0** (Govern, Identify, Protect, Detect, Respond, Recover), **HIPAA Security Rule**, **CIS Controls**, and in India the **ABDM security guidelines**, **CERT-In guidelines**, and **MeitY's information security practices for government entities**.
+- **Risk-based approach**: identify information assets → identify **threats** (e.g. ransomware) and **vulnerabilities** (e.g. unpatched systems, weak passwords) → assess **likelihood and impact** → apply controls to reduce risk to an acceptable level → monitor and review.
+- **Defence in depth** – multiple layers of security so that if one fails, others still protect (e.g. firewall + endpoint protection + access control + encryption + backups + training).
+
+## 2. Access control and passwords
+- **Access control** ensures that **only authorised people** can access information and systems, and only to the **extent needed**. It has four steps (**IAAA**):
+  1. **Identification** – the user claims an identity (user ID / username).
+  2. **Authentication** – the user proves the identity (password, smart card, biometric, OTP).
+  3. **Authorisation** – the system grants permissions according to role and policy.
+  4. **Accountability (auditing)** – actions are recorded and linked to the user.
+- **Authentication factors**:
+  - **Something you know** – password, PIN.
+  - **Something you have** – smart card, security token, mobile phone (OTP, authenticator app).
+  - **Something you are** – fingerprint, face, iris (biometrics).
+  - **Multi-factor authentication (MFA)** – using **two or more different factors** (e.g. password + OTP); greatly reduces the risk of account takeover, and is strongly recommended for **remote access, email, administrator accounts and cloud systems**.
+- **Strong password practices** (current guidance, e.g. **NIST SP 800-63B** and CERT-In):
+  - Use **long passwords or passphrases** – at least **8 characters** (12–16 or more recommended), e.g. a sentence of several unrelated words.
+  - **Avoid** easily guessed passwords – names, dates of birth, "123456", "password", hospital name, mobile numbers.
+  - **Never reuse** work passwords on other sites; use a **unique password** for each account (a **password manager** helps).
+  - **Never share** passwords – not with colleagues, IT staff, supervisors or vendors; IT will never ask for your password.
+  - **Do not write passwords** on sticky notes on monitors or under keyboards.
+  - Change the password **immediately if it may be compromised**; current guidance favours changing on evidence of compromise rather than frequent forced changes.
+  - Systems should **lock accounts** after repeated failed attempts and screen passwords against lists of **breached passwords**.
+- **Session security**:
+  - **Lock the screen** (Windows key + L) whenever you leave the computer, even briefly.
+  - Systems should have **automatic time-out** after inactivity.
+  - **Log out** completely at the end of the shift.
+  - **Never let someone else work under your login** – everything done under your ID is recorded as your action, and you are responsible.
+- **"Break-glass" (emergency) access** – a controlled procedure that lets an authorised clinician access a record outside their normal permissions in an emergency; the user must state a reason, and every break-glass access is **logged and reviewed**.
+- **Account management (joiners, movers, leavers)**:
+  - **Joiners** – accounts created only on authorised request, with the right role, after **confidentiality agreement** and training.
+  - **Movers** – permissions changed when the person changes role or department (remove old rights).
+  - **Leavers** – accounts **disabled immediately** when staff leave; ID cards returned.
+  - **Periodic access reviews** – managers confirm that each user's access is still appropriate.
+  - **Shared/generic accounts** (e.g. "ward1") should be avoided because actions cannot be attributed to individuals.
+- **Privileged accounts** – administrator accounts (IT, database) need extra protection: MFA, separate admin accounts, minimal number, monitoring.
+
+## 3. Role-based access
+- **Role-based access control (RBAC)** – access rights are assigned to **roles** (job functions), and users are assigned to roles; users get the permissions of their roles. This is simpler and safer than assigning rights person by person.
+- **Principle of least privilege** – each user receives the **minimum access** necessary to perform their duties.
+- **Segregation (separation) of duties** – critical tasks are divided so no one person can complete a sensitive process alone (e.g. the person creating a refund cannot approve it; the person entering a lab result cannot also validate it without a second check).
+- **Example hospital RBAC matrix**:
+
+| Role | Registration | Clinical notes | Orders (CPOE) | Medication administration | Lab results | Billing | Admin settings |
+|---|---|---|---|---|---|---|---|
+| **Front office executive** | Create/edit | No access | No | No | No | View/collect payments | No |
+| **Doctor** | View | Create/edit own; view assigned patients | Create | View | View | View | No |
+| **Nurse** | View | Nursing notes – create/edit | View; enter verbal orders per policy | Record (eMAR) | View | No | No |
+| **Laboratory technician** | View limited | No | View lab orders | No | Enter results | No | No |
+| **Pathologist** | View | View relevant | View | No | Validate/release | No | No |
+| **Billing executive** | View | No | View charges | No | No | Create/edit bills | No |
+| **Medical records officer** | View | View (for coding, release of information) | View | View | View | No | No |
+| **IT administrator** | Technical access only (no routine clinical viewing) | — | — | — | — | — | Configure |
+
+- **Context-based restrictions**: access limited to patients in the user's **department, ward or care team**; extra restrictions on **sensitive records** (HIV, mental health, sexual assault, VIP/celebrity, staff-as-patient records) with **additional confirmation** and monitoring.
+- **Attribute-based access control (ABAC)** – more advanced; decisions based on attributes (role, location, time, patient relationship, purpose).
+
+## 4. Encryption basics
+- **Encryption** – converting readable data (**plaintext**) into an unreadable form (**ciphertext**) using an **algorithm** and a **key**, so that only those with the correct key can **decrypt** it.
+- **Types**:
+  - **Symmetric encryption** – the **same key** encrypts and decrypts; fast; used for large amounts of data (e.g. **AES – Advanced Encryption Standard**, with 128- or 256-bit keys).
+  - **Asymmetric (public-key) encryption** – a **pair of keys**: a **public key** (shared) to encrypt and a **private key** (secret) to decrypt; used for key exchange and **digital signatures** (e.g. **RSA**, elliptic-curve cryptography). The **public key infrastructure (PKI)** issues **digital certificates** – in India under the **Controller of Certifying Authorities (CCA)** for digital signature certificates (DSC) and **eSign**.
+- **Where encryption is used**:
+  - **Data in transit** – data moving over networks: **HTTPS/TLS** for websites and web applications (look for the padlock; TLS 1.2 or 1.3), **VPN** for remote access, encrypted email, secure FHIR APIs, **end-to-end encryption** for ABDM health information exchange.
+  - **Data at rest** – stored data: **database encryption**, **full-disk encryption** on laptops and desktops (e.g. BitLocker, FileVault), encrypted **USB drives**, encrypted **backups**, encrypted mobile devices.
+- **Hashing** – a one-way function that produces a fixed-length "fingerprint" of data (e.g. **SHA-256**); used to check **integrity** and to store passwords safely (passwords should be stored as **salted hashes**, never in plain text).
+- **Digital signatures** – created with the signer's private key and verified with the public key; prove **authenticity, integrity and non-repudiation** – used for e-prescriptions, signed reports and electronic records (IT Act Sec. 3).
+- **Key management** – keys must be stored securely, rotated and backed up; losing the key means losing the data; stolen keys defeat encryption.
+- **Practical rules for staff**:
+  - Use only **hospital-approved, encrypted devices** for patient data.
+  - **Do not copy patient data to personal USB drives, laptops or phones**.
+  - Use approved secure channels (not personal email or messaging apps) to send patient information; if email is permitted, use **encryption** and verify the recipient's address.
+  - Report **lost or stolen devices immediately** – encryption may prevent a breach, but it must still be reported.
+
+## 5. Audit trails
+- **Audit trail (audit log)** – a **chronological, tamper-resistant record** of who accessed or changed information, **what** they did, **when**, **from where** and (for changes) the **before and after values**.
+- **What should be logged**: log-in and log-out (successful and failed), viewing records, creating, editing, printing, exporting and deleting data, changes to access rights, **break-glass access**, system configuration changes, and data exchanges with other systems.
+- **Purposes**:
+  - **Accountability** – every action is attributable to a person.
+  - **Detection** of inappropriate access (e.g. staff viewing records of celebrities, colleagues, family members or neighbours) – **proactive monitoring** and **alerts** (e.g. many records accessed in a short time, after-hours access, access to VIP records).
+  - **Investigation** of incidents, complaints and breaches.
+  - **Legal evidence** in medico-legal cases (showing when entries were made and whether they were altered).
+  - **Compliance** – required by DPDP Rules (logs and monitoring), CERT-In (180-day logs), ABDM, NABH, HIPAA and GDPR.
+- **Protection of audit logs**: logs must be **protected from alteration or deletion** (including by administrators), **time-synchronised**, **backed up** and **retained** for the required period.
+- **Audit log review**: regular review by the privacy/security team; patients may also be able to see who accessed their records (as in Estonia and some ABDM PHR apps showing consent and access logs).
+- **Consequences** – inappropriate access found in audits leads to **disciplinary action** (including dismissal), and may be a **breach under law** requiring notification.
+
+## 6. Backups and disaster recovery
+- **Backup** – a **copy of data** stored separately so it can be **restored** if the original is lost, corrupted, deleted or encrypted by ransomware.
+- **Types of backup**:
+  - **Full** – complete copy of all data; slow and large but simplest to restore.
+  - **Incremental** – only data changed since the **last backup of any type**; fast to create, slower to restore (needs the full plus all incrementals).
+  - **Differential** – data changed since the **last full backup**; restore needs the full plus the latest differential.
+  - **Snapshots and replication** – near-real-time copies to another server or site (useful for availability, but corruption or ransomware can also replicate – so **offline** copies are still needed).
+- **The 3-2-1 rule** (often extended to **3-2-1-1-0**):
+  - **3** copies of data (the original plus two backups).
+  - On **2** different types of media/storage.
+  - **1** copy **off-site** (another location or cloud).
+  - **1** copy **offline, air-gapped or immutable** (cannot be changed or deleted – protects against ransomware).
+  - **0** errors – backups are **verified** and **test-restored** regularly.
+- **Backup good practices**: automate backups; **encrypt** backups; protect backup credentials separately from normal admin accounts; monitor backup success daily; **test restoration** regularly (a backup that cannot be restored is useless); document the schedule and retention.
+- **Disaster recovery (DR)** – the plan and resources to **restore IT systems and data** after a major disruption (fire, flood, earthquake, hardware failure, cyber-attack).
+  - **Recovery time objective (RTO)** – maximum acceptable **time** to restore a system (e.g. 4 hours for the HIS).
+  - **Recovery point objective (RPO)** – maximum acceptable **data loss** measured in time (e.g. 15 minutes – so backups or replication must occur at least that often).
+  - **DR site options**: **hot site** (fully equipped and running, near-immediate failover; expensive), **warm site** (partially ready), **cold site** (space and power only; slow), and **cloud-based DR**.
+  - **DR plan contents**: critical systems and priorities, roles and contacts, step-by-step recovery procedures, communication plan, vendor contacts, test schedule.
+  - **DR drills** – test the plan at least annually and after major changes.
+- **Business continuity** – keeping clinical services running during the outage using **downtime procedures** (see the Hospital Information Systems & EHR subject).
+- **Physical and environmental protection** for servers: UPS and generators, fire detection and suppression (e.g. clean-agent systems), air-conditioning and humidity control, flood protection, restricted access.
+
+> In India: CERT-In guidelines and the **National Cyber Security Policy (2013)** and **National Cyber Security Strategy** work, **MeitY**, **NCIIPC** (for critical information infrastructure, which may include large health systems) and **ABDM security guidelines** (including requirements for ISO 27001 and security audits by **CERT-In empanelled auditors** for ABDM-integrated applications) set expectations for health organisations. After the **AIIMS New Delhi ransomware attack (2022)**, the government strengthened cyber-security reviews of central health institutions.
+
+## Summary
+- Information security protects confidentiality, integrity and availability using administrative, physical and technical controls in layers (defence in depth), guided by ISO 27001/27799, NIST CSF, HIPAA Security Rule and Indian CERT-In and ABDM guidelines, based on risk assessment.
+- Access control follows identification, authentication, authorisation and accountability; MFA greatly improves security; use long unique passphrases, never share or write passwords, lock screens, log out, use break-glass only in emergencies, and manage joiners, movers and leavers.
+- Role-based access with least privilege, segregation of duties and context-based restrictions limits each user to what their job requires, with extra protection for sensitive records.
+- Encryption (symmetric AES, asymmetric RSA/PKI) protects data in transit (TLS, VPN) and at rest (disk, database, backup encryption); hashing protects integrity and passwords; digital signatures prove authenticity; staff use only approved encrypted devices and channels.
+- Audit trails record who did what, when and where; they support accountability, detection of snooping, investigation, legal evidence and compliance, and must be protected and reviewed.
+- Backups follow the 3-2-1-1-0 rule with offline/immutable copies and tested restores; disaster recovery plans define RTO, RPO, DR sites and drills, alongside business continuity procedures and physical protection of servers.
+
+## Check your understanding
+1. Name the three types of security controls with two examples each.
+2. What is defence in depth?
+3. Explain the four steps of access control.
+4. What are the three authentication factors and what is MFA?
+5. List eight good password and session practices.
+6. What is break-glass access and how is it controlled?
+7. Describe joiner, mover and leaver account management.
+8. Define RBAC, least privilege and segregation of duties.
+9. Distinguish symmetric and asymmetric encryption and give one example of each.
+10. What is the difference between encryption of data in transit and at rest? Give examples.
+11. What is hashing used for?
+12. What should an audit trail record and why is it important?
+13. Explain the 3-2-1-1-0 backup rule.
+14. Define RTO and RPO and describe hot, warm and cold DR sites.
+
+## Answers
+1. Administrative – policies, training, risk assessment, access reviews; physical – locked server rooms, CCTV, ID badges, secure disposal; technical – passwords, MFA, encryption, firewalls, audit logs, backups.
+2. Using multiple layers of security controls so that if one fails, others still protect the information.
+3. Identification (claiming identity with a user ID), authentication (proving identity), authorisation (granting permissions according to role), accountability (recording and linking actions to the user).
+4. Something you know (password), something you have (token or phone), something you are (biometric); MFA uses two or more different factors.
+5. Any eight: long passphrases, avoid guessable passwords, unique passwords for each account, use a password manager, never share, never write them down, change if compromised, lock the screen, log out at shift end, never let others use your login.
+6. Emergency access to records outside normal permissions; the user must give a reason and every use is logged and reviewed.
+7. Joiners – accounts created on authorised request with correct role after training and confidentiality agreement; movers – access changed when role changes and old rights removed; leavers – accounts disabled immediately on leaving; with periodic access reviews.
+8. RBAC – permissions assigned to roles and users assigned to roles; least privilege – minimum access needed for the job; segregation of duties – sensitive tasks split so one person cannot complete them alone.
+9. Symmetric – same key for encryption and decryption (AES); asymmetric – public and private key pair (RSA, digital signatures).
+10. In transit – protecting data moving over networks (HTTPS/TLS, VPN, end-to-end encrypted exchange); at rest – protecting stored data (full-disk encryption, database and backup encryption, encrypted USB).
+11. Checking integrity (detecting changes) and storing passwords safely as salted hashes.
+12. Who accessed or changed information, what they did, when, from where and before/after values; it provides accountability, detects inappropriate access, supports investigations and legal evidence, and meets compliance requirements.
+13. Three copies of data, on two different media, one off-site, one offline/air-gapped or immutable, and zero errors through verification and test restores.
+14. RTO – maximum acceptable time to restore a system; RPO – maximum acceptable data loss in time. Hot site – fully running, near-immediate failover; warm site – partially ready, moderate recovery time; cold site – space and power only, slow recovery.
+
+=== Unit 4 – Threats & Breaches: Study Notes
+## What you will learn in this unit
+- Why health care is a major target for cyber-attacks
+- Malware and ransomware – how they work and how to prevent them
+- Phishing and social engineering – how to recognise and report them
+- Insider threats – deliberate and accidental
+- The steps of responding to a data breach
+- Reporting cyber incidents to CERT-In and other authorities
+
+> Why this matters to you: attackers usually do not break in through complicated technology – they trick a person into clicking a link, opening an attachment or sharing a password. You are the first line of defence. Recognising a threat and reporting it quickly can stop an attack that would otherwise shut down a hospital.
+
+## 1. Health care as a target
+- Health care is one of the **most attacked sectors** worldwide, and for many years has had the **highest average cost per data breach** of any industry (about **US$7–10 million** per breach in the USA according to annual IBM/Ponemon reports).
+- **Why attackers target hospitals**:
+  - Health records are **valuable** – they contain identity, financial, insurance and medical details that can be used for fraud, blackmail or sold on the dark web, and unlike credit cards they **cannot be "cancelled"**.
+  - Hospitals **cannot tolerate downtime** – patient care depends on systems, so they are under pressure to **pay ransoms**.
+  - **Many connected devices** (medical devices, IoT) often run **old, unpatched software**.
+  - **Large numbers of users** with varying training, shared workstations, 24-hour operation.
+  - **Limited IT security budgets** and staff in many facilities.
+  - **Third-party vendors** with remote access.
+- **Examples of major incidents**:
+  - **WannaCry ransomware (May 2017)** – affected over 200,000 computers in about 150 countries; in the UK's **NHS**, it disrupted around a third of hospital trusts, with thousands of appointments and operations cancelled.
+  - **AIIMS New Delhi (November–December 2022)** – ransomware attack encrypted servers; hospital services ran manually for about **two weeks**.
+  - **Change Healthcare (USA, February 2024)** – ransomware attack on a major claims-processing company disrupted payments and pharmacies nationally and affected data of a very large proportion of the US population.
+  - **Synnovis pathology (London, June 2024)** – ransomware disrupted blood tests and transfusions at major London hospitals.
+  - Several **data leaks** of Indian health data (e.g. exposed databases and leaked laboratory or vaccination records) have been reported, showing the importance of secure configuration.
+- **Consequences of attacks**: cancelled operations and appointments, **diversion of ambulances**, delays in diagnosis and treatment, **patient harm**, loss of data, regulatory penalties, legal claims, ransom and recovery costs, loss of public trust.
+
+## 2. Malware and ransomware
+- **Malware (malicious software)** – software designed to **damage, disrupt, steal from or gain unauthorised access** to computers and networks.
+
+| Type | How it works |
+|---|---|
+| **Virus** | Attaches to files or programs and spreads when they are run or shared |
+| **Worm** | Spreads **by itself** across networks by exploiting vulnerabilities (e.g. WannaCry used the "EternalBlue" Windows flaw) |
+| **Trojan horse** | Disguised as legitimate software; once installed, gives attackers access or delivers other malware |
+| **Spyware and keyloggers** | Secretly record activity, keystrokes and passwords |
+| **Adware** | Displays unwanted advertising; may track users |
+| **Rootkit** | Hides deep in the system to keep long-term hidden access |
+| **Botnet malware** | Turns infected computers into "bots" controlled remotely (for spam, attacks) |
+| **Fileless malware** | Runs in memory using legitimate system tools; harder to detect |
+| **Ransomware** | **Encrypts files or systems** and demands **payment (usually cryptocurrency)** for the decryption key |
+
+- **Ransomware in detail**:
+  - **Entry points**: **phishing emails** with malicious attachments or links, **stolen or weak passwords** for remote access (RDP, VPN), **unpatched vulnerabilities** in internet-facing systems, compromised vendors, infected USB drives.
+  - **Typical stages**: initial access → attacker moves through the network, gains administrator rights, **steals data** (exfiltration) and **deletes or encrypts backups** → **encrypts** systems → ransom note.
+  - **Double extortion** – attackers threaten to **publish stolen data** if the ransom is not paid; **triple extortion** adds attacks on patients or partners or DDoS.
+  - **Ransomware-as-a-service (RaaS)** – criminal groups rent ransomware to affiliates.
+  - **Should a hospital pay?** Law enforcement and governments (including CERT-In guidance) **advise against paying** – payment does not guarantee recovery, funds criminals and encourages further attacks; decisions involve senior management, legal advice and authorities. The best defence is **prevention and tested offline backups**.
+- **Signs of infection**: computer suddenly slow, files with **strange extensions** or that cannot be opened, **ransom notes** on screen, unexpected pop-ups, programs starting by themselves, antivirus disabled, unusual network activity, accounts locked.
+- **What to do if you suspect malware or ransomware**:
+  1. **Do not** try to fix it yourself, pay anything or click further.
+  2. **Disconnect the computer from the network** (unplug the network cable, turn off Wi-Fi) – but **do not switch it off** unless IT instructs (memory may contain evidence or keys).
+  3. **Report immediately** to the IT helpdesk/security team by phone, with details (what you saw, time, what you clicked).
+  4. Warn colleagues not to open the same email or file.
+  5. Follow the hospital's **incident response and downtime procedures**.
+- **Prevention**:
+  - **Patch** operating systems, applications and devices promptly.
+  - **Endpoint protection** (antivirus/EDR) on all computers, kept up to date.
+  - **Email filtering** and blocking of dangerous attachments.
+  - **MFA** for remote access, email and administrator accounts; disable unnecessary remote desktop access.
+  - **Least privilege** – users do not have administrator rights on their computers.
+  - **Network segmentation** – separate clinical devices, administration and guest Wi-Fi.
+  - **Offline/immutable backups** tested regularly (Unit 3).
+  - **Application allow-listing**, disabling macros in office documents from the internet, blocking USB storage where possible.
+  - **Medical device security** – inventory, vendor patches, isolation of legacy devices.
+  - **Staff training** and phishing simulations.
+
+## 3. Phishing and social engineering
+- **Social engineering** – manipulating people into **revealing information or performing actions** that compromise security, by exploiting **trust, fear, urgency, curiosity, helpfulness or authority**.
+- **Phishing** – fraudulent messages that **appear to come from a trusted source** to trick people into clicking a malicious link, opening an attachment, entering credentials or sending money/data.
+- **Types**:
+
+| Type | Description |
+|---|---|
+| **Email phishing** | Mass emails pretending to be from banks, IT, courier companies, government, etc. |
+| **Spear phishing** | **Targeted** emails using personal or organisational details (e.g. to the billing manager, "from" the medical superintendent) |
+| **Whaling** | Spear phishing aimed at **senior executives** |
+| **Business email compromise (BEC)** | Attacker impersonates a supplier or executive to request **payments** or change of bank details |
+| **Smishing** | Phishing by **SMS** or messaging apps (WhatsApp) – e.g. "your account will be blocked, click here" |
+| **Vishing** | Phishing by **voice calls** – e.g. caller claiming to be from IT asking for your password or OTP |
+| **Quishing** | Malicious **QR codes** leading to fake sites |
+| **Clone phishing** | A copy of a genuine earlier email with a malicious link replaced |
+| **Pretexting / impersonation in person** | Someone posing as a vendor engineer, auditor or new doctor to gain access to areas or computers; **tailgating** through secure doors |
+
+- **Red flags of a phishing message**:
+  - **Urgency or threats** – "Your account will be suspended in 24 hours", "Immediate action required".
+  - **Unexpected requests** for passwords, OTPs, bank details, patient data, gift cards or payments.
+  - **Sender address mismatch** – display name says "IT Support" but the address is from a free email service or a look-alike domain (e.g. "hospltal.org" or extra characters).
+  - **Suspicious links** – hover over the link (without clicking) to see the real address; shortened links; domains that do not match the organisation.
+  - **Unexpected attachments** – especially .zip, .exe, .html, .iso, or office documents asking to "enable content/macros".
+  - **Generic greetings** ("Dear user"), poor grammar or unusual tone (though AI now makes phishing more polished).
+  - **Too good to be true** – prizes, refunds, job offers.
+  - **Requests to bypass normal procedures** – "Do not tell anyone", "pay this supplier today, I'm in a meeting".
+- **What to do**:
+  - **Stop and think** before clicking.
+  - **Do not click links, open attachments or reply** to suspicious messages.
+  - **Verify** through a **separate, known channel** – call the person using a number from the official directory, not the number in the message.
+  - **Report** using the hospital's "report phishing" button or forward to IT security, then delete.
+  - If you **already clicked or entered your password**: **report immediately**, change your password from a safe device, and follow IT instructions – fast reporting limits damage; **you will not be blamed for reporting honestly**.
+  - **Never share OTPs or passwords** with anyone, even someone claiming to be from IT, the bank or the police.
+- **In India**, report cyber fraud at the **National Cyber Crime Reporting Portal (cybercrime.gov.in)** or call the **cyber fraud helpline 1930**; suspicious communications can be reported through the **Sanchar Saathi "Chakshu"** facility of the Department of Telecommunications.
+
+## 4. Insider threats
+- **Insider threat** – a risk to the organisation from people **with legitimate access** – employees, contractors, students, vendors or former staff whose access was not removed.
+- **Types**:
+  - **Malicious insiders** – deliberately steal, sell or misuse data (e.g. selling patient contact details to marketing agents or insurance touts, leaking a celebrity's records to the media, sabotaging systems after dismissal).
+  - **Negligent (careless) insiders** – make mistakes: sending records to the wrong email address, losing an unencrypted laptop, leaving records on a printer, sharing passwords, falling for phishing, using personal apps for patient data.
+  - **Compromised insiders** – their accounts are taken over by external attackers (e.g. through phishing).
+  - **Curious insiders ("snooping")** – view records without a work reason (family, colleagues, VIPs).
+- **Studies** (e.g. Verizon Data Breach Investigations Reports) consistently find that **health care has a high proportion of breaches involving internal actors and human error** – misdelivery, misconfiguration and privilege misuse.
+- **Warning signs** of possible malicious insider activity: accessing large numbers of records unrelated to work, after-hours access, downloading or printing large volumes, attempts to bypass controls, unexplained wealth, conflict with the organisation, plans to leave for a competitor.
+- **Prevention and detection**:
+  - **Background checks** and **confidentiality agreements** for all staff and vendors.
+  - **Least privilege**, RBAC and context-based access (Unit 3).
+  - **Prompt removal of access** for leavers and contract end.
+  - **Audit log monitoring** and alerts for unusual access.
+  - **Data loss prevention (DLP)** tools blocking unauthorised transfers (e.g. to USB or personal email).
+  - **Secure printing** (release by ID card), clean-desk policy.
+  - **Training and culture** – staff understand consequences and feel safe reporting concerns (**whistle-blower** protection).
+  - **Clear disciplinary policy** applied consistently.
+
+## 5. Breach response steps
+- **Personal data breach / security incident** – any event that compromises the **confidentiality, integrity or availability** of personal data (e.g. unauthorised access, disclosure, loss, theft, alteration, destruction, ransomware encryption, records sent to the wrong person).
+- **Examples in hospitals**: discharge summary emailed to the wrong patient; lab report handed to the wrong person; patient list photographed and posted on social media; unencrypted laptop stolen from a car; ransomware encrypting the HIS; staff member viewing a VIP's records; paper records dumped in an open bin; vendor database exposed online.
+- **Incident response life cycle** (based on **NIST SP 800-61**):
+
+| Phase | Key actions |
+|---|---|
+| **1. Preparation** | Incident response policy and plan, **incident response team** (IT security, privacy/DPO, legal, management, communications, clinical leads), contact lists (including CERT-In, police, insurers, vendors), tools, logging, training and **tabletop exercises** |
+| **2. Detection and analysis (identification)** | Recognise and **report** the incident immediately; log it; assess **what happened, when, what data and systems, how many people affected, whether it is ongoing**; classify severity |
+| **3. Containment** | **Stop the breach spreading** – isolate infected systems, disable compromised accounts, reset passwords, block malicious addresses, recall misdirected emails, retrieve lost documents, ask wrong recipients to delete and confirm in writing; **preserve evidence** (logs, images of systems) |
+| **4. Eradication** | Remove malware, close vulnerabilities, patch, remove unauthorised access |
+| **5. Recovery** | Restore systems from **clean backups**, verify integrity, monitor closely, return to normal operations (with downtime procedures meanwhile) |
+| **6. Notification** | Notify **regulators and affected individuals** as required by law (below), plus insurers, partners, and if needed police; communicate honestly with patients and the public |
+| **7. Post-incident review (lessons learned)** | **Root cause analysis**, update controls, policies and training, document everything; disciplinary action where appropriate |
+
+- **Risk assessment for notification** – consider the **type and sensitivity** of data (e.g. HIV status, mental health, financial data), **number of people**, likelihood of **harm** (identity theft, discrimination, distress), whether data was **encrypted**, and whether it has been recovered.
+- **Notifying affected individuals** – in clear language: what happened, what data was involved, possible consequences, what the hospital has done, **what they can do** to protect themselves (e.g. watch for fraud, change passwords), and **contact details** for questions.
+- **Staff role**: **report every suspected breach immediately** – even if you caused it, even if it seems small; do not try to hide it or investigate on your own; follow instructions; keep the matter confidential while it is investigated.
+- **Documentation** – maintain a **breach register** of all incidents (including those not notified to regulators) with facts, effects and actions taken.
+
+## 6. Reporting to CERT-In and other authorities
+- **CERT-In (Indian Computer Emergency Response Team)** – the **national nodal agency for cyber security incident response**, under the **Ministry of Electronics and Information Technology (MeitY)**, designated under **Section 70B of the IT Act**. It collects and analyses incident information, issues alerts and advisories, coordinates responses and provides guidance.
+- **CERT-In Directions (28 April 2022)** – mandatory reporting **within 6 hours** of noticing the incident, for specified types including:
+  - Targeted scanning or probing of critical networks/systems.
+  - **Compromise of critical systems/information**.
+  - **Unauthorised access** to IT systems/data.
+  - Defacement or intrusion into websites.
+  - **Malicious code attacks** – viruses, worms, Trojans, bots, spyware, **ransomware**.
+  - Attacks on servers (database, mail, DNS) and network devices.
+  - **Identity theft, spoofing and phishing attacks**.
+  - Denial of service (DoS/DDoS) attacks.
+  - Attacks on critical infrastructure, SCADA, **IoT devices**.
+  - **Data breach** and **data leak**.
+  - Attacks on applications such as e-governance, e-commerce, **cloud** and AI/ML systems, among others in the list.
+- **How to report**: through the CERT-In incident reporting form on its website or by email (**incident@cert-in.org.in**), phone or fax, with details of the incident, systems affected, indicators of compromise and contact person. The hospital's designated **point of contact** usually reports, after the internal team confirms.
+- **Other reporting obligations in India**:
+  - **Data Protection Board of India** and **affected Data Principals** – for personal data breaches under the **DPDP Act and Rules** (intimation without delay and a detailed report within **72 hours**).
+  - **National Health Authority** – for breaches involving the ABDM ecosystem (HDMP).
+  - **NCIIPC** – for incidents affecting **notified critical information infrastructure**.
+  - **Police / cyber crime cells** – for criminal acts (theft, extortion, fraud); the **National Cyber Crime Reporting Portal (cybercrime.gov.in)** and helpline **1930** for financial fraud.
+  - **Sector regulators** where relevant (e.g. **IRDAI** for insurers, **RBI** for payment issues).
+- **International**: GDPR – supervisory authority within **72 hours**; HIPAA – affected individuals within **60 days** and HHS; many countries have national CERTs/CSIRTs.
+
+## Summary
+- Health care is heavily targeted because records are valuable, downtime is intolerable, devices are often outdated and many users have access; incidents such as WannaCry, AIIMS 2022, Change Healthcare and Synnovis caused serious disruption and harm.
+- Malware includes viruses, worms, Trojans, spyware, rootkits, botnets and ransomware; ransomware enters through phishing, weak remote access or unpatched systems, steals and encrypts data and demands payment; suspected infections should be disconnected (not switched off) and reported immediately; prevention relies on patching, endpoint protection, MFA, least privilege, segmentation and offline backups.
+- Phishing and social engineering (email, spear, BEC, smishing, vishing, quishing, impersonation) exploit urgency, authority and curiosity; check senders, links and requests, verify via known channels, never share OTPs or passwords, and report promptly – even after clicking.
+- Insider threats may be malicious, negligent, compromised or curious; prevent with checks, agreements, least privilege, leaver processes, monitoring, DLP and a reporting culture.
+- Breach response follows preparation, detection, containment, eradication, recovery, notification and lessons learned, with risk assessment, clear notification to individuals and a breach register.
+- In India, cyber incidents must be reported to CERT-In within 6 hours; personal data breaches to the Data Protection Board and affected individuals; ABDM breaches to the NHA; crimes to the police and cybercrime.gov.in (helpline 1930).
+
+## Check your understanding
+1. Give five reasons why hospitals are targeted by cyber criminals.
+2. Describe two major health-care cyber incidents and their effects.
+3. Distinguish a virus, a worm and a Trojan.
+4. How does ransomware usually enter an organisation and what is double extortion?
+5. What should you do if you suspect your computer has ransomware?
+6. List eight measures to prevent ransomware.
+7. Define phishing, spear phishing, smishing and vishing.
+8. List eight red flags of a phishing message.
+9. What should you do if you have clicked a phishing link and entered your password?
+10. Describe four types of insider threat with examples.
+11. List the phases of incident response and the key action in each.
+12. What information should be given to individuals affected by a breach?
+13. What are the CERT-In reporting requirements and how is an incident reported?
+14. List four other authorities to which breaches may need to be reported in India.
+
+## Answers
+1. Any five: valuable records that cannot be cancelled, pressure to pay because downtime harms patients, many outdated connected devices, many users and shared workstations, limited security budgets, vendors with remote access.
+2. Any two: WannaCry 2017 – disrupted about a third of NHS trusts with cancelled appointments; AIIMS New Delhi 2022 – ransomware forced manual operations for about two weeks; Change Healthcare 2024 – disrupted US claims and pharmacies nationally; Synnovis 2024 – disrupted blood tests and transfusions in London.
+3. Virus – attaches to files and spreads when they are run; worm – spreads by itself across networks exploiting vulnerabilities; Trojan – disguised as legitimate software to give access or deliver other malware.
+4. Through phishing emails, stolen or weak remote access passwords, unpatched internet-facing systems, compromised vendors or USB drives; double extortion – encrypting data and also threatening to publish stolen data.
+5. Do not try to fix it or pay; disconnect from the network but do not switch off unless told; report immediately to IT with details; warn colleagues; follow incident and downtime procedures.
+6. Any eight: patching, endpoint protection, email filtering, MFA, disabling unnecessary remote access, least privilege, network segmentation, offline/immutable tested backups, allow-listing, disabling macros, blocking USB storage, medical device security, staff training and phishing simulations.
+7. Phishing – fraudulent messages imitating trusted sources to trick people; spear phishing – targeted phishing using personal or organisational details; smishing – phishing by SMS or messaging apps; vishing – phishing by voice calls.
+8. Any eight: urgency or threats, requests for passwords, OTPs or payments, sender mismatch or look-alike domains, suspicious links, unexpected attachments or requests to enable macros, generic greetings or odd language, too-good-to-be-true offers, requests to bypass procedures or keep secret.
+9. Report immediately to IT security, change the password from a safe device, follow IT instructions; honest prompt reporting limits damage.
+10. Malicious – selling patient data; negligent – emailing records to the wrong person or losing an unencrypted laptop; compromised – account taken over through phishing; curious – viewing a celebrity's or colleague's record without reason.
+11. Preparation (plan, team, training); detection and analysis (report, assess scope); containment (isolate, disable accounts, recover data, preserve evidence); eradication (remove malware, patch); recovery (restore from clean backups, monitor); notification (regulators and individuals); lessons learned (root cause analysis, improvements).
+12. What happened, what data was involved, possible consequences, what the hospital has done, what they can do to protect themselves and contact details for questions.
+13. Specified cyber incidents must be reported within 6 hours of noticing them, logs kept for 180 days; report via the CERT-In incident form, email incident@cert-in.org.in, phone or fax, usually by the designated point of contact.
+14. Any four: Data Protection Board of India (and affected individuals), National Health Authority, NCIIPC, police/cyber crime cells and cybercrime.gov.in, sector regulators such as IRDAI or RBI.
+
+=== Unit 5 – Release of Information: Study Notes
+## What you will learn in this unit
+- How to process requests for medical records from patients and others
+- Handling legal, court and police requests
+- Medico-legal records – special care and custody
+- Retention periods and secure destruction of records
+- Logging and accounting for disclosures
+
+> Why this matters to you: medical records are released many times a day – to patients, insurers, lawyers, police and other hospitals. Each release must be authorised, accurate, limited to what is needed and recorded. A wrong release can breach the law and harm the patient; a refused or delayed legitimate release can also harm care and rights.
+
+## 1. Release of information (ROI) principles
+- **Release of information (ROI)** – the process of **disclosing protected health information** from medical records to the **patient or other authorised persons**, according to law and policy. In many hospitals it is handled by the **Medical Records Department (MRD)** or **Health Information Management (HIM)** department.
+- **Key principles**:
+  - **Authorisation** – release only with a valid **patient consent/authorisation**, a **legal requirement**, or an approved purpose under policy (e.g. continuity of care within the treating team).
+  - **Verification of identity** – confirm the identity and authority of the requester.
+  - **Minimum necessary** – release only the information needed for the stated purpose (e.g. an insurer may need the discharge summary and bills, not psychiatric notes).
+  - **Accuracy** – release the correct record of the correct patient; check every page.
+  - **Timeliness** – meet legal timelines (e.g. **72 hours** for copies under medical council regulations; NHRC Charter timelines).
+  - **Security in transmission** – use secure methods (sealed envelope, registered post, encrypted email or approved portals; ABDM consent-based exchange).
+  - **Documentation** – record every disclosure (Section 5 of this unit).
+  - **Originals stay in the hospital** – provide **certified copies**; originals are released only on a **court order** or legal requisition, against a receipt, after keeping a copy.
+- **Policy and roles**: the hospital should have a written **ROI policy and SOP**, specifying who can authorise and process requests, forms, fees (reasonable copying charges), timelines, special categories and escalation for doubtful cases.
+
+## 2. Requests for records
+- **Types of requesters and requirements**:
+
+| Requester | Requirements (typical – follow law and policy) |
+|---|---|
+| **Patient (adult with capacity)** | Written request (form), proof of identity; entitled to copies of their records; certain information may be withheld only where law allows (e.g. serious harm, third-party information) |
+| **Legal guardian / parent of a minor** | Proof of relationship or guardianship; consider confidentiality of older adolescents per law and policy |
+| **Authorised representative / relative** | **Written authorisation (consent letter) from the patient** plus identity proofs of both; or legal documents (power of attorney, nominee under DPDP, court-appointed guardian) |
+| **Legal heirs (deceased patient)** | Death certificate, proof of relationship/legal heirship, identity proof; release as per policy and law |
+| **Other treating doctors and hospitals** | Referral request; continuity of care; patient informed/consented (ABDM consent for digital exchange) |
+| **Insurance companies / TPAs** | Patient's **signed claim form/authorisation** (usually obtained at admission or claim); release only documents required for the claim |
+| **Employers** | Only with **specific written consent** of the employee-patient, limited to fitness or relevant information |
+| **Government programmes and public health authorities** | As required by law (notifiable diseases, programme reporting) |
+| **Researchers** | Ethics committee approval; de-identified data or patient consent |
+| **Police and courts** | See Section 3 |
+| **Media** | **Never** without the patient's explicit written consent; hospital spokesperson only |
+
+- **ROI processing steps**:
+  1. **Receive** the request in writing on the hospital's form (or letter), with date and time stamped.
+  2. **Log** it in the ROI register/system.
+  3. **Verify identity and authority** of the requester and check the **validity of the authorisation** (patient's signature, date, specific records, purpose, expiry, recipient named).
+  4. **Locate the record** using two identifiers (name and UHID/date of birth) and confirm it is the right patient.
+  5. **Review the request scope** and the record for sensitive information (HIV, mental health, sexual assault, substance use, genetic information, third-party information) requiring special handling.
+  6. **Prepare copies** of only the requested/necessary documents; check each page belongs to the patient.
+  7. **Certify** copies as true copies (stamp, signature, date) if required.
+  8. **Obtain approval** from the authorised officer (e.g. Medical Records Officer, Medical Superintendent) as per policy.
+  9. **Release** securely – hand over against identity check and signature, or send by secure method; collect fees if applicable.
+  10. **Document** the disclosure in the log and the patient's record.
+- **Common errors to avoid**: releasing to someone **without proper authorisation** (e.g. an unverified relative), **wrong patient** pages mixed in, releasing **more than needed**, missing pages, delays, **giving information over the phone** without verification, and failing to log the disclosure.
+- **Telephone and verbal enquiries**: provide information only after verifying identity and authority (e.g. using a password agreed with the patient or call-back to a registered number); general condition updates to family only as the patient has agreed.
+- **Patient-facing portals and apps** – patients increasingly download their own reports; ROI policies should cover digital access and ABDM-linked records.
+
+## 3. Legal and police requests
+- **Court orders and summons**:
+  - **Summons to produce documents** (**subpoena duces tecum** in other jurisdictions) – the court orders the hospital to **produce records**; the records custodian attends court with the **original record** (or certified copies, as directed) and gives evidence about their authenticity.
+  - **Summons to give evidence** – a doctor or staff member is required to attend and testify.
+  - The hospital should **verify** the order, inform the legal cell/medical superintendent, prepare the record, **keep a complete copy** before sending originals, and obtain a **receipt** for any originals handed over.
+  - Under the **Bharatiya Nagarik Suraksha Sanhita (BNSS), 2023** (which replaced the Code of Criminal Procedure from **1 July 2024**), courts and police officers have powers to require production of documents (e.g. **Section 94 BNSS**, formerly Section 91 CrPC); electronic records may be produced with the certificate required under the **Bharatiya Sakshya Adhiniyam, 2023 (Section 63)**.
+- **Police requests**:
+  - Police may request records in **criminal investigations** (e.g. injury cases, sexual offences, poisoning, deaths).
+  - Requests should be **in writing on official letterhead**, signed by an authorised officer, stating the **case number (FIR) and the legal provision** and the specific information required.
+  - **Verify** the officer's identity; check with the legal cell or medical superintendent if in doubt.
+  - Provide **copies** (certified) of the relevant documents, **not originals** unless legally seized under proper process (with seizure memo and receipt).
+  - Record the disclosure.
+  - Hospitals have **legal duties to inform police** in certain cases (e.g. medico-legal cases, **POCSO** sexual offences against children, **acid attack** and rape victims' treatment information under the **BNSS/BNS**, deaths in suspicious circumstances).
+- **Other legal requests**:
+  - **Consumer forum and medical negligence cases** – records produced as directed.
+  - **Insurance and workers' compensation** disputes.
+  - **Lawyers' letters** – a lawyer acting for the patient needs the **patient's written authorisation**; a lawyer acting for another party needs a **court order**.
+  - **RTI requests** (public hospitals) – personal information of patients is **exempt** unless the requester is the patient or the larger public interest justifies it (Section 8(1)(j), as amended).
+- **Sensitive categories need extra care**:
+  - **Mental health records** – Mental Healthcare Act 2017 restrictions.
+  - **HIV status** – HIV Act 2017 – disclosure only with informed consent or as specified (e.g. court order with appropriate safeguards).
+  - **Sexual assault records** – victim's identity must **not be disclosed** (Section 72 of the **Bharatiya Nyaya Sanhita, 2023** – formerly Section 228A IPC); records handled under the **MoHFW Guidelines and Protocols: Medico-legal care for survivors/victims of sexual violence (2014)**.
+  - **MTP records** – confidential register; disclosure only as permitted by the MTP regulations.
+  - **PCPNDT records** – to appropriate authorities.
+
+## 4. Medico-legal records
+- **Medico-legal case (MLC)** – a case of injury or illness in which, after history and examination, the doctor thinks that **investigation by law enforcement** is required to establish responsibility. Examples: **road traffic accidents**, **assault**, **burns**, **poisoning** (suicidal, homicidal or accidental), **firearm and stab injuries**, **sexual offences**, **suspected suicide or homicide**, **unnatural deaths**, **brought-dead** cases, unconscious patients with unknown cause, **suspected child abuse**, **dowry-related injuries**, **industrial accidents**, **animal bites** in some policies, and cases referred from police or courts.
+- **Duties in MLCs**:
+  - **Treat first** – emergency treatment must **never be delayed** for police formalities (Supreme Court in **Pt. Parmanand Katara v. Union of India, 1989**).
+  - **Register as MLC** in the emergency/MLC register with a unique **MLC number**.
+  - **Inform the police** (intimation to the local police station) as per law and hospital policy; record date, time, name of officer informed.
+  - **Document carefully**: identification marks, history in the patient's words, findings (injuries – type, size, location, age), samples collected (with chain of custody), treatment, and opinions.
+  - **Preserve evidence** – clothing, bullets, foreign bodies, samples (blood, gastric lavage, swabs) – **sealed, labelled and handed over** to police with a **receipt** and **chain-of-custody** documentation.
+  - **Injury reports, wound certificates, sexual assault forensic examination forms, dying declarations** (when required, recorded according to law), **post-mortem requisitions**.
+- **Custody of MLC records**:
+  - MLC records are **kept separately** or flagged, in **secure (locked) storage** with **restricted access**; many hospitals store them in a separate MLC section of the MRD.
+  - **Originals are never released** without a court order; copies only to authorised police or court.
+  - **Longer retention** – MLC records are usually kept **permanently or for a long period** (often recommended at least **10 years** or until the case is finally closed, per state rules and hospital policy).
+  - Electronic MLC records must be protected with audit trails; any later corrections must be **addenda**, never alterations.
+- **Common mistakes to avoid**: incomplete documentation of injuries, altering records after the event (a serious offence), losing evidence, breaking the chain of custody, releasing information to unauthorised people (including the media and relatives of the accused), and delays in police intimation.
+
+## 5. Retention and destruction
+- **Retention** – keeping records for the period required by **law, regulation, accreditation standards, clinical need and research**; **destruction** – secure disposal at the end of that period.
+- **Typical retention periods in India** (check current state rules and hospital policy):
+
+| Record | Typical minimum retention |
+|---|---|
+| **Indoor (IPD) records** | **3 years** (medical council regulations – minimum); many hospitals keep **5–10 years** or longer |
+| **OPD records** | Often 3 years (as per policy) |
+| **Medico-legal case records** | Long-term or **permanent**; at least until all legal proceedings are complete (commonly 10 years or more) |
+| **Records of minors** | Until the child reaches majority plus a set period (commonly until age 21 or longer, per policy), because claims can be filed later |
+| **PCPNDT records (Form F, images)** | **2 years** or until the disposal of any proceedings |
+| **MTP records** | **5 years** (admission register) as per MTP regulations |
+| **Death records and MCCD** | Long-term/permanent (policy); death registration is held by the registrar |
+| **Blood bank/centre records** | As per Drugs and Cosmetics Rules (e.g. at least 5 years for many records), longer for donor–recipient traceability |
+| **Radiology images and reports** | Per hospital policy and AERB guidance (often several years; longer for children and MLCs) |
+| **Electronic health records** | The **EHR Standards 2016** recommend retaining for the **patient's lifetime** in principle |
+
+- **Internationally**: e.g. **England NHS Records Management Code of Practice** – adult hospital records commonly **8 years** after the last treatment, children's records until the **25th birthday** (or 26th if 17 at the end of treatment), maternity records **25 years**, mental health records **20 years**; **USA** – varies by state (often 5–10 years for adults).
+- **Retention schedule** – a documented list of each record type, retention period, legal basis, storage location and destruction method, approved by the **medical records committee**.
+- **Storage during retention**: active records in the MRD; inactive records in a secure **record room** or off-site storage; **digitisation (scanning)** of paper records with quality checks and indexing; electronic archive with backups and migration to new formats as technology changes.
+- **Destruction process**:
+  1. Identify records due for destruction from the retention schedule (exclude records under **legal hold** – litigation, investigation, MLC, audit).
+  2. Prepare a **destruction list** (patient IDs, record type, date range) – approved by the **medical records committee/authorised officer**.
+  3. Destroy securely:
+     - **Paper** – **shredding** (cross-cut), **pulping** or **incineration** – never ordinary waste or sale as scrap paper.
+     - **Electronic** – **secure deletion/wiping** to recognised standards (e.g. NIST SP 800-88 "clear, purge, destroy"), **degaussing** or **physical destruction** of disks and devices; remember backups.
+     - **Films and images** – secure destruction or silver-recovery processes with confidentiality controls.
+  4. Use an approved **vendor** under contract with confidentiality obligations; obtain a **certificate of destruction**.
+  5. Record the destruction in a **destruction register** (what, when, how, by whom, authorised by whom) – retained permanently.
+- **Disposing of devices** – computers, photocopiers/printers (which have hard drives), phones and USB drives must be **wiped or destroyed** before disposal, sale, return to vendors or donation.
+
+## 6. Logging disclosures
+- **Disclosure log (accounting of disclosures)** – a record of **every release** of patient information outside routine care operations.
+- **Each entry should include**:
+  - Date and time of the request and of the release.
+  - Patient name and UHID.
+  - **Requester's name, organisation and relationship/authority**.
+  - **Purpose** of the request.
+  - **Legal basis** (patient authorisation, court order with number, police letter with FIR number, statutory requirement).
+  - **Description of information released** (documents and dates covered).
+  - **Method of release** (in person, post, secure email, portal).
+  - **Name of staff** who processed and approved it.
+  - Fees collected (if any) and receipt number.
+  - Acknowledgement/signature of the recipient where applicable.
+- **Purposes of the disclosure log**:
+  - **Accountability and audit** – shows releases were authorised and appropriate.
+  - **Patient rights** – patients can be told who received their information (a right under HIPAA's "accounting of disclosures"; supported by DPDP's right to information about sharing and by ABDM consent logs).
+  - **Investigations** – helps trace breaches and complaints.
+  - **Legal defence** – evidence that the hospital followed the law.
+- **Electronic logging** – HIS/EHR systems should log releases, printing and exports automatically, and the ROI module should link requests, authorisations and released documents.
+- **Periodic audit of ROI** – sample requests are checked for valid authorisation, identity verification, minimum necessary release, timeliness and complete logging; findings lead to corrective action and training.
+
+> In India: NABH standards (IMS chapter) require hospitals to have policies on **release of information**, **retention**, **destruction** and **confidentiality**; state health departments and the **Directorate General of Health Services (DGHS)** have issued guidance on retention of records in public hospitals; the **NHRC Charter of Patients' Rights** and the **Clinical Establishments Rules** require hospitals to give patients copies of their records.
+
+## Summary
+- Release of information requires authorisation, identity verification, minimum necessary disclosure, accuracy, timeliness, secure transmission, documentation and retention of originals, under a written ROI policy.
+- Different requesters (patients, guardians, representatives, heirs, other providers, insurers, employers, researchers, media) need different authorisations; ROI follows receive, log, verify, locate, review, prepare, certify, approve, release and document steps.
+- Court summons and police requests must be verified and in writing; provide certified copies, release originals only under legal process with receipts; BNSS and Bharatiya Sakshya Adhiniyam (2023) govern production of documents and electronic records; sensitive categories (mental health, HIV, sexual assault, MTP, PCPNDT) have special protections.
+- Medico-legal cases require treatment first, MLC registration, police intimation, careful documentation, evidence preservation with chain of custody and secure, long-term custody of records with restricted access.
+- Retention follows a schedule based on law and policy (e.g. IPD minimum 3 years, MLC long-term, PCPNDT 2 years, MTP 5 years, EHR lifetime in principle); destruction is authorised, secure (shredding, wiping, physical destruction), certified and registered, excluding records under legal hold.
+- Every disclosure is logged with date, patient, requester, purpose, legal basis, information released, method and staff, supporting accountability, patient rights, investigations and audit.
+
+## Check your understanding
+1. List eight principles of release of information.
+2. What documents are needed when a relative requests a patient's records?
+3. Describe the ten steps of processing an ROI request.
+4. List five common ROI errors.
+5. How should a hospital respond to a court summons to produce records?
+6. What should a valid police request for records contain?
+7. Which laws protect the confidentiality of mental health, HIV and sexual assault records in India?
+8. Define a medico-legal case and list eight examples.
+9. List the duties of hospital staff in an MLC.
+10. How should MLC records be stored and released?
+11. State typical retention periods for IPD, MLC, PCPNDT and MTP records in India.
+12. Describe the secure destruction process for medical records.
+13. What information should a disclosure log contain and why is it important?
+
+## Answers
+1. Authorisation, identity verification, minimum necessary, accuracy, timeliness, secure transmission, documentation, retention of originals (certified copies only).
+2. A written authorisation (consent letter) signed by the patient and identity proofs of the patient and the relative, or legal documents such as power of attorney, guardianship or nomination.
+3. Receive in writing, log, verify identity and authority, locate the correct record, review scope and sensitive content, prepare only necessary copies, certify copies, obtain approval, release securely, document the disclosure.
+4. Any five: release without valid authorisation, wrong-patient pages, releasing more than necessary, missing pages, delays, unverified phone disclosures, failure to log.
+5. Verify the order, inform the legal cell or medical superintendent, prepare the record, keep a complete copy, produce originals or certified copies as directed, obtain a receipt and log the disclosure; the custodian attends court if required.
+6. Official letterhead, signature and identity of an authorised officer, case/FIR number, legal provision and the specific information required.
+7. Mental Healthcare Act 2017, HIV and AIDS (Prevention and Control) Act 2017, Bharatiya Nyaya Sanhita 2023 Section 72 (non-disclosure of sexual assault victim identity), plus MoHFW medico-legal guidelines.
+8. A case where, after history and examination, the doctor considers that police investigation is needed to establish responsibility; examples – road traffic accidents, assault, burns, poisoning, firearm or stab injuries, sexual offences, suspected suicide or homicide, unnatural deaths, brought-dead cases, unexplained unconsciousness, suspected child abuse, dowry-related injuries, industrial accidents.
+9. Treat first without delay, register as MLC, inform police, document carefully (history, injuries, samples, treatment, opinion), preserve evidence with chain of custody, prepare required reports.
+10. Separately or flagged in secure locked storage with restricted access and audit trails; retained long-term; originals released only on court order with receipt, certified copies only to authorised police or court.
+11. IPD – minimum 3 years (often 5–10); MLC – long-term or permanent, at least until proceedings end; PCPNDT – 2 years or until proceedings are disposed of; MTP – 5 years.
+12. Identify records due (excluding legal holds), prepare and approve a destruction list, destroy securely (shredding, pulping, incineration; secure wiping, degaussing or physical destruction of media), use a contracted vendor and obtain a certificate, record in a destruction register.
+13. Date and time, patient name and UHID, requester and authority, purpose, legal basis, information released, method, staff who processed and approved, fees, recipient acknowledgement; it provides accountability, supports patient rights, helps investigations, defends the hospital legally and enables audit.
+
+=== Practical Guide – Health Data Privacy & Security
+## How to use this guide
+Complete these exercises in the classroom, computer laboratory and the hospital's IT, medical records and quality departments under supervision. Use only fictitious or anonymised data, never real patient information, and never attempt to test or bypass security controls on live systems. Your supervisor signs each item when you are competent. Critical items are marked ★.
+
+## 1. Access-control setup exercise
+- ★ Designs a role-based access matrix for six hospital roles (front office, doctor, nurse, laboratory technician, billing, medical records) applying least privilege and segregation of duties.
+- Configures users and roles in a demo HIS or open-source system (training environment) and tests that each role can access only what it should.
+- ★ Demonstrates good session practices – creating a strong passphrase, enabling MFA on a training account, locking the screen and logging out.
+- Reviews a sample audit log and identifies suspicious access (e.g. after-hours access to a VIP record) and the action required.
+
+## 2. Phishing identification quiz
+- ★ Correctly classifies at least 9 out of 10 sample messages (emails, SMS, WhatsApp, calls) as genuine or phishing and names the red flags in each.
+- Demonstrates hovering over links to check the real address and verifying a request through a separate known channel.
+- ★ Demonstrates the correct reporting procedure for a suspicious email and for a suspected malware infection (disconnect, do not switch off, report).
+
+## 3. Release-of-information processing
+- ★ Processes three simulated ROI requests (patient, relative with authorisation, insurance company) through all steps: verification, locating the record, minimum necessary selection, certification, approval, release and logging.
+- Identifies what is wrong with three invalid requests (e.g. unverified relative by phone, police request without FIR details, lawyer without patient authorisation) and explains the correct response.
+- Completes a disclosure log entry and an MLC record checklist for a simulated case.
+
+## 4. Breach-response tabletop exercise
+- ★ Takes part in a tabletop exercise on a scenario (e.g. ransomware attack on the HIS or discharge summaries emailed to the wrong patient) and describes actions for each phase: detection, containment, eradication, recovery, notification and lessons learned.
+- Drafts a short internal incident report and a plain-language notification letter to affected patients.
+- States the reporting timelines for CERT-In (6 hours) and the Data Protection Board (detailed report within 72 hours) and identifies who in the hospital makes these reports.
+
+## 5. Privacy audit checklist
+- ★ Conducts a walk-round privacy audit of a ward, front office or MRD using a checklist: screens facing away from the public, screen locks, records secured, no patient information on display boards visible to visitors, shredding bins, discreet communication, posted privacy notice, secure printers.
+- Reviews the hospital's privacy notice and consent forms against data protection principles (purpose, minimisation, rights, contact details, language).
+- Prepares an audit report with findings, risk ratings and recommended corrective actions.
+- Checks a retention schedule and a destruction register for completeness.
+
+## Self-check: am I ready?
+- I can explain privacy, confidentiality and security, patients' data rights, valid consent and data protection principles.
+- I know the main requirements of the DPDP Act 2023, IT Act, CERT-In directions, ABDM Health Data Management Policy, medical records rules, and the basics of HIPAA and GDPR.
+- I use strong passwords and MFA, lock my screen, never share my login and access only what my role requires.
+- I can recognise phishing, malware and insider threats and report incidents immediately.
+- I can process release-of-information requests correctly, handle medico-legal records safely, follow retention and destruction rules and log every disclosure.

@@ -1,0 +1,942 @@
+SUBJECT: Airway Management, Oxygen & Ventilation
+
+=== Unit 1 – Airway Anatomy & Assessment: Study Notes
+## What you will learn in this unit
+- The structure of the upper and lower airway
+- Airway differences in infants and children
+- The physiology of breathing and gas exchange
+- Recognising airway obstruction
+- Recognising respiratory distress and respiratory failure
+- Predicting a difficult airway
+
+> Why this matters to you: a blocked airway kills within minutes – faster than almost any other emergency. In every resuscitation sequence (ABCDE, CAB in cardiac arrest), the airway and breathing come first. Knowing the anatomy and the warning signs lets you act before the patient deteriorates.
+
+## 1. The upper airway
+- The **airway** is the passage that carries air from the outside to the **alveoli**, where gas exchange takes place. It is divided at the **vocal cords (glottis)** into the **upper** and **lower** airway.
+- **Structures of the upper airway**:
+
+| Structure | Key features | Relevance to airway care |
+|---|---|---|
+| **Nose and nasal cavity** | Warms, humidifies and filters air; rich blood supply; turbinates | Nasopharyngeal airway insertion; nosebleeds from trauma or NPA insertion |
+| **Mouth (oral cavity)** | Teeth, tongue, hard and soft palate | Loose teeth, dentures and secretions can obstruct; oropharyngeal airway route |
+| **Tongue** | Large muscle attached to the mandible and hyoid | **The most common cause of airway obstruction in an unconscious patient** – it falls back against the posterior pharynx when muscle tone is lost |
+| **Pharynx** | **Nasopharynx, oropharynx, laryngopharynx (hypopharynx)** | Shared path for food and air; site of vomit, blood and foreign body obstruction |
+| **Epiglottis** | Leaf-shaped flap of cartilage | Covers the larynx during swallowing; **epiglottitis** can cause sudden obstruction |
+| **Vallecula** | Pocket between the base of the tongue and the epiglottis | Where the curved (Macintosh) laryngoscope blade tip is placed |
+| **Larynx (voice box)** | Thyroid cartilage (Adam's apple), **cricoid cartilage** (the only complete ring), vocal cords, arytenoids | Narrowest part of the adult airway is at the vocal cords; **laryngospasm** can close the airway |
+| **Cricothyroid membrane** | Between the thyroid and cricoid cartilages | Site for emergency **surgical airway** (cricothyroidotomy) – a doctor/advanced provider skill |
+
+- **Protective reflexes** – **gag**, **cough** and **swallow** reflexes protect the airway; they are lost as consciousness decreases. Patients with a **GCS of 8 or less** ("GCS 8 – intubate") usually cannot protect their airway.
+
+## 2. The lower airway
+- **Trachea** – a tube about **10–12 cm** long in adults, held open by **C-shaped cartilage rings** (open at the back where it lies against the oesophagus); it divides at the **carina** (level of the sternal angle, about T4–T5) into the right and left **main bronchi**.
+- **Right main bronchus** is **shorter, wider and more vertical** than the left – so **inhaled foreign bodies** and an **endotracheal tube inserted too deep** usually enter the **right** side.
+- **Bronchi → bronchioles → terminal bronchioles → respiratory bronchioles → alveolar ducts → alveoli**.
+- **Bronchioles** have no cartilage; smooth muscle can constrict (**bronchospasm** in asthma, anaphylaxis).
+- **Alveoli** – about **300–500 million** tiny air sacs with a huge surface area (about **70 m²**) and a very thin wall surrounded by capillaries; **surfactant** reduces surface tension and prevents collapse.
+- **Lungs** – right lung has **three lobes**, left lung **two** (with space for the heart); each surrounded by **pleura** (visceral and parietal layers with a thin fluid-filled pleural space). Air (**pneumothorax**) or blood (**haemothorax**) in this space collapses the lung.
+- **Muscles of breathing** – the **diaphragm** is the main muscle (supplied by the **phrenic nerve, C3–C5** – "C3, 4, 5 keeps the diaphragm alive"; high spinal injury can stop breathing); **external intercostals**; **accessory muscles** (sternocleidomastoid, scalene, trapezius, abdominal muscles) are used in respiratory distress.
+- **Dead space** – air in the conducting airways that does not take part in gas exchange (about **150 ml** in adults, roughly 2 ml/kg); shallow breathing ventilates mostly dead space – one reason why **rapid shallow breathing is ineffective**.
+
+## 3. Paediatric airway differences
+- Children are not small adults – their anatomy changes airway management:
+
+| Feature in infants and children | Consequence for airway care |
+|---|---|
+| **Large head and prominent occiput** | Head flexes forward when lying flat – place a **towel under the shoulders** (infants) to achieve a **neutral "sniffing" position**; avoid over-extension |
+| **Large tongue** relative to the mouth | Obstructs easily; OPA sizing important |
+| **Small, soft, narrow airway** | Small amounts of swelling or secretions cause large increases in resistance (resistance rises sharply as radius falls) |
+| **Infants are preferential nose breathers** (up to about 4–6 months) | Blocked nose (secretions) causes distress – suction the nose |
+| **Larynx higher (C3–C4)** and more anterior; **floppy, U-shaped epiglottis** | Straight (Miller) blade often used for intubation in infants |
+| **Narrowest part traditionally described at the cricoid ring** (in young children) | Cuffed tubes now commonly used with careful cuff pressure |
+| **Short trachea** | Tube can easily slip into a bronchus or out of the trachea with head movement |
+| **Soft, compliant chest wall; diaphragm-dependent breathing** | Recession (in-drawing) seen early in distress; gastric distension from BVM impairs breathing |
+| **Higher metabolic rate and oxygen consumption; smaller oxygen reserve** | **Desaturate much faster** during apnoea |
+| **Higher normal respiratory rates** | Use age-appropriate normal values |
+
+- **Normal respiratory rates (at rest, approximate)**: newborn **30–60**/min; infant (1–12 months) **30–53**; toddler (1–2 years) **22–37**; preschool (3–5 years) **20–28**; school-age (6–11 years) **18–25**; adolescent (12–15 years) **12–20**; adult **12–20**/min.
+- **Respiratory failure is the most common cause of cardiac arrest in children** – so early recognition and good oxygenation and ventilation are crucial.
+
+## 4. Physiology of breathing and gas exchange
+- **Ventilation** – the movement of air in and out of the lungs. **Inspiration** is active: the diaphragm contracts and moves down, intercostals lift the ribs, chest volume increases, pressure inside falls below atmospheric pressure, air flows in. **Expiration** at rest is passive (elastic recoil).
+- **Tidal volume (VT)** – air moved in one normal breath: about **6–8 ml/kg** (about **500 ml** in an adult).
+- **Minute ventilation** = **tidal volume × respiratory rate** (e.g. 500 ml × 12 = **6 L/min**). Both rate and depth matter.
+- **Control of breathing** – the **respiratory centre in the brainstem (medulla and pons)** responds mainly to **carbon dioxide** (via pH changes) detected by **central chemoreceptors**; **peripheral chemoreceptors** (carotid and aortic bodies) respond to low oxygen. In some patients with **chronic CO₂ retention (some COPD)**, the drive depends more on low oxygen – so uncontrolled high-flow oxygen can worsen CO₂ retention (Unit 4).
+- **Gas exchange (respiration)**: oxygen **diffuses** from the alveoli (high partial pressure) into the blood; CO₂ diffuses from blood into the alveoli. Requirements: **ventilation (V)** of alveoli, **perfusion (Q)** by blood, and a thin, healthy **alveolar–capillary membrane**. **V/Q mismatch** (e.g. pneumonia, pulmonary embolism) causes hypoxaemia.
+- **Oxygen transport**: about **98 %** of oxygen in blood is carried bound to **haemoglobin**; **SpO₂** (pulse oximetry) measures the percentage of haemoglobin saturated with oxygen; normal **94–98 %** in healthy adults.
+- **Partial pressures** (arterial blood gas, normal): **PaO₂ 75–100 mmHg (10–13 kPa)**, **PaCO₂ 35–45 mmHg (4.7–6.0 kPa)**, **pH 7.35–7.45**.
+- **Oxygen–haemoglobin dissociation curve** – S-shaped: SpO₂ stays high until PaO₂ falls to about 60 mmHg (SpO₂ about 90 %), then **falls steeply** – so an SpO₂ below 90 % means the patient is on the steep part of the curve and can deteriorate rapidly.
+- **Hypoxia** – insufficient oxygen at tissue level; **hypoxaemia** – low oxygen in arterial blood. **Hypercapnia** – raised CO₂ (from hypoventilation) causing drowsiness, headache, flushed skin, bounding pulse, flapping tremor and acidosis.
+- **Pulse oximetry limitations**: unreliable with **poor perfusion** (shock, cold extremities), **motion**, **nail polish**, bright ambient light, **carbon monoxide poisoning** (falsely normal – CO-haemoglobin is read as oxyhaemoglobin), severe anaemia; may **overestimate saturation in people with darker skin** (an issue highlighted internationally since 2020 – interpret with clinical signs); it measures oxygenation, **not ventilation** (CO₂) – a patient on oxygen can have a normal SpO₂ while CO₂ rises.
+
+## 5. Airway obstruction
+- **Causes**:
+  - **Tongue and soft tissues** in the unconscious patient (most common).
+  - **Foreign bodies** – food, toys, coins, dentures.
+  - **Fluids** – **vomit, blood, secretions**.
+  - **Swelling (oedema)** – anaphylaxis, burns and smoke inhalation, angio-oedema, infections (epiglottitis, croup, deep neck abscess).
+  - **Trauma** – facial fractures, neck injuries, laryngeal injury.
+  - **Laryngospasm and bronchospasm**.
+  - **Tumours**.
+- **Partial vs complete obstruction**:
+
+| Feature | Partial obstruction | Complete obstruction |
+|---|---|---|
+| **Air movement** | Some air moves | No air movement |
+| **Sounds** | **Noisy breathing** – snoring, gurgling, stridor, wheeze | **Silent** – no breath sounds despite effort |
+| **Patient behaviour** | Conscious patient may cough, speak with difficulty | Cannot speak, cough or breathe; clutches the throat (universal choking sign) |
+| **Chest movement** | Present, may show recession | **See-saw (paradoxical) movement** – chest draws in as the abdomen rises |
+| **Colour** | May be normal or cyanosed | Rapid cyanosis, then unconsciousness |
+
+- **Abnormal airway sounds and their meaning**:
+  - **Snoring** – partial obstruction by the **tongue/soft palate** → airway manoeuvre, adjunct.
+  - **Gurgling** – **fluid** in the upper airway → **suction**.
+  - **Stridor** – high-pitched sound, usually on inspiration – **upper airway narrowing** at the larynx (foreign body, croup, epiglottitis, anaphylaxis, burns) → **urgent** – oxygen, keep calm, specialist help.
+  - **Wheeze** – musical, mainly expiratory – **lower airway** narrowing (asthma, COPD, anaphylaxis).
+  - **Hoarse voice** – laryngeal involvement (burns, swelling).
+  - **Silence** in a patient trying to breathe – **complete obstruction** or **silent chest** in severe asthma – **life-threatening**.
+- **Look, listen and feel** – look for chest and abdominal movement, accessory muscle use, colour; listen for breath sounds and noises; feel for air movement at the mouth and nose (in the unconscious patient – for **no more than 10 seconds** when checking for normal breathing in BLS).
+
+## 6. Respiratory distress and respiratory failure
+- **Respiratory distress** – increased **work of breathing** as the body tries to compensate. **Respiratory failure** – the respiratory system **fails to maintain adequate gas exchange**: **Type 1** (hypoxaemic – low PaO₂ < 60 mmHg/8 kPa with normal or low PaCO₂, e.g. pneumonia, pulmonary oedema) and **Type 2** (hypercapnic – PaCO₂ > 45–50 mmHg/6.5 kPa, e.g. COPD exacerbation, opioid overdose, neuromuscular weakness, exhaustion).
+- **Signs of respiratory distress (increased work of breathing)**:
+  - **Tachypnoea** (adult > 20–24/min) – an early and important sign; **respiratory rate is the vital sign most often missed and most predictive of deterioration** (it is a key component of **NEWS2**).
+  - **Accessory muscle use**, **intercostal/subcostal/suprasternal recession** (especially children), **nasal flaring**, **head bobbing** (infants), **grunting** (infants – an attempt to keep alveoli open).
+  - **Tripod positioning** – sitting up, leaning forward with arms braced.
+  - **Speaking in short phrases or words only**.
+  - **Tachycardia**, sweating, anxiety, restlessness.
+  - **Low SpO₂**, abnormal breath sounds.
+- **Signs of impending respiratory failure (late, ominous signs)**:
+  - **Decreasing level of consciousness** – confusion, drowsiness, agitation (hypoxia/hypercapnia).
+  - **Cyanosis** – **central** (lips, tongue) is a late sign of hypoxaemia.
+  - **Slowing respiratory rate or irregular breathing** in a tiring patient (**not** improvement).
+  - **Bradycardia** (especially in children – pre-arrest sign).
+  - **Silent chest**, **exhaustion**, poor respiratory effort, **paradoxical breathing**.
+  - **Falling SpO₂ despite oxygen**.
+- **Action**: call for help early (rapid response/emergency medical services), give **oxygen** to target saturations, position the patient (sitting upright if conscious and no contraindication), treat the cause, and prepare to **assist ventilation** with a bag-valve-mask if breathing is inadequate (Unit 5).
+- **Adequate vs inadequate breathing** – adequate: normal rate, regular rhythm, good chest rise, normal effort, normal colour and mental state; inadequate: too fast or too slow (adult < 8 or > 30/min), shallow, irregular, gasping (**agonal breathing** – occasional gasps – is **not** normal breathing and in an unresponsive patient indicates **cardiac arrest**: start CPR).
+
+## 7. Predicting a difficult airway
+- A **difficult airway** – one in which a trained provider has difficulty with **mask ventilation**, **supraglottic airway insertion**, **laryngoscopy/intubation** or **surgical airway**. Anticipating difficulty allows preparation (experienced help, equipment, backup plans).
+- **LEMON assessment** (for difficult laryngoscopy/intubation):
+  - **L – Look externally**: facial trauma, small mouth/jaw, large tongue, beard, short thick neck, obesity, large incisors, dentures.
+  - **E – Evaluate 3-3-2 rule**: mouth opening ≥ **3 fingers**; hyoid–mental (chin) distance ≥ **3 fingers**; thyroid cartilage to floor of mouth ≥ **2 fingers**.
+  - **M – Mallampati score**: view of oral structures with mouth open and tongue out (Class I – soft palate, uvula and tonsillar pillars visible; Class IV – only hard palate visible; higher class = more difficult).
+  - **O – Obstruction/obesity**: swelling, epiglottitis, abscess, trauma, tumour, morbid obesity.
+  - **N – Neck mobility**: restricted by arthritis, cervical collar/immobilisation for suspected spinal injury.
+- **MOANS** (for difficult **bag-mask ventilation**): **M**ask seal (beard, facial trauma), **O**besity/**O**bstruction, **A**ge > 55, **N**o teeth, **S**tiff lungs/**S**noring (asthma, COPD, pregnancy).
+- **RODS** (difficult **supraglottic airway**): **R**estricted mouth opening, **O**bstruction, **D**isrupted/distorted airway, **S**tiff lungs or cervical spine.
+- **SMART/SHORT** (difficult **surgical airway**): previous **S**urgery, **H**aematoma, **O**besity, **R**adiation, **T**umour.
+- **Physiologically difficult airway** – even when anatomy is normal, patients with **hypoxaemia**, **hypotension/shock**, **severe metabolic acidosis** or **right heart failure** are at high risk of cardiac arrest during intubation – **pre-oxygenate** and resuscitate before airway interventions.
+- **Planning – "Plan A, B, C, D"** (e.g. **Difficult Airway Society, UK** guidelines): Plan A – face mask ventilation and tracheal intubation; Plan B – supraglottic airway device; Plan C – face-mask oxygenation (wake the patient if possible); Plan D – **front-of-neck access** (emergency cricothyroidotomy) in a "**can't intubate, can't oxygenate (CICO)**" situation. Allied health workers support each plan by preparing equipment, monitoring and calling for help.
+
+> In India: emergency airway care is delivered by emergency medical technicians (EMTs) on **108/102 ambulance services**, emergency department nurses, and anaesthesia and OT technicians. National training follows the **Ministry of Health and Family Welfare** and **AIIMS/Indian Resuscitation Council (IRC)** protocols; the **Indian Resuscitation Council's** BLS and ALS guidelines (aligned with ILCOR) are used alongside AHA courses. The **Skill Council for allied healthcare** EMT standards include airway assessment, manoeuvres, suction, oxygen therapy and BVM ventilation as core competencies.
+
+## Summary
+- The upper airway (nose, mouth, tongue, pharynx, epiglottis, larynx) is separated from the lower airway (trachea, bronchi, bronchioles, alveoli) at the vocal cords; the tongue is the commonest cause of obstruction in unconscious patients; the right main bronchus is shorter, wider and more vertical; the diaphragm (C3–C5) is the main breathing muscle.
+- Children have a large occiput and tongue, a small soft airway, a high anterior larynx, a short trachea, a compliant chest, higher respiratory rates and smaller oxygen reserves; respiratory failure is the commonest cause of paediatric cardiac arrest.
+- Minute ventilation = tidal volume × rate; gas exchange needs ventilation, perfusion and a healthy membrane; normal SpO₂ is 94–98 %, PaO₂ 75–100 mmHg and PaCO₂ 35–45 mmHg; the oxygen dissociation curve falls steeply below about 90 %; pulse oximetry has important limitations and does not measure CO₂.
+- Obstruction may be partial (snoring, gurgling, stridor, wheeze) or complete (silence, see-saw breathing, no cough or speech); causes include the tongue, foreign bodies, fluids, swelling, trauma and spasm.
+- Respiratory distress shows tachypnoea, accessory muscle use, recession, nasal flaring, tripod position and broken speech; late signs of failure are reduced consciousness, cyanosis, slowing breathing, bradycardia and a silent chest; agonal gasping in an unresponsive patient means cardiac arrest.
+- Difficult airway prediction uses LEMON (intubation), MOANS (mask ventilation), RODS (supraglottic devices) and SHORT (surgical airway); physiological difficulty and stepwise Plans A–D guide preparation.
+
+## Check your understanding
+1. Name the structures of the upper airway and explain why the tongue commonly obstructs the airway.
+2. Why do inhaled foreign bodies usually enter the right main bronchus?
+3. List six differences between the airway of an infant and an adult and their consequences.
+4. State the normal respiratory rates for a newborn, a school-age child and an adult.
+5. Define tidal volume and minute ventilation and calculate minute ventilation for a VT of 450 ml at 16 breaths/min.
+6. Describe the oxygen–haemoglobin dissociation curve and its importance.
+7. List five limitations of pulse oximetry.
+8. Distinguish partial and complete airway obstruction.
+9. What do snoring, gurgling, stridor and wheeze indicate?
+10. List six signs of respiratory distress and five late signs of respiratory failure.
+11. Distinguish type 1 and type 2 respiratory failure with examples.
+12. What is agonal breathing and what should you do?
+13. Explain the LEMON assessment and the 3-3-2 rule.
+14. Describe Plans A to D for airway management.
+
+## Answers
+1. Nose and nasal cavity, mouth, tongue, pharynx (naso-, oro-, laryngopharynx), epiglottis, vallecula, larynx; when consciousness falls, muscle tone is lost and the tongue falls back against the posterior pharynx.
+2. The right main bronchus is shorter, wider and more vertical than the left.
+3. Any six: large occiput (neck flexion – shoulder roll), large tongue (obstruction), small soft airway (swelling increases resistance greatly), nose breathing (suction the nose), high anterior larynx and floppy epiglottis (straight blade), short trachea (tube displacement), compliant chest (recession, gastric distension), high oxygen consumption (rapid desaturation).
+4. Newborn 30–60/min, school-age child 18–25/min, adult 12–20/min.
+5. Tidal volume – air moved in one normal breath; minute ventilation – tidal volume × rate; 450 × 16 = 7,200 ml = 7.2 L/min.
+6. An S-shaped curve relating PaO₂ to saturation; saturation stays high until PaO₂ falls to about 60 mmHg (about 90 %) and then falls steeply, so patients below 90 % can deteriorate rapidly.
+7. Any five: poor perfusion, motion, nail polish, bright light, carbon monoxide poisoning (falsely normal), severe anaemia, overestimation in darker skin, does not measure CO₂.
+8. Partial – some air movement with noisy breathing and ability to cough or speak; complete – no air movement, silence, inability to speak or cough, see-saw chest movement and rapid cyanosis.
+9. Snoring – tongue/soft tissue obstruction; gurgling – fluid in the airway; stridor – upper airway (laryngeal) narrowing; wheeze – lower airway narrowing.
+10. Distress – tachypnoea, accessory muscles, recession, nasal flaring, grunting or head bobbing, tripod position, short phrases, tachycardia, low SpO₂; late failure – reduced consciousness, central cyanosis, slowing or irregular breathing, bradycardia, silent chest, exhaustion, falling SpO₂ despite oxygen.
+11. Type 1 – hypoxaemic with normal or low CO₂ (pneumonia, pulmonary oedema); type 2 – hypercapnic (COPD exacerbation, opioid overdose, neuromuscular weakness).
+12. Occasional gasping breaths that are not normal breathing; in an unresponsive patient it indicates cardiac arrest – call for help and start CPR.
+13. Look externally, Evaluate 3-3-2, Mallampati, Obstruction/obesity, Neck mobility; 3-3-2 – mouth opening at least 3 fingers, hyoid–chin distance at least 3 fingers, thyroid to floor of mouth at least 2 fingers.
+14. Plan A – face mask ventilation and intubation; Plan B – supraglottic airway; Plan C – face-mask oxygenation and wake the patient; Plan D – front-of-neck access in a can't intubate, can't oxygenate situation.
+
+=== Unit 2 – Basic Airway Techniques: Study Notes
+## What you will learn in this unit
+- Manual airway opening manoeuvres – head-tilt chin-lift and jaw thrust
+- Airway management with suspected spinal injury
+- The recovery position
+- Oropharyngeal airways – sizing and insertion
+- Nasopharyngeal airways – sizing and insertion
+- Foreign body airway obstruction in adults, children and infants
+
+> Why this matters to you: most airways can be opened with your hands and a simple plastic adjunct – no advanced equipment required. These basic skills save more lives than any advanced technique, and they must be done well before anything else is tried.
+
+## 1. Head-tilt chin-lift
+- **Purpose**: lifts the tongue away from the back of the throat in an **unconscious patient with no suspected spinal injury**.
+- **Technique (adult)**:
+  1. Place the patient **supine** on a firm surface.
+  2. Place one hand on the **forehead** and gently **tilt the head back**.
+  3. Place the **fingertips** of the other hand **under the bony part of the chin** (not the soft tissues under the jaw, which can push the tongue up and block the airway).
+  4. **Lift the chin** forward to open the airway.
+  5. **Look, listen and feel** for breathing (no more than 10 seconds).
+- **Infants**: place the head in the **neutral position** (face parallel to the ceiling – "sniffing" not extended); over-extension can kink the soft trachea. **Children**: slight extension ("**sniffing position**").
+- **Precautions**: avoid in suspected cervical spine injury (use jaw thrust); do not close the mouth completely; avoid pressing on soft tissues.
+
+## 2. Jaw thrust
+- **Purpose**: opens the airway by moving the mandible (and tongue) forward **without moving the neck** – the **preferred technique for suspected cervical spine injury** (e.g. falls from height, road traffic collisions, diving injuries, unconscious trauma patients).
+- **Technique**:
+  1. Kneel **at the top of the patient's head**.
+  2. Place the fingers **behind the angles of the mandible** on both sides, with thumbs resting on the cheekbones or chin.
+  3. **Lift the jaw forward and upward** while keeping the head and neck in a neutral, in-line position.
+  4. Use the thumbs to open the mouth slightly if needed.
+- **If jaw thrust fails** to open the airway in a trauma patient, **use head-tilt chin-lift** – **airway takes priority over the spine** (AHA/ERC guidance) because a patient cannot survive without an open airway.
+- **Spinal motion restriction**: maintain **manual in-line stabilisation (MILS)** by a second rescuer; use cervical collars and spinal devices according to local protocols (modern guidelines restrict routine rigid collar use and favour selective spinal motion restriction).
+
+## 3. Recovery position
+- **Purpose**: keeps the airway open and allows **fluids (vomit, blood, secretions) to drain** from the mouth in an **unresponsive patient who is breathing normally** and does not need other interventions.
+- **Technique (adult – ERC/RCUK approach)**:
+  1. Kneel beside the patient; remove spectacles and bulky objects from pockets.
+  2. Place the **nearest arm at right angles** to the body, elbow bent, palm up.
+  3. Bring the **far arm across the chest** and hold the back of the hand against the patient's **near cheek**.
+  4. With the other hand, grasp the **far leg just above the knee** and pull it up, keeping the foot on the ground.
+  5. Keeping the hand pressed against the cheek, **pull on the far leg to roll** the patient towards you onto their side.
+  6. Adjust the upper leg so that **hip and knee are bent at right angles**.
+  7. **Tilt the head back** to keep the airway open; adjust the hand under the cheek.
+  8. **Check breathing regularly** (continuously); if breathing becomes abnormal or stops, turn the patient on their back and **start CPR**.
+  9. If kept in the position for more than **30 minutes**, turn to the opposite side to relieve pressure on the lower arm.
+- **Special cases**: suspected spinal injury – keep in line (e.g. use modified positions such as **HAINES** with care, or keep supine with jaw thrust if adequately monitored); **pregnancy** – place on the **left side** to relieve aortocaval compression; **infants** – hold in the arms with head lower than the body (or on the side with support).
+
+## 4. Oropharyngeal airway (OPA)
+- **OPA (Guedel airway)** – a curved, rigid plastic device that holds the **tongue away from the posterior pharynx**, maintaining an airway in an **unconscious patient**.
+- **Indications**: **unconscious patient without a gag reflex** in whom manual manoeuvres are needed to keep the airway open; during **bag-valve-mask ventilation**; as a **bite block** (with an endotracheal tube – with care).
+- **Contraindications**: **conscious or semi-conscious patients with an intact gag or cough reflex** (causes **vomiting, aspiration and laryngospasm**); oral trauma that prevents insertion.
+- **Sizing**: measure from the **centre of the incisors (or corner of the mouth) to the angle of the jaw** (adult sizes typically 2, 3, 4; colour-coded; e.g. size 3 green, 4 yellow, 5 red – colours vary by manufacturer).
+  - **Too large** – may push the epiglottis down and obstruct the larynx, or cause trauma.
+  - **Too small** – may push the tongue back and worsen obstruction.
+- **Insertion technique (adult)**:
+  1. Open the mouth (cross-finger technique) and check for foreign bodies; **suction** if needed.
+  2. Insert the OPA **upside down** (tip towards the roof of the mouth) until it reaches the **soft palate**.
+  3. **Rotate 180°** so the tip points down towards the pharynx, and advance until the flange rests on the lips/teeth.
+  4. Alternative (and **preferred in children**): insert the right way up using a **tongue depressor** to press the tongue down and forward – avoids damage to the soft palate.
+  5. **Check** airway patency (breathing, chest rise, BVM ease); **maintain head-tilt chin-lift or jaw thrust** – an OPA does not replace correct positioning.
+  6. **Remove immediately if the patient gags or coughs** – pull out following the curve of the airway; be ready to suction.
+- **Complications**: gagging and vomiting, aspiration, laryngospasm, trauma to teeth, lips and palate, airway obstruction if incorrectly sized or placed.
+
+## 5. Nasopharyngeal airway (NPA)
+- **NPA** – a soft, flexible tube inserted through a nostril into the **nasopharynx**, bypassing the tongue.
+- **Indications**: semi-conscious patients with an **intact gag reflex** who need help with their airway (better tolerated than an OPA); **trismus** (clenched jaw), seizures, oral trauma; used with an OPA in difficult BVM ventilation.
+- **Contraindications/cautions**: **suspected basal skull fracture** (e.g. **CSF leak from nose or ears, "raccoon eyes" (periorbital bruising), Battle's sign (bruising behind the ears)**) – risk of the tube entering the cranial cavity (relative contraindication – some protocols allow with great caution if the airway is otherwise unmanageable); severe facial trauma; nasal obstruction or deformity; **bleeding disorders/anticoagulants** (risk of epistaxis); infants (tube sizes very small and blockage risk).
+- **Sizing**: length from the **tip of the nose to the earlobe (tragus)**; diameter roughly **size 6 mm for adult females and 7 mm for adult males** (internal diameter) – choose the largest diameter that passes easily; some guidelines no longer recommend estimating diameter by the little finger.
+- **Insertion technique**:
+  1. Check nostrils; choose the **larger (usually right) nostril**.
+  2. Insert a **safety pin** (if required by the device) through the flange to prevent the tube slipping into the nose (many modern NPAs have a fixed flange).
+  3. **Lubricate** the tube with water-soluble lubricant.
+  4. Insert with the **bevel facing the septum** (towards the midline), passing **straight back along the floor of the nose** (perpendicular to the face – **not upwards**), with a gentle rotating motion.
+  5. If resistance is met, **do not force** – withdraw and try the other nostril.
+  6. Advance until the **flange rests at the nostril**.
+  7. Check patency and breathing; maintain airway positioning.
+- **Complications**: **epistaxis (nosebleed)** – the most common, can worsen the airway; tube too long – may enter the oesophagus or cause gagging/laryngospasm; tube too short – ineffective; mucosal injury; blockage with secretions (suction through the tube with a soft catheter).
+
+## 6. Foreign body airway obstruction (FBAO)
+- **Choking** is common in **young children** (food, small toys, coins), **older adults** (food, dentures, swallowing problems after stroke or dementia) and people who are **intoxicated**.
+- **Recognition**: sudden onset during **eating or playing**, **clutching the throat** (universal choking sign), inability to speak.
+
+| Mild (partial) obstruction | Severe (complete or near-complete) obstruction |
+|---|---|
+| Can speak, cough forcefully, breathe | Cannot speak, cough is weak or silent, cannot breathe |
+| Responds "yes" to "Are you choking?" | Nods or cannot respond; may wheeze or make high-pitched noises; cyanosis; loss of consciousness |
+| **Action: encourage coughing**; stay with them; monitor | **Action: back blows and abdominal/chest thrusts** – call emergency services |
+
+- **Adult and child (over 1 year) – conscious, severe obstruction** (ERC/RCUK approach; AHA uses abdominal thrusts first, with back blows added in 2025 guidance for adults and children):
+  1. Stand to the side and slightly behind; support the chest with one hand and **lean the patient well forward**.
+  2. Give up to **5 sharp back blows** between the shoulder blades with the heel of the hand – check after each.
+  3. If unsuccessful, give up to **5 abdominal thrusts (Heimlich manoeuvre)**: stand behind, place a **clenched fist between the umbilicus and the bottom of the breastbone**, grasp with the other hand and pull **sharply inwards and upwards**.
+  4. **Continue alternating 5 back blows and 5 abdominal thrusts** until the obstruction clears or the patient becomes unresponsive.
+  5. **Chest thrusts instead of abdominal thrusts** for **pregnant women (late pregnancy)** and **very obese** patients.
+  6. After abdominal thrusts, the patient **must be examined by a doctor** (risk of internal injury).
+- **Infant (under 1 year) – conscious, severe obstruction**:
+  1. Support the infant **face down along your forearm**, head **lower than the chest**, supporting the jaw (not the throat).
+  2. Give up to **5 back blows** between the shoulder blades with the heel of the hand.
+  3. Turn the infant **face up** on your other forearm, head low.
+  4. Give up to **5 chest thrusts** with **two fingers** (or the heel of one hand) on the **lower half of the sternum** (just below the nipple line) – sharper and slower than CPR compressions.
+  5. **Repeat** back blows and chest thrusts.
+  6. **No abdominal thrusts in infants** (risk of liver and abdominal injury).
+- **If the patient becomes unresponsive** (any age):
+  1. Lower them carefully to the ground; **call emergency services** (activate EMS/code team).
+  2. **Start CPR** (chest compressions may dislodge the object).
+  3. Each time the airway is opened for breaths, **look in the mouth** and remove any visible object.
+  4. **No blind finger sweeps** – they can push the object further down (remove only if clearly visible).
+  5. Advanced providers may use **laryngoscopy and Magill forceps** to remove a visible object.
+- **Self-help**: a choking adult alone can give themselves abdominal thrusts with a fist or by pressing the upper abdomen sharply against a chair back or table edge.
+
+## Summary
+- Head-tilt chin-lift opens the airway in unconscious patients without spinal injury; infants need a neutral position and children a sniffing position.
+- Jaw thrust opens the airway without moving the neck and is preferred in suspected spinal injury, but if it fails, the airway takes priority over the spine.
+- The recovery position keeps the airway open and lets fluids drain in unresponsive patients who are breathing normally; check breathing continuously and turn to the left side in pregnancy.
+- OPAs are sized from the incisors (or corner of the mouth) to the angle of the jaw and used only in patients without a gag reflex; insert inverted and rotate (adults) or with a tongue depressor (children); remove if the patient gags.
+- NPAs are sized from nose tip to earlobe, lubricated and inserted bevel to septum along the floor of the nose; they are tolerated with a gag reflex but used cautiously with suspected basal skull fracture; epistaxis is the commonest complication.
+- Choking: encourage coughing in mild obstruction; for severe obstruction give 5 back blows and 5 abdominal thrusts (chest thrusts in pregnancy, obesity and infants); in infants use back blows and chest thrusts only; if unresponsive, start CPR, look in the mouth before breaths and avoid blind finger sweeps.
+
+## Check your understanding
+1. Describe the head-tilt chin-lift technique and how positioning differs for infants and children.
+2. When is the jaw thrust preferred and what should you do if it fails?
+3. Describe the steps of placing an adult in the recovery position.
+4. What are the indications and contraindications for an OPA?
+5. How is an OPA sized, and what happens if it is too large or too small?
+6. Describe the insertion of an OPA in an adult and in a child.
+7. What are the indications, contraindications and complications of an NPA?
+8. Describe how to size and insert an NPA.
+9. Distinguish mild and severe foreign body airway obstruction and the action for each.
+10. Describe the management of a conscious choking adult with severe obstruction.
+11. How does choking management differ for pregnant women and infants?
+12. What should you do if a choking patient becomes unresponsive?
+
+## Answers
+1. Place one hand on the forehead to tilt the head back and the fingertips of the other under the bony chin to lift it forward; infants need a neutral position and children a slight sniffing position.
+2. In suspected cervical spine injury; if it fails to open the airway, use head-tilt chin-lift because the airway takes priority.
+3. Place the near arm at right angles, bring the far arm across the chest with the back of the hand against the near cheek, pull the far knee up, roll the patient towards you, bend the upper hip and knee at right angles, tilt the head back and monitor breathing continuously.
+4. Indications – unconscious patient without a gag reflex who needs airway support, during BVM ventilation; contraindications – intact gag or cough reflex, oral trauma preventing insertion.
+5. From the incisors or corner of the mouth to the angle of the jaw; too large may push the epiglottis over the larynx or cause trauma; too small may push the tongue back and worsen obstruction.
+6. Adult – insert inverted to the soft palate, rotate 180° and advance until the flange rests at the lips; child – insert the right way up with a tongue depressor holding the tongue down; maintain airway position and remove if gagging.
+7. Indications – semi-conscious patients with a gag reflex, clenched jaw, seizures, oral trauma; contraindications – suspected basal skull fracture, severe facial trauma, nasal obstruction, bleeding disorders; complications – epistaxis, gagging, laryngospasm, oesophageal placement, mucosal injury, blockage.
+8. Size from the tip of the nose to the earlobe, choose a suitable diameter, lubricate, insert in the larger nostril with the bevel towards the septum straight back along the floor of the nose with gentle rotation, never force, and advance until the flange rests at the nostril.
+9. Mild – can speak, cough and breathe – encourage coughing and monitor; severe – cannot speak or breathe, weak or silent cough – give back blows and abdominal or chest thrusts and call for help.
+10. Lean the patient forward and give up to 5 back blows, then up to 5 abdominal thrusts with a fist between the umbilicus and sternum pulling inwards and upwards, alternating until cleared or unresponsive, then arrange medical examination.
+11. Pregnant (and very obese) patients receive chest thrusts instead of abdominal thrusts; infants receive 5 back blows face down and 5 two-finger chest thrusts face up, never abdominal thrusts.
+12. Lower them to the ground, call emergency services, start CPR, look in the mouth before each set of breaths and remove only visible objects, with no blind finger sweeps.
+
+=== Unit 3 – Airway Suction: Study Notes
+## What you will learn in this unit
+- Indications for airway suction
+- Types of suction catheters
+- Portable and fixed suction units
+- Oropharyngeal, nasopharyngeal and tracheal suction technique
+- Time and pressure limits for children and adults
+- Complications of suction and how to prevent them
+
+> Why this matters to you: a patient cannot be oxygenated or ventilated through vomit, blood or thick secretions. Suction clears the way for every other airway skill – but done badly it can cause hypoxia, a slow heart rate and trauma. Speed and gentleness must go together.
+
+## 1. Indications for suction
+- **Suction** removes **fluids and small particles** from the airway to maintain patency and prevent **aspiration** (entry of foreign material into the lungs).
+- **Indications**:
+  - **Gurgling** sounds from the upper airway.
+  - **Visible secretions, vomit or blood** in the mouth or airway.
+  - Before and during **airway adjunct insertion** and **BVM ventilation** (fluid in the mouth will be blown into the lungs).
+  - Patients unable to clear their own secretions – **reduced consciousness**, **stroke** (swallowing difficulty), **neuromuscular disease**, sedation, post-operative patients.
+  - **Tracheostomy and endotracheal tube** patients with audible/visible secretions, coarse crackles, rising airway pressures on the ventilator, falling SpO₂ attributed to secretions.
+  - **Newborns** – only if the airway is obstructed by secretions or meconium (routine suction of healthy newborns is **not** recommended – it can cause bradycardia).
+- **Suction is not a routine procedure** for tracheal tubes – perform **when needed**, based on assessment (not by a fixed schedule).
+
+## 2. Suction catheters
+| Type | Description | Uses | Cautions |
+|---|---|---|---|
+| **Rigid (Yankauer / tonsil-tip) catheter** | Hard plastic, wide bore, curved, with a rounded tip; may have a side vent (thumb control) | **Oropharyngeal suction** of large volumes – vomit, blood, thick secretions; the main catheter in emergencies | Insert only as far as you can **see**; do not insert beyond the base of the tongue; can trigger gag and vomiting; may cause soft tissue trauma |
+| **Soft (flexible, French) catheter** | Narrow, flexible plastic tube with a thumb-control port (side hole) | **Nasopharyngeal**, **tracheostomy and endotracheal tube** suction; suctioning through an NPA; infants' noses | Smaller bore – blocks with thick material; **measure insertion depth**; strict asepsis for tracheal suction |
+| **Closed (in-line) suction catheter** | Sheathed catheter attached to the ventilator circuit | Ventilated ICU patients – suction without disconnecting the ventilator | Maintains PEEP and reduces aerosol/infection risk; change per manufacturer's schedule |
+| **Large-bore suction devices** (e.g. wide-bore rigid suction) | Very large internal diameter | **Massive vomit or blood** in the airway (e.g. "SALAD" technique – suction-assisted laryngoscopy and airway decontamination) | Advanced use |
+| **Bulb syringe** | Rubber bulb | Newborn and infant mouth and nose | Squeeze before inserting; mouth before nose |
+
+- **Catheter size (French gauge, Fr)** – **Fr ÷ 3 = outer diameter in mm**. For **tracheal/endotracheal suction**, the catheter's outer diameter should be **no more than half** the internal diameter of the tube (some guidelines say less than 50 % – for infants less than 70 %). A quick formula: **catheter size (Fr) = (ETT size in mm − 1) × 2** – e.g. ETT 8.0 → 14 Fr catheter. Typical adult sizes **12–14 Fr**; children **6–10 Fr**.
+
+## 3. Suction units
+- **Fixed (wall/central) suction** – piped vacuum in hospitals with a **regulator (vacuum gauge)**, a **collection canister** (with overflow protection/filter) and tubing.
+- **Portable suction units**:
+  - **Electric/battery-powered** – used in ambulances and wards without piped suction; must be **charged and checked** at every shift.
+  - **Manual (hand- or foot-operated)** – no power needed; reliable backup in pre-hospital care and disasters.
+  - **Oxygen- or air-powered (venturi)** units – use gas flow to create suction (consume oxygen).
+- **Requirements** (international standards for emergency suction such as **ISO 10079**): adequate vacuum (**> 300 mmHg/40 kPa** for oropharyngeal clearing of vomit with high flow – ideally ≥ 25–30 L/min free air flow), **wide-bore non-kinking tubing**, unbreakable collection container, easy cleaning.
+- **Daily/shift check**: power/battery charge, vacuum level (occlude the tubing and read the gauge), canister clean and empty with intact filter, tubing and catheters available (rigid and soft, multiple sizes), spare canister/liner, PPE nearby.
+- **Infection control**: single-use catheters; change tubing and canister liners per policy and after each patient (pre-hospital); dispose of contents as **biomedical waste**.
+
+## 4. Suction pressure and time limits
+- **Suction pressure** – use the **lowest effective pressure**; recommended ranges (vary by guideline):
+
+| Patient group | Typical suction pressure (tracheal/nasopharyngeal) |
+|---|---|
+| **Adults** | **100–150 mmHg** (about 13–20 kPa); up to 200 mmHg for thick oropharyngeal secretions; **higher (unregulated, maximum) for oropharyngeal clearance of vomit** in emergencies |
+| **Children** | **80–120 mmHg** (about 10–16 kPa) |
+| **Infants and newborns** | **60–100 mmHg** (about 8–13 kPa); newborns typically 80–100 mmHg |
+
+- **Time limits for each suction pass**:
+  - **Adults: no more than 10–15 seconds**.
+  - **Children: no more than 5–10 seconds**.
+  - **Infants: no more than 5 seconds**.
+  - Rationale: suction removes **oxygen** as well as secretions; prolonged suction causes **hypoxia** and **vagal bradycardia**.
+- **Between passes**: re-oxygenate/ventilate for at least **30 seconds** (or until SpO₂ recovers) before the next pass; limit the number of passes (e.g. no more than 3 per episode where possible).
+- **Exception – airway completely filled with vomit or blood**: suction until the airway is clear enough to ventilate; consider **log-rolling** the patient onto their side to let gravity drain the mouth (with spinal precautions).
+
+## 5. Suction technique
+- **Preparation (all types)**:
+  1. **Explain** the procedure to the patient (if conscious); obtain consent where possible.
+  2. **Hand hygiene** and **PPE** – gloves (sterile for tracheal suction), **eye protection, mask and apron** (splash and aerosol risk).
+  3. **Pre-oxygenate** (e.g. increase oxygen, or several BVM breaths/100 % oxygen on ventilated patients for 30–60 seconds) unless removing vomit urgently.
+  4. **Check the suction unit**, set pressure, attach catheter.
+  5. **Position** the patient – semi-Fowler's if conscious; turn the head to the side (if no spinal injury) for oropharyngeal suction in unconscious patients.
+  6. **Monitor** SpO₂, heart rate and colour throughout.
+- **Oropharyngeal suction with a rigid (Yankauer) catheter**:
+  1. Open the mouth (cross-finger technique); check for large solid material (remove by hand/Magill forceps if visible – suction cannot remove large solids).
+  2. **Measure**: the catheter should not go deeper than the **base of the tongue** – insert **only as far as you can see** (measure from the corner of the mouth to the earlobe as a guide).
+  3. Insert the tip **without suction** (or with suction on for rigid catheters in emergencies, per protocol), along the side of the mouth into the cheek/pharynx.
+  4. Apply suction while **moving the tip side to side** and withdrawing; suction the **mouth before the nose** (in infants – mouth first so that the baby does not gasp and inhale secretions when the nose is suctioned).
+  5. Stop within the time limit; re-oxygenate; repeat if needed.
+  6. Flush the tubing with water/saline.
+- **Nasopharyngeal suction with a soft catheter**:
+  1. **Measure** from the **tip of the nose to the earlobe**.
+  2. Lubricate and insert gently along the floor of the nose **without suction applied** (thumb port open).
+  3. Apply suction by covering the thumb port and **withdraw while rotating** the catheter.
+  4. Limit time; re-oxygenate; use a fresh catheter for each episode.
+- **Tracheostomy or endotracheal tube suction (open method)** – **aseptic technique**:
+  1. Pre-oxygenate (100 % oxygen for 30–60 seconds on ventilated patients).
+  2. Wear a **sterile glove** on the dominant hand; keep the catheter sterile.
+  3. Insert the catheter **without suction** to the **measured depth** – preferably **shallow suction** (to the end of the tube or just beyond, about 1 cm) rather than deep suction to the carina, which causes more trauma; if resistance is felt, withdraw 1 cm before applying suction.
+  4. Apply **intermittent or continuous suction** while **withdrawing with a rotating motion**, within the time limit.
+  5. Reconnect the ventilator/oxygen; monitor recovery.
+  6. **Routine saline instillation is not recommended** (it can push bacteria deeper and lower oxygen) – use humidification instead.
+  7. Document secretion amount, colour, consistency, patient tolerance.
+- **Meconium-stained newborn**: current international guidance (ILCOR, NRP, Indian NRP-FGM) **does not recommend routine intrapartum or tracheal suction** for vigorous or non-vigorous babies; clear the airway only if it is obstructed and begin ventilation promptly.
+
+## 6. Complications of suction
+| Complication | Cause | Prevention |
+|---|---|---|
+| **Hypoxia** | Oxygen removed with secretions; interrupted ventilation | Pre-oxygenate, short passes, re-oxygenate between passes, monitor SpO₂ |
+| **Bradycardia and arrhythmias** | **Vagal stimulation** of the pharynx/trachea; hypoxia | Limit time and depth; stop immediately if heart rate drops; oxygenate |
+| **Mucosal trauma and bleeding** | High pressure, rough insertion, deep suction, rigid catheter misuse | Lowest effective pressure, gentle technique, correct depth, lubricate soft catheters |
+| **Gagging, vomiting and aspiration** | Stimulation of the back of the throat | Avoid deep pharyngeal stimulation in patients with a gag reflex; position on the side; keep suction ready |
+| **Laryngospasm and bronchospasm** | Irritation of the larynx/airway | Gentle technique; avoid unnecessary passes |
+| **Raised intracranial pressure** | Coughing and straining | Minimise in head-injured patients; pre-oxygenate; brief passes |
+| **Infection** | Non-sterile technique; contaminated equipment | Asepsis for tracheal suction, single-use catheters, hand hygiene |
+| **Atelectasis (lung collapse)** | High negative pressure; catheter too large | Correct catheter size (≤ 50 % of tube diameter) and pressure |
+| **Anxiety and discomfort** | Unpleasant procedure | Explanation, reassurance, minimal passes |
+
+- **Stop suction immediately** and ventilate/oxygenate if: **SpO₂ falls** significantly, **heart rate falls** (bradycardia) or arrhythmias appear, the patient becomes **cyanosed** or distressed, or there is **bleeding**.
+
+> In India: suction units are mandatory equipment in **108 BLS and ALS ambulances** under the **National Ambulance Code (AIS-125)** – including both **electrical and manual (foot-operated) suction** in many specifications – and are part of the **emergency tray** in NABH-accredited hospitals. Respiratory therapists, ICU nurses and EMTs perform suction under the **NCAHP** framework, and biomedical waste from suction canisters is disposed of under the **BMW Rules, 2016** (yellow category for solid contaminated waste and disinfection of liquids before draining).
+
+## Summary
+- Suction removes fluids and small particles to maintain the airway and prevent aspiration; indications include gurgling, visible secretions, vomit or blood, before adjuncts and BVM ventilation, inability to clear secretions and tracheal tubes with secretions – it is done when needed, not routinely.
+- Rigid (Yankauer) catheters clear the mouth and oropharynx under direct vision; soft catheters are used for the nose, NPAs and tracheal tubes, sized at no more than half the tube diameter (Fr = (ETT − 1) × 2); closed in-line catheters are used on ventilators; bulb syringes for infants.
+- Fixed wall and portable (electric, manual, gas-powered) units must be checked each shift for power, vacuum, canister, tubing and catheters.
+- Use the lowest effective pressure (adults 100–150 mmHg, children 80–120, infants 60–100) and limit passes to 10–15 seconds in adults, 5–10 in children and 5 in infants, re-oxygenating between passes.
+- Prepare with explanation, PPE, pre-oxygenation, positioning and monitoring; suction the mouth before the nose; insert rigid tips only as far as visible; insert soft catheters without suction and withdraw rotating; use asepsis and shallow suction for tracheal tubes and avoid routine saline.
+- Complications include hypoxia, bradycardia, trauma, vomiting and aspiration, laryngospasm, raised intracranial pressure, infection and atelectasis; stop and oxygenate if SpO₂ or heart rate falls.
+
+## Check your understanding
+1. List six indications for airway suction.
+2. Compare rigid and soft suction catheters and their uses.
+3. How do you choose a suction catheter size for a 7.0 mm endotracheal tube?
+4. Name three types of portable suction units and list five items in a shift check.
+5. State the recommended suction pressures for adults, children and infants.
+6. State the maximum duration of a suction pass for adults, children and infants, and explain why.
+7. Describe the steps of oropharyngeal suction with a Yankauer catheter.
+8. Why is the mouth suctioned before the nose in infants?
+9. Describe tracheostomy suction using an open technique.
+10. Why is routine saline instillation not recommended?
+11. What is current guidance on suctioning meconium-stained newborns?
+12. List six complications of suction and how to prevent them.
+13. When should suction be stopped immediately?
+
+## Answers
+1. Any six: gurgling, visible secretions, vomit or blood, before adjunct insertion or BVM ventilation, reduced consciousness or swallowing difficulty, neuromuscular weakness, tracheal tubes with secretions (crackles, rising airway pressure, falling SpO₂), obstructed newborn airway.
+2. Rigid (Yankauer) – wide-bore, for large volumes in the mouth and oropharynx under direct vision; soft – narrow, flexible, for nasopharyngeal, NPA and tracheal tube suction, requiring measured depth.
+3. (7 − 1) × 2 = 12 Fr – no more than half the tube's internal diameter.
+4. Electric/battery, manual (hand or foot), oxygen/air-powered; checks – battery or power, vacuum level, clean empty canister with filter, tubing, rigid and soft catheters in several sizes, spare liner, PPE.
+5. Adults about 100–150 mmHg, children 80–120 mmHg, infants 60–100 mmHg (higher for clearing vomit from the adult oropharynx in emergencies).
+6. Adults 10–15 seconds, children 5–10 seconds, infants 5 seconds – suction removes oxygen and stimulates the vagus nerve, causing hypoxia and bradycardia.
+7. Explain, PPE, pre-oxygenate, check equipment, position with head turned if safe, open the mouth, remove large solids, insert the tip only as far as visible, suction moving side to side while withdrawing, keep within the time limit, re-oxygenate, flush tubing.
+8. So the infant does not gasp when the nose is stimulated and inhale secretions still in the mouth.
+9. Pre-oxygenate, sterile glove and catheter, insert without suction to the measured shallow depth (withdraw 1 cm if resistance), apply suction while withdrawing with rotation within the time limit, reconnect oxygen or ventilator, monitor and document.
+10. It can wash bacteria deeper into the lungs and lower oxygen saturation; humidification is preferred.
+11. Routine intrapartum or tracheal suction is not recommended; clear the airway only if obstructed and start ventilation promptly.
+12. Any six: hypoxia (pre-oxygenate, short passes), bradycardia (limit time and depth), trauma (low pressure, gentle technique), vomiting and aspiration (avoid deep stimulation, side position), laryngospasm (gentle, minimal passes), raised ICP (brief passes), infection (asepsis), atelectasis (correct catheter size and pressure).
+13. If SpO₂ falls significantly, heart rate falls or arrhythmias appear, the patient becomes cyanosed or distressed, or bleeding occurs.
+
+=== Unit 4 – Oxygen Therapy: Study Notes
+## What you will learn in this unit
+- Oxygen as a drug – indications and target saturations
+- Oxygen cylinders, regulators and flowmeters
+- Calculating cylinder duration
+- Oxygen delivery devices – nasal cannula, simple face mask, venturi mask and non-rebreather mask
+- Oxygen in COPD and patients at risk of hypercapnia
+- Humidification and high-flow nasal oxygen
+- Oxygen safety and fire prevention
+
+> Why this matters to you: oxygen is the most commonly used drug in emergency care – and it is a drug. Too little causes organ damage; too much can harm some patients. Giving the right amount, with the right device, safely, is a core skill for every emergency and ward worker.
+
+## 1. Oxygen as a drug
+- **Oxygen should be prescribed** (or given under an emergency protocol) with a **target saturation range**, and the patient monitored – international guidelines such as the **British Thoracic Society (BTS) Guideline for oxygen use in healthcare and emergency settings (2017)** and the **Thoracic Society of Australia and New Zealand (TSANZ)** emphasise **titration to target**, not routine high-flow oxygen for everyone.
+- **Indications**: **hypoxaemia** (low SpO₂) from any cause – pneumonia, asthma, COPD exacerbation, heart failure, pulmonary embolism, sepsis, trauma, shock; **critical illness** – cardiac arrest, major trauma, shock, anaphylaxis, severe head injury, seizures, carbon monoxide poisoning (high concentration regardless of SpO₂); peri-operative and procedural care.
+- **Oxygen is NOT routinely indicated** for breathlessness **without hypoxaemia** (it does not relieve breathlessness in non-hypoxaemic patients), or for uncomplicated **myocardial infarction or stroke with normal saturation** (AHA, ESC and stroke guidelines give oxygen only if SpO₂ is below about 90–94 %).
+- **Target saturation ranges (BTS)**:
+
+| Patient group | Target SpO₂ |
+|---|---|
+| **Most acutely ill adults** | **94–98 %** |
+| **Patients at risk of hypercapnic (type 2) respiratory failure** – COPD, morbid obesity, chest wall deformity, neuromuscular disease, cystic fibrosis, bronchiectasis | **88–92 %** (unless blood gases show otherwise) |
+| **Critically ill (cardiac arrest, major trauma, shock, sepsis, anaphylaxis)** | **High-concentration oxygen** via reservoir mask (15 L/min) initially, then titrate to 94–98 % once stable |
+| **Carbon monoxide poisoning** | High concentration (100 %) regardless of SpO₂ (oximetry unreliable) |
+| **Newborn resuscitation** | Start with **air (21 %)** for term babies (21–30 % for preterm), titrate to time-specific pre-ductal SpO₂ targets |
+
+- **Hazards of too much oxygen (hyperoxia)**: worsening **hypercapnia** and acidosis in at-risk patients (from loss of hypoxic vasoconstriction, Haldane effect and reduced drive); possible harm in critically ill and post-cardiac-arrest patients (avoid **SpO₂ of 100 %** for long periods); **retinopathy of prematurity** in preterm infants; absorption atelectasis; fire risk.
+- **Hazards of too little**: tissue hypoxia, organ damage (brain, heart, kidneys), arrhythmias, cardiac arrest.
+- **Monitoring**: SpO₂ continuously or regularly; **respiratory rate, heart rate, level of consciousness**; **arterial or venous blood gases** for at-risk patients; record the **device, flow rate and SpO₂** on the observation chart (e.g. NEWS2 uses **Scale 2** for patients with a target of 88–92 %).
+
+## 2. Oxygen cylinders, regulators and flowmeters
+- **Medical oxygen** is supplied as **compressed gas in cylinders**, from **piped systems** (fed by liquid oxygen tanks, cylinder manifolds or on-site **pressure swing adsorption (PSA) oxygen plants**), or from **oxygen concentrators** (home and small facilities; typically 5–10 L/min of about 90–95 % oxygen).
+- **Cylinder colour coding** – varies by country; always **read the label**:
+  - **ISO 32 / international standard**: oxygen cylinder **shoulder white**.
+  - **UK and Europe**: **white shoulder** (body may be white or black).
+  - **USA**: **green**.
+  - **India**: medical oxygen cylinders – **black body with white shoulder** (per IS standards and PESO rules).
+- **Cylinder sizes** (common examples; names vary by supplier):
+
+| Size | Approx. water capacity | Approx. oxygen volume (at full pressure) | Typical use |
+|---|---|---|---|
+| **D (CD in UK)** | about 2–2.3 L | **about 340–460 L** | Portable, ambulance, transfer |
+| **E** | about 4.7 L | **about 680 L** | Portable, ambulance, resuscitation trolley |
+| **F** | about 10 L | about 1,360 L | Wards, small facilities |
+| **B-type (jumbo) / J** | about 40–47 L | about **6,800–7,000 L** | Manifolds, large facilities |
+
+- **Full cylinder pressure**: about **2,000–2,200 psi** (about **137–150 bar**); some modern cylinders are filled to **230 bar**. A cylinder is considered **empty for clinical use at about 200 psi** (safe residual).
+- **Cylinder valve types**: **pin-index safety system (PISS)** on small cylinders – pins on the yoke match holes on the valve, preventing connection of the wrong gas; **bull-nose / threaded outlets** on large cylinders; **integral valve** cylinders (with built-in regulator and flowmeter, e.g. CD/HX types).
+- **Pressure regulator (reducing valve)** – reduces high cylinder pressure to a safe working pressure (about **50 psi / 4 bar**); has a **contents gauge** showing cylinder pressure.
+- **Flowmeter** – controls oxygen flow in **litres per minute (L/min)**: **Thorpe tube (ball float)** – read at the **centre of the ball**, must be upright; **Bourdon gauge** – pressure-compensated dial, works in any position (useful in ambulances); **click-stop (dial) flow restrictors** with fixed settings.
+- **Calculating cylinder duration**:
+  - **Duration (minutes) = (Cylinder pressure in psi − safe residual 200 psi) × cylinder constant ÷ flow rate (L/min)**.
+  - **Cylinder constants**: **D = 0.16**, **E = 0.28**, **M = 1.56**, **G = 2.41**, **H/K = 3.14** (US sizes).
+  - **Example**: D cylinder at 2,000 psi, flow 10 L/min → (2,000 − 200) × 0.16 ÷ 10 = **28.8 minutes**.
+  - **Simple volume method**: duration (min) = volume in cylinder (L) ÷ flow (L/min) × (current pressure ÷ full pressure); e.g. a full 680 L cylinder at 15 L/min lasts about **45 minutes**.
+  - **Always carry spare oxygen** for transfers and plan for delays.
+- **Setting up an oxygen cylinder**:
+  1. Check the **label** (medical oxygen), cylinder **colour**, **expiry/test date**, seal; check for damage.
+  2. Remove the seal/tamper cap; **"crack" the valve** briefly (open and close quickly, pointing away from people) to blow dust out (on cylinders where this is recommended – not on integral-valve cylinders).
+  3. Attach the regulator using the correct **pin-index** fitting with a **new washer (Bodok seal)**; hand-tighten only.
+  4. **Open the cylinder valve slowly** (anticlockwise) – stand to the side, not in front of the gauge.
+  5. Check the **contents gauge** and listen for **leaks** (hissing); fix leaks by retightening or replacing the washer.
+  6. Attach the delivery device tubing and set the **flow rate**.
+  7. After use: close the cylinder valve, bleed the remaining oxygen from the regulator, turn off the flowmeter.
+
+## 3. Oxygen delivery devices
+- **Low-flow (variable performance) devices** – deliver oxygen at a flow **lower than the patient's inspiratory flow**; room air is entrained, so the **inspired oxygen concentration (FiO₂) varies** with the patient's breathing pattern.
+- **High-flow (fixed performance) devices** – deliver a **fixed, predictable FiO₂** (venturi masks, high-flow nasal oxygen).
+
+| Device | Flow rate | Approx. FiO₂ | Uses | Notes |
+|---|---|---|---|---|
+| **Nasal cannula (prongs)** | **1–4 L/min** (up to 6) | **24–40 %** (about +4 % per L/min above 21 %) | Mild hypoxaemia; stable patients; long-term use; COPD at low flow | Comfortable; patient can eat and talk; >4 L/min dries the nose; works even with mouth breathing to some extent |
+| **Simple face mask (Hudson)** | **5–10 L/min** | **35–60 %** | Moderate hypoxaemia | **Minimum 5 L/min** to flush exhaled CO₂ from the mask (rebreathing risk at lower flows); not suitable for at-risk COPD patients |
+| **Venturi mask (fixed performance)** | Colour-coded adaptor specifies flow (e.g. 2–15 L/min) | **24 %, 28 %, 31/35 %, 40 %, 60 %** | **Patients at risk of hypercapnia (COPD)** – precise, controlled oxygen | Uses the **Bernoulli/venturi principle** – oxygen through a narrow jet entrains a fixed proportion of room air; **set the flow printed on the adaptor** (may increase flow above minimum if the patient's breathing is fast – FiO₂ stays the same) |
+| **Non-rebreather mask (reservoir mask)** | **10–15 L/min** | **60–90 %** (up to about 85–90 % with a good seal) | **Critical illness, major trauma, shock, CO poisoning** – high-concentration oxygen | **Fill the reservoir bag before applying** (occlude the valve); bag should **not collapse** completely on inspiration; one-way valves prevent rebreathing |
+| **Partial rebreather mask** | 6–10 L/min | 40–70 % | Less common | No one-way valve between bag and mask |
+| **Tracheostomy mask / T-piece** | As prescribed | Variable | Tracheostomy patients | **Humidified** oxygen needed |
+| **Bag-valve-mask with reservoir** | **15 L/min** | Close to **100 %** | **Assisted ventilation** in apnoea or inadequate breathing (Unit 5) | Used for ventilation, not routine oxygen delivery in spontaneously breathing patients |
+| **High-flow nasal oxygen (HFNO)** | **Up to 60 L/min** (adults) | **21–100 %** (set precisely) | ICU, acute hypoxaemic failure, post-extubation, pre-oxygenation | Heated and humidified; generates low PEEP; washes out dead space |
+
+- **Choosing a device**: severity of hypoxaemia, risk of hypercapnia, patient tolerance, mouth vs nose breathing, need for humidification. **Start with the device most likely to achieve the target**, then **step up or down**:
+  - Critically ill → **non-rebreather 15 L/min**.
+  - Moderately hypoxaemic, not at risk → **nasal cannula 2–6 L/min** or **simple face mask 5–10 L/min**.
+  - At risk of hypercapnia → **venturi 24–28 %** or **nasal cannula 1–2 L/min**, target 88–92 %, check blood gases.
+- **Applying devices correctly**: explain; nasal cannula – prongs curve downwards into the nostrils, tubing over the ears and under the chin; masks – cover nose and mouth, mould the metal strip to the nose, adjust elastic strap; check comfort, pressure points (ears, nose bridge) and skin integrity; **reassess SpO₂ after 5 minutes** and adjust.
+- **Weaning** – reduce oxygen gradually when the patient is stable and above target (e.g. step from mask to nasal cannula, reduce flow), checking SpO₂ after each change; stop oxygen when SpO₂ is stable within target on room air.
+
+## 4. Oxygen in COPD and patients at risk of hypercapnia
+- **Who is at risk**: COPD (especially with previous hypercapnic failure, home oxygen, NIV use), **morbid obesity (obesity hypoventilation)**, **chest wall deformities** (kyphoscoliosis), **neuromuscular disorders**, **cystic fibrosis** and severe bronchiectasis, **opioid or sedative overdose**.
+- **Mechanism of oxygen-induced hypercapnia**: not mainly loss of "hypoxic drive" as once taught, but chiefly **worsening V/Q mismatch** (high oxygen releases hypoxic pulmonary vasoconstriction, increasing dead space), the **Haldane effect** (oxygenated haemoglobin carries less CO₂) and some reduction in ventilation.
+- **Practice**:
+  - **Target 88–92 %** (or as specified on the patient's **oxygen alert card**).
+  - Use a **venturi mask 24 % or 28 %** (or nasal cannula 1–2 L/min); in the ambulance, **nebulisers** for such patients should be **driven by air** (with supplemental nasal oxygen as needed) rather than oxygen at 6–8 L/min.
+  - Obtain **blood gases**; if PaCO₂ is rising with acidosis (pH < 7.35), the patient may need **non-invasive ventilation (NIV)**.
+  - **Never withhold oxygen from a hypoxaemic patient** for fear of CO₂ retention – **hypoxia kills faster**; give controlled oxygen and monitor closely.
+  - In **cardiac or respiratory arrest** or critical illness, give high-concentration oxygen regardless of COPD, then titrate.
+
+## 5. Humidification and high-flow systems
+- **Why humidify**: the nose and upper airway normally **warm and humidify** air; dry medical oxygen at high flows (or delivered via tracheostomy, bypassing the nose) **dries mucous membranes**, thickens secretions, causes discomfort, nosebleeds and impaired mucociliary clearance.
+- **When to humidify**: oxygen **> 4 L/min via nasal cannula** for prolonged periods (per local policy), **high-flow masks** for long durations, **tracheostomy** patients (always), patients with **thick secretions**; **not needed** for short-term or emergency oxygen.
+- **Humidification devices**:
+  - **Bubble (cold-water) humidifiers** – oxygen bubbles through sterile water; limited humidity; infection risk – use sterile water, change per policy.
+  - **Heated humidifiers** – warm and humidify gas to body conditions (used with HFNO and ventilators).
+  - **Heat and moisture exchangers (HME, "Swedish nose")** – capture heat and moisture from exhaled air and return them on inspiration; used on tracheostomies and ventilator circuits.
+  - **Nebulised saline** – to loosen secretions as prescribed.
+- **High-flow nasal oxygen (HFNO)** – heated, humidified oxygen-air mixture at up to **60 L/min** through wide nasal cannulae with a **precise FiO₂**; benefits: matches the patient's inspiratory flow, washes out nasopharyngeal dead space, provides a small **PEEP (about 1 cmH₂O per 10 L/min with mouth closed)**, improves comfort; used in hypoxaemic respiratory failure (widely during COVID-19), post-extubation, and for apnoeic oxygenation during intubation.
+- **Non-invasive ventilation (NIV)** – **CPAP** (continuous positive airway pressure – e.g. acute cardiogenic pulmonary oedema, hypoxaemic failure) and **BiPAP** (bilevel – e.g. COPD with hypercapnic acidosis) delivered via a tight-fitting mask; allied staff assist with mask fitting, monitoring and skin care.
+
+## 6. Oxygen safety and fire prevention
+- **Oxygen does not burn itself but strongly supports combustion** – in an **oxygen-enriched atmosphere**, materials ignite more easily and burn **faster and hotter**; hair, clothing and bedding can absorb oxygen and remain oxygen-enriched.
+- **Fire safety rules**:
+  - **No smoking, no naked flames** (candles, matches, lighters, diyas/lamps, gas stoves) within at least **2–3 metres (10 feet)** of oxygen use; display **"Oxygen in use – No smoking" signs**.
+  - **E-cigarettes** are also a hazard (battery fires).
+  - **No oil, grease or petroleum-based products** on cylinders, valves, regulators or the patient's face (e.g. **petroleum jelly** on lips/nose under oxygen) – use **water-based** lubricants and moisturisers; oil and grease in contact with high-pressure oxygen can ignite spontaneously.
+  - Keep away from **sparks and electrical faults**; use approved equipment; during **defibrillation**, remove the oxygen mask or disconnect the BVM and **move the oxygen source at least 1 metre away from the chest** (leave a sealed ventilator circuit connected).
+  - **Turn off oxygen when not in use**; avoid letting oxygen accumulate under sheets/blankets.
+  - Ensure **ventilation** of rooms where oxygen is used.
+  - Know the **oxygen shut-off valves (zone valves)** on piped systems.
+- **Cylinder handling and storage**:
+  - **Secure cylinders upright** with chains/brackets or lay flat in approved holders; **never drop**, roll or drag cylinders; use **trolleys** for transport.
+  - Store in a **cool, dry, well-ventilated**, secure area **away from flammable materials, heat sources and direct sunlight**; separate **full and empty** cylinders, labelled.
+  - **Open valves slowly**; never force a valve or use tools; never tamper with cylinders or try to refill them; check for leaks with soapy water, not flames.
+  - Keep valve outlets clean; do not handle with oily hands or gloves.
+  - **Use first-expired/first-filled first**; check test dates.
+- **Other oxygen hazards**: **pressure injury** from tubing and masks (ears, nose bridge – use padding, regular checks), **drying of mucosa**, **tripping hazards** from tubing, **wrong gas** connection (always verify medical oxygen label and pin-index; tragic incidents have occurred from wrong-gas connections), **running out** during transfer (always check contents and carry spares).
+
+> In India: medical oxygen is regulated as a **drug** under the **Drugs and Cosmetics Act** (listed in the **National List of Essential Medicines**), and cylinders, storage and manifolds come under the **Petroleum and Explosives Safety Organisation (PESO)** and the **Gas Cylinder Rules, 2016**; following the COVID-19 surge, the government installed hundreds of **PSA oxygen plants** in public hospitals under **PM CARES** and issued **MoHFW guidelines on rational use of oxygen** (target SpO₂ 92–96 % for most patients during COVID, 88–92 % for COPD) and **oxygen audits**; NABH standards require oxygen safety, piped gas alarms and regular checks.
+
+## Summary
+- Oxygen is a drug given to a target saturation: 94–98 % for most adults, 88–92 % for those at risk of hypercapnia, high concentration in critical illness and CO poisoning; it is not routine for non-hypoxaemic breathlessness, MI or stroke; both hypoxia and hyperoxia cause harm.
+- Oxygen comes from cylinders (colour and size vary; India black with white shoulder), piped systems, PSA plants and concentrators; regulators reduce pressure and flowmeters set L/min; duration = (psi − 200) × cylinder constant ÷ flow; set up by checking labels, cracking the valve, fitting the regulator with a washer, opening slowly and checking for leaks.
+- Devices: nasal cannula 1–4 L/min (24–40 %), simple mask 5–10 L/min (35–60 %), venturi mask with fixed FiO₂ 24–60 % for at-risk patients, non-rebreather 10–15 L/min with a filled reservoir (60–90 %), HFNO up to 60 L/min; choose by severity and risk, reassess after 5 minutes and wean gradually.
+- Patients with COPD and other at-risk conditions get controlled oxygen (venturi 24–28 %) to 88–92 %, air-driven nebulisers and blood gases – but oxygen is never withheld from hypoxaemic patients.
+- Humidify long-term high-flow, tracheostomy and secretion-prone patients using bubble, heated or HME devices; HFNO and NIV (CPAP, BiPAP) support selected patients.
+- Oxygen supports combustion: no smoking or flames, no oil-based products, distance during defibrillation, turn off when not in use, secure and store cylinders safely, check for pressure injuries, wrong gas and running out during transfer.
+
+## Check your understanding
+1. Why is oxygen considered a drug? List five indications for oxygen therapy.
+2. State the target saturations for most acutely ill adults and for patients at risk of hypercapnia.
+3. List three conditions in which routine oxygen is not indicated when SpO₂ is normal.
+4. What are the hazards of too much oxygen?
+5. Explain the functions of a regulator and a flowmeter and how to read a Thorpe tube.
+6. Calculate the duration of an E cylinder at 1,800 psi running at 12 L/min (constant 0.28).
+7. Describe the steps for setting up an oxygen cylinder.
+8. Compare nasal cannula, simple face mask, venturi mask and non-rebreather mask (flow, FiO₂, uses).
+9. Why must a simple face mask run at no less than 5 L/min?
+10. How do you prepare a non-rebreather mask before applying it?
+11. How should oxygen be given to a patient with a COPD exacerbation?
+12. When is humidification needed, and what devices are used?
+13. List eight oxygen safety rules.
+
+## Answers
+1. It has specific indications, doses, side effects and must be prescribed and monitored; indications – hypoxaemia from pneumonia, asthma, COPD or heart failure, cardiac arrest, major trauma, shock, sepsis, anaphylaxis, carbon monoxide poisoning, seizures, peri-operative care.
+2. 94–98 % for most adults; 88–92 % for those at risk of hypercapnic respiratory failure.
+3. Breathlessness without hypoxaemia, uncomplicated myocardial infarction and stroke with normal saturation.
+4. Hypercapnia and acidosis in at-risk patients, possible harm in critically ill and post-arrest patients, retinopathy of prematurity, absorption atelectasis and fire risk.
+5. The regulator reduces cylinder pressure to a safe working pressure and shows contents; the flowmeter sets the flow in L/min; a Thorpe tube is kept upright and read at the centre of the ball.
+6. (1,800 − 200) × 0.28 ÷ 12 = 448 ÷ 12 ≈ 37 minutes.
+7. Check label, colour, test date and damage; remove the seal; crack the valve away from people; attach the regulator with a new washer by pin index, hand-tight; open slowly standing to the side; check contents and leaks; attach tubing and set flow; close and bleed after use.
+8. Nasal cannula 1–4 L/min, 24–40 %, mild hypoxaemia and stable patients; simple mask 5–10 L/min, 35–60 %, moderate hypoxaemia; venturi – fixed 24–60 % at the adaptor's flow, at-risk patients; non-rebreather 10–15 L/min, 60–90 %, critical illness and trauma.
+9. Lower flows do not flush exhaled CO₂ from the mask, causing rebreathing.
+10. Connect to oxygen at 15 L/min and occlude the valve to fill the reservoir bag before placing the mask, ensuring the bag does not collapse fully on inspiration.
+11. Use a venturi mask at 24–28 % or nasal cannula 1–2 L/min targeting 88–92 % (or the alert card target), use air-driven nebulisers, check blood gases and consider NIV – never withhold oxygen if hypoxaemic.
+12. For prolonged higher-flow oxygen, tracheostomy patients and thick secretions; bubble humidifiers, heated humidifiers, heat and moisture exchangers, nebulised saline.
+13. Any eight: no smoking or naked flames within 2–3 metres, display signs, no oil or grease or petroleum jelly, water-based products only, move oxygen 1 metre away during defibrillation, turn off when not in use, ventilate rooms, secure cylinders upright, store away from heat and flammables, open valves slowly, never use tools on valves, check leaks with soapy water, separate full and empty cylinders.
+
+=== Unit 5 – Assisted Ventilation: Study Notes
+## What you will learn in this unit
+- Recognising when a patient needs assisted ventilation
+- Bag-valve-mask ventilation – one-person and two-person techniques
+- Ventilation rates and volumes for adults, children and infants
+- Supraglottic airway devices – i-gel and laryngeal mask airway
+- Assisting with endotracheal intubation
+- Capnography and confirming tube placement
+- Transport ventilators
+
+> Why this matters to you: when a patient stops breathing or breathes inadequately, you must breathe for them. Bag-valve-mask ventilation is one of the most important – and most difficult – emergency skills. Good technique keeps the brain and heart oxygenated until advanced help arrives; poor technique fills the stomach instead of the lungs.
+
+## 1. When to assist ventilation
+- **Assisted (positive-pressure) ventilation** is needed when spontaneous breathing is **absent or inadequate**:
+  - **Apnoea** (no breathing) or **agonal gasping** – respiratory or cardiac arrest.
+  - **Respiratory rate too slow** (e.g. adult **< 8–10/min**) – opioid overdose, head injury.
+  - **Respiratory rate too fast with shallow breathing** (e.g. adult **> 30–35/min** with poor chest rise) and signs of fatigue.
+  - **Inadequate tidal volume** – minimal chest rise, poor air entry.
+  - **Hypoxaemia not corrected by oxygen**, decreasing consciousness, cyanosis.
+- **Respiratory arrest with a pulse** (adult, AHA): give **1 breath every 6 seconds (10 breaths/min)**; check the pulse every 2 minutes; start CPR if the pulse is lost. **Infants and children** with a pulse but inadequate breathing: **1 breath every 2–3 seconds (20–30 breaths/min)** (AHA 2020/2025).
+- **Positive-pressure ventilation differs from normal breathing**: it **raises intrathoracic pressure**, which **reduces venous return** to the heart and can lower blood pressure – **excessive ventilation (too fast or too much volume)** is harmful: it reduces cardiac output and coronary perfusion during CPR, causes **gastric inflation** (leading to vomiting and aspiration) and can cause lung injury.
+
+## 2. Bag-valve-mask (BVM) ventilation
+- **Components of a BVM (self-inflating bag)**:
+  - **Face mask** – transparent (to see vomit and colour), with a cushioned rim; sizes for neonates, infants, children and adults.
+  - **Non-rebreathing (patient) valve** – directs air to the patient and lets exhaled air escape.
+  - **Self-inflating bag** – adult about **1,500–1,600 ml**, paediatric about **450–750 ml**, neonatal about **240–250 ml**; refills automatically.
+  - **Oxygen inlet and reservoir bag/tubing** – with oxygen at **15 L/min** and a reservoir, delivered oxygen approaches **90–100 %**; without a reservoir, about 40–60 %; **without oxygen, it delivers room air (21 %)** – still life-saving.
+  - **Pressure-relief (pop-off) valve** – on paediatric and neonatal bags (about **35–45 cmH₂O**) to reduce barotrauma (may need to be disabled under specific conditions).
+  - Optional **PEEP valve** and **viral/HEPA filter** (recommended for infection control, e.g. after COVID-19).
+- **Mask selection**: the mask should **cover from the bridge of the nose to the cleft of the chin**, covering nose and mouth **without pressing on the eyes** or overhanging the chin.
+- **One-person technique ("E–C clamp")**:
+  1. Position at the patient's head; open the airway (head-tilt chin-lift or jaw thrust) and insert an **OPA/NPA** as appropriate; suction if needed.
+  2. Place the mask (narrow end over the bridge of the nose).
+  3. Form a **"C"** with the **thumb and index finger** pressing the mask onto the face.
+  4. Use the remaining three fingers in an **"E"** to **lift the jaw** (on the bony mandible – not soft tissues) **into the mask**.
+  5. Squeeze the bag with the other hand **over about 1 second**, giving just enough volume to see **visible chest rise**.
+  6. Release fully to allow exhalation and refilling.
+- **Two-person technique (preferred whenever possible)** – one rescuer uses **both hands** to hold the mask and open the airway (**two-hand "thenar eminence/V–E" grip** – thumbs and thenar eminences pressing the mask down while fingers lift the jaw), and the second rescuer **squeezes the bag**; it gives a **much better seal and more effective ventilation** – especially in **difficult mask ventilation** (beards, edentulous patients, obesity).
+- **Ventilation volumes and rates**:
+
+| Situation | Rate | Volume/technique |
+|---|---|---|
+| **Adult CPR without advanced airway** | **30 compressions : 2 breaths** | Each breath over **1 second**, enough for **visible chest rise** (about **500–600 ml**, 6–7 ml/kg) |
+| **Adult CPR with advanced airway** (ETT or SGA) | **1 breath every 6 seconds (10/min)** with continuous compressions | Asynchronous with compressions |
+| **Adult respiratory arrest with a pulse** | **1 breath every 6 seconds (10/min)** | Visible chest rise |
+| **Child/infant CPR** (2 rescuers) | **15:2** (single rescuer 30:2) | Gentle breaths to chest rise |
+| **Child/infant with advanced airway or respiratory arrest with pulse** | **1 breath every 2–3 seconds (20–30/min)** | Gentle, just enough for chest rise |
+| **Newborn resuscitation** | **40–60 breaths/min** (inflation breaths first per local guidelines – e.g. five 2–3-second inflation breaths in RCUK/ERC) | Start with air for term babies |
+
+- **Signs of effective ventilation**: **visible chest rise and fall**, improving SpO₂ and colour, **ETCO₂ waveform** (capnography), improving heart rate (especially in infants/newborns), minimal resistance.
+- **Troubleshooting ineffective ventilation (no chest rise)**: **reposition** the head and airway, **re-seat the mask** (check seal, try two-person technique), **insert or change the airway adjunct** (OPA and/or two NPAs), **suction** the airway, check for **foreign body**, check equipment (valve, oxygen connection, bag assembly); consider a **supraglottic airway**.
+- **Preventing gastric inflation**: slow breaths over 1 second, **only enough volume to see chest rise**, correct rate, good airway position; **cricoid pressure is no longer recommended routinely** during BVM in cardiac arrest (AHA/ERC).
+
+## 3. Supraglottic airway devices
+- **Supraglottic airway devices (SGAs)** – inserted blindly into the pharynx, sitting **above the glottis** (larynx) to provide a channel for ventilation without passing through the vocal cords; easier and quicker to insert than an endotracheal tube, require less training, and allow **continuous chest compressions** in many cases.
+- **Types**:
+  - **i-gel** – **non-inflatable**, soft gel-like cuff that moulds to the perilaryngeal structures; **integral bite block**, **gastric channel** (for drainage/gastric tube), quick insertion – widely used in ambulances and cardiac arrest.
+  - **Laryngeal mask airway (LMA)** – classic LMA with an **inflatable cuff**; second-generation versions (**LMA ProSeal, LMA Supreme**) have **gastric drain** channels and better seals.
+  - **Laryngeal tube (King LT)**, **Combitube** (older) – used in some pre-hospital systems.
+- **Indications**: cardiac arrest (alternative to intubation – **ERC/RCUK** support SGAs for most out-of-hospital cardiac arrests by paramedics; **AHA** accepts BVM, SGA or ETT depending on provider skill), failed BVM or intubation (**Plan B** in difficult airway algorithms), elective anaesthesia (LMA).
+- **Contraindications/cautions**: **intact gag reflex** (patient will not tolerate), limited mouth opening, airway obstruction below the glottis, significant oropharyngeal trauma, high risk of aspiration (relative), very stiff lungs (high pressures cause leaks).
+- **i-gel sizing (by weight)**: **size 3** – small adult, **30–60 kg**; **size 4** – medium adult, **50–90 kg**; **size 5** – large adult, **90+ kg**; paediatric sizes **1 (2–5 kg)**, **1.5 (5–12 kg)**, **2 (10–25 kg)**, **2.5 (25–35 kg)**.
+- **i-gel insertion technique**:
+  1. Select size, check device; **lubricate the back, sides and front of the cuff** with a thin layer of water-based lubricant (not the inner bowl).
+  2. Pre-oxygenate with BVM; position the head in the **sniffing position** (unless spinal injury – neutral).
+  3. Hold the i-gel along the bite block, with the cuff facing the patient's chin.
+  4. Gently press the chin down to open the mouth; introduce the tip into the mouth towards the **hard palate**.
+  5. **Glide downwards and backwards along the hard palate** with a continuous, gentle push until **definitive resistance** is felt.
+  6. The incisors should rest on the **horizontal line** on the bite block.
+  7. Attach the BVM and ventilate; confirm with **chest rise, breath sounds, absence of gastric sounds/leak, and capnography (ETCO₂ waveform)**.
+  8. **Secure** with tape or a strap; maintain monitoring; insert a gastric tube through the gastric channel if indicated.
+- **LMA (classic) insertion** – deflate the cuff, lubricate the back, insert along the palate with the index finger at the junction of cuff and tube until resistance, **inflate the cuff** with the recommended volume (the tube rises slightly as it seats), confirm and secure; keep cuff pressure below about **60 cmH₂O**.
+- **Complications**: displacement, air leak, **gastric inflation and aspiration** (SGAs do not fully protect against aspiration), laryngospasm, sore throat, trauma.
+
+## 4. Assisting with endotracheal intubation
+- **Endotracheal intubation** – passing a cuffed tube through the **vocal cords into the trachea**; the **"gold standard" definitive airway** – protects against aspiration, allows precise ventilation, suctioning and high pressures. Performed by trained doctors, anaesthetists and (in many countries) paramedics; allied staff (nurses, EMTs, anaesthesia and OT technicians, respiratory therapists) **prepare equipment, assist and monitor**.
+- **Indications**: failure to **maintain or protect** the airway (GCS ≤ 8, loss of gag), failure of **oxygenation or ventilation**, anticipated deterioration (burns, anaphylaxis with swelling), need for **controlled ventilation** (surgery, severe head injury), cardiac arrest (by skilled providers).
+- **Preparation – checklist approach** (e.g. **"SOAP-ME"** or the **NAP4/Difficult Airway Society** intubation checklist):
+  - **S – Suction**: working, **rigid Yankauer** attached and under the pillow/within reach.
+  - **O – Oxygen**: pre-oxygenation via non-rebreather/BVM with PEEP or **HFNO** for **3 minutes** or **8 vital capacity breaths**; **apnoeic oxygenation** with nasal cannula at 15 L/min during laryngoscopy.
+  - **A – Airway equipment**: laryngoscope handles and blades (**Macintosh curved – sizes 3 and 4 for adults; Miller straight** for infants), **check the light**; **video laryngoscope** if available; **endotracheal tubes** of the selected size **and one size smaller** (adult female **7.0–7.5 mm**, male **7.5–8.0 mm** internal diameter); **check the cuff** by inflating with a 10 ml syringe and deflating; **stylet/introducer (bougie)**; **10 ml syringe**; **water-soluble lubricant**; **tube tie or holder**; **OPA/NPA, SGA** as backup (Plan B); **Magill forceps**.
+  - **P – Position/Pharmacology**: **sniffing position** (ear level with the sternal notch – "ramp" for obese patients); drugs prepared and labelled (induction agent, neuromuscular blocker, vasopressor) by the clinical team.
+  - **M – Monitoring**: SpO₂, ECG, BP (cycling every 2–3 minutes), **waveform capnography** ready.
+  - **E – Emergency/End-tidal CO₂** and **plan**: verbalise Plans A–D; IV access; team roles.
+- **Paediatric tube size formulas** (children > 1 year): **uncuffed ETT internal diameter (mm) = age/4 + 4**; **cuffed = age/4 + 3.5**; **depth at the lips (cm) = age/2 + 12** (or 3 × ETT size).
+- **During intubation – the assistant's role**:
+  - Pass equipment to the intubator **into their right hand** without them looking away from the airway (laryngoscope already in left hand).
+  - Perform **external laryngeal manipulation** (**BURP** – backward, upward, rightward pressure on the thyroid cartilage) when asked, to improve the view.
+  - **Retract the right corner of the mouth** if asked.
+  - **Watch the monitor and call out** SpO₂ and heart rate; **call time** – an intubation attempt should be **stopped if SpO₂ falls (e.g. below 93 %) or after about 30 seconds**, and the patient re-oxygenated by BVM; limit to a few attempts before moving to Plan B.
+  - After the tube passes the cords: **remove the stylet** (holding the tube), **inflate the cuff** (typically 5–10 ml, then check **cuff pressure 20–30 cmH₂O** with a manometer), attach the BVM with capnography.
+- **Confirming tube placement**:
+  - **Waveform capnography** – a sustained **ETCO₂ waveform** over several breaths is the **most reliable** confirmation of tracheal placement (**"no trace = wrong place"** – applies even in cardiac arrest, where effective CPR produces a waveform).
+  - **Clinical signs** – **bilateral chest rise**, **breath sounds** on both sides of the chest (5-point auscultation: epigastrium first – no gurgling – then left and right upper and lower chest), **misting** in the tube (unreliable alone), improving SpO₂.
+  - **Depth** – typical adult **21 cm (women) and 23 cm (men) at the teeth/lips**; note and document.
+  - **Chest X-ray** – confirms depth (tip about **2–5 cm above the carina**), not tracheal placement in the moment.
+  - **Oesophageal intubation** – no capnography trace, gurgling over the epigastrium, no chest rise, falling SpO₂ → **remove the tube immediately** and ventilate with BVM.
+  - **Endobronchial (right main bronchus) intubation** – breath sounds and chest rise only on the right → withdraw 1–2 cm with cuff deflated and recheck.
+- **Securing and after care**: secure the tube with a tie or commercial holder, note the depth, insert an **OPA/bite block** if needed, attach to a ventilator or continue BVM at **10 breaths/min**; **reassess placement after every patient move** (transfers frequently dislodge tubes – **DOPE** mnemonic for sudden deterioration in intubated patients: **D**isplacement, **O**bstruction, **P**neumothorax, **E**quipment failure).
+
+## 5. Capnography
+- **Capnography** – continuous measurement and graphical display of **exhaled carbon dioxide (end-tidal CO₂, ETCO₂)**; **capnometry** shows only the number.
+- **Normal ETCO₂**: **35–45 mmHg (4.7–6.0 kPa)**.
+- **Uses**:
+  - **Confirming and continuously monitoring** endotracheal tube and SGA placement.
+  - **Quality of CPR** – ETCO₂ reflects cardiac output during CPR: aim for **> 10–20 mmHg**; a **sudden rise** (e.g. to > 35–40 mmHg) suggests **return of spontaneous circulation (ROSC)**; persistently low values (< 10 mmHg after 20 minutes of advanced life support) are associated with poor outcome (one factor in decisions, never used alone).
+  - **Monitoring ventilation** – detecting **hypoventilation** (rising ETCO₂ – e.g. sedation, opioids, exhaustion) and **hyperventilation** (low ETCO₂); guiding ventilation in head injury (target normocapnia, e.g. 35–40 mmHg).
+  - **Monitoring sedated patients** – detecting apnoea earlier than pulse oximetry.
+  - **Detecting airway problems** – disconnection (sudden loss of trace), obstruction or bronchospasm (**"shark-fin" waveform** in asthma/COPD).
+- **The normal capnogram waveform**: **Phase I** – baseline (dead space, CO₂-free); **Phase II** – rapid upstroke (mixing); **Phase III** – **alveolar plateau**; **ETCO₂** is the value at the end of the plateau; **Phase 0** – inspiratory downstroke.
+- **Interpreting changes (examples)**:
+
+| Finding | Possible causes |
+|---|---|
+| **No waveform** | Oesophageal intubation, disconnection, complete obstruction, cardiac arrest without CPR, apnoea, equipment failure |
+| **Gradually rising ETCO₂** | Hypoventilation, rising metabolic rate (fever, sepsis), ROSC |
+| **Gradually falling ETCO₂** | Hyperventilation, falling cardiac output, hypothermia |
+| **Sudden drop to near zero** | Tube displacement or disconnection, cardiac arrest, massive pulmonary embolism |
+| **Shark-fin waveform** | Bronchospasm/obstructive airway disease |
+| **Elevated baseline** | Rebreathing (exhausted CO₂ absorber, insufficient flow) |
+
+- **Side-stream** (sampling line draws gas to the monitor) and **main-stream** (sensor in the airway) capnography; **nasal cannula capnography** can be used in spontaneously breathing patients.
+
+## 6. Transport ventilators
+- **Automatic transport ventilators (ATVs)** – portable, gas- or electrically powered ventilators used in ambulances, inter-facility transfers, emergency departments and within hospitals (e.g. to CT); they provide **consistent tidal volumes and rates** and free the rescuer's hands.
+- **Common modes and settings** (set by trained staff per prescription):
+  - **Modes**: **volume control (VC)**, **pressure control (PC)**, **SIMV** (synchronised intermittent mandatory ventilation), **CPAP/pressure support** (in spontaneously breathing patients on advanced models).
+  - **Tidal volume (VT)**: **6–8 ml/kg of predicted (ideal) body weight** (lung-protective).
+  - **Respiratory rate**: about **10–20 breaths/min** in adults (10/min in CPR with advanced airway – some ventilators have a CPR mode).
+  - **FiO₂**: **21–100 %** (air-mix option conserves oxygen).
+  - **PEEP**: usually **5 cmH₂O** to start.
+  - **Inspiratory:expiratory (I:E) ratio** typically **1:2**.
+  - **Alarms**: **high pressure** (obstruction, coughing, kinked tube, pneumothorax, bronchospasm), **low pressure/disconnection**, low gas supply/battery, apnoea.
+- **Before transport – checklist**:
+  1. **Secure airway** – tube position confirmed (capnography), depth documented, tube tied securely.
+  2. **Ventilator checked** – battery fully charged, **sufficient oxygen** for the journey **plus a reserve** (e.g. double the expected duration; ventilators consume extra gas to drive them), settings verified, alarms set.
+  3. **BVM with mask and oxygen** always available as backup.
+  4. **Monitoring** – SpO₂, ECG, BP, **capnography** connected.
+  5. **Suction** (portable), **airway kit** and emergency drugs.
+  6. **Patient stable** for transfer; sedation adequate; communication with the receiving team (handover – **SBAR**).
+- **During transport**: watch the chest movement, SpO₂, ETCO₂, airway pressures and alarms; **re-check the tube after every move**; if ventilator problems occur or the patient deteriorates – **disconnect the ventilator and ventilate manually with the BVM at 100 % oxygen** while troubleshooting (**"when in doubt, bag them out"**), applying the **DOPE** checklist.
+- **Infection control**: viral/bacterial filters on circuits, single-use circuits or proper decontamination between patients.
+
+> In India: the **National Ambulance Code (AIS-125)** classifies ambulances into types (e.g. **Type B – BLS** and **Type C/D – ALS**); BLS ambulances carry oxygen, BVMs, OPAs/NPAs and suction, while **ALS ambulances** add **transport ventilators, capnography, defibrillators and advanced airway kits**. The **108 Emergency Response Services** across most states use EMT-paramedics trained in BVM, SGAs (in ALS units) and oxygen therapy; ventilator support in tertiary hospitals is managed by doctors with **respiratory therapists** and ICU nurses – respiratory therapy is a recognised allied profession under the **NCAHP Act, 2021**.
+
+## Summary
+- Assist ventilation when breathing is absent, agonal, too slow, too fast and shallow or inadequate; give 1 breath every 6 seconds for adults and every 2–3 seconds for infants and children with a pulse; avoid excessive ventilation, which lowers cardiac output and inflates the stomach.
+- A BVM has a mask, non-rebreathing valve, self-inflating bag, oxygen inlet and reservoir (near 100 % at 15 L/min) and paediatric pop-off valves; use the E–C clamp or, preferably, two-person technique; give each breath over 1 second for visible chest rise (30:2 adult CPR, 15:2 two-rescuer child CPR, 10/min with an advanced airway); troubleshoot by repositioning, re-sealing, adjuncts and suction.
+- Supraglottic devices (i-gel sized by weight – 3, 4, 5 for adults; LMA with an inflatable cuff) are inserted along the hard palate until resistance, confirmed with chest rise, breath sounds and capnography, and secured; they do not fully protect against aspiration.
+- Allied staff assist intubation by preparing equipment (SOAP-ME), pre-oxygenating, handing equipment, applying BURP, monitoring SpO₂ and time, inflating the cuff to 20–30 cmH₂O and securing the tube; placement is confirmed by sustained waveform capnography ("no trace = wrong place"), bilateral chest rise and breath sounds and documented depth; DOPE guides sudden deterioration.
+- Capnography (normal ETCO₂ 35–45 mmHg) confirms tube placement, measures CPR quality (> 10–20 mmHg; sudden rise suggests ROSC), detects hypo- and hyperventilation, disconnection and bronchospasm (shark fin).
+- Transport ventilators deliver set volume or pressure, rate, FiO₂, PEEP and I:E ratio with alarms; check the airway, battery, oxygen reserve, backup BVM, monitoring and suction before transport, and bag manually when in doubt.
+
+## Check your understanding
+1. List five indications for assisted ventilation.
+2. Why is excessive ventilation harmful?
+3. Name the components of a BVM and state the oxygen concentration it delivers with and without a reservoir.
+4. Describe the one-person E–C clamp technique and explain why the two-person technique is preferred.
+5. State ventilation rates for adult CPR (with and without an advanced airway), adult respiratory arrest with a pulse and paediatric respiratory arrest.
+6. List five steps to take if the chest does not rise during BVM ventilation.
+7. What are the advantages of supraglottic airways? Describe i-gel sizing and insertion.
+8. List the equipment to prepare for endotracheal intubation.
+9. Calculate the cuffed ETT size and lip depth for a 6-year-old child.
+10. Describe the assistant's role during intubation.
+11. How is correct tube placement confirmed? What does "no trace = wrong place" mean?
+12. What does the DOPE mnemonic stand for?
+13. State the normal ETCO₂ and describe four uses of capnography.
+14. List six checks before transporting a ventilated patient.
+
+## Answers
+1. Any five: apnoea, agonal gasping, rate too slow, rapid shallow breathing with fatigue, inadequate tidal volume, hypoxaemia not corrected by oxygen with decreasing consciousness or cyanosis.
+2. It raises intrathoracic pressure, reducing venous return, cardiac output and coronary perfusion, and causes gastric inflation, vomiting, aspiration and lung injury.
+3. Face mask, non-rebreathing valve, self-inflating bag, oxygen inlet and reservoir, pressure-relief valve (paediatric), optional PEEP valve and filter; about 90–100 % with reservoir at 15 L/min, 40–60 % without, 21 % on room air.
+4. Thumb and index finger form a C pressing the mask down, the other three fingers form an E lifting the jaw into the mask, and the other hand squeezes the bag; two-person technique gives a better seal and more effective ventilation, especially in difficult patients.
+5. Adult CPR 30:2 without an advanced airway, 1 breath every 6 seconds with one; adult respiratory arrest with a pulse 1 breath every 6 seconds; paediatric respiratory arrest 1 breath every 2–3 seconds.
+6. Reposition the head and airway, re-seat the mask or use two-person technique, insert or change adjuncts, suction, check for foreign body, check equipment, consider a supraglottic airway.
+7. Quicker and easier than intubation, less training, permit continuous compressions; i-gel sizes 3 (30–60 kg), 4 (50–90 kg), 5 (90+ kg); lubricate the cuff, position the head, insert along the hard palate with continuous gentle pressure until resistance with incisors on the bite-block line, ventilate, confirm and secure.
+8. Suction with rigid catheter, oxygen and pre-oxygenation devices, laryngoscope handles and blades (checked), video laryngoscope, ETTs of chosen size and one smaller with cuffs checked, stylet or bougie, 10 ml syringe, lubricant, tube tie, OPA/NPA and SGA backup, Magill forceps, drugs, monitoring and waveform capnography.
+9. Cuffed size = 6/4 + 3.5 = 5.0 mm; depth = 6/2 + 12 = 15 cm.
+10. Hand equipment into the intubator's right hand, apply BURP or retract the mouth corner when asked, watch and call out SpO₂, heart rate and time, prompt to stop and re-oxygenate if SpO₂ falls or after about 30 seconds, remove the stylet, inflate and check the cuff, attach BVM with capnography and secure the tube.
+11. Sustained waveform capnography, bilateral chest rise and breath sounds with no epigastric gurgling, improving SpO₂, documented depth and later chest X-ray; with no capnography trace the tube must be assumed to be in the wrong place (oesophagus) and removed.
+12. Displacement, Obstruction, Pneumothorax, Equipment failure.
+13. 35–45 mmHg; confirming and monitoring advanced airway placement, CPR quality and ROSC detection, monitoring ventilation (hypo/hyperventilation), monitoring sedated patients, detecting disconnection or bronchospasm.
+14. Secure airway with confirmed and documented position, charged battery, enough oxygen with reserve, settings and alarms verified, backup BVM and mask, monitoring including capnography, portable suction and airway kit, emergency drugs, stable patient and SBAR handover.
+
+=== Practical Guide – Airway Management, Oxygen & Ventilation
+## How to use this guide
+Practise each skill on a manikin under supervision. ★ marks critical steps – missing a ★ step is an automatic fail in an assessment. You should be able to perform each skill correctly, within the time limits, three times in a row before using it on patients.
+
+## Skill 1 – Manual airway manoeuvres and the recovery position
+**You need:** adult and infant manikins, gloves.
+1. ★ Check for danger, then check responsiveness ("Are you all right?" – gently shake the shoulders).
+2. Shout for help; turn the patient onto the back.
+3. ★ Head-tilt chin-lift: hand on forehead, fingertips under the bony chin, lift.
+4. ★ Look, listen and feel for normal breathing for no more than 10 seconds.
+5. Jaw thrust (suspected spinal injury): kneel at the head, fingers behind the angles of the jaw, lift forward keeping the head neutral.
+6. If breathing normally and no spinal injury suspected: place in the recovery position (near arm at right angles, far hand to near cheek, pull far knee, roll, adjust leg, tilt head).
+7. ★ Keep checking breathing; if it stops or becomes abnormal, roll onto the back and start CPR.
+8. Infant: demonstrate the neutral head position with a towel under the shoulders.
+
+**Common mistakes:** pressing on the soft tissues under the chin, over-extending an infant's neck, checking breathing for too long, leaving the patient unchecked in the recovery position.
+
+## Skill 2 – Inserting an OPA and an NPA
+**You need:** airway manikin, OPAs (sizes 2–4), NPAs (6–7 mm), water-soluble lubricant, tongue depressor, gloves, suction.
+**OPA**
+1. ★ Confirm the patient is unresponsive with no gag reflex.
+2. ★ Size from the incisors (or corner of the mouth) to the angle of the jaw.
+3. Open the mouth with the cross-finger technique; suction if needed.
+4. Insert inverted to the soft palate, rotate 180° and advance until the flange rests at the lips (or insert the right way up with a tongue depressor in children).
+5. ★ Maintain head-tilt chin-lift or jaw thrust; check airflow and chest rise.
+6. ★ Remove immediately if the patient gags.
+**NPA**
+1. ★ Check for signs of basal skull fracture and facial trauma.
+2. Size from the nose tip to the earlobe; choose the diameter.
+3. Lubricate; insert into the larger nostril with the bevel towards the septum, straight back along the floor of the nose with gentle rotation.
+4. ★ Never force – if resistance, withdraw and try the other nostril.
+5. Check the flange rests at the nostril; confirm airflow.
+
+**Common mistakes:** wrong size, OPA in a patient with a gag reflex, angling the NPA upwards, forgetting to maintain head position.
+
+## Skill 3 – Oropharyngeal and tracheostomy suction
+**You need:** portable suction unit, Yankauer catheter, soft catheters (10–14 Fr), sterile gloves, PPE, saline/water for flushing, pulse oximeter, oxygen.
+1. ★ Check the suction unit: power/battery, vacuum (occlude tubing and read gauge), canister and filter.
+2. Set pressure (adult 100–150 mmHg for tracheal suction).
+3. Explain, perform hand hygiene, wear PPE (eye protection, mask, apron, gloves).
+4. ★ Pre-oxygenate and attach the pulse oximeter.
+5. Oropharyngeal: insert the Yankauer only as far as you can see, suction while sweeping side to side and withdrawing.
+6. Tracheostomy: sterile glove and catheter; insert without suction to the measured depth; apply suction while withdrawing with rotation.
+7. ★ Limit each pass to 10–15 seconds (adult) – count aloud.
+8. ★ Re-oxygenate between passes; stop if SpO₂ or heart rate falls.
+9. Flush the tubing, dispose of the catheter as biomedical waste, document the secretions and the patient's response.
+
+**Common mistakes:** suctioning too long, inserting the Yankauer blindly too deep, suctioning while inserting a soft catheter, forgetting pre-oxygenation.
+
+## Skill 4 – Setting up oxygen and choosing a device
+**You need:** oxygen cylinder (D or E) with pin-index regulator and washer, flowmeter, nasal cannula, simple mask, venturi set, non-rebreather mask, pulse oximeter.
+1. ★ Check the cylinder label reads "medical oxygen", check colour, test date and damage.
+2. Remove the seal; crack the valve pointing away from people (where recommended).
+3. Fit the regulator with a new washer, align the pins, hand-tighten.
+4. ★ Open the valve slowly while standing to the side; read the contents gauge; check for leaks.
+5. Calculate the cylinder duration for the planned flow (e.g. (psi − 200) × constant ÷ L/min).
+6. Choose the device for the scenario:
+   - Critically ill trauma patient → non-rebreather at 15 L/min – ★ fill the reservoir first.
+   - COPD exacerbation → venturi 24–28 % at the flow printed on the adaptor; target 88–92 %.
+   - Mild hypoxaemia → nasal cannula 2–4 L/min; target 94–98 %.
+7. Apply and fit the device comfortably; mould the nose clip.
+8. ★ Reassess SpO₂, respiratory rate and consciousness after 5 minutes; titrate.
+9. ★ State the fire safety rules to the patient and relatives (no smoking or flames, no oil-based products).
+10. Document the device, flow, target and SpO₂.
+
+**Common mistakes:** non-rebreather with a flat reservoir, simple mask at less than 5 L/min, high-flow oxygen for at-risk COPD without monitoring, forgetting to check cylinder contents before transport.
+
+## Skill 5 – Bag-valve-mask ventilation (one-person and two-person)
+**You need:** adult and infant manikins, BVMs with reservoirs and filters, masks in several sizes, OPAs, oxygen, suction.
+1. Assemble the BVM: mask, valve, bag, reservoir; ★ connect oxygen at 15 L/min and check the reservoir fills; test the valve.
+2. Choose a mask that covers the nose bridge to the chin cleft.
+3. Open the airway and insert an OPA; suction if needed.
+4. One-person: E–C clamp – thumb and index finger press the mask, three fingers lift the jaw.
+5. ★ Squeeze over 1 second, only enough for visible chest rise; release fully.
+6. Two-person: one rescuer holds the mask with both hands (thumbs and thenar eminences) while lifting the jaw; the other squeezes.
+7. ★ Deliver the correct rate for the scenario: 30:2 adult CPR; 1 breath every 6 seconds with an advanced airway or respiratory arrest with a pulse; 1 breath every 2–3 seconds for an infant or child with a pulse.
+8. Watch chest rise, SpO₂ and capnography; troubleshoot no chest rise (reposition, re-seal, adjuncts, suction, equipment).
+9. Infant: use an infant bag and mask, neutral head position, gentle small breaths.
+
+**Common mistakes:** pressing the mask down without lifting the jaw (obstructs the airway), squeezing too hard and fast, forgetting the reservoir or oxygen, a leaking seal.
+
+## Skill 6 – i-gel insertion and intubation assistance
+**You need:** airway manikin, i-gel sizes 3–5, lubricant, BVM, capnography, tape; intubation kit (laryngoscope with blades, ETTs 7.0–8.0, stylet/bougie, 10 ml syringe, tube tie, cuff manometer), suction.
+**i-gel**
+1. ★ Choose the size by weight; lubricate the back, sides and front of the cuff.
+2. Pre-oxygenate with BVM; position the head.
+3. Insert along the hard palate with continuous gentle pressure until definitive resistance; incisors on the bite-block line.
+4. ★ Ventilate and confirm with chest rise, breath sounds and a capnography waveform.
+5. Secure the device and record the time.
+**Intubation assistance**
+1. ★ Prepare using SOAP-ME: suction on, oxygen/pre-oxygenation, airway equipment checked (laryngoscope light, cuff tested, smaller tube ready), position, monitoring and capnography, plan verbalised.
+2. Hand the laryngoscope and then the tube into the intubator's right hand without them looking away.
+3. Apply BURP when requested.
+4. ★ Watch SpO₂ and call out time; prompt to stop at about 30 seconds or if SpO₂ falls.
+5. Remove the stylet while holding the tube; inflate the cuff; check cuff pressure 20–30 cmH₂O.
+6. ★ Attach capnography and confirm a sustained waveform; check bilateral chest rise and breath sounds; note tube depth.
+7. Secure the tube and document; recheck after every move.
+
+**Common mistakes:** unchecked laryngoscope light, not preparing a smaller tube, letting attempts continue while SpO₂ falls, relying on breath sounds alone without capnography.
+
+## Self-check: am I ready?
+- [ ] I can describe the upper and lower airway and the differences in children.
+- [ ] I can recognise partial and complete obstruction, respiratory distress and late signs of respiratory failure.
+- [ ] I can explain LEMON and MOANS and the Plan A–D approach.
+- [ ] ★ I can perform head-tilt chin-lift, jaw thrust and the recovery position correctly.
+- [ ] ★ I can size and insert an OPA and an NPA and know their contraindications.
+- [ ] ★ I can manage choking in adults, children and infants.
+- [ ] ★ I can check a suction unit and suction the oropharynx and a tracheostomy within safe time and pressure limits.
+- [ ] I can set up an oxygen cylinder, calculate its duration and choose the right delivery device for a target saturation.
+- [ ] I can apply oxygen safely in COPD and follow oxygen fire safety rules.
+- [ ] ★ I can ventilate effectively with a BVM using one-person and two-person techniques at the correct rates.
+- [ ] I can insert an i-gel and confirm placement.
+- [ ] I can prepare for and assist with endotracheal intubation and confirm tube placement with capnography.
+- [ ] I can interpret basic capnography and prepare a patient on a transport ventilator.
+
+## References and further reading
+- American Heart Association. *Guidelines for Cardiopulmonary Resuscitation and Emergency Cardiovascular Care* (2020 and 2025 updates); BLS and ACLS Provider Manuals.
+- Resuscitation Council UK / European Resuscitation Council. *Resuscitation Guidelines* (2021 and 2025).
+- NAEMT. *AMLS – Advanced Medical Life Support* and *PHTLS – Prehospital Trauma Life Support*.
+- British Thoracic Society. *Guideline for oxygen use in healthcare and emergency settings* (2017).
+- Difficult Airway Society (UK). Guidelines for management of unanticipated difficult intubation in adults (2015) and related guidance.
+- AARC (American Association for Respiratory Care). Clinical practice guideline – endotracheal suctioning (2022).
+- ISO 10079 – Medical suction equipment.
+- Indian Resuscitation Council guidelines; National Ambulance Code AIS-125; MoHFW guidelines on rational use of medical oxygen.
+
+**Alignment:** AHA BLS/ACLS/PALS, ERC and RCUK resuscitation guidelines, ILCOR consensus; NREMT (USA) EMT airway, respiration and ventilation competencies; NAEMT AMLS/PHTLS; BTS oxygen guidance; Indian EMT and allied healthcare competency standards.

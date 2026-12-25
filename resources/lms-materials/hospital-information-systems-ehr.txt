@@ -1,0 +1,857 @@
+SUBJECT: Hospital Information Systems & EHR
+
+=== Unit 1 – HIS Concepts: Study Notes
+## What you will learn in this unit
+- What a hospital information system (HIS) is and the benefits it brings
+- The main modules of an HIS – registration, billing, pharmacy, laboratory, radiology and others
+- How modules integrate to support patient workflow
+- Commercial vendors and open-source systems, including e-Hospital and OpenMRS
+- The stages of implementing an HIS successfully
+
+> Why this matters to you: almost every task in a modern hospital – registering a patient, ordering a test, giving a medicine, preparing a bill – now passes through a computer system. Staff who understand how the system works make fewer errors, work faster and help the hospital get the full benefit of its investment.
+
+## 1. What is a hospital information system?
+- **Information system** – a set of **people, processes, data and technology** that **collects, stores, processes and distributes information** to support operations and decisions.
+- **Hospital information system (HIS)** – a **comprehensive, integrated information system** designed to manage the **clinical, administrative and financial** aspects of a hospital. Other common names: **hospital management system (HMS)**, **hospital management information system (HMIS – not to be confused with the government's Health Management Information System)**, **health information system**, **enterprise system**.
+- **Related terms**:
+
+| Term | Meaning |
+|---|---|
+| **EMR (electronic medical record)** | Digital record of a patient's care **within one organisation** (see Unit 2) |
+| **EHR (electronic health record)** | Longitudinal digital record that can be **shared across organisations** |
+| **PHR (personal health record)** | Record **controlled by the patient** (e.g. a health app or locker) |
+| **LIS (laboratory information system)** | Manages laboratory orders, samples, analysers and results |
+| **RIS (radiology information system)** | Manages radiology scheduling, workflow and reports |
+| **PACS (picture archiving and communication system)** | Stores and displays medical images (Unit 4) |
+| **CPOE (computerised provider/physician order entry)** | Clinicians enter orders (medicines, tests) directly in the system |
+| **CDSS (clinical decision support system)** | Provides alerts, reminders and guidance (e.g. drug interaction warnings) |
+| **ERP (enterprise resource planning)** | Back-office modules – finance, HR, inventory, purchase |
+
+- **Health informatics** – the science of **using information and technology to improve health care**; **health information management (HIM)** – the practice of acquiring, analysing and protecting digital and traditional medical information (professional bodies: **AHIMA** in the USA, **IFHIMA** internationally).
+
+## 2. Benefits of an HIS
+- **For patients**: shorter waiting times, fewer repeated tests, safer medication (legible orders, allergy alerts), accurate bills, access to reports online and through apps, continuity of care.
+- **For clinicians**: complete record available at any terminal, **legible** orders and notes, results delivered quickly, decision support, **e-prescriptions**, remote access for consultations.
+- **For managers**: real-time information on occupancy, revenue, stock and staff; better planning; **MIS reports and dashboards** (Unit 5); quality monitoring.
+- **For the organisation**: **reduced paperwork** and storage space, fewer errors and lost files, **revenue capture** (fewer missed charges), regulatory compliance and **audit trails**, support for **accreditation** (NABH, JCI), data for research.
+- **Evidence**: studies show CPOE with decision support reduces **serious medication errors** substantially (the landmark study by **Bates et al., 1998** reported a reduction of about **55 %**), though poorly designed systems can introduce new types of error.
+- **Challenges and risks**: high cost, staff resistance, training needs, **downtime**, **alert fatigue** (too many warnings ignored), copy-paste errors in notes, privacy and **cyber-security** risks, poor interoperability between systems, and possible reduction in face-to-face time with patients if workflow is poor.
+
+## 3. Modules of an HIS
+- An HIS is built from **modules**, each serving a department or function, all sharing a **common patient database** linked by the **unique patient identifier (UHID / MRN)**.
+
+| Module | Main functions |
+|---|---|
+| **Patient registration (front office)** | Create or find the UHID, capture demographics, photo, ID and contact details, ABHA number linking, payer category, OPD token or queue |
+| **Appointment and scheduling** | Doctor schedules, online and phone booking, reminders by SMS/WhatsApp, queue management |
+| **OPD (outpatient) management** | Consultation notes, vital signs, diagnoses, e-prescriptions, investigation orders, follow-up dates |
+| **ADT (admission, discharge, transfer)** | Bed allocation, admission, transfers between wards, discharge, **bed board** showing occupancy in real time |
+| **Inpatient / nursing (EMR)** | Doctor's notes, nursing assessments and care plans, **medication administration record (eMAR)**, vital signs charts, intake–output, handover notes |
+| **Emergency** | Triage, rapid registration (including unknown patients), emergency notes, medico-legal case (MLC) registration |
+| **Operation theatre (OT)** | OT scheduling, pre-operative checklist, anaesthesia record, surgical notes, consumables and implant capture |
+| **Laboratory (LIS)** | Order receipt, **sample barcoding**, collection and receipt tracking, **analyser interfacing**, validation, result reporting, critical value alerts |
+| **Radiology (RIS/PACS)** | Scheduling, modality worklists, image storage and viewing, report entry, film/CD issue |
+| **Pharmacy** | Prescription receipt, dispensing, batch and expiry tracking, stock, drug interaction and allergy checks, returns, narcotic registers |
+| **Billing and accounts** | Tariff master, OPD and IPD billing, deposits, packages, discounts, refunds, insurance/TPA claims, integration with accounting |
+| **Inventory and purchase (stores)** | Indents, purchase orders, goods receipt, stock levels, reorder alerts, vendor management |
+| **Blood bank** | Donor management, component preparation, inventory, crossmatch and issue |
+| **Dietary** | Diet orders and kitchen planning |
+| **Medical records (MRD)** | Record tracking, coding (ICD), record requests, retention |
+| **HR and payroll** | Staff records, attendance, rosters, leave, payroll |
+| **Biomedical engineering / maintenance** | Equipment register, preventive maintenance, breakdown calls |
+| **Housekeeping, laundry, CSSD** | Cleaning requests, linen tracking, sterilisation tracking |
+| **Quality and incidents** | Incident reporting, quality indicators, audits |
+| **MIS and dashboards** | Reports and analytics (Unit 5) |
+| **Patient portal / mobile app** | Appointments, reports, bills, payments, teleconsultation |
+
+## 4. Workflow integration
+- **Integration** means that information entered once flows automatically to every module that needs it – "**enter once, use many times**". This avoids **re-typing errors**, saves time and keeps all departments working from the same data.
+- **Example – an outpatient visit**:
+  1. **Registration** creates or retrieves the UHID; payer category is set.
+  2. The **appointment** module places the patient in the doctor's queue.
+  3. The **nurse** enters vital signs; the **doctor** reviews history, enters notes, diagnosis (coded) and orders (CPOE) for a blood test and chest X-ray, and an e-prescription.
+  4. **Billing** automatically shows the ordered items; payment is collected (or credit verified).
+  5. The **LIS** receives the order; a **barcode label** is printed at sample collection; the analyser result flows back via interface; the pathologist validates it; the result appears in the patient record and on the patient app.
+  6. The **RIS** places the X-ray on the modality worklist; the image goes to **PACS**; the radiologist's report links to the record.
+  7. The **pharmacy** sees the e-prescription, checks for interactions and allergies, dispenses and bills.
+  8. **Inventory** reduces stock automatically; reorder alerts are generated.
+  9. All transactions feed **accounts** and **MIS reports**.
+- **Example – an inpatient journey**: admission order → ADT allocates a bed (bed board updated) → deposit or insurance pre-authorisation → orders and eMAR → automatic charge capture → transfers → discharge order → discharge summary → final bill → bed released for housekeeping → bed available again.
+- **Integration approaches**:
+  - **Single integrated (monolithic) system** – all modules from one vendor sharing one database; easier integration.
+  - **Best-of-breed** – separate specialist systems (e.g. LIS, PACS, ERP) from different vendors connected through **interfaces** using standards such as **HL7** and **FHIR** (Unit 4), often via an **interface engine**.
+  - **Device integration** – analysers, monitors, infusion pumps and ventilators send data directly to the system.
+- **Workflow redesign** – an HIS should not simply copy paper processes; implementation is an opportunity to **simplify** and **standardise** workflow (e.g. removing duplicate registers).
+
+## 5. Vendors and open-source systems
+- **Commercial (proprietary) systems** – purchased or licensed from vendors; examples internationally include **Epic**, **Oracle Health (Cerner)**, **MEDITECH**, **InterSystems TrakCare**, **Allscripts/Veradigm**, and many national vendors; in India, a range of Indian vendors supply HIS to private and public hospitals.
+- **Cloud and SaaS (software as a service)** – hosted by the vendor and accessed through the internet for a subscription; lower initial cost and easier updates, but dependent on internet connectivity and data-location rules.
+- **Open-source systems** – source code is freely available and can be adapted; costs are mainly implementation, hosting and support:
+  - **OpenMRS** – open-source **medical record platform** started in **2004** (Partners In Health, Regenstrief Institute and others) for low-resource settings; used in many countries in Africa, Asia and Latin America, especially for HIV, TB and primary care.
+  - **Bahmni** – an open-source **hospital system** that combines **OpenMRS** (EMR), **OpenELIS** (laboratory), **Odoo** (billing, inventory) and **dcm4chee** (PACS); used in India, Nepal, Bangladesh and Africa.
+  - **GNU Health** – open-source health and hospital information system (backed by GNU Solidario).
+  - **OpenEMR** – open-source EHR and practice management system, widely used in clinics.
+  - **DHIS2** – open-source platform for **aggregate health data and reporting** used by national health systems in over 75 countries (Unit 5).
+- **e-Hospital** – a **government HIS for public hospitals in India**, developed by the **National Informatics Centre (NIC)** under the Ministry of Health and Family Welfare as part of the **Digital India** programme. It is offered **free to government hospitals** (cloud-based) and covers registration, ADT, clinical modules, laboratory, radiology, pharmacy, blood bank and billing; linked with the **Online Registration System (ORS)** for online OPD appointments (ors.gov.in) and with **ABDM** (Unit 3). Hundreds of government hospitals, including AIIMS and medical colleges, use e-Hospital.
+- **Choosing a system** – key criteria:
+  - **Functional fit** – covers required modules and workflows.
+  - **Standards and interoperability** – HL7/FHIR, SNOMED CT, ICD, LOINC, DICOM support; **ABDM compliance** in India.
+  - **Usability** – easy, fast screens; mobile access.
+  - **Security and privacy** – role-based access, audit trails, encryption, compliance with data protection law.
+  - **Scalability and reliability** – performance, uptime, backup and disaster recovery.
+  - **Vendor stability, support** and local implementation partners.
+  - **Total cost of ownership** – licences, hardware, network, implementation, training, maintenance, upgrades.
+  - **References** from similar hospitals.
+
+## 6. Implementation stages
+- HIS implementation is a **change management project**, not just installing software. Many failures are caused by **people and process problems**, not technology.
+
+| Stage | Key activities |
+|---|---|
+| **1. Planning and needs assessment** | Form a **steering committee** with clinical and management leaders; define objectives; study current workflows; list requirements; budget; appoint a project manager |
+| **2. System selection** | Request for proposal (RFP), vendor demonstrations, site visits, evaluation against criteria, contract with clear deliverables, service-level agreements (SLAs) and data ownership terms |
+| **3. Design and configuration** | Map workflows; configure **masters** (tariffs, item masters, doctors, wards, beds, test catalogue, drug formulary, users and roles); design forms and reports; plan interfaces |
+| **4. Infrastructure** | Servers or cloud, network (LAN, Wi-Fi), computers, printers, barcode scanners, tablets, **UPS and power backup**, security systems |
+| **5. Data migration** | Transfer existing patient demographics and essential data from old systems; **clean** duplicates and errors |
+| **6. Testing** | Unit, integration and **user acceptance testing (UAT)** with real scenarios |
+| **7. Training** | Role-based training for every user; **super-users** (champions) in each department; manuals and quick guides |
+| **8. Go-live** | **Big-bang** (all modules at once) or **phased** (module by module or department by department); **parallel run** (paper and system) for a short period in some cases; on-site support ("hypercare") in the first weeks |
+| **9. Post-implementation review and optimisation** | Measure against objectives, fix problems, refine workflows, add modules, continuous training |
+| **10. Maintenance and upgrades** | Updates, patches, security reviews, backup tests |
+
+- **Critical success factors**: **leadership support**, **clinician involvement**, clear goals, adequate budget and time, good training, **realistic timelines**, strong vendor partnership, data quality, and continuous improvement after go-live.
+- **Maturity models** – frameworks such as **HIMSS EMRAM (Electronic Medical Record Adoption Model, stages 0–7)** describe how far a hospital has gone towards a fully paperless, integrated, decision-supported environment.
+
+> In India: the **National Digital Health Blueprint (2019)** and **Ayushman Bharat Digital Mission (2021)** encourage all hospitals to adopt ABDM-compliant HIS/EMR software; the **Digital Health Incentive Scheme (DHIS)** under ABDM gives financial incentives to hospitals and labs for creating digital health records linked to ABHA. NABH standards on **Information Management System (IMS)** require hospitals to plan and manage information, protect confidentiality and maintain medical records.
+
+## Summary
+- An HIS is an integrated system managing the clinical, administrative and financial work of a hospital; related systems include EMR, EHR, PHR, LIS, RIS, PACS, CPOE, CDSS and ERP.
+- Benefits include safer care, faster access to information, fewer errors, revenue capture, better management information and compliance; challenges include cost, resistance, downtime, alert fatigue and security risks.
+- Modules – registration, appointments, OPD, ADT, inpatient/nursing, emergency, OT, laboratory, radiology, pharmacy, billing, inventory, blood bank, MRD, HR, maintenance, quality, MIS, patient portal – share one patient database linked by the UHID.
+- Integration allows data entered once to flow through the patient's journey; it can be achieved with a single system or best-of-breed systems linked by HL7/FHIR interfaces.
+- Systems may be commercial, cloud-based or open-source (OpenMRS, Bahmni, GNU Health, OpenEMR, DHIS2); e-Hospital by NIC is a free cloud HIS for Indian government hospitals.
+- Implementation runs through planning, selection, configuration, infrastructure, data migration, testing, training, go-live and optimisation; leadership, clinician involvement and training are critical.
+
+## Check your understanding
+1. Define a hospital information system.
+2. Distinguish EMR, EHR and PHR.
+3. List six benefits and four challenges of an HIS.
+4. List ten HIS modules and one function of each.
+5. What is the UHID and why is it important?
+6. Describe how information flows through an HIS during an outpatient visit.
+7. Compare a single integrated system and a best-of-breed approach.
+8. Name three open-source health information systems and what each is used for.
+9. What is e-Hospital?
+10. List six criteria for choosing an HIS.
+11. List the stages of HIS implementation.
+12. Compare big-bang and phased go-live.
+13. List five critical success factors for HIS implementation.
+
+## Answers
+1. A comprehensive, integrated information system that manages the clinical, administrative and financial aspects of a hospital.
+2. EMR – digital record of care within one organisation; EHR – longitudinal record that can be shared across organisations; PHR – record controlled by the patient.
+3. Benefits (any six): shorter waits, fewer repeat tests, safer medication, legible orders, faster results, decision support, real-time management information, less paperwork, revenue capture, audit trails, accreditation support. Challenges (any four): cost, resistance, training needs, downtime, alert fatigue, copy-paste errors, privacy and cyber-security risk, poor interoperability.
+4. Any ten: registration (UHID and demographics), appointments (scheduling), OPD (notes and e-prescriptions), ADT (bed allocation), nursing/EMR (eMAR), emergency (triage), OT (scheduling and notes), LIS (barcoded samples and results), RIS/PACS (images and reports), pharmacy (dispensing and stock), billing (bills and claims), inventory (indents and orders), blood bank, MRD (record tracking and coding), HR (payroll), MIS (reports).
+5. The unique hospital identification number given to each patient; it links all records, orders, results and bills to the right person and prevents duplicate or mixed-up records.
+6. Registration creates the UHID, the appointment module queues the patient, the nurse enters vitals, the doctor records notes and orders tests and medicines, billing shows the ordered items, the LIS and RIS receive orders and return results and images, the pharmacy dispenses, inventory updates stock and all data feeds accounts and MIS.
+7. Single integrated – all modules from one vendor on one database, easier integration but less choice; best-of-breed – specialist systems from different vendors connected by interfaces, more choice but more complex integration.
+8. Any three: OpenMRS (medical record platform for low-resource settings), Bahmni (complete hospital system), GNU Health (hospital and health information system), OpenEMR (clinic EHR and practice management), DHIS2 (aggregate health data reporting).
+9. A free, cloud-based hospital information system developed by NIC for government hospitals in India, covering registration, clinical, laboratory, pharmacy, blood bank and billing modules, linked with ORS and ABDM.
+10. Any six: functional fit, standards and interoperability, ABDM compliance, usability, security and privacy, scalability and reliability, vendor stability and support, total cost of ownership, references.
+11. Planning and needs assessment, system selection, design and configuration, infrastructure, data migration, testing, training, go-live, post-implementation review, maintenance and upgrades.
+12. Big-bang – all modules go live at once, faster but riskier; phased – modules or departments go live in stages, lower risk but takes longer and may need temporary interfaces.
+13. Any five: leadership support, clinician involvement, clear goals, adequate budget and time, good training, realistic timelines, strong vendor partnership, good data quality, continuous improvement.
+
+=== Unit 2 – Electronic Health Records: Study Notes
+## What you will learn in this unit
+- The difference between an EHR and an EMR, and the core functions of an EHR
+- The EHR Standards for India (2016) and international EHR standards
+- Structured data entry and why it matters
+- Clinical documentation in an electronic record
+- Order entry and results management
+
+> Why this matters to you: an electronic record is only as good as what is entered into it. Accurate, complete and timely documentation keeps patients safe, supports the care team, protects staff legally and provides the data that managers and researchers depend on.
+
+## 1. EHR versus EMR
+- **Electronic medical record (EMR)** – a digital version of the **paper chart** in one practice or hospital; contains the medical and treatment history of patients **in that organisation**; mainly used for diagnosis and treatment within it.
+- **Electronic health record (EHR)** – a **longitudinal electronic record** of a patient's health information generated by **one or more encounters in any care setting**, designed to be **shared** with other authorised providers (with consent) across organisations; includes demographics, problems, medications, allergies, vital signs, history, immunisations, laboratory data and radiology reports.
+- **Key differences**:
+
+| Feature | EMR | EHR |
+|---|---|---|
+| **Scope** | One organisation | Across organisations and care settings |
+| **Sharing** | Mainly internal | Designed for **interoperability** and exchange |
+| **Time span** | Episodes in that hospital | **Lifelong** (longitudinal) |
+| **Patient access** | Limited | Often includes patient access (portal, PHR) |
+| **Standards** | May be proprietary | Requires common standards (HL7/FHIR, SNOMED CT, LOINC) |
+
+- In practice the terms are often used interchangeably; **EHR** is the broader goal.
+- **Core functions of an EHR** (based on the **Institute of Medicine, USA, 2003** list):
+  1. **Health information and data** – problems, medications, allergies, notes, results.
+  2. **Results management** – electronic display of lab and imaging results.
+  3. **Order entry and management (CPOE)**.
+  4. **Decision support** – alerts, reminders, guidelines.
+  5. **Electronic communication and connectivity** – among providers and with patients.
+  6. **Patient support** – education, self-management, portals.
+  7. **Administrative processes** – scheduling, billing, eligibility.
+  8. **Reporting and population health** – quality indicators, public health reporting, registries.
+- **Meaningful use** – the US **HITECH Act (2009)** gave incentives to hospitals and doctors who used certified EHRs in "meaningful" ways (e-prescribing, data exchange, quality reporting); later renamed **Promoting Interoperability**. Similar national programmes exist in many countries.
+
+## 2. EHR Standards for India 2016
+- The **Ministry of Health and Family Welfare (MoHFW)** first notified **EHR Standards for India in 2013** and released the **revised EHR Standards in December 2016**, to ensure that EHRs created by different systems are **interoperable, secure and meaningful**.
+- **Main recommendations of the 2016 standards**:
+
+| Area | Standards recommended |
+|---|---|
+| **Overall architecture and interoperability** | **ISO 13606** (EHR communication), **openEHR** foundation for clinical models (archetypes) |
+| **Messaging and data exchange** | **HL7 v2.x** and **HL7 CDA (Clinical Document Architecture)**; FHIR now strongly promoted under ABDM |
+| **Clinical terminology** | **SNOMED CT** (India is a member of SNOMED International since 2014; the **National Release Centre – NRCeS** at **C-DAC Pune** manages it) |
+| **Disease classification** | **ICD-10** (WHO) for diagnoses and reporting |
+| **Laboratory** | **LOINC** for laboratory tests and observations |
+| **Imaging** | **DICOM** for medical images |
+| **Medicines** | Drug codes from national sources (now through ABDM/NRCeS) |
+| **Identification** | Use of a **unique patient identifier** (now the **ABHA number**), standard demographic data set (name, date of birth, gender, address, contact) |
+| **Security and privacy** | **ISO 27001** (information security management), **ISO/TS 14441** (security and privacy requirements of EHR systems), **ISO 22600** (privilege management and access control), **ISO 17090** (digital certificates/PKI), **ISO 27799** (health informatics security), **ISO/TS 18308**; audit trails; consent management; encryption |
+| **Data ownership** | Data belongs to the **patient**; the provider is the **custodian** |
+| **Retention** | Electronic records to be kept for the patient's **lifetime** (a guiding principle in the standards), within legal limits |
+
+- The **National Resource Centre for EHR Standards (NRCeS)**, set up at **C-DAC Pune** by MoHFW, provides guidance, training and tools for implementing these standards and FHIR profiles for ABDM.
+- **ABDM** now publishes **FHIR implementation guides** (e.g. for prescriptions, diagnostic reports, discharge summaries, OP consultation records, immunisation records, health documents) based on these standards; hospitals and software vendors must follow them to be **ABDM-certified** (Unit 3).
+- **International**: **HL7 EHR System Functional Model (ISO 10781)** defines what an EHR system should do; **openEHR** provides a standards-based architecture used in Norway, Slovenia, the UK and elsewhere; **IHE (Integrating the Healthcare Enterprise)** profiles describe how to use standards together.
+
+## 3. Structured data entry
+- **Unstructured (free-text) data** – narrative text typed or dictated (e.g. "patient has had a cough for 3 days with fever"). Rich in detail but **difficult for computers to analyse**, search or use for alerts.
+- **Structured data** – data entered in **defined fields** with **controlled values** (e.g. drop-down lists, check boxes, coded terms, numeric fields with units). Examples: allergy = "Penicillin" (coded), BP = 130/80 mmHg, diagnosis = "Type 2 diabetes mellitus" (ICD-10 E11; SNOMED CT code), smoking status = "current smoker".
+- **Why structured data matters**:
+  - Enables **clinical decision support** (e.g. drug–allergy alerts only work if the allergy is coded).
+  - Supports **reporting and quality indicators** (e.g. percentage of diabetics with HbA1c tested).
+  - Allows **interoperability** – other systems can understand coded data.
+  - Enables **research, public health surveillance** and billing/insurance coding.
+  - Reduces ambiguity and spelling errors.
+- **Balance**: too much structure makes entry slow and loses the patient's story; good systems **combine structured fields with free-text narrative** ("**hybrid**" documentation).
+- **Good practices for data entry**:
+  - Select the **correct patient** (check two identifiers on screen – name and UHID/date of birth) before entering anything.
+  - Use **templates** and **standard forms** appropriate to the specialty.
+  - Choose **coded values** rather than typing free text where a list exists.
+  - Enter **units** correctly (mg vs mcg; kg vs lb).
+  - Avoid **unapproved abbreviations** (e.g. "U" for units, "QD").
+  - **Do not leave mandatory fields blank** or fill them with meaningless values just to proceed.
+  - Enter data **at the time of care** (contemporaneous) or as soon as possible.
+  - **Review** auto-filled information before saving.
+- **Data quality dimensions**: **accuracy, completeness, consistency, timeliness, validity** (correct format and range) and **uniqueness** (no duplicate patients) – covered further in Unit 5.
+
+## 4. Clinical documentation
+- **Clinical documentation** is the record of everything done for and with the patient – assessments, decisions, care, responses and communication. It serves **patient care, communication, legal evidence, billing, quality and research**.
+- **Common electronic documents**:
+  - **Registration and consent records**.
+  - **History and physical examination** (admission notes).
+  - **Progress notes** – often in **SOAP format**: **S**ubjective (patient's complaints), **O**bjective (findings, vitals, results), **A**ssessment (diagnosis/impression), **P**lan (investigations, treatment, follow-up).
+  - **Nursing documentation** – assessments (pain, falls, pressure injury risk – e.g. Braden scale), care plans, vital signs, intake–output, **eMAR**, handover (e.g. **SBAR** – Situation, Background, Assessment, Recommendation).
+  - **Procedure and operation notes**, **anaesthesia records**.
+  - **Consultation notes** from specialists.
+  - **Discharge summary** – diagnosis, procedures, treatment, condition at discharge, medicines, advice, follow-up.
+  - **Death summary** and **MCCD**.
+- **Principles of good electronic documentation**:
+  - **Accurate, complete, concise, objective** – record facts, not opinions or judgements.
+  - **Timely** – document as soon as possible after care.
+  - **Attributable** – the system records **who** entered each item and **when** (log in with your own ID; never share passwords).
+  - **Legible** – automatically achieved electronically, but notes must still be **clear and readable**.
+  - **Do not delete** – errors are corrected with **amendments** or **addenda**; the system keeps an **audit trail** of the original.
+  - **Late entries** must be clearly marked as such with the actual time of entry.
+- **Risks specific to electronic documentation**:
+  - **Copy-paste (cloning)** – copying earlier notes forward may carry **outdated or wrong information** and makes notes longer; copied text must be reviewed and updated.
+  - **Templates with default values** – pre-ticked boxes ("normal") may record examinations that were not done.
+  - **Wrong-patient entries** – when several records are open; always check the patient banner.
+  - **Drop-down selection errors** – selecting the item next to the intended one.
+  - **Note bloat** – very long notes hide important information.
+- **Speech recognition and AI scribes** – increasingly used to dictate or automatically draft notes; output must be **checked and signed** by the clinician, who remains responsible.
+
+## 5. Order entry and results
+- **Computerised provider order entry (CPOE)** – clinicians enter **orders directly** into the system (medicines, laboratory tests, imaging, diet, nursing instructions, referrals) instead of writing them on paper.
+- **Benefits of CPOE**:
+  - **Legible, complete** orders (drug, dose, route, frequency, duration).
+  - **Decision support** at the point of ordering – **drug–drug interactions**, **drug–allergy** checks, **dose range checks** (weight-based in children), **duplicate therapy alerts**, renal dose adjustments, guideline-based **order sets**.
+  - **Faster communication** to pharmacy, laboratory and radiology.
+  - Automatic **charge capture** for billing.
+  - **Reduced medication errors** (especially prescribing and transcription errors).
+- **Order sets** – predefined groups of orders for common conditions (e.g. "chest pain admission", "post-operative hip replacement"), based on guidelines; save time and standardise care.
+- **Medication workflow (closed-loop medication management)**: prescribing (CPOE) → pharmacist verification → dispensing (with barcode) → **barcode medication administration (BCMA)** at the bedside – scanning the patient's wristband and the medicine before giving it → documentation in the **eMAR**. This supports the "**rights**" of medication administration.
+- **Verbal and telephone orders** – should be limited to emergencies; the receiver **writes or enters and reads back** the order to confirm, and the prescriber **signs/authenticates it electronically** within the time set by policy.
+- **Results management**:
+  - Results flow from the LIS/RIS into the record and are **flagged** if abnormal.
+  - **Critical (panic) values** – life-threatening results (e.g. potassium above 6.5 mmol/l, glucose below 2.5 mmol/l) must be **communicated immediately** by phone to a responsible clinician, with **read-back** and documentation of who was informed and when, in addition to the electronic alert.
+  - Clinicians must **acknowledge** results; systems track **unacknowledged results** to prevent missed findings.
+  - **Cumulative views and trends** (graphs) help interpretation.
+  - Results are shared with patients through portals or apps where policy allows.
+- **Clinical decision support (CDS) – the "five rights"**: the **right information**, to the **right person**, in the **right format**, through the **right channel**, at the **right time** in the workflow. Poorly targeted alerts cause **alert fatigue** – clinicians override the majority of drug alerts in many studies – so alerts should be **few, accurate and important**.
+
+## Summary
+- EMR is a digital record within one organisation; EHR is a lifelong, shareable record across organisations and needs common standards; core EHR functions include data, results, orders, decision support, communication, patient support, administration and reporting.
+- The EHR Standards for India 2016 recommend ISO 13606/openEHR, HL7 v2/CDA (and now FHIR), SNOMED CT, ICD-10, LOINC, DICOM, ISO security standards, audit trails and consent; patients own their data and providers are custodians; NRCeS at C-DAC Pune supports implementation.
+- Structured, coded data enables decision support, reporting, interoperability and research; combine it with narrative text and follow good data entry practices.
+- Electronic clinical documentation (SOAP notes, nursing records, eMAR, discharge summaries) must be accurate, timely, attributable and corrected only by amendments; beware copy-paste, default templates and wrong-patient entries.
+- CPOE with decision support, order sets and closed-loop medication management (BCMA and eMAR) reduces errors; critical results need immediate phone communication with read-back; well-designed CDS follows the five rights and avoids alert fatigue.
+
+## Check your understanding
+1. Define EMR and EHR and give four differences.
+2. List the eight core functions of an EHR.
+3. When were India's revised EHR Standards released, and which standards are recommended for terminology, laboratory, imaging and messaging?
+4. Who owns the data in an EHR according to the Indian standards?
+5. What is NRCeS?
+6. Distinguish structured and unstructured data and give three reasons why structured data matters.
+7. List six good practices for electronic data entry.
+8. What is the SOAP format?
+9. Describe four risks specific to electronic documentation.
+10. How should an error in an electronic record be corrected?
+11. List five benefits of CPOE.
+12. Describe closed-loop medication management.
+13. How should critical laboratory values be communicated?
+14. What are the "five rights" of clinical decision support and what is alert fatigue?
+
+## Answers
+1. EMR – digital chart within one organisation; EHR – longitudinal record across care settings, shareable with consent. Differences: scope, sharing/interoperability, time span, patient access, use of standards.
+2. Health information and data, results management, order entry, decision support, electronic communication, patient support, administrative processes, reporting and population health.
+3. December 2016; SNOMED CT for terminology, LOINC for laboratory, DICOM for imaging, HL7 v2/CDA for messaging (with FHIR now promoted by ABDM).
+4. The patient owns the data; the healthcare provider is the custodian.
+5. The National Resource Centre for EHR Standards at C-DAC Pune, set up by MoHFW to guide and support implementation of EHR standards and ABDM FHIR profiles.
+6. Structured – defined fields with controlled or coded values; unstructured – free narrative text. Structured data enables decision support, reporting and quality indicators, interoperability, research and surveillance, and reduces ambiguity.
+7. Any six: confirm the correct patient, use templates, choose coded values, enter correct units, avoid unapproved abbreviations, complete mandatory fields meaningfully, document contemporaneously, review auto-filled data.
+8. Subjective (patient's complaints), Objective (findings and results), Assessment (diagnosis or impression), Plan (investigations, treatment and follow-up).
+9. Any four: copy-paste of outdated information, default template values recording things not done, wrong-patient entries, drop-down selection errors, note bloat.
+10. By an amendment or addendum that keeps the original visible in the audit trail, with the user, date, time and reason recorded – never by deleting the original.
+11. Any five: legible complete orders, drug interaction and allergy checks, dose checks, faster communication, order sets, automatic charge capture, fewer medication errors.
+12. Prescribing by CPOE, pharmacist verification, barcode-supported dispensing, barcode scanning of patient and medicine at administration and documentation in the eMAR – a continuous electronic chain that checks each step.
+13. Immediately by phone to a responsible clinician, with read-back of the result, and documentation of who was informed and when, in addition to the electronic alert.
+14. The right information, to the right person, in the right format, through the right channel, at the right time; alert fatigue is when too many or irrelevant alerts cause clinicians to ignore or override them, including important ones.
+
+=== Unit 3 – Digital Health Ecosystem: Study Notes
+## What you will learn in this unit
+- The aims and building blocks of the Ayushman Bharat Digital Mission (ABDM)
+- The ABHA number and ABHA address – creation, uses and linking records
+- The Health Facility Registry and Healthcare Professionals Registry
+- Consent managers and how health information is shared with consent
+- Health information exchange in India and internationally
+
+> Why this matters to you: patients increasingly carry their health records digitally, and hospitals are expected to connect to national digital health systems. Front-office, records and clinical staff are the people who create ABHA numbers, link records and help patients share their information safely.
+
+## 1. Digital health ecosystems
+- A **digital health ecosystem** connects **patients, providers, payers, laboratories, pharmacies and governments** through common **identifiers, registries, standards and exchange platforms**, so that health information can follow the patient securely.
+- **WHO Global Strategy on Digital Health 2020–2025** encourages countries to develop national digital health strategies, interoperable systems, data protection and digital literacy, with people at the centre.
+- **Examples internationally**:
+  - **Estonia** – national e-health system (since 2008) with a national ID, nationwide EHR, e-prescriptions and a secure data exchange layer (**X-Road**); citizens can see who accessed their data.
+  - **United Kingdom** – **NHS number**, **Summary Care Record**, **NHS App**, **NHS Spine** for data exchange.
+  - **Australia** – **My Health Record** with Individual Healthcare Identifiers.
+  - **USA** – **TEFCA** (Trusted Exchange Framework and Common Agreement) and health information exchanges, with FHIR-based patient access rules under the **21st Century Cures Act**.
+  - **Many low- and middle-income countries** – DHIS2 for reporting and OpenMRS-based EMRs.
+
+## 2. The Ayushman Bharat Digital Mission (ABDM)
+- **Launched nationally on 27 September 2021** (pilot from August 2020 as the National Digital Health Mission in six union territories), implemented by the **National Health Authority (NHA)**.
+- **Vision**: "to create a national digital health ecosystem that supports **universal health coverage** in an **efficient, accessible, inclusive, affordable, timely and safe** manner" through a wide range of data, information and infrastructure services, using **open, interoperable, standards-based** digital systems, while ensuring **security, confidentiality and privacy** of health-related personal information.
+- **Principles**: **voluntary** participation for patients, **federated** architecture (records stay with the providers who create them – there is **no central repository** of health records), **consent-based** sharing, **privacy by design**, open standards, and an **open digital public infrastructure** approach (like UPI in payments).
+- **Building blocks (core registries and components)**:
+
+| Component | Purpose |
+|---|---|
+| **ABHA (Ayushman Bharat Health Account)** | Unique health ID for individuals |
+| **HPR (Healthcare Professionals Registry)** | Verified registry of doctors, nurses and other professionals |
+| **HFR (Health Facility Registry)** | Verified registry of health facilities (public and private) |
+| **Health Information Exchange and Consent Manager (HIE-CM)** | Enables consent-based exchange of health records |
+| **Unified Health Interface (UHI)** | Open network for discovering and booking health services (teleconsultation, appointments) |
+| **National Health Claims Exchange (NHCX)** | Standardised digital exchange of insurance claims |
+| **Drug and diagnostics registries / terminology services** | Standard codes for medicines, tests and clinical terms |
+| **ABDM sandbox and certification** | Environment for software developers to test integration and get certified |
+
+- **Participants**: patients (via ABHA apps), **Health Information Providers (HIPs)** – hospitals, labs, clinics that create records; **Health Information Users (HIUs)** – entities that request records with consent (doctors, insurers); **Health Repository Providers**, PHR app providers and HIS vendors.
+- **Scale**: by 2025, over **75 crore (750 million) ABHA numbers** had been created and hundreds of millions of health records linked (check the ABDM dashboard for current figures).
+- **Digital Health Incentive Scheme (DHIS)** – financial incentives for hospitals, diagnostic labs, pharmacies and digital solution companies for ABHA-linked digital transactions.
+- **Scan and Share** – a QR-code-based service at OPD registration counters: the patient scans the facility's QR code with an ABHA app to share their profile and get a token, reducing queue time.
+
+## 3. The ABHA number
+- **ABHA number** – a **14-digit unique health identifier** (format **XX-XXXX-XXXX-XXXX**) given to an individual. It is **free and voluntary**.
+- **ABHA address** – a **self-declared, easy-to-remember username** (e.g. **name@abdm**) used to log in to PHR apps and share records, similar to a UPI ID. One person has one ABHA number but can link it to an ABHA address.
+- **Ways to create an ABHA**:
+  - Using **Aadhaar** – OTP sent to the Aadhaar-linked mobile number, or biometric authentication at a facility.
+  - Using a **driving licence** or other documents (with verification at a facility, in some flows).
+  - Using **mobile number** (for an ABHA address without verification, in some flows).
+  - Through the **ABHA website (abha.abdm.gov.in)**, the **ABHA app**, PHR apps such as **Aarogya Setu** and other certified apps, or **assisted creation at hospitals and health facilities** (e.g. by front-office staff using ABDM-integrated HIS).
+- **ABHA creation steps at a facility (assisted, Aadhaar OTP)** – general flow:
+  1. Explain to the patient what ABHA is, that it is **voluntary**, and obtain **consent**.
+  2. Enter the **Aadhaar number** (or scan the Aadhaar QR) in the ABDM-integrated HIS.
+  3. Patient shares the **OTP** received on the Aadhaar-linked mobile.
+  4. Verify demographics (name, date of birth, gender, address) fetched from Aadhaar.
+  5. Link a **mobile number** for communication (OTP verification).
+  6. Create or choose an **ABHA address**.
+  7. Generate and print or share the **ABHA card** (with QR code); link the ABHA to the patient's **UHID** in the HIS.
+- **Uses of ABHA**:
+  - **Link health records** from different providers to one identity.
+  - **Share records with consent** with any provider, anywhere in India.
+  - **Faster registration** at hospitals (Scan and Share).
+  - Access **PHR** – view prescriptions, lab reports, discharge summaries in one app.
+  - Link to **Ayushman card**, insurance and government schemes.
+- **ABHA is not mandatory** for receiving care; hospitals **must not deny treatment** to someone without ABHA. Patients can **deactivate or delete** their ABHA.
+- **ABHA vs Ayushman card**: the **Ayushman card (PM-JAY)** is for **insurance eligibility** under AB PM-JAY; the **ABHA** is a **health ID** for records – they are different, though they can be linked.
+
+## 4. Health Facility and Healthcare Professionals Registries
+- **Health Facility Registry (HFR)** – a **comprehensive repository of health facilities** across India – public and private hospitals, clinics, diagnostic labs, imaging centres, pharmacies, across all systems of medicine (modern medicine and AYUSH).
+  - Each facility gets a **unique HFR ID** after **verification** (by state authorities).
+  - Information includes name, location, ownership, type, services, specialties, infrastructure, contact details, timings.
+  - **Uses**: required to become an ABDM **HIP** (to link records), helps patients find services, supports planning and regulation, used by insurers and schemes.
+- **Healthcare Professionals Registry (HPR)** – a **verified registry of healthcare professionals** across modern and traditional systems of medicine (doctors, dentists, nurses, pharmacists, physiotherapists, allied health professionals as categories are added).
+  - Each professional gets an **HPR ID** after verification of registration with the relevant **council** (e.g. **National Medical Commission / state medical councils**, **Indian Nursing Council / state nursing councils**, **Pharmacy Council**; and the **National Commission for Allied and Healthcare Professions** under the **NCAHP Act 2021** for allied professions).
+  - **Uses**: trusted identity for e-prescriptions and digital signing of records, telemedicine, enabling patients to verify professionals, workforce planning.
+- **Facility and professional linking**: professionals link to the facilities where they work; the facility's HIS uses HFR and HPR IDs when generating ABDM records.
+
+## 5. Consent manager
+- A **consent manager** is a service that lets the patient **review, grant, deny and revoke consent** for sharing their health records. Under ABDM, the **Health Information Exchange – Consent Manager (HIE-CM)** routes requests and records between HIUs and HIPs **only when the patient consents**; it **does not store or see** the health data itself (data is **encrypted end-to-end**).
+- **Consent artefact** – a **machine-readable electronic consent** specifying:
+  - **Who** is requesting (HIU and purpose).
+  - **What** information (type of records – prescriptions, lab reports, discharge summaries, etc.).
+  - **From which** providers (HIPs).
+  - **For what period** of records (date range).
+  - **For how long** access is allowed (**consent expiry**) and whether data can be stored.
+  - **Purpose** of use (e.g. care management, insurance claim, public health).
+- **Consent flow (simplified)**:
+  1. A doctor (HIU) requests the patient's records, using the patient's ABHA address.
+  2. The patient receives a **notification** in their ABHA/PHR app.
+  3. The patient **reviews and approves** (or denies or modifies) the request.
+  4. The consent manager informs the relevant **HIPs**.
+  5. The HIPs send the requested records **encrypted** to the HIU.
+  6. The HIU decrypts and views the records for the **approved duration**; then access expires.
+  7. The patient can **revoke** consent at any time and see a **log** of all requests.
+- **Linking records (care contexts)**: when a patient visits a hospital, the hospital (HIP) links the visit's records (a **care context**) to the patient's ABHA, either at registration (with the patient's consent via OTP) or when the patient discovers records through their app.
+- **Consent principles** – consent should be **free, informed, specific, clear and capable of being withdrawn** – consistent with the **Data Empowerment and Protection Architecture (DEPA)** and the **Digital Personal Data Protection Act, 2023** (see the Health Data Privacy & Security subject).
+
+## 6. Health information exchange
+- **Health information exchange (HIE)** – the **electronic movement of health information** between organisations according to standards, so that providers can access the information they need for safe, timely care.
+- **Types of HIE**:
+  - **Directed exchange** – sending information to a known provider (e.g. a referral letter or discharge summary sent electronically).
+  - **Query-based exchange** – a provider searches for and requests information (e.g. in an emergency).
+  - **Consumer-mediated exchange** – the **patient** controls and shares their information (the ABDM model through PHR apps).
+- **Levels of interoperability** (HIMSS):
+  1. **Foundational** – data can be sent and received.
+  2. **Structural** – the format/syntax is standardised (e.g. HL7 messages, FHIR resources).
+  3. **Semantic** – the meaning is shared using common terminologies (SNOMED CT, LOINC, ICD).
+  4. **Organisational** – policies, governance, consent and trust frameworks allow exchange across organisations.
+- **Documents exchanged under ABDM** (FHIR-based health information types): **OP consultation record, prescription, diagnostic report, discharge summary, immunisation record, wellness record, health document record** (scanned documents), and others as added.
+- **Benefits of HIE**: fewer duplicate tests, faster diagnosis, safer medication (complete medicine and allergy lists), better continuity in referrals and emergencies, reduced costs, data for public health.
+- **Challenges**: varying digital readiness of facilities (especially small clinics and rural areas), internet connectivity, data quality, legacy systems, **digital literacy and inclusion** (older people, people without smartphones), privacy concerns and trust, and the need for sustainable funding.
+- **Role of hospital staff**: explain ABHA and consent to patients clearly and honestly; create and link ABHA only with **consent**; ensure records are **accurate** before sharing; never share information outside approved channels; help patients who are less digitally literate (e.g. using assisted modes and printed ABHA cards).
+
+> In India: the **ABDM** sandbox and certification ensures that HIS/EMR software meets **Milestone 1** (ABHA creation and verification), **Milestone 2** (linking care contexts and sharing records as an HIP) and **Milestone 3** (requesting records as an HIU) requirements. Government facilities use **e-Hospital, NextGen e-Hospital and state HIS** integrated with ABDM; the **Ayushman Arogya Mandirs** (formerly Health and Wellness Centres) use ABDM-integrated applications for primary care records.
+
+## Summary
+- Digital health ecosystems connect people, providers, payers and government through identifiers, registries, standards and exchange; examples include Estonia, the UK NHS, Australia's My Health Record and India's ABDM.
+- ABDM (launched 27 September 2021, run by the NHA) is voluntary, federated, consent-based and privacy-by-design, with building blocks ABHA, HPR, HFR, HIE-CM, UHI and NHCX, plus incentives (DHIS) and Scan and Share.
+- The ABHA number is a free, voluntary 14-digit health ID with an easy ABHA address; it is created via Aadhaar, other documents or mobile, links records across providers and allows consent-based sharing; it differs from the Ayushman (PM-JAY) card, and care must never be denied without it.
+- HFR and HPR provide verified identities for facilities and professionals, needed for trusted digital records and e-prescriptions.
+- The consent manager routes encrypted records only with the patient's consent artefact specifying who, what, from where, which period, how long and why; consent can be revoked and requests are logged.
+- Health information exchange may be directed, query-based or consumer-mediated; interoperability has foundational, structural, semantic and organisational levels; staff must explain, obtain consent, ensure accuracy and support digital inclusion.
+
+## Check your understanding
+1. What is a digital health ecosystem? Give two international examples.
+2. When was ABDM launched and which organisation implements it?
+3. List five principles of ABDM.
+4. Name six building blocks of ABDM and the purpose of each.
+5. What is the difference between an ABHA number and an ABHA address?
+6. Describe the steps for creating an ABHA number at a hospital using Aadhaar OTP.
+7. List four uses of ABHA.
+8. Distinguish the ABHA number and the Ayushman card.
+9. What are the HFR and HPR and why are they needed?
+10. What is a consent artefact and what does it specify?
+11. Describe the consent-based flow of health records under ABDM.
+12. Name and describe the three types of health information exchange.
+13. List the four levels of interoperability.
+14. What are the responsibilities of hospital staff in the digital health ecosystem?
+
+## Answers
+1. A network connecting patients, providers, payers, labs, pharmacies and government through common identifiers, registries, standards and exchange platforms so information follows the patient securely; examples – Estonia's e-health system, NHS Spine and NHS App, Australia's My Health Record, US TEFCA.
+2. Launched nationally on 27 September 2021; implemented by the National Health Authority.
+3. Voluntary participation, federated architecture, consent-based sharing, privacy by design, open standards and interoperability, digital public infrastructure approach, inclusiveness.
+4. ABHA – health ID; HPR – registry of professionals; HFR – registry of facilities; HIE-CM – consent-based exchange; UHI – discovering and booking services; NHCX – insurance claims exchange; terminology/drug registries – standard codes.
+5. ABHA number – the 14-digit unique health ID; ABHA address – a self-chosen, easy-to-remember username (e.g. name@abdm) used to log in and share records.
+6. Explain and obtain consent, enter Aadhaar, patient shares the OTP, verify demographics, link a mobile number, create an ABHA address, generate the ABHA card and link it to the UHID.
+7. Any four: linking records from different providers, consent-based sharing, faster registration with Scan and Share, viewing records in a PHR app, linking to schemes and insurance.
+8. ABHA – a health ID for linking and sharing health records; Ayushman card – an insurance eligibility card under AB PM-JAY; they can be linked but serve different purposes.
+9. HFR – verified registry of health facilities with unique IDs; HPR – verified registry of healthcare professionals with IDs; they provide trusted identities for digital records, e-prescriptions, telemedicine and planning.
+10. A machine-readable electronic consent specifying who is requesting, the purpose, what types of records, from which providers, the date range of records, and how long access is allowed.
+11. The HIU requests records using the ABHA address; the patient receives a notification and approves or denies; the consent manager informs HIPs; HIPs send encrypted records to the HIU; the HIU views them for the approved period; the patient can revoke consent and view logs.
+12. Directed – sending information to a known provider; query-based – a provider searches for and requests information; consumer-mediated – the patient controls and shares their own information.
+13. Foundational, structural, semantic, organisational.
+14. Explain ABHA and consent clearly, create and link ABHA only with consent, ensure records are accurate, share only through approved channels, never deny care without ABHA, and help patients with low digital literacy.
+
+=== Unit 4 – Standards & Coding in Systems: Study Notes
+## What you will learn in this unit
+- Why standards are needed for interoperability
+- HL7 version 2, CDA and FHIR – awareness level
+- SNOMED CT – clinical terminology
+- ICD-10 and ICD-11 in software
+- LOINC – codes for laboratory tests and observations
+- DICOM and PACS – standards for medical imaging
+
+> Why this matters to you: two systems can only "talk" if they use the same language. Standards are that language. You do not need to be a programmer, but you should recognise these standards, know what each is for and understand why correct coding at the point of entry matters.
+
+## 1. Why standards?
+- **Interoperability** – the ability of different information systems, devices and applications to **access, exchange, integrate and use data** in a coordinated manner, within and across organisations, to improve health (HIMSS definition).
+- Without standards, every connection between two systems needs a **custom interface**, information is **lost or misunderstood**, and data cannot be combined for analysis.
+- **Types of standards**:
+
+| Type | Purpose | Examples |
+|---|---|---|
+| **Messaging / exchange standards** | How data is packaged and sent | **HL7 v2**, **HL7 CDA**, **HL7 FHIR**, **DICOM** (images) |
+| **Terminology / vocabulary standards** | What the data means (coded concepts) | **SNOMED CT**, **LOINC**, **RxNorm** (USA medicines) |
+| **Classification standards** | Grouping for statistics, reporting and billing | **ICD-10, ICD-11**, **ICF** (functioning), **ICHI** (interventions), CPT (USA procedures) |
+| **Document / content standards** | Structure of clinical documents | **CDA**, FHIR documents, openEHR archetypes |
+| **Identifier standards** | Unique identification | ABHA, NHS number, HFR/HPR IDs, ISBT 128 (blood), GS1 barcodes |
+| **Security standards** | Protecting data | ISO 27001, ISO 27799, TLS encryption, OAuth 2.0 |
+| **Integration profiles** | How to combine standards for specific workflows | **IHE** profiles (e.g. XDS for document sharing, PIX/PDQ for patient identity) |
+
+- **Standards development organisations (SDOs)**: **HL7 International**, **SNOMED International**, **Regenstrief Institute** (LOINC), **WHO** (ICD), **NEMA/MITA** (DICOM), **ISO TC 215** (health informatics), **IHE International**; in India, **NRCeS (C-DAC Pune)**, **BIS (Bureau of Indian Standards)** and **NHA/ABDM**.
+
+## 2. HL7 and FHIR (awareness)
+- **Health Level Seven International (HL7)** – a not-for-profit SDO founded in **1987** (USA). "Level Seven" refers to the **application layer** (layer 7) of the OSI computer networking model.
+- **HL7 version 2 (v2.x)**:
+  - The **most widely used** messaging standard in hospitals worldwide for exchanging information between systems (e.g. HIS ↔ LIS ↔ RIS).
+  - Messages are **text-based**, made of **segments** separated by line breaks and **fields** separated by the pipe character "|".
+  - **Common message types**: **ADT** (admission, discharge, transfer – e.g. ADT^A01 admit, A03 discharge, A08 update), **ORM/OML** (orders), **ORU** (observation results – lab results), **SIU** (scheduling), **DFT** (financial transactions), **MDM** (medical documents).
+  - **Common segments**: **MSH** (message header), **PID** (patient identification), **PV1** (patient visit), **OBR** (observation request), **OBX** (observation/result).
+  - **Example (simplified)**: an ORU message with a PID segment for the patient and OBX segments carrying the haemoglobin value, units and reference range.
+- **HL7 version 3 and CDA**:
+  - **HL7 v3** – model-based, XML standard; complex and less widely adopted.
+  - **Clinical Document Architecture (CDA)** – an XML standard for **clinical documents** (discharge summaries, referral letters) with a human-readable and machine-readable part; widely used (e.g. **C-CDA** in the USA).
+- **HL7 FHIR (Fast Healthcare Interoperability Resources)** – pronounced "**fire**":
+  - First draft **2011–2014**; **Release 4 (R4, 2019)** is the first normative version and most widely implemented; R5 published 2023.
+  - Built on **modern web technologies** – **RESTful APIs**, **JSON** and XML – like those used by smartphone apps and websites, making it easier for developers.
+  - Data is organised into modular **resources** – e.g. **Patient, Practitioner, Organization, Encounter, Condition, Observation, MedicationRequest, AllergyIntolerance, DiagnosticReport, Immunization, Procedure, Composition, Bundle**.
+  - Resources can be combined into **documents**, **messages** or exchanged through **APIs**.
+  - **Profiles and implementation guides** adapt FHIR to national needs (e.g. **ABDM FHIR implementation guide** by NRCeS, **US Core**, **UK Core**, the **International Patient Summary – IPS**).
+  - **SMART on FHIR** – a standard way for apps to connect securely to EHRs.
+  - FHIR is now the **preferred standard for new interoperability** worldwide, including **ABDM** in India, where health records shared between HIPs and HIUs are sent as **FHIR bundles** (e.g. a Prescription or DiagnosticReport bundle).
+- **What a non-technical staff member needs to know**: interfaces depend on **correct patient identity, correct codes and complete data**; errors at entry (wrong patient, wrong code, missing field) travel through every connected system.
+
+## 3. SNOMED CT
+- **SNOMED CT (Systematized Nomenclature of Medicine – Clinical Terms)** – the **most comprehensive, multilingual clinical healthcare terminology** in the world, maintained by **SNOMED International** (a not-for-profit organisation owned by member countries; headquartered in London).
+- **India became a member in 2014**; **NRCeS at C-DAC Pune** is the **National Release Centre**, distributing SNOMED CT **free of charge** to users in India and maintaining an **Indian extension** (including AYUSH-related concepts and Indian drug terms).
+- **Structure**:
+  - **Concepts** – clinical meanings, each with a unique numeric **concept ID** (e.g. **22298006 | Myocardial infarction |**).
+  - **Descriptions** – human-readable terms for each concept: a **fully specified name**, a **preferred term** and **synonyms** (e.g. "heart attack").
+  - **Relationships** – link concepts logically (e.g. myocardial infarction **is a** ischaemic heart disease; **finding site** = myocardium structure). This forms a **hierarchy** allowing computers to "reason" (e.g. find all patients with any type of heart disease).
+  - **Top-level hierarchies** include: clinical finding, procedure, body structure, substance, pharmaceutical/biologic product, organism, observable entity, situation with explicit context, specimen, event, social context and others.
+  - More than **350,000 active concepts**.
+- **Uses**: recording **problems/diagnoses, symptoms, findings, procedures, allergies, family history** at the point of care in EHRs; **decision support**; **interoperability** (semantic meaning shared between systems); clinical research and quality measurement.
+- **SNOMED CT and ICD work together**: SNOMED CT is used for **detailed clinical recording**, and **maps** to ICD-10 for **statistical reporting and billing** (SNOMED CT to ICD-10 map). Clinicians record in familiar clinical terms; the system suggests the ICD code.
+
+## 4. ICD-10 and ICD-11 in software
+- **International Classification of Diseases (ICD)** – the **WHO** standard for **classifying diseases, injuries and causes of death** for **statistics (morbidity and mortality), epidemiology, health management, reimbursement and research**.
+- **ICD-10**:
+  - Endorsed by the World Health Assembly in **1990**; used by member states from **1994**.
+  - **Alphanumeric codes**: a letter followed by two digits, a decimal point and further digits (e.g. **E11.9** – type 2 diabetes mellitus without complications; **I21.9** – acute myocardial infarction, unspecified; **J18.9** – pneumonia, unspecified; **O80** – single spontaneous delivery).
+  - **22 chapters** (in the WHO version) organised by body system or type of condition (e.g. Chapter I – infectious diseases A00–B99; Chapter IX – circulatory system I00–I99; Chapter XIX – injury S00–T98; Chapter XX – external causes V01–Y98).
+  - Three volumes: Tabular List, Instruction Manual and Alphabetical Index.
+  - National modifications exist – e.g. **ICD-10-CM** (USA, much more detailed), **ICD-10-AM** (Australia).
+- **ICD-11**:
+  - Adopted by the **World Health Assembly in May 2019**; came into effect for reporting on **1 January 2022**.
+  - **Fully digital** – designed for use in electronic systems, with an online **coding tool** and **browser** and an **API** (ICD-API) for software integration.
+  - New **code structure**: alphanumeric codes such as **5A11** (type 2 diabetes mellitus), **BA41** (acute myocardial infarction), with **28 chapters** including new chapters on **traditional medicine** (Supplementary Chapter 26 – Traditional Medicine Module 1), **sleep–wake disorders**, **conditions related to sexual health** and **extension codes**.
+  - **Post-coordination** – combining a **stem code** with **extension codes** (e.g. severity, laterality, anatomy, causative agent) using "&" or "/" to express detailed meaning (a "**cluster**").
+  - Built on a **foundation** (semantic network) linked to terminologies; better suited to EHRs and morbidity coding.
+  - **Transition**: countries are moving gradually; many (including India for most purposes) still report in ICD-10 while preparing for ICD-11.
+- **ICD in software**:
+  - HIS provides **ICD code look-up** (search by term, browse by chapter) at diagnosis entry, often via SNOMED CT mapping or the **WHO ICD-API**.
+  - **Discharge diagnosis coding** in the medical records department by trained **clinical coders**, following coding rules (principal diagnosis, secondary diagnoses, external causes).
+  - Codes are used for **morbidity and mortality reports, insurance claims, scheme package mapping, case-mix and DRG grouping, research and quality indicators**.
+  - **Coding quality** depends on **complete and specific documentation** by clinicians (e.g. "type 2 diabetes with diabetic nephropathy" rather than just "DM").
+- **Related WHO classifications**: **ICF** (International Classification of Functioning, Disability and Health), **ICHI** (International Classification of Health Interventions) and **ICD-O** (oncology).
+
+> In India: the **Medical Certificate of Cause of Death (MCCD)** uses ICD-10 for coding causes of death; the **Central Bureau of Health Intelligence (CBHI)** is the **WHO Collaborating Centre for the Family of International Classifications** in India and trains coders; **AB PM-JAY** and insurance claims use ICD-10 diagnosis codes alongside package codes. India has worked with WHO on including **traditional medicine** terms (e.g. Ayurveda, Siddha, Unani) in ICD-11's Traditional Medicine Module 2 work.
+
+## 5. LOINC
+- **LOINC (Logical Observation Identifiers Names and Codes)** – a universal code system for identifying **laboratory tests and clinical observations**, developed and maintained by the **Regenstrief Institute (USA)** since **1994**, and **free to use**.
+- **Problem it solves**: the same test may be named differently in different laboratories ("Hb", "Haemoglobin", "HGB"); LOINC gives each **distinct test a unique code** so results can be combined and compared across systems.
+- **Each LOINC code is defined by six main axes (parts)**:
+  1. **Component (analyte)** – what is measured (e.g. glucose, haemoglobin).
+  2. **Property** – the kind of quantity (e.g. mass concentration, substance concentration).
+  3. **Time** – point in time or over a period (e.g. 24-hour urine).
+  4. **System** – the specimen (e.g. serum/plasma, blood, urine).
+  5. **Scale** – quantitative, ordinal, nominal, narrative.
+  6. **Method** – (optional) technique used.
+- **Example**: **2345-7** – Glucose [Mass/volume] in Serum or Plasma; **718-7** – Haemoglobin [Mass/volume] in Blood; **4548-4** – Haemoglobin A1c/Haemoglobin total in Blood.
+- **Uses**: lab orders and results exchange (in HL7 OBX segments and FHIR Observation resources), public health reporting, research, ABDM diagnostic reports, clinical documents (LOINC also codes document types and survey instruments, e.g. discharge summary, PHQ-9).
+- **In practice**: the LIS maps each local test code to a LOINC code during implementation; laboratory staff help verify that the mapping (specimen, method, units) is correct.
+
+## 6. DICOM and PACS
+- **DICOM (Digital Imaging and Communications in Medicine)** – the **international standard for medical images and related information**, developed by the **American College of Radiology (ACR)** and **NEMA** (first version 1985 as ACR-NEMA; renamed DICOM 3.0 in **1993**); also **ISO 12052**.
+- **DICOM defines**:
+  - **File format** – each image file contains the **pixel data** plus a **header** with **metadata** (patient name and ID, study date, modality, body part, accession number, equipment settings).
+  - **Network communication services** – e.g. **C-STORE** (send images), **C-FIND/C-MOVE** (query and retrieve), **Modality Worklist** (sends patient and order details from RIS to the scanner, avoiding re-typing), **MPPS** (modality performed procedure step), **storage commitment**.
+  - **Structured reports (DICOM SR)** – e.g. dose reports, measurements.
+- **Modalities using DICOM**: X-ray (CR/DR), CT, MRI, ultrasound, mammography, nuclear medicine, PET, fluoroscopy, angiography; increasingly endoscopy, ophthalmology, dermatology and **digital pathology** (whole-slide imaging).
+- **PACS (Picture Archiving and Communication System)** – a system for **acquiring, storing, retrieving, distributing and displaying** medical images digitally, replacing film.
+- **Components of PACS**:
+  - **Image acquisition** – modalities send DICOM images.
+  - **Secure network**.
+  - **Archive (storage)** – short-term fast storage and long-term archive; backup and disaster recovery; **vendor-neutral archive (VNA)** to store images from many systems in a standard format.
+  - **Diagnostic workstations** – high-resolution, calibrated monitors for radiologists.
+  - **Clinical viewers** – web-based viewing for clinicians on wards and in OPD, often integrated in the EHR.
+- **RIS–PACS integration workflow**:
+  1. Order placed in HIS (CPOE) → **RIS** schedules the examination and creates an **accession number**.
+  2. **Modality worklist** sends patient details to the scanner.
+  3. Images are acquired and sent to **PACS** (C-STORE).
+  4. Radiologist reads images on a workstation and dictates a **report** in the RIS (often with voice recognition).
+  5. Report and image link appear in the **EHR**; clinicians view them anywhere; **teleradiology** allows remote reporting.
+  6. Images can be shared with patients on CD/DVD with a viewer or via secure web links and ABDM (as diagnostic reports).
+- **Benefits of PACS**: no film costs or film storage, faster access, simultaneous viewing in multiple places, image manipulation (zoom, windowing, 3D reconstruction), comparison with previous studies, **teleradiology**, fewer lost films, integration with AI tools.
+- **Correct identification is vital**: images must carry the **right patient ID and accession number**; using the modality worklist reduces manual entry errors. Mismatched images must be corrected through a controlled **reconciliation** process – never by simply editing names.
+- **Retention** – images are part of the medical record and must be kept according to legal requirements (e.g. AERB and medical records rules in India; typically several years, longer for children and medico-legal cases).
+
+## Summary
+- Interoperability requires messaging, terminology, classification, document, identifier, security and integration standards from SDOs such as HL7, SNOMED International, Regenstrief, WHO, DICOM and IHE, supported in India by NRCeS and ABDM.
+- HL7 v2 (pipe-delimited segments such as MSH, PID, PV1, OBR, OBX; message types ADT, ORM, ORU) remains the most used hospital messaging standard; CDA structures clinical documents; FHIR uses web APIs and modular resources and is the preferred modern standard, used by ABDM.
+- SNOMED CT is the comprehensive clinical terminology with concepts, descriptions and relationships, free in India via NRCeS, and maps to ICD-10.
+- ICD-10 (alphanumeric, 22 chapters) and ICD-11 (digital, post-coordination, effective 2022) classify diseases for statistics, billing and research; good coding depends on specific documentation.
+- LOINC gives universal codes for laboratory tests and observations defined by component, property, time, system, scale and method.
+- DICOM standardises image files and communication; PACS stores and distributes images and integrates with RIS and EHR through worklists and accession numbers.
+
+## Check your understanding
+1. Define interoperability and list four types of standards with an example of each.
+2. What does "Level Seven" in HL7 refer to?
+3. Name three HL7 v2 message types and three segments.
+4. What is FHIR and how does it differ from HL7 v2?
+5. List six FHIR resources.
+6. What is SNOMED CT and who distributes it in India?
+7. Describe the three components of SNOMED CT.
+8. Compare ICD-10 and ICD-11.
+9. What is post-coordination in ICD-11?
+10. Why is specific clinical documentation important for coding?
+11. What is LOINC and what are its six axes?
+12. What does DICOM define?
+13. List the components of PACS and describe the RIS–PACS workflow.
+14. Why is the modality worklist important?
+
+## Answers
+1. The ability of different systems to access, exchange, integrate and use data in a coordinated way; messaging (HL7 v2, FHIR), terminology (SNOMED CT, LOINC), classification (ICD-10/11), document (CDA), identifier (ABHA), security (ISO 27001), integration profiles (IHE XDS).
+2. The application layer (layer 7) of the OSI networking model.
+3. Message types – ADT, ORM/OML, ORU, SIU, DFT, MDM; segments – MSH, PID, PV1, OBR, OBX.
+4. Fast Healthcare Interoperability Resources – an HL7 standard using modern web technologies (RESTful APIs, JSON/XML) and modular resources; HL7 v2 uses older pipe-delimited text messages sent between systems.
+5. Any six: Patient, Practitioner, Organization, Encounter, Condition, Observation, MedicationRequest, AllergyIntolerance, DiagnosticReport, Immunization, Procedure, Composition, Bundle.
+6. The most comprehensive multilingual clinical terminology, maintained by SNOMED International; distributed free in India by NRCeS at C-DAC Pune, the National Release Centre.
+7. Concepts (clinical meanings with unique IDs), descriptions (human-readable terms including synonyms) and relationships (logical links forming hierarchies).
+8. ICD-10 – adopted 1990, alphanumeric codes like E11.9, 22 chapters, designed for paper; ICD-11 – adopted 2019, effective 2022, fully digital with API and coding tool, new code structure (e.g. 5A11), 28 chapters including traditional medicine, post-coordination and extension codes.
+9. Combining a stem code with extension codes (e.g. severity, laterality, anatomy, agent) to express a more detailed clinical meaning.
+10. Codes can only be as specific as the documentation; vague notes lead to unspecified codes, inaccurate statistics, claim problems and poor data.
+11. A universal code system for lab tests and clinical observations from the Regenstrief Institute; axes – component, property, time, system, scale, method.
+12. The image file format with pixel data and metadata header, network services (store, query/retrieve, worklist, MPPS, storage commitment) and structured reports.
+13. Components – acquisition, network, archive (including VNA and backup), diagnostic workstations, clinical viewers; workflow – order in HIS, RIS schedules and assigns accession number, worklist to modality, images to PACS, radiologist reports in RIS, report and images available in EHR.
+14. It sends patient and order details directly from the RIS to the scanner, avoiding manual typing and reducing patient identification errors in images.
+
+=== Unit 5 – Data Use & Reporting: Study Notes
+## What you will learn in this unit
+- Management information system (MIS) reports from the HIS
+- Dashboards and key indicators
+- HMIS reporting to government and other statutory reporting
+- Data quality – dimensions, checks and audits
+- Downtime procedures – planned and unplanned
+
+> Why this matters to you: data entered at every counter and bedside becomes the information managers and governments use to make decisions. If the data is wrong or late, the decisions will be wrong too. And when the system goes down, patient care must continue safely without it.
+
+## 1. MIS reports
+- **Management information system (MIS)** – the part of the information system that provides **summarised, timely information** to managers for **planning, control and decision-making**.
+- **Characteristics of good MIS reports**: **accurate, timely, relevant, concise, comparable** (with targets, previous periods, benchmarks), **user-specific** (each manager gets what they need), **consistent definitions**, and **actionable**.
+- **Common HIS reports**:
+
+| Area | Examples of reports |
+|---|---|
+| **Patient activity** | OPD registrations (new and follow-up) by department and doctor; admissions, discharges, transfers; daily **census**; emergency attendances; surgeries performed; deliveries |
+| **Bed management** | Bed occupancy rate, average length of stay, bed turnover, discharges before noon, beds blocked |
+| **Clinical** | Disease-wise (ICD) morbidity and mortality; infection rates; readmissions; returns to OT; adverse events |
+| **Laboratory and radiology** | Test volumes, turnaround time (TAT), critical value notification, repeat rates, equipment use |
+| **Pharmacy and stores** | Consumption, stock levels, near-expiry and expired items, ABC/VED analysis, stock-outs |
+| **Financial** | Daily collections by mode, revenue by department and payer, outstanding receivables, discounts and refunds, insurance claims status |
+| **Human resources** | Staff strength, attendance, overtime, vacancies, training |
+| **Quality** | NABH quality indicators (e.g. waiting time, patient satisfaction, medication errors, falls, hospital-acquired infections) |
+| **Medical records** | Records completed and pending, coding status, record requests, MLC registers |
+
+- **Report types**: **scheduled** (daily, weekly, monthly), **on-demand / ad hoc** queries, **exception reports** (only items outside limits – e.g. patients with LOS over 10 days), and **statutory reports** (to government and regulators).
+- **Key formulas** (consistent definitions are essential):
+  - **Bed occupancy rate (%)** = (Total inpatient days in period ÷ (Available beds × days in period)) × 100.
+  - **Average length of stay (ALOS)** = Total inpatient days ÷ Total discharges (including deaths).
+  - **Bed turnover rate** = Total discharges (including deaths) ÷ Average available beds.
+  - **Gross death rate (%)** = (Total deaths ÷ Total discharges including deaths) × 100; **net death rate** excludes deaths within 48 hours of admission.
+  - **Turnaround time** – time from sample receipt (or order) to report release.
+- **Who uses reports**: department heads, nursing superintendent, medical superintendent, quality team, finance, management board, government authorities.
+
+## 2. Dashboards
+- A **dashboard** is a **visual display** of the **most important information**, consolidated on **one screen** so it can be **monitored at a glance**.
+- **Types**:
+  - **Operational dashboards** – real-time or daily (e.g. **bed board**, emergency department waiting times, OT status, pending discharges, lab TAT).
+  - **Strategic dashboards** – monthly/quarterly KPIs for senior management (revenue, occupancy, quality, patient satisfaction).
+  - **Analytical dashboards** – allow drill-down and trend analysis.
+  - **Public dashboards** – e.g. government health dashboards, COVID-19 dashboards, ABDM dashboard.
+- **Good dashboard design**:
+  - Show a **small number of key indicators** (avoid clutter).
+  - Use **clear charts** – line charts for trends, bar charts for comparisons, tables for exact values; avoid 3D and decorative charts.
+  - Show **targets** and **thresholds** with **traffic-light (RAG – red, amber, green)** colours, plus labels (do not rely on colour alone for accessibility).
+  - Provide **context** – comparison with last period, target and benchmark.
+  - Allow **drill-down** to details.
+  - Show **data source and last update time**.
+  - Make it **role-specific**.
+- **Tools**: built-in HIS dashboards; business intelligence tools (e.g. **Power BI, Tableau, Qlik**; free/open-source options such as **Metabase, Apache Superset, Grafana**); **DHIS2** dashboards for public health.
+- **Using dashboards**: review in **regular meetings**, identify problems early (e.g. rising infection rate), assign actions and track results. A dashboard nobody acts on is just decoration.
+
+## 3. HMIS and statutory reporting
+- **Health Management Information System (HMIS)** – in India, the **web-based government system** (launched **2008** under the National Health Mission) for **monitoring health programmes** through **monthly facility-level data** reported by public (and some private) facilities – Sub-Centres/Ayushman Arogya Mandirs, PHCs, CHCs, sub-district and district hospitals and medical colleges.
+- **Data reported in HMIS** includes: **reproductive, maternal, newborn, child and adolescent health** (ANC registrations, institutional deliveries, C-sections, immunisation, family planning), **disease control programmes**, **OPD and IPD attendance**, **surgeries**, **laboratory tests**, **deaths** (maternal, infant), **infrastructure and human resources** indicators.
+- **Data flow**: facility registers / HIS → **monthly reporting format** → data entry by the facility (by the 5th or as specified) → **block → district → state → national** validation → **analysis and feedback** (e.g. HMIS **scorecards**, data quality reports).
+- **Related government digital reporting systems in India**:
+  - **RCH Portal (formerly MCTS)** – name-based tracking of pregnant women and children.
+  - **IHIP (Integrated Health Information Platform)** – real-time disease surveillance under **IDSP** (S, P, L forms – syndromic, presumptive, laboratory-confirmed).
+  - **Ni-kshay** – TB patient notification and management (TB notification is **mandatory** for all providers, including private).
+  - **U-WIN** – immunisation records; **CoWIN** – COVID-19 vaccination.
+  - **NCD portal / NP-NCD app** – non-communicable disease screening.
+  - **Civil Registration System (CRS)** – births and deaths registration; **MCCD** reporting.
+  - **e-Sanjeevani** – national telemedicine.
+  - **Haemovigilance**, **Pharmacovigilance (PvPI)**, **Materiovigilance** – adverse event reporting.
+  - **Notifiable diseases** – reporting to district health authorities as per state notifications.
+  - **PCPNDT** (sex selection prevention – mandatory records and reports from imaging centres) and **MTP** reports.
+- **International equivalents**: **DHIS2** – used as the national HMIS in over 75 countries (and in India by several states and programmes); **WHO** global reporting (e.g. IHR notifications); national hospital episode statistics (e.g. **Hospital Episode Statistics** in England).
+- **Importance of accurate reporting**: allocation of funds and staff, programme evaluation, outbreak detection, national and international indicators (e.g. **SDG** targets for maternal and child mortality), and legal compliance.
+
+## 4. Data quality checks
+- **Data quality** – the degree to which data is **fit for its intended use**.
+- **Dimensions of data quality**:
+
+| Dimension | Meaning | Example of a problem |
+|---|---|---|
+| **Accuracy (correctness)** | Data correctly reflects the real value | Weight entered as 650 kg instead of 65.0 |
+| **Completeness** | All required data is present | Discharge summaries without a final diagnosis |
+| **Consistency** | Data agrees across records and systems | Patient's sex differs between HIS and LIS |
+| **Timeliness** | Data is available when needed | Monthly HMIS report submitted late |
+| **Validity / conformity** | Data follows defined formats and ranges | Date of birth in the future; invalid ICD code |
+| **Uniqueness** | No duplicates | Same patient registered twice with two UHIDs |
+| **Integrity / reliability** | Data is protected from unauthorised change and is traceable | Audit trail missing for edited results |
+| **Relevance / accessibility** | Data is useful and available to authorised users | Reports nobody can find or understand |
+
+- **Common causes of poor data quality**: rushed data entry, poor screen design, lack of training, free text instead of coded entry, duplicate registration (e.g. spelling variations of names), copy-paste, interface errors, unclear definitions, lack of feedback to data producers, and staff not understanding **why** data matters.
+- **Data quality checks**:
+  - **Validation rules at entry** – mandatory fields, **range checks** (e.g. temperature 30–45 °C), format checks (mobile number length), **logical checks** (male patient cannot have pregnancy codes; discharge date after admission date), **drop-down lists**.
+  - **Duplicate patient detection** – matching algorithms on name, date of birth, mobile number and ABHA; **merging duplicate records** through a controlled process by trained staff (with audit trail).
+  - **Routine reports of errors** – e.g. records missing diagnosis codes, unsigned notes, admissions without discharge.
+  - **Reconciliation** – compare data across sources (e.g. OT register vs HIS surgeries; lab analyser counts vs LIS; HMIS report vs facility registers).
+  - **Trend and outlier analysis** – sudden spikes or drops (e.g. deliveries doubled in one month) are checked.
+  - **Data quality audits** – take a **random sample** of records, compare with source documents or the patient, measure **error rates** for key fields, report findings and take corrective action.
+  - **HMIS data validation** – checks at block, district and state levels; **Data Quality Review (DQR)** toolkit by WHO; **Routine Data Quality Assessment (RDQA)**.
+- **Data quality audit steps**:
+  1. Define the **scope** (which data, period, department) and **criteria**.
+  2. Select a **sample** (e.g. 30–50 records randomly).
+  3. **Check** each record against source documents or standards using a checklist (identity, completeness, coding, signatures, dates).
+  4. Calculate **error and completeness rates**.
+  5. Identify **root causes**.
+  6. **Report** and agree **corrective actions** (training, screen changes, validation rules).
+  7. **Re-audit** to confirm improvement.
+- **Data governance** – policies and responsibilities for data: **data owners**, **data stewards**, standard definitions (**data dictionary**), access rules, quality monitoring, retention and destruction policies.
+
+## 5. Downtime procedures
+- **Downtime** – a period when the HIS (or part of it) is **not available**:
+  - **Planned (scheduled) downtime** – for upgrades, maintenance or migration; announced in advance, usually at night or low-activity times.
+  - **Unplanned downtime** – due to **power failure, network failure, server crash, software errors, cyber-attacks (ransomware)** or natural disasters.
+- Even short outages can disrupt **registration, orders, results, medication administration and billing**; long outages (e.g. ransomware attacks on hospitals in several countries, including India's **AIIMS New Delhi cyber-attack in November–December 2022**, when systems were down for about two weeks) show why **every hospital must have tested downtime procedures**.
+- **Business continuity plan (BCP)** and **disaster recovery (DR) plan**:
+  - **Business continuity** – how the hospital **keeps working** (manual processes) during downtime.
+  - **Disaster recovery** – how IT **restores systems and data** (backups, DR site, recovery steps).
+  - **Recovery time objective (RTO)** – how quickly systems must be restored; **recovery point objective (RPO)** – how much data loss (time) is acceptable.
+- **Downtime readiness (before)**:
+  - **Downtime kits** in every department – **paper forms** (registration, orders, prescriptions, MAR, lab request and result forms, nursing charts, billing slips, discharge summaries), pre-numbered **manual UHID/registration numbers** for new patients, instructions and contact lists.
+  - **Read-only backup access** – "**downtime viewer**" or regularly printed/exported reports (e.g. census, current medication lists, allergies, pending results) stored securely on standalone computers.
+  - **Redundant infrastructure** – UPS, generators, backup network links, secondary servers or cloud DR.
+  - **Training and drills** – staff practise downtime procedures regularly.
+- **During downtime**:
+  1. **Notify** – IT announces downtime through the agreed channels (phone tree, overhead announcement, messaging); departments activate downtime procedures.
+  2. **Switch to paper** – use downtime forms; continue **patient identification with two identifiers** (wristbands); use manual registration numbers for new patients.
+  3. **Communicate critical results by phone**; laboratory and radiology deliver reports manually.
+  4. **Medication safety** – use the last printed MAR/medication list; pharmacy verifies orders manually; extra double-checks for high-risk medicines.
+  5. **Track charges** on paper to avoid revenue loss.
+  6. **Keep a downtime log** of start time, actions and issues.
+- **Recovery (after)**:
+  1. IT confirms the system is restored and data is intact.
+  2. **Back-entry (reconciliation)** – enter key paper data into the system (registrations, orders, results, medications given, charges), marking entries as **late entries** with the actual time of care.
+  3. **Reconcile** manual registration numbers with system UHIDs; **merge duplicates**.
+  4. File paper documents in the medical record (scan where required).
+  5. **Review** – debrief, update procedures and train on lessons learned.
+- **Cyber-security** – because ransomware is a major cause of long outages, downtime planning links with security measures: **offline/immutable backups**, patching, phishing training, network segmentation and incident response (see the Health Data Privacy & Security subject).
+
+> In India: the **CERT-In directions (April 2022)** require organisations to report cyber incidents to **CERT-In within 6 hours** of noticing them and to maintain logs for 180 days; the **CERT-In and MoHFW** have issued cyber-security guidance for health facilities; NABH IMS standards require documented downtime procedures and data backup.
+
+## Summary
+- MIS reports turn HIS data into accurate, timely, comparable and actionable information on patient activity, beds, clinical outcomes, lab, pharmacy, finance, HR, quality and records, using consistent formulas (BOR, ALOS, bed turnover, death rates, TAT).
+- Dashboards visually display a few key indicators with targets, RAG colours, context, drill-down and update times, and must lead to action.
+- India's HMIS collects monthly facility data for programme monitoring; related systems include RCH portal, IHIP, Ni-kshay, U-WIN, CRS, e-Sanjeevani and vigilance programmes; DHIS2 is used internationally.
+- Data quality dimensions are accuracy, completeness, consistency, timeliness, validity, uniqueness, integrity and relevance; use validation rules, duplicate checks, error reports, reconciliation, outlier analysis and audits within a data governance framework.
+- Downtime may be planned or unplanned; business continuity and disaster recovery plans, downtime kits, read-only backups, redundant infrastructure and drills prepare the hospital; during downtime use paper with safe identification and phone critical results; afterwards back-enter, reconcile and review.
+
+## Check your understanding
+1. What is an MIS and what are the characteristics of good MIS reports?
+2. List six types of HIS reports with an example each.
+3. Calculate the bed occupancy rate and ALOS for a 120-bed hospital with 3,240 inpatient days and 810 discharges in a 30-day month.
+4. What is a dashboard? List five principles of good dashboard design.
+5. What is India's HMIS and how does data flow in it?
+6. Name five other government digital reporting systems in India and their purpose.
+7. List and explain six dimensions of data quality.
+8. Give five examples of validation rules at data entry.
+9. Describe the steps of a data quality audit.
+10. Distinguish planned and unplanned downtime and give three causes of unplanned downtime.
+11. What is the difference between business continuity and disaster recovery? Define RTO and RPO.
+12. What should a downtime kit contain?
+13. Describe the actions during and after downtime.
+
+## Answers
+1. The part of the information system that gives managers summarised, timely information for planning, control and decisions; good reports are accurate, timely, relevant, concise, comparable, user-specific, consistently defined and actionable.
+2. Any six: patient activity (OPD registrations), bed management (occupancy), clinical (disease-wise morbidity), laboratory (turnaround time), pharmacy (near-expiry items), financial (collections by mode), HR (attendance), quality (NABH indicators), medical records (pending records).
+3. BOR = 3,240 ÷ (120 × 30) × 100 = 90 %; ALOS = 3,240 ÷ 810 = 4 days.
+4. A visual display of the most important indicators on one screen; principles – few key indicators, clear chart types, targets and RAG colours with labels, context and comparisons, drill-down, data source and update time, role-specific.
+5. The web-based government Health Management Information System (since 2008 under NHM) collecting monthly facility data for monitoring health programmes; data flows from facility registers or HIS to monthly reports, then block, district, state and national levels with validation and feedback.
+6. Any five: RCH portal (mother and child tracking), IHIP (disease surveillance), Ni-kshay (TB notification), U-WIN (immunisation), CRS (birth and death registration), NCD portal (NCD screening), e-Sanjeevani (telemedicine), haemovigilance/pharmacovigilance (adverse events).
+7. Any six: accuracy, completeness, consistency, timeliness, validity, uniqueness, integrity, relevance – with meanings as in the notes.
+8. Any five: mandatory fields, range checks, format checks, logical checks (sex and pregnancy codes; discharge after admission), drop-down lists, duplicate detection.
+9. Define scope and criteria, select a random sample, check against source documents with a checklist, calculate error and completeness rates, identify root causes, report and agree actions, re-audit.
+10. Planned – scheduled for upgrades or maintenance; unplanned – unexpected; causes include power failure, network failure, server crash, software errors, cyber-attacks, disasters.
+11. Business continuity – keeping hospital services running (e.g. manual processes) during an outage; disaster recovery – restoring IT systems and data. RTO – maximum acceptable time to restore; RPO – maximum acceptable data loss measured in time.
+12. Paper forms (registration, orders, prescriptions, MAR, lab requests and results, nursing charts, billing slips, discharge summaries), pre-numbered manual registration numbers, instructions and contact lists, and access to read-only backup reports.
+13. During – notify, switch to paper, identify patients with two identifiers, use manual numbers, phone critical results, use printed medication lists with extra checks, record charges, keep a downtime log. After – confirm restoration, back-enter data as late entries, reconcile numbers and merge duplicates, file paper records, debrief and update procedures.
+
+=== Practical Guide – Hospital Information Systems & EHR
+## How to use this guide
+Carry out these exercises in the computer laboratory using a training/demo HIS (for example an open-source system such as Bahmni or OpenMRS demo, or the hospital's training environment) and in the hospital's IT, front office and medical records departments under supervision. Never use real patient data in exercises, never share passwords and follow the hospital's information security policy. Your supervisor signs each item when you are competent. Critical items are marked ★.
+
+## 1. Patient registration and billing in HIS (demo)
+- ★ Searches for an existing patient using at least two identifiers before creating a new record, and registers a new patient with complete, accurate demographics in a demo HIS.
+- Books an OPD appointment and generates a token or queue number.
+- ★ Enters an OPD bill for consultation and investigations ordered, records the payment mode and prints or shares the receipt.
+- Admits a demo patient, allocates a bed on the bed board, and completes a transfer and discharge.
+
+## 2. Creating an ABHA ID (demo)
+- ★ Explains ABHA, its voluntary nature and consent to a role-play patient in simple language.
+- Demonstrates the ABHA creation flow in the ABDM sandbox or a demo application (Aadhaar OTP or mobile flow) without using any real person's identity.
+- Links a demo ABHA to a UHID and demonstrates Scan and Share registration.
+- Explains a consent request and how the patient approves or revokes it.
+
+## 3. EHR documentation exercise
+- ★ Documents a case scenario in a demo EHR: vital signs, structured allergy entry, coded diagnosis (SNOMED CT/ICD-10 look-up), SOAP progress note and a discharge summary.
+- Enters a medication order with dose, route and frequency and responds appropriately to a drug–allergy alert.
+- Makes and documents a correction as an amendment (not deletion) and shows where the audit trail records it.
+- Identifies errors in a sample of electronic notes (copy-paste, wrong patient, default template values).
+
+## 4. Generating MIS reports
+- ★ Generates census, OPD and bed-occupancy reports for a period from a demo HIS or a spreadsheet extract and calculates BOR, ALOS and bed turnover.
+- Designs a simple one-page dashboard for a department with four to six indicators, targets and RAG status, using a spreadsheet or free BI tool.
+- Prepares a mock monthly HMIS report from given facility data.
+
+## 5. Data-quality audit
+- ★ Conducts a data quality audit on a sample of 30 demo records using a checklist (identity, completeness, coding, signatures, dates), calculates error rates and presents findings with corrective actions.
+- Identifies possible duplicate patient records and describes the controlled merge process.
+- Takes part in a downtime drill: uses paper forms, manual registration numbers and phone communication of a critical result, then back-enters the data after recovery.
+
+## Self-check: am I ready?
+- I can explain HIS modules and how data flows between them, and I know the stages of implementing an HIS.
+- I can document accurately in an EHR using structured data, correct coding and proper corrections.
+- I can explain ABDM, create and link ABHA with consent and describe consent-based health information exchange.
+- I can recognise HL7, FHIR, SNOMED CT, ICD-10/11, LOINC, DICOM and PACS and their purposes.
+- I can produce MIS reports and dashboards, contribute to HMIS reporting, check data quality and follow downtime procedures.

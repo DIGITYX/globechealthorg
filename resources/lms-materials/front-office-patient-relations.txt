@@ -1,0 +1,918 @@
+SUBJECT: Front Office & Patient Relations
+
+=== Unit 1 – Front Office Functions: Study Notes
+## What you will learn in this unit
+- The role and layout of the hospital front office
+- Reception and patient registration
+- Appointments and scheduling systems
+- Handling enquiries and giving information
+- The admission desk – admission procedures
+- Discharge coordination
+
+> Why this matters to you: the front office is the "face" of the hospital. Patients and families form their first impression within seconds – often while they are anxious, unwell or in pain. Efficient, accurate and kind front-office work sets the tone for the whole hospital experience and prevents errors that can follow a patient through their stay.
+
+## 1. The hospital front office
+- **Front office** – the department that is the **first point of contact** between the hospital and patients, visitors and the public. It includes **reception, registration, enquiry/information desk, appointments, admission desk, billing counters (often), discharge desk, patient relations/help desk, and insurance/TPA desk**.
+- **Functions**:
+  - Welcome and **guide** patients and visitors.
+  - **Register** patients accurately and create or retrieve medical records.
+  - Manage **appointments**, queues and doctors' schedules.
+  - Provide **information** about services, doctors, timings, costs and procedures.
+  - **Admit** patients and allocate beds.
+  - Coordinate **discharge** and patient flow.
+  - Verify **identity, insurance and scheme eligibility**.
+  - Handle **complaints and feedback** (Unit 3).
+  - Coordinate with clinical departments, billing, housekeeping, security and transport.
+  - Support **international and corporate patients** (Unit 5).
+- **Front-office staff**: front office manager, front office executives/receptionists, registration clerks, admission officers, patient relations officers/executives, telephone operators/call-centre agents, guest relations executives, insurance desk executives, patient navigators/care coordinators, wheelchair and porter services.
+- **Layout and environment**:
+  - **Located near the main entrance**, clearly visible, with **signage** in local languages and English, and **way-finding** (floor maps, colour-coded routes, digital signs).
+  - **Accessible** – ramps, lowered counter section for wheelchair users, hearing loop, wheelchairs available, accessible toilets nearby.
+  - **Separate counters** for registration, appointments, enquiries, admission, billing, insurance, international patients; **priority counters** for senior citizens, persons with disabilities, pregnant women and emergencies.
+  - **Queue management systems** – token machines, display screens, SMS updates.
+  - **Comfortable waiting areas** – seating, drinking water, fans/air-conditioning, toilets, clean surroundings, health education displays, breastfeeding room, children's corner.
+  - **Privacy** – counters spaced to allow private conversations; screens facing away from the public.
+- **Standards**: **NABH** standards on **Access, Assessment and Continuity of Care (AAC)** and **Patient Rights and Education (PRE)** apply to registration, admission and information; **Kayakalp** and **LaQshya** in public facilities emphasise patient amenities; the **NHRC Charter of Patients' Rights** includes the right to information and to services without discrimination.
+
+## 2. Reception and registration
+- **Reception** – greeting, identifying the patient's need, and directing them correctly. **First impressions count**: smile, eye contact, greeting ("Good morning, welcome to … How may I help you?"), use of the patient's name.
+- **Registration** – the process of **recording patient demographic and administrative information** and assigning a **unique hospital identification number (UHID / MRN)** that links all their records.
+- **Types of registration**:
+  - **New registration** – first visit; full demographic details; UHID created.
+  - **Revisit / follow-up** – retrieve the existing UHID (search by name, mobile, UHID card, ABHA); **update** address and contact details if changed.
+  - **Emergency registration** – **minimal details first**, treatment must not be delayed; unknown patients registered as "**Unknown Male/Female – date – number**" with temporary ID; full details added later; MLC flag if applicable.
+  - **Online / pre-registration** – through the website, app, **ABHA Scan and Share** (QR code) or government **ORS** portal; patient verifies at the counter.
+- **Registration steps**:
+  1. **Greet** and ask the purpose of the visit (new consultation, follow-up, test, admission).
+  2. **Search** the system for an existing record using **at least two identifiers** (name with date of birth or mobile number, or UHID/ABHA) – to **avoid duplicate registration**.
+  3. If new, enter **demographics**: full name (as per ID, with correct spelling), **date of birth/age**, **sex/gender**, father's/spouse's name (where used), **address**, **mobile number** (verify by OTP where possible), email, **emergency contact**, **preferred language**, nationality, religion (optional, for care preferences), occupation, **ID proof type and number** (as per policy and law), **photograph** (if used).
+  4. **Payer category** – self-pay (cash), insurance/TPA, corporate, government scheme (AB PM-JAY, CGHS, ECHS, ESI, state scheme), staff, charity.
+  5. **Link ABHA** (create if the patient wishes – with consent; see the Hospital Information Systems subject).
+  6. **Consent and notices** – privacy notice, general consent for registration and outpatient care, as per policy.
+  7. Collect the **registration fee** (if any), issue the **UHID card / registration slip**, and assign a **token** or queue position for the doctor.
+  8. **Direct** the patient to the right place (consultation room, sample collection, radiology) with clear instructions.
+- **Accuracy matters**: errors in name, date of birth or sex can lead to **wrong-patient errors**, mismatched results, insurance rejections and duplicate records. **Read back** and confirm details with the patient; ask the patient to **check the printed slip**.
+- **Patient identification wristbands** – applied at **admission** (and in emergency/day care): at least **two identifiers** (full name and UHID/date of birth), **allergy** alert band (red in many hospitals) and other alerts (e.g. fall risk) according to policy; **never use bed numbers or room numbers as identifiers**.
+- **Courtesy to all** – serve patients in order, with **priority** for emergencies, the elderly, pregnant women, persons with disabilities and very ill patients; never discriminate on grounds of religion, caste, gender, disability, HIV status, economic status or appearance.
+
+## 3. Appointments and scheduling
+- **Appointment systems** help to **reduce waiting times**, distribute workload, improve patient satisfaction and use doctors' and equipment time efficiently.
+- **Channels for booking**: walk-in counter, telephone/call centre, website, mobile app, WhatsApp chatbot, **ORS portal** (government hospitals), **e-Sanjeevani** for teleconsultations, referral from other doctors, **ABDM UHI** network.
+- **Types of scheduling**:
+
+| Type | Description | Advantages / disadvantages |
+|---|---|---|
+| **Fixed time slots (individual appointments)** | Each patient given a specific time (e.g. every 10–15 minutes) | Predictable; waiting can build up if doctor runs late or patients arrive late |
+| **Block / wave scheduling** | A group of patients booked for the start of each hour, seen in order of arrival | Keeps the doctor busy; patients may wait within the hour |
+| **Modified wave** | Some patients at the start of the hour and others at intervals | Balances doctor utilisation and waiting |
+| **Open access / same-day** | Patients call the same day for an appointment | Good access; demand is less predictable |
+| **Walk-in with token system** | Patients take tokens on arrival | Simple; long waits at peak times |
+| **Double-booking / overbooking** | Extra patients booked to allow for no-shows | Uses capacity; risks long waits if all attend |
+
+- **Good scheduling practice**:
+  - Know each doctor's **schedule**, consultation duration by visit type (new, follow-up, procedure), leave and OT days.
+  - Allow **buffer slots** for emergencies and follow-up of urgent results.
+  - **Confirm** appointments and send **reminders** (SMS/WhatsApp/call) to reduce **no-shows**.
+  - Inform patients **immediately** of delays or cancellations by the doctor and offer alternatives.
+  - Give **clear instructions** – date, time, location, documents to bring, fasting or preparation for tests.
+  - Manage **queues fairly**, with display boards showing the current token and estimated waiting time.
+  - **Monitor** waiting time (registration to consultation), no-show rate and slot utilisation.
+- **Scheduling investigations and procedures**: coordinate with laboratory, radiology (e.g. CT, MRI, ultrasound slots), OT, dialysis, physiotherapy; give **preparation instructions** (e.g. fasting for 8–12 hours for lipid profile, full bladder for pelvic ultrasound, stopping certain medicines only on doctor's advice).
+- **Call handling for appointments** – use a **script**: greeting, hospital name, own name, offer help, collect details, check availability, confirm, repeat back details, give instructions, close politely (see Unit 2 on telephone etiquette).
+
+## 4. Enquiries and information
+- The **enquiry (information) desk** answers questions from patients, relatives and the public, in person and by phone.
+- **Common enquiries**: doctors' availability and OPD timings, departments and locations, costs and packages, visiting hours, patient location ("which ward is my father in?"), test report collection, insurance and scheme acceptance, ambulance, blood bank, pharmacy, directions, lost property, complaints.
+- **Principles**:
+  - **Be knowledgeable** – maintain an **updated directory** (doctor list, extensions, timings, tariffs, services, schemes accepted); check with the department if unsure rather than guessing.
+  - **Be accurate and honest** – never promise what you cannot deliver (e.g. "the doctor will definitely see you in 5 minutes").
+  - **Protect confidentiality** – **do not disclose** a patient's diagnosis or condition to callers or visitors; confirm a patient's presence or location only according to the patient's wishes and hospital policy (some patients ask that their admission not be disclosed – "**opt-out**" or "**no-information**" status, VIPs, MLCs, sexual assault survivors, psychiatric patients).
+  - **Be patient and polite** – people may ask the same question several times due to anxiety.
+  - **Use simple language** and the person's preferred language; use **interpreters** when needed.
+  - **Escort or guide** people who are confused, elderly or have disabilities.
+- **Information materials**: patient information booklets, **patients' rights and responsibilities** displays (mandatory in many standards), tariff displays, **citizen's charter** (public facilities), floor maps, FAQs on the website, health education leaflets.
+- **Visitor management**: visitor passes, visiting hours, limiting the number of visitors, infection control (e.g. no visitors with fever; hand hygiene; restrictions in ICU and neonatal units), security coordination.
+
+## 5. Admission desk
+- **Admission** – the process of formally accepting a patient for **inpatient care** (or day care) on the advice of a doctor.
+- **Types of admission**:
+  - **Elective (planned)** – scheduled in advance (e.g. surgery); pre-admission counselling and tests possible.
+  - **Emergency** – through the emergency department; rapid process.
+  - **Day care** – admission and discharge on the same day (e.g. chemotherapy, cataract surgery, dialysis in some settings).
+  - **Transfer-in** – from another hospital.
+  - **Observation** – short stay for monitoring.
+- **Admission procedure (typical)**:
+  1. Receive the **admission advice/order** from the doctor (diagnosis, department, consultant, type of bed – ward, ICU, HDU, isolation).
+  2. **Verify identity** (two identifiers) and registration details; update if needed.
+  3. **Explain room categories** and **tariffs**, room rent limits for insured patients, and the hospital's policies (visiting, attendant passes, valuables, mobile phones, food, smoking/alcohol ban).
+  4. **Give a written cost estimate** for the expected treatment (as per policy and patient rights charters) and explain what is included and excluded.
+  5. **Financial clearance**: collect the **advance deposit** (self-pay) with receipt, or verify insurance and initiate **pre-authorisation**, or verify scheme eligibility (e.g. Ayushman card; **Arogya Mitra** at PM-JAY hospitals), or corporate authorisation letter.
+  6. **Obtain consent forms**: **general consent for admission and treatment**, financial consent/undertaking, consent for photographs (if any), and other forms per policy (specific procedure consents are obtained by doctors).
+  7. **Allocate a bed** using the **bed board/ADT module** according to the doctor's request, patient's choice, infection control needs (isolation), gender, age (paediatric) and availability.
+  8. **Apply the identification wristband** (and allergy band if applicable).
+  9. Create the **inpatient file/EMR episode** and admission documents.
+  10. **Handover** – inform the ward; arrange a **porter/wheelchair/stretcher** and escort the patient; hand over documents.
+  11. Give the patient and family **orientation information** – ward location, visiting hours, attendant pass, contact numbers, how to raise concerns.
+- **Bed management** – real-time **bed status** (occupied, vacant-clean, vacant-being cleaned, blocked, reserved); coordinate with housekeeping for quick bed turnaround; communicate waiting times for beds honestly; escalate when demand exceeds capacity.
+- **Patient valuables** – encourage patients to send valuables home; if kept, record in a **valuables register** with witness signatures and store securely.
+- **Special situations**: **MLC** admissions (police intimation, documentation), **unknown/unconscious patients**, **minors** (consent from parent/guardian), **patients without money** in emergencies (**treatment must not be refused or delayed**), **isolation** cases, **VIP** admissions (privacy and security plans).
+
+## 6. Discharge coordination
+- **Discharge** – the process of releasing a patient from inpatient care when the doctor decides that hospital care is no longer needed, or at the patient's request.
+- **Types of discharge**:
+  - **Routine (planned) discharge** – on medical advice.
+  - **Discharge against medical advice (DAMA/LAMA – left against medical advice)** – patient or family chooses to leave despite advice; risks explained by the doctor, **DAMA form** signed by the patient/guardian and witnessed, documented in the record.
+  - **Transfer** to another facility – with a **transfer/referral summary**, arranged ambulance and communication with the receiving hospital.
+  - **Absconding** – patient leaves without informing; reported according to policy (police informed in MLC or risk cases).
+  - **Death** – death summary, MCCD, body handover procedures (see the Care of Special Groups subject on last offices).
+- **Discharge process (typical)**:
+  1. **Discharge planning** starts at **admission** – expected date of discharge (EDD) shared with the patient and family, needs for home care, equipment and follow-up identified early.
+  2. **Discharge order** by the doctor – ideally the evening before or **early in the morning**.
+  3. **Ward actions** – discharge summary prepared and signed, medicines prescribed (take-home medicines), patient education, removal of IV lines, return of unused medicines to pharmacy.
+  4. **Billing** – all charges posted, pharmacy returns credited, **final bill** prepared; insurance **final approval** requested; interim payments adjusted.
+  5. **Settlement** – patient pays the balance (or receives a refund); insurance/scheme co-payments and non-payable items settled.
+  6. **Discharge clearance / gate pass** issued after billing clearance.
+  7. **Patient leaves** with the **discharge summary**, prescriptions, investigation reports, follow-up appointment, original documents (e.g. ID returned), valuables returned (signed), and **education** about warning signs and whom to contact.
+  8. **Bed released** – housekeeping informed for cleaning; bed board updated.
+- **Reducing discharge delays**: early discharge orders, real-time billing, parallel processing of insurance approvals, a **discharge lounge** where patients wait comfortably while documents are finalised, clear communication of expected time, monitoring of **discharge turnaround time** (from discharge order to patient leaving – many hospitals target **under 2–3 hours** for cash patients, and track insurance discharges separately).
+- **Patients must not be detained** for non-payment of bills; the hospital may pursue dues through lawful means (NHRC Charter and court rulings).
+- **After discharge**: follow-up calls (patient feedback and checking on recovery), appointment reminders, report collection, home-care services.
+
+> In India: the **Online Registration System (ORS – ors.gov.in)** allows online OPD appointments in many government hospitals including AIIMS, linked to e-Hospital and ABHA; **Scan and Share** under ABDM reduces queue time at registration counters; **PM-JAY** empanelled hospitals have **Pradhan Mantri Arogya Mitras (PMAMs)** at help desks to verify beneficiaries and assist with admission.
+
+## Summary
+- The front office is the first point of contact, covering reception, registration, enquiries, appointments, admission, discharge, insurance and patient relations; it should be visible, accessible, well signposted, private and comfortable, following NABH and patient rights standards.
+- Registration creates or retrieves the UHID using two identifiers to avoid duplicates, records accurate demographics and payer category, links ABHA with consent, provides notices and directs the patient; emergency registration never delays treatment; wristbands carry two identifiers, never bed numbers.
+- Appointment systems (fixed slots, wave, modified wave, open access, tokens, overbooking) reduce waiting; good practice includes buffers, reminders, prompt communication of delays and clear preparation instructions.
+- The enquiry desk gives accurate, simple and honest information from an updated directory while protecting confidentiality and respecting patients' disclosure wishes.
+- Admission involves verifying identity, explaining tariffs and estimates, financial clearance (deposit, pre-authorisation or scheme verification), consents, bed allocation, wristbands, documentation, handover and orientation, with special procedures for MLC, unknown patients, minors and emergencies.
+- Discharge coordination includes planning from admission, early discharge orders, final billing and insurance approval, settlement, clearance, documents and education, prompt bed release and follow-up; patients must never be detained for unpaid bills.
+
+## Check your understanding
+1. List eight functions of a hospital front office.
+2. Describe the features of a well-designed front-office area.
+3. What are the types of registration?
+4. Describe the steps of new patient registration.
+5. Why must you search for an existing record before creating a new one?
+6. How is an unknown unconscious patient registered?
+7. Compare fixed-slot and wave scheduling.
+8. List six good practices for appointment scheduling.
+9. How should the enquiry desk respond to a caller asking about a patient's diagnosis?
+10. Describe the admission procedure.
+11. List four special admission situations and the precautions for each.
+12. Describe the discharge process and list four ways to reduce discharge delays.
+13. What is DAMA and how is it documented?
+
+## Answers
+1. Any eight: welcoming and guiding, registration, appointments, information, admission and bed allocation, discharge coordination, identity and insurance verification, complaints and feedback, coordination with departments, support for international and corporate patients.
+2. Near the main entrance, clearly visible, bilingual signage and way-finding, accessible (ramps, low counter, wheelchairs), separate and priority counters, queue management system, comfortable clean waiting areas with amenities, privacy at counters.
+3. New registration, revisit/follow-up, emergency registration and online/pre-registration (including ABHA Scan and Share).
+4. Greet and ask purpose, search for an existing record using two identifiers, enter full demographics and ID details, set payer category, link ABHA with consent, give privacy notice and consent forms, collect the fee and issue UHID card and token, direct the patient.
+5. To avoid duplicate records, which split the patient's history, cause wrong-patient and result-matching errors and insurance problems.
+6. With minimal details as "Unknown Male/Female" with date and a number and a temporary ID, treatment started without delay, MLC flag if applicable, and details updated when identity is known.
+7. Fixed slots give each patient a specific time – predictable but delays accumulate; wave scheduling books a group at the start of each hour seen in arrival order – keeps the doctor busy but patients may wait within the hour.
+8. Any six: know doctors' schedules and visit durations, allow buffer slots, confirm and remind, inform patients promptly of delays, give clear instructions and preparation, manage queues fairly with displays, monitor waiting time and no-shows.
+9. Politely decline to give clinical information, explain that it is confidential, and if appropriate offer to pass a message or connect the caller according to the patient's wishes and policy.
+10. Receive admission order, verify identity, explain room categories, tariffs and policies, give a written estimate, complete financial clearance, obtain consents, allocate a bed, apply wristbands, create the inpatient file, hand over to the ward with escort, give orientation information.
+11. Any four: MLC (police intimation and careful documentation), unknown/unconscious patients (temporary ID and later update), minors (parent/guardian consent), emergencies without money (never refuse or delay treatment), isolation (appropriate bed allocation), VIPs (privacy and security plans).
+12. Discharge planning from admission, early discharge order, summary and medicines prepared, final bill and insurance approval, settlement, clearance, documents and education given, bed released, follow-up; reduce delays with early orders, real-time billing, parallel insurance approval, a discharge lounge and monitoring discharge turnaround time.
+13. Discharge against medical advice – the patient or family leaves despite advice; the doctor explains the risks, the patient/guardian signs a DAMA form witnessed by staff, and it is documented in the record.
+
+=== Unit 2 – Patient Relations: Study Notes
+## What you will learn in this unit
+- What patient experience is and how it is measured
+- Communication skills for front-office and patient-relations staff
+- Telephone etiquette
+- Grooming, professional conduct and body language
+- Cultural sensitivity and respectful care for diverse patients
+
+> Why this matters to you: patients may not be able to judge a doctor's technical skill, but they always notice whether they were treated with respect, listened to and kept informed. Good patient relations improve satisfaction, trust, adherence to treatment and the hospital's reputation – and reduce complaints and conflict.
+
+## 1. Patient experience
+- **Patient experience** – the **sum of all interactions**, shaped by an organisation's culture, that **influence patients' perceptions across the continuum of care** (The Beryl Institute definition). It includes the physical environment, communication, respect, timeliness, information, comfort, emotional support and involvement in decisions.
+- **Patient satisfaction vs patient experience**:
+  - **Satisfaction** – whether expectations were met (subjective; "How satisfied were you?").
+  - **Experience** – whether certain things **actually happened** ("Did the nurse explain your medicines?") – more specific and actionable.
+- **Patient-centred care** – care that is **respectful of and responsive to individual patient preferences, needs and values**, ensuring that patient values guide all clinical decisions (US Institute of Medicine, 2001). The **Picker Principles of Person-Centred Care**:
+  1. Fast access to reliable health advice.
+  2. Effective treatment delivered by trusted professionals.
+  3. Continuity of care and smooth transitions.
+  4. Involvement and support for family and carers.
+  5. Clear information, communication and support for self-care.
+  6. Involvement in decisions and respect for preferences.
+  7. Emotional support, empathy and respect.
+  8. Attention to physical and environmental needs.
+- **Why patient experience matters**: better experience is associated with **better adherence, safety and clinical outcomes**, fewer complaints and litigation, staff satisfaction, patient loyalty and reputation; it is part of accreditation (NABH, JCI) and, in some countries, payment (e.g. **HCAHPS** scores in the USA affect hospital payments).
+- **Measuring patient experience**:
+  - **Surveys** – inpatient and outpatient questionnaires (e.g. **HCAHPS** in the USA, **NHS Adult Inpatient Survey**, NABH patient satisfaction surveys, **Mera Aspataal** in India).
+  - **Net Promoter Score (NPS)** – "How likely are you to recommend this hospital to friends or family?" (0–10): **promoters (9–10)** minus **detractors (0–6)** as a percentage.
+  - **Friends and Family Test** (NHS).
+  - Complaints and compliments analysis, **online reviews**, focus groups, **patient advisory councils**, **mystery patient audits**, real-time feedback kiosks and QR codes.
+- **Moments of truth** – key interactions that strongly shape the patient's perception: first phone call, registration, waiting, consultation, billing, discharge. The **"service journey map"** identifies each touchpoint and how to improve it.
+
+## 2. Communication skills
+- **Communication** – the exchange of information, thoughts and feelings through **verbal** (words), **non-verbal** (body language, facial expression, tone) and **written** means.
+- **Mehrabian's often-quoted finding** that feelings and attitudes are conveyed mostly through tone and body language (when words and non-verbal cues conflict) reminds us that **how** we say something matters as much as **what** we say.
+- **Key communication skills**:
+
+| Skill | How to use it |
+|---|---|
+| **Greeting and introduction** | Smile, eye contact, "Good morning, I'm Priya from the front desk. How can I help you?" |
+| **Active listening** | Give full attention, do not interrupt, nod, use minimal encouragers ("I see", "go on"), put the phone or screen aside when possible |
+| **Empathy** | Recognise and acknowledge feelings: "I can see you've been waiting a long time and you're worried about your mother." |
+| **Clarifying and questioning** | Open questions ("How can I help?"), closed questions for facts ("What is your date of birth?"), clarifying ("Do you mean the report from yesterday?") |
+| **Paraphrasing and summarising** | Repeat the main points in your own words to check understanding |
+| **Clear, simple language** | Avoid jargon and abbreviations ("OPD", "TPA", "UHID" – explain them); short sentences; one instruction at a time |
+| **Positive language** | Say what you **can** do: "I can book you for 4 p.m. today" rather than "Dr Rao is not available" |
+| **Teach-back** | Ask the patient to repeat key instructions ("Just to be sure I explained clearly, can you tell me when you need to come for the test and what you need to do before?") |
+| **Use of names and titles** | Use the patient's preferred name and respectful title (Mr, Mrs, Ji, Aunty/Uncle as culturally appropriate and acceptable) |
+| **Closing** | Check if anything else is needed, thank them, and wish them well |
+
+- **Barriers to communication**: **noise**, lack of privacy, **language differences**, **hearing or visual impairment**, **anxiety, pain or illness**, low health literacy, **cultural differences**, staff being rushed or distracted, use of jargon, assumptions and stereotypes, emotional reactions (anger, fear).
+- **Overcoming barriers**: quiet place, use of interpreters, visual aids and written instructions, speaking slowly and clearly, checking understanding, adequate time, patience and empathy.
+- **Health literacy** – the ability to obtain, understand and use health information; many patients have **limited health literacy** regardless of education. Use **plain language**, pictures, the teach-back method and written instructions in the local language.
+- **Communicating with special groups**:
+  - **Older patients** – speak clearly, face them, allow time, avoid patronising language ("elderspeak").
+  - **Children** – speak to the child at eye level as well as the parent.
+  - **Hearing impaired** – face the person, good lighting, write things down, use sign language interpreters.
+  - **Visually impaired** – introduce yourself, describe directions, offer your arm, read forms aloud.
+  - **Persons with cognitive impairment** – simple words, one step at a time, involve carers.
+  - **Distressed or bereaved families** – privacy, calm presence, compassion, avoid clichés (see Unit 3).
+- **Breaking delays or bad news (non-clinical)**: e.g. a long wait, doctor called to an emergency, test delayed – inform early, explain the reason honestly, apologise, give a realistic time and options (wait, reschedule, see another doctor).
+
+## 3. Telephone etiquette
+- The telephone is often the **first contact** with the hospital; the caller cannot see you, so **voice, tone and words** carry the whole message.
+- **Answering calls**:
+  - Answer **within three rings**.
+  - **Smile** while speaking – it can be heard in your voice.
+  - **Standard greeting**: "Good morning, [hospital name], [department], [your name] speaking. How may I help you?"
+  - Speak **clearly, at a moderate pace**, with a **warm, friendly tone**; avoid eating, chewing gum or side conversations.
+  - **Listen actively**; take notes; ask for the caller's name and use it.
+- **Placing calls on hold**: **ask permission** ("May I put you on hold for a minute while I check?"), wait for the answer, **check back every 30–60 seconds**, thank the caller for waiting.
+- **Transferring calls**: explain why and to whom you are transferring, give the extension number in case the call drops, **introduce the caller** to the receiving person (**warm transfer**), never transfer to a phone that will not be answered.
+- **Taking messages**: record **date, time, caller's name, number, message, urgency** and your name; **read back** the details; deliver promptly.
+- **Handling difficult calls**: stay calm, let the caller speak, acknowledge feelings, do not argue, offer solutions or escalate (Unit 3).
+- **Confidentiality on the phone**: **verify the caller's identity** before giving any patient information (e.g. ask UHID, date of birth, registered mobile; use call-back to registered numbers); **never** give results or diagnoses to unverified callers; be careful not to be overheard.
+- **Ending the call**: summarise what will happen next, ask "Is there anything else I can help with?", thank the caller, let the caller hang up first.
+- **Outgoing calls**: identify yourself and the hospital, confirm you are speaking to the right person, state the purpose, be brief and clear; avoid leaving sensitive details in voicemail or with others.
+- **Call-centre standards**: monitor **average speed of answer**, **abandoned call rate**, **first-call resolution** and **customer satisfaction**; use call scripts and recordings (with notice to callers) for quality and training.
+- **Emergency calls** – recognise callers reporting emergencies; direct them to the **emergency department or ambulance (108/112 in India)** immediately; do not keep them on hold.
+- **Messaging and email** – the same courtesy and confidentiality rules apply; use approved official channels; avoid sharing patient information on personal WhatsApp.
+
+## 4. Grooming and conduct
+- **Personal grooming** creates a professional image and supports **infection control**:
+  - **Uniform** – clean, ironed, correct size, as per hospital dress code; **name badge** visible.
+  - **Hair** – neat and tidy; long hair tied back.
+  - **Nails** – short and clean; no artificial nails or bright nail polish in clinical areas.
+  - **Jewellery** – minimal (e.g. plain wedding band, small earrings), as per policy.
+  - **Personal hygiene** – daily bathing, clean teeth and fresh breath, mild or no perfume (patients may be sensitive), deodorant.
+  - **Footwear** – clean, closed, comfortable shoes.
+  - **Make-up** – light and professional.
+- **Professional conduct**:
+  - **Punctuality** and readiness at the start of the shift; counters never left unattended (arrange cover).
+  - **Courtesy to all** – patients, visitors and colleagues, regardless of status.
+  - **No mobile phone use** for personal matters at the counter; no eating at the counter.
+  - **No gossip** about patients or colleagues; **confidentiality** always.
+  - **Honesty and integrity** – never accept bribes, tips or gifts against policy; never favour people "out of turn" because of personal connections; follow queues fairly.
+  - **Ownership** – "I will find out for you" rather than "That's not my department".
+  - **Teamwork** – support colleagues, share information, hand over properly at shift change.
+  - **Professional boundaries** – friendly but not overly familiar; no personal relationships with patients; no sharing personal contact details.
+  - **Social media** – never post photos or comments about patients, the workplace or colleagues that breach confidentiality or the hospital's reputation.
+- **Body language (non-verbal communication)**:
+  - **Positive**: smile, eye contact (culturally appropriate), open posture, standing up to greet when appropriate, nodding, leaning slightly forward, calm hand gestures.
+  - **Negative**: crossed arms, looking at the phone or screen while the patient talks, frowning, sighing, rolling eyes, turning away, tapping fingers, slouching.
+  - **Personal space** – respect comfortable distance; touch only when appropriate and acceptable.
+- **Service standards** (examples many hospitals use): greet within **10 seconds** of a person approaching the counter; answer phones within **3 rings**; acknowledge waiting people even when busy ("I'll be with you in a moment"); **10-foot rule** (smile and make eye contact within 10 feet) and **5-foot rule** (greet within 5 feet), adapted from hospitality.
+
+## 5. Cultural sensitivity
+- **Culture** – shared beliefs, values, customs, language, religion, food habits and ways of communicating of a group. Hospitals serve patients from many **regions, languages, religions, castes, socio-economic groups, nationalities, genders and sexual orientations**.
+- **Cultural competence** – the ability to **interact effectively and respectfully** with people of different cultures; **cultural humility** – a lifelong attitude of **self-reflection**, recognising one's own biases and learning from each patient rather than assuming one "knows" a culture.
+- **Areas where culture affects care**:
+  - **Language and communication styles** – directness, eye contact, use of titles.
+  - **Gender preferences** – some patients prefer **same-gender staff** for examinations; chaperones.
+  - **Family roles in decision-making** – in many Indian and Asian families, decisions are made collectively or by elders; respect this while ensuring the **patient's own consent and confidentiality**.
+  - **Religious practices** – prayer times and spaces, fasting (Ramadan, Navratri, Ekadashi, Lent), **dietary rules** (vegetarian, Jain diet without root vegetables, halal, kosher, no beef or pork), religious items (sacred threads, kara, turban, hijab, rosary), modesty requirements.
+  - **Beliefs about illness and treatment** – traditional medicine, home remedies, attitudes to blood transfusion (e.g. Jehovah's Witnesses), organ donation, end-of-life care.
+  - **Names and naming conventions** – different orders of first name and surname, single names, use of father's or village name; record names exactly as the patient wishes and as per ID.
+  - **Time and appointments** – attitudes to punctuality vary; explain the system clearly.
+- **Respectful practices**:
+  - **Ask, do not assume** – "Is there anything about your religion or customs that we should know to care for you?"
+  - Use **professional interpreters** rather than children or untrained relatives for important information.
+  - Provide **diet options**, prayer rooms, privacy and same-gender staff where possible.
+  - Use **inclusive language** and respect **gender identity** – ask preferred names and pronouns where relevant; India's **Transgender Persons (Protection of Rights) Act, 2019** prohibits discrimination in health care.
+  - **Avoid stereotypes** and jokes about any group; challenge discrimination by others.
+  - Treat **everyone equally** – no difference in courtesy based on wealth, caste, religion, appearance, disability or HIV status.
+- **Equality and non-discrimination laws** (examples): Indian Constitution (Articles 14, 15, 21), **Rights of Persons with Disabilities Act 2016**, **HIV and AIDS Act 2017**, **Transgender Persons Act 2019**, **Mental Healthcare Act 2017**; internationally the **UK Equality Act 2010**, **US Civil Rights Act** (Title VI) and **ADA**.
+
+> In India: the **Mera Aspataal (My Hospital)** initiative of MoHFW collects patient feedback by SMS, IVRS, app and web for public and empanelled hospitals; the **NHRC Charter of Patients' Rights** includes the right to non-discrimination and to respect for dignity; **LaQshya** and **MusQan** programmes emphasise respectful maternity and child-friendly care, including respectful communication.
+
+## Summary
+- Patient experience is the sum of interactions shaped by culture across the care journey; patient-centred care follows principles such as the Picker Principles; it is measured by surveys (HCAHPS, NHS, Mera Aspataal), NPS, complaints, reviews and mystery audits, focusing on moments of truth.
+- Good communication uses greeting, active listening, empathy, clear simple language, positive phrasing, paraphrasing, teach-back and respectful names, overcoming barriers such as noise, language, impairment, anxiety and low health literacy.
+- Telephone etiquette: answer within three rings with a standard greeting, warm clear voice, permission and check-backs for holds, warm transfers, accurate messages, identity verification before sharing information, polite closing and quick direction of emergencies.
+- Grooming (uniform, badge, hygiene, short nails, minimal jewellery) and professional conduct (punctuality, courtesy, no personal phone use, confidentiality, honesty, ownership, boundaries, careful social media use) and positive body language build trust.
+- Cultural sensitivity means understanding cultural influences on communication, gender preferences, family roles, religion, diet and beliefs; ask rather than assume, use interpreters, respect identity, avoid stereotypes and treat everyone equally under non-discrimination laws.
+
+## Check your understanding
+1. Define patient experience and distinguish it from patient satisfaction.
+2. List the eight Picker Principles of person-centred care.
+3. How is the Net Promoter Score calculated?
+4. List six methods of measuring patient experience.
+5. Describe eight communication skills for front-office staff.
+6. List six barriers to communication and how to overcome them.
+7. What is the teach-back method?
+8. Describe the correct way to answer, hold and transfer a telephone call.
+9. How should you protect confidentiality on the telephone?
+10. List eight grooming standards for front-office staff.
+11. List six examples of negative body language.
+12. Distinguish cultural competence and cultural humility.
+13. Give six ways in which culture may affect care at the front office and how to respond respectfully.
+
+## Answers
+1. Patient experience is the sum of all interactions shaped by an organisation's culture that influence patients' perceptions across the continuum of care; satisfaction is whether expectations were met, while experience asks whether specific things actually happened.
+2. Fast access to reliable advice; effective treatment by trusted professionals; continuity and smooth transitions; involvement and support for family and carers; clear information and support for self-care; involvement in decisions and respect for preferences; emotional support, empathy and respect; attention to physical and environmental needs.
+3. Ask how likely the person is to recommend the hospital (0–10); NPS = percentage of promoters (9–10) minus percentage of detractors (0–6).
+4. Any six: surveys, NPS, Friends and Family Test, complaints and compliments analysis, online reviews, focus groups, patient advisory councils, mystery patient audits, real-time feedback kiosks or QR codes.
+5. Any eight: greeting and introduction, active listening, empathy, open and closed questions, paraphrasing and summarising, clear simple language, positive language, teach-back, use of names and titles, polite closing.
+6. Any six: noise (quiet place), lack of privacy (private area), language (interpreters), hearing or vision impairment (adapted methods), anxiety or pain (patience, reassurance), low health literacy (plain language, pictures), cultural differences (sensitivity), jargon (explain terms), staff rush (allow time).
+7. Asking the patient to explain in their own words what they have been told, to confirm understanding and correct misunderstandings.
+8. Answer within three rings with a smile and standard greeting; ask permission before hold, wait for agreement, check back every 30–60 seconds and thank the caller; for transfers explain the reason, give the extension and introduce the caller to the receiver (warm transfer).
+9. Verify the caller's identity using identifiers or call-back to registered numbers, never give results or diagnoses to unverified callers, avoid being overheard and avoid leaving sensitive details in voicemail.
+10. Any eight: clean ironed uniform, visible name badge, neat hair tied back, short clean nails, no artificial nails, minimal jewellery, daily hygiene and fresh breath, mild or no perfume, clean closed shoes, light make-up.
+11. Any six: crossed arms, looking at the phone or screen, frowning, sighing, rolling eyes, turning away, tapping fingers, slouching.
+12. Cultural competence – the ability to interact effectively with people of different cultures; cultural humility – a lifelong attitude of self-reflection and learning from each patient, recognising one's own biases.
+13. Any six: language (use interpreters), gender preferences (offer same-gender staff and chaperones), family decision-making (respect while ensuring patient consent), religious practices (prayer space, fasting, religious items), diet (vegetarian, Jain, halal options), beliefs about treatment (respect and inform the clinical team), names (record as the patient wishes), gender identity (use preferred names and pronouns).
+
+=== Unit 3 – Complaint Handling: Study Notes
+## What you will learn in this unit
+- The purpose and contents of a hospital grievance (complaints) policy
+- How to handle angry and distressed patients and families
+- Escalation of complaints and serious incidents
+- Service recovery – turning a bad experience into a positive one
+- Collecting and using patient feedback
+
+> Why this matters to you: complaints are inevitable in a busy hospital, and most come to the front office first. Handled well, a complaint can restore trust and help the hospital improve; handled badly, it can lead to anger, violence, legal action and damage to reputation. Every complaint is a free gift of information.
+
+## 1. Grievance policy
+- **Complaint (grievance)** – an expression of **dissatisfaction** about any aspect of care or service, **verbal or written**, that requires a response. **Feedback** includes complaints, compliments and suggestions.
+- **Why complaints matter**: they reveal problems in care and systems; they allow the hospital to put things right for the individual; they help prevent recurrence and improve safety; handling them well protects the patient's rights and the hospital's reputation. Research in service industries suggests that **most dissatisfied customers never complain** – they simply go elsewhere – so every complaint represents many unspoken ones.
+- **A good grievance policy includes**:
+  - **Purpose and scope** – who can complain (patients, relatives, representatives, visitors) and about what.
+  - **Principles** – accessible, fair, confidential, timely, **non-retaliatory** (complainants' care is not affected), learning-focused.
+  - **Ways to complain** – in person, phone, email, website, complaint/suggestion boxes, feedback forms, QR codes, social media monitoring, **24-hour helpline**.
+  - **Roles** – front-line staff, patient relations officer (PRO), department heads, **grievance redressal officer**, grievance committee, management.
+  - **Process and timelines** – acknowledgement (e.g. within **24–48 hours** – often same day for verbal complaints), investigation, response (e.g. within **7–30 days** depending on complexity), with updates if delayed.
+  - **Categorisation and severity** – e.g. low (resolved on the spot), medium, high/serious (clinical harm, safety, legal, media).
+  - **Investigation** – fact-finding, statements, record review, root cause analysis for serious complaints.
+  - **Response** – written reply explaining findings, apology where appropriate, actions taken.
+  - **Escalation route** – to senior management, and **external routes** (regulators, ombudsman, consumer commissions) if the complainant is not satisfied.
+  - **Documentation and confidentiality** – complaint register/software; complaint records kept separately from medical records.
+  - **Monitoring and learning** – trend analysis, reports to quality committee and management, actions, training.
+- **Display**: the complaint process, **grievance officer's name and contact**, and helpline numbers should be **displayed prominently** (required by NABH and patient rights charters).
+- **Common categories of complaints**: **waiting times and delays**, **staff attitude and communication**, **billing and costs**, clinical care and outcomes, **discharge delays**, cleanliness and amenities, food, appointment problems, lost belongings, privacy, parking, insurance problems, lack of information.
+
+## 2. Handling angry patients
+- **Why people become angry**: fear and anxiety about illness, pain, long waits, **feeling ignored or disrespected**, lack of information, unexpected costs, perceived unfairness (others "jumping the queue"), loss of control, previous bad experiences, grief, tiredness, sometimes alcohol, drugs or mental illness.
+- **Anger is often a secondary emotion** – behind it there is usually **fear, frustration or helplessness**. Responding to the underlying emotion helps calm the situation.
+- **The LEARN / LAST / HEARD approaches** (service models adapted to health care):
+  - **LAST**: **L**isten, **A**pologise, **S**olve, **T**hank.
+  - **HEARD** (used by some health systems and hospitality): **H**ear, **E**mpathise, **A**pologise, **R**esolve, **D**iagnose (find out why it happened so it does not recur).
+  - **LEARN**: **L**isten, **E**mpathise, **A**pologise, **R**eact (take action), **N**otify (follow up and record).
+- **Step-by-step handling of an angry person**:
+  1. **Stay calm** – take a breath; keep your voice low and steady; do not take it personally.
+  2. **Move to a private area** if possible (away from other patients), but keep yourself safe – do not go into an isolated room alone with an aggressive person.
+  3. **Listen without interrupting** – let the person express their feelings; show attention by nodding and eye contact.
+  4. **Acknowledge feelings and empathise** – "I can understand why you are upset; you have been waiting for three hours with your child in pain."
+  5. **Apologise sincerely** – for the experience ("I am sorry that you have had to wait so long") – this is not an admission of legal liability.
+  6. **Ask questions and clarify** the facts and what the person would like to happen.
+  7. **Explain** what you can do and offer realistic **options**; do not blame colleagues or other departments.
+  8. **Act** – solve the problem if within your authority, or involve the right person immediately.
+  9. **Follow up** – check that the problem has been resolved; inform the person of progress.
+  10. **Record** the complaint and actions taken.
+- **Things to avoid**: arguing, raising your voice, saying "calm down" (often increases anger), blaming the patient or colleagues, making promises you cannot keep, using jargon, ignoring the person, telling them "it's policy" without explanation, being defensive or sarcastic.
+- **Words that help**: "I understand", "Thank you for telling me", "Let me find out for you", "Here is what I can do", "I will personally follow this up".
+- **When anger turns to aggression or violence**:
+  - **Warning signs** – shouting, swearing, pacing, clenched fists, invading personal space, threats, throwing objects.
+  - **De-escalation** – keep a safe distance (more than an arm's length), stay between the person and an exit for yourself, avoid sudden movements, keep hands visible, speak calmly, set clear limits ("I want to help you, but I cannot do that while you are shouting").
+  - **Call for help early** – security, supervisor; use the **panic button** or code (e.g. "**Code Grey**" for aggressive behaviour/security threat in many hospitals; "Code Purple" or other codes in some).
+  - **Never tolerate violence** – staff safety comes first; report all incidents; police involvement as needed.
+- **Violence against health workers** is a serious problem in India and worldwide; many states have laws making it a **cognisable, non-bailable offence** (e.g. state Medicare Service Persons and Medicare Service Institutions (Prevention of Violence and Damage to Property) Acts), and the **Epidemic Diseases (Amendment) Act 2020** protected health workers during epidemics; hospitals should have security, CCTV, panic buttons, clear policies and staff training.
+
+## 3. Escalation
+- **Escalation** – referring a complaint to a **higher level of authority** when it cannot be resolved at the first level, or when it is serious.
+- **Levels of complaint resolution**:
+
+| Level | Who | Examples |
+|---|---|---|
+| **Level 1 – front line (on the spot)** | Front-office staff, nurse in charge | Directions, small delays, simple billing queries, apologies and quick fixes |
+| **Level 2 – supervisor / patient relations officer** | Front-office manager, PRO, department in-charge | Repeated delays, staff attitude, billing disputes, lost items |
+| **Level 3 – department head / grievance redressal officer** | HOD, Medical Superintendent's office, grievance officer | Clinical care concerns, serious service failures, written complaints |
+| **Level 4 – grievance committee / senior management** | Grievance committee, Medical Director, CEO | Serious harm, legal threats, media interest, repeated or complex complaints |
+| **External** | Regulators and authorities | State clinical establishment authority, medical/nursing councils, **consumer commissions**, health departments, **NHRC/SHRC**, insurance ombudsman, scheme grievance portals (e.g. **PM-JAY CGRMS**), **CPGRAMS** (public grievances) |
+
+- **When to escalate immediately**:
+  - Allegations of **clinical harm**, negligence or **serious incidents** (e.g. wrong surgery, medication error with harm, death).
+  - **Safety risks** to patients or staff, violence or threats.
+  - **Abuse, harassment or discrimination** allegations.
+  - **Legal threats**, police involvement, **media or VIP** interest.
+  - **Breach of confidentiality** or data protection.
+  - The complainant is **not satisfied** after first-level attempts.
+  - Anything **beyond your authority** (e.g. large refunds, clinical explanations).
+- **How to escalate**: inform the next level **promptly**, with a **clear summary** (who, what, when, where, what has been done, what the complainant wants), using **SBAR** (Situation, Background, Assessment, Recommendation); tell the complainant **who will contact them and when**; document.
+- **Serious incidents and open disclosure**: when a complaint reveals a patient safety incident, it is handled through the **incident reporting system** and **open disclosure / duty of candour** – being honest with patients about what went wrong, apologising and explaining what will be done (e.g. **UK statutory Duty of Candour**, **Australian Open Disclosure Framework**; NABH encourages disclosure of adverse events).
+- **External options**: inform complainants (when relevant) of their right to approach external bodies – the hospital should **not obstruct** this.
+
+## 4. Service recovery
+- **Service recovery** – the actions taken to **put things right** for a patient or family after a **service failure**, restoring their **trust and satisfaction**.
+- **The service recovery paradox** – a customer whose problem is resolved **quickly and well** may become **more loyal** than one who never had a problem (although evidence is mixed – it is always better to get it right first time).
+- **Principles of effective service recovery**:
+  - **Act quickly** – the sooner the better; empower front-line staff to resolve problems.
+  - **Take responsibility** – "I'm sorry this happened; let me sort it out" – avoid passing the person around.
+  - **Apologise sincerely** – a genuine apology is the most powerful tool.
+  - **Fix the problem** – solve the immediate issue.
+  - **Offer something appropriate** (where policy allows) – e.g. expedited appointment, priority report, complimentary refreshment, waiver of a minor fee, free parking, a follow-up call from a senior person.
+  - **Follow up** – check that the person is satisfied.
+  - **Learn** – record and analyse failures to prevent them happening again.
+- **Service recovery models**:
+  - **BLAST**: **B**elieve, **L**isten, **A**pologise, **S**atisfy, **T**hank.
+  - **Service recovery toolkits / "service recovery vouchers"** – some hospitals give staff authority up to a set value to provide small gestures without needing approval.
+- **Example**: a patient waited 2 hours for a scheduled ultrasound because the machine broke down and nobody informed them. Recovery: sincere apology, explanation, immediate slot on another machine or a priority appointment the next morning with a confirmed time, a call from the radiology supervisor, refreshments while waiting, and a system change to inform waiting patients of breakdowns within 15 minutes.
+- **Empowerment** – front-line staff need **training, authority, clear guidelines and management support** to carry out service recovery confidently.
+
+## 5. Feedback collection
+- **Feedback** – information from patients and families about their experience: **complaints, compliments and suggestions**.
+- **Methods of collecting feedback**:
+
+| Method | Description |
+|---|---|
+| **Paper feedback forms** | At discharge or OPD exit; simple tick-box and comment sections; available in local languages |
+| **Suggestion/complaint boxes** | Locked boxes opened regularly by a designated team |
+| **Digital surveys** | SMS/WhatsApp links, email, tablets/kiosks, **QR codes** in waiting areas and on bills |
+| **Telephone follow-up** | Calls after discharge or OPD visits (also check recovery) |
+| **Patient interviews and rounds** | Patient relations officers or managers visit wards ("**leadership rounding**") |
+| **Focus groups and patient advisory councils** | Detailed discussions with patients and carers about services |
+| **Online reviews and social media** | Monitoring Google reviews and other platforms; responding professionally without disclosing patient information |
+| **Mystery patient audits** | Trained assessors pose as patients to evaluate service |
+| **National programmes** | e.g. **Mera Aspataal** (India), NHS Friends and Family Test |
+
+- **Designing a good survey**:
+  - **Short** (5–15 questions), simple language, local languages.
+  - Cover key areas – **access and waiting, registration, communication by doctors and nurses, cleanliness, information, billing, discharge, overall rating, likelihood to recommend**.
+  - Use a mix of **rating scales** (e.g. Likert 1–5) and **open-ended questions** ("What could we do better?").
+  - Ensure **anonymity or confidentiality**; do not pressure patients to give good ratings.
+  - Collect at the right time (soon after the experience).
+- **Using feedback**:
+  1. **Collect** systematically and **record** in a database.
+  2. **Analyse** – scores by department, trends over time, common themes in comments (e.g. "waiting", "rude", "billing").
+  3. **Report** – monthly to departments, quality committee and management; display "**You said, we did**" boards for patients.
+  4. **Act** – improvement projects (e.g. **PDSA cycles** – Plan, Do, Study, Act), training, process changes.
+  5. **Recognise** staff praised in compliments.
+  6. **Close the loop** – tell patients what has changed.
+- **Responding to online reviews**: thank the reviewer, apologise for a poor experience, **never confirm that the person was a patient or reveal any clinical information** (confidentiality), invite them to contact the patient relations team offline, and act on the issue.
+- **Key indicators**: patient satisfaction score, NPS, number of complaints per 1,000 patients, complaint resolution time, percentage resolved within target time, repeat complaints, compliments.
+
+> In India: NABH standards require hospitals to have a documented **complaint handling and grievance redressal** mechanism, to inform patients about it and to analyse complaints for improvement; the **Clinical Establishments Rules** and the **NHRC Charter** include the right to seek redressal; the **Consumer Protection Act, 2019** allows patients to file complaints of deficiency in medical services with **District, State and National Consumer Disputes Redressal Commissions** (including online through **e-Daakhil**); PM-JAY beneficiaries can complain through the **Central Grievance Redressal Management System (CGRMS)** and helpline **14555**.
+
+## Summary
+- A grievance policy defines who can complain and how, principles (accessible, fair, confidential, timely, non-retaliatory), roles, timelines, categorisation, investigation, response, escalation, documentation and learning; contacts must be displayed; common complaints concern waiting, attitude, billing and discharge.
+- Anger often hides fear or frustration; stay calm, move to privacy safely, listen, empathise, apologise, clarify, explain options, act, follow up and record (LAST, HEARD, LEARN); avoid arguing or saying "calm down"; de-escalate aggression, call for help early and never tolerate violence.
+- Escalate through front line, supervisor/PRO, department head/grievance officer and committee/management, immediately for harm, safety, abuse, legal or media issues, using SBAR and informing the complainant; external routes include regulators, councils and consumer commissions; open disclosure applies to safety incidents.
+- Service recovery acts quickly, takes responsibility, apologises, fixes, offers appropriate gestures, follows up and learns (BLAST), with empowered staff.
+- Feedback is collected by forms, boxes, digital surveys, calls, rounding, focus groups, online reviews, mystery audits and national programmes, analysed and acted on with "You said, we did" and PDSA cycles, while protecting confidentiality when responding online.
+
+## Check your understanding
+1. Define a complaint and explain why complaints are valuable.
+2. List ten elements of a good grievance policy.
+3. List eight common categories of hospital complaints.
+4. Why do patients and families become angry?
+5. Describe the steps for handling an angry person.
+6. List six things to avoid when handling an angry complainant.
+7. What are the warning signs of aggression and how should you respond?
+8. Describe the levels of complaint resolution.
+9. List six situations requiring immediate escalation.
+10. What is service recovery and what are its principles?
+11. Explain the BLAST model.
+12. List six methods of collecting patient feedback.
+13. How should a hospital respond to a negative online review?
+14. List five indicators for monitoring complaints and feedback.
+
+## Answers
+1. An expression of dissatisfaction about care or service that requires a response; it reveals problems, allows the hospital to put things right, helps prevent recurrence, protects patient rights and reputation, and represents many unspoken complaints.
+2. Any ten: purpose and scope, principles, ways to complain, roles, acknowledgement and response timelines, categorisation and severity, investigation, written response, escalation routes including external, documentation and confidentiality, monitoring and learning, display of grievance officer contact.
+3. Any eight: waiting times, staff attitude and communication, billing and costs, clinical care, discharge delays, cleanliness and amenities, food, appointment problems, lost belongings, privacy, parking, insurance, lack of information.
+4. Fear and anxiety, pain, long waits, feeling ignored or disrespected, lack of information, unexpected costs, perceived unfairness, loss of control, previous bad experiences, grief, tiredness, sometimes alcohol, drugs or mental illness.
+5. Stay calm, move to a private but safe area, listen without interrupting, acknowledge and empathise, apologise sincerely, ask questions and clarify, explain options, act or involve the right person, follow up, record.
+6. Any six: arguing, raising your voice, saying "calm down", blaming the patient or colleagues, making promises you cannot keep, using jargon, ignoring the person, citing policy without explanation, being defensive or sarcastic.
+7. Shouting, swearing, pacing, clenched fists, invading personal space, threats, throwing objects; keep a safe distance and exit route, avoid sudden movements, speak calmly, set limits, call security or use the panic button/code early and report all incidents.
+8. Level 1 front line; level 2 supervisor or patient relations officer; level 3 department head or grievance officer; level 4 grievance committee or senior management; external regulators and commissions.
+9. Any six: clinical harm or negligence, serious incidents, safety risks or violence, abuse or discrimination allegations, legal threats or police involvement, media or VIP interest, confidentiality breach, dissatisfaction after first-level attempts, issues beyond your authority.
+10. Actions to put things right after a service failure and restore trust; principles – act quickly, take responsibility, apologise sincerely, fix the problem, offer an appropriate gesture, follow up, learn from it.
+11. Believe the customer, Listen, Apologise, Satisfy (resolve the problem), Thank them for raising it.
+12. Any six: paper forms, suggestion/complaint boxes, digital surveys (SMS, QR codes, kiosks), telephone follow-up, leadership rounding and interviews, focus groups and patient advisory councils, online review monitoring, mystery patient audits, national programmes such as Mera Aspataal.
+13. Thank the reviewer, apologise for the poor experience, never confirm they were a patient or disclose clinical details, invite them to contact the patient relations team offline, and act on the issue.
+14. Any five: patient satisfaction score, NPS, complaints per 1,000 patients, resolution time, percentage resolved within target, repeat complaints, compliments received.
+
+=== Unit 4 – Documentation & Systems: Study Notes
+## What you will learn in this unit
+- Registration forms – content, accuracy and data standards
+- Consent forms handled at the front office
+- HIS front-desk modules and how to use them correctly
+- Identity, insurance and scheme verification
+- Front-office records, registers and their safe keeping
+
+> Why this matters to you: every form you complete and every entry you make in the system becomes part of the patient's legal record and is used by doctors, nurses, billing, insurers and the government. Accurate front-office documentation prevents wrong-patient errors, claim rejections and legal problems.
+
+## 1. Registration forms
+- **Purpose**: to collect accurate **demographic, contact, payer and administrative** information that identifies the patient and supports care, billing, communication and reporting.
+- **Typical contents of a registration form (paper or electronic)**:
+
+| Section | Fields |
+|---|---|
+| **Patient identity** | Full name (first, middle, last – as on ID), date of birth (and age), sex/gender, photograph (optional), marital status, nationality |
+| **Family details** | Father's/mother's/spouse's name (where used), next of kin |
+| **Contact details** | Permanent and current address with PIN code, mobile number (OTP-verified), alternate number, email |
+| **Emergency contact** | Name, relationship, phone number |
+| **Identification** | ID type and number (e.g. Aadhaar – only with consent and as permitted, voter ID, passport for foreigners, driving licence), ABHA number/address |
+| **Payer information** | Self-pay, insurance company/TPA and policy number, corporate name and employee ID, government scheme and beneficiary ID |
+| **Visit information** | Department, doctor, visit type (new/follow-up/emergency), referral source, reason for visit |
+| **Preferences and needs** | Preferred language, need for interpreter, disability or special assistance, religion (optional), dietary preference (for admissions) |
+| **Consent and declarations** | Acknowledgement of privacy notice and general consent, signature/thumb impression, date and time |
+| **Office use** | UHID, registration date and time, staff name/ID |
+
+- **Data quality rules**:
+  - Write names **exactly as on the ID** and as the patient prefers; use **consistent conventions** (e.g. surname field always used for surname); avoid titles in name fields.
+  - Record **full date of birth**; if unknown, record estimated age and mark as estimated.
+  - **Verify mobile numbers** (OTP) because they are used for reports, reminders and identification.
+  - **Do not leave mandatory fields blank** or enter dummy values (e.g. "9999999999").
+  - **Avoid abbreviations** in addresses that others may not understand.
+  - **Read back** details and ask the patient to check the printed slip.
+  - **Update** changed details at each visit (with audit trail).
+- **Data minimisation and privacy**: collect only what is needed (see Health Data Privacy & Security); do not ask unnecessary sensitive questions at a public counter; protect forms and screens from being seen by others; handle **Aadhaar numbers** carefully (collect only where permitted and necessary, mask as required by UIDAI rules, never photocopy carelessly or display).
+- **Language and accessibility**: forms in the **local language(s) and English**; staff assistance for people who cannot read or write; **thumb impression** with a witness for those who cannot sign.
+
+## 2. Consent forms
+- **Consent** – the patient's **voluntary agreement** after receiving adequate information. In the front office, staff typically handle **general and administrative consents**; **procedure-specific informed consent** (e.g. for surgery, anaesthesia, blood transfusion, high-risk procedures) is obtained **by the treating doctor**, who explains risks, benefits and alternatives.
+- **Consent forms commonly handled at the front office/admission desk**:
+
+| Form | Purpose |
+|---|---|
+| **General consent for registration/OPD care** | Agreement to routine examination, investigations and treatment; acknowledgement of hospital policies |
+| **General consent for admission** | Agreement to admission, routine nursing care, basic investigations and treatments; hospital rules |
+| **Financial consent/undertaking** | Acknowledgement of estimated costs, tariffs, room category, deposit and payment responsibility; insurance room-rent limits explained |
+| **Privacy notice acknowledgement and data consent** | How data will be used and shared; consent for specific uses (e.g. ABHA linking, SMS communication) |
+| **Consent for photography/videography** | For clinical records, teaching or publicity – separate and specific |
+| **Valuables declaration** | Patient's valuables kept or sent home |
+| **Attendant/visitor undertaking** | Rules for attendants |
+| **DAMA/LAMA form** | Discharge against medical advice – completed with the doctor |
+| **Release of information authorisation** | Patient authorising disclosure of records to others |
+
+- **Requirements for valid consent forms**:
+  - Explained in a **language the patient understands**; the form available in the local language; **interpreter** used if needed (and named on the form).
+  - Patient has **capacity** (adult, conscious, oriented, understands); for **minors** (under 18 in India), consent from **parent/guardian**; for patients without capacity, consent from a **legally authorised representative** or nominated representative (e.g. under the Mental Healthcare Act).
+  - **Voluntary** – no pressure.
+  - **Signed and dated** by the patient (or thumb impression with a witness) and by the staff member, with time; witness where required.
+  - **No blank spaces** left to be filled later; corrections initialled.
+  - Copy given to the patient where appropriate; original filed in the record (or scanned in the EHR).
+- **Emergency exception** – in life-threatening emergencies where the patient cannot consent and no representative is available, treatment proceeds in the patient's best interests, documented by the doctor; **front-office formalities must never delay emergency care**.
+- **Withdrawal** – patients may withdraw consent at any time; inform the doctor immediately and document.
+
+## 3. HIS front-desk modules
+- The **front-desk modules** of a hospital information system (see the Hospital Information Systems & EHR subject) typically include:
+
+| Module / function | What front-office staff do |
+|---|---|
+| **Patient search and registration** | Search by name, mobile, UHID, ABHA; create new UHIDs; update demographics; print UHID cards and labels |
+| **Duplicate check and merge requests** | Review possible duplicates; request controlled merges through medical records |
+| **Appointment scheduling** | View doctors' calendars, book, reschedule, cancel, send reminders, manage walk-ins and tokens |
+| **Queue management** | Issue tokens, call patients, display status, track waiting times |
+| **OPD billing (often)** | Consultation and investigation billing, payment collection, receipts |
+| **ADT (admission, discharge, transfer)** | Admit patients, allocate beds via the bed board, record transfers and discharges, print wristbands |
+| **Insurance/TPA desk** | Record policy details, upload documents, send pre-authorisation requests, track approvals |
+| **Scheme verification** | Integration with scheme portals (e.g. PM-JAY beneficiary identification system) |
+| **ABDM functions** | ABHA creation/verification, Scan and Share registration, linking care contexts |
+| **Visitor and attendant passes** | Issue and track passes |
+| **Enquiry and patient location** | Look up admitted patients (respecting privacy flags) |
+| **Feedback and complaints** | Record complaints and feedback, assign to departments, track resolution |
+| **Reports** | Daily registrations, appointments, no-shows, collections, admissions, discharges, waiting times |
+
+- **Good practices when using the HIS**:
+  - **Log in with your own ID**; never share passwords; **lock the screen** when leaving.
+  - **Check the patient banner** (name, UHID, age/sex) before every action to avoid wrong-patient entries.
+  - Use **search before create**; use **coded fields** and drop-down lists.
+  - **Print labels and wristbands** from the system, not handwritten, where possible.
+  - **Do not create workarounds** (e.g. registering a patient under someone else's UHID to save time).
+  - Report system problems and errors promptly; follow **downtime procedures** when the system is unavailable (paper forms, manual numbers, later back-entry).
+  - Maintain **privacy flags** (e.g. "do not disclose", VIP, MLC) and follow the restrictions.
+- **Common front-office HIS errors**: duplicate registrations, wrong date of birth or sex, wrong payer category, appointments booked with the wrong doctor, wrong bed allocation, failure to update contact details, cancelled bills without reason, wristbands with errors.
+
+## 4. ID and insurance verification
+- **Identity verification** – confirming that the person is who they say they are:
+  - Ask the patient to **state** their full name and date of birth (rather than asking "Are you Mr Sharma?").
+  - Check against a **photo ID** (as per policy) and existing records.
+  - For **children**, verify through the parent/guardian and birth certificate where needed; for **unknown/unconscious** patients, use temporary IDs.
+  - **Two identifiers** (name plus date of birth or UHID) are used **at every step** – registration, wristbands, samples, reports, billing.
+  - Watch for **identity fraud** – e.g. someone using another person's insurance card or scheme eligibility; verify photo IDs and biometrics where schemes require them.
+- **Insurance verification** (for cashless treatment):
+  1. Collect the **health insurance card/e-card** and policy details (insurer, TPA, policy number, member ID, validity) and a photo ID.
+  2. **Check validity** – policy period, member covered, network hospital status, exclusions, waiting periods (via TPA/insurer portal or helpline).
+  3. Check **sum insured available**, room rent limits, co-payment and sub-limits; explain these clearly to the patient and family.
+  4. For admissions, fill and send the **pre-authorisation request** with the doctor's notes, diagnosis, treatment plan and estimated cost within required timelines (e.g. IRDAI expects insurers to decide on cashless requests within **1 hour**).
+  5. Track the **approval**, respond to queries and **inform the patient**; if denied, explain options (self-pay with later reimbursement claim).
+  6. Record everything in the HIS insurance module.
+- **Government scheme verification** (India examples):
+  - **AB PM-JAY** – beneficiary identified using **Ayushman card**, Aadhaar-based e-KYC or other eligibility identifiers through the **Beneficiary Identification System (BIS)**; **Arogya Mitra** assists; **pre-authorisation** on the scheme portal (TMS – Transaction Management System); cashless treatment up to **₹5 lakh per family per year**; all citizens aged **70 years and above** eligible under the **Ayushman Vay Vandana** card (since 2024).
+  - **CGHS** – CGHS card and referral as per rules; **ECHS** – ECHS card and referral from polyclinic; **ESIC** – ESI card/insurance number and referral from ESI dispensary; state schemes as applicable.
+- **Corporate patients** – verify the **authorisation/referral letter** from the employer, employee ID, validity, services covered, and the agreed tariff; record in the system.
+- **Documentation**: copies or scans of ID, insurance cards and authorisation letters stored securely in the patient's file/EHR (with privacy safeguards).
+
+## 5. Front-office records
+- **Common front-office records and registers** (paper or electronic):
+
+| Record/register | Contents and purpose |
+|---|---|
+| **Registration records** | Daily new and revisit registrations; source for OPD statistics |
+| **Appointment records** | Bookings, cancellations, no-shows |
+| **OPD register / census** | Patients seen by department and doctor (HMIS reporting in public facilities) |
+| **Admission and discharge register** | Admissions, discharges, transfers, deaths – source for bed occupancy and ALOS |
+| **Bed status register / bed board** | Real-time bed availability |
+| **MLC register** (emergency) | Medico-legal cases with numbers, police intimation details |
+| **Emergency register** | All emergency attendances, triage category, disposition |
+| **Referral register** | Patients referred in and out |
+| **DAMA/LAMA and absconding register** | Patients leaving against advice or without informing |
+| **Valuables register** | Valuables received and returned, with witnesses |
+| **Lost and found register** | Items found and returned |
+| **Complaint and feedback register** | Complaints received, category, action, closure |
+| **Visitor/attendant pass register** | Passes issued |
+| **Insurance/TPA tracker** | Pre-authorisations, approvals, queries, claims status |
+| **Call logs and message books** | Important calls and messages |
+| **Shift handover register** | Pending issues, cash, keys, important information for the next shift |
+| **Birth and death intimation records** | Information sent to the civil registration system as required |
+
+- **Principles of good record keeping**: **accurate, complete, legible, contemporaneous** (written at the time), **signed and dated**, **no erasures or overwriting** (single line through errors, initials, date), **sequentially numbered** pages in bound registers, **secure storage**, **retention** as per policy and law, **confidentiality**.
+- **Shift handover** – at the end of each shift, hand over: pending admissions and discharges, insurance approvals awaited, VIP or special-needs patients, complaints in progress, cash and receipts (reconciled), keys, equipment issues, and any instructions – **written and verbal**.
+- **Statistics from front-office records** – daily census, OPD attendance, new vs follow-up ratio, appointment no-show rate, average waiting time, admissions and discharges, discharge turnaround time, complaints per 1,000 patients – used for MIS and government reporting (HMIS in public facilities).
+
+> In India: **UIDAI** rules restrict storing and displaying full Aadhaar numbers (use masked Aadhaar, Aadhaar Data Vault for organisations authorised to store), and Aadhaar authentication for health schemes must follow the Aadhaar Act and regulations; **NABH AAC and PRE standards** require uniform registration and admission processes, patient identification with at least two identifiers, and informed consent policies.
+
+## Summary
+- Registration forms capture identity, family, contact, emergency contact, ID and ABHA, payer, visit, preferences and consent details; accuracy rules include names exactly as on ID, full date of birth, verified mobile numbers, no blank or dummy entries, read-back and updates, while minimising data and protecting Aadhaar.
+- Front-office consent forms include general consent for OPD/admission, financial consent, privacy and data consents, photography consent, valuables, attendant undertakings, DAMA and release authorisations; valid consent requires understanding, capacity (or guardian), voluntariness, signatures, dates, no blanks, and emergencies must never be delayed.
+- HIS front-desk modules cover search and registration, duplicates, appointments, queues, OPD billing, ADT and bed board, insurance, schemes, ABDM, passes, enquiries, feedback and reports; use your own login, check the patient banner, search before creating and follow downtime procedures.
+- Identity verification uses two identifiers asked openly and photo ID; insurance verification checks validity, coverage, limits, co-payments and pre-authorisation; scheme verification (PM-JAY, CGHS, ECHS, ESIC) and corporate authorisation follow their rules.
+- Front-office records (registration, appointment, OPD, admission–discharge, bed, MLC, emergency, referral, DAMA, valuables, lost and found, complaints, passes, insurance tracker, call logs, handover) must be accurate, contemporaneous, signed, uncorrupted, secure and retained, and feed MIS and HMIS statistics.
+
+## Check your understanding
+1. List the main sections of a registration form.
+2. List six data quality rules for registration.
+3. Why must Aadhaar numbers be handled carefully?
+4. Which consent forms are commonly handled at the front office and which consents must be obtained by doctors?
+5. List the requirements of a valid consent form.
+6. Who gives consent for a minor and for a patient without capacity?
+7. List eight front-desk HIS functions.
+8. List six good practices when using the HIS at the front desk.
+9. How should patient identity be verified?
+10. Describe the steps of insurance verification for a cashless admission.
+11. How is an AB PM-JAY beneficiary verified?
+12. List ten front-office registers and their purposes.
+13. What should be included in a shift handover at the front office?
+
+## Answers
+1. Patient identity, family details, contact details, emergency contact, identification and ABHA, payer information, visit information, preferences and needs, consent and declarations, office use.
+2. Any six: names exactly as on ID with consistent conventions, full date of birth (or marked estimate), OTP-verified mobile, no blank mandatory fields or dummy values, no unclear abbreviations, read-back and slip check, update at each visit.
+3. They are sensitive identifiers; collection must be lawful and necessary, numbers should be masked, not displayed or carelessly copied, and stored only as permitted by UIDAI rules, to prevent misuse and identity fraud.
+4. Front office – general consent for OPD and admission, financial consent, privacy/data consent, photography consent, valuables declaration, attendant undertaking, DAMA (with doctor), release of information authorisation; doctors obtain procedure-specific informed consents (surgery, anaesthesia, transfusion, high-risk procedures).
+5. Explained in an understood language (interpreter if needed), patient with capacity or appropriate representative, voluntary, signed and dated with time by patient (or thumb impression with witness) and staff, no blank spaces, corrections initialled, copy given and original filed.
+6. A parent or guardian for a minor (under 18); a legally authorised or nominated representative for a patient without capacity.
+7. Any eight: patient search and registration, duplicate checks, appointments, queue management, OPD billing, ADT and bed board, insurance/TPA, scheme verification, ABDM functions, visitor passes, enquiry and patient location, feedback and complaints, reports.
+8. Any six: own login and no password sharing, lock the screen, check the patient banner, search before creating, use coded fields, print labels and wristbands from the system, avoid workarounds, report problems, follow downtime procedures, respect privacy flags.
+9. Ask the patient to state their full name and date of birth, check photo ID and existing records, use guardians for children, temporary IDs for unknown patients, and use two identifiers at every step.
+10. Collect the card, policy details and ID; check validity, network status, exclusions and waiting periods; check sum insured, room rent limits, co-payment and sub-limits and explain them; send the pre-authorisation request with medical details and estimate; track approval and queries, inform the patient and explain options if denied; record in the HIS.
+11. Through the Ayushman card, Aadhaar-based e-KYC or other eligibility identifiers in the Beneficiary Identification System, with Arogya Mitra assistance and pre-authorisation on the scheme's transaction management system.
+12. Any ten: registration, appointments, OPD register, admission–discharge register, bed status, MLC register, emergency register, referral register, DAMA/absconding register, valuables register, lost and found, complaint register, visitor passes, insurance tracker, call logs, shift handover register, birth and death intimation records – each with its purpose as in the notes.
+13. Pending admissions and discharges, insurance approvals awaited, VIP or special-needs patients, complaints in progress, reconciled cash and receipts, keys, equipment issues and instructions – in writing and verbally.
+
+=== Unit 5 – International & Corporate Patients: Study Notes
+## What you will learn in this unit
+- Medical tourism – global trends, India's position and the patient journey
+- Working with interpreters and language services
+- Visa and documentation requirements for international patients
+- Corporate tie-ups and managing corporate patients
+- TPA coordination for insured and corporate patients
+
+> Why this matters to you: international and corporate patients bring important income and reputation to hospitals, but they also have special needs – language, travel, visas, payment arrangements and employer or insurer requirements. The front office and international patient desk coordinate all of this so that the patient can focus on treatment.
+
+## 1. Medical tourism
+- **Medical tourism (medical value travel)** – travel by people **across international borders** to receive **medical treatment**, often combined with recovery and tourism. Related terms: **wellness tourism** (yoga, Ayurveda, spa), **cross-border health care**.
+- **Why people travel for treatment**:
+  - **Cost** – treatment may cost a **fraction** of the price in their home country (e.g. cardiac surgery, joint replacement, organ transplant, IVF, cancer care).
+  - **Waiting times** – long waiting lists at home (e.g. for elective surgery in some publicly funded systems).
+  - **Availability** – treatments or expertise not available at home.
+  - **Quality and accreditation** – internationally accredited hospitals (e.g. **JCI**, **NABH**, **ACHSI**).
+  - **Cultural and language links** – diaspora returning home, shared languages or cultures.
+  - **Privacy** – some treatments sought away from home.
+- **Major destinations** include **India, Thailand, Malaysia, Singapore, Turkey, the UAE, South Korea, Mexico, Costa Rica and Germany**.
+- **India as a destination**:
+  - Strengths – **high-quality specialist care at lower cost**, **JCI- and NABH-accredited hospitals**, English-speaking doctors, short waiting times, advanced technology, traditional systems (**AYUSH**).
+  - Common treatments – cardiac surgery, orthopaedics (joint replacement, spine), oncology, organ transplantation (with strict legal controls), neurosurgery, IVF and fertility, eye care, dental care, bariatric surgery, cosmetic surgery, AYUSH wellness.
+  - Major source regions – **neighbouring countries (Bangladesh, Nepal, Afghanistan, Maldives, Sri Lanka, Myanmar)**, **Middle East (Iraq, Oman, Yemen)**, **Africa (Nigeria, Kenya, Tanzania, Sudan, Ethiopia)**, Central Asia and the CIS countries.
+  - Government support – **"Heal in India"** initiative, **e-Medical Visa**, **AYUSH visa**, **Advantage Healthcare India** summits, **NABH** accreditation and the **Medical Value Travel (MVT)** portal.
+- **The international patient journey**:
+
+| Stage | Activities |
+|---|---|
+| **1. Enquiry** | Patient or facilitator contacts the hospital (email, website, WhatsApp, embassy, facilitator); medical reports shared |
+| **2. Medical opinion and estimate** | Doctor reviews reports and gives an opinion, treatment plan, expected stay and **cost estimate** (in writing; currency and inclusions/exclusions clear) |
+| **3. Visa invitation** | Hospital issues a **medical visa invitation letter** with treatment details |
+| **4. Travel arrangements** | Visa, flights, airport pickup, accommodation for attendants, local SIM, currency exchange guidance |
+| **5. Arrival and registration** | Airport pickup, registration (passport and visa copies), **FRRO/FRO registration** if required, interpreter assigned |
+| **6. Treatment** | Consultations, investigations, procedures; regular communication with family; payment deposits |
+| **7. Discharge and recovery** | Discharge summary (often translated), medicines, follow-up plan, fitness-to-fly certificate if needed |
+| **8. Departure** | Billing settlement, visa extension if needed, airport drop |
+| **9. Follow-up** | Teleconsultation follow-ups, coordination with the home doctor, feedback |
+
+- **The international patient department (IPD/IPS desk)** – a dedicated team (coordinators, interpreters, visa desk, travel desk) providing a **single point of contact**.
+- **Ethical and legal issues**:
+  - **Medical facilitators/agents** – must be ethical; hospitals should avoid commission-driven practices that mislead patients; transparent pricing.
+  - **Organ transplantation** – in India governed by the **Transplantation of Human Organs and Tissues Act (THOTA), 1994** (amended 2011) and Rules 2014; **foreign nationals** need approval of the **authorisation committee**, documentation from their **embassy** verifying the donor–recipient relationship, and **commercial organ trading is a crime**. WHO and the **Declaration of Istanbul (2008, updated 2018)** condemn **transplant tourism** and organ trafficking.
+  - **Surrogacy** – **commercial surrogacy is banned in India** (Surrogacy (Regulation) Act, 2021); foreign couples are not eligible for surrogacy in India.
+  - **Continuity of care** – complications may occur after the patient returns home; good discharge information and follow-up arrangements are essential.
+  - **Informed consent** in a language the patient understands, with qualified interpreters.
+
+## 2. Interpreters
+- **Language barriers** cause misunderstandings, errors, reduced satisfaction and unequal care; using **qualified interpreters** improves safety and outcomes.
+- **Types of interpreting**:
+  - **In-person interpreters** – staff or contracted professional interpreters (common for languages such as **Arabic, Bengali (Bangladesh), Nepali, Dari/Pashto, Russian, Uzbek, Swahili, French, Amharic, Burmese**).
+  - **Telephone interpreting** – quick access to many languages.
+  - **Video remote interpreting** – includes **sign language**.
+  - **Translated documents** – consent forms, discharge summaries, instructions.
+  - **Machine translation apps** – may help for simple non-clinical communication (directions), but are **not reliable for clinical information or consent**, and patient data must not be entered into unapproved apps.
+- **Ad hoc interpreters (family, friends, children, untrained staff)** – should be **avoided for important clinical information** because of errors, omissions, bias, confidentiality and emotional burden; **children should never be used** to interpret medical information except in emergencies.
+- **Working with an interpreter**:
+  1. **Brief** the interpreter before the session (purpose, sensitive topics).
+  2. Arrange seating so you can **speak directly to the patient** (look at the patient, not the interpreter).
+  3. Speak in the **first person** ("How are you feeling?" not "Ask him how he feels").
+  4. Use **short sentences** and pause for interpretation; avoid jargon and idioms.
+  5. Ask the interpreter to interpret **everything** said, without adding or omitting.
+  6. Check understanding with **teach-back**.
+  7. **Document** the interpreter's name/ID in the record.
+  8. Respect **confidentiality** – interpreters are bound by it too.
+- **Interpreter ethics** – accuracy, completeness, impartiality, confidentiality, professional boundaries, and cultural brokering when needed (explaining cultural meaning without taking over).
+- **Cultural needs of international patients** – diet (halal, vegetarian), prayer facilities and times, same-gender caregivers, modesty, family involvement in decisions, religious observances (e.g. Ramadan fasting), expectations about communication and hospital routines.
+
+## 3. Visa and documentation
+- **Indian visa for medical treatment** (rules change – always check the **Ministry of Home Affairs** and **Bureau of Immigration** websites and the **Indian Visa Online portal**):
+  - **e-Medical Visa** – for short-term medical treatment; applied online; usually **triple entry**; valid for a limited period (e.g. **60 days** from arrival in recent rules); can be extended for medical needs; available to nationals of many eligible countries.
+  - **e-Medical Attendant Visa** – for up to **two attendants** (usually blood relatives) accompanying an e-Medical Visa holder.
+  - **Regular Medical Visa (MED)** and **Medical Attendant Visa (MED X)** – through Indian embassies/missions; for longer treatment; extensions granted by **FRRO/FRO** on medical grounds based on hospital recommendations.
+  - **AYUSH Visa** – introduced in **2023** for treatment under AYUSH systems (Ayurveda, yoga, naturopathy, Unani, Siddha, Sowa-Rigpa, homoeopathy) and wellness.
+  - Nationals of **Bangladesh, Nepal, Bhutan** have special arrangements (Nepal and Bhutan citizens do not require a visa).
+- **Documents typically required**: valid **passport** (at least 6 months' validity), photograph, **medical visa invitation letter** from the recognised Indian hospital (with patient details, diagnosis, proposed treatment, estimated duration and cost), **medical reports** from the home country, proof of finances, flight details.
+- **On arrival in India**:
+  - **Registration with FRRO/FRO** (Foreigners Regional Registration Office) – required for certain visa types/longer stays and for some nationalities, now done online through the **e-FRRO portal**; hospitals assist.
+  - **Form C reporting** – hotels, guest houses and **hospitals** providing accommodation to foreigners must submit **Form C** to the FRRO within **24 hours** of arrival (online through the e-FRRO/Form C portal).
+  - **Visa extension** – hospitals provide **medical certificates/recommendation letters** for extension through e-FRRO if treatment takes longer.
+- **Hospital documentation for international patients**:
+  - Copies of **passport and visa** (kept securely; data protection applies).
+  - Registration with nationality and contact details in the home country, embassy contact, local address.
+  - **Translated** consent forms and information where available.
+  - **Detailed itemised estimate and final bill** in the agreed currency (or INR with exchange information), with payment receipts.
+  - **Discharge summary** in English (and translated if requested), **fitness-to-fly certificate**, medicines list with generic names, follow-up plan.
+  - **Medical certificate** for insurers or employers; **embassy letters** for organ transplantation cases.
+  - **Death documentation** if a patient dies – MCCD, police clearance if needed, **embalming certificate**, **no-objection certificate (NOC) from the embassy**, cargo/airline requirements for repatriation of remains.
+- **Payment and foreign exchange**: payments by international wire transfer, cards, or currency exchanged through **authorised dealers**; follow **FEMA** and RBI rules; issue proper receipts; avoid unofficial channels.
+
+## 4. Corporate tie-ups
+- **Corporate tie-up** – an **agreement between a hospital and an organisation** (company, PSU, government department, bank, insurance company, embassy, NGO) to provide health services to its **employees and their dependants**, often at **agreed (discounted) tariffs** and on **credit (cashless) terms**.
+- **Types of services under corporate agreements**:
+  - **Pre-employment medical check-ups** and **annual health check-ups**.
+  - **OPD consultations** and investigations.
+  - **Inpatient treatment** and surgery.
+  - **Occupational health services** – fitness certificates, on-site clinics, first-aid training, vaccination camps.
+  - **Emergency services** and ambulance.
+  - **Wellness programmes** and health talks.
+- **Elements of a corporate agreement (MoU)**:
+  - Parties, duration and renewal.
+  - **Eligible beneficiaries** – employees, dependants, retirees; how eligibility is verified (ID cards, **authorisation letters**).
+  - **Services covered** and exclusions.
+  - **Tariff** – agreed rate list or discount percentage, packages.
+  - **Room category entitlements**.
+  - **Authorisation process** – who issues referral letters, validity, emergency procedures.
+  - **Billing and payment terms** – credit period (e.g. 30–60 days), documents required with bills, dispute resolution.
+  - **Reporting** – utilisation reports, health check-up summaries (with privacy safeguards).
+  - **Confidentiality** – individual medical information shared with the employer **only with the employee's consent** and only as needed (e.g. fitness status rather than diagnosis).
+  - **Grievance mechanism** and termination clauses.
+- **Managing corporate patients at the front office**:
+  1. **Verify** the employee ID and **authorisation/referral letter** (validity, services authorised, beneficiary name, signatory).
+  2. Check the **agreement terms** (tariff, room entitlement, services covered).
+  3. Register under the **correct payer category** in the HIS so the right tariff applies.
+  4. Inform the patient about any **non-covered items** they must pay.
+  5. Collect required **signatures** on bills and claim forms.
+  6. Send bills with documents to the corporate on time; follow up for **payment**; reconcile.
+  7. Maintain **good relationships** with the corporate's HR/medical department.
+- **Corporate relations (business development)** – identifying new corporate clients, organising health camps, presentations, maintaining service quality and resolving issues, analysing utilisation and revenue.
+
+## 5. TPA coordination
+- **Third-party administrator (TPA)** – a company licensed by the **insurance regulator** (in India, **IRDAI**) to provide **health services on behalf of insurers**: issuing health cards, **processing cashless authorisations and claims**, maintaining network hospitals, and customer service. Some insurers process claims **in-house** without TPAs.
+- **The insurance/TPA desk** at the hospital coordinates between the **patient, hospital (doctors and billing), TPA and insurer**.
+- **Cashless process coordination (inpatient)**:
+  1. **Pre-authorisation** – submit request (standard **pre-authorisation form**, doctor's notes, investigation reports, estimate, ID and policy copies) through the TPA/insurer portal or the **NHCX** where integrated; for emergencies, submit soon after admission.
+  2. **Follow-up** – respond to **queries** quickly (missing documents, clarifications); escalate delays.
+  3. **Initial approval** – inform the patient and billing of the approved amount and conditions.
+  4. **Enhancement requests** – if costs exceed approval (e.g. longer stay, ICU, additional procedures), submit with justification.
+  5. **Discharge approval** – send the **final bill, discharge summary, investigation reports, implant invoices/stickers** and other documents; obtain **final approval** quickly (IRDAI expects a decision within **3 hours** of the final discharge request).
+  6. **Patient settlement** – patient pays **non-payable items, co-payment, deductibles** and any amount above approval; signs claim documents.
+  7. **Claim submission** – hospital submits the claim file (physical or electronic) within the agreed time.
+  8. **Payment and reconciliation** – track payment from the insurer/TPA; reconcile deductions; appeal unjustified deductions.
+- **Reimbursement claims** – patient pays the hospital and claims later; hospital provides **original bills, receipts, discharge summary, reports, prescriptions** and a **claim form** (part filled by the hospital).
+- **Common reasons for delays or rejections**: incomplete documents, policy not active or not covering the condition, **pre-existing disease** waiting periods, exclusions, **non-disclosure** by the patient, room rent exceeding limits (proportionate deductions), mismatch in diagnosis coding or documentation, late intimation, non-network hospital.
+- **Good TPA coordination practices**:
+  - Maintain an **updated list of empanelled insurers/TPAs**, their contacts, portals and requirements.
+  - Use **document checklists** for each stage.
+  - **Communicate clearly and early with patients** about what insurance will and will not cover, expected waiting times and their own payments.
+  - **Coordinate with doctors** for complete and specific documentation (diagnosis, justification, ICD codes).
+  - **Track every case** on a dashboard (pending queries, approvals, enhancements, discharge approvals, claim submissions, payments).
+  - Build **professional relationships** with TPA coordinators.
+  - Follow **ethics** – never alter documents or diagnoses to obtain approval (insurance fraud is a crime).
+- **International insurance** – some international patients are covered by **international health insurers** or **government-sponsored schemes of their countries** (e.g. referrals from embassies or health ministries); the international desk obtains **guarantee of payment (GOP)/letters of guarantee** before treatment and sends reports and bills as required.
+
+> In India: the **IRDAI Master Circular on Health Insurance (2024)** sets timelines for cashless authorisation (1 hour) and discharge (3 hours), requires insurers to pay any hospital charges caused by delays beyond 3 hours, and promotes **cashless everywhere**; the **National Health Claims Exchange (NHCX)** standardises electronic claim exchange between hospitals and insurers; the **Heal in India** initiative and **e-Medical/AYUSH visas** support international patients.
+
+## Summary
+- Medical tourism is driven by cost, waiting times, availability, accreditation, cultural links and privacy; India offers high-quality, lower-cost specialist care and AYUSH, supported by Heal in India and e-Medical and AYUSH visas; the international patient journey runs from enquiry, opinion and estimate through visa, travel, treatment, discharge and follow-up, with ethical controls on facilitators, organ transplantation (THOTA) and surrogacy.
+- Qualified interpreters (in-person, telephone, video, sign language) should be used for clinical communication instead of family or children; speak to the patient in the first person with short sentences, check understanding and document the interpreter; respect cultural needs.
+- Indian medical visas include e-Medical, e-Medical Attendant, regular MED/MED X and AYUSH visas; hospitals issue invitation letters, assist with e-FRRO registration and extensions, submit Form C within 24 hours when providing accommodation, and keep passport, visa, translated, billing, discharge, fitness-to-fly and repatriation documents.
+- Corporate tie-ups provide check-ups, OPD, IPD, occupational health and wellness under MoUs defining beneficiaries, services, tariffs, room entitlements, authorisation, billing, reporting and confidentiality; the front office verifies authorisation letters and applies the correct payer category.
+- TPAs process cashless authorisations and claims for insurers; the insurance desk manages pre-authorisation, queries, enhancements, discharge approval, patient settlement, claim submission and reconciliation, uses checklists and tracking, communicates clearly and never falsifies documents; international insurers require guarantees of payment.
+
+## Check your understanding
+1. Define medical tourism and list five reasons why patients travel abroad for treatment.
+2. What are India's strengths as a medical tourism destination?
+3. Describe the stages of the international patient journey.
+4. What legal controls apply to organ transplantation for foreign nationals in India?
+5. Why should family members and children not be used as interpreters?
+6. List six good practices when working with an interpreter.
+7. Name the Indian visa types for medical treatment and attendants.
+8. What is Form C and when must it be submitted?
+9. List the documents a hospital provides to an international patient at discharge.
+10. What is a corporate tie-up and what services does it usually include?
+11. List eight elements of a corporate agreement.
+12. What is a TPA?
+13. Describe the steps of cashless claim coordination for an inpatient.
+14. List six common reasons for insurance claim delays or rejections.
+
+## Answers
+1. Travel across borders to receive medical treatment; reasons – lower cost, long waiting times at home, treatment not available, quality and accreditation, cultural or language links, privacy.
+2. High-quality specialist care at lower cost, JCI- and NABH-accredited hospitals, English-speaking doctors, short waiting times, advanced technology, AYUSH, and government support (Heal in India, e-Medical and AYUSH visas).
+3. Enquiry, medical opinion and estimate, visa invitation letter, travel arrangements, arrival and registration (including FRRO where required), treatment, discharge and recovery, departure, follow-up.
+4. THOTA 1994 (amended 2011) and Rules 2014 – approval by the authorisation committee, embassy documentation verifying the donor–recipient relationship, and a ban on commercial organ trading; transplant tourism is condemned internationally.
+5. They may make errors or omissions, add their own views, breach confidentiality and carry an emotional burden; children should never interpret medical information except in emergencies.
+6. Any six: brief the interpreter, speak directly to the patient, use the first person, use short sentences and pause, avoid jargon, ask for complete interpretation, check understanding with teach-back, document the interpreter, maintain confidentiality.
+7. e-Medical Visa, e-Medical Attendant Visa, regular Medical Visa (MED), Medical Attendant Visa (MED X) and AYUSH Visa.
+8. A report of foreign nationals' stay that hotels, guest houses and hospitals providing accommodation must submit to the FRRO within 24 hours of arrival, online.
+9. Discharge summary (translated if requested), medicines list with generic names, follow-up plan, fitness-to-fly certificate, itemised final bill and receipts, medical certificates for insurers or employers, and visa extension letters if needed.
+10. An agreement between a hospital and an organisation to provide health services to its employees and dependants at agreed tariffs on credit; services include pre-employment and annual check-ups, OPD, inpatient treatment, occupational health, emergency services and wellness programmes.
+11. Any eight: parties and duration, eligible beneficiaries and verification, services and exclusions, tariffs and packages, room entitlements, authorisation process, billing and payment terms, reporting, confidentiality, grievance mechanism, termination.
+12. A company licensed by the insurance regulator to provide health services on behalf of insurers – issuing cards, processing cashless authorisations and claims, managing network hospitals and customer service.
+13. Submit pre-authorisation with documents, respond to queries, inform patient and billing of approval, request enhancements if needed, send final bill and documents for discharge approval, collect non-payable items and co-payment from the patient, submit the claim, track payment and reconcile or appeal deductions.
+14. Any six: incomplete documents, inactive policy, pre-existing disease waiting periods, exclusions, non-disclosure, room rent exceeding limits, documentation or coding mismatch, late intimation, non-network hospital.
+
+=== Practical Guide – Front Office & Patient Relations
+## How to use this guide
+Practise these skills through role-plays in the classroom and skills laboratory, then under supervision at the hospital's front office, admission desk, call centre and patient relations desk. Use fictitious data in exercises, follow privacy rules and the hospital's policies, and always put patient safety and dignity first. Your supervisor signs each item when you are competent. Critical items are marked ★.
+
+## 1. Registration role-play
+- ★ Greets a role-play patient professionally, searches for an existing record using two identifiers, and registers a new patient accurately in a demo HIS or on a paper form, with read-back and slip check.
+- Registers an unknown emergency patient with a temporary ID without delaying treatment.
+- ★ Completes an admission: explains room categories and estimate, verifies payer, obtains general and financial consents, allocates a bed and applies a correct identification wristband.
+- Completes a discharge coordination checklist and explains the discharge documents to a patient.
+
+## 2. Telephone handling
+- ★ Answers simulated calls within three rings with the standard greeting, places a caller on hold correctly, performs a warm transfer and takes an accurate message with read-back.
+- ★ Handles a caller asking for a patient's test result or diagnosis, verifying identity and protecting confidentiality.
+- Recognises an emergency call and directs it to the emergency department or 108/112 immediately.
+
+## 3. Complaint-handling role-play
+- ★ Handles an angry relative complaining about waiting time and billing using a structured approach (LAST/HEARD/LEARN): listening, empathy, apology, options, action and follow-up.
+- Demonstrates de-escalation of aggressive behaviour and the correct way to call for security help.
+- ★ Escalates a serious complaint (alleged clinical harm) using SBAR and records it in the complaint register.
+- Plans a service recovery for a given service failure.
+
+## 4. Appointment scheduling in HIS
+- ★ Books, reschedules and cancels appointments in a demo HIS or scheduling tool, applying the doctor's schedule, visit durations and buffer slots, and sends a reminder.
+- Explains preparation instructions for common investigations (fasting tests, ultrasound) clearly to a patient.
+- Calculates average waiting time and no-show rate from a day's appointment data and suggests improvements.
+- Verifies insurance and corporate eligibility for a simulated case and prepares a pre-authorisation checklist.
+- Prepares an international patient checklist (visa invitation letter, Form C, interpreter, estimate, discharge documents).
+
+## 5. Patient-feedback survey
+- ★ Designs a short patient feedback questionnaire (8–12 questions, rating scales and open questions, local language version) and administers it to at least ten role-play or real patients with consent and anonymity.
+- Analyses the results (scores, NPS, common themes) and presents a "You said, we did" improvement suggestion.
+- Drafts a professional, confidential response to a negative online review.
+
+## Self-check: am I ready?
+- I can register, admit and discharge patients accurately using two identifiers and the HIS front-desk modules.
+- I can manage appointments, queues and enquiries efficiently and protect confidentiality.
+- I communicate courteously in person and on the phone, with good grooming, conduct and cultural sensitivity.
+- I can handle complaints and angry patients calmly, escalate correctly and carry out service recovery.
+- I can complete registration and consent forms, verify identity, insurance and schemes, and keep front-office records properly.
+- I can support international and corporate patients, work with interpreters and coordinate with TPAs.

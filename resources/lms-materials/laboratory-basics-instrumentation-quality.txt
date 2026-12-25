@@ -1,0 +1,1184 @@
+SUBJECT: Laboratory Basics, Instrumentation & Quality
+
+=== Unit 1 – Laboratory Organisation: Study Notes
+## What you will learn in this unit
+- The sections of a clinical laboratory and the tests each performs
+- The roles and responsibilities of laboratory staff
+- The total testing process – pre-analytical, analytical and post-analytical phases
+- Test requisition and reporting
+- Turnaround time and how to improve it
+- Laboratory information systems
+
+> Why this matters to you: an estimated 60–70 % of medical decisions are influenced by laboratory results. Every result depends on many steps done correctly – from the request form and the patient's preparation to the report reaching the doctor. Most laboratory errors happen outside the analyser, so every member of the team matters.
+
+## 1. The clinical laboratory
+- A **clinical (medical) laboratory** examines materials from the human body – blood, urine, stool, body fluids, tissues, swabs – to provide information for the **diagnosis, prevention, treatment, monitoring and screening** of disease (ISO 15189 definition, simplified).
+- **Levels of laboratories**:
+  - **Point-of-care testing (POCT)** – tests at or near the patient (glucometer, rapid diagnostic tests for malaria, HIV, dengue, pregnancy; haemoglobin meters; blood gas analysers in ICUs).
+  - **Peripheral/primary laboratories** – basic tests at health centres.
+  - **District and hospital laboratories** – a wide range of routine tests.
+  - **Reference/tertiary laboratories** – specialised tests, quality support, training (e.g. medical college and national reference laboratories).
+- **Sections of a clinical laboratory**:
+
+| Section | Main work | Examples of tests |
+|---|---|---|
+| **Sample collection centre** | Patient identification, phlebotomy, sample receipt | Venepuncture, capillary sampling, urine/stool containers |
+| **Clinical biochemistry (clinical chemistry)** | Chemical substances in body fluids | Glucose, urea, creatinine, electrolytes, liver function, lipid profile, HbA1c, cardiac markers, hormones, tumour markers |
+| **Haematology** | Blood cells and coagulation | Complete blood count (CBC), ESR, peripheral smear, reticulocytes, PT/INR, APTT, malaria parasites |
+| **Clinical pathology** | Routine examination of urine, stool and body fluids | Urine routine and microscopy, stool for ova and cysts, occult blood, semen analysis, CSF and pleural fluid analysis |
+| **Microbiology** | Infectious agents | Gram stain, Ziehl–Neelsen (AFB) stain, culture and antibiotic sensitivity, serology (Widal, VDRL), molecular tests (PCR, CBNAAT/TrueNat for TB) |
+| **Serology / immunology** | Antigens and antibodies | HIV, HBsAg, HCV, dengue NS1/IgM, CRP, RA factor, ASO |
+| **Histopathology** | Tissue examination | Biopsy and surgical specimen processing, frozen sections, immunohistochemistry |
+| **Cytopathology** | Cell examination | Pap smear, fine-needle aspiration cytology (FNAC), fluid cytology |
+| **Blood centre / transfusion medicine** | Blood donation, components, compatibility | Grouping, crossmatch, component preparation (see Immunohaematology) |
+| **Molecular biology and genetics** | DNA/RNA testing | PCR, RT-PCR, genetic testing, karyotyping |
+| **Specialised units** | Endocrinology, toxicology, therapeutic drug monitoring, flow cytometry | Hormone assays, drug levels |
+
+- **Laboratory layout principles**: separate **clean and dirty** areas; one-way **workflow** (sample reception → processing → testing → reporting); **biosafety** zoning (e.g. microbiology and TB culture with containment); adequate space, ventilation, lighting, water, drainage and **stable electricity with UPS**; hand-washing sinks, eye-wash stations, emergency showers; restricted access.
+
+## 2. Roles of laboratory staff
+- **Laboratory team members** (titles vary between countries):
+
+| Role | Main responsibilities |
+|---|---|
+| **Laboratory director / pathologist / microbiologist / biochemist** | Overall medical and scientific responsibility; interpretation and signing of reports; consultation with clinicians; quality system leadership |
+| **Laboratory manager** | Administration, staffing, budgeting, inventory, equipment, compliance |
+| **Quality manager** | QMS, document control, IQC/EQAS review, audits, accreditation |
+| **Medical laboratory scientist / technologist (MLT, BMLT/MMLT)** | Performing tests, operating and maintaining equipment, QC, validation of results (as authorised), supervising technicians |
+| **Laboratory technician (DMLT)** | Sample processing, routine tests, staining, reagent preparation, equipment care |
+| **Phlebotomist** | Patient identification, sample collection, labelling, transport |
+| **Laboratory assistant / attendant** | Cleaning glassware, waste management, sample transport, supplies |
+| **Data entry / front desk staff** | Registration, billing, report dispatch |
+| **Biosafety officer** | Biosafety programme, training, incident management |
+
+- **Professional responsibilities of all laboratory staff**:
+  - **Accuracy and reliability** of results – follow SOPs exactly.
+  - **Patient safety** – correct identification, critical value reporting.
+  - **Confidentiality** of patient results.
+  - **Safety** – of self, colleagues and the environment.
+  - **Ethics and integrity** – never falsify, "adjust" or fabricate results; report errors honestly.
+  - **Continuous learning** and competency maintenance.
+  - **Communication** with clinicians, patients and colleagues.
+- **Codes of ethics** – e.g. **IFCC**, **ASCP** and national professional associations emphasise accuracy, confidentiality, respect, professional competence and integrity.
+- **Regulation in India**: allied laboratory professionals are recognised under the **National Commission for Allied and Healthcare Professions (NCAHP) Act, 2021** ("medical laboratory and life sciences" category); laboratories must register under the **Clinical Establishments Act** (where adopted) or state laws; **reports must be signed by a qualified pathologist/medical professional** as per regulations and court rulings.
+
+## 3. The total testing process
+- The **total testing process (TTP)** – also called the **brain-to-brain loop** (Lundberg, 1981) – starts with the **clinician's question** and ends with the **clinical action** based on the result.
+
+| Phase | Steps | Common errors |
+|---|---|---|
+| **Pre-pre-analytical** | Test selection and ordering by the clinician | Inappropriate or duplicate test requests, wrong test chosen |
+| **Pre-analytical** | Request form, **patient preparation**, **identification**, sample collection, labelling, handling, transport, reception, processing (centrifugation, aliquoting), storage | Wrong patient, unlabelled or mislabelled samples, **haemolysis**, clotted samples, wrong tube, wrong order of draw, insufficient volume, delay in transport, improper storage, patient not fasting |
+| **Analytical** | Equipment calibration, QC, **testing**, result generation | Instrument malfunction, QC failure ignored, reagent problems, interference, calculation errors |
+| **Post-analytical** | Result verification and **validation**, interpretation, **reporting**, communication of critical values, archiving | Transcription errors, wrong units or reference ranges, delayed reports, critical values not communicated, report sent to the wrong person |
+| **Post-post-analytical** | Clinician interprets and acts on the result | Misinterpretation, failure to act or follow up |
+
+- **Distribution of errors**: studies (e.g. Plebani and colleagues) show that **most laboratory errors – about 60–70 % – occur in the pre-analytical phase**, about **15–20 %** in the post-analytical phase, and only about **7–15 %** in the analytical phase.
+- **Key pre-analytical factors**:
+  - **Patient preparation** – fasting (e.g. **8–12 hours** for fasting glucose and lipid profile), avoiding strenuous exercise, timing of medicines (therapeutic drug monitoring), time of day (cortisol), posture, menstrual cycle phase for some hormones.
+  - **Identification** – at least **two identifiers**, labelling **in the presence of the patient** at the time of collection.
+  - **Collection technique** – correct tube and anticoagulant, **order of draw** (e.g. CLSI order: blood culture → citrate (light blue) → serum (red/gold) → heparin (green) → EDTA (lavender) → fluoride/oxalate (grey)), tourniquet time under **1 minute**, gentle mixing (inversions), correct fill volume (especially citrate tubes 9:1 ratio).
+  - **Transport and storage** – correct temperature, time limits (e.g. separate serum within 2 hours for glucose unless fluoride tube used), protect from light (bilirubin), keep upright, biohazard packaging (triple packaging for referral samples).
+  - **Sample rejection criteria** – unlabelled or mislabelled samples, mismatch with request, haemolysed (for affected tests), clotted EDTA/citrate samples, insufficient volume, wrong container, leaking container, delayed beyond stability – with documented rejection and **request for a new sample**.
+- **Interferences**: **haemolysis** (falsely high potassium, LDH, AST), **lipaemia** (interferes with photometry), **icterus** (bilirubin interference), drugs, contamination from IV fluids (sample drawn above a drip).
+
+## 4. Test requisition and reporting
+- **Test requisition (request form)** – paper or electronic (CPOE); minimum information (ISO 15189 and good practice):
+  - **Patient identification** – full name, UHID, date of birth/age, sex, location (ward/OPD), contact.
+  - **Requesting clinician** – name, contact, signature/electronic authorisation.
+  - **Tests requested**.
+  - **Sample type** and site (if relevant).
+  - **Date and time of collection** and collector's ID.
+  - **Clinical information** – provisional diagnosis, relevant history, medications (e.g. antibiotics before culture, anticoagulants for coagulation tests), pregnancy status, fasting status.
+  - **Urgency** – routine, urgent (STAT).
+  - Payer/billing information.
+- **Sample labelling** – at least **two identifiers**, date and time, sample type; **barcode labels** generated by the LIS reduce errors.
+- **Laboratory report** – contents (ISO 15189):
+  - Laboratory name and address, **unique report ID**.
+  - **Patient identification** (two identifiers), location, requesting clinician.
+  - **Sample type**, date and time of **collection** and **receipt**.
+  - **Test names**, **results with units**, **biological reference intervals** (age- and sex-specific where appropriate), **flags** for abnormal results (H/L) and **critical values**.
+  - **Method** (where relevant).
+  - **Comments** – sample quality issues (e.g. "haemolysed sample – potassium may be falsely high"), interpretation notes.
+  - **Date and time of report release**.
+  - **Identity of the person who validated/authorised** the report (signature of pathologist/authorised signatory).
+  - Page numbers ("page 1 of 2") and "end of report".
+  - Amended reports clearly identified as **amended**, with reason and original result.
+- **Validation of results**:
+  - **Technical validation** – by the technologist: QC acceptable, instrument flags checked, results plausible.
+  - **Clinical (medical) validation** – by the pathologist/authorised person: results consistent with clinical information and previous results (**delta check** – comparing with the patient's previous result), interpretation added.
+  - **Autovalidation** – LIS rules automatically release results meeting defined criteria; others held for manual review.
+- **Critical (panic/alert) values** – results indicating an **immediately life-threatening** condition that require **urgent communication** to a responsible clinician. Examples (each lab sets its own list with clinicians):
+
+| Test | Example critical limits (adults – illustrative) |
+|---|---|
+| **Potassium** | < 2.8 or > 6.2 mmol/L |
+| **Sodium** | < 120 or > 160 mmol/L |
+| **Glucose** | < 2.5 mmol/L (45 mg/dL) or > 25 mmol/L (450 mg/dL) |
+| **Haemoglobin** | < 7 g/dL (or < 6 g/dL in some labs) |
+| **Platelets** | < 20 × 10⁹/L |
+| **INR** (on warfarin) | > 5 |
+| **Positive blood culture / CSF Gram stain** | Any positive |
+
+  - **Procedure**: phone the responsible clinician or nurse **immediately** (within a set time, e.g. **30 minutes**), **read back** the result, document **who was informed, when and by whom**, and escalate if no one can be reached.
+- **Report delivery** – through the LIS/HIS, printed reports, secure patient portals/apps (and ABDM-linked records with consent), SMS/email links; never give results to unauthorised persons; confidentiality for sensitive tests (HIV, pregnancy, genetic).
+
+## 5. Turnaround time
+- **Turnaround time (TAT)** – the time taken from a defined start point to a defined end point in the testing process. Definitions must be clear:
+  - **Total (vein-to-brain) TAT** – from ordering/collection to the clinician receiving the result.
+  - **Laboratory (intra-laboratory) TAT** – from **sample receipt in the laboratory to result release** – the most commonly monitored.
+- **Typical targets** (examples; each laboratory sets its own with clinicians): emergency/STAT tests (e.g. potassium, haemoglobin, troponin) **within 60 minutes** of receipt; routine biochemistry and haematology **same day** (e.g. within 4–6 hours); cultures **48–72 hours** (preliminary reports earlier); histopathology **3–7 working days**.
+- **Monitoring TAT**: measure for each test category; report the **median and 90th percentile** and the **percentage of results within target**; review outliers.
+- **Causes of delayed TAT**: delays in sample collection and transport, batching, sample rejection and recollection, instrument breakdown or QC failure, staff shortages, peak workload, manual data entry, waiting for validation, LIS downtime.
+- **Improving TAT**: pneumatic tube systems, dedicated STAT analysers or POCT, continuous (non-batched) processing, **automation and middleware**, autovalidation, adequate staffing at peaks, preventive maintenance, barcode tracking, **Lean** process redesign, clear prioritisation of urgent samples.
+- **TAT is a key quality indicator** – it directly affects patient care (e.g. emergency department length of stay, timely antibiotic decisions) and clinician satisfaction.
+
+## 6. Laboratory information systems
+- **Laboratory information system (LIS)** – software that manages **laboratory data and workflow** from order to report; may be part of the HIS or a separate system connected by interfaces (HL7/FHIR – see Hospital Information Systems & EHR).
+- **Functions of an LIS**:
+  - **Order entry** – receiving electronic orders from the HIS or registering requests.
+  - **Sample tracking** – **barcode label** printing, collection and receipt time stamps, location tracking, rejection recording.
+  - **Worklists** – for each section and instrument.
+  - **Instrument interfacing** – **bidirectional** interfaces send test orders to analysers (host query) and receive results automatically, eliminating manual transcription.
+  - **Middleware** – software between analysers and LIS for rules-based **autovalidation**, reflex testing (e.g. if TSH abnormal, add free T4), delta checks, QC management.
+  - **Result entry and validation** – technical and clinical validation, comments.
+  - **Quality control** – storing QC data, **Levey–Jennings charts**, Westgard rule evaluation (Unit 5).
+  - **Reporting** – formatted reports, cumulative reports, critical value alerts and documentation, electronic delivery.
+  - **Billing** integration.
+  - **Inventory** of reagents and consumables, lot tracking.
+  - **Statistics and MIS** – workload, TAT, rejection rates, positivity rates; **public health reporting** (e.g. notifiable diseases, Ni-kshay, IHIP).
+  - **Audit trail** of all actions, user access control, data backup (see Health Data Privacy & Security).
+- **Benefits**: fewer transcription and identification errors, faster TAT, better traceability, easier QC management, improved reporting and data use.
+- **Standards**: **HL7** (orders and results), **LOINC** codes for tests, **SNOMED CT** for specimens and findings, **ASTM/LIS2-A2 and CLSI** protocols for instrument communication, **ISO 15189** requirements for laboratory information management.
+
+> In India: the **Free Diagnostics Service Initiative (FDSI)** under the National Health Mission provides an essential list of free tests at public facilities (e.g. about 14 tests at sub-centres, 63 at PHCs, 97 at CHCs, 111 at district hospitals – as per the updated essential diagnostics lists); the **ICMR National Essential Diagnostics List (NEDL, 2019)** recommends tests for each level of care; **NABL** accredits medical laboratories to **ISO 15189**.
+
+## Summary
+- Clinical laboratories examine body materials to support diagnosis and treatment; levels range from POCT to reference laboratories; sections include sample collection, biochemistry, haematology, clinical pathology, microbiology, serology, histopathology, cytopathology, blood centre and molecular biology, arranged with one-way workflow and biosafety zoning.
+- The team includes directors/pathologists, managers, quality managers, scientists/technologists, technicians, phlebotomists, assistants and biosafety officers, all responsible for accuracy, safety, confidentiality and integrity.
+- The total testing process runs from test ordering through pre-analytical, analytical and post-analytical phases to clinical action; most errors (about 60–70 %) are pre-analytical – identification, preparation, collection, order of draw, transport and rejection criteria matter.
+- Requisitions need patient identification, clinician, tests, sample, collection time, clinical information and urgency; reports need identification, sample details, results with units and reference intervals, flags, comments, release time and authoriser; results undergo technical and clinical validation; critical values are phoned immediately with read-back and documentation.
+- TAT (usually receipt to release) is monitored against targets by median, 90th percentile and percentage within target; improved by transport systems, automation, autovalidation, staffing and Lean methods.
+- The LIS manages orders, barcoded sample tracking, worklists, bidirectional instrument interfaces, middleware, validation, QC, reporting, billing, inventory, statistics and audit trails using HL7 and LOINC standards.
+
+## Check your understanding
+1. Define a clinical laboratory and list its levels.
+2. List eight sections of a clinical laboratory with two tests each.
+3. Describe the roles of a pathologist, medical laboratory technologist and phlebotomist.
+4. Explain the total testing process and its phases.
+5. In which phase do most laboratory errors occur? Give six examples.
+6. State the CLSI order of draw for blood collection tubes.
+7. List six sample rejection criteria.
+8. What information should a test request form contain?
+9. List ten items that must appear on a laboratory report.
+10. Distinguish technical and clinical validation. What is a delta check?
+11. What is a critical value? Describe how it should be communicated.
+12. Define turnaround time and list five ways to improve it.
+13. List eight functions of a laboratory information system.
+
+## Answers
+1. A laboratory that examines materials from the human body to provide information for the diagnosis, prevention, treatment, monitoring and screening of disease; levels – point-of-care, peripheral/primary, district/hospital, reference/tertiary.
+2. Any eight with examples: biochemistry (glucose, creatinine), haematology (CBC, PT/INR), clinical pathology (urine routine, stool examination), microbiology (Gram stain, culture), serology (HBsAg, dengue NS1), histopathology (biopsy, frozen section), cytopathology (Pap smear, FNAC), blood centre (grouping, crossmatch), molecular biology (PCR, CBNAAT).
+3. Pathologist – medical responsibility, interpretation and signing of reports, consultation; technologist – performs tests, operates and maintains equipment, runs QC and validates results as authorised; phlebotomist – identifies patients, collects and labels samples and arranges transport.
+4. The brain-to-brain loop from the clinician's question to clinical action: pre-pre-analytical (ordering), pre-analytical (preparation, identification, collection, transport, processing), analytical (testing with QC), post-analytical (validation, reporting, critical values) and post-post-analytical (interpretation and action).
+5. The pre-analytical phase; examples – wrong patient, mislabelled samples, haemolysis, clotted samples, wrong tube or order of draw, insufficient volume, transport delays, improper storage, patient not fasting.
+6. Blood culture, citrate (light blue), serum (red/gold), heparin (green), EDTA (lavender), fluoride/oxalate (grey).
+7. Any six: unlabelled or mislabelled sample, mismatch with request, haemolysis for affected tests, clotted anticoagulated sample, insufficient volume, wrong container, leaking container, delay beyond stability.
+8. Patient identification (name, UHID, age/date of birth, sex, location), requesting clinician and authorisation, tests, sample type and site, collection date, time and collector, clinical information, urgency, billing information.
+9. Any ten: laboratory name, unique report ID, patient identifiers, location, requesting clinician, sample type, collection and receipt times, test names, results with units, reference intervals, abnormal and critical flags, method, comments, release time, authoriser, page numbers, amended report marking.
+10. Technical validation – by the technologist, checking QC, instrument flags and plausibility; clinical validation – by the pathologist or authorised person, checking consistency with clinical information and previous results; a delta check compares a result with the patient's previous result to detect unlikely changes.
+11. A result indicating an immediately life-threatening condition; phone a responsible clinician or nurse immediately (within a set time), read back the result, document who was informed, when and by whom, and escalate if unreachable.
+12. Time from a defined start (usually sample receipt) to result release; improve with pneumatic tubes, STAT analysers or POCT, continuous processing, automation and middleware, autovalidation, adequate staffing, preventive maintenance, barcode tracking, Lean redesign, prioritising urgent samples.
+13. Any eight: order entry, sample tracking with barcodes, worklists, instrument interfacing, middleware rules, result entry and validation, QC management, reporting and critical alerts, billing, inventory, statistics and public health reporting, audit trails and security.
+
+=== Unit 2 – Glassware & Reagents: Study Notes
+## What you will learn in this unit
+- Types of laboratory glassware and plasticware and their uses
+- Cleaning, drying and sterilising glassware
+- Units of concentration – percent, molarity, normality and others
+- Preparing solutions and dilutions with worked examples
+- Distilled, deionised and reagent-grade water
+- Labelling and storing reagents correctly
+
+> Why this matters to you: an accurate test needs accurate reagents. A small mistake in weighing, measuring, diluting or labelling can make every result on a run wrong. Clean glassware and pure water are just as important – contamination is invisible until results go wrong.
+
+## 1. Glassware and plasticware
+- **Types of glass**:
+  - **Borosilicate glass** (e.g. **Pyrex, Borosil**) – resistant to **heat, thermal shock and chemicals**; used for most laboratory glassware, especially items that are heated or autoclaved.
+  - **Soda-lime (soft) glass** – cheaper, less heat-resistant; used for disposable items such as some test tubes, slides and Pasteur pipettes.
+  - **Low-actinic (amber) glass** – protects light-sensitive reagents (e.g. some stains, bilirubin standards).
+- **Plasticware** – increasingly used because it is unbreakable, light and often disposable:
+  - **Polypropylene (PP)** – autoclavable, chemical-resistant; centrifuge tubes, beakers, pipette tips.
+  - **Polystyrene (PS)** – clear, not autoclavable; disposable tubes, Petri dishes, cuvettes.
+  - **Polyethylene (PE)** – wash bottles, reagent bottles.
+  - **Polycarbonate (PC)** – strong, clear; centrifuge bottles.
+  - Plastics may **adsorb** some substances or **leach** chemicals; check compatibility with solvents (e.g. polystyrene dissolves in acetone).
+
+| Item | Use | Accuracy class |
+|---|---|---|
+| **Volumetric (graduated) flask** | Preparing solutions of **exact volume** (single mark on the neck) | High (TC – "to contain") |
+| **Volumetric (transfer) pipette** | Delivering a **single exact volume** | High (TD – "to deliver") |
+| **Graduated (measuring) pipette** | Delivering variable volumes (Mohr or serological types) | Moderate |
+| **Burette** | Delivering variable, accurately measured volumes in **titration** | High |
+| **Measuring cylinder** | Measuring approximate volumes | Low–moderate |
+| **Beaker** | Mixing, heating, holding liquids | Approximate only – not for measurement |
+| **Conical (Erlenmeyer) flask** | Mixing, titration, culture media preparation | Approximate |
+| **Test tubes** | Reactions, sample holding | — |
+| **Centrifuge tubes** | Centrifugation (conical or round-bottomed; graduated) | — |
+| **Reagent bottles** | Storing reagents (clear or amber; with stoppers or screw caps) | — |
+| **Pasteur pipettes / droppers** | Transferring small volumes approximately | Low |
+| **Petri dishes** | Microbial culture | — |
+| **Microscope slides and cover slips** | Smears and microscopy | — |
+| **Funnels, filter paper** | Filtration | — |
+| **Glass rods, watch glasses, desiccators** | Stirring, weighing, keeping substances dry | — |
+| **Micropipettes** (Unit 3) | Accurate small volumes (µL) | High when calibrated |
+
+- **Reading volumes**: read the **bottom of the meniscus** (for clear liquids) at **eye level** to avoid **parallax error**; for opaque liquids, read the top.
+- **Markings on volumetric glassware**: **Class A** (higher accuracy, tighter tolerance) vs **Class B**; **TC** (to contain) and **TD** (to deliver) – a TD pipette is calibrated to deliver the stated volume, leaving a small drop that should not be blown out (unless marked "blow-out"); calibration **temperature** (usually **20 °C** or 27 °C in tropical countries).
+- **Pipetting safety**: **never pipette by mouth** – always use **pipette aids/bulbs** or automatic pipettes.
+
+## 2. Cleaning of glassware
+- **Clean glassware** is essential: residues of detergent, chemicals, proteins or microbes can **interfere with tests** (e.g. detergent residue affects enzyme assays; phosphate detergents interfere with phosphate tests; traces of iron or calcium affect those assays).
+- **General cleaning procedure**:
+  1. **Decontaminate first** – glassware contaminated with infectious material is **disinfected** (e.g. soaking in **1 % sodium hypochlorite** for at least 30 minutes, or **autoclaving**) before washing.
+  2. **Rinse** with tap water immediately after use (do not let material dry).
+  3. **Soak** in warm water with a **laboratory detergent** (neutral or mildly alkaline, low-phosphate), e.g. for several hours or overnight.
+  4. **Scrub** with suitable brushes (not abrasive powders that scratch glass); clean pipettes using pipette washers.
+  5. **Rinse thoroughly** with **tap water** several times (e.g. 6–10 times) to remove detergent.
+  6. **Final rinse** with **distilled or deionised water** (2–3 times).
+  7. **Dry** – inverted on racks, in a **hot-air oven** (about 100–110 °C; **volumetric glassware should not be heated strongly**, as heat may alter calibration – air-dry instead).
+  8. **Inspect** – clean glass drains evenly with a **continuous film** of water; droplets clinging to the surface indicate grease.
+  9. **Store** covered (inverted or capped) in a dust-free cupboard.
+- **Special cleaning**:
+  - **Acid cleaning** – soaking in **dilute hydrochloric or nitric acid** (e.g. 10–20 %) for removing mineral deposits or for trace-metal work; **chromic acid** (dichromate–sulphuric acid) was traditionally used but is **highly corrosive, toxic and carcinogenic** and is now **avoided** in favour of safer commercial cleaners.
+  - **New glassware** – soaked in dilute acid (e.g. 1 % HCl) to neutralise free alkali, then washed.
+  - **Slides** – soaked in detergent or alcohol-acid, washed and dried; **new slides** cleaned before use for smears.
+  - **Cuvettes** – rinsed immediately, cleaned with mild detergent, rinsed with distilled water, handled only by the frosted sides, never scratched.
+  - **Microbiology glassware** – sterilised by autoclaving (121 °C, 15 psi, 15–20 minutes) or hot-air oven (160 °C for 2 hours) after cleaning.
+- **Safety**: wear gloves and eye protection; inspect for **cracks and chips** and discard damaged glassware in a **puncture-proof broken-glass container**; never pick up broken glass with bare hands (use forceps, dustpan and brush).
+
+## 3. Units of concentration
+- **Concentration** – the amount of a **solute** dissolved in a given amount of **solvent** or **solution**.
+- **Key units**:
+
+| Unit | Definition | Example |
+|---|---|---|
+| **Percent weight/volume (% w/v)** | Grams of solute per **100 ml** of solution | **0.9 % w/v NaCl** = 0.9 g NaCl in 100 ml (normal saline) |
+| **Percent volume/volume (% v/v)** | ml of solute per 100 ml of solution | **70 % v/v ethanol** = 70 ml ethanol made up to 100 ml |
+| **Percent weight/weight (% w/w)** | Grams of solute per 100 g of solution | Concentrated acids (e.g. HCl ~37 % w/w) |
+| **Molarity (M)** | **Moles of solute per litre of solution** (mol/L) | 1 M NaCl = 58.44 g NaCl per litre |
+| **Millimoles per litre (mmol/L)** | 1/1000 of a mole per litre – SI unit used for many clinical results | Glucose 5.5 mmol/L |
+| **Normality (N)** | **Gram equivalents of solute per litre** = Molarity × number of reacting units (H⁺, OH⁻ or electrons) | 1 M H₂SO₄ = 2 N (two H⁺ per molecule) |
+| **Molality (m)** | Moles of solute per **kilogram of solvent** | Used in osmolality |
+| **Parts per million (ppm)** | mg per litre (for dilute aqueous solutions) | Chlorine 1 ppm = 1 mg/L |
+| **mg/dL** | Milligrams per 100 ml – conventional unit used in India and the USA for many tests | Glucose 100 mg/dL |
+| **Equivalents (mEq/L)** | For electrolytes: mmol/L × valency | Calcium 2.5 mmol/L = 5 mEq/L |
+
+- **Mole** – the amount of substance containing **6.022 × 10²³** particles (**Avogadro's number**); **1 mole** of a substance weighs its **molecular (formula) weight in grams** (e.g. NaCl: Na 22.99 + Cl 35.45 = **58.44 g/mol**).
+- **Gram equivalent weight** = molecular weight ÷ number of reacting units (e.g. H₂SO₄: 98.08 ÷ 2 = **49.04 g**; NaOH: 40 ÷ 1 = 40 g).
+- **Converting units (examples)**:
+  - **Glucose**: mg/dL ÷ **18** = mmol/L (molecular weight about 180; 100 mg/dL ≈ 5.6 mmol/L).
+  - **Cholesterol**: mg/dL ÷ **38.67** = mmol/L.
+  - **Creatinine**: mg/dL × **88.4** = µmol/L.
+  - **Urea**: mg/dL ÷ 6.006 = mmol/L; **BUN** = urea × 0.467 (mg/dL).
+  - General: **mmol/L = (mg/dL × 10) ÷ molecular weight**.
+- **SI units** – the **International System of Units** is recommended internationally (mmol/L, µmol/L, g/L); many Indian laboratories still report in conventional units (mg/dL, g/dL); reports must state units clearly.
+
+## 4. Preparation of solutions and dilutions
+- **General procedure for preparing a solution**:
+  1. **Calculate** the required amount of solute.
+  2. **Weigh** accurately on a **calibrated analytical balance** (levelled, zeroed/tared, doors closed, use weighing boat).
+  3. **Dissolve** in **less than the final volume** of solvent (usually distilled/deionised water) in a beaker; stir until dissolved (warming if appropriate).
+  4. **Transfer quantitatively** to a **volumetric flask**, rinsing the beaker and adding rinsings.
+  5. **Make up to the mark** with solvent (bottom of meniscus at the mark at eye level), stopper and **mix** by inverting several times.
+  6. **Transfer** to a clean, labelled reagent bottle.
+  7. **Label** and record in the **reagent preparation log** (Section 6).
+- **Safety when diluting acids**: **always add acid to water**, slowly with stirring ("**Do as you oughta, add acid to water**") – never water to acid, which can cause violent boiling and splashing; use a fume hood and PPE.
+- **Worked examples**:
+  - **Normal saline (0.9 % w/v NaCl), 1 litre**: weigh **9.0 g NaCl**, dissolve in about 800 ml distilled water, make up to **1000 ml**.
+  - **1 M NaCl, 500 ml**: moles needed = 1 mol/L × 0.5 L = 0.5 mol; mass = 0.5 × 58.44 = **29.22 g**; dissolve and make up to 500 ml.
+  - **0.1 N NaOH, 1 litre**: gram equivalent weight = 40 g; mass = 0.1 × 40 = **4.0 g** per litre (standardise by titration because NaOH absorbs moisture and CO₂).
+  - **70 % ethanol from 95 % ethanol, 100 ml**: using C₁V₁ = C₂V₂: 95 × V₁ = 70 × 100 → V₁ = **73.7 ml** of 95 % ethanol, made up to 100 ml with distilled water.
+- **The dilution formula**: **C₁ × V₁ = C₂ × V₂**, where C₁ = concentration of stock, V₁ = volume of stock needed, C₂ = desired concentration, V₂ = desired final volume.
+  - Example: prepare **250 ml of 0.1 M HCl** from **1 M HCl**: V₁ = (0.1 × 250) ÷ 1 = **25 ml** of 1 M HCl, made up to 250 ml (adding acid to water).
+- **Dilution and dilution factor**:
+  - **Dilution** expresses the **ratio of sample volume to total volume**: a **1 in 10 (1:10) dilution** = 1 part sample + 9 parts diluent (total 10 parts).
+  - Note: some texts use "1:9" to mean 1 part to 9 parts (sample:diluent) – always state clearly; the laboratory convention "1 in 10" avoids confusion.
+  - **Dilution factor (DF)** = total volume ÷ sample volume. Result on diluted sample × DF = original concentration.
+  - Example: a serum glucose is above the analyser's linear range; it is diluted **1 in 5** (100 µl serum + 400 µl saline); the diluted result is **150 mg/dL** → original = 150 × 5 = **750 mg/dL**.
+- **Serial dilutions** – a series of stepwise dilutions, each from the previous one, usually by the same factor (e.g. **doubling dilutions** 1:2, 1:4, 1:8, 1:16 … used in **antibody titres** such as Widal or anti-D; **tenfold dilutions** 10⁻¹, 10⁻², 10⁻³ … used in **bacterial counts**).
+  - **Total dilution** = product of each step's dilution factor (e.g. three 1:10 steps = 1:1000).
+  - **Titre** – the reciprocal of the **highest dilution** giving a positive reaction (e.g. positive up to 1:64 → titre 64).
+- **Standards and calibrators** – solutions of **known concentration** used to calibrate methods; **stock standard** (concentrated) and **working standards** (diluted) prepared accurately, stored correctly and replaced before expiry.
+- **Buffers** – solutions that **resist pH changes** (e.g. phosphate buffer, Tris buffer); prepared by mixing a weak acid and its salt; pH checked with a **calibrated pH meter** (calibrated with standard buffers, e.g. pH 4.0, 7.0 and 10.0).
+
+## 5. Distilled and deionised water
+- Water is the **most used reagent** in the laboratory; tap water contains **ions (calcium, magnesium, iron, chloride), organic matter, microorganisms, particles and gases** that can interfere with tests.
+- **Methods of water purification**:
+
+| Method | Principle | Removes | Limitations |
+|---|---|---|---|
+| **Distillation** | Water is boiled and steam condensed | Most ions, organics with high boiling points, microbes, particles | Volatile impurities (CO₂, ammonia, some organics) may carry over; energy-intensive; stills need cleaning (scale) |
+| **Deionisation (ion exchange)** | Water passes through **cation and anion exchange resins** that replace ions with H⁺ and OH⁻ | Dissolved ions (very effective) | Does **not** remove most organics, bacteria or particles; resins can grow bacteria; cartridges need regular replacement |
+| **Reverse osmosis (RO)** | Water forced through a semi-permeable membrane under pressure | 90–99 % of ions, organics, bacteria, particles | Membranes need maintenance; often used as pre-treatment |
+| **Filtration (0.2 µm)** | Membrane filter | Particles and bacteria | Not ions |
+| **Activated carbon** | Adsorption | Chlorine, organic matter | Can harbour bacteria |
+| **UV irradiation** | Ultraviolet light | Kills bacteria; oxidises organics | Not ions |
+
+- Modern **water purification systems** combine methods (e.g. **RO + deionisation + carbon + UV + 0.2 µm filtration**).
+- **Water quality grades** (CLSI **CLRW – clinical laboratory reagent water**; ISO 3696 grades 1–3; historically Type I, II, III):
+  - **Type I / CLRW** – highest purity; resistivity about **≥ 10 MΩ·cm** (ultrapure ~18.2 MΩ·cm) at 25 °C; used for analysers, reagent preparation, sensitive tests (immunoassays, molecular work).
+  - **Type II** – general laboratory use (e.g. resistivity ≥ 1 MΩ·cm), many reagents and media.
+  - **Type III** – rinsing glassware, feed water for higher-grade systems.
+- **Monitoring water quality**: **resistivity/conductivity** (resistivity in MΩ·cm; conductivity in µS/cm – the inverse), **total organic carbon (TOC)**, **microbial counts** (e.g. < 10 CFU/ml for CLRW), particulates; record results daily (resistivity) and periodically (microbial).
+- **Good practice**: use water **fresh** from the system (purity declines on storage – absorbs CO₂ and grows bacteria); store briefly in clean, covered, dedicated containers; maintain and sanitise the system as per manufacturer's schedule; document maintenance.
+- **Analysers** often have their own water supply requirements (e.g. CLRW with minimum resistivity) – poor water causes QC failures and wrong results.
+
+## 6. Reagent labelling and storage
+- **Reagents** – chemicals, solutions, kits, stains, calibrators and controls used in tests. They must be **traceable, correctly stored and used within their stability**.
+- **Labelling** – every reagent container (commercial or prepared in-house) must carry:
+  - **Name and concentration** of the reagent.
+  - **Date of preparation** (or date received) and **date opened**.
+  - **Expiry date** (original, or **in-use/open-vial stability** after opening or reconstitution, whichever is earlier).
+  - **Storage conditions** (e.g. 2–8 °C, protect from light).
+  - **Lot/batch number** (commercial) or in-house batch ID.
+  - **Initials** of the person who prepared/opened it.
+  - **Hazard symbols** and warnings (GHS pictograms – flammable, corrosive, toxic, etc.).
+  - For in-house reagents: reference to the **SOP** and preparation log.
+- **Reagent preparation log** – records reagent name, components and lot numbers used, quantities, calculations, date, preparer, checks (pH, QC), storage, expiry and verification by a supervisor.
+- **Storage principles**:
+  - Follow **manufacturer's instructions** and **safety data sheets (SDS)** (Unit 4).
+  - **Temperature**: room temperature (15–25/30 °C), refrigerated (**2–8 °C**), frozen (−20 °C or −70 °C) as required; **monitor and record** refrigerator and freezer temperatures daily; do not store food or drinks in laboratory refrigerators; use **spark-proof/explosion-proof refrigerators** for flammables.
+  - **Protect light-sensitive** reagents (amber bottles, dark storage).
+  - **Segregate incompatible chemicals** – e.g. acids away from bases, **oxidisers away from flammables**, cyanides away from acids; flammables in **flammable-storage cabinets**; corrosives in low cabinets on spill trays; never store chemicals alphabetically without regard to compatibility.
+  - **Close containers** tightly; avoid contamination (never return unused reagent to the stock bottle; use clean pipettes).
+  - **First-expiry, first-out (FEFO)** stock rotation.
+- **Acceptance of new reagent lots**: check delivery condition (cold chain), lot numbers and expiry; perform **lot-to-lot verification** (testing QC material and/or patient samples with old and new lots) before use; record.
+- **Inventory management** – maintain stock registers or LIS inventory with **minimum and reorder levels**, avoid stock-outs and expiry wastage.
+- **Discarding reagents** – expired or contaminated reagents (turbidity, colour change, growth) are discarded according to **chemical waste rules**; never pour hazardous chemicals down the drain unless permitted after neutralisation.
+
+## Summary
+- Borosilicate glass resists heat and chemicals; plastics (PP, PS, PE, PC) are light and often disposable but may adsorb or leach; volumetric flasks and pipettes and burettes are accurate, beakers and cylinders approximate; read the meniscus at eye level; Class A, TC/TD markings; never mouth-pipette.
+- Clean glassware by decontaminating, rinsing, soaking in lab detergent, scrubbing, rinsing with tap then distilled water, drying (air-dry volumetric ware) and inspecting for an even water film; avoid chromic acid; handle broken glass safely.
+- Concentration units include % w/v, % v/v, % w/w, molarity, mmol/L, normality, molality, ppm, mg/dL and mEq/L; convert using molecular weights (glucose mg/dL ÷ 18 = mmol/L).
+- Prepare solutions by calculating, weighing on a calibrated balance, dissolving, transferring quantitatively, making up to the mark, mixing and labelling; add acid to water; use C₁V₁ = C₂V₂; dilution factor = total volume ÷ sample volume; serial dilutions give titres; standards and buffers need accuracy.
+- Water purification uses distillation, deionisation, reverse osmosis, filtration, carbon and UV, often combined; grades range from Type I/CLRW (≥ 10 MΩ·cm) to Type III; monitor resistivity, TOC and microbes and use water fresh.
+- Label every reagent with name, concentration, preparation/opening and expiry dates, storage conditions, lot, initials and hazards; keep preparation logs; store at correct temperatures, protect from light, segregate incompatibles, use FEFO, verify new lots and dispose of reagents safely.
+
+## Check your understanding
+1. Compare borosilicate and soda-lime glass and name four types of plastic used in laboratories.
+2. Which glassware is used for accurate volumes and which only for approximate volumes?
+3. What do Class A, TC and TD mean on glassware?
+4. Describe the procedure for cleaning laboratory glassware.
+5. Why should volumetric glassware not be dried in a hot oven?
+6. Define molarity, normality and % w/v and give an example of each.
+7. How many grams of NaCl are needed to make 250 ml of 0.5 M NaCl? (MW 58.44)
+8. Convert a glucose of 126 mg/dL to mmol/L and a creatinine of 1.2 mg/dL to µmol/L.
+9. How would you prepare 500 ml of 0.9 % saline?
+10. Using C₁V₁ = C₂V₂, how much 10 % bleach is needed to make 1 litre of 1 % solution?
+11. A sample is diluted 1 in 4 and the result is 85 U/L. What is the original result? What is a titre?
+12. Compare distillation and deionisation, and state the resistivity of Type I water.
+13. List eight items that must be on a reagent label.
+14. List six principles of safe reagent storage.
+
+## Answers
+1. Borosilicate resists heat, thermal shock and chemicals; soda-lime is cheaper and less heat-resistant; plastics – polypropylene, polystyrene, polyethylene, polycarbonate.
+2. Accurate – volumetric flasks, volumetric pipettes, burettes, calibrated micropipettes; approximate – beakers, conical flasks, Pasteur pipettes (measuring cylinders moderate).
+3. Class A – higher accuracy with tighter tolerances; TC – calibrated to contain the stated volume; TD – calibrated to deliver the stated volume.
+4. Decontaminate infectious items, rinse immediately, soak in laboratory detergent, scrub with brushes, rinse many times with tap water, rinse 2–3 times with distilled water, dry (air-dry volumetric ware), inspect for an even water film, store covered.
+5. Strong heating can distort the glass and change its calibrated volume.
+6. Molarity – moles per litre (1 M NaCl = 58.44 g/L); normality – gram equivalents per litre (1 M H₂SO₄ = 2 N); % w/v – grams per 100 ml (0.9 % NaCl = 0.9 g/100 ml).
+7. 0.5 × 0.25 × 58.44 = 7.31 g.
+8. 126 ÷ 18 = 7.0 mmol/L; 1.2 × 88.4 = 106 µmol/L.
+9. Weigh 4.5 g NaCl, dissolve in about 400 ml distilled water, make up to 500 ml in a volumetric flask and mix.
+10. V₁ = (1 × 1000) ÷ 10 = 100 ml of 10 % bleach made up to 1 litre with water.
+11. 85 × 4 = 340 U/L; titre is the reciprocal of the highest dilution giving a positive reaction.
+12. Distillation boils and condenses water, removing most ions, microbes and non-volatile organics but not volatile impurities; deionisation removes ions by resin exchange but not most organics or bacteria; Type I water has resistivity of at least about 10 MΩ·cm (ultrapure 18.2 MΩ·cm).
+13. Name, concentration, preparation or received date, date opened, expiry (including in-use stability), storage conditions, lot or batch number, initials, hazard symbols, SOP reference.
+14. Any six: follow manufacturer and SDS instructions, correct temperature with monitoring, no food in lab fridges, flammable-proof fridges and cabinets, protect from light, segregate incompatibles, close containers, avoid contamination, FEFO rotation, verify new lots.
+
+=== Unit 3 – Laboratory Equipment: Study Notes
+## What you will learn in this unit
+- The microscope – parts, types, use and care
+- Centrifuges – types, principles and balancing
+- Water bath, incubator and hot-air oven
+- The autoclave – principle, operation and monitoring
+- Colorimeter and spectrophotometer – Beer–Lambert law
+- Semi-automated and fully automated analysers
+- Micropipettes – use and calibration
+
+> Why this matters to you: laboratory equipment turns samples into results. Equipment that is used incorrectly, poorly maintained or not calibrated produces wrong results – and can injure staff. Knowing how each instrument works helps you use it correctly, recognise problems and keep it running.
+
+## 1. The microscope
+- The **compound light microscope** uses **two lens systems** (objective and eyepiece) to magnify small objects such as cells, bacteria and parasites.
+- **Parts and functions**:
+
+| Part | Function |
+|---|---|
+| **Eyepiece (ocular)** | Magnifies the image formed by the objective (usually **10×**); binocular heads have two |
+| **Revolving nosepiece** | Holds objectives and rotates to change them |
+| **Objectives** | **Scanning 4×**, **low power 10×**, **high power (high dry) 40×**, **oil immersion 100×** |
+| **Stage** | Platform for the slide; **mechanical stage** with clips and controls moves the slide |
+| **Condenser** | Focuses light onto the specimen; raised for high magnification |
+| **Iris diaphragm** | Controls the amount and angle of light (contrast) |
+| **Light source** | Built-in LED/halogen lamp or mirror |
+| **Coarse adjustment knob** | Large focus movements (used with low power) |
+| **Fine adjustment knob** | Precise focus (used with high power and oil immersion) |
+| **Arm and base** | Support; carry the microscope by the arm with a hand under the base |
+| **Filters** | Blue/daylight filters for better colour |
+
+- **Total magnification** = eyepiece × objective (e.g. 10 × 100 = **1000×**).
+- **Resolution** – ability to distinguish two close points as separate; the light microscope's limit is about **0.2 µm**. **Numerical aperture (NA)** – higher NA gives better resolution; **immersion oil** (refractive index ~1.515, similar to glass) prevents light refraction between the slide and the 100× objective, increasing NA and resolution.
+- **Types of microscopes**:
+  - **Bright-field** – routine stained specimens (blood smears, Gram stains, urine).
+  - **Dark-field** – bright organisms on a dark background (e.g. **Treponema pallidum** spirochaetes).
+  - **Phase-contrast** – unstained living cells (e.g. urine sediment, cell cultures, sperm).
+  - **Fluorescence** – fluorescent dyes/antibodies (e.g. **auramine staining for TB**, immunofluorescence for autoantibodies).
+  - **Polarising** – crystals (e.g. urate crystals in gout).
+  - **Electron microscopes** – transmission (TEM) and scanning (SEM); magnification up to millions, used for viruses and ultrastructure (research and specialised diagnosis such as kidney biopsies).
+  - **Digital microscopes and whole-slide scanners** – digital pathology and telepathology.
+- **Using the microscope (bright-field)**:
+  1. Place on a stable bench, plug in, switch on and adjust light to low.
+  2. Place the slide on the stage, specimen side up, secured by clips.
+  3. Start with the **10× objective**; raise the condenser; adjust the diaphragm.
+  4. Look from the side while bringing the stage close to the objective with the coarse knob, then **focus by moving away** while looking through the eyepieces.
+  5. Adjust interpupillary distance and diopter.
+  6. Use the fine knob for sharp focus; move to **40×** (parfocal – needs only fine adjustment).
+  7. For **oil immersion**: rotate the 40× objective away, place a **drop of oil** on the slide, rotate the **100×** objective into the oil, focus with the **fine knob**, open the diaphragm/raise the condenser for more light.
+  8. **Never** swing the 40× objective through oil.
+  9. After use: lower the stage, remove the slide, **clean oil from the 100× objective** with lens paper (and lens cleaner if needed), set the lowest power objective, turn light down and switch off, cover with the dust cover.
+- **Care and maintenance**:
+  - Carry with **both hands** (arm and base).
+  - Keep covered and in a **dry, dust-free** place; in humid climates, use **silica gel** or a warm cabinet to prevent **fungal growth** on lenses.
+  - Clean lenses only with **lens paper** (never ordinary tissue or cloth) and approved cleaner; do not use xylene excessively (damages lens cement).
+  - Never touch lenses with fingers; never force focus knobs.
+  - Remove oil after each use.
+  - Annual servicing and cleaning by trained personnel; maintenance log.
+- **Microscopy safety**: handle infectious slides with gloves; dispose of used slides in sharps containers; disinfect the stage if contaminated.
+
+## 2. Centrifuge
+- **Centrifuge** – a machine that **spins samples at high speed** to **separate components by density** using **centrifugal force** (e.g. serum/plasma from cells; sediment in urine; separating cells, bacteria, precipitates).
+- **Relative centrifugal force (RCF, × g)** – the force relative to gravity; depends on speed and radius:
+  - **RCF = 1.118 × 10⁻⁵ × r × (rpm)²**, where **r** = radius in **cm** (from the centre of the rotor to the sample).
+  - Example: r = 10 cm, 3000 rpm → RCF = 1.118 × 10⁻⁵ × 10 × 9,000,000 ≈ **1006 × g**.
+  - Protocols should specify **RCF (× g) and time**, not only rpm, because the same rpm gives different forces in different rotors.
+- **Types of centrifuges**:
+  - **By speed**: **low-speed/clinical bench-top** (up to about 3,000–6,000 rpm) – routine serum separation; **high-speed** (up to ~20,000–30,000 rpm); **ultracentrifuges** (up to 100,000 rpm and more – research, lipoprotein separation).
+  - **By rotor**: **swing-out (swinging-bucket)** – tubes swing to horizontal; produce a flat sediment layer (good for blood separation); **fixed-angle** – tubes held at a fixed angle (e.g. 25–45°); faster pelleting.
+  - **Microcentrifuges** – small tubes (0.5–2 ml); **microhaematocrit centrifuges** – capillary tubes for PCV; **cytocentrifuges** (cytospin) – deposit cells on slides; **refrigerated centrifuges** – temperature control for heat-sensitive samples; **serological centrifuges** – blood bank tests (see Immunohaematology).
+- **Balancing the centrifuge** – essential for safety and to prevent damage:
+  - Place tubes of **equal weight (volume)** **opposite each other** (symmetrically across the centre).
+  - For an odd number of samples, add a **balance tube** filled with water to equal weight.
+  - Use **identical tube types** and caps opposite each other.
+  - For high-speed centrifuges, balance by **weighing** on a balance.
+- **Safe operation**:
+  1. Check the rotor, buckets and tubes for cracks; use tubes rated for the speed.
+  2. **Cap tubes** (to prevent aerosols); use **sealed buckets/safety cups** for infectious samples.
+  3. **Balance** correctly.
+  4. **Close the lid** before starting; the lid interlock prevents opening while spinning.
+  5. Set speed (RCF) and time as per SOP; start and **stay until full speed** to check for vibration.
+  6. If there is **noise or vibration**, **stop immediately**, wait for the rotor to stop, and rebalance.
+  7. **Never open the lid** until the rotor has **completely stopped**; never slow the rotor by hand.
+  8. **Tube breakage**: switch off, **wait 30 minutes** (to let aerosols settle) before opening, wear PPE, remove broken glass with forceps, disinfect buckets and rotor with a suitable disinfectant (avoid corrosive bleach on aluminium rotors unless permitted; rinse).
+- **Maintenance**: clean and disinfect regularly, check lid interlock, **verify speed with a tachometer** and timer (calibration) periodically (e.g. 6–12 monthly), check brushes (older models), keep a log.
+
+## 3. Water bath, incubator and hot-air oven
+- **Water bath** – a container of water maintained at a **constant temperature** (commonly **37 °C** or **56 °C**) for incubating samples and reagents.
+  - **Uses**: incubation of tubes for serology, enzyme reactions, blood bank tests (37 °C), thawing reagents/plasma (with appropriate devices), inactivating complement (56 °C for 30 minutes).
+  - **Use and care**: fill with **distilled/deionised water** to the correct level (above the sample level in tubes); check temperature daily with a **calibrated thermometer** and record; keep covered; **change water and clean** regularly (e.g. weekly) to prevent microbial growth (use an approved algicide if needed); avoid contamination of samples; switch off before cleaning; do not let it run dry.
+- **Incubator** – an insulated cabinet maintained at a **constant temperature** (usually **35–37 °C**) for growing microorganisms.
+  - **Types**: standard incubators; **CO₂ incubators** (5–10 % CO₂ – for fastidious organisms and cell culture); **BOD incubators** (cooling and heating – 20–30 °C); anaerobic chambers/jars; shaking incubators.
+  - **Use and care**: record temperature **daily** (and CO₂ % where relevant); avoid overcrowding to allow air circulation; minimise door opening; clean and disinfect regularly (e.g. monthly and after spills); keep a water tray for humidity if required.
+- **Hot-air oven** – electrically heated chamber for **dry heat sterilisation** and drying glassware.
+  - **Principle**: dry heat kills microorganisms by **oxidation** and protein denaturation; requires **higher temperatures and longer times** than moist heat.
+  - **Standard cycles**: **160 °C for 2 hours**, **170 °C for 1 hour**, or **180 °C for 30 minutes** (holding times after reaching temperature).
+  - **Uses**: sterilising **glassware (Petri dishes, pipettes, flasks), metal instruments, powders, oils and greases** (which steam cannot penetrate); drying glassware (at lower temperature).
+  - **Not suitable for**: plastics, rubber, liquids/culture media, materials that burn.
+  - **Precautions**: load loosely for air circulation; wrap items in aluminium foil or paper; do not open the door until cooled (glass may crack, and hot air can burn); allow cooling inside.
+  - **Monitoring**: thermometer/temperature recorder; **biological indicator – spores of *Bacillus atrophaeus*** (formerly *B. subtilis* var. *niger*); chemical indicators (e.g. Browne's tubes for dry heat).
+
+## 4. Autoclave
+- **Autoclave** – a pressure vessel that sterilises using **saturated steam under pressure** – the **most reliable method of sterilisation** for heat- and moisture-tolerant items.
+- **Principle**: at increased pressure, water boils at a higher temperature. **Steam at 15 psi (about 1.05 kg/cm² or 103 kPa) above atmospheric pressure reaches 121 °C**. Moist heat kills microorganisms, including **bacterial spores**, by **coagulating and denaturing proteins**; steam also releases **latent heat** when it condenses on cooler items, heating them quickly.
+- **Standard cycles**:
+  - **121 °C at 15 psi for 15–20 minutes** (holding time) – routine sterilisation of media, solutions, instruments.
+  - **134 °C at about 30 psi for 3–5 minutes** – rapid cycles (pre-vacuum autoclaves), instruments.
+  - **Decontamination of infectious waste** – longer cycles (e.g. **121 °C for 30–60 minutes**) depending on load size and density.
+- **Types of autoclaves**:
+  - **Gravity-displacement (downward displacement)** – steam enters at the top and forces air out at the bottom; common in laboratories (vertical and horizontal models).
+  - **Pre-vacuum (high-vacuum)** – a pump removes air before steam enters, giving better penetration of wrapped and porous loads; faster.
+  - **Portable pressure-cooker type** – small units in peripheral labs.
+- **Air removal is essential** – trapped air reduces temperature and prevents sterilisation.
+- **Operating procedure (general)**:
+  1. Check water level (for vertical models) and drain; check door gasket and safety valve.
+  2. **Load** items loosely, loosen caps on bottles (to allow steam penetration and prevent bursting), use autoclave bags (do not seal tightly), place in trays; do not overload.
+  3. Place **indicators** (chemical indicator tape/strips; biological indicators periodically).
+  4. Close and lock the door; select the cycle.
+  5. Air is removed; temperature and pressure rise to set values; **holding time** begins when the load reaches temperature.
+  6. After the cycle, allow pressure to return to zero and temperature to fall (liquids need slow exhaust to avoid boiling over) before opening.
+  7. **Open carefully** wearing **heat-resistant gloves**, face shield and apron; stand back from the door (steam).
+  8. Check indicators and record the cycle in the **autoclave log**.
+- **Monitoring sterilisation**:
+
+| Type | Examples | Purpose |
+|---|---|---|
+| **Physical (mechanical)** | Temperature, pressure and time gauges/printouts for every cycle | Confirms the cycle parameters |
+| **Chemical indicators** | **Autoclave tape** (stripes change colour), **chemical indicator strips** (Class 4–6), **Bowie–Dick test** (daily air-removal test in pre-vacuum autoclaves) | Confirm exposure to steam/temperature; Bowie–Dick checks air removal |
+| **Biological indicators** | **Spores of *Geobacillus stearothermophilus*** (heat-resistant) in strips or self-contained vials; incubated at 55–60 °C after the cycle – **no growth = successful sterilisation** | Most reliable test of sterilisation; used at least **weekly** (and after repairs) in many settings |
+
+- **Things that should not be autoclaved**: flammable, reactive, corrosive or radioactive materials, bleach-containing items (chlorine gas), sealed containers (explosion), some plastics (polystyrene melts), heat-sensitive reagents.
+- **Safety**: trained operators only; never open under pressure; check safety valves; regular **pressure vessel inspection** and maintenance; burns and scalds are the main hazards.
+
+## 5. Colorimeter and spectrophotometer
+- **Colorimetry/photometry** – measuring the **concentration of a coloured substance** in solution by the amount of **light it absorbs** at a specific wavelength. Many clinical chemistry tests produce a **coloured product** proportional to the analyte concentration (e.g. glucose oxidase–peroxidase method, Jaffe reaction for creatinine).
+- **Beer–Lambert law**: the **absorbance (A)** of a solution is **directly proportional** to the **concentration (c)** of the absorbing substance and the **path length (l)** of light through the solution:
+  - **A = ε × c × l**, where ε is the **molar absorptivity** (a constant for the substance at a given wavelength).
+  - **Transmittance (T)** = transmitted light ÷ incident light; **A = −log T = 2 − log %T**.
+  - The law holds for **dilute solutions** within a linear range; very high concentrations deviate (hence dilution of high samples).
+- **Calculation using a standard**: **Concentration of test = (Absorbance of test ÷ Absorbance of standard) × Concentration of standard** (after subtracting the **blank**).
+  - Example: A(test) = 0.45, A(standard) = 0.30, standard glucose = 100 mg/dL → test = (0.45 ÷ 0.30) × 100 = **150 mg/dL**.
+- **Components of a colorimeter/spectrophotometer**:
+  1. **Light source** – tungsten/halogen lamp (visible light, 340–1000 nm), **deuterium lamp** (UV, < 340 nm), LEDs, xenon flash lamps.
+  2. **Wavelength selector** – **filters** (colorimeter – coloured glass or interference filters) or **monochromator** (spectrophotometer – prism or **diffraction grating**) to select a narrow band of wavelengths.
+  3. **Slit** – controls bandwidth.
+  4. **Sample holder – cuvette** (glass or plastic for visible; **quartz** for UV), with a standard **1 cm path length**.
+  5. **Detector** – **photocell, photodiode** or **photomultiplier tube** converts light to an electrical signal.
+  6. **Readout** – absorbance, transmittance or concentration display.
+- **Colorimeter vs spectrophotometer**:
+
+| Feature | Colorimeter | Spectrophotometer |
+|---|---|---|
+| **Wavelength selection** | Filters (fixed broad bands) | Monochromator (any narrow wavelength) |
+| **Range** | Visible only | UV and visible (and sometimes IR) |
+| **Accuracy/specificity** | Lower | Higher |
+| **Cost** | Lower | Higher |
+| **Uses** | Simple colorimetric tests in small labs | Enzyme kinetics at 340 nm (NADH), wide range of assays |
+
+- **Choosing the wavelength/filter** – use the **complementary colour** of the solution (the colour it absorbs): e.g. a **red solution absorbs green** light (about 500–560 nm); a **blue solution absorbs orange-red** (about 600–650 nm); follow the method's specified wavelength.
+- **Blanks**: **reagent blank** (reagent + water instead of sample) to set zero absorbance and correct for reagent colour; **sample blank** for coloured samples (haemolysed, icteric, lipaemic).
+- **Assay types**: **end-point** (reaction allowed to finish, absorbance read once), **fixed-time/two-point kinetic** (absorbance change between two times – e.g. creatinine Jaffe), **kinetic/rate** (continuous monitoring – enzymes such as ALT, AST at 340 nm).
+- **Good practice**: warm up the instrument; zero with the blank; use clean, unscratched, matched cuvettes handled by the frosted sides; avoid bubbles and fingerprints; check **linearity**; run **QC**; perform **wavelength and absorbance checks** with certified filters; keep a maintenance log.
+- **Other photometric and analytical methods in labs**: **flame photometry** (sodium, potassium – older), **ion-selective electrodes (ISE)** (electrolytes – now standard), **turbidimetry and nephelometry** (proteins, immunoassays), **fluorometry**, **chemiluminescence** (hormones, tumour markers), **atomic absorption** (trace metals), **reflectance photometry** (dry chemistry strips, glucometers).
+
+## 6. Semi- and fully-automated analysers
+- **Semi-automated analyser** – the operator **manually** pipettes samples and reagents, mixes and incubates; the instrument **aspirates the reaction mixture**, reads absorbance at the programmed wavelength, calculates and prints results. Common in **small laboratories** (biochemistry); cost-effective, flexible, but **slower** and more prone to manual errors.
+- **Fully automated analyser** – performs **all steps automatically**: sample identification (barcode), sampling, reagent dispensing, mixing, incubation, measurement, calculation, QC checks, result transmission to the LIS, cleaning.
+  - **Random-access** analysers perform **any combination of tests on any sample in any order**.
+  - **Throughput** ranges from about 100 to several thousand tests per hour.
+- **Types of automated analysers**:
+  - **Clinical chemistry analysers** – photometry, ISE for electrolytes, immunoturbidimetry.
+  - **Immunoassay analysers** – **chemiluminescence (CLIA)**, ECLIA, ELFA for hormones, cardiac markers, tumour markers, infectious serology.
+  - **Haematology analysers (cell counters)** – count and size cells by **electrical impedance (Coulter principle)**, **flow cytometry/laser light scatter** and fluorescence; **3-part** differential (lymphocytes, mid cells, granulocytes) and **5-part** differential (neutrophils, lymphocytes, monocytes, eosinophils, basophils); haemoglobin by **cyanide-free SLS** method or cyanmethaemoglobin; flags for abnormal cells requiring a **peripheral smear**.
+  - **Coagulation analysers** – clot detection (optical/mechanical) for PT, APTT, fibrinogen, D-dimer.
+  - **Urine analysers** – strip readers and automated sediment analysers.
+  - **Blood gas and electrolyte analysers** – POCT in ICU/emergency.
+  - **Microbiology automation** – automated blood culture systems, identification and antimicrobial susceptibility systems, **MALDI-TOF** mass spectrometry.
+  - **Molecular analysers** – real-time PCR; cartridge-based NAAT (e.g. **CBNAAT/GeneXpert, TrueNat** for TB).
+  - **Total laboratory automation (TLA)** – conveyor tracks link pre-analytical modules (sorting, centrifugation, decapping, aliquoting), analysers and storage.
+- **Steps in running an automated analyser**:
+  1. **Daily start-up** – check reagents, water, waste, consumables; perform maintenance tasks.
+  2. **Calibration** – as required (new reagent lot, scheduled, after maintenance, QC failure).
+  3. **Run QC** – at least two levels (normal and abnormal) – and check acceptability (Westgard rules) **before** running patient samples.
+  4. **Load samples** (barcoded), which are matched with orders from the LIS.
+  5. **Review results** – flags, errors, out-of-range, critical values; rerun or dilute as needed.
+  6. **Validate and release** results to the LIS.
+  7. **Shutdown and maintenance** – daily, weekly and monthly tasks; record in the **maintenance log**.
+- **Advantages of automation**: speed, high throughput, precision, smaller sample and reagent volumes, reduced manual errors, standardisation, LIS integration, better TAT.
+- **Limitations**: cost, dependence on vendors (reagent rental/closed systems), need for trained staff and stable power and water, downtime risk (backup methods needed), errors can affect many results quickly if QC is poor.
+
+## 7. Micropipettes and calibration
+- **Micropipettes (automatic/air-displacement pipettes)** – deliver small volumes accurately (**0.1 µL to 10 mL**), using a piston and disposable tips.
+- **Types**: **fixed-volume** and **variable-volume** (adjustable – e.g. 2–20 µL, 20–200 µL, 100–1000 µL); single-channel and **multichannel** (for microplates); **positive-displacement** pipettes (for viscous or volatile liquids); electronic pipettes.
+- **Using a micropipette correctly (forward pipetting)**:
+  1. Set the volume within the pipette's range (do not exceed limits).
+  2. Attach the correct **tip** firmly.
+  3. **Pre-wet** the tip (aspirate and dispense the liquid 2–3 times) for better accuracy.
+  4. Press the plunger to the **first stop**, hold the pipette **vertically**, immerse the tip just **2–3 mm** below the surface.
+  5. **Release the plunger slowly** and smoothly to aspirate; wait a second.
+  6. Withdraw the tip, touching it against the container wall to remove excess.
+  7. Dispense by touching the tip against the receiving vessel wall at an angle and pressing to the **first stop**, then to the **second stop** (blow-out) to expel the remaining liquid.
+  8. Eject the tip into a waste container.
+- **Reverse pipetting** (aspirate to the second stop, dispense to the first) – for **viscous, foaming or very small volumes** (e.g. serum, whole blood, detergents).
+- **Common errors**: holding at an angle while aspirating, immersing too deep or too shallow, releasing the plunger too fast (air bubbles), using wrong or loose tips, not pre-wetting, pipetting liquids at different temperatures from the pipette, laying the pipette down with liquid in the tip (contaminating the piston).
+- **Calibration (verification) of micropipettes** – by the **gravimetric method** (ISO 8655):
+  1. Use a **calibrated analytical balance** (readability 0.01–0.1 mg depending on volume) in a draught-free room; record temperature, humidity and barometric pressure.
+  2. Use **distilled water** equilibrated to room temperature.
+  3. Dispense the set volume into a weighing vessel **10 times** (at least at the nominal volume and often at 10 % and 50 % of nominal), recording each weight.
+  4. Convert weight to volume: **Volume (µL) = weight (mg) × Z-factor** (Z ≈ **1.003 µL/mg** at 20–22 °C, correcting for water density and air buoyancy).
+  5. Calculate **accuracy (systematic error)** = (mean volume − nominal volume) ÷ nominal volume × 100 %, and **precision (random error)** = **coefficient of variation (CV%)** = SD ÷ mean × 100.
+  6. Compare with **acceptable limits** (ISO 8655 or manufacturer, e.g. for a 100 µL pipette about ±0.8 % accuracy and ≤ 0.3 % CV).
+  7. If outside limits, **adjust/service** and recheck; label the pipette with **calibration date and next due date**; record.
+- **Frequency**: typically **every 3–6 months** (or as per risk and use), after servicing or if dropped; daily checks for visible damage and leaks.
+- **Maintenance**: clean the outside regularly; decontaminate if contaminated; check seals and O-rings; store **vertically** in a stand; never leave liquid in the pipette body.
+
+## Summary
+- The compound microscope has eyepiece, objectives (4×, 10×, 40×, 100× oil), stage, condenser, diaphragm, light and focus knobs; total magnification = eyepiece × objective; oil immersion improves resolution; types include bright-field, dark-field, phase-contrast, fluorescence and electron microscopes; use systematically and care for lenses with lens paper, dryness and servicing.
+- Centrifuges separate by density; RCF = 1.118 × 10⁻⁵ × r × rpm²; types include bench-top, high-speed, ultracentrifuge, swing-out, fixed-angle, micro- and refrigerated; always balance opposite tubes, cap tubes, close lids, stop for vibration, never open while spinning and wait 30 minutes after breakage.
+- Water baths (37/56 °C), incubators (35–37 °C, CO₂, BOD) and hot-air ovens (160 °C for 2 hours for dry heat sterilisation of glass, metal, powders and oils) need daily temperature records and cleaning; ovens are monitored with Bacillus atrophaeus spores.
+- Autoclaves sterilise by saturated steam under pressure (121 °C at 15 psi for 15–20 minutes; 134 °C for 3–5 minutes), require air removal, loose loading and loosened caps, and are monitored by physical, chemical (tape, Bowie–Dick) and biological (Geobacillus stearothermophilus) indicators.
+- Colorimeters and spectrophotometers apply the Beer–Lambert law (A = εcl); components are light source, wavelength selector, slit, cuvette, detector and readout; use blanks, standards and correct wavelengths for end-point and kinetic assays.
+- Semi-automated analysers need manual pipetting; fully automated random-access analysers (chemistry, immunoassay, haematology, coagulation, urine, microbiology, molecular, TLA) need daily start-up, calibration, QC before patient samples, result review and maintenance.
+- Micropipettes deliver µL volumes using forward or reverse pipetting with correct technique and are calibrated gravimetrically (10 replicate weighings, Z-factor, accuracy and CV) every 3–6 months.
+
+## Check your understanding
+1. Name the parts of a compound microscope and their functions.
+2. Why is immersion oil used with the 100× objective?
+3. Describe the steps for using the oil immersion objective and caring for the microscope afterwards.
+4. Name five types of microscopes and one use each.
+5. Calculate the RCF for a centrifuge with a radius of 15 cm at 2000 rpm.
+6. Compare swing-out and fixed-angle rotors.
+7. How do you balance a centrifuge and what do you do if a tube breaks?
+8. State the standard cycles for hot-air oven sterilisation and list items suitable and unsuitable for it.
+9. Explain the principle of the autoclave and state its standard cycle.
+10. Describe physical, chemical and biological monitoring of autoclaves.
+11. State the Beer–Lambert law and calculate a test concentration if A(test) = 0.24, A(standard) = 0.40 and standard = 200 mg/dL.
+12. List the components of a spectrophotometer and compare it with a colorimeter.
+13. Compare semi-automated and fully automated analysers.
+14. Describe how to calibrate a micropipette gravimetrically.
+
+## Answers
+1. Eyepiece (magnifies), nosepiece (holds objectives), objectives (primary magnification), stage and mechanical stage (hold and move slide), condenser (focuses light), iris diaphragm (controls light), light source, coarse and fine adjustment (focus), arm and base (support).
+2. Oil has a refractive index similar to glass, preventing light refraction between the slide and lens, increasing numerical aperture and resolution.
+3. Focus at 10× and 40×, rotate 40× aside, place a drop of oil, rotate 100× into the oil, focus with the fine knob and adjust light; afterwards lower the stage, remove the slide, clean oil from the lens with lens paper, set the lowest objective, switch off and cover.
+4. Any five: bright-field (stained smears), dark-field (spirochaetes), phase-contrast (unstained cells, urine sediment), fluorescence (auramine TB staining, immunofluorescence), polarising (crystals), electron (viruses, ultrastructure), digital (telepathology).
+5. RCF = 1.118 × 10⁻⁵ × 15 × 2000² = 1.118 × 10⁻⁵ × 15 × 4,000,000 ≈ 671 × g.
+6. Swing-out – tubes swing horizontal, giving a flat sediment layer, good for blood separation; fixed-angle – tubes at a fixed angle, faster pelleting.
+7. Place tubes of equal weight and type opposite each other, using a water-filled balance tube if needed (weigh for high speeds); if a tube breaks, switch off, wait 30 minutes before opening, wear PPE, remove glass with forceps and disinfect the buckets and rotor.
+8. 160 °C for 2 hours, 170 °C for 1 hour or 180 °C for 30 minutes; suitable – glassware, metal instruments, powders, oils and greases; unsuitable – plastics, rubber, liquids and culture media, flammable materials.
+9. Steam under pressure reaches higher temperatures (121 °C at 15 psi) and kills all microorganisms including spores by protein coagulation, aided by latent heat of condensation; standard cycle 121 °C, 15 psi, 15–20 minutes.
+10. Physical – temperature, pressure and time records for every cycle; chemical – autoclave tape, indicator strips and Bowie–Dick air-removal test; biological – Geobacillus stearothermophilus spores incubated after the cycle, with no growth indicating success.
+11. Absorbance is directly proportional to concentration and path length (A = εcl); (0.24 ÷ 0.40) × 200 = 120 mg/dL.
+12. Light source, wavelength selector (monochromator), slit, cuvette, detector, readout; a spectrophotometer uses a monochromator for narrow selectable wavelengths in UV and visible ranges with higher accuracy, whereas a colorimeter uses filters for broad visible bands at lower cost.
+13. Semi-automated – manual pipetting and mixing, instrument reads and calculates; cheaper and flexible but slower and error-prone. Fully automated – all steps automatic with barcodes and LIS interfaces, random access and high throughput; faster and more precise but costly and dependent on vendors, power and water.
+14. Using a calibrated analytical balance in a stable environment with room-temperature distilled water, dispense the set volume 10 times and weigh each, convert to volume using the Z-factor, calculate accuracy (mean versus nominal) and precision (CV%), compare with ISO 8655 or manufacturer limits, adjust or service if needed, label and record.
+
+=== Unit 4 – Laboratory Safety: Study Notes
+## What you will learn in this unit
+- Biological hazards, risk groups and biosafety levels
+- Biological safety cabinets – classes and correct use
+- Chemical hazards, GHS labels and safety data sheets
+- Fire and electrical safety
+- Managing spills and exposures
+- Segregation of laboratory waste
+- Personal protective equipment
+
+> Why this matters to you: laboratory workers handle infectious samples, sharp objects, toxic chemicals, heat, pressure and electricity every day. Laboratory-acquired infections and injuries are preventable. Safe habits protect you, your colleagues, patients and the community – and they are required for every accreditation.
+
+## 1. Biological hazards and biosafety levels
+- **Biosafety** – the containment principles, technologies and practices that prevent **unintentional exposure** to biological agents or their accidental release. **Biosecurity** – measures that prevent **loss, theft, misuse or intentional release** of biological agents.
+- **Routes of laboratory-acquired infection**: **inhalation** of aerosols (the most common and least noticed route – from centrifugation, vortexing, pipetting, flaming loops, opening tubes), **percutaneous** injury (needle-stick, broken glass, scalpel), **mucous membrane** contact (splashes to eyes, nose, mouth), **ingestion** (mouth pipetting, eating in the lab, contaminated hands).
+- **Agents of concern in clinical labs**: blood-borne viruses (**HBV, HCV, HIV**), *Mycobacterium tuberculosis*, *Brucella*, *Salmonella* Typhi, *Neisseria meningitidis*, *Shigella*, fungi such as *Coccidioides*, and emerging pathogens (e.g. SARS-CoV-2, Nipah).
+- **Risk groups (WHO)** – classification of microorganisms by hazard:
+
+| Risk group | Individual risk | Community risk | Examples |
+|---|---|---|---|
+| **1** | Low | Low | Non-pathogenic *E. coli* K-12, *Bacillus subtilis* |
+| **2** | Moderate | Low | *Staphylococcus aureus*, *Salmonella*, HBV, HIV (clinical samples), influenza |
+| **3** | High | Low | *M. tuberculosis* (cultures), *Brucella*, SARS-CoV, rabies virus |
+| **4** | High | High | Ebola, Marburg, Lassa, Crimean–Congo haemorrhagic fever viruses |
+
+- **Biosafety levels (BSL)** – combinations of practices, safety equipment and facility design:
+
+| Level | Typical work | Key requirements |
+|---|---|---|
+| **BSL-1** | Teaching labs with non-pathogens | Good microbiological practice, hand washing, bench work |
+| **BSL-2** | **Most clinical diagnostic laboratories** | BSL-1 plus restricted access, biohazard signage, PPE, **BSC for aerosol-generating work**, autoclave available, sharps precautions, SOPs |
+| **BSL-3** | TB culture and drug susceptibility, some viral work | BSL-2 plus **controlled access with anteroom**, **negative-pressure directional airflow**, HEPA-filtered exhaust, all open work in BSC, respirators (N95/PAPR), medical surveillance |
+| **BSL-4** | Risk group 4 agents | Separate building or isolated zone, **Class III BSC or positive-pressure suits**, airlocks, decontamination showers |
+
+- **WHO Laboratory Biosafety Manual, 4th edition (2020)** introduced a **risk-based approach**: instead of assigning a fixed BSL, laboratories perform a **risk assessment** and apply **core requirements**, **heightened control measures** or **maximum containment** according to the assessed risk.
+- **Risk assessment steps**: gather information (agent, procedures, staff competence, equipment), **evaluate risks** (likelihood × consequence), **develop a risk control strategy**, **select and implement control measures**, **review** regularly.
+- **Hierarchy of controls**: **elimination/substitution** (e.g. use inactivated samples, avoid glass), **engineering controls** (BSCs, sealed centrifuge buckets, safety-engineered sharps), **administrative controls** (SOPs, training, signage, vaccination, restricted access), and **PPE** (the last line of defence).
+- **Good microbiological practice and procedure (GMPP)** – no eating, drinking, smoking, applying cosmetics or handling contact lenses in the lab; **never mouth-pipette**; wash hands after removing gloves and before leaving; keep benches clear; decontaminate work surfaces daily and after spills; minimise aerosols; cover cuts; tie back long hair; no open footwear; keep doors closed.
+- **Occupational health**: **hepatitis B vaccination** for all staff handling blood (with anti-HBs check); TB screening; access to **post-exposure prophylaxis (PEP)**; health records; reporting of all incidents.
+
+## 2. Biological safety cabinets
+- **Biological safety cabinet (BSC)** – a ventilated enclosure that uses **HEPA filters** (high-efficiency particulate air – removing at least **99.97 % of particles of 0.3 µm**) and controlled airflow to protect the **operator**, the **environment** and (in Classes II and III) the **sample**.
+
+| Class | Protection | Airflow | Uses |
+|---|---|---|---|
+| **Class I** | Operator and environment (not sample) | Room air drawn in at the front, exhausted through HEPA | Aerosol-generating work where sterility is not needed; enclosing centrifuges |
+| **Class II** (A1, A2, B1, B2) | Operator, environment **and sample** | **Inward airflow** at the front + **downward HEPA-filtered laminar airflow** over the work surface + HEPA exhaust | **Most common in clinical microbiology** – culture work, TB smear preparation, virus work; Class II A2 used widely |
+| **Class III** | Maximum protection | Gas-tight, glove-box design, work through attached gloves, double HEPA exhaust | Risk group 4 agents (BSL-4) |
+
+- **Laminar airflow (clean) benches are not BSCs**: horizontal laminar flow cabinets blow filtered air **towards the operator** – they protect only the product (e.g. media or IV preparation) and must **never** be used for infectious material.
+- **Correct use of a Class II BSC**:
+  1. Switch on the cabinet and let it run for **at least 5–15 minutes** before use (purges air); check the airflow alarm/indicator.
+  2. **Disinfect** the work surface (e.g. 70 % ethanol, or an appropriate disinfectant followed by ethanol to remove residue).
+  3. Place all materials needed inside **before starting**, at least **10 cm (4 inches) back** from the front grille; do not block the front or rear grilles.
+  4. Work in the **centre or rear**, moving from **clean to dirty** areas; keep the sash at the marked height.
+  5. Move arms **slowly** in and out, perpendicular to the opening, to avoid disrupting the air curtain; minimise traffic and door opening near the cabinet.
+  6. **Avoid open flames** (disrupt airflow and can damage HEPA filters) – use disposable loops or electric micro-incinerators.
+  7. Keep a discard container (with disinfectant) inside the cabinet.
+  8. After work: close containers, disinfect items before removal, **disinfect the surface**, let the cabinet run for **5–10 minutes**, then switch off (and switch on UV only if used per local policy – **UV is not a substitute** for chemical disinfection).
+- **Certification**: BSCs must be **tested and certified** at installation, after relocation or filter change, and at least **annually** (inflow velocity, downflow, HEPA filter integrity, smoke pattern) according to standards such as **NSF/ANSI 49** or **EN 12469**.
+
+## 3. Chemical hazards and safety data sheets
+- **Chemical hazards in the laboratory**: **flammable** (ethanol, methanol, acetone, xylene, diethyl ether), **corrosive** (concentrated acids and alkalis, phenol, glacial acetic acid), **toxic** (sodium azide in reagents, cyanide-containing Drabkin's reagent, mercury, methanol), **carcinogenic** (**formaldehyde/formalin**, benzidine, chromic acid, some stains), **oxidisers** (peroxides, nitrates, perchloric acid), **irritants and sensitisers** (glutaraldehyde, latex), **reactive** (sodium azide forms **explosive metal azides** in copper/lead drain pipes – flush with plenty of water or avoid drain disposal).
+- **Globally Harmonized System (GHS)** of classification and labelling – the **UN** system used worldwide; labels contain a **product identifier**, **signal word** (**"Danger"** for severe hazards, **"Warning"** for less severe), **hazard pictograms** (red-bordered diamonds), **hazard statements (H-codes)**, **precautionary statements (P-codes)** and supplier details.
+
+| GHS pictogram | Hazard | Lab examples |
+|---|---|---|
+| **Flame** | Flammable | Ethanol, methanol, xylene, acetone |
+| **Flame over circle** | Oxidiser | Hydrogen peroxide (concentrated), potassium permanganate |
+| **Corrosion** | Corrosive to skin, eyes and metals | Concentrated HCl, H₂SO₄, NaOH |
+| **Skull and crossbones** | Acute toxicity (severe) | Potassium cyanide, sodium azide (pure), mercury compounds |
+| **Health hazard** (person with star) | Carcinogen, mutagen, reproductive toxin, respiratory sensitiser | Formaldehyde, benzene |
+| **Exclamation mark** | Irritant, harmful, skin sensitiser | Dilute acids, many reagents |
+| **Gas cylinder** | Gas under pressure | CO₂, nitrogen, oxygen cylinders |
+| **Exploding bomb** | Explosive | Picric acid (dry) |
+| **Environment** | Aquatic toxicity | Mercury, some disinfectants |
+
+- **Safety data sheet (SDS)** – formerly MSDS; a **16-section** document supplied with every hazardous chemical. Key sections: **1 identification**, **2 hazard identification**, 3 composition, **4 first-aid measures**, **5 fire-fighting measures**, **6 accidental release (spill) measures**, **7 handling and storage**, **8 exposure controls/PPE**, 9 physical and chemical properties, 10 stability and reactivity, 11 toxicology, 12 ecology, **13 disposal**, 14 transport, 15 regulatory, 16 other information.
+  - Keep SDSs **accessible** (binder or electronic) in the work area; read before first use; train staff.
+- **Safe chemical handling**:
+  - Use the **smallest practical quantity**; keep containers labelled and closed.
+  - Work with volatile, toxic or corrosive chemicals in a **chemical fume hood** (which protects the operator from fumes – a BSC is not a fume hood).
+  - **Formalin** – use in ventilated areas or with local exhaust; monitor exposure; store tightly closed.
+  - **Mercury spills** (thermometers) – use a **mercury spill kit**; never vacuum or sweep; many countries are phasing out mercury devices (Minamata Convention).
+  - Transport chemicals in **secondary containers/carriers**; never carry large bottles by the neck.
+  - Know the location of **eye-wash stations** and **safety showers** – test eye-wash stations **weekly**.
+- **Chemical first aid**: skin or eye contact – **flush with running water for at least 15 minutes** (eyes held open, remove contact lenses, remove contaminated clothing), seek medical attention with the SDS; inhalation – move to fresh air; ingestion – do not induce vomiting unless the SDS advises; seek medical help.
+
+## 4. Fire and electrical safety
+- **Fire triangle** – heat, fuel and oxygen; remove one to stop a fire. Laboratory fire sources: flammable solvents, Bunsen burners and spirit lamps, hot plates, overloaded sockets, faulty wiring, oxygen enrichment.
+- **Classes of fire and extinguishers** (classification varies slightly by country):
+
+| Fire class | Fuel | Suitable extinguisher |
+|---|---|---|
+| **A** | Ordinary combustibles – paper, wood, cloth, plastics | Water, foam, ABC dry powder |
+| **B** | Flammable liquids – ethanol, xylene, petrol | Foam, CO₂, dry powder (**not water jet**) |
+| **C** | Flammable gases (European/Indian classification); electrical in the US system | Dry powder; shut off gas supply |
+| **Electrical** | Live electrical equipment | **CO₂** or dry powder (**never water or foam**) |
+| **D** | Combustible metals | Special dry powder |
+| **K / F** | Cooking oils and fats | Wet chemical |
+
+- **CO₂ extinguishers** are preferred for **electrical equipment and analysers** because they leave no residue.
+- **Fire response – RACE and PASS**:
+  - **RACE** – **R**escue (remove people in immediate danger), **A**larm (raise the alarm, call the fire service/hospital code), **C**ontain (close doors and windows; switch off gas and equipment if safe), **E**xtinguish (if small and safe) or **E**vacuate.
+  - **PASS** (using an extinguisher) – **P**ull the pin, **A**im at the **base** of the fire, **S**queeze the handle, **S**weep side to side.
+- **Fire prevention**: store flammables in **approved cabinets** and minimal quantities on benches; keep away from heat and sparks; never leave burners unattended; keep exits and corridors clear; know the **evacuation route and assembly point**; hold **fire drills** regularly; check extinguishers monthly and service annually; never use lifts during fire.
+- **Electrical safety**:
+  - Use **properly earthed (grounded)** three-pin plugs; do not overload sockets or use multiple adapters; use **voltage stabilisers/UPS** for analysers.
+  - Inspect cables and plugs for damage; do not run cables across walkways or near water.
+  - Keep **liquids away** from electrical equipment; never handle electrical equipment with wet hands.
+  - **Switch off and unplug** before cleaning or servicing; **lock-out/tag-out** faulty equipment ("Do not use") and report.
+  - Install **residual current devices (RCD/RCCB/ELCB)** to cut supply on earth leakage.
+  - **Electric shock first aid**: do not touch the casualty until the **power is switched off** (or separate them with a dry non-conducting object), call for help, start **CPR** if not breathing normally, treat burns.
+- **Other physical hazards**: compressed gas cylinders (secure upright with chains, cap valves, transport on trolleys), **cryogenic** liquids such as liquid nitrogen (cryo-gloves, face shield, ventilation – risk of asphyxiation), **UV light** (eye and skin protection), **heat and steam** (autoclaves, ovens), **ergonomic** hazards (microscopy, pipetting – take breaks, adjust chair height), noise, slips and trips.
+
+## 5. Spills, exposures and incident management
+- **Spill kit** – every laboratory should have **biological** and **chemical** spill kits containing: PPE (gloves – including heavy-duty, gown/apron, eye protection, mask/respirator, shoe covers), absorbent material (paper towels, absorbent pads, granules), **disinfectant** (e.g. **sodium hypochlorite 1 %** – 10,000 ppm available chlorine – for blood spills; prepared fresh), **forceps/scoop and dustpan** for broken glass, biohazard bags, sharps container, **neutralisers** for acids/alkalis, warning signs, and instructions.
+- **Biological spill procedure (blood or culture, on a bench or floor)**:
+  1. **Alert** others and keep them away; if a large aerosol-generating spill occurs (e.g. culture flask broken outside a BSC), **leave the area for 30 minutes** to let aerosols settle.
+  2. Put on **PPE**.
+  3. **Cover** the spill with absorbent paper/cloth.
+  4. **Pour disinfectant** (e.g. 1 % hypochlorite) gently **from the edges inwards** over the cover.
+  5. Leave for the **contact time** (at least **10–30 minutes**, depending on disinfectant and spill).
+  6. Pick up broken glass with **forceps/scoop**, never hands; place in a sharps container.
+  7. Wipe up the material and place it in a **biohazard (yellow/red) bag**; clean the area again with disinfectant, then water/detergent.
+  8. Remove PPE, wash hands, **report and document** the incident.
+- **Spill inside a BSC**: keep the cabinet running, cover and disinfect inside, wipe all surfaces including walls; if material entered the grilles, disinfect the drain pan.
+- **Chemical spill procedure**: identify the chemical and consult the **SDS**; evacuate and ventilate for large or highly toxic/volatile spills; remove ignition sources for flammables; wear appropriate PPE; **contain** with absorbent (spill pillows, vermiculite, sand); **neutralise** acids with sodium bicarbonate and alkalis with weak acid (citric acid) as per kit; collect into a labelled chemical waste container; report.
+- **Occupational exposure (needle-stick, splash)** – **first aid immediately**:
+  - **Percutaneous injury**: **wash with soap and running water**; let it bleed freely (do **not** squeeze, scrub or suck); do not apply bleach or strong antiseptics to the wound.
+  - **Mucous membrane/eye splash**: **flush with water or saline** for at least **10–15 minutes**.
+  - **Report immediately** to the supervisor and occupational health/infection control.
+  - **Risk assessment** of the exposure and source patient (HIV, HBV, HCV testing with consent).
+  - **HIV PEP** – start as soon as possible, **ideally within 2 hours** and **not later than 72 hours**, for **28 days** (per national guidelines); hepatitis B immunoglobulin and/or vaccine depending on vaccination and antibody status; follow-up testing (e.g. 6 weeks, 3 months, 6 months).
+  - Document in the **exposure register**; ensure confidentiality and support.
+- **Incident reporting** – all accidents, near-misses, spills and exposures are reported and analysed (root cause), corrective actions taken, and trends reviewed by the safety committee – a **no-blame culture** encourages reporting.
+
+## 6. Laboratory waste segregation
+- **Principles**: segregate waste **at the point of generation** into colour-coded containers; never mix; **pre-treat** (disinfect/autoclave) infectious laboratory waste such as cultures **on site** before disposal; use **puncture-proof sharps containers**; never recap needles; fill bags and containers to **three-quarters** only; label with biohazard symbol, date and source; store in a secure area and hand over to authorised treatment facilities with **records/manifests**.
+- **WHO approach** – categories include **infectious waste**, **pathological waste**, **sharps**, **pharmaceutical**, **cytotoxic**, **chemical**, **radioactive** and **general (non-hazardous)** waste; about **85 %** of healthcare waste is non-hazardous and **15 %** hazardous.
+
+> In India: the **Bio-Medical Waste Management Rules, 2016** (amended 2018, 2019) prescribe colour coding:
+> - **Yellow** – human anatomical waste, soiled waste (dressings, cotton contaminated with blood), expired medicines, chemical waste, **microbiology and biotechnology laboratory waste** (cultures, stocks, specimens – **pre-treated on site by autoclaving/microwaving** as per WHO/NACO guidelines), discarded linen – incinerated or as specified.
+> - **Red** – contaminated **recyclable** waste: tubing, bottles, IV sets, catheters, urine bags, syringes without needles, **gloves**, vacutainers (after disinfection) – autoclaved/microwaved, shredded and recycled.
+> - **White (translucent)** – **sharps**: needles, syringes with fixed needles, scalpels, blades – in **puncture-proof, leak-proof, tamper-proof** containers.
+> - **Blue** – **glassware** (broken or discarded, contaminated glass including slides and vials) and metallic body implants – in **cardboard boxes with blue marking**, disinfected before disposal.
+> - **Barcoding** of bags and containers; treatment within **48 hours** by a **Common Bio-medical Waste Treatment Facility (CBWTF)**; annual reports to the **State Pollution Control Board**; **liquid waste** disinfected before draining; training and immunisation of waste handlers.
+
+- **Chemical waste**: collect in **compatible, labelled containers** (e.g. halogenated vs non-halogenated solvents, acids, alkalis, heavy metals); never pour into sinks unless permitted after neutralisation and dilution; dispose through licensed hazardous waste handlers.
+- **Liquid infectious waste** (e.g. used blood samples, body fluids) – disinfect (e.g. with hypochlorite or autoclave) before disposal into drains as permitted.
+
+## 7. Personal protective equipment
+- **PPE** – equipment worn to minimise exposure to hazards; effective only when **selected for the risk, fitted correctly, used consistently and removed safely**.
+
+| PPE item | Protects against | Notes |
+|---|---|---|
+| **Laboratory coat/gown** | Splashes to skin and clothing | Long-sleeved, closed front (back-opening gowns for BSL-3); **never worn outside the laboratory** (canteens, offices); laundered by the institution |
+| **Gloves** | Contact with blood, body fluids, chemicals | **Nitrile** preferred (latex allergy); change between tasks and when torn; heavy-duty gloves for cleaning and spills; cryo- and heat-resistant gloves for specific tasks; never touch phones, door handles or keyboards with gloved hands |
+| **Eye protection** | Splashes, aerosols, flying particles | Safety glasses with side shields, goggles for chemical splashes; **face shield** for large splash risk |
+| **Masks and respirators** | Inhalation of aerosols | Surgical masks protect against splashes; **N95/FFP2 respirators** (fit-tested) for TB and airborne pathogens; PAPRs in BSL-3 |
+| **Closed footwear** | Spills, dropped sharps | No sandals or open shoes |
+| **Aprons** | Chemical and splash protection | Plastic or rubber aprons for staining, cleaning, chemical handling |
+
+- **Donning order** (typical): hand hygiene → gown → mask/respirator (fit check) → eye protection/face shield → gloves (over gown cuffs).
+- **Doffing order** (removing safely – most contaminated first): **gloves** → hand hygiene → eye protection/face shield → gown → mask/respirator (by the straps, without touching the front) → **hand hygiene**.
+- **Hand hygiene** – the single most important infection-prevention measure: wash with soap and water (40–60 seconds) or use alcohol-based hand rub (20–30 seconds) using the **WHO steps**; after removing gloves, after handling samples, before leaving the lab and before eating.
+
+## Summary
+- Laboratory infections occur by inhalation of aerosols, sharps injury, mucous membrane splashes and ingestion; agents are grouped into WHO risk groups 1–4 and work is done at biosafety levels 1–4 (most clinical labs BSL-2, TB culture BSL-3), with WHO's 2020 manual stressing risk assessment and the hierarchy of controls.
+- Class I BSCs protect operator and environment, Class II also protects the sample and is standard in microbiology, Class III gives maximum containment; laminar-flow benches are not BSCs; use BSCs with warm-up, no flames, materials 10 cm inside, slow arm movement, disinfection and annual certification.
+- Chemical hazards include flammable, corrosive, toxic, carcinogenic, oxidising and reactive substances; GHS labels use signal words, pictograms and H/P statements; 16-section SDSs give first aid, spill, storage, PPE and disposal information; use fume hoods and flush exposures for 15 minutes.
+- Fire safety uses the fire triangle, correct extinguishers (CO₂ for electrical), RACE and PASS, flammable cabinets and drills; electrical safety needs earthing, no overloading, keeping liquids away, lock-out/tag-out, RCDs and safe rescue from shock.
+- Spills are managed with spill kits: cover, apply disinfectant from the edges inwards, wait the contact time, remove glass with forceps and document; chemical spills follow the SDS; needle-sticks are washed with soap and water and reported at once, with HIV PEP ideally within 2 hours and no later than 72 hours.
+- Waste is segregated at source into colour-coded containers, with laboratory cultures pre-treated on site; India's BMW Rules 2016 use yellow, red, white and blue categories with barcoding and 48-hour treatment by CBWTFs.
+- PPE (coats, nitrile gloves, eye protection, masks/respirators, closed shoes, aprons) is selected for the risk and donned and doffed in the correct order, always followed by hand hygiene.
+
+## Check your understanding
+1. What are the main routes of laboratory-acquired infection?
+2. Describe the four WHO risk groups with one example each.
+3. Compare BSL-2 and BSL-3 laboratories.
+4. What is the hierarchy of controls?
+5. Compare Class I, II and III biological safety cabinets. Why is a laminar-flow bench not a BSC?
+6. List six rules for working in a Class II BSC.
+7. What information is shown on a GHS label? Name five pictograms with examples.
+8. List six key sections of a safety data sheet.
+9. Which extinguisher is used for an electrical fire? Explain RACE and PASS.
+10. List six electrical safety rules for the laboratory.
+11. Describe the procedure for cleaning a blood spill on a bench.
+12. What should you do immediately after a needle-stick injury?
+13. State the Indian BMW colour codes for laboratory cultures, gloves, needles and broken slides.
+14. Give the correct order for donning and doffing PPE.
+
+## Answers
+1. Inhalation of aerosols, percutaneous injury (needle-stick, broken glass), mucous membrane splashes and ingestion.
+2. Group 1 – low individual and community risk (E. coli K-12); group 2 – moderate individual, low community risk (Staphylococcus aureus, HBV); group 3 – high individual, low community risk (M. tuberculosis cultures); group 4 – high individual and community risk (Ebola).
+3. BSL-2 – restricted access, biohazard signs, PPE, BSC for aerosol work, autoclave available, used for most clinical labs; BSL-3 – adds controlled access with anteroom, negative-pressure directional airflow, HEPA exhaust, all open work in BSCs, respirators and medical surveillance (e.g. TB culture).
+4. Elimination or substitution, engineering controls, administrative controls and PPE as the last line of defence.
+5. Class I protects operator and environment only; Class II adds downward HEPA-filtered airflow that also protects the sample; Class III is a gas-tight glove box for maximum containment; a laminar-flow bench blows filtered air towards the operator, protecting only the product.
+6. Any six: run for 5–15 minutes before use, disinfect the surface, load materials beforehand at least 10 cm inside, do not block grilles, work clean to dirty in the centre or rear, move arms slowly, avoid flames, keep a discard container inside, disinfect after use and run 5–10 minutes, certify annually.
+7. Product identifier, signal word, hazard pictograms, hazard and precautionary statements, supplier details; e.g. flame (ethanol), corrosion (concentrated HCl), skull and crossbones (potassium cyanide), health hazard (formaldehyde), exclamation mark (irritants), gas cylinder (CO₂), oxidiser (concentrated hydrogen peroxide).
+8. Any six: identification, hazard identification, first-aid measures, fire-fighting measures, accidental release measures, handling and storage, exposure controls/PPE, disposal.
+9. CO₂ (or dry powder); RACE – rescue, alarm, contain, extinguish or evacuate; PASS – pull the pin, aim at the base, squeeze, sweep.
+10. Any six: earthed plugs, no overloaded sockets, stabilisers/UPS, inspect cables, no cables across walkways, keep liquids away, no wet hands, unplug before cleaning, lock-out/tag-out faulty equipment, RCD protection, switch off power before helping a shock victim.
+11. Alert others, wear PPE, cover with absorbent paper, pour 1 % hypochlorite from the edges inwards, wait 10–30 minutes, remove glass with forceps into a sharps container, wipe into a biohazard bag, clean again, remove PPE, wash hands, report.
+12. Wash with soap and running water and let it bleed without squeezing or scrubbing, report immediately, have the exposure and source assessed, start HIV PEP if indicated (ideally within 2 hours, no later than 72 hours) and hepatitis B prophylaxis as needed, document and follow up.
+13. Cultures – yellow (pre-treated on site); gloves – red; needles – white puncture-proof container; broken slides – blue cardboard box.
+14. Donning – hand hygiene, gown, mask/respirator, eye protection, gloves; doffing – gloves, hand hygiene, eye protection, gown, mask/respirator, hand hygiene.
+
+=== Unit 5 – Quality in the Laboratory: Study Notes
+## What you will learn in this unit
+- Quality concepts – accuracy, precision, errors and the quality management system
+- Internal quality control and control materials
+- Statistics for QC – mean, SD, CV
+- Levey–Jennings charts and Westgard rules
+- External quality assessment schemes
+- Calibration, traceability and measurement uncertainty
+- Documentation, SOPs and quality indicators
+- ISO 15189 and accreditation
+
+> Why this matters to you: a laboratory result is only useful if it is correct, timely and comparable. Quality control tells you whether today's results can be trusted before they reach a patient. Accredited laboratories prove their quality to patients, doctors and insurers – and every technologist's daily QC work is the foundation of that trust.
+
+## 1. Quality concepts
+- **Quality** in the laboratory – results that are **accurate, reliable, timely and properly reported**, meeting the needs of patients and clinicians.
+- **Quality management system (QMS)** – the coordinated activities that direct and control a laboratory with regard to quality. The **WHO/CLSI model** describes **12 Quality System Essentials (QSEs)**: **organisation, personnel, equipment, purchasing and inventory, process control (QC and sample management), information management, documents and records, occurrence (non-conformity) management, assessment (internal and external audits, EQA), process improvement, customer service, facilities and safety**.
+- **Quality control (QC)** checks the **analytical process**; **quality assurance (QA)** covers the **whole testing process**; the **QMS** covers everything the laboratory does.
+- **Key terms**:
+
+| Term | Meaning |
+|---|---|
+| **Accuracy (trueness)** | Closeness of the measured value to the **true value**; affected by **systematic error (bias)** |
+| **Precision** | Closeness of **repeated measurements** to each other; affected by **random error**; expressed as **SD or CV** |
+| **Systematic error** | Consistent shift in one direction – e.g. wrong calibration, deteriorated reagent, wrong wavelength, temperature error |
+| **Random error** | Unpredictable variation – e.g. pipetting variation, bubbles, electrical fluctuations |
+| **Total error** | Combined effect of bias and imprecision on a single result |
+| **Sensitivity (analytical)** | The smallest amount that can be detected (limit of detection) |
+| **Specificity (analytical)** | Ability to measure only the intended analyte without interference |
+| **Linearity / reportable range** | The range over which results are proportional and reliable |
+| **Reference interval** | The range of values in a healthy reference population (usually central 95 %) |
+
+- **Target illustration**: shots grouped tightly at the centre = accurate and precise; tightly grouped away from the centre = precise but inaccurate (bias); scattered around the centre = accurate on average but imprecise; scattered away from centre = neither.
+- **Method verification/validation** – before a new test is used for patients, the laboratory **verifies** the manufacturer's claims (precision, trueness/bias by comparison with the existing method, reportable range, reference interval) or **validates** in-house/modified methods fully (ISO 15189).
+
+## 2. Internal quality control
+- **Internal quality control (IQC)** – the **daily** process of testing **control materials** of known (expected) values with patient samples to detect errors **before results are released**.
+- **Control materials**:
+  - Usually **human serum- or blood-based** materials with stable, known ranges, ideally behaving like patient samples (**commutability**).
+  - **At least two levels** – e.g. **normal** and **abnormal** (high or low), preferably near **medical decision limits** (e.g. glucose around 126 mg/dL, potassium near 6.0 mmol/L); three levels for some analytes such as haematology and immunoassays.
+  - **Assayed** (manufacturer provides expected ranges) or **unassayed**; **third-party controls** (independent of the reagent manufacturer) are preferred by ISO 15189 because they detect reagent and calibrator problems better.
+  - **Controls are different from calibrators** – calibrators set the measurement scale; controls check it. Never use the same material as both.
+- **Frequency** – at least **once per run or per day** for each analyte, and after calibration, maintenance, reagent lot change or troubleshooting; more frequently for high-volume or unstable tests (e.g. each shift); qualitative tests run **positive and negative controls** each run/day.
+- **Handling controls** – reconstitute with accurate volumetric pipettes using the correct diluent; mix gently; observe stability after opening; store correctly; treat like patient samples.
+- **QC in different sections**: biochemistry and immunoassay (control sera, LJ charts); haematology (commercial control blood, three levels; daily background count; moving averages such as **Bull's algorithm** for red-cell indices); microbiology (**stock control strains** such as ATCC *E. coli* 25922, *S. aureus* 25923/29213, *P. aeruginosa* 27853 to check media, stains, biochemical tests and antibiotic discs); blood bank (reagent QC with known cells); histopathology (control tissue for special stains and immunohistochemistry).
+
+## 3. QC statistics
+- **Mean (x̄)** – the average of a series of control results: **x̄ = Σx ÷ n**.
+- **Standard deviation (SD)** – measures the **spread** (imprecision) of results around the mean: **SD = √[Σ(x − x̄)² ÷ (n − 1)]**.
+- **Coefficient of variation (CV%)** – SD expressed as a percentage of the mean: **CV% = (SD ÷ x̄) × 100** – allows comparison of precision between levels, methods and laboratories.
+- **Establishing the laboratory's own mean and SD** – run the new control lot for at least **20 data points on 20 different days** (or a provisional range from fewer runs, updated later); exclude outliers per policy; set **control limits** at **mean ± 2 SD** (warning) and **mean ± 3 SD** (rejection).
+- **Gaussian (normal) distribution**: about **68 %** of results fall within **±1 SD**, **95 %** within **±2 SD** and **99.7 %** within **±3 SD**. So, by chance alone, about **1 in 20** results falls outside ±2 SD, while results outside ±3 SD are very unlikely without a real error.
+- **Worked example**: glucose control results over 10 days (mg/dL): 98, 102, 100, 97, 103, 101, 99, 100, 104, 96.
+  - Sum = 1000; **mean = 100 mg/dL**.
+  - Deviations squared: 4, 4, 0, 9, 9, 1, 1, 0, 16, 16 → sum = 60; variance = 60 ÷ 9 = 6.67; **SD ≈ 2.58 mg/dL**.
+  - **CV% = 2.58 ÷ 100 × 100 ≈ 2.6 %**.
+  - Limits: ±2 SD = **94.8–105.2**; ±3 SD = **92.3–107.7 mg/dL**.
+- **Bias%** = (laboratory mean − target value) ÷ target × 100.
+- **Total allowable error (TEa)** – the maximum error that is clinically acceptable for a test, from sources such as **biological variation** databases (EFLM), **CLIA** limits or professional recommendations; **Sigma metric = (TEa% − |Bias%|) ÷ CV%** – **six sigma** is world-class; methods below **3 sigma** need strict QC rules and improvement.
+
+## 4. Levey–Jennings charts and Westgard rules
+- **Levey–Jennings (LJ) chart** – a graph of **control values (y-axis)** against **run/day (x-axis)**, with horizontal lines at the **mean** and at **±1, ±2 and ±3 SD**. Plotting each control result shows **shifts, trends and outliers** visually. One chart per analyte per control level per lot.
+- **Patterns on LJ charts**:
+  - **Shift** – several consecutive points on **one side of the mean** at a new level – suggests **systematic error** (new reagent/calibrator lot, calibration error, change in temperature, wrong wavelength, new operator technique).
+  - **Trend** – points **gradually moving** in one direction over consecutive days – suggests progressive deterioration (reagent or lamp ageing, evaporating or deteriorating control, accumulating debris).
+  - **Increased scatter** – suggests **random error** (bubbles, pipetting problems, electrical instability, poor mixing).
+- **Westgard multirules** – a set of statistical rules applied to control results to decide whether to **accept or reject** a run, designed to detect errors while keeping **false rejections** low:
+
+| Rule | Meaning | Error type | Action |
+|---|---|---|---|
+| **1₂s** | One control exceeds **mean ± 2 SD** | — | **Warning** – inspect with other rules; not rejection on its own (in classic multirule) |
+| **1₃s** | One control exceeds **mean ± 3 SD** | **Random** (or large systematic) | **Reject** |
+| **2₂s** | **Two consecutive** controls (same level) or two levels in the same run exceed **2 SD on the same side** | **Systematic** | **Reject** |
+| **R₄s** | One control exceeds **+2 SD** and another **−2 SD** in the same run (range > 4 SD) | **Random** | **Reject** |
+| **4₁s** | **Four consecutive** controls exceed **1 SD on the same side** | **Systematic** | **Reject** (or recalibrate/maintain) |
+| **10ₓ** | **Ten consecutive** controls fall on the **same side of the mean** | **Systematic** | **Reject** (or investigate bias) |
+
+- Variants include **4₁s**, **8ₓ**, **12ₓ**, and **2 of 3₂s** when three control levels are used. Laboratories choose rules based on the **sigma metric** of each test ("Westgard Sigma Rules") – high-sigma tests need fewer rules; low-sigma tests need more rules and more controls.
+- **When QC fails – what to do**:
+  1. **Do not report patient results** from the run; hold them.
+  2. **Do not simply repeat the control** hoping it falls within limits (repeat only once if an obvious one-off error such as a bubble is suspected, then investigate).
+  3. **Identify the error type** from the rule violated (random or systematic).
+  4. **Investigate the cause** – check control material (correct lot, reconstitution, expiry), reagents (lot, expiry, storage, open stability), calibration (recent? new lot?), instrument (maintenance, lamp, temperature, probe, water quality), operator and environment.
+  5. **Correct** the problem (e.g. new reagent, recalibrate, maintenance).
+  6. **Rerun controls**; when acceptable, **retest patient samples** from the failed run (and from earlier runs back to the last acceptable QC, if the error may have affected them).
+  7. **Document** the failure, investigation, corrective action and outcome in the QC log; inform clinicians and issue **amended reports** if incorrect results were already released.
+- **Worked example**: glucose control mean 100, SD 2.5. Day 12 result = 108 → exceeds +3 SD (107.5) → **1₃s violation – reject**; random error likely → check for bubbles, sample probe clot, reagent mixing; correct, rerun controls, then patient samples.
+
+## 5. External quality assessment
+- **External quality assessment (EQA)** – also called **proficiency testing (PT)** – an independent organisation sends **unknown samples** to many participating laboratories; each laboratory tests them **like patient samples** and returns results; the provider compares results with **peer groups** and **target values** and sends a **performance report**.
+- **Purpose**: assess **accuracy (bias)** compared with other laboratories, detect problems not seen in IQC, improve comparability, educate, and meet **accreditation requirements** (ISO 15189 requires participation in EQA/PT for every test where available, or **alternative assessment** such as split-sample exchange with another lab).
+- **Performance scores**:
+  - **Standard deviation index (SDI) / z-score** = (laboratory result − peer group mean) ÷ peer group SD. **|z| ≤ 2** – satisfactory; **2 < |z| < 3** – questionable/warning; **|z| ≥ 3** – unsatisfactory, requires investigation.
+  - Some schemes use **percentage deviation** from the target or scoring systems (e.g. **VIS – variance index score** in some Indian and UK schemes).
+- **Responding to unsatisfactory EQA**: check clerical errors first (transcription, units, wrong sample), then sample handling, method/instrument, calibration, reagents; take **corrective action**; document; review trends across several surveys.
+- **Rules for participation**: test EQA samples by **routine staff using routine methods**; do **not** send them to another laboratory or repeat them more than patient samples; **never collude** with other participants.
+- **Examples of EQA providers**: **RIQAS (Randox)**, **Bio-Rad EQAS**, **CAP proficiency testing** (USA), **UK NEQAS**, WHO programmes.
+
+> In India: EQAS providers include **AIIMS New Delhi** (clinical biochemistry and others), **CMC Vellore** (biochemistry, haematology, microbiology), **PGIMER Chandigarh**, the **Indian Association of Pathologists and Microbiologists (IAPM) EQAS**, **NACO** EQAS for HIV testing through its reference laboratory network, and **ICMR**/national programmes for TB (through **NTEP** National Reference Labs and IRLs) and malaria; **NABL** requires accredited laboratories to participate in EQAS from NABL-recognised providers.
+
+## 6. Calibration and traceability
+- **Calibration** – establishing the relationship between the **instrument signal** (absorbance, voltage, counts) and the **concentration** of the analyte using **calibrators** of known value.
+  - **When to calibrate**: at installation, as recommended by the manufacturer (e.g. each reagent lot, every specified number of days), after major maintenance or part replacement (e.g. lamp), when **QC shows a shift/trend** or failure not corrected otherwise, and after EQA failures related to bias.
+  - **Calibration verification** – checking calibration with materials of known values across the reportable range (e.g. at least every 6 months per CLIA).
+  - Record calibration date, lot of calibrator, results and acceptance.
+- **Metrological traceability** – the property of a measurement result whereby it can be related to a **reference** (preferably **SI units**) through an **unbroken chain of calibrations**, each contributing to measurement uncertainty.
+  - Chain: **SI unit → primary reference material / reference measurement procedure (e.g. NIST, IRMM/JRC, WHO International Standards) → secondary reference materials → manufacturer's master calibrator → product calibrator → routine patient result**.
+  - Organisations: **JCTLM** (Joint Committee for Traceability in Laboratory Medicine) lists reference materials and methods; **ISO 17511** describes traceability for in-vitro diagnostics.
+  - Traceability ensures that a glucose of 100 mg/dL in one laboratory means the same in another anywhere in the world (e.g. **HbA1c standardised to IFCC/NGSP**, **creatinine traceable to IDMS**).
+- **Equipment calibration** (supporting equipment): **thermometers** (traceable to national standards), **balances** (with certified weights – daily check and annual external calibration), **pipettes** (Unit 3), **centrifuges** (tachometer), **timers**, **spectrophotometers** (wavelength and absorbance filters), **autoclaves** (temperature/pressure sensors). External calibration should be done by **ISO/IEC 17025-accredited calibration laboratories** issuing certificates.
+- **Measurement uncertainty (MU)** – a parameter characterising the **dispersion of values** that could reasonably be attributed to the measured quantity; ISO 15189 requires laboratories to **estimate MU** for quantitative tests (often from long-term IQC data – e.g. **expanded uncertainty U = 2 × combined standard uncertainty**, with bias considered) and make it available to users on request.
+
+## 7. Documentation, SOPs and quality indicators
+- **"If it is not documented, it was not done."** Documentation shows that procedures are standardised and allows tracing of every result.
+- **Document hierarchy (pyramid)**:
+  1. **Quality manual** – policies, scope, organisation, commitment to quality (top).
+  2. **Procedures** – how processes are carried out across the lab (e.g. document control, complaints, non-conformity management).
+  3. **Standard operating procedures (SOPs) / work instructions** – step-by-step instructions for each test and task.
+  4. **Forms and records** – filled forms, logs, worksheets, QC charts, results (bottom).
+- **Contents of a test SOP** (CLSI GP02 / ISO 15189): title and unique document number, version and effective date, purpose, **principle** of the method, **specimen requirements** (type, volume, container, patient preparation, stability, rejection criteria), **reagents, calibrators and controls** (preparation, storage), **equipment**, **step-by-step procedure**, **calibration and QC** (frequency, acceptance rules, actions on failure), **calculations**, **reportable range**, **reference intervals**, **critical values**, **interferences and limitations**, **safety precautions**, **result reporting and interpretation**, **references**, author, reviewer and **approver signatures**, review date.
+- **Document control**: every document is **uniquely identified**, **reviewed and approved** by authorised persons before use, issued in **current version only** at points of use, **reviewed periodically** (e.g. annually), changes tracked, **obsolete versions withdrawn** and archived (marked "obsolete"), with a **master list** of documents.
+- **Records** – QC data, calibration and maintenance logs, temperature charts, reagent logs, staff training and competency records, incident and complaint records, audit reports, EQA results, patient results and requests; **retention periods** defined (e.g. patient reports and QC records for several years per regulations).
+- **Personnel competency** – training records and **competency assessment** (direct observation, review of results, blind samples, written tests) at least annually and after six months for new staff.
+- **Non-conformity and CAPA** – any deviation (QC failure, complaint, incident, audit finding) is recorded, investigated for **root cause** (5 Whys, fishbone), and addressed by **corrective action** (fix the cause) and **preventive action** (prevent occurrence elsewhere), with effectiveness checked.
+- **Internal audits** – planned audits of all processes at least annually; **management review** of quality indicators, audits, EQA, complaints and improvement at least annually.
+- **Quality indicators** – measurable data used to monitor performance across the total testing process. Examples (IFCC Model of Quality Indicators):
+
+| Phase | Quality indicator examples |
+|---|---|
+| **Pre-analytical** | % samples rejected (haemolysed, clotted, insufficient), % mislabelled samples, % requests with errors, phlebotomy waiting time |
+| **Analytical** | % IQC failures, EQA performance (% unsatisfactory), % tests repeated, equipment downtime |
+| **Post-analytical** | TAT (% within target), % critical values communicated within target time, % amended/corrected reports |
+| **Support** | Customer (patient and clinician) satisfaction, complaints, staff training completion, needle-stick injuries |
+
+## 8. ISO 15189 and accreditation
+- **ISO 15189:2022 – Medical laboratories – Requirements for quality and competence** – the international standard for medical laboratory accreditation (the 2022 edition replaced 2012, with a **transition deadline of December 2025**; it integrated **point-of-care testing** requirements formerly in ISO 22870 and increased emphasis on **risk management** and **patient welfare**).
+- **Structure of ISO 15189:2022**:
+  - **Clause 4 – General requirements**: **impartiality**, **confidentiality**, requirements regarding patients.
+  - **Clause 5 – Structural and governance requirements**: legal entity, laboratory director, scope of activities, **risk management**.
+  - **Clause 6 – Resource requirements**: personnel (competence, training), facilities and environment, **equipment** (calibration, maintenance), reagents and consumables, service agreements, externally provided services.
+  - **Clause 7 – Process requirements**: pre-examination, examination (method verification/validation, measurement uncertainty, biological reference intervals), **ensuring validity of results (IQC, EQA)**, post-examination (reporting, critical results), non-conforming work, data control and information management, complaints, **continuity and emergency preparedness**.
+  - **Clause 8 – Management system requirements**: documentation, document and record control, actions to address risks and opportunities, **improvement**, **non-conformity and corrective action**, evaluations and **internal audits**, **management reviews**.
+- **Accreditation** – formal recognition by an authoritative body that a laboratory is **competent** to carry out specific tests (its **scope**); involves application, document review, **on-site assessment** by assessors and technical experts, closure of non-conformities, accreditation decision, **surveillance** assessments and **reassessment** (cycle usually 2–4 years).
+- **Accreditation bodies** – national bodies that are signatories to the **ILAC (International Laboratory Accreditation Cooperation) Mutual Recognition Arrangement**, so accreditation in one country is recognised internationally: e.g. **UKAS** (UK), **A2LA** (USA), **DAkkS** (Germany), **NATA** (Australia), **SANAS** (South Africa), **NABL** (India). **CAP** (College of American Pathologists) accreditation and **CLIA** certification are important in the USA.
+- **Benefits of accreditation**: confidence of patients, clinicians and insurers; international recognition of results; reduced errors through systematic quality management; staff competence; marketing advantage; often required for **empanelment** (insurance, government schemes) and clinical trials.
+- **WHO SLIPTA** (Stepwise Laboratory Quality Improvement Process Towards Accreditation) – a **star rating (0–5 stars)** system helping laboratories in resource-limited settings progress towards ISO 15189.
+
+> In India: **NABL (National Accreditation Board for Testing and Calibration Laboratories)**, a constituent board of the **Quality Council of India (QCI)**, accredits medical laboratories to **ISO 15189** (documents such as **NABL 112** – specific criteria for medical laboratories) and is an **ILAC MRA** signatory; NABL also offers **Medical Entry Level Testing Laboratories (MELT)** certification for small laboratories; **NABH** hospital accreditation standards include laboratory services; **AB PM-JAY** and other schemes prefer or require NABL-accredited labs; the **ICMR National Essential Diagnostics List** and **Indian Public Health Standards (IPHS)** define test availability at each level.
+
+## Summary
+- Laboratory quality means accurate, reliable, timely and properly reported results; the QMS covers 12 quality system essentials; accuracy relates to systematic error (bias) and precision to random error (SD, CV); new methods are verified or validated before use.
+- IQC tests at least two levels of commutable, preferably third-party, control material at least once per run or day and after calibration, maintenance or lot changes; each section has specific QC (control blood, ATCC strains, control tissues).
+- Mean, SD and CV% (SD ÷ mean × 100) from about 20 data points set control limits at ±2 SD and ±3 SD (68/95/99.7 % rule); bias, total allowable error and sigma metrics guide QC design.
+- Levey–Jennings charts show shifts and trends (systematic error) and scatter (random error); Westgard rules 1₂s (warning), 1₃s and R₄s (random) and 2₂s, 4₁s and 10ₓ (systematic) decide rejection; when QC fails, hold results, investigate, correct, rerun controls and patient samples, and document.
+- EQA/PT compares a laboratory's results on unknown samples with peers using z-scores (|z| ≤ 2 satisfactory, ≥ 3 unsatisfactory), tested routinely without collusion.
+- Calibration links signal to concentration; metrological traceability links results to SI units and reference materials; supporting equipment is calibrated by ISO/IEC 17025 laboratories; measurement uncertainty is estimated for quantitative tests.
+- Documentation follows a pyramid of quality manual, procedures, SOPs and records, with document control, competency assessment, CAPA, internal audits, management review and quality indicators across all phases.
+- ISO 15189:2022 (clauses 4–8: general, structural, resource, process and management system requirements) is the basis of accreditation by ILAC-recognised bodies such as UKAS, A2LA, NATA and NABL; WHO SLIPTA supports stepwise improvement.
+
+## Check your understanding
+1. Distinguish accuracy and precision, and systematic and random error, with examples.
+2. List the 12 Quality System Essentials.
+3. What are control materials? Why should at least two levels be used and why are third-party controls preferred?
+4. Distinguish calibrators and controls.
+5. Calculate the mean, SD and CV% for: 50, 52, 48, 51, 49.
+6. What percentage of results fall within ±1, ±2 and ±3 SD?
+7. What is a Levey–Jennings chart? Distinguish a shift and a trend.
+8. Explain the Westgard rules 1₂s, 1₃s, 2₂s, R₄s, 4₁s and 10ₓ and the type of error each detects.
+9. List the steps to take when IQC fails.
+10. What is EQA? How is a z-score calculated and interpreted?
+11. What is metrological traceability? Give an example.
+12. List twelve contents of a test SOP.
+13. Describe document control.
+14. Give two quality indicators for each phase of testing.
+15. Describe the structure of ISO 15189:2022 and name four accreditation bodies.
+
+## Answers
+1. Accuracy – closeness to the true value, affected by systematic error (bias) such as wrong calibration or deteriorated reagent; precision – closeness of repeated results, affected by random error such as pipetting variation or bubbles.
+2. Organisation, personnel, equipment, purchasing and inventory, process control, information management, documents and records, occurrence management, assessment, process improvement, customer service, facilities and safety.
+3. Stable materials with known expected values that behave like patient samples, run to check the analytical process; two levels cover the normal and abnormal ranges near decision limits; third-party controls are independent of the reagent manufacturer and detect reagent and calibrator problems better.
+4. Calibrators establish the relationship between signal and concentration; controls check that the calibrated system is producing correct results.
+5. Mean = 250 ÷ 5 = 50; squared deviations 0, 4, 4, 1, 1 = 10; variance = 10 ÷ 4 = 2.5; SD ≈ 1.58; CV ≈ 3.2 %.
+6. About 68 %, 95 % and 99.7 %.
+7. A graph of control values over time with lines at the mean and ±1, ±2 and ±3 SD; a shift is a sudden change to a new level with several points on one side of the mean; a trend is a gradual movement in one direction over consecutive runs.
+8. 1₂s – one control beyond 2 SD, warning; 1₃s – one beyond 3 SD, random error; 2₂s – two consecutive beyond 2 SD on the same side, systematic; R₄s – one above +2 SD and one below −2 SD in a run, random; 4₁s – four consecutive beyond 1 SD on the same side, systematic; 10ₓ – ten consecutive on one side of the mean, systematic.
+9. Hold patient results, avoid blind repetition of controls, identify the error type, investigate controls, reagents, calibration, instrument, operator and environment, correct the cause, rerun controls, retest affected patient samples, document and issue amended reports if needed.
+10. An external provider sends unknown samples to many laboratories and compares results; z = (lab result − peer mean) ÷ peer SD; |z| ≤ 2 satisfactory, 2–3 questionable, ≥ 3 unsatisfactory.
+11. Relating a result to a reference (ideally SI units) through an unbroken chain of calibrations; e.g. creatinine methods traceable to IDMS reference methods, HbA1c standardised to IFCC/NGSP.
+12. Any twelve: title and number, version and date, purpose, principle, specimen requirements, reagents, calibrators and controls, equipment, procedure steps, calibration and QC with actions on failure, calculations, reportable range, reference intervals, critical values, interferences and limitations, safety, reporting and interpretation, references, author/reviewer/approver signatures.
+13. Unique identification of documents, review and approval before use, current versions only at points of use, periodic review, tracked changes, withdrawal and archiving of obsolete versions, and a master list.
+14. Pre-analytical – sample rejection rate, mislabelled sample rate; analytical – IQC failure rate, unsatisfactory EQA rate; post-analytical – TAT within target, critical values communicated in time (also amended report rate).
+15. Clause 4 general (impartiality, confidentiality, patients), 5 structural and governance (director, scope, risk), 6 resources (personnel, facilities, equipment, reagents, services), 7 processes (pre-examination, examination, validity of results, post-examination, complaints, continuity), 8 management system (documents, risks, improvement, corrective action, audits, management review); bodies – UKAS, A2LA, DAkkS, NATA, SANAS, NABL (and CAP in the USA).
+
+=== Practical Guide – Laboratory Basics, Instrumentation & Quality
+## How to use this guide
+Each skill below lists the equipment, the step-by-step method and the common mistakes. ★ marks steps that are critical for safety or accuracy – an assessor will fail the attempt if a ★ step is missed. Practise each skill under supervision until you can perform it correctly three times in a row.
+
+## Skill 1 – Using the compound microscope (oil immersion)
+**You need:** microscope, stained blood smear or Gram-stained slide, immersion oil, lens paper, lens cleaner.
+1. Carry the microscope with one hand on the arm and one under the base; place it on a stable bench.
+2. Switch on with the light at its lowest setting, then adjust.
+3. Place the slide specimen-side up and secure it with the stage clips.
+4. Start with the 10× objective, raise the condenser and adjust the diaphragm.
+5. ★ Watching from the side, raise the stage close to the objective, then focus by moving it away while looking through the eyepieces.
+6. Adjust interpupillary distance and diopter; focus with the fine knob; move to 40×.
+7. Rotate the 40× objective aside, place one drop of oil on the area of interest.
+8. ★ Rotate the 100× objective into the oil – never swing the 40× through oil.
+9. Focus using only the fine adjustment; open the diaphragm for more light.
+10. ★ After use: lower the stage, remove the slide, clean oil from the 100× lens with lens paper, set the lowest objective, dim and switch off, cover.
+
+**Common mistakes:** using coarse focus at 100× (cracks slides, damages lenses), cleaning with tissue paper, leaving oil on the lens, carrying with one hand.
+
+## Skill 2 – Balancing and operating a centrifuge
+**You need:** bench-top centrifuge, capped sample tubes, empty tube of the same type, water, balance (for high-speed work).
+1. Inspect the rotor, buckets and tubes for cracks.
+2. ★ Cap all tubes.
+3. ★ Place tubes of equal volume and the same type directly opposite each other; for an odd number, prepare a water-filled balance tube of equal weight.
+4. Use sealed safety buckets for infectious or high-risk samples.
+5. ★ Close and latch the lid before starting.
+6. Set the speed (as RCF where possible) and time per SOP – e.g. serum separation about 1,000–1,300 × g for 10 minutes.
+7. Stay until full speed; ★ if there is noise or vibration, switch off, wait for a full stop and rebalance.
+8. ★ Open the lid only after the rotor has stopped completely.
+9. Remove tubes gently without disturbing the separated layers.
+10. If a tube has broken, keep the lid closed for 30 minutes, then clean with PPE and forceps and disinfect.
+
+**Common mistakes:** unequal volumes, different tube types opposite each other, uncapped tubes, opening while the rotor is still turning, slowing the rotor by hand.
+
+## Skill 3 – Gravimetric check of a micropipette
+**You need:** variable micropipette (e.g. 100–1000 µL), matching tips, calibrated analytical balance (0.1 mg readability), weighing vessel, distilled water at room temperature, thermometer, record sheet.
+1. Check the balance is level, calibrated and in a draught-free place; record room temperature.
+2. Set the pipette to the test volume (e.g. 1000 µL); fit a new tip.
+3. Pre-wet the tip by aspirating and dispensing water three times.
+4. Tare the weighing vessel.
+5. ★ Aspirate vertically with the tip 2–3 mm below the surface, releasing the plunger slowly.
+6. Dispense into the vessel against the wall to the second stop; record the weight.
+7. Repeat for 10 readings (tare each time or record cumulative weights).
+8. ★ Convert weights to volumes using the Z-factor (about 1.003 µL/mg at 20–22 °C).
+9. Calculate the mean volume, accuracy % = (mean − nominal) ÷ nominal × 100, and CV % = SD ÷ mean × 100.
+10. ★ Compare with ISO 8655 or manufacturer limits; label "Pass – next due …" or remove from use and send for service; record.
+
+**Worked example:** ten readings at 1000 µL give a mean of 994 µL with SD 3 µL → accuracy −0.6 %, CV 0.3 % → within typical limits (±0.8 %, ≤ 0.3 %).
+
+**Common mistakes:** pipetting at an angle, skipping pre-wetting, water colder than room temperature, draughts near the balance, using a damaged tip.
+
+## Skill 4 – Preparing normal saline and a serial dilution
+**Part A – 1 litre of 0.9 % normal saline**
+1. Calculate: 0.9 g per 100 ml → 9.0 g per litre.
+2. ★ Weigh 9.0 g of analytical-grade NaCl on a calibrated balance using a weighing boat.
+3. Dissolve in about 800 ml of distilled/deionised water in a beaker.
+4. Transfer to a 1-litre volumetric flask, rinsing the beaker into the flask.
+5. ★ Make up to the mark with the bottom of the meniscus at eye level; stopper and invert 10–15 times.
+6. Transfer to a clean reagent bottle.
+7. ★ Label: "Normal saline 0.9 % w/v", date prepared, expiry, storage, batch number, initials; record in the reagent log.
+
+**Part B – Doubling dilution series (1:2 to 1:64)**
+1. Label six tubes 1:2, 1:4, 1:8, 1:16, 1:32 and 1:64.
+2. Add 0.5 ml saline to each tube.
+3. Add 0.5 ml of sample to tube 1 and mix well (1:2).
+4. ★ Using a fresh tip, transfer 0.5 ml from tube 1 to tube 2 and mix; continue to tube 6.
+5. Discard 0.5 ml from tube 6 so all tubes hold equal volumes.
+6. After testing, report the titre as the reciprocal of the highest dilution showing a positive reaction.
+
+**Common mistakes:** using a beaker or cylinder for the final volume, adding water to acid in other preparations, no label, reusing tips between dilution steps, confusing "1 in 10" with "1:10" ratio notation.
+
+## Skill 5 – Plotting a Levey–Jennings chart and applying Westgard rules
+**You need:** 20 days of control data for one analyte and level, graph paper or spreadsheet.
+1. Calculate the mean and SD of the 20 baseline results.
+2. Draw the y-axis with lines at the mean and ±1, ±2 and ±3 SD; label the analyte, control lot, level and units.
+3. Plot each day's control result on the x-axis by date or run number and join the points.
+4. ★ Before releasing each run, check the new points against Westgard rules: 1₂s (warning), then 1₃s, 2₂s, R₄s, 4₁s and 10ₓ.
+5. ★ If a rejection rule is violated, hold patient results and follow the QC failure steps (investigate, correct, rerun controls and patients).
+6. Record any action taken on the chart or QC log and initial it.
+7. Review the chart monthly with the supervisor for shifts, trends and CV changes.
+
+**Practice exercise:** control mean 5.0 mmol/L, SD 0.1. Results on five days: 5.12, 5.14, 5.13, 5.15, 5.11. → Four consecutive results above +1 SD (5.1) → **4₁s violation** – systematic error; check calibration and reagent lot before reporting.
+
+**Common mistakes:** using the manufacturer's wide range instead of the lab's own SD, ignoring warnings, repeatedly rerunning controls until they pass, not documenting actions.
+
+## Skill 6 – Blood spill drill with the spill kit
+**You need:** spill kit (PPE, absorbent pads, 1 % hypochlorite freshly prepared, forceps/scoop, biohazard bag, sharps container, warning sign), simulated spill.
+1. ★ Alert people nearby and place a warning sign; keep others away.
+2. ★ Put on gloves (heavy-duty for glass), gown/apron, eye protection and mask.
+3. Cover the spill with absorbent pads.
+4. ★ Pour 1 % hypochlorite gently from the edges inwards over the pads.
+5. Leave for the required contact time (e.g. 10–30 minutes).
+6. ★ Pick up any broken glass with forceps or a scoop and place it in the sharps/blue glass container – never with hands.
+7. Collect pads into the yellow biohazard bag.
+8. Wipe the area again with disinfectant, then detergent and water.
+9. Remove PPE in the correct order and perform hand hygiene.
+10. ★ Complete the incident report and restock the spill kit.
+
+**Common mistakes:** wiping before disinfecting (spreads contamination), pouring disinfectant from the centre outwards, using hands for glass, forgetting to restock the kit.
+
+## Self-check: am I ready?
+- [ ] I can name the sections of the laboratory, explain the total testing process and list the most common pre-analytical errors.
+- [ ] I can state the order of draw and sample rejection criteria, and describe how to communicate a critical value.
+- [ ] I can identify laboratory glassware, clean it correctly and read a meniscus without parallax error.
+- [ ] I can calculate molarity, normality, % solutions and dilutions using C₁V₁ = C₂V₂ and convert mg/dL to mmol/L.
+- [ ] I know the water grades and how to label and store reagents safely.
+- [ ] ★ I can use oil immersion correctly and care for the microscope.
+- [ ] ★ I can balance and operate a centrifuge safely and respond to a tube breakage.
+- [ ] I can explain autoclave and hot-air oven cycles and their indicators.
+- [ ] I can apply the Beer–Lambert law and calculate results from a standard.
+- [ ] ★ I can check a micropipette gravimetrically.
+- [ ] I can describe biosafety levels and use a Class II BSC correctly.
+- [ ] I can read GHS labels and find information in an SDS.
+- [ ] ★ I can manage a blood spill and know what to do after a needle-stick injury.
+- [ ] I can segregate laboratory waste into the correct colour-coded containers.
+- [ ] ★ I can plot a Levey–Jennings chart, apply Westgard rules and act on QC failure.
+- [ ] I can explain EQA, z-scores, calibration, traceability, SOPs and ISO 15189 accreditation.
+
+## References and further reading
+- Mukherjee KL, Ghosh S. *Medical Laboratory Technology* (Vols I–III). McGraw Hill.
+- Godkar PB, Godkar DP. *Textbook of Medical Laboratory Technology*. Bhalani Publishing.
+- Burtis CA, Bruns DE. *Tietz Fundamentals of Clinical Chemistry and Molecular Diagnostics*. Elsevier.
+- ISO 15189:2022 – Medical laboratories – Requirements for quality and competence.
+- WHO. *Laboratory Biosafety Manual*, 4th edition, 2020; WHO *Laboratory Quality Management System Handbook*, 2011.
+- CLSI documents: GP02 (procedure writing), C24 (statistical QC), GP41 (venepuncture and order of draw), QMS01 (quality management system model).
+- Westgard JO. *Basic QC Practices*. Westgard QC.
+- ISO 8655 – Piston-operated volumetric apparatus.
+- Bio-Medical Waste Management Rules, 2016 (India); NABL 112 – Specific criteria for accreditation of medical laboratories.
+
+**Alignment:** ISO 15189:2022 and CLSI guidance; ASCP Board of Certification (MLT) content areas – laboratory operations, quality and safety; IBMS (UK) laboratory practice standards; WHO laboratory quality and biosafety frameworks; Indian NCAHP medical laboratory curricula.

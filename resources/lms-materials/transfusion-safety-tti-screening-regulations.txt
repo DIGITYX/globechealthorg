@@ -1,0 +1,809 @@
+SUBJECT: Transfusion Safety, Tti Screening & Regulations
+
+=== Unit 1 – TTI Screening: Study Notes
+## What you will learn in this unit
+- Transfusion-transmissible infections (TTIs) and why every unit is screened
+- Mandatory screening markers – HIV, hepatitis B, hepatitis C, syphilis and malaria
+- ELISA – principles, generations and steps
+- Chemiluminescence immunoassays (CLIA)
+- Rapid tests – types, uses and limitations
+- Nucleic acid testing (NAT) – awareness
+- The window period and residual risk
+- Quarantine, release and discard policies, and quality control of screening
+
+> Why this matters to you: a patient who receives blood trusts that it will not give them HIV, hepatitis or malaria. Donor selection reduces this risk, but laboratory screening of every single unit is the safety net. One missed reactive unit, one mislabelled sample or one expired kit can change a patient's life forever.
+
+## 1. Transfusion-transmissible infections
+- **TTI** – any infection that can be transmitted from a donor to a recipient through blood or blood components.
+- **Major TTIs** – **HIV-1 and HIV-2**, **hepatitis B virus (HBV)**, **hepatitis C virus (HCV)**, **syphilis** (*Treponema pallidum*) and **malaria** (*Plasmodium* species).
+- **Other TTIs (screened in some countries or situations)** – **HTLV-I/II**, **cytomegalovirus (CMV)** (for at-risk recipients – or use leucoreduced units), **hepatitis E**, **West Nile virus**, **Zika**, **dengue**, ***Trypanosoma cruzi*** (Chagas disease – the Americas), ***Babesia***, **variant CJD** (prion; managed by donor deferral), **bacteria** (especially in platelets).
+- **WHO recommendation** – **all donated blood** should be screened, as a **minimum**, for **HIV, HBV, HCV and syphilis**, using **quality-assured** methods; other markers according to local **epidemiology** (e.g. **malaria** in endemic areas, **Chagas** in Latin America).
+- **Layers of safety** (no single step is enough):
+  1. **Voluntary, low-risk donors** and careful **donor selection** (questionnaire, deferral).
+  2. **Laboratory screening** of every unit with sensitive tests.
+  3. **Quarantine** until all results are known; **discard** of reactive units.
+  4. **Pathogen reduction** (where available) and **leucoreduction**.
+  5. **Appropriate clinical use** – transfuse **only when needed** (every avoided transfusion avoids risk).
+  6. **Haemovigilance** – detection and investigation of transmissions.
+
+> In India: under the **Drugs and Cosmetics Rules, 1945** and **NBTC/DGHS** guidance, **every unit** must be screened for **HIV 1 and 2 antibodies**, **hepatitis B surface antigen (HBsAg)**, **hepatitis C antibodies**, **syphilis** and **malarial parasites** before release. National data from blood centres show the **seroreactivity** rates of these markers in donors – HBsAg is usually the most frequent – and the rates are much lower in **voluntary repeat donors** than in replacement donors.
+
+## 2. Screening markers
+
+| Infection | Screening marker(s) | Common methods |
+|---|---|---|
+| **HIV-1 and HIV-2** | **Anti-HIV-1/2 antibodies** (3rd generation) or **HIV antigen-antibody combination (p24 antigen + antibodies)** (4th generation) | ELISA, CLIA, rapid tests; NAT for HIV RNA |
+| **Hepatitis B** | **HBsAg** (surface antigen); some countries also **anti-HBc** (core antibody) | ELISA, CLIA, rapid tests; NAT for HBV DNA (detects **occult HBV**) |
+| **Hepatitis C** | **Anti-HCV antibodies**, or **HCV antigen-antibody combination** | ELISA, CLIA, rapid tests; NAT for HCV RNA |
+| **Syphilis** | **Non-treponemal** (RPR/VDRL – reagin antibodies) or **treponemal** antibodies (TPHA, TPPA, *T. pallidum* ELISA/CLIA, rapid tests) | RPR card test, TPHA, ELISA/CLIA |
+| **Malaria** | **Malaria antigens** (HRP-2 for *P. falciparum*, pLDH for all species) or **parasites** | **Rapid antigen tests**, **thick and thin smears**; antibody ELISA in some non-endemic countries |
+
+- **Syphilis note** – a positive **treponemal** test remains positive for life (even after cure), while **non-treponemal** tests (RPR/VDRL) reflect **active** infection but can give **biological false positives** (pregnancy, autoimmune disease, other infections). *T. pallidum* **does not survive long at 2–6 °C** (a few days), so transmission by refrigerated red cells is rare – but syphilis screening is also a **marker of risk behaviour**.
+- **Hepatitis B note** – HBsAg testing misses **occult HBV infection** (HBsAg-negative, HBV DNA-positive); **anti-HBc** screening (used in some countries with low HBV prevalence) or **NAT** can detect some of these.
+
+## 3. ELISA (enzyme-linked immunosorbent assay)
+- **Principle** – antigen–antibody reaction on a **solid phase** (wells of a **96-well microplate** coated with antigen or antibody); bound **enzyme-labelled conjugate** converts a **substrate (chromogen)** to a **coloured product**; colour intensity (measured as **optical density, OD**, by a **microplate reader**) is proportional to the amount of antibody/antigen.
+- **Formats**:
+  - **Indirect ELISA** – well coated with **antigen**; donor **antibodies** bind; detected by **enzyme-labelled anti-human immunoglobulin** (e.g. older anti-HCV assays).
+  - **Sandwich (double antigen) ELISA** – antigen on the well and **enzyme-labelled antigen** as conjugate; antibody "bridges" the two – detects **IgG and IgM** (3rd-generation HIV antibody assays).
+  - **Sandwich (antibody) ELISA for antigens** – well coated with **antibody**; donor **antigen** binds; detected by an enzyme-labelled antibody (e.g. **HBsAg**, **HIV p24**).
+  - **Competitive ELISA** – donor antibody competes with labelled antibody; colour **decreases** with positive samples (some anti-HBc assays).
+- **Generations of HIV assays**:
+
+| Generation | Antigen used | Detects | Approximate window period |
+|---|---|---|---|
+| **1st** | Viral lysate | IgG | Long (about 6–8 weeks) – obsolete |
+| **2nd** | Recombinant proteins/synthetic peptides | IgG | About 4–6 weeks |
+| **3rd** | Recombinant antigens in **sandwich** format | **IgG and IgM** | About **3–4 weeks** |
+| **4th** | Antigens + **anti-p24 antibody** | **Antibodies + p24 antigen** | About **2–3 weeks** |
+
+- **Steps of a typical ELISA run** (follow the kit insert exactly):
+  1. **Bring reagents** and samples to **room temperature**; check **kit expiry**, **lot**, storage (2–8 °C), and **validation** of the kit.
+  2. Prepare a **worksheet/plate map** – positions of **blanks, negative controls, positive controls** (from the kit), **internal/external run control** (a weak positive), and **samples** (identified by DIN).
+  3. **Add samples and controls** to wells (with calibrated **micropipettes** or automated sample processors); add **conjugate** if required.
+  4. **Incubate** at the stated **temperature (e.g. 37 °C)** and **time**.
+  5. **Wash** the wells (manual or **automated washer**) the stated number of times – **poor washing** causes **false positives**.
+  6. **Add substrate/chromogen** (e.g. **TMB**); incubate in the **dark**.
+  7. **Add stop solution** (e.g. sulphuric acid) – colour changes (blue → yellow for TMB).
+  8. **Read OD** at the stated wavelength (e.g. **450 nm** with **reference 620–690 nm**) within the stated time.
+  9. **Validate the run** – controls within the kit's **acceptance criteria**.
+  10. **Calculate the cut-off** (e.g. mean negative control + a constant) and interpret: **OD ≥ cut-off = reactive**; OD near the cut-off (**grey zone**, e.g. within 10 %) – handle per SOP (repeat; treat as reactive for unit release).
+  11. **Record** results, sign, and **transcribe/transfer** carefully (or use **interfaced** software).
+- **Advantages** – **high sensitivity**, batch testing, objective reading, relatively low cost per test.
+- **Limitations** – requires equipment, trained staff, **batching** (time); window period; false positives (**non-specific** reactivity) – hence the need for **confirmatory testing** before **donor notification**.
+
+## 4. Chemiluminescence immunoassays (CLIA/CMIA/ECLIA)
+- **Principle** – similar immunoassay formats, but the label produces **light** (chemiluminescence) instead of colour; light is measured by a **luminometer** as **relative light units (RLU)**. Variants: **CMIA** (chemiluminescent microparticle immunoassay), **ECLIA** (electrochemiluminescence).
+- **Advantages** – **higher sensitivity** and **wider dynamic range**, **fully automated** (random access, barcode reading, **interfacing** with laboratory/blood centre software – fewer **transcription errors**), faster turnaround, less manual handling.
+- **Limitations** – **costly** equipment and reagents, dependence on **service support**, need for stable power and maintenance; still has a window period.
+- **Increasing use** in large blood centres worldwide and in India; NBTC encourages **automation** and **CLIA** where feasible.
+
+## 5. Rapid tests
+- **Types** – **immunochromatographic (lateral flow)** strips/cassettes, **flow-through (immunofiltration)** devices, **agglutination** tests (e.g. RPR card, particle agglutination).
+- **Advantages** – **simple**, **quick** (10–30 minutes), **no equipment**, suitable for **single samples**, **emergencies** and **small/remote** centres or **blood storage centres**; long shelf life at room temperature for many kits.
+- **Limitations** – generally **lower sensitivity** than ELISA/CLIA (especially early infection), **subjective** reading (faint lines), **no permanent record** unless photographed, more expensive per test for large numbers.
+- **Good practice** – use **WHO-prequalified** or nationally **evaluated** kits, follow the kit insert (sample volume, buffer, **reading time** – not too early or late), run **controls** (kit or external) per SOP, read in **good light**, have results **checked** by a second person where possible, **record** lot number and expiry.
+- **In blood screening**, WHO recommends **EIAs/CLIAs** for blood centres with sufficient workload, and rapid tests mainly where EIA is not feasible or in emergencies – always with quality assurance.
+
+## 6. Nucleic acid testing (NAT) – awareness
+- **Principle** – detects the **genetic material** of the virus (**HIV RNA, HCV RNA, HBV DNA**) using **amplification** techniques – **PCR** (polymerase chain reaction) or **TMA** (transcription-mediated amplification).
+- **Formats** – **ID-NAT** (individual donation testing – most sensitive) and **MP-NAT** (minipool – pooling samples from several donations, e.g. 6–16, then resolving reactive pools).
+- **Benefit** – **shortens the window period** significantly (approximately: **HIV – about 5–7 days**, **HCV – about 3–5 days**, **HBV – about 15–25 days** with ID-NAT), detects **occult HBV**, and catches **window-period** donations that serology misses ("**NAT yield**").
+- **Limitations** – **expensive**, needs specialised **laboratories, equipment and staff**, **contamination control**; does not replace serology.
+- **Use** – mandatory in many high-income countries; in **India**, NAT is **not universally mandated** but is performed by many large blood centres (often ID-NAT) in addition to serology.
+
+## 7. Window period and residual risk
+- **Window period** – the time **after infection** during which a person is **infectious** but the **screening test is negative** (because antibodies or antigens are not yet detectable).
+- **Approximate window periods by test** (vary with assay):
+
+| Virus | Antibody test | Antigen/combination test | NAT (ID) |
+|---|---|---|---|
+| **HIV** | About **3–4 weeks** (3rd gen) | About **2–3 weeks** (4th gen) | About **5–7 days** |
+| **HCV** | About **8–10 weeks** | About **5–6 weeks** (Ag/Ab combo) | About **3–5 days** |
+| **HBV** | — | **HBsAg** about **5–8 weeks** (shorter with sensitive assays) | About **2–4 weeks** |
+
+- **Residual risk** – the risk that **remains** after screening; depends on **incidence** of new infections among donors, **window period**, test sensitivity, and **errors**. It is reduced by **low-risk donors**, **repeat donors**, **sensitive assays**, **NAT** and **pathogen reduction**.
+- **Why donor honesty matters** – a donor in the window period tests **negative**; only **truthful answers** to risk questions (and **self-deferral**) can prevent such a donation – which is why **voluntary donation** and **confidential questioning** are essential.
+
+## 8. Quarantine, release and discard policy
+- **Quarantine** – all collected units and components are kept in a **separate, labelled quarantine area** (shelf/refrigerator section) until **all mandatory tests** are **complete** and **non-reactive** and grouping is confirmed.
+- **Release** – only after **verification** of all results (ideally by **computerised release** that blocks reactive or incomplete units), application of the **final label**, and **authorisation** by the designated person.
+- **Reactive results** – algorithms (WHO and national):
+  - A sample **reactive** on the initial screen is commonly **retested in duplicate** with the **same assay**; if **either** repeat is reactive → **repeat reactive** → the unit and **all its components** are **discarded**; if both are non-reactive, follow the national rule (many programmes, including India's, **discard any unit that is reactive** in screening, regardless of retest – follow your SOP).
+  - **Do not release** units with **indeterminate**/grey-zone results.
+  - **Retrieve** components from the same donation already in other locations.
+- **Donor management** – repeat-reactive donors are tested further (**confirmatory** tests – e.g. HIV by national algorithm, HBV/HCV by supplementary assays/NAT) before **notification**; **counselling and referral** (e.g. **ICTC** for HIV, hepatitis treatment under the **National Viral Hepatitis Control Programme**); **deferral** recorded so the donor is not bled again.
+- **Look-back** – if a **repeat donor** becomes reactive, components from their **previous donations** (within a defined period) are traced and recipients may be informed and tested (Unit 4).
+- **Discard** – reactive units are **autoclaved/disinfected** and disposed of as **biomedical waste** under the **BMW Management Rules, 2016**; recorded in the **discard register** with reason.
+
+## 9. Quality control and assurance in TTI screening
+- **Kit selection and evaluation** – use kits with **high sensitivity** (WHO recommends ≥ 99.5 % for blood screening; NBTC/national labs evaluate kits) and acceptable specificity; kits must be **licensed** (CDSCO) and preferably **evaluated** by a national reference laboratory (e.g. **NIB**).
+- **Incoming kit checks** – lot verification with known samples, storage temperature records, expiry.
+- **Internal quality control (IQC)** – **kit controls** in every run; an **independent weak-positive control** (external run control) to monitor **lot-to-lot** and **day-to-day** variation; **Levey-Jennings charts** of control values (sample/cut-off ratio).
+- **External quality assessment (EQAS)/proficiency testing** – blood centres participate in national or international schemes (e.g. **NACO/NIB** schemes in India).
+- **Equipment** – calibration and maintenance of **pipettes, incubators, washers, readers, analysers**; temperature logs.
+- **Pre-analytical and post-analytical controls** – correct **sample identification** (barcodes), avoiding **sample mix-ups**, correct **result transcription** (interfacing), **two-person verification** for manual results.
+- **Documentation** – SOPs, worksheets, raw data, IQC records, corrective actions, staff training and competency records.
+
+## Summary
+- TTIs (HIV, HBV, HCV, syphilis, malaria and others such as HTLV, CMV, HEV, West Nile, Zika, Chagas, babesia and bacteria) are prevented by layers of safety – voluntary low-risk donors, selection, screening, quarantine, pathogen reduction, appropriate use and haemovigilance; India mandates screening for HIV 1/2, HBsAg, HCV, syphilis and malaria.
+- Markers are anti-HIV or HIV Ag/Ab combination, HBsAg (± anti-HBc), anti-HCV or Ag/Ab combination, treponemal or non-treponemal syphilis tests, and malaria antigens or smears.
+- ELISA detects antigen–antibody binding with an enzyme–substrate colour reaction read as OD against a cut-off, in indirect, sandwich and competitive formats; HIV assays have progressed to 4th-generation Ag/Ab tests with a window of about 2–3 weeks; runs require careful pipetting, incubation, washing, controls and validation.
+- CLIA uses light-emitting labels for more sensitive, automated and interfaced testing; rapid tests are simple and quick but less sensitive and need quality assurance; NAT (PCR/TMA, ID or minipool) shortens window periods to days and detects occult HBV but is costly.
+- The window period is the infectious period before tests turn positive; residual risk depends on donor incidence, window periods and errors, and is reduced by low-risk repeat donors, sensitive assays and NAT.
+- Units remain in quarantine until all tests are non-reactive, are released only after verification and final labelling, and reactive units and all components are discarded, with confirmatory testing, counselling, referral, deferral and look-back for donors.
+- Quality assurance includes sensitive licensed and evaluated kits, incoming checks, IQC with independent controls and Levey-Jennings charts, EQAS, equipment calibration, correct identification and transcription, and full documentation.
+
+## Check your understanding
+1. Name the five mandatory TTI screening tests in India.
+2. List the layers of blood safety.
+3. Why is a treponemal test not a marker of active syphilis?
+4. Describe the principle of ELISA.
+5. Distinguish 3rd- and 4th-generation HIV assays.
+6. List the main steps of an ELISA run.
+7. Why does poor washing cause false positives?
+8. State two advantages and two limitations of CLIA.
+9. When are rapid tests appropriate for blood screening?
+10. What is NAT and how does it reduce risk?
+11. Define the window period and give approximate values for HIV by 4th-generation assay and by NAT.
+12. What happens to a unit that is reactive in screening?
+13. What is an external run control and why is it used?
+
+## Answers
+1. HIV 1 and 2, HBsAg, hepatitis C antibodies, syphilis and malaria.
+2. Voluntary low-risk donors and donor selection, laboratory screening, quarantine and discard of reactive units, pathogen reduction and leucoreduction, appropriate clinical use and haemovigilance.
+3. Treponemal antibodies usually remain positive for life even after successful treatment, so they show past or present infection rather than activity.
+4. Antigen or antibody on a solid phase captures the corresponding antibody or antigen from the sample, an enzyme-labelled conjugate binds, and the enzyme converts a substrate to a coloured product whose optical density is proportional to the amount captured.
+5. Third-generation assays detect IgG and IgM antibodies in a sandwich format (window about 3–4 weeks); fourth-generation assays also detect p24 antigen, shortening the window to about 2–3 weeks.
+6. Bring reagents to room temperature, prepare plate map, add samples and controls, incubate, wash, add substrate, incubate in the dark, stop, read OD, validate controls, calculate cut-off and interpret, record.
+7. Unbound conjugate left in the wells reacts with the substrate and produces colour even in negative samples.
+8. Advantages – higher sensitivity, full automation and interfacing, faster turnaround; limitations – high cost, dependence on service support and power, still a window period.
+9. For single samples, emergencies, small or remote centres and blood storage centres where ELISA or CLIA is not feasible – using evaluated kits with quality control.
+10. Nucleic acid testing amplifies viral RNA or DNA by PCR or TMA, detecting infection days to weeks earlier than serology and catching window-period and occult HBV donations.
+11. The time after infection when a person is infectious but tests are negative; HIV about 2–3 weeks with 4th-generation assays and about 5–7 days with ID-NAT.
+12. It and all components from the donation are not released, are retrieved if distributed, and are discarded as biomedical waste, while the donor is confirmed, notified, counselled, referred and deferred.
+13. An independent weak-positive sample run in every batch to monitor assay performance across days and kit lots, detecting loss of sensitivity that kit controls may miss.
+
+=== Unit 2 – Issue & Transfusion: Study Notes
+## What you will learn in this unit
+- Completing transfusion request forms correctly
+- Collecting and labelling pre-transfusion samples
+- The issue procedure in the blood centre
+- Bedside checks before transfusion
+- Administering and monitoring a transfusion
+- Return of unused units and traceability
+
+> Why this matters to you: most serious transfusion accidents are not caused by infected blood but by giving blood to the wrong patient – usually because of an identification error at sampling, issue or the bedside. Haemovigilance systems around the world (such as the UK's SHOT) show that simple checks, done every time, prevent these deaths.
+
+## 1. The transfusion chain and the "right blood, right patient" principle
+- **The transfusion chain** – **decision to transfuse** → **request** → **sample collection and labelling** → **laboratory testing (grouping, antibody screen, crossmatch)** → **issue** → **transport** → **bedside check** → **administration** → **monitoring** → **documentation** → **follow-up and haemovigilance**.
+- **Most errors** occur at the **clinical** end – **wrong blood in tube (WBIT)** (sample taken from the wrong patient or labelled with another patient's details), **failure of bedside check**, **collection of the wrong unit**.
+- **Key safeguard – positive patient identification (PPI)** at **every** step: ask the patient (if conscious) to **state** their **full name and date of birth**, and **match** with the **identity wristband** and documents; for unconscious/unidentified patients use the **wristband** and **unique hospital number** (emergency ID).
+- **Minimum patient identifiers** – **full name**, **date of birth (or age)**, **unique hospital ID (UHID/CR number)**; plus gender and ward.
+
+## 2. Request forms
+- **The request (requisition) form** must be completed **legibly** and **fully** by the **authorised clinician**:
+  - **Patient identifiers** – full name, **UHID**, **date of birth/age**, **sex**, **ward/bed**.
+  - **Clinical details** – **diagnosis**, **indication** for transfusion, relevant **lab values** (Hb, platelet count, INR, fibrinogen).
+  - **Component** required (e.g. red cells, FFP, platelets, cryoprecipitate), **number of units/volume**, **special requirements** (irradiated, leucoreduced, CMV-safe, washed).
+  - **Urgency** – routine, urgent, **emergency** (e.g. "required immediately – uncrossmatched").
+  - **Date and time required**; planned surgery date (for group and save/crossmatch).
+  - **Transfusion history** (previous transfusions, reactions) and **obstetric history** (pregnancies – risk of **alloantibodies**).
+  - **Name, signature** and contact of the **requesting doctor**; date and time.
+- **Blood centre checks** – the request is **rejected** or queried if information is **incomplete** or **does not match** the sample label.
+- **Maximum surgical blood order schedule (MSBOS)** – an agreed list of the number of units to **crossmatch** for common **elective surgeries** (e.g. "group and screen" only for procedures that rarely need blood), reducing **over-ordering**.
+- **Patient consent** – **informed consent** for transfusion (benefits, risks, alternatives) is obtained and documented by the clinician (written consent is required in Indian hospitals per policy and NABH standards), except in emergencies where the law allows.
+
+## 3. Sample collection and labelling
+- **Who collects** – a **trained, authorised** person (doctor, nurse, phlebotomist) – **one patient at a time**.
+- **Procedure**:
+  1. **Positive identification** of the patient at the **bedside** (ask name and DOB; check wristband). ★
+  2. Collect the sample into the correct tube (usually **EDTA**, volume per laboratory requirement).
+  3. **Label the tube at the bedside immediately after collection** – **never pre-label** tubes, and never label away from the patient. ★
+  4. Label with **full name, UHID, DOB/age, sex, ward, date and time** of collection and the **collector's signature/initials** (handwritten or **bedside-printed** labels).
+  5. Complete and sign the **request form** "sample collected by" section.
+  6. Send the sample with the form to the blood centre promptly.
+- **"Zero tolerance" policy** – samples with **missing, incorrect or mismatched** details are **rejected** and must be **re-collected** (never corrected by the laboratory).
+- **Sample validity** – for patients **transfused or pregnant within the last 3 months**, the sample must be **less than 72 hours old** at the time of transfusion (new antibodies can form); for others, longer periods may be allowed per policy.
+- **Two-sample (group check) policy** – many countries (e.g. UK BSH guidance) require **two separately collected samples** to confirm the **ABO group** of a new patient before issuing **non-group O** red cells (unless electronic identification systems are used) – this detects **WBIT**.
+
+## 4. Pre-transfusion testing and the issue procedure
+- **Pre-transfusion testing (overview)** – **ABO and Rh(D) grouping** (forward and reverse), **antibody screening** (detects **unexpected red cell antibodies**), **crossmatching** (immediate-spin or AHG crossmatch, or **electronic crossmatch** where validated), comparison with **historical records**. (Details are covered in the Immunohaematology subject.)
+- **Compatibility label/report** – attached to each unit: **patient identifiers**, **unit DIN**, **component**, **patient's and unit's ABO/Rh**, **compatibility result**, **date and expiry of crossmatch**, signature of the technologist.
+- **Issue procedure** (at the blood centre):
+  1. Receive a **written/electronic issue request** (collection slip) carrying **patient identifiers** – the porter/nurse collecting blood brings **this slip**, not just a verbal request.
+  2. **Retrieve** the correct unit from the **reserved/crossmatched** section.
+  3. **Check**: **patient identifiers** on the slip vs **compatibility label** vs **request**; **DIN** on bag vs compatibility label; **ABO/Rh** on bag vs report; **component** and **special requirements**; **expiry**. ★
+  4. **Visual inspection** – haemolysis, clots, discoloration, leaks, label integrity. ★
+  5. **Record** in the **issue register** (or system): date, **time of issue**, patient details, **DIN**, component, group, **name and signature** of issuer and collector.
+  6. **Issue one unit at a time** (unless rapid transfusion is needed) in a **suitable carrier** (cool box for red cells if transport takes time; room temperature for platelets).
+  7. Give **instructions** – start transfusion **within 30 minutes**; return if not used.
+- **Emergency issue**:
+  - **Uncrossmatched group O red cells** – **O Rh(D) negative** for **females of childbearing potential** and children; **O Rh(D) positive** may be used for **males** and **older females** when O negative stock is limited (per policy).
+  - **Group-specific** uncrossmatched units once the patient's **group is known** (from a properly labelled sample).
+  - **AB plasma** (or **group A plasma** with low anti-B titre in some trauma protocols) when the group is unknown.
+  - The clinician signs an **emergency release** form; **crossmatching** continues **retrospectively**, and the clinician is informed immediately if incompatibility is found.
+- **Massive transfusion protocol (MTP)** – a pre-agreed protocol for **major haemorrhage** (e.g. trauma, obstetric): rapid release of **red cells, plasma and platelets** in fixed **ratios** (e.g. close to **1:1:1** in trauma), **cryoprecipitate/fibrinogen**, **tranexamic acid**, close lab monitoring (Hb, platelets, PT/APTT, fibrinogen, calcium, potassium, blood gases).
+
+## 5. Bedside checks
+- **Before starting** – the **final bedside check is the last chance to prevent a wrong transfusion**. It must be done **at the patient's side**, by **trained staff** (often **two persons**, or one person with an **electronic bedside system** – per local policy).
+- **Checklist**:
+  1. **Prescription** – correct **component**, **volume/rate**, **special requirements**; **consent** documented. ★
+  2. **Positive identification** – ask the patient to **state full name and DOB**; check against the **wristband**. ★
+  3. **Match**: wristband details = **compatibility label** details (name, UHID, DOB). ★
+  4. **Match**: **DIN** on the **bag** = DIN on the **compatibility label**. ★
+  5. **ABO/Rh** of the unit **compatible** with the patient's group (per report). ★
+  6. **Expiry** date/time of the unit; **visual inspection** (no leaks, clots, discoloration, haemolysis). ★
+  7. **Sign** the transfusion record (both checkers), noting **time**.
+- **If any discrepancy is found – DO NOT TRANSFUSE**; return the unit and contact the blood centre.
+- **Baseline observations** (within **60 minutes** before starting) – **temperature, pulse, blood pressure, respiratory rate, oxygen saturation** (and level of consciousness).
+
+## 6. Administration and monitoring
+- **Equipment** – a **blood administration set** with an **in-line filter of 170–200 microns** (removes clots and aggregates); a new set for each unit or as per policy (e.g. change at least every **12 hours** or after 2–4 units); **platelets** through a **fresh set** (not one used for red cells).
+- **IV access** – peripheral cannula of suitable size (e.g. **18–20 G** for adults; smaller acceptable with pressure/slow rates; children per size).
+- **Compatible fluids** – only **0.9 % sodium chloride** may be used with blood components in the same line. **Never** add **medicines** to blood; **never** use **5 % dextrose** (causes **haemolysis/clumping**) or **Ringer's lactate**/calcium-containing fluids (**calcium** reverses citrate → **clotting**) in the same line.
+- **Warming** – only with an **approved blood warmer** (with temperature control, usually ≤ 43 °C) – indicated for **rapid/massive transfusion**, **exchange transfusion** in neonates, patients with **cold agglutinins**. **Never** warm blood in hot water, microwaves or on heaters.
+- **Start** – within **30 minutes** of receiving the unit from controlled storage; transfuse **slowly** for the **first 15 minutes** (e.g. about **2 ml/min** for red cells in adults) while observing closely – severe reactions often begin early.
+- **Typical durations (adults, non-urgent)**:
+
+| Component | Usual duration | Maximum |
+|---|---|---|
+| **Red cells** | **1.5–3 hours** per unit | Complete within **4 hours** of removal from storage |
+| **Platelets** | **30–60 minutes** per dose | Start immediately; do not refrigerate |
+| **FFP** | **30 minutes** per unit (about **10–20 ml/kg** dose) | As soon as possible after thawing |
+| **Cryoprecipitate** | **30 minutes** per pool (rapidly) | Within 4–6 hours of thawing |
+
+- **Monitoring observations** (per BSH and most national guidelines; follow local policy):
+  - **Before** the start (baseline).
+  - **15 minutes after the start** of **each unit**.
+  - **At the end** of each unit (within 60 minutes after completion).
+  - **More often** if the patient is unwell or unable to report symptoms (unconscious, children), and **visual observation** throughout.
+  - Ask the patient to **report** any **chills, itching, breathlessness, pain**, feeling unwell.
+  - **After transfusion** – inpatients observed for **24 hours** for delayed reactions; **day-care** patients given **written advice** on symptoms to report (e.g. fever, breathlessness, dark urine).
+- **TACO risk** – in elderly, small, cardiac/renal patients: **risk assessment**, **slower rates**, **one unit at a time** with reassessment, **fluid balance**, consider **diuretics** (per clinician).
+- **Documentation** – in the patient's record: **indication**, **component**, **DIN of each unit**, **start and end times**, **volume**, **observations**, **reactions**, **names/signatures** of staff, **outcome** (e.g. post-transfusion Hb).
+
+## 7. Return of unused units and traceability
+- **Units not used** – return to the blood centre **promptly** (e.g. within **30 minutes** of issue) with **documentation**; the blood centre decides whether it can **re-enter stock** (only if **storage conditions were maintained** – validated containers or time limits) or must be **discarded**.
+- **Units never to be returned to stock** – those **spiked** (set inserted), **opened**, kept beyond validated time/temperature, or with **damaged** seals.
+- **Traceability** – a **legal and ethical requirement**: the fate of **every unit** (transfused – to whom, when; discarded – why) must be **recorded** and **confirmed** back to the blood centre (e.g. **transfusion completion slip** or electronic confirmation). This enables **look-back**, **recall** and **haemovigilance**. EU law, for example, requires traceability records to be kept for **30 years**; national rules set retention periods.
+- **Empty bags** – keep empty bags for a defined period (e.g. **24 hours**) on the ward in some policies so that they can be sent for investigation if a delayed reaction occurs; then dispose as biomedical waste.
+
+## Summary
+- The transfusion chain runs from decision and request to follow-up; most serious errors are identification failures (wrong blood in tube, missed bedside checks), prevented by positive patient identification with name, DOB and unique ID at every step.
+- Request forms must give full identifiers, diagnosis, indication and lab values, component, special requirements, urgency, transfusion and obstetric history and the clinician's signature; MSBOS limits over-ordering and consent is documented.
+- Samples are collected one patient at a time with bedside identification and labelling, never pre-labelled, under a zero-tolerance policy; samples must be under 72 hours old for recently transfused or pregnant patients, and a two-sample policy detects WBIT.
+- Issue requires a written request, checks of identifiers, DIN, group, component, expiry and appearance, an issue register entry and correct carriers; emergencies use O negative (or O positive in males) red cells and AB plasma with retrospective crossmatching, and major haemorrhage uses an MTP.
+- Bedside checks (prescription, consent, PPI, wristband-to-label and bag-to-label matching, compatibility, expiry, inspection, signatures) are done at the patient's side; any discrepancy stops the transfusion; baseline observations are recorded.
+- Components are given through 170–200 µm filter sets with only normal saline, no drugs, approved warmers only, started within 30 minutes, slowly for the first 15 minutes, red cells completed within 4 hours, with observations before, at 15 minutes and at the end, TACO precautions and full documentation.
+- Unused units are returned promptly and re-stocked only if storage conditions were maintained; the fate of every unit is recorded for traceability, look-back and haemovigilance.
+
+## Check your understanding
+1. What is "wrong blood in tube" and how is it prevented?
+2. List the minimum patient identifiers.
+3. List ten items on a transfusion request form.
+4. Why must sample tubes never be pre-labelled?
+5. Why must samples be less than 72 hours old for some patients?
+6. Describe the issue procedure.
+7. Which red cells are issued in an emergency when the group is unknown?
+8. List the bedside checks before a transfusion.
+9. Which fluid is compatible with blood components, and why are dextrose and Ringer's lactate not used?
+10. Why is the first 15 minutes of a transfusion important?
+11. When should observations be recorded?
+12. What is the maximum time for completing a red cell transfusion?
+13. Why is traceability important?
+
+## Answers
+1. A sample taken from one patient but labelled with another patient's details (or taken from the wrong patient); prevented by bedside positive identification and labelling immediately after collection, one patient at a time, and two-sample group checks.
+2. Full name, date of birth or age, and unique hospital ID (with sex and ward).
+3. Name, UHID, DOB/age, sex, ward, diagnosis, indication and lab values, component, number of units, special requirements, urgency, date/time required, transfusion and obstetric history, clinician's name and signature.
+4. Pre-labelled tubes can easily be used for the wrong patient, causing wrong blood in tube and possible ABO-incompatible transfusion.
+5. Recent transfusion or pregnancy can stimulate new red cell antibodies, so the sample must reflect the patient's current antibody status.
+6. Receive a written collection request with identifiers, retrieve the reserved unit, check identifiers, DIN, group, component, special requirements and expiry, inspect the unit, record in the issue register, issue in a suitable carrier and instruct to start within 30 minutes.
+7. Group O Rh(D)-negative red cells (O positive may be used for males and older females per policy).
+8. Check prescription and consent, positively identify the patient, match wristband with compatibility label, match bag DIN with label, confirm ABO/Rh compatibility, check expiry and inspect the bag, then sign and record the time.
+9. 0.9 % sodium chloride; dextrose causes haemolysis and clumping, and Ringer's lactate contains calcium, which reverses citrate and causes clotting.
+10. Severe reactions such as acute haemolytic reactions and anaphylaxis often begin early, so a slow start with close observation allows early recognition.
+11. Before starting, 15 minutes after starting each unit, at the end of each unit, and more often if needed.
+12. Within 4 hours of removal from controlled storage.
+13. It allows every unit to be traced from donor to recipient for look-back, recall, investigation of reactions and infections, and legal requirements.
+
+=== Unit 3 – Transfusion Reactions: Study Notes
+## What you will learn in this unit
+- Classification of transfusion reactions (acute and delayed; immune and non-immune)
+- The general immediate management of any suspected reaction
+- Febrile non-haemolytic, allergic and anaphylactic reactions
+- Acute haemolytic transfusion reaction
+- TRALI and TACO
+- Septic reactions and other acute complications
+- Delayed reactions – haemolytic, TA-GvHD, post-transfusion purpura, iron overload and TTIs
+
+> Why this matters to you: a transfusion reaction can start within minutes and can kill. Nurses, technicians and doctors must recognise the warning signs early, stop the transfusion, act quickly and send the right samples. Fast, correct action – and correct reporting – saves the patient in front of you and protects future patients.
+
+## 1. Classification of transfusion reactions
+
+| | **Acute (within 24 hours)** | **Delayed (after 24 hours)** |
+|---|---|---|
+| **Immune** | Acute haemolytic (ABO incompatibility), febrile non-haemolytic (FNHTR), allergic/anaphylactic, TRALI | Delayed haemolytic, delayed serological, TA-GvHD, post-transfusion purpura, alloimmunisation |
+| **Non-immune** | TACO, septic (bacterial contamination), hypotensive reactions, non-immune haemolysis (heat, freezing, wrong fluids), massive transfusion complications (hypothermia, hypocalcaemia, hyperkalaemia, coagulopathy), air embolism | Iron overload (transfusion haemosiderosis), transfusion-transmitted infections |
+
+- **International definitions** – the **ISBT Working Party on Haemovigilance** (with IHN and AABB) publishes standard **definitions** and **severity/imputability** grades, used by national haemovigilance systems including **HvPI**.
+
+## 2. General immediate management of a suspected acute reaction
+**Signs that may indicate a reaction** – **fever** (rise ≥ 1 °C above baseline and ≥ 38 °C), **chills/rigors**, **tachycardia**, **hypotension or hypertension**, **breathlessness**, wheeze, **fall in SpO₂**, **chest, back or loin pain**, **urticaria/itching**, flushing, **angioedema**, **nausea/vomiting**, **restlessness/anxiety** ("sense of impending doom"), **dark urine**, **oozing** from sites (DIC), in unconscious patients **hypotension** and **bleeding** may be the only signs.
+
+**Steps**:
+1. **STOP the transfusion immediately** (clamp the line). ★
+2. **Keep the IV line open** with **0.9 % saline** using a **new administration set** (do not flush the blood in the old line into the patient). ★
+3. **Call the doctor** urgently; check **airway, breathing, circulation**; record **vital signs** (temperature, pulse, BP, RR, SpO₂). ★
+4. **Recheck** at the bedside: **patient identity** vs **wristband** vs **compatibility label** vs **unit** – to detect **wrong-unit** transfusion. ★
+5. **Treat** according to the type and severity (see below); call the **emergency/rapid response team** if severe.
+6. **Inform the blood centre** immediately; **return** the **bag** (with the administration set, clamped and sealed) and **all attached labels/forms**.
+7. **Send samples** (as per the blood centre's investigation protocol): **post-transfusion EDTA** sample (repeat **ABO/Rh**, **DAT**, crossmatch with pre- and post-samples, antibody screen), **clotted** sample (**bilirubin, LDH**, **haptoglobin**, renal function), **CBC**, **coagulation** (PT, APTT, fibrinogen – DIC), **first urine** sample (**haemoglobinuria**), **blood cultures** (if fever/septic signs) – and **culture of the bag**.
+8. **Do not restart** the same unit unless the reaction is **mild allergic** or clearly **mild febrile** and the doctor decides it is safe (per policy).
+9. **Document** fully in the patient's record and on the **transfusion reaction reporting form**; the blood centre **investigates** and **reports** to haemovigilance.
+
+## 3. Febrile non-haemolytic transfusion reaction (FNHTR)
+- **Definition (ISBT)** – **fever ≥ 38 °C** and a **rise of ≥ 1 °C** from the pre-transfusion value, and/or **chills/rigors**, occurring **during or within 4 hours** of transfusion, without another cause (haemolysis, sepsis, underlying condition).
+- **Mechanism** – **cytokines** (IL-1, IL-6, IL-8, TNF-α) released from **donor leucocytes** during storage, or **recipient antibodies** against **donor white cells (HLA)**.
+- **Frequency** – one of the **most common** reactions (higher with **platelets** and **non-leucoreduced** components).
+- **Management** – **stop** the transfusion; **exclude** **acute haemolysis** and **bacterial contamination** (these also cause fever – a diagnosis of exclusion); give **antipyretic** (paracetamol); if mild and the doctor agrees, the transfusion may be continued slowly with close observation (or a new unit started).
+- **Prevention** – **pre-storage leucoreduction**; **premedication** with paracetamol is **not routinely** recommended (it can mask other reactions) but may be used for patients with **repeated** FNHTRs.
+
+## 4. Allergic and anaphylactic reactions
+- **Mechanism** – recipient **IgE antibodies** (or others) against **plasma proteins** in the donor component (or donor-derived allergens); **anaphylaxis** in some patients with **IgA deficiency** and **anti-IgA antibodies**, or with **haptoglobin** deficiency (reported in East Asian populations).
+- **Mild allergic reaction** – **urticaria (hives)**, **itching**, localised **flushing**, without other symptoms.
+  - **Management** – **stop/pause** the transfusion, give **antihistamine** (e.g. chlorphenamine), observe; if symptoms **resolve** quickly and there are **no other signs**, the transfusion may be **restarted slowly** under observation (per doctor/policy).
+- **Severe allergic reaction / anaphylaxis** – rapid onset (often within minutes) of **hypotension**, **bronchospasm (wheeze)**, **stridor/laryngeal oedema**, **angioedema**, **breathlessness**, widespread **urticaria**, **abdominal pain**, **loss of consciousness**.
+  - **Management** – **STOP**; **call for help**; **adrenaline (epinephrine) intramuscularly** – adult dose **0.5 mg (0.5 ml of 1 mg/ml = 1:1,000)** into the anterolateral thigh, **repeat every 5 minutes** if needed; **oxygen** at high flow; **lie flat** with legs raised (or sit up if breathing difficulty); **IV fluids** for hypotension; **airway** management; **antihistamines and steroids** as **adjuncts** (not first-line); monitor and transfer to critical care.
+  - **Investigation** – **IgA level** and **anti-IgA** antibodies (if IgA deficiency suspected), **mast cell tryptase** (within 1–2 hours supports anaphylaxis).
+  - **Prevention for future transfusions** – **washed** red cells/platelets, **plasma-reduced** or **platelet additive solution** platelets, **IgA-deficient** donor products when anti-IgA is present.
+
+## 5. Acute haemolytic transfusion reaction (AHTR)
+- **Cause** – rapid destruction of **transfused red cells** by **recipient antibodies** – most importantly **ABO incompatibility** (e.g. group A red cells given to a group O patient, whose **anti-A** – IgM, complement-fixing – causes **intravascular haemolysis**). Almost always due to **identification errors** (wrong blood in tube, wrong unit collected, failed bedside check). Rarely other antibodies or **non-immune** haemolysis (damaged red cells – overheating, freezing, wrong fluids, pressure).
+- **Severity** – even **small volumes** (a few tens of ml) of ABO-incompatible red cells can cause serious reactions; the risk of death rises with volume transfused.
+- **Signs and symptoms** (usually within **minutes** of starting):
+  - **Fever, chills, rigors**; **flushing**; **anxiety/feeling of impending doom**.
+  - **Pain** at the **infusion site**, **loin/back pain**, **chest pain**, **abdominal pain**.
+  - **Hypotension**, **tachycardia**, **shock**, breathlessness.
+  - **Haemoglobinuria** (**red/dark urine**), **oliguria** → **acute kidney injury**.
+  - **DIC** – **oozing/bleeding** from wounds and IV sites.
+  - In **anaesthetised** patients – unexplained **hypotension** and **bleeding** may be the only signs.
+- **Management** – **STOP** the transfusion; keep the line open with saline (new set); call for **senior help**; **ABC**; **IV fluids** to maintain **BP** and **urine output** (aim for **> 1 ml/kg/hour**, or about **100 ml/hour** in adults – per protocol), monitor **urine output** (catheter) and **fluid balance**; treat **shock**, **DIC** (blood components as guided by tests) and **AKI** (nephrology/dialysis if needed); critical care referral.
+- **Investigation** – **repeat ABO/Rh** on pre- and post-transfusion samples and the **unit**; **DAT** (often positive); **crossmatch**; **haemolysis markers** – **plasma free haemoglobin**, **LDH**, **unconjugated bilirubin**, **low haptoglobin**, **urine haemoglobin**; **coagulation** (DIC); **renal function**, **potassium**.
+- **Critical action** – **check whether another patient** may also have received the **wrong unit** (units are often swapped between two patients).
+- **Classified as a "never event"** in many health systems – must be **reported** and undergo **root cause analysis**.
+
+## 6. Transfusion-related acute lung injury (TRALI)
+- **Definition (revised international consensus, 2019)** – **acute onset** of **hypoxaemia** (e.g. PaO₂/FiO₂ ≤ 300 mmHg or SpO₂ < 90 % on room air) with **bilateral infiltrates** on chest imaging, **within 6 hours** of transfusion, **without evidence of left atrial hypertension** (or where it is not the main cause).
+- **Mechanism** – mainly **donor antibodies** (**anti-HLA class I/II**, **anti-HNA** – human neutrophil antigens) in **plasma-rich** components (FFP, platelets), activating **recipient neutrophils** in the lungs → **capillary leak** (non-cardiogenic pulmonary oedema); a "**two-hit**" model – the patient's illness (sepsis, surgery) primes neutrophils.
+- **Donors at risk** – **multiparous women** (HLA antibodies from pregnancy), previously transfused donors.
+- **Clinical features** – **breathlessness**, **hypoxia**, **fever**, **hypotension** (often), frothy secretions; **normal or low** central venous pressure; no response to diuretics.
+- **Management** – **stop** the transfusion; **oxygen** and **respiratory support** (many need **mechanical ventilation**); supportive care; **diuretics are not helpful** (may worsen hypotension); most patients **recover within 48–96 hours**; mortality about **5–10 %** (varies).
+- **Investigation and prevention** – report to blood centre; **test implicated donors** for HLA/HNA antibodies and **defer** them from plasma-rich donations; **male-only plasma** for FFP, **HLA-antibody screening** of female apheresis platelet donors, use of **platelet additive solution** – measures that greatly reduced TRALI in many countries.
+
+## 7. Transfusion-associated circulatory overload (TACO)
+- **Definition (ISBT 2018 criteria)** – new onset or worsening of **acute or worsening respiratory compromise** and/or **pulmonary oedema** **within 12 hours** of transfusion, with evidence of **cardiovascular changes** (tachycardia, **hypertension**, raised **JVP**, peripheral oedema), **fluid overload** (positive fluid balance) and/or raised **BNP/NT-proBNP**.
+- **Risk factors** – **elderly** (over 70) and **very young**, **small body size**, **heart failure**, **renal impairment**, **chronic severe anaemia** (high-output state), **positive fluid balance**, **rapid** or **large-volume** transfusion, hypoalbuminaemia.
+- **Frequency** – one of the **leading causes of transfusion-related death** reported by haemovigilance systems (e.g. SHOT, FDA).
+- **Features** – **breathlessness**, **orthopnoea**, cough, **crackles**, **hypertension**, tachycardia, **raised JVP**, **frothy sputum**, hypoxia.
+- **Management** – **stop/slow** the transfusion; **sit the patient upright**; **oxygen**; **diuretic** (e.g. **IV furosemide** – per doctor); monitor; non-invasive ventilation if needed.
+- **Prevention** – **TACO risk assessment checklist** before transfusion; **transfuse only if needed**; **one unit at a time** with **reassessment** (in non-bleeding patients); **slower rates** (e.g. 1 ml/kg/hour in high-risk patients); **weight-adjusted dosing** of red cells (small adults); **fluid balance** monitoring; **prophylactic diuretics** in selected patients.
+
+**TRALI vs TACO** – key differences:
+
+| Feature | TRALI | TACO |
+|---|---|---|
+| **Blood pressure** | Often **low** | Often **high** |
+| **JVP/CVP** | Normal or low | **Raised** |
+| **Fever** | Often present | Usually absent |
+| **Fluid balance** | Not necessarily positive | **Positive** |
+| **BNP** | Normal/low | **Raised** |
+| **Response to diuretics** | **No** | **Yes** |
+| **Mechanism** | Donor antibodies → capillary leak | Volume overload → hydrostatic oedema |
+
+## 8. Septic reaction (bacterial contamination) and other acute complications
+- **Transfusion-transmitted bacterial infection (septic reaction)** – bacteria from the **donor's skin** (e.g. *Staphylococcus*, *Propionibacterium/Cutibacterium*) or **blood** (e.g. *Yersinia enterocolitica* in red cells, which grows at 4 °C), multiplying during storage – **highest risk with platelets** (room temperature).
+  - **Features** – **high fever** (often ≥ 39 °C or rise ≥ 2 °C), **rigors**, **hypotension**, **tachycardia**, **septic shock**, sometimes **nausea, vomiting, diarrhoea**, during or soon after transfusion; the unit may look **abnormal** (discoloured, clumps).
+  - **Management** – **stop**; resuscitation; **blood cultures** from the patient; **culture of the unit** (and Gram stain); **broad-spectrum IV antibiotics** promptly; **inform the blood centre** urgently so that **co-components** from the same donation can be **recalled/quarantined**.
+  - **Prevention** – donor **arm disinfection**, **diversion pouch**, **bacterial screening** of platelets, **pathogen reduction**, careful **inspection** before issue and transfusion, correct **storage** temperatures and time limits.
+- **Hypotensive transfusion reaction** – a drop in systolic BP of **≥ 30 mmHg** (and to ≤ 80 mmHg) within an hour, without other causes; associated with **bradykinin** (e.g. in patients on **ACE inhibitors**, or bedside leucocyte filters); usually resolves rapidly after stopping.
+- **Transfusion-associated dyspnoea (TAD)** – respiratory distress within 24 hours not meeting TRALI, TACO or allergic criteria.
+- **Complications of massive transfusion** – **hypothermia** (cold blood – use warmers), **hypocalcaemia** (citrate – tingling, arrhythmia; give calcium as guided by ionised calcium), **hyperkalaemia** (stored red cells – risk in neonates, rapid transfusion, renal failure), **dilutional coagulopathy and thrombocytopenia** (monitor and replace), **acidosis**.
+- **Air embolism** (rare; pressurised infusions/open systems) and **non-immune haemolysis** (overheating, freezing, hypotonic fluids, small needles under high pressure).
+
+## 9. Delayed reactions
+- **Delayed haemolytic transfusion reaction (DHTR)** – occurs **24 hours to 28 days** (typically **3–14 days**) after transfusion in a patient previously **sensitised** (pregnancy/transfusion) whose antibody level was **too low to detect** at pretransfusion testing; re-exposure causes an **anamnestic** (secondary) response – classically **anti-Jk^a/Jk^b (Kidd)**, also Rh (e.g. anti-E, anti-c), Kell, Duffy antibodies – causing **extravascular** haemolysis.
+  - **Features** – **fall in Hb** (or less-than-expected rise), **fever**, **jaundice**, sometimes dark urine; **positive DAT**, **new antibody** on screening.
+  - **Management** – usually supportive; identify the antibody, **record** it permanently (antibody card for the patient), provide **antigen-negative** blood in future; report.
+  - **Hyperhaemolysis** in **sickle cell disease** – a severe form where both transfused and the patient's own red cells are destroyed – specialist management.
+- **Delayed serological transfusion reaction** – new antibody without clinical haemolysis.
+- **Transfusion-associated graft-versus-host disease (TA-GvHD)** – **viable donor T lymphocytes** engraft and attack the recipient (**skin rash, fever, diarrhoea, liver dysfunction and pancytopenia**), **2–30 days** after transfusion; **mortality > 90 %**.
+  - **At-risk recipients** – **severe immunodeficiency**, **stem cell transplant**, **intrauterine transfusion**, **neonatal exchange transfusion**, patients on **purine analogues** (e.g. fludarabine), and **transfusions from blood relatives** or **HLA-matched** donors (even in immunocompetent patients – one-way HLA match).
+  - **Prevention** – **irradiation** of cellular components (**25 Gy minimum**) or approved **pathogen reduction**; avoid **directed donations from relatives** (or irradiate them).
+- **Post-transfusion purpura (PTP)** – sudden severe **thrombocytopenia** **5–12 days** after transfusion, usually in **women** sensitised by pregnancy, with **anti-HPA-1a** antibodies; **bleeding**; treated with **IV immunoglobulin**; future transfusions with **HPA-compatible** platelets.
+- **Iron overload (transfusional haemosiderosis)** – each red cell unit contains about **200–250 mg of iron**; patients with **chronic transfusion** (e.g. **thalassaemia major**, sickle cell disease, myelodysplasia) accumulate iron in the **heart, liver and endocrine glands** → **cardiomyopathy, cirrhosis, diabetes, hypogonadism**; monitored by **serum ferritin** and **MRI T2***; treated with **iron chelation** (**deferoxamine**, **deferasirox**, **deferiprone**).
+- **Transfusion-transmitted infections** – may appear weeks to years later (e.g. HIV, HBV, HCV) – investigated through **look-back/trace-back** (Unit 4).
+- **Alloimmunisation** – to **red cell**, **HLA** or **platelet** antigens – causes later difficulty in finding compatible blood and **platelet refractoriness**; reduced by **leucoreduction** and **extended antigen matching** in chronically transfused patients (e.g. Rh and Kell matched red cells for thalassaemia and sickle cell patients).
+
+> In India: India has the largest number of children with **thalassaemia major** in the world (an estimated **10,000–15,000** born each year), who need **regular transfusions** every 2–4 weeks for life. **Leucoreduced, extended-phenotype-matched red cells**, safe TTI screening (NAT where available) and **iron chelation** are central to their care, and under the **Rights of Persons with Disabilities Act, 2016**, thalassaemia and sickle cell disease are recognised **disabilities** entitled to support.
+
+## Summary
+- Reactions are classified as acute (within 24 hours) or delayed and immune or non-immune, using ISBT haemovigilance definitions.
+- For any suspected acute reaction: stop the transfusion, keep the line open with saline through a new set, call the doctor, check ABC and vital signs, recheck identification, treat, inform the blood centre, return the bag and send samples (repeat group, DAT, haemolysis markers, coagulation, urine, cultures), and document and report.
+- FNHTR (≥ 38 °C and ≥ 1 °C rise within 4 hours, from cytokines or HLA antibodies) is a diagnosis of exclusion prevented by leucoreduction; mild allergic reactions are treated with antihistamines and possibly restarting, while anaphylaxis needs IM adrenaline 0.5 mg, oxygen, fluids and airway care, with washed or IgA-deficient products later.
+- Acute haemolytic reactions, usually ABO incompatibility from identification errors, cause fever, pain, hypotension, haemoglobinuria, DIC and AKI, need urgent supportive care with good urine output, investigation and checking for a second misidentified patient, and are "never events".
+- TRALI (hypoxaemia with bilateral infiltrates within 6 hours, donor HLA/HNA antibodies, low BP, no diuretic response) is prevented by male-only plasma and antibody screening; TACO (within 12 hours, hypertension, raised JVP, positive balance, diuretic response) is prevented by risk assessment, single units and slow rates.
+- Septic reactions (high fever, rigors, shock – mostly platelets) need cultures, antibiotics and recall of co-components; other acute problems include hypotensive reactions, TAD, massive transfusion complications, air embolism and non-immune haemolysis.
+- Delayed reactions include DHTR (3–14 days, anamnestic Kidd and other antibodies), TA-GvHD (2–30 days, > 90 % mortality, prevented by 25 Gy irradiation), PTP (5–12 days, anti-HPA-1a), iron overload (200–250 mg iron per unit, chelation), TTIs and alloimmunisation.
+
+## Check your understanding
+1. Classify transfusion reactions with two examples in each group.
+2. List the first four actions when a reaction is suspected.
+3. Which samples are sent for investigation of an acute reaction?
+4. Define FNHTR and state its main prevention.
+5. How do you manage anaphylaxis during transfusion?
+6. What is the commonest cause of acute haemolytic reactions?
+7. List six features of an acute haemolytic reaction.
+8. Why must you check whether another patient is involved after an ABO-incompatible transfusion?
+9. Compare TRALI and TACO in five features.
+10. List four risk factors for TACO and three preventive measures.
+11. Why are platelets most likely to cause septic reactions?
+12. What causes a delayed haemolytic reaction and which antibodies are typical?
+13. Who is at risk of TA-GvHD and how is it prevented?
+14. How much iron does one red cell unit contain and how is iron overload treated?
+
+## Answers
+1. Acute immune – acute haemolytic, FNHTR, anaphylaxis, TRALI; acute non-immune – TACO, septic; delayed immune – DHTR, TA-GvHD, PTP; delayed non-immune – iron overload, TTIs.
+2. Stop the transfusion, keep the line open with saline through a new set, call the doctor and check ABC and vital signs, and recheck patient and unit identification.
+3. Post-transfusion EDTA sample for group, DAT, crossmatch and antibody screen; clotted sample for bilirubin, LDH, haptoglobin and renal function; CBC; coagulation tests; first urine; blood cultures; and the bag for culture and retesting.
+4. Fever of at least 38 °C with a rise of at least 1 °C and/or chills within 4 hours of transfusion without another cause; prevented by pre-storage leucoreduction.
+5. Stop the transfusion, call for help, give IM adrenaline 0.5 mg (repeat every 5 minutes if needed), high-flow oxygen, positioning, IV fluids and airway support, with antihistamines and steroids as adjuncts.
+6. ABO incompatibility caused by patient identification errors.
+7. Fever and rigors, loin or back pain, chest pain, hypotension and shock, haemoglobinuria, oliguria, oozing from DIC and anxiety.
+8. Units are often swapped between two patients, so another patient may be receiving incompatible blood at the same time.
+9. TRALI – low BP, normal JVP, fever, no positive balance needed, no diuretic response; TACO – high BP, raised JVP, usually no fever, positive balance, raised BNP, responds to diuretics.
+10. Risk factors – age over 70, heart failure, renal impairment, small size, positive fluid balance, chronic anaemia; prevention – risk assessment, one unit at a time with reassessment, slow rates, weight-based dosing, diuretics.
+11. They are stored at 20–24 °C, which allows bacteria introduced at collection to multiply.
+12. An anamnestic antibody response in a previously sensitised patient whose antibody was undetectable before transfusion; typical antibodies are Kidd (anti-Jk^a, anti-Jk^b), Rh, Kell and Duffy.
+13. Severely immunocompromised patients, stem cell transplant recipients, fetuses and neonates (IUT, exchange), patients on purine analogues and recipients of blood from relatives or HLA-matched donors; prevented by irradiating cellular components at 25 Gy minimum.
+14. About 200–250 mg; treated with iron chelation (deferoxamine, deferasirox or deferiprone) with ferritin and MRI monitoring.
+
+
+=== Unit 4 – Haemovigilance: Study Notes
+## What you will learn in this unit
+- What haemovigilance is and how national systems developed
+- The Haemovigilance Programme of India (HvPI)
+- Reporting forms and what to report
+- Look-back and trace-back
+- Root cause analysis of transfusion incidents
+- Near-miss reporting and corrective and preventive action (CAPA)
+
+> Why this matters to you: every reported reaction or near miss is a lesson that can protect the next patient. Countries that built strong haemovigilance systems found that most harm came from avoidable errors – and then reduced them. Reporting is not about blame; it is about learning.
+
+## 1. What is haemovigilance?
+- **Definition (International Haemovigilance Network, IHN)** – "**a set of surveillance procedures covering the whole transfusion chain, from the collection of blood and its components to the follow-up of its recipients, intended to collect and assess information on unexpected or undesirable effects resulting from the therapeutic use of labile blood products, and to prevent their occurrence and recurrence**".
+- **Scope** – **recipient** adverse reactions, **donor** adverse reactions, **errors and incidents** (including **near misses**), **TTIs** and **look-back**, **product quality** defects, and **epidemiological follow-up of donors**.
+- **Purpose** – **detect**, **report**, **analyse** and **learn** – leading to **changes in practice** (e.g. male-only plasma to prevent TRALI, bedside ID systems to prevent wrong transfusions).
+- **History**:
+  - **France** set up the first national haemovigilance system in **1994** (after the contaminated-blood scandal of the 1980s).
+  - **UK – SHOT (Serious Hazards of Transfusion)** began in **1996**; its annual reports have consistently shown that **human error** (e.g. incorrect blood component transfused, WBIT) and **TACO** are leading causes of serious harm, and that **delays** in transfusion and **avoidable/over-transfusion** also cause harm.
+  - **IHN** (International Haemovigilance Network) and **ISBT** develop **common definitions**; the **EU Blood Directive (2002/98/EC)** made haemovigilance a legal requirement in EU states; **WHO** published **"A guide to establishing a national haemovigilance system"** (2016).
+- **Key principles** – **non-punitive**, **confidential** reporting; **standard definitions**; **all levels** participate (bedside, blood centre, hospital, national); **feedback** to reporters; **action** on findings.
+
+## 2. The Haemovigilance Programme of India (HvPI)
+- **Launch** – **10 December 2012**, as part of the **Pharmacovigilance Programme of India (PvPI)** under the **Indian Pharmacopoeia Commission (IPC)**, Ministry of Health and Family Welfare.
+- **Coordination** – the **National Institute of Biologicals (NIB), Noida**, is the **National Coordinating Centre** for HvPI (since 2013), working with **NBTC**, **IPC** and **DGHS/CDSCO**.
+- **Reporting** – **blood centres and hospitals** enrol as reporting centres and submit reports through the **Haemo-Vigil** online software (and forms):
+  - **Transfusion Reaction Reporting Form (TRRF)** – for **recipient** adverse reactions.
+  - **Blood Donor Adverse Reaction Reporting Form** – for **donor** reactions (**donor haemovigilance** module, added later).
+  - Reporting of **errors/near misses** is encouraged as the programme develops.
+- **Outputs** – HvPI analyses national data, issues **recommendations** and **alerts**, publishes **reports** and **training** materials; data show that **FNHTR** and **allergic reactions** are the most frequently reported, but serious events such as **AHTR from ABO mismatch** and **TACO/TRALI** also occur and are under-reported.
+- **Hospital level** – a **Hospital Transfusion Committee (HTC)** (required by **NABH** accreditation and recommended by NBTC) reviews **transfusion practice**, **reactions**, **wastage**, **audits** and **training**; a **transfusion safety officer/nurse** often coordinates.
+
+## 3. Reporting forms – what to report and how
+- **What to report** – **all** transfusion reactions (mild to severe), **all errors** including **wrong component transfused**, **WBIT**, **near misses**, **donor reactions**, suspected **TTIs**, and **product defects**.
+- **Information on a transfusion reaction report (typical TRRF content)**:
+  - **Patient** – identifiers (coded for confidentiality), age, sex, diagnosis, **indication** for transfusion, previous transfusions/pregnancies, blood group.
+  - **Component** – type, **DIN**, ABO/Rh, **date of collection and expiry**, **volume transfused**, special processing (leucoreduced, irradiated), date/time of **start** and **reaction**.
+  - **Reaction** – **signs and symptoms** (fever, chills, urticaria, hypotension, dyspnoea, haemoglobinuria…), **vital signs** before and during the reaction, **time to onset**.
+  - **Investigations** – repeat grouping, DAT, crossmatch, haemolysis markers, cultures, chest X-ray, etc. with results.
+  - **Management** and **outcome** – recovered, recovered with sequelae, death (and **relationship** to transfusion).
+  - **Classification** – **reaction category** (per ISBT definitions), **severity** grade (**non-severe**, **severe**, **life-threatening**, **death**) and **imputability** (relationship to transfusion: **definite/certain, probable/likely, possible, unlikely/doubtful, excluded**).
+  - **Reporter** details; date of report.
+- **Timeliness** – **serious** reactions should be reported to the blood centre **immediately** and to the national system **as early as possible** (e.g. within days, per programme guidance); all reports eventually complete.
+- **Confidentiality and non-punitive culture** – reports must **not** be used to blame individuals; patient and donor identities are protected.
+
+## 4. Look-back and trace-back
+- **Look-back (donor-triggered)** – when a **donor** is found to have a **TTI** (e.g. a **repeat donor** who is now **HIV-reactive**, or seroconversion detected), the blood centre **traces** all **components** from that donor's **previous donations** (within a defined period, e.g. since the last negative donation and including the **window period** before it), and:
+  1. **Quarantines/recalls** components still in stock.
+  2. Identifies **recipients** of components already transfused (through **traceability** records).
+  3. Informs the **treating clinician**, who **notifies** the recipient, offers **counselling and testing**, and **treatment** if infected.
+  4. Informs **plasma fractionators** if plasma was sent for fractionation.
+- **Trace-back (recipient-triggered)** – when a **recipient** develops a **TTI** that may have come from transfusion (e.g. HIV or hepatitis after transfusion), the blood centre identifies **all donors** whose components the patient received, and **re-tests** them (stored samples or recall of donors) to find the **source donor**; if found, the donor is notified and deferred, and a **look-back** of that donor's other donations is done.
+- **Requirements** – complete **traceability** records (DIN to recipient), **sample archiving** (many centres store donor samples – e.g. plasma aliquots – for a defined period), clear **SOPs**, **cooperation** between blood centre and hospitals, **confidentiality** and sensitive **communication**.
+- **Example** – a donor who gave blood 4 months ago (non-reactive) donates again and is now **HIV antibody reactive** and confirmed positive. The previous donation may have been in the **window period**: its red cells, plasma and platelets are traced – plasma still in the freezer is quarantined and destroyed; the red cell recipient is identified and the clinician arranges counselling and HIV testing.
+
+## 5. Root cause analysis (RCA)
+- **Purpose** – to find **why** an incident happened (the **system** causes), not just **who** made the mistake, so that **effective** changes prevent recurrence.
+- **When** – all **serious** incidents (e.g. **ABO-incompatible** transfusion, **wrong component transfused**, **TA-GvHD**, death), **recurring** problems, and important **near misses**.
+- **Steps**:
+  1. **Form a team** – people with knowledge of the process (blood centre, ward nurse, doctor, quality manager), led by a trained facilitator.
+  2. **Gather facts** – records, interviews, **timeline** of events (**what happened, when, who, where**).
+  3. **Map the process** – what **should** have happened (SOP) vs what **did** happen.
+  4. **Identify causes** – using tools such as the **"5 Whys"** (keep asking "why?" until a system cause emerges) and the **fishbone (Ishikawa) diagram** with categories – **people, procedures/policies, equipment, environment, materials, communication, management**.
+  5. **Determine root causes and contributing factors** – e.g. **no bedside check policy**, **staff shortage at night**, **look-alike patient names**, **pre-labelled tubes**, **lack of training**, **no wristbands**, **interruptions**.
+  6. **Develop actions** – strong actions change **systems** (e.g. **barcode bedside identification**, **forcing functions**, **standardised wristbands**, **two-sample policy**), weaker actions rely on **people** (reminders, retraining).
+  7. **Implement, monitor** and **share learning**.
+- **Example (5 Whys)** – A group A patient received group B red cells.
+  - Why? – the nurse collected a unit for another patient. Why? – the issue slip had only a bed number. Why? – the ward routinely used bed numbers to request blood. Why? – no policy required full identifiers on collection slips. Why? – the transfusion policy had not been updated or audited. **Root cause** – inadequate policy and audit of identification at collection → **actions**: mandatory full identifiers, barcode checks, audit and training.
+
+## 6. Near-miss reporting and corrective and preventive action (CAPA)
+- **Near miss** – an **error or deviation** that is **detected before** the transfusion takes place (so **no harm**), but **could have led** to a wrong transfusion or reaction – e.g. **mislabelled sample** detected in the laboratory, **wrong unit** issued but detected at the bedside check, **ABO discrepancy** between current and historical records (possible WBIT).
+- **Why report near misses?** – they are **far more common** than actual incidents and reveal the **same system weaknesses**; learning from them prevents harm ("**free lessons**").
+- **Error categories** – **sample collection/labelling**, **request**, **laboratory** (testing, component selection, labelling), **issue/collection**, **administration** (bedside check), **storage/handling** (temperature), **documentation**.
+- **CAPA – Corrective and Preventive Action**:
+  - **Correction** – immediate fix of the specific problem (e.g. recall the mislabelled sample, re-collect).
+  - **Corrective action** – removes the **cause** of a detected problem to prevent **recurrence** (e.g. revise labelling SOP, retrain).
+  - **Preventive action** – removes the cause of a **potential** problem before it occurs (e.g. introduce bedside label printers in all wards after a near miss in one ward).
+  - **Effectiveness check** – audit after implementation (e.g. sample rejection rate falls).
+- **Quality indicators in transfusion safety** – **sample rejection rate** (mislabelled samples), **WBIT rate**, **transfusion reaction rate** per 1,000 units, **wastage rate**, **turnaround time** of emergency issue, **crossmatch-to-transfusion (C:T) ratio** (ideal ≤ 2.0), **compliance** with bedside checks and observation (audits), **appropriateness** of transfusion (against guidelines).
+- **Patient blood management (PBM)** – WHO-endorsed approach (WHA63.12, 2010; WHO policy brief 2021) to **manage the patient's own blood**: treat **anaemia** before surgery (iron), **minimise blood loss** (surgical techniques, **tranexamic acid**, cell salvage), and use **restrictive transfusion thresholds** (e.g. Hb **7 g/dL** in stable adults, **8 g/dL** for cardiac/orthopaedic surgery patients per guidelines) – **reducing unnecessary transfusion** is itself a safety measure.
+
+## Summary
+- Haemovigilance is surveillance of the whole transfusion chain to detect, assess and prevent adverse effects (recipient and donor reactions, errors, near misses, TTIs, product defects); it began in France (1994) and the UK's SHOT (1996), which showed human error and TACO as leading causes of harm, and relies on non-punitive, confidential reporting with standard ISBT/IHN definitions.
+- The Haemovigilance Programme of India started on 10 December 2012 under PvPI/IPC, coordinated by NIB Noida with NBTC, using the Haemo-Vigil software, the Transfusion Reaction Reporting Form and a donor reaction form; hospitals have transfusion committees that review practice.
+- Reports include patient, component, reaction, investigation, management and outcome data, classified by category, severity and imputability, and submitted promptly.
+- Look-back traces earlier donations of a newly infected donor to quarantine stock and notify recipients; trace-back starts from an infected recipient to find the source donor; both need complete traceability and sample archives.
+- Root cause analysis uses timelines, process maps, 5 Whys and fishbone diagrams to find system causes and favours strong system actions such as barcode identification and forcing functions.
+- Near misses (errors caught before transfusion) are reported to learn free lessons; CAPA corrects problems, prevents recurrence and potential problems and checks effectiveness; quality indicators and patient blood management with restrictive thresholds further improve safety.
+
+## Check your understanding
+1. Define haemovigilance.
+2. What does haemovigilance cover?
+3. What have SHOT reports shown about causes of serious harm?
+4. When and under which programme was HvPI launched, and who coordinates it?
+5. Which forms are used in HvPI?
+6. List the main sections of a transfusion reaction report.
+7. What are severity and imputability?
+8. Distinguish look-back from trace-back.
+9. Describe the steps of root cause analysis.
+10. Apply the 5 Whys to a mislabelled sample.
+11. What is a near miss and why report it?
+12. Distinguish corrective and preventive action.
+13. List five transfusion safety quality indicators.
+14. What are the three pillars of patient blood management?
+
+## Answers
+1. A set of surveillance procedures covering the whole transfusion chain from collection to follow-up of recipients, to collect and assess information on unexpected or undesirable effects and prevent their occurrence and recurrence.
+2. Recipient and donor adverse reactions, errors and near misses, transfusion-transmitted infections and look-back, product quality defects and epidemiological follow-up of donors.
+3. That human errors such as incorrect component transfused and wrong blood in tube, and TACO, are leading causes of serious harm, along with delays and avoidable transfusions.
+4. On 10 December 2012 under the Pharmacovigilance Programme of India (Indian Pharmacopoeia Commission); coordinated by the National Institute of Biologicals, Noida, with NBTC.
+5. The Transfusion Reaction Reporting Form and the Blood Donor Adverse Reaction Reporting Form, through the Haemo-Vigil software.
+6. Patient details, component details, reaction signs and timing, investigations, management, outcome, classification (category, severity, imputability) and reporter details.
+7. Severity grades how serious the reaction was (non-severe, severe, life-threatening, death); imputability grades how likely the reaction was caused by the transfusion (definite, probable, possible, unlikely, excluded).
+8. Look-back starts from a donor found to be infected and traces their earlier donations and recipients; trace-back starts from an infected recipient and traces back to the donors to find the source.
+9. Form a team, gather facts and a timeline, map the intended and actual process, identify causes with 5 Whys and fishbone diagrams, determine root causes, develop system-focused actions, implement, monitor and share learning.
+10. Why was it mislabelled? – labelled at the nurses' station. Why? – labels were printed away from the bedside. Why? – no bedside printers. Why? – the policy did not require bedside labelling equipment. Root cause – process and equipment design; action – bedside labelling policy with portable printers and audit.
+11. An error detected before transfusion that could have caused harm; reporting reveals system weaknesses so they can be fixed before harm occurs.
+12. Corrective action removes the cause of a problem that has happened to prevent recurrence; preventive action removes the cause of a potential problem before it occurs.
+13. Sample rejection rate, WBIT rate, reaction rate per 1,000 units, wastage rate, C:T ratio, emergency issue turnaround time, bedside check compliance, appropriateness of transfusion.
+14. Optimising the patient's own red cell mass (treating anaemia), minimising blood loss, and optimising tolerance of anaemia with restrictive transfusion thresholds.
+
+=== Unit 5 – Regulation: Study Notes
+## What you will learn in this unit
+- How blood centres are regulated in India under the Drugs and Cosmetics Act and Rules
+- Licensing of blood centres, component units and blood storage centres
+- Records and registers that must be maintained
+- The role of NBTC guidelines and the National Blood Policy
+- NABH accreditation standards for blood centres
+- International regulation and standards (awareness)
+
+> Why this matters to you: in India, blood is legally a "drug", and a blood centre can only operate with a licence and must follow detailed rules on premises, staff, equipment, testing and records. Inspectors check registers line by line. Knowing the rules – and keeping records correctly every day – protects patients, the institution and you.
+
+## 1. The regulatory framework in India
+- **Drugs and Cosmetics Act, 1940** and **Drugs and Cosmetics Rules, 1945** – **whole human blood and blood components** are regulated as **drugs**; blood centres require a **licence** to collect, process, store and distribute blood.
+- **Regulatory authorities**:
+  - **Central Drugs Standard Control Organisation (CDSCO)**, headed by the **Drugs Controller General of India (DCGI)** – the **Central Licence Approving Authority (CLAA)** for blood centres.
+  - **State Licensing Authority** (State Drugs Controller) – grants the licence with the approval of CLAA; **joint inspections** by **central and state drug inspectors**.
+- **Schedule F, Part XII-B** of the Rules – detailed **requirements for the functioning and operation of a blood centre and/or for preparation of blood components**: **premises** (minimum areas, separate rooms for registration, donor screening, collection, refreshments, laboratory, component preparation, storage), **equipment**, **personnel** and **qualifications**, **donor criteria**, **testing**, **labelling**, **storage**, **records**, **quality control**; **Part XII-C** covers **blood products** (plasma fractionation).
+- **Key amendments**:
+  - **Ban on professional (paid) donors** – following the **Supreme Court judgment (Common Cause v. Union of India, 1996)**.
+  - **2020 amendment** – the term "**blood bank**" was replaced by "**blood centre**" in the Rules, recognising their wider role; provisions on **blood storage centres** and **apheresis** were updated.
+  - Periodic updates on **component preparation**, **plasma supply for fractionation**, **NAT**, **processing charges** (NBTC guidelines on **processing/service charges** – blood itself is **not sold**; only **processing charges** may be levied, with free blood for certain groups such as thalassaemia patients and in government hospitals per policy).
+- **National Blood Policy (2002)** and **National Blood Transfusion Council (NBTC)**, set up in **1996** (following the Supreme Court direction) as the **apex policy body**, with **State Blood Transfusion Councils (SBTCs)**; NBTC operates under **NACO/MoHFW** – it issues **guidelines** (donor selection, voluntary donation, camps, processing charges, transfusion practice), **promotes voluntary donation** and **component use**, and monitors through **e-RaktKosh**.
+- **Other relevant laws** – **Bio-Medical Waste Management Rules, 2016** (disposal of blood bags and waste), **Clinical Establishments Act, 2010** (where adopted), **Consumer Protection Act** (deficiency of service), **Digital Personal Data Protection Act, 2023** (confidentiality of donor and patient data), **Rights of Persons with Disabilities Act, 2016** (thalassaemia, sickle cell disease, haemophilia as benchmark disabilities).
+
+## 2. Licensing
+- **Types of licences/approvals** – licence for **whole blood** collection, storage and processing; licence for **blood component preparation** (separate requirements – additional space, equipment such as refrigerated centrifuges, plasma expressors, platelet agitators, deep freezers, and qualified staff); licence for **apheresis**; approval for **Blood Storage Centres (BSCs)** (at FRUs, CHCs and other facilities, linked to a **parent/mother blood centre**); **blood mobile/camp** permissions.
+- **Application process (overview)** – application in the prescribed **form** to the **State Licensing Authority** (online through the **SUGAM/state portals**) with **fees**, **site plan**, **list of equipment**, **staff qualifications and appointment letters**, **SOPs**, **NOC** from the local body/SBTC where required → **joint inspection** by **central and state inspectors** → recommendation → **grant** by the State Licensing Authority with **approval of CLAA**.
+- **Validity** – licences remain **valid** subject to payment of **retention fees** at prescribed intervals and continued **compliance**; **periodic inspections** (routine and surprise) verify compliance; **suspension or cancellation** for serious violations.
+- **Personnel requirements (Schedule F Part XII-B – summary)**:
+  - **Medical Officer** – qualified as per the Rules (e.g. **MD/DNB in Immunohaematology and Blood Transfusion/Transfusion Medicine**, or MD Pathology, or MBBS with prescribed experience/training in a blood centre).
+  - **Technical supervisor** – with **degree/diploma in Medical Laboratory Technology** and prescribed experience in blood centre work.
+  - **Registered nurse**, **technicians**, **counsellor** (as per norms), **record keeper/clerk**, attendants.
+  - Additional staff for **component preparation** and **apheresis**.
+- **Premises and equipment** – minimum **area** and **separate sections** as prescribed; **air-conditioned** areas; **water and power** supply with **backup**; **equipment** list (donor couches, blood collection monitors, BP apparatus, haemoglobinometers, refrigerators at 2–6 °C, deep freezers, refrigerated centrifuges, laminar air flow, tube sealers, ELISA reader/washer, incubators, microscopes, platelet agitator/incubator, etc.) – **calibrated** and **maintained**.
+
+## 3. Records and registers
+- **Why** – **traceability**, **quality assurance**, **legal compliance** and **inspection**; "**if it is not documented, it was not done**".
+- **Important registers and records (examples)**:
+
+| Register/record | Contents |
+|---|---|
+| **Donor register** | Donor details, date, DIN, screening results (weight, Hb, BP, pulse, temperature), acceptance/deferral, bag type, volume, phlebotomist |
+| **Deferral register** | Deferred donors, reasons, period |
+| **Blood collection / camp records** | Camp details, organiser, staff, number collected, adverse reactions, cold chain |
+| **TTI screening register** | DIN, tests done, kit names, lot numbers and expiry, results (OD/ratio), controls, technician, verification |
+| **Blood grouping register** | Forward and reverse grouping results, Rh, antibody screening |
+| **Component preparation register** | DIN, component prepared, time of collection and processing, volumes, operator |
+| **Stock / inventory register** | Units received, issued, discarded – by group and component |
+| **Cross-matching register** | Patient details, sample, units crossmatched, method, result |
+| **Issue register** | Date and time of issue, patient details, DIN, component, group, issued by/received by |
+| **Discard register** | DIN, reason (reactive, expired, damaged, haemolysed), date, method of disposal |
+| **Transfusion reaction register** | Reactions reported, investigations, outcome, reporting to HvPI |
+| **Reactive donor notification/referral register** | Confidential record of counselling and referral |
+| **Equipment records** | Calibration, validation, preventive maintenance, breakdown and repair logs |
+| **Temperature records** | Refrigerators, freezers, platelet incubators, transport |
+| **Reagent and kit records** | Receipt, lot, expiry, QC acceptance, storage |
+| **QC records** | Component QC, IQC/EQAS of serology and immunohaematology |
+| **Staff records** | Qualifications, training, competency assessments, health (e.g. hepatitis B vaccination) |
+| **SOP master list** | Current versions, review dates |
+
+- **Good documentation practice** – entries **legible**, made **at the time** of the activity, **signed and dated**, in **permanent ink** (or validated electronic systems with **audit trails**); **no overwriting** – corrections by a **single line**, with the correct entry, **signature and date**; no blank spaces; registers **bound and page-numbered**.
+- **Retention** – records are kept for the period specified in the Rules and accreditation standards (commonly at least **five years**, longer for some records under policy; international standards such as the EU require **30 years** for traceability data).
+- **Electronic systems** – **blood centre management software**, **e-RaktKosh** integration (stock display, donor database, camp scheduling), **barcode** traceability – must be **validated**, secure, backed up and access-controlled.
+
+## 4. NBTC guidelines
+- **Key NBTC/NACO guidelines (examples)**:
+  - **Guidelines for Blood Donor Selection and Blood Donor Referral (2017)** – eligibility, deferral and referral of reactive donors.
+  - **Voluntary blood donation** – recruitment, **blood donation camps** (minimum requirements: medical officer, staff, equipment, cold chain, emergency kit, camp size), **donor recognition**.
+  - **Guidelines on processing/service charges** for blood and components (blood is free; only processing charges as notified; free for certain patients).
+  - **Transfusion medicine guidance** – appropriate clinical use, **hospital transfusion committees**, **blood storage centres**.
+  - **Quality** – standards for testing, **EQAS**, training of staff.
+- **National Blood Policy (2002)** – objectives include **safe, adequate, quality blood** accessible to all; **voluntary non-remunerated donation**; **phasing out replacement donation**; **component therapy**; **quality management**; **human resource development**; **research**; and preventing **commercialisation**.
+- **e-RaktKosh** (launched 2016) – a centralised **blood bank management information system** under the **National Health Mission/NBTC** – real-time **stock**, donor registry, camps, and analytics; blood centres are expected to **update stock** regularly so the public can find blood.
+
+## 5. NABH blood centre accreditation standards
+- **NABH (National Accreditation Board for Hospitals & Healthcare Providers)**, a constituent board of the **Quality Council of India**, offers **voluntary accreditation** for **blood banks/blood centres and transfusion services** (standards first issued in **2007**, revised periodically – use the **current edition**).
+- **Main areas covered (summary)**:
+  - **Organisation and management** – legal compliance (valid **licence**), quality policy, **quality manager**, management review.
+  - **Accommodation and environment** – space, safety, **infection control**, waste management.
+  - **Personnel** – qualifications, **training**, **competency** assessment, health and safety.
+  - **Equipment and reagents** – selection, **validation**, **calibration**, maintenance, inventory.
+  - **Donor selection and care** – NBTC criteria, **donor safety**, **adverse donor reactions**, confidentiality, **notification and counselling** of reactive donors.
+  - **Collection, processing, testing, storage and distribution** – SOPs, **quality control** of components, **TTI testing**, immunohaematology, **labelling**, **cold chain**.
+  - **Clinical transfusion** – **hospital transfusion committee**, request forms, bedside practice, **transfusion reaction** management and **haemovigilance** (HvPI participation), **audit** of appropriate use.
+  - **Quality management system** – **document control**, **records**, **internal audits**, **non-conformance** and **CAPA**, **IQC** and **EQAS**, **quality indicators**, **customer (donor and clinician) feedback**, continual improvement.
+- **Benefits** – improved **safety and quality**, public **confidence**, **empanelment** advantages (insurers, government schemes), staff development.
+- **International standards** – **AABB** accreditation, **ISO 15189** (medical laboratories – NABL in India), **ISO 9001** (quality management).
+
+## 6. International regulation and standards (awareness)
+- **WHO** – **Aide-mémoire for national health authorities**, guidance on **national blood systems** (a national blood policy, legislation, **regulatory oversight**, a coordinated **national blood service**), **Good Manufacturing Practice (GMP) guidelines for blood establishments** (2011), WHO **Global Database on Blood Safety**, WHA resolutions (**WHA28.72** 1975 – voluntary donation; **WHA58.13** 2005 – World Blood Donor Day; **WHA63.12** 2010 – availability, safety and quality of blood products, including patient blood management). WHO **Action framework to advance universal access to safe, effective and quality-assured blood products 2020–2023**.
+- **USA** – the **FDA (CBER)** regulates blood establishments (**21 CFR Parts 606, 610, 630**); **AABB Standards**.
+- **European Union** – **Blood Directive 2002/98/EC** and technical directives (**2004/33/EC** donor eligibility, **2005/61/EC** traceability and serious adverse event reporting, **2005/62/EC** quality systems); the EU has adopted a new **SoHO (Substances of Human Origin) Regulation (2024)** that will replace these directives over the coming years; **EDQM/Council of Europe Guide** to blood components.
+- **UK** – **Blood Safety and Quality Regulations 2005**; **MHRA** inspection; **SHOT** haemovigilance.
+- **Common themes** – **licensing/registration**, **inspection**, **GMP/quality systems**, **donor selection**, **mandatory testing**, **traceability**, **haemovigilance**, **record retention**.
+
+## Summary
+- In India, blood and components are drugs under the Drugs and Cosmetics Act 1940 and Rules 1945; CDSCO/DCGI (Central Licence Approving Authority) and State Licensing Authorities license blood centres under Schedule F Part XII-B; paid donation was banned after the 1996 Supreme Court judgment, and the 2020 amendment renamed blood banks "blood centres"; NBTC (1996) and SBTCs, the National Blood Policy 2002 and laws on biomedical waste, data protection and disability also apply.
+- Licences cover whole blood, components, apheresis and blood storage centres; applications are inspected jointly by central and state inspectors; validity depends on retention fees and compliance; qualified medical officers, technical supervisors, nurses, technicians and counsellors, adequate premises and calibrated equipment are required.
+- Registers (donor, deferral, TTI, grouping, components, stock, crossmatch, issue, discard, reactions, reactive donor referral, equipment, temperature, reagents, QC, staff, SOPs) must follow good documentation practice and be retained for the required period, with validated electronic systems and e-RaktKosh.
+- NBTC guidelines cover donor selection and referral, voluntary donation and camps, processing charges, clinical use and quality, under the National Blood Policy's goals of safe, voluntary, non-commercial blood and component therapy.
+- NABH accreditation standards cover management, environment, personnel, equipment, donor care, processing and testing, clinical transfusion with haemovigilance, and the quality management system.
+- Internationally, WHO guidance and resolutions, the US FDA and AABB, the EU Blood Directives (being replaced by the 2024 SoHO Regulation) and UK regulations share licensing, inspection, GMP, donor selection, testing, traceability and haemovigilance requirements.
+
+## Check your understanding
+1. Under which Act and Rules are blood centres regulated in India?
+2. Which part of Schedule F deals with blood centres?
+3. Who are the licensing authorities for blood centres?
+4. What did the 1996 Supreme Court judgment lead to?
+5. What change did the 2020 amendment make?
+6. List four types of licences or approvals in blood transfusion services.
+7. List ten registers a blood centre must maintain.
+8. State five rules of good documentation practice.
+9. What are the objectives of the National Blood Policy 2002?
+10. What is e-RaktKosh?
+11. List six areas covered by NABH blood centre standards.
+12. Name three EU directives on blood safety and their topics.
+
+## Answers
+1. The Drugs and Cosmetics Act, 1940 and the Drugs and Cosmetics Rules, 1945.
+2. Schedule F, Part XII-B (Part XII-C covers blood products).
+3. The State Licensing Authority (State Drugs Controller) with the approval of the Central Licence Approving Authority (DCGI, CDSCO), after joint inspection.
+4. The ban on professional (paid) blood donation and the setting up of the National and State Blood Transfusion Councils.
+5. It replaced the term "blood bank" with "blood centre" and updated provisions such as blood storage centres and apheresis.
+6. Whole blood collection and processing, blood component preparation, apheresis, and blood storage centre approval.
+7. Donor, deferral, collection/camp, TTI screening, grouping, component preparation, stock, crossmatching, issue, discard, transfusion reaction, reactive donor referral, equipment, temperature and reagent registers (any ten).
+8. Record at the time of the activity, write legibly in permanent ink, sign and date entries, never overwrite (single-line corrections with signature and date), leave no blank spaces, use bound page-numbered registers or validated electronic systems with audit trails.
+9. Safe, adequate and quality blood accessible to all, voluntary non-remunerated donation, phasing out replacement donation, component therapy, quality management, human resource development, research and prevention of commercialisation.
+10. A national online blood centre management information system showing real-time stock, donor registry, camps and analytics.
+11. Organisation and management, accommodation and environment, personnel, equipment and reagents, donor selection and care, processing/testing/storage/distribution, clinical transfusion and haemovigilance, and the quality management system.
+12. 2002/98/EC – quality and safety standards for blood; 2004/33/EC – donor eligibility and technical requirements; 2005/61/EC – traceability and serious adverse event reporting (also 2005/62/EC – quality systems).
+
+=== Practical Guide – Transfusion Safety, Tti Screening & Regulations
+## How to use this guide
+Practise each skill under supervision in the blood centre laboratory and on the wards. Use the kit inserts and SOPs of your institution. Items marked ★ are **critical** – an error can lead to an unsafe unit being released or a wrong transfusion.
+
+## Practical 1 – ELISA demonstration
+**Equipment** – ELISA kit (e.g. HIV 1/2 Ag/Ab or HBsAg), micropipettes and tips, microplate incubator, washer, reader, timer, worksheet, controls (kit and external weak positive), samples labelled with DINs, PPE, biohazard waste containers.
+
+**Steps**:
+1. Check kit **name, lot, expiry** and **storage records**; record on the worksheet. ★
+2. Bring reagents and samples to **room temperature**; prepare wash buffer and conjugate per the insert.
+3. Prepare the **plate map** – blanks, negative controls, positive controls, external run control, samples. ★
+4. Pipette samples and controls into wells – change tips each time; avoid splashes and bubbles. ★
+5. Incubate (time and temperature per insert); cover the plate.
+6. **Wash** the stated number of cycles; check washer nozzles for blockage; tap dry.
+7. Add conjugate/substrate as instructed; incubate in the dark.
+8. Add **stop solution**; read OD at the stated wavelength within the stated time.
+9. **Validate** the run (control values within limits); calculate the **cut-off**; interpret each sample. ★
+10. Plot the external control on a **Levey-Jennings chart**.
+11. Record results; a second person **verifies** transcription; reactive units are flagged for **discard** and donor follow-up. ★
+12. Dispose of waste safely; clean and decontaminate work surfaces.
+
+**Worked example** – mean negative control OD = 0.050; cut-off = NC + 0.100 = **0.150** (example formula – always use the kit's formula). Sample A OD 0.090 → non-reactive; Sample B OD 1.850 → **reactive**; Sample C OD 0.142 → within **grey zone** (within 10 % below cut-off) → per SOP treat as **not releasable**, retest.
+
+## Practical 2 – Rapid tests
+1. Check kit **lot, expiry** and storage temperature; bring to room temperature. ★
+2. Label the device with the **DIN**.
+3. Add the specified **sample volume** and **buffer** drops.
+4. Start the timer; read **exactly** at the stated time (not before; not after the maximum time). ★
+5. Interpret – **control line must appear** for a valid test; a test line of any intensity = **reactive**; no control line = **invalid** (repeat with a new device). ★
+6. Record result, lot, time and reader; photograph or second reader if policy requires.
+7. Run **kit controls** or external controls as scheduled.
+
+## Practical 3 – Issue register and bedside check
+**Exercise** – using sample request forms, compatibility labels and units (simulated):
+1. Verify that the **collection slip** has full patient identifiers.
+2. Retrieve the unit and perform all **issue checks** (identifiers, DIN, group, component, expiry, appearance). ★
+3. Make an **issue register** entry: date, time, patient name, UHID, ward, DIN, component, ABO/Rh, issued by, received by.
+4. Role-play the **bedside check** with a colleague as the patient – ask name and DOB, check wristband, match label and bag, check expiry, sign. ★
+5. Find the **planted errors** in the simulation (e.g. one letter different in a name, DIN mismatch, expired unit) – any discrepancy → **do not transfuse**.
+
+**Sample issue register format**:
+
+| Date | Time | Patient name | UHID | Ward | DIN | Component | ABO/Rh | Issued by | Received by |
+|---|---|---|---|---|---|---|---|---|---|
+| 25/12 | 10:15 | (example) | 123456 | Medicine-2 | (13-character DIN) | Red cells, SAGM | B Pos | (sign) | (sign) |
+
+## Practical 4 – Reaction reporting form
+**Scenario** – A 62-year-old man with heart failure receives his second unit of red cells over 1 hour. After 3 hours he becomes breathless, BP 170/100 mmHg, pulse 112, SpO₂ 86 % on air, crackles in both lungs, raised JVP, temperature normal.
+
+**Tasks**:
+1. Identify the probable reaction – **TACO** (hypertension, raised JVP, no fever, within 12 hours, risk factors). ★
+2. List immediate actions – stop, sit up, oxygen, call the doctor, diuretic as prescribed, monitor, recheck identity, inform the blood centre.
+3. Complete a **Transfusion Reaction Reporting Form** – patient details (coded), diagnosis, indication, component details (DIN, group, volume, start time), signs and vital signs, investigations (chest X-ray, BNP), treatment, outcome, **classification** (TACO), **severity** (severe), **imputability** (probable).
+4. Suggest **preventive measures** – TACO risk assessment, one unit at a time, slower rate, diuretic cover.
+
+**Second scenario for practice** – a 28-year-old woman receiving FFP develops widespread urticaria and itching after 10 minutes; vital signs normal → **mild allergic reaction** – pause, antihistamine, observe, possibly restart slowly per doctor; report.
+
+## Practical 5 – Registers and documentation audit
+1. Review a set of sample register pages; identify **documentation errors** (overwriting, missing signatures, blank spaces, unclear corrections).
+2. Correct them using **good documentation practice** (single line, correct entry, signature, date).
+3. Check that a **discarded reactive unit** is traceable from the TTI register to the discard register.
+
+## Self-check list
+- ☐ I can name the mandatory TTI tests and explain ELISA, CLIA, rapid tests and NAT. ★
+- ☐ I can explain window period and residual risk.
+- ☐ I can perform and validate an ELISA run with controls. ★
+- ☐ I follow quarantine, release and discard rules without exception. ★
+- ☐ I can check request forms, sample labels and issue units correctly. ★
+- ☐ I can perform a bedside check and stop a transfusion if there is any discrepancy. ★
+- ☐ I can recognise and give first-line management of FNHTR, allergic reactions, anaphylaxis, AHTR, TRALI, TACO and septic reactions. ★
+- ☐ I can complete a transfusion reaction report and explain HvPI.
+- ☐ I can explain look-back, trace-back, RCA, near misses and CAPA.
+- ☐ I know the licensing rules, registers and NABH standards for blood centres.
+
+## References and further reading
+- National Blood Transfusion Council / NACO. Guidelines on blood donor selection and referral (2017), voluntary blood donation, processing charges and transfusion practice.
+- Directorate General of Health Services. *Technical Manual on Transfusion Medicine* (latest edition).
+- Drugs and Cosmetics Act, 1940 and Rules, 1945 – Schedule F, Part XII-B (as amended).
+- Indian Pharmacopoeia Commission / National Institute of Biologicals. *Haemovigilance Programme of India* – guidance documents and reporting forms.
+- NABH. *Accreditation Standards for Blood Banks/Blood Centres and Transfusion Services* (current edition).
+- AABB. *Technical Manual* and *Standards for Blood Banks and Transfusion Services* (latest editions).
+- World Health Organization. *Screening Donated Blood for Transfusion-Transmissible Infections* (2010); *A Guide to Establishing a National Haemovigilance System* (2016); *Clinical Use of Blood* (2001).
+- ISBT Working Party on Haemovigilance. Standard definitions for surveillance of non-infectious adverse transfusion reactions (latest revision).
+- Serious Hazards of Transfusion (SHOT). Annual reports (UK).
+
+Alignment: WHO and AABB transfusion-safety standards, ISBT haemovigilance definitions, and India's Drugs and Cosmetics Rules, NBTC guidelines, HvPI and NABH standards.

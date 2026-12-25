@@ -1,0 +1,1059 @@
+SUBJECT: Haematology
+
+=== Unit 1 – Blood & Haematopoiesis: Study Notes
+## What you will learn in this unit
+- The composition and functions of blood
+- How blood cells are formed (haematopoiesis) – sites, stages and regulation
+- The structure, types and functions of haemoglobin
+- Anticoagulants used in haematology – EDTA, citrate and heparin
+- Collection, transport and storage of haematology samples
+
+> Why this matters to you: every haematology result – a haemoglobin level, a white cell count, a blood film – starts with a correct sample in the correct tube. If you understand how blood cells are made and what each anticoagulant does, you will know why a clotted EDTA tube or an under-filled citrate tube must be rejected, and you will interpret results with confidence.
+
+## 1. Composition and functions of blood
+- **Blood volume** – about **70 ml/kg** in adult men and **65 ml/kg** in adult women (about **5 litres** in a 70 kg adult); higher per kg in **newborns** (about **80–90 ml/kg**).
+- **Components** – when anticoagulated blood is centrifuged:
+  - **Plasma** – about **55 %**: water (about 91–92 %), **proteins** (albumin, globulins, **fibrinogen** and other clotting factors), electrolytes, nutrients, hormones, waste products, gases. **Serum** = plasma **without fibrinogen and consumed clotting factors** (the fluid left after blood clots).
+  - **Buffy coat** – a thin layer (< 1 %) of **white cells and platelets**.
+  - **Red cells** – about **45 %** (the **packed cell volume/haematocrit**).
+- **Formed elements**:
+
+| Cell | Normal adult count (approx.) | Size | Lifespan | Main function |
+|---|---|---|---|---|
+| **Red blood cells (erythrocytes)** | Men **4.5–5.5 × 10¹²/L**; women **3.8–4.8 × 10¹²/L** | **7–8 µm** biconcave disc, no nucleus | **~120 days** | Carry **oxygen** (haemoglobin) and help carry CO₂ |
+| **White blood cells (leucocytes)** | **4.0–10.0 × 10⁹/L** | 7–20 µm, nucleated | Hours to years (type-dependent) | **Defence** against infection, immunity |
+| **Platelets (thrombocytes)** | **150–410 × 10⁹/L** | **2–3 µm** cytoplasmic fragments | **7–10 days** | **Haemostasis** (plug formation, coagulation support) |
+
+- **Types of white cells**:
+  - **Granulocytes** – **neutrophils** (phagocytosis of bacteria; 40–80 %), **eosinophils** (parasites, allergy; 1–6 %), **basophils** (histamine, allergy; < 1–2 %).
+  - **Agranulocytes** – **lymphocytes** (B cells – antibodies; T cells – cell-mediated immunity; NK cells; 20–40 %), **monocytes** (become **macrophages**; 2–10 %).
+- **Functions of blood** – **transport** (oxygen, CO₂, nutrients, hormones, waste), **regulation** (pH buffering, temperature, fluid balance), **protection** (immunity, clotting).
+- **Reference ranges** depend on **age, sex, altitude, pregnancy, ethnicity** and the **method**; each laboratory should establish or verify its own (ICSH/CLSI guidance). Values above are typical adult ranges (e.g. Dacie and Lewis).
+
+## 2. Haematopoiesis – formation of blood cells
+- **Sites through life**:
+  - **Yolk sac** – from about the **3rd week** of embryonic life (primitive erythropoiesis).
+  - **Liver** (main site) and **spleen** – from about **6 weeks to 7 months** of fetal life.
+  - **Bone marrow** – starts around the **4th–5th month** and becomes the **main site** from late fetal life onward.
+  - **Childhood** – active (red) marrow in **almost all bones**.
+  - **Adults** – mainly the **axial skeleton**: **vertebrae, ribs, sternum, skull, pelvis**, and **proximal ends of femur and humerus**; other bones have **fatty (yellow) marrow**.
+  - **Extramedullary haematopoiesis** – liver and spleen may resume blood formation in disease (e.g. **thalassaemia major**, **myelofibrosis**) – causing **hepatosplenomegaly**.
+- **Haematopoietic stem cells (HSCs)** – **pluripotent**, capable of **self-renewal** and **differentiation**; they give rise to:
+  - **Common myeloid progenitor** → **erythroid**, **megakaryocytic**, **granulocytic** and **monocytic** lines.
+  - **Common lymphoid progenitor** → **B cells, T cells, NK cells**.
+- **Regulation – growth factors (cytokines)** – **erythropoietin (EPO)** from the **kidney** (stimulated by **hypoxia**) drives red cell production; **thrombopoietin (TPO)** from the **liver** drives platelet production; **G-CSF, GM-CSF, M-CSF, interleukins (IL-3, IL-7…)** regulate white cells. **Nutrients** needed – **iron**, **vitamin B12**, **folate**, protein, vitamin C, copper and others.
+- **Erythropoiesis (red cell maturation, about 7 days)** – **proerythroblast** → **basophilic (early) normoblast** → **polychromatic (intermediate) normoblast** → **orthochromatic (late) normoblast** (nucleus extruded) → **reticulocyte** (1–2 days in marrow, about **1 day in blood**) → **mature red cell**. As cells mature they become **smaller**, the **nucleus condenses** and is expelled, and the cytoplasm changes from **blue (RNA)** to **pink (haemoglobin)**.
+- **Granulopoiesis** – **myeloblast** → **promyelocyte** (primary granules) → **myelocyte** (secondary granules appear) → **metamyelocyte** (kidney-shaped nucleus) → **band (stab) form** → **segmented neutrophil**. Neutrophils circulate for only about **6–10 hours** before moving into tissues.
+- **Monocytopoiesis** – monoblast → promonocyte → monocyte (→ macrophage in tissues).
+- **Thrombopoiesis** – **megakaryoblast** → **megakaryocyte** (large, multi-lobed nucleus by **endomitosis**) → **platelets** shed from cytoplasm into marrow sinusoids (each megakaryocyte produces thousands of platelets).
+- **Lymphopoiesis** – in the **bone marrow** (B cells) and **thymus** (T cells), with further maturation in **lymph nodes, spleen** and lymphoid tissue.
+- **Red cell destruction** – old red cells are removed by **macrophages** in the **spleen**, liver and marrow; **iron** is recycled (stored as **ferritin** and **haemosiderin**, carried by **transferrin**), **globin** is broken into amino acids, **haem** is converted to **bilirubin** (unconjugated → liver conjugation → bile).
+
+## 3. Haemoglobin – structure and types
+- **Structure** – a **tetramer** of **four globin chains**, each carrying one **haem** group; **haem** = **protoporphyrin IX** ring with a central **ferrous iron (Fe²⁺)** atom that binds **one O₂ molecule** → each haemoglobin molecule carries **4 O₂**.
+  - **1 g of haemoglobin** carries about **1.34 ml of oxygen** when fully saturated.
+  - **Molecular weight** about **64,500 daltons**.
+- **Normal haemoglobins**:
+
+| Haemoglobin | Globin chains | Normal adult level | Notes |
+|---|---|---|---|
+| **HbA** | **α₂β₂** | **~97 %** | Main adult haemoglobin |
+| **HbA₂** | **α₂δ₂** | **2.0–3.5 %** | **Raised (> 3.5 %) in β-thalassaemia trait** |
+| **HbF (fetal)** | **α₂γ₂** | **< 1 %** (60–80 % at birth) | Higher O₂ affinity; falls in the first 6–12 months; raised in β-thalassaemia major, HPFH, some sickle patients |
+| **Embryonic** (Gower 1 & 2, Portland) | ζ, ε, α, γ chains | Absent after early fetal life | — |
+
+- **Oxygen–haemoglobin dissociation curve** – **sigmoid** shape; **shift to the right** (easier O₂ release to tissues) with **raised temperature**, **acidosis (↓pH)**, **raised CO₂** and **raised 2,3-DPG**; **shift to the left** (tighter binding) with the opposite, and with **HbF**, **carbon monoxide** and stored blood (low 2,3-DPG).
+- **Abnormal haemoglobin derivatives** – **methaemoglobin** (iron in **ferric, Fe³⁺** form – cannot carry O₂; caused by certain drugs and chemicals), **carboxyhaemoglobin** (CO binds ~**200–250 times** more strongly than O₂ – smoking, CO poisoning), **sulphaemoglobin** (certain drugs; irreversible).
+- **Structural variants (haemoglobinopathies)** – **HbS** (β-globin **6th position glutamic acid → valine**; sickles when deoxygenated), **HbE** (β26 Glu→Lys; common in **north-east India, Bangladesh, South-East Asia**), **HbC**, **HbD-Punjab** (found in north-west India). **Thalassaemias** – reduced **production** of α or β chains (Unit 4).
+
+## 4. Anticoagulants
+- **Purpose** – prevent clotting so that **whole blood** or **plasma** can be tested; the **right anticoagulant** depends on the **test**.
+
+| Anticoagulant | Tube cap colour (common international convention) | How it works | Uses | Notes |
+|---|---|---|---|---|
+| **EDTA** (ethylenediaminetetra-acetic acid) – **K₂EDTA** (recommended by ICSH) or K₃EDTA | **Lavender/purple** | **Chelates calcium** | **CBC (complete blood count)**, **blood film**, **reticulocyte count**, **HbA1c**, **Hb electrophoresis/HPLC**, **blood grouping** | Concentration about **1.5–2.2 mg per ml of blood**; **excess EDTA** (under-filled tube) → **cell shrinkage** (low PCV/MCV) and **falsely low ESR**; may cause **platelet clumping** (EDTA-dependent **pseudothrombocytopenia**) |
+| **Trisodium citrate 3.2 % (0.109 mol/L)** – **9 : 1** (blood : citrate) | **Light blue** | **Binds calcium** (reversible – calcium added back in tests) | **Coagulation tests** (PT, APTT, fibrinogen, D-dimer, factor assays) | Tube must be **filled correctly** (within ±10 % of mark); **3.2 %** preferred over 3.8 % |
+| **Trisodium citrate 3.8 % (or 3.2 %)** – **4 : 1** | **Black** | Binds calcium | **ESR (Westergren)** | Also EDTA blood diluted with citrate or saline per ICSH modified method |
+| **Heparin** (lithium or sodium) | **Green** | Activates **antithrombin** → inhibits **thrombin** and factor Xa | Clinical chemistry, **osmotic fragility**, some special tests | **Not for blood films** (blue background, clumping of WBCs/platelets) or coagulation |
+| **Sodium fluoride/potassium oxalate** | **Grey** | Fluoride inhibits glycolysis; oxalate binds calcium | **Glucose** | Not for haematology |
+| **No additive / clot activator** | Red / gold (gel) | Allows clotting | **Serum** tests (biochemistry, serology, iron studies) | — |
+
+- **Note** – tube colour conventions are widely used internationally (ISO 6710) but can **vary by manufacturer**; always check the **label**.
+- **Mixing** – invert tubes **gently** (e.g. **8–10 times** for EDTA, **3–4 times** for citrate, per manufacturer) immediately after collection – **do not shake** (haemolysis).
+
+## 5. Sample collection and storage
+- **Patient preparation** – correct identification (two identifiers), relevant **clinical details**, timing (e.g. **fasting** not usually needed for CBC; consistent timing for monitoring), avoid **prolonged tourniquet** (> 1 minute – haemoconcentration).
+- **Venous blood** – the standard sample for most tests (see the Venipuncture subject); **order of draw** (CLSI GP41) – **blood culture → citrate (light blue) → serum (red/gold) → heparin (green) → EDTA (lavender) → fluoride (grey)** – prevents **carry-over of additives** (e.g. EDTA contamination of a coagulation or calcium sample).
+- **Capillary blood** – for infants, small children and point-of-care tests; results may differ slightly from venous (e.g. higher Hb, WBC and lower platelets possible); **first drop wiped**, avoid squeezing.
+- **Sample rejection criteria** – **unlabelled/mislabelled**, **clotted** (EDTA/citrate), **haemolysed** (for some tests), **under- or over-filled** citrate tubes, **wrong tube**, **delayed** beyond stability limits, **leaking/broken** containers, sample from **drip arm** (diluted).
+- **Stability (general guidance – follow analyser and test instructions)**:
+
+| Test | Storage | Stability (approx.) |
+|---|---|---|
+| **CBC (EDTA)** | Room temperature (18–25 °C) | Most parameters **up to 24 hours**; **MCV and PCV rise**, **WBC differential and morphology deteriorate** after a few hours; refrigerated (4 °C) samples keep some parameters longer (but warm to room temperature and mix before testing) |
+| **Blood film** | Make within **2–3 hours** of collection | Storage artefacts – crenated red cells, swollen/vacuolated neutrophils, smudged cells |
+| **Reticulocytes** | Room temperature/4 °C | Up to **24–72 hours** (method-dependent) |
+| **ESR** | Room temperature | Within **4 hours** (or up to 24 h at 4 °C per ICSH) |
+| **PT (citrate)** | Room temperature, **uncentrifuged or centrifuged** | Within **24 hours** |
+| **APTT (citrate)** | Room temperature | Within **4 hours** (heparin-monitoring samples – centrifuge within 1 hour) |
+| **Malaria smear** | Make immediately | EDTA changes parasite morphology over time |
+
+- **Transport** – upright, capped, in **leak-proof** bags with **absorbent** material (triple packaging for external transport), protected from **extreme temperatures** (do not freeze whole blood), with **request forms** separate from the sample.
+- **Biosafety** – treat all samples as **potentially infectious** (standard precautions); **PPE**, no mouth pipetting, safe **centrifugation** (sealed buckets), **spill management** (1 % hypochlorite), **sharps** disposal, **hepatitis B vaccination** for staff.
+
+## Summary
+- Blood (about 70 ml/kg in men, 65 in women) consists of plasma (about 55 %; serum lacks fibrinogen), a buffy coat and red cells (about 45 %); red cells carry oxygen and live about 120 days, white cells (neutrophils, eosinophils, basophils, lymphocytes, monocytes) defend the body, and platelets (7–10 days) support haemostasis; reference ranges vary with age, sex and method.
+- Haematopoiesis moves from yolk sac to liver/spleen to bone marrow (axial skeleton in adults); pluripotent stem cells give myeloid and lymphoid progenitors under EPO, TPO, CSFs and interleukins with iron, B12 and folate; red cells mature from proerythroblast to reticulocyte in about 7 days, neutrophils from myeloblast to segmented forms, platelets from megakaryocytes; old red cells are removed by macrophages with iron recycling and bilirubin formation.
+- Haemoglobin is a tetramer of globin chains with Fe²⁺ haem carrying 4 O₂ (1.34 ml O₂/g); HbA (α₂β₂) ~97 %, HbA₂ (α₂δ₂) 2–3.5 % (raised in β-thal trait), HbF (α₂γ₂) < 1 %; the dissociation curve shifts right with heat, acidosis, CO₂ and 2,3-DPG; methaemoglobin, carboxyhaemoglobin, HbS, HbE and HbD are important variants and derivatives.
+- EDTA (lavender) is used for CBC, films and grouping; 3.2 % citrate 9 : 1 (light blue) for coagulation; citrate 4 : 1 (black) for ESR; heparin (green) not for films or coagulation; tubes must be correctly filled and gently mixed.
+- Correct identification, short tourniquet time, the CLSI order of draw, rejection criteria, stability limits (CBC within 24 h, films within 2–3 h, APTT within 4 h), safe transport and standard biosafety precautions ensure reliable results.
+
+## Check your understanding
+1. Distinguish plasma from serum.
+2. Give the normal adult ranges for RBC, WBC and platelet counts.
+3. List the five types of white cells with their normal percentages.
+4. Where does haematopoiesis occur in the fetus and in adults?
+5. What is the role of erythropoietin and where is it produced?
+6. List the stages of erythropoiesis.
+7. Describe the structure of haemoglobin.
+8. Name the normal adult haemoglobins with their globin chains and percentages.
+9. What shifts the oxygen dissociation curve to the right?
+10. Why is EDTA the anticoagulant of choice for CBC?
+11. What is the blood-to-anticoagulant ratio for coagulation tests and for Westergren ESR?
+12. Why is heparin unsuitable for blood films?
+13. State the CLSI order of draw.
+14. Give five reasons to reject a haematology sample.
+
+## Answers
+1. Plasma is the fluid part of anticoagulated blood and contains fibrinogen; serum is the fluid left after blood clots, without fibrinogen and consumed clotting factors.
+2. RBC – men 4.5–5.5, women 3.8–4.8 × 10¹²/L; WBC 4.0–10.0 × 10⁹/L; platelets 150–410 × 10⁹/L.
+3. Neutrophils 40–80 %, lymphocytes 20–40 %, monocytes 2–10 %, eosinophils 1–6 %, basophils < 1–2 %.
+4. Fetus – yolk sac, then liver and spleen, then bone marrow; adults – bone marrow of the axial skeleton (vertebrae, ribs, sternum, skull, pelvis, proximal femur and humerus).
+5. It stimulates red cell production in response to hypoxia; it is produced mainly by the kidney.
+6. Proerythroblast, basophilic normoblast, polychromatic normoblast, orthochromatic normoblast, reticulocyte, mature red cell.
+7. Four globin chains, each with a haem group (protoporphyrin with ferrous iron) that binds one oxygen molecule.
+8. HbA α₂β₂ about 97 %, HbA₂ α₂δ₂ 2.0–3.5 %, HbF α₂γ₂ less than 1 %.
+9. Raised temperature, acidosis, raised CO₂ and raised 2,3-DPG.
+10. It preserves cell counts and morphology well by chelating calcium without distorting cells (when correctly filled).
+11. Nine parts blood to one part 3.2 % citrate for coagulation; four parts blood to one part citrate for Westergren ESR.
+12. It gives a blue background and causes clumping of white cells and platelets.
+13. Blood culture, citrate, serum, heparin, EDTA, fluoride.
+14. Unlabelled or mislabelled, clotted, haemolysed, wrong tube, under- or over-filled citrate tube, delayed beyond stability, leaking, or drawn from a drip arm.
+
+=== Unit 2 – Routine Haematology: Study Notes
+## What you will learn in this unit
+- Haemoglobin estimation methods – cyanmethaemoglobin, Sahli and others
+- Manual total RBC and WBC counts using the haemocytometer
+- Differential leucocyte count (DLC)
+- Platelet count
+- Erythrocyte sedimentation rate (ESR) by the Westergren method
+- Packed cell volume (PCV) and red cell indices
+
+> Why this matters to you: automated analysers now do most counts, but every laboratory professional must know the manual methods. They are the reference when analysers fail, when results are flagged, in small laboratories and in examinations. Understanding them also helps you understand what the analyser numbers really mean.
+
+## 1. Haemoglobin estimation
+- **Cyanmethaemoglobin (haemiglobincyanide, HiCN) method – the ICSH reference method**:
+  - **Principle** – blood is diluted in **Drabkin's reagent** (containing **potassium ferricyanide**, **potassium cyanide**, potassium dihydrogen phosphate and a non-ionic detergent). Ferricyanide converts haemoglobin (Fe²⁺) to **methaemoglobin** (Fe³⁺), which combines with cyanide to form **stable cyanmethaemoglobin**; its absorbance is measured at **540 nm** and is proportional to Hb concentration.
+  - **Measures** all common forms (oxy-, deoxy-, met-, carboxyhaemoglobin) **except sulphaemoglobin**.
+  - **Procedure** – **20 µl** of blood + **5 ml** of Drabkin's reagent (**1 : 251** dilution); mix; stand for **at least 3–10 minutes** (per reagent); read absorbance against a **reagent blank** at **540 nm** in a **colorimeter/spectrophotometer**; calculate using a **standard** (certified HiCN standard) or a **calibration curve**:
+    - **Hb (g/dL) = (A test ÷ A standard) × concentration of standard (mg/dL) × dilution factor ÷ 1000**.
+  - **Errors** – **turbidity** (high WBC, lipaemia, abnormal proteins) falsely raises results (centrifuge the diluted sample or correct); **pipetting errors**; old reagent.
+  - **Safety** – Drabkin's reagent contains **cyanide** – handle carefully, never mouth-pipette, dispose per regulations (do not acidify – releases HCN gas).
+- **Sahli's (acid haematin) method**:
+  - **Principle** – **0.1 N HCl** converts haemoglobin to **brown acid haematin**; the solution is **diluted with distilled water** until its colour **matches** the **standard brown glass** comparator; Hb is read from the **graduated tube** (g/dL or %).
+  - **Procedure** – put **0.1 N HCl** up to the **2 g/dL (20 %) mark** of the Sahli tube, add **20 µl** of blood with the Sahli pipette, mix, wait **10 minutes**, dilute drop by drop with distilled water, mixing, until the colour matches; read the lower meniscus.
+  - **Limitations** – **visual matching** is subjective; acid haematin **colour develops slowly** and is partly colloidal; does **not** measure **carboxy-** and **methaemoglobin** fully; error of **±10 % or more** – **not recommended** for accurate work but still seen in small laboratories.
+- **Other methods** – **SLS (sodium lauryl sulphate) haemoglobin** (cyanide-free, used in many automated analysers), **azide-methaemoglobin** (portable **HemoCue** devices), **alkaline haematin**, **oxyhaemoglobin** method, **co-oximetry** (blood gas analysers).
+- **Reference ranges (adults)** – men **13.0–17.0 g/dL**, women **12.0–15.0 g/dL**; newborn **14–22 g/dL**; pregnancy lower (WHO anaemia threshold < 11 g/dL).
+
+## 2. Manual RBC and WBC counts – the haemocytometer
+- **Improved Neubauer counting chamber** – a thick glass slide with a ruled area; **depth 0.1 mm** under the coverslip.
+  - Ruled area **3 mm × 3 mm** divided into **9 large squares** of **1 mm²**.
+  - The **four corner squares** are divided into **16 squares** each (used for **WBC**).
+  - The **central square** is divided into **25 medium squares** (each 0.2 × 0.2 mm), each further divided into **16 small squares** – used for **RBC** and **platelets**.
+  - **Volume** over one large square = 1 × 1 × 0.1 = **0.1 µl (mm³)**.
+- **Charging the chamber** – clean chamber and special **coverslip**; press the coverslip until **Newton's rings** appear; fill by **capillary action** from the side **without overflow** or **air bubbles**; let cells **settle** for **2–3 minutes** (in a **moist chamber** for platelets, 10–20 minutes).
+- **Counting rule** – to avoid double counting, count cells touching the **top and left** borders, but **not** those touching the **bottom and right** borders ("L-rule").
+- **RBC count**:
+  - **Diluting fluid** – **Hayem's fluid** or **formol-citrate** (isotonic – preserves red cells; formalin fixes; some contain mercuric chloride – avoid where possible).
+  - **Dilution** – **1 : 200** (RBC pipette to the **0.5 mark**, diluent to **101**, or **20 µl blood + 4 ml diluent** using a test tube method).
+  - **Count** – the **4 corner** and **1 central** medium squares of the **central large square** (= **80 small squares**; area **0.2 mm²**; volume **0.02 µl**).
+  - **Calculation** – **RBC/µl = N × dilution ÷ volume = N × 200 ÷ 0.02 = N × 10,000**.
+  - Example: N = 480 → 4,800,000/µl = **4.8 × 10¹²/L**.
+- **WBC count**:
+  - **Diluting fluid** – **Türk's fluid** (**2 % glacial acetic acid** – **lyses red cells** – with **gentian violet** – stains WBC nuclei).
+  - **Dilution** – **1 : 20** (WBC pipette to 0.5 mark, diluent to 11, or **20 µl blood + 0.38 ml diluent**).
+  - **Count** – the **4 corner large squares** (**4 mm²**, volume **0.4 µl**).
+  - **Calculation** – **WBC/µl = N × 20 ÷ 0.4 = N × 50**.
+  - Example: N = 160 → 8,000/µl = **8.0 × 10⁹/L**.
+  - **Correction for nucleated red cells** (they are counted as WBCs in the chamber and by many analysers): **corrected WBC = observed WBC × 100 ÷ (100 + NRBC per 100 WBC)**.
+- **Sources of error** – inaccurate **pipetting/dilution**, poor **mixing**, **clots** in the sample, overfilled or underfilled chamber, **air bubbles**, dirty chamber, **uneven distribution**, counting errors, inherent **statistical (Poisson) error** (manual counts have higher imprecision – about **±10–15 %** – than automated counts).
+- **Modern practice** – **micropipettes** and **test-tube dilutions** replace **Thoma pipettes** (mouth pipetting is **unsafe** and must not be used).
+
+## 3. Differential leucocyte count (DLC)
+- **Purpose** – the **percentage** (and **absolute number**) of each type of white cell; reveals infections, allergies, leukaemias and other disorders.
+- **Procedure**:
+  1. Prepare a **good wedge smear** and stain with a **Romanowsky** stain (Unit 3).
+  2. Scan under **low power** for distribution and abnormal cells; choose the **monolayer area** (where red cells just touch – near the feathered edge, but not at it).
+  3. Under **oil immersion (100×)**, count **100 white cells** (200 for higher accuracy or abnormal counts) using a **battlement pattern** (moving in a zig-zag across the slide), classifying each cell.
+  4. Record using a **differential cell counter** (manual tally) and note **abnormal cells** (blasts, atypical lymphocytes, immature granulocytes), **nucleated RBCs per 100 WBC**, red cell and platelet morphology.
+- **Absolute count** = **% × total WBC count ÷ 100** – absolute numbers are **more meaningful** than percentages (e.g. "relative lymphocytosis" with neutropenia).
+- **Normal adult values**:
+
+| Cell | Percentage | Absolute count (× 10⁹/L) |
+|---|---|---|
+| **Neutrophils** | 40–80 % | **2.0–7.0** |
+| **Lymphocytes** | 20–40 % | **1.0–3.0** |
+| **Monocytes** | 2–10 % | **0.2–1.0** |
+| **Eosinophils** | 1–6 % | **0.02–0.5** |
+| **Basophils** | < 1–2 % | **0.02–0.1** |
+
+- **Children** have higher lymphocyte percentages (lymphocytes predominate from about 1 week to 4–6 years).
+- **Common causes of changes**:
+  - **Neutrophilia** – **bacterial infections**, inflammation, tissue damage, steroids, stress, **CML**.
+  - **Neutropenia** – viral infections, **typhoid**, drugs (chemotherapy, some antibiotics/antithyroid drugs), **megaloblastic anaemia**, aplastic anaemia, **benign ethnic neutropenia** (some populations).
+  - **Lymphocytosis** – **viral infections** (infectious mononucleosis), **pertussis**, TB, **CLL**.
+  - **Eosinophilia** – **allergies** (asthma, eczema), **parasitic infestations** (common in India), drug reactions, **tropical pulmonary eosinophilia** (filarial).
+  - **Monocytosis** – TB, chronic infections, recovery from neutropenia, **CMML**.
+  - **Basophilia** – **CML** and other myeloproliferative neoplasms.
+
+## 4. Platelet count
+- **Manual method** – **diluent 1 % ammonium oxalate** (lyses red cells; preferred) or Rees-Ecker fluid; **dilution 1 : 20** (or 1 : 100); charge the chamber; place in a **moist chamber** for **15–20 minutes** to let platelets settle; count under **high power with phase contrast** (or reduced light) in the **central large square** (25 medium squares = **1 mm²**, volume 0.1 µl).
+  - **Calculation (1 : 20)** – **platelets/µl = N × 20 ÷ 0.1 = N × 200**.
+- **Estimate from a blood film (check)** – average number of platelets per **oil-immersion field** in the monolayer × **15,000–20,000** ≈ platelets/µl (e.g. 10 per field ≈ 150,000–200,000/µl) – used to **verify** analyser counts and detect **clumps** (see the feathered edge).
+- **Errors** – **platelet clumping** (poor venepuncture, slow collection, delayed mixing, **EDTA-dependent agglutinins**), **platelet satellitism** (platelets around neutrophils), **giant platelets** (counted as red cells by analysers), **red cell fragments** or debris counted as platelets.
+- **Pseudothrombocytopenia** – falsely low count due to clumping – confirm on the film; **recollect** in **citrate** (multiply the count by **1.1** for dilution) or check immediately after collection.
+- **Clinical significance** – **thrombocytopenia** (< 150 × 10⁹/L): ITP, **dengue**, viral infections, DIC, marrow failure, leukaemia, drugs, hypersplenism, pregnancy (gestational); **thrombocytosis**: reactive (iron deficiency, infection, inflammation, after splenectomy), essential thrombocythaemia.
+
+## 5. Erythrocyte sedimentation rate (ESR) – Westergren method
+- **Principle** – anticoagulated blood is placed in a **vertical tube**; red cells **settle** under gravity; the **distance (mm)** they fall in **1 hour** is the ESR. Settling is faster when red cells form **rouleaux** (stacks), which happens when plasma **fibrinogen** and **globulins** (acute phase proteins, immunoglobulins) increase.
+- **ICSH reference method (Westergren)**:
+  - **Sample** – **4 volumes of blood + 1 volume of 3.8 % (or 3.2 %) trisodium citrate** (or EDTA blood diluted 4 : 1 with citrate or saline).
+  - **Westergren tube** – **300 mm long**, internal bore **≥ 2.55 mm**, graduated **0–200 mm**.
+  - Fill to the **zero mark** without bubbles; place **exactly vertical** in a rack, **away from vibration, direct sunlight and heat**, at room temperature (**18–25 °C**).
+  - Read the **height of the clear plasma column** at **exactly 60 minutes**.
+- **Stages of sedimentation** – (1) **rouleaux formation** (first ~10 minutes), (2) **rapid settling** (~40 minutes), (3) **packing** (~10 minutes).
+- **Normal values (Westergren)** – roughly **men 0–10 (up to 15) mm/h**, **women 0–20 mm/h**; increases with **age** (a rough guide: men – **age ÷ 2**; women – **(age + 10) ÷ 2**).
+- **Factors affecting ESR**:
+
+| Raised ESR | Lowered ESR |
+|---|---|
+| **Inflammation and infection** (raised fibrinogen, globulins) – e.g. **TB**, rheumatoid arthritis, **giant cell arteritis/polymyalgia rheumatica** | **Polycythaemia** (high red cell count) |
+| **Multiple myeloma**, macroglobulinaemia (very high – often > 100 mm/h) | **Sickle cells**, spherocytes, acanthocytes (cannot form rouleaux) |
+| **Anaemia** | **Hypofibrinogenaemia** |
+| **Pregnancy**, older age, female sex | **High plasma viscosity / leucocytosis** (marked) |
+| **Tube tilted**, high room temperature | **Low room temperature**, delayed testing (> 4 h), excess EDTA, clotted sample |
+
+- **Uses** – **non-specific** marker of inflammation; useful in **monitoring** (e.g. TB treatment response, temporal arteritis, rheumatoid arthritis, Hodgkin lymphoma prognosis); largely replaced by **CRP** for acute inflammation.
+- **Automated ESR analysers** – closed-tube methods (e.g. modified Westergren, photometric rheology) – faster, safer; must be **validated against Westergren**.
+- **Wintrobe method** – 100 mm tube with oxalate/EDTA blood; less sensitive; also measures PCV (older).
+
+## 6. Packed cell volume (PCV/haematocrit) and red cell indices
+- **PCV (haematocrit)** – the **proportion of blood volume occupied by red cells** (expressed as % or L/L).
+  - **Microhaematocrit method (reference method – ICSH)** – fill a **heparinised capillary tube** (75 mm) to about **¾**; **seal** one end with sealant; centrifuge in a **microhaematocrit centrifuge** at **10,000–15,000 × g** for **5 minutes**; read with a **reader** (ratio of red cell column to total column).
+  - **Wintrobe (macro) method** – 110 mm tube, centrifuged ~2,300 g for 30 minutes (older).
+  - **Normal** – men **40–50 %**, women **36–46 %**.
+  - **Trapped plasma** slightly overestimates PCV (manual).
+  - **Buffy coat** can be examined (e.g. for parasites, abnormal cells).
+- **Red cell indices (Wintrobe indices)**:
+
+| Index | Formula | Normal adult value | Interpretation |
+|---|---|---|---|
+| **MCV (mean cell volume)** | **PCV (%) × 10 ÷ RBC (× 10¹²/L)** | **83–101 fL** | **Size** – < 80 microcytic, > 100 macrocytic |
+| **MCH (mean cell haemoglobin)** | **Hb (g/dL) × 10 ÷ RBC (× 10¹²/L)** | **27–32 pg** | Hb **per cell** |
+| **MCHC (mean cell Hb concentration)** | **Hb (g/dL) × 100 ÷ PCV (%)** | **31.5–34.5 g/dL** | Hb **concentration** in cells – low = hypochromic; **high (> 36) suggests spherocytes or an artefact** (cold agglutinins, lipaemia) |
+| **RDW (red cell distribution width)** (analyser) | SD or CV of red cell volume | **RDW-CV 11.6–14 %** | **Anisocytosis** – raised in iron deficiency, mixed deficiencies |
+
+- **Worked example** – Hb 9.0 g/dL, PCV 30 %, RBC 4.5 × 10¹²/L:
+  - **MCV** = 30 × 10 ÷ 4.5 = **66.7 fL** (microcytic).
+  - **MCH** = 9 × 10 ÷ 4.5 = **20 pg** (low).
+  - **MCHC** = 9 × 100 ÷ 30 = **30 g/dL** (low – hypochromic).
+  - → **Microcytic hypochromic** picture (e.g. iron deficiency or thalassaemia trait – see Unit 4).
+- **"Rule of three"** (quick check for normocytic normochromic samples) – **Hb × 3 ≈ PCV** and **RBC × 3 ≈ Hb**; a large deviation suggests an **error** or abnormal red cells.
+
+## Summary
+- Haemoglobin is measured by the ICSH reference cyanmethaemoglobin method (Drabkin's reagent, 1 : 251, 540 nm, all forms except sulphaemoglobin, with cyanide safety), by Sahli's acid haematin (visual, ±10 % error, not recommended), and by SLS, azide-methaemoglobin (HemoCue) and co-oximetry methods; adult ranges are 13–17 g/dL (men) and 12–15 g/dL (women).
+- The improved Neubauer chamber (0.1 mm deep, 9 × 1 mm² squares) is used for manual counts: RBC (Hayem's, 1 : 200, 80 small squares, N × 10,000), WBC (Türk's, 1 : 20, 4 corner squares, N × 50, corrected for NRBC) and platelets (1 % ammonium oxalate, 1 : 20, central square, N × 200, moist chamber), with the L-rule and awareness of errors.
+- DLC counts 100–200 cells in the monolayer by a battlement pattern under oil immersion and reports percentages and absolute counts (neutrophils 2–7, lymphocytes 1–3, monocytes 0.2–1, eosinophils 0.02–0.5, basophils 0.02–0.1 × 10⁹/L), with neutrophilia, neutropenia, lymphocytosis and eosinophilia linked to causes.
+- Platelets are counted manually or estimated from films (per oil field × 15,000–20,000), with clumping, satellitism and giant platelets as pitfalls and citrate recollection for pseudothrombocytopenia.
+- Westergren ESR (4 : 1 citrate, 200 mm graduated tube, vertical, 18–25 °C, read at 60 minutes) reflects rouleaux from fibrinogen and globulins, is raised in inflammation, myeloma, anaemia and pregnancy and lowered in polycythaemia, sickle cells and hypofibrinogenaemia.
+- PCV is measured by microhaematocrit (10,000–15,000 g, 5 minutes); red cell indices MCV (83–101 fL), MCH (27–32 pg), MCHC (31.5–34.5 g/dL) and RDW classify anaemias, and the rule of three checks results.
+
+## Check your understanding
+1. Explain the principle of the cyanmethaemoglobin method.
+2. Why is Sahli's method not recommended for accurate work?
+3. Describe the ruled area of the improved Neubauer chamber.
+4. Calculate the RBC count if 450 cells are counted in 80 small squares at 1 : 200.
+5. What does Türk's fluid contain and why?
+6. Calculate the WBC count if 140 cells are counted in 4 large squares at 1 : 20.
+7. How do you correct the WBC count for nucleated red cells?
+8. How is a DLC performed?
+9. Why are absolute counts more useful than percentages?
+10. List four causes of eosinophilia.
+11. What is pseudothrombocytopenia and how is it confirmed?
+12. Describe the ICSH Westergren ESR method.
+13. List three factors that raise and three that lower the ESR.
+14. Calculate MCV, MCH and MCHC for Hb 12 g/dL, PCV 36 %, RBC 4.0 × 10¹²/L.
+
+## Answers
+1. Ferricyanide in Drabkin's reagent converts haemoglobin to methaemoglobin, which combines with cyanide to form stable cyanmethaemoglobin; its absorbance at 540 nm is proportional to Hb concentration.
+2. Visual colour matching is subjective, acid haematin develops slowly and does not measure all haemoglobin forms, giving errors of ±10 % or more.
+3. A 3 × 3 mm area divided into nine 1 mm² squares at 0.1 mm depth; the corner squares have 16 subdivisions for WBC, and the central square has 25 medium squares each of 16 small squares for RBC and platelets.
+4. 450 × 10,000 = 4,500,000/µl = 4.5 × 10¹²/L.
+5. 2 % glacial acetic acid, which lyses red cells, and gentian violet, which stains white cell nuclei.
+6. 140 × 50 = 7,000/µl = 7.0 × 10⁹/L.
+7. Corrected WBC = observed WBC × 100 ÷ (100 + number of NRBC per 100 WBC).
+8. Prepare and stain a good smear, scan at low power, then count 100 (or 200) white cells in the monolayer under oil immersion with a battlement pattern, classifying each and noting abnormal cells and morphology.
+9. Percentages can be misleading when the total count is abnormal; absolute counts show whether a cell type is truly increased or decreased.
+10. Allergic disorders, parasitic infestations, drug reactions, tropical pulmonary eosinophilia (also some skin diseases and malignancies).
+11. A falsely low platelet count caused by clumping (often EDTA-dependent); confirmed by seeing clumps on the film and recollecting in citrate.
+12. Four volumes of blood with one volume of citrate in a 300 mm tube (bore ≥ 2.55 mm, 200 mm graduated), filled to zero, placed exactly vertical at 18–25 °C away from vibration and sunlight, and read at 60 minutes.
+13. Raised – inflammation/infection, myeloma, anaemia, pregnancy, tilted tube, high temperature; lowered – polycythaemia, sickle cells or spherocytes, hypofibrinogenaemia, low temperature, delayed testing.
+14. MCV = 36 × 10 ÷ 4 = 90 fL; MCH = 12 × 10 ÷ 4 = 30 pg; MCHC = 12 × 100 ÷ 36 = 33.3 g/dL – normocytic normochromic.
+
+=== Unit 3 – Blood Smears & Morphology: Study Notes
+## What you will learn in this unit
+- How to prepare good thin (wedge) and thick blood smears
+- Romanowsky stains – Leishman, Giemsa and Field's
+- Normal and abnormal red cell morphology
+- White cell morphology – normal and abnormal
+- Detection of malaria parasites in thick and thin smears
+- The reticulocyte count
+
+> Why this matters to you: the blood film is the haematologist's window into the patient's blood. An analyser can count cells, but only a trained eye can see a sickle cell, a blast, a malaria parasite or toxic granulation. A badly made or badly stained smear hides all these clues – so smear-making and staining are core skills.
+
+## 1. Preparing blood smears
+- **Thin (wedge/spreader) smear** – the standard smear for morphology and DLC.
+  1. Use a **clean, grease-free** slide; label it (patient ID, date) – **frosted end** with pencil.
+  2. Place a **small drop** of well-mixed EDTA blood (about **2–3 mm** diameter) about **1–2 cm** from the frosted end.
+  3. Hold a **spreader slide** (with a smooth edge, narrower than the slide) at an angle of about **30–45°** in front of the drop; draw it back to touch the drop and let the blood spread along its edge.
+  4. Push the spreader forward in **one smooth, steady movement** – **not too fast or slow**.
+  5. **Air-dry** quickly (wave or use a fan; **no heat**); in humid climates dry fast to avoid artefacts.
+- **Features of a good smear** – about **two-thirds to three-quarters** of the slide length, **thick at the start, thin at the end**, with a **smooth feathered edge**, **no ridges, holes, streaks or tails**, and a good **monolayer** area.
+- **Adjusting thickness** – **thicker smear**: larger drop, **steeper angle**, faster push (or high PCV); **thinner smear**: smaller drop, **lower angle**, slower push (useful in **anaemia**, low PCV – use a steeper angle; for **polycythaemia** use a lower angle).
+- **Common faults** – **greasy slide** (holes), **delay** in spreading (uneven, clumped white cells at edges), **chipped spreader** (streaks), **too thick** (cells overlap), **too thin**/no feathered edge, **slow drying** (crenated cells, water artefact).
+- **Thick smear** (for **malaria** and other blood parasites) – place **2–3 drops** (or one large drop) and spread in a **circle about 1–1.5 cm** diameter with the corner of a slide (thickness such that **newsprint is just readable** through it when wet); **air dry** thoroughly (**at least 30 minutes**, or longer) – **do not fix** with methanol (red cells must be **lysed** during staining – **dehaemoglobinisation**).
+- **Thick and thin on one slide** – commonly used for malaria (fix only the thin part).
+- **Automated slide makers/stainers** in large laboratories.
+
+## 2. Romanowsky stains
+- **Principle** – mixtures of **eosin** (acidic dye – stains **basic** components such as haemoglobin and eosinophil granules **orange-pink**) and **methylene blue and its oxidation products (azure B)** (basic dyes – stain **acidic** components such as **nuclear DNA** and **cytoplasmic RNA** **blue-purple**). The **Romanowsky effect** – the characteristic **purple** colour of chromatin and neutrophil granules due to **azure B–eosin Y** interaction.
+- **pH matters** – the **buffer pH (6.8–7.2)** affects colours: **too acidic** → red cells bright red, nuclei pale; **too alkaline** → everything too blue, eosinophil granules grey.
+
+| Stain | Composition | Fixation | Method (typical) | Main uses |
+|---|---|---|---|---|
+| **Leishman stain** | Eosin + polychromed methylene blue in **methanol** | **Self-fixing** (methanol in stain) | Cover smear with stain **1–2 minutes** (fixation) → add **double volume of buffered water (pH 6.8)**, mix by blowing → stain **8–10 minutes** → wash with buffered water → dry | Routine **morphology and DLC** (widely used in India) |
+| **Giemsa stain** | Azure-eosin-methylene blue in methanol and glycerol | **Methanol fixation** first (thin smear); **no fixation** for thick smear | Dilute stain in buffer **pH 7.2**: **3 % for 30–45 minutes** or **10 % for 10–15 minutes** → rinse with buffer → dry | **Malaria and blood parasites** (Schüffner's dots, Maurer's clefts best seen), also morphology |
+| **Field's stain** | Field's A (methylene blue/azure in phosphate buffer) and Field's B (eosin in buffer) | Thin smear – fix in methanol | Rapid dips: A few seconds, rinse, B few seconds, rinse | **Rapid** malaria diagnosis on thick films |
+| **May-Grünwald-Giemsa (MGG)**, **Wright's**, **Wright-Giemsa** | Variants | Methanol | Per SOP | Morphology, **bone marrow** smears |
+
+- **Good staining** – red cells **pink-orange**, nuclei **purple**, neutrophil granules **lilac**, eosinophil granules **orange-red**, basophil granules **dark purple-blue**, platelets **purple granules**, lymphocyte cytoplasm **pale blue**, background **clean**.
+- **Stain problems** – **precipitate** (filter stain; avoid drying of stain on slide; keep bottles closed), **too blue** (pH too high, thick smear, over-staining, inadequate washing), **too pink** (pH too low, over-washing, under-staining), **water artefacts** (refractile spots in red cells – moisture in methanol or slow drying).
+
+## 3. Red cell morphology
+- **Normal red cells** – **round**, **uniform size** (about the size of a **small lymphocyte nucleus**), **pink** with a **central pale area** occupying about **one-third** of the diameter (**normocytic normochromic**).
+- **Abnormalities**:
+
+| Category | Term | Description | Associated conditions |
+|---|---|---|---|
+| **Size** | **Microcytes** | Small cells | **Iron deficiency**, **thalassaemia**, anaemia of chronic disease, sideroblastic anaemia |
+| | **Macrocytes** | Large cells (**oval** macrocytes in megaloblastic; round in others) | **Vitamin B12/folate deficiency** (oval), **liver disease**, alcohol, hypothyroidism, reticulocytosis (round/polychromatic) |
+| | **Anisocytosis** | Variation in size (↑ RDW) | Many anaemias, especially iron deficiency |
+| **Colour** | **Hypochromia** | Central pallor > ⅓ | Iron deficiency, thalassaemia |
+| | **Polychromasia** | Bluish-grey larger cells (young red cells – **reticulocytes**) | **Haemolysis**, **acute blood loss**, response to treatment |
+| **Shape (poikilocytosis)** | **Target cells (codocytes)** | Central dark spot ("bull's eye") | **Thalassaemia**, **HbC/HbE**, liver disease, post-splenectomy |
+| | **Spherocytes** | Small, dense, **no central pallor** | **Hereditary spherocytosis**, **autoimmune haemolytic anaemia**, burns |
+| | **Elliptocytes/ovalocytes** | Oval/elongated | Hereditary elliptocytosis, iron deficiency (pencil cells), megaloblastic (oval macrocytes) |
+| | **Schistocytes (fragmented cells)** – helmet cells, triangles | Fragments | **Microangiopathic haemolytic anaemia** (DIC, **TTP**, HUS, pre-eclampsia/HELLP), mechanical heart valves |
+| | **Sickle cells (drepanocytes)** | Crescent/sickle shape | **Sickle cell disease (HbSS)**, HbSC, HbS-β-thalassaemia |
+| | **Tear-drop cells (dacrocytes)** | Tear-shaped | **Myelofibrosis**, marrow infiltration, thalassaemia |
+| | **Acanthocytes** | Few irregular spiky projections | Liver disease, abetalipoproteinaemia, post-splenectomy |
+| | **Echinocytes (burr cells)** | Regular short projections | **Artefact** (old sample, slow drying), uraemia |
+| | **Stomatocytes** | Slit-like central pallor | Alcohol, liver disease, artefact, hereditary stomatocytosis |
+| **Inclusions** | **Howell-Jolly bodies** | Small round purple **nuclear remnants** | **Hyposplenism/post-splenectomy**, megaloblastic anaemia |
+| | **Basophilic stippling** | Fine/coarse blue dots (RNA) | **Lead poisoning**, thalassaemia, megaloblastic anaemia |
+| | **Pappenheimer bodies** | Iron-containing granules | Sideroblastic anaemia, post-splenectomy |
+| | **Heinz bodies** | Denatured Hb – seen with **supravital stain** only | **G6PD deficiency** (oxidant stress), unstable Hb |
+| | **Cabot rings** | Ring/figure-of-8 | Megaloblastic anaemia, lead poisoning |
+| | **Malaria parasites** | See section 5 | Malaria |
+| **Arrangement** | **Rouleaux** | Stacks like coins | **Myeloma**, raised globulins/fibrinogen, thick area artefact |
+| | **Agglutination** | Irregular clumps | **Cold agglutinins** (e.g. Mycoplasma, lymphoma), AIHA |
+| **Other** | **Nucleated red cells (NRBC)** | Normoblasts in blood | Newborns (normal), haemolysis, thalassaemia major, marrow infiltration, severe hypoxia |
+
+- **Reporting** – grade abnormalities (e.g. **few/+**, **moderate/++**, **many/+++**) per laboratory scheme (ICSH 2015 recommendations on standardisation of morphology grading).
+
+## 4. White cell morphology
+- **Normal white cells (identification)**:
+
+| Cell | Size | Nucleus | Cytoplasm |
+|---|---|---|---|
+| **Neutrophil** | 10–14 µm | **2–5 lobes** joined by thin strands; coarse chromatin | Pale pink with fine **lilac granules** |
+| **Band (stab) form** | 10–14 µm | Curved, **non-segmented** band | As neutrophil |
+| **Eosinophil** | 12–17 µm | Usually **2 lobes** ("spectacles") | Packed with large **orange-red** granules |
+| **Basophil** | 10–14 µm | Often obscured | Large **dark purple-black** granules |
+| **Lymphocyte (small)** | 7–10 µm | **Round**, dense, nearly fills cell | Scanty **sky-blue** rim |
+| **Lymphocyte (large)** | 12–16 µm | Round/oval | More abundant blue cytoplasm, sometimes a few azurophilic granules |
+| **Monocyte** | 15–20 µm (largest) | **Kidney/folded**, lacy chromatin | **Grey-blue** "ground-glass", may have **vacuoles** |
+
+- **Abnormal white cell features**:
+  - **Left shift** – increased **band forms** and **immature granulocytes** (metamyelocytes, myelocytes) – **severe bacterial infection**, sepsis; **leukoerythroblastic picture** (immature granulocytes + NRBC) – **marrow infiltration**, myelofibrosis.
+  - **Toxic changes** – **toxic granulation** (coarse dark granules), **Döhle bodies** (pale blue cytoplasmic patches), **cytoplasmic vacuolation** – **sepsis**, severe infection, inflammation.
+  - **Hypersegmented neutrophils** – **≥ 5 %** of neutrophils with **5 lobes** or **any with 6 or more lobes** – **megaloblastic anaemia** (B12/folate deficiency) – an early sign.
+  - **Pelger-Huët anomaly** – bilobed "pince-nez" neutrophils (inherited, or acquired **pseudo-Pelger** in **myelodysplasia**).
+  - **Atypical (reactive) lymphocytes** – large cells with **abundant blue cytoplasm** that "**scallops**" around adjacent red cells – **infectious mononucleosis (EBV)**, **dengue**, other viral infections.
+  - **Blasts** – large cells with **high nucleus-to-cytoplasm ratio**, **fine open chromatin**, **nucleoli** – **acute leukaemia** (always report and refer urgently); **Auer rods** (pink rod-shaped inclusions) indicate **myeloid** blasts (AML).
+  - **Smudge (smear) cells** – fragile lymphocytes crushed during smear making – typical of **CLL**.
+  - **Hairy cells**, **plasma cells**, **lymphoma cells** – special significance (refer to pathologist).
+- **Platelet morphology** – **giant platelets** (ITP, inherited disorders, myeloproliferative neoplasms), **clumps** (artefact – check feathered edge), **hypogranular** platelets.
+- **Rule** – any **blasts**, **unexpected abnormal cells**, **parasites** or **critical findings** must be **reviewed by a pathologist/senior** and **reported promptly**.
+
+## 5. Malaria parasites – thick and thin smears
+- **Malaria in India** – mainly ***Plasmodium vivax*** and ***P. falciparum*** (with mixed infections; *P. malariae* and *P. ovale* are rare); ***P. knowlesi*** occurs in South-East Asia (reported rarely in the Andaman and Nicobar Islands). India aims to **eliminate malaria by 2030** (National Framework for Malaria Elimination 2016–2030).
+- **Microscopy remains the "gold standard"** (WHO) – identifies **species**, **stages** and **parasite density** and monitors **treatment response**; **rapid diagnostic tests (RDTs)** – detecting **HRP-2** (*P. falciparum*) and **pLDH** (pan-specific or species-specific) antigens – are widely used in the field.
+- **Thick smear** – **screening** (more blood examined – about **20–40 times more sensitive** than thin smear); red cells are **lysed** during staining, so parasites appear on a background of white cells and platelets; **examine at least 100 oil-immersion fields** (WHO; some protocols 200) before reporting "**no parasites seen**".
+- **Thin smear** – **species identification** (red cell size, shape and inclusions preserved) and **% parasitaemia**.
+- **Staining** – **Giemsa (pH 7.2)** or **Field's**; JSB stain (developed in India) is also used in some programmes.
+- **Key identification features**:
+
+| Feature | *P. falciparum* | *P. vivax* |
+|---|---|---|
+| **Infected red cell size** | **Normal** | **Enlarged** (up to 1.5–2 ×), pale |
+| **Stages seen in peripheral blood** | Mainly **ring forms** and **gametocytes** (trophozoites and schizonts usually sequestered in capillaries – seen only in **severe** infection) | **All stages** – rings, trophozoites, schizonts, gametocytes |
+| **Ring forms** | **Small, delicate**, often **multiple per cell**, **double chromatin dots**, **accolé (appliqué)** forms at the cell edge | Larger, thicker rings, usually one per cell |
+| **Trophozoites** | Compact (rarely seen) | **Amoeboid**, irregular |
+| **Schizonts** | Rare in blood; 8–24 merozoites | **12–24 merozoites** |
+| **Gametocytes** | **Crescent/banana-shaped** – diagnostic | Round, large, fill the cell |
+| **Red cell inclusions** | **Maurer's clefts** (coarse) | **Schüffner's dots** (fine red stippling) |
+| **High parasitaemia** | Common (can be > 5 %) | Usually < 2 % |
+
+- **Parasite density (thick film)** – count parasites against **200 WBCs** (or 500 if few parasites): **parasites/µl = (parasites counted ÷ WBCs counted) × patient's WBC count/µl** (use **8,000/µl** if the WBC count is not known – WHO convention).
+- **% parasitaemia (thin film)** – **infected red cells ÷ total red cells counted (e.g. ≥ 1,000) × 100**; **> 5 % (or > 2 % in non-immune) with P. falciparum** indicates **severe malaria** risk (WHO criteria include hyperparasitaemia > 10 %).
+- **Mixed infections** – report all species seen.
+- **Quality** – **artefacts** that mimic parasites: **platelets** on red cells, **stain precipitate**, Howell-Jolly bodies, bacteria, fungal spores, debris – look for the **chromatin dot plus blue cytoplasm**.
+- **Reporting** – species, stages, density (or plus system: + = 1–10 per 100 thick fields, ++ = 11–100 per 100 fields, +++ = 1–10 per field, ++++ = > 10 per field), and **urgent notification** of *P. falciparum* and high parasitaemia; malaria is **notifiable** – report to the programme (**NCVBDC**) per state rules.
+- **Other blood parasites** – **microfilariae** (*Wuchereria bancrofti* – night blood samples, 10 pm–2 am; sheathed), **Leishmania** (LD bodies in marrow/spleen aspirates), **trypanosomes**, **Babesia**, ***Borrelia*** (relapsing fever).
+
+## 6. Reticulocyte count
+- **Reticulocytes** – **young red cells** containing residual **ribosomal RNA**; they mature in about **1 day** in the circulation; they reflect **bone marrow erythropoietic activity**.
+- **Supravital staining** – stain **living** cells before fixing: **new methylene blue** (preferred) or **brilliant cresyl blue** precipitates RNA as a **blue reticulum (network/granules)**.
+- **Procedure**:
+  1. Mix **equal volumes** (e.g. 2–3 drops each) of **EDTA blood** and **stain** in a small tube.
+  2. **Incubate** at **37 °C (or room temperature)** for **15–20 minutes**.
+  3. Remix; make **thin smears**; air dry (**no counterstain needed**; may be counterstained).
+  4. Under oil immersion, count **reticulocytes** among **1,000 red cells** (use a **Miller ocular disc** to improve accuracy – reticulocytes counted in the large square, red cells in the small square).
+  5. **Reticulocyte % = reticulocytes counted ÷ red cells counted × 100**.
+- **Normal** – adults about **0.5–2.5 %** (absolute about **25–100 × 10⁹/L**); newborn **2–6 %**.
+- **Corrections**:
+  - **Absolute reticulocyte count = retic % × RBC count ÷ 100**.
+  - **Corrected reticulocyte count = retic % × (patient's PCV ÷ 45)** – corrects for anaemia.
+  - **Reticulocyte production index (RPI) = corrected count ÷ maturation time** (maturation factor **1.0** for PCV 45 %, **1.5** for 35 %, **2.0** for 25 %, **2.5** for 15 %) – **RPI > 2–3** suggests an **adequate marrow response** (haemolysis, bleeding); **< 2** suggests **inadequate production** (deficiencies, marrow failure).
+- **Clinical significance** – **raised**: **haemolytic anaemias**, **acute blood loss**, response to **iron/B12/folate therapy** (rise within **5–10 days**); **low**: **aplastic anaemia**, untreated nutritional deficiencies, marrow infiltration, **chronic kidney disease** (low EPO), pure red cell aplasia (e.g. parvovirus B19).
+- **Automated reticulocyte counts** – **fluorescent dyes** (thiazole orange, oxazine) with **flow cytometry** – more precise; give **immature reticulocyte fraction (IRF)** and **reticulocyte haemoglobin content (Ret-He/CHr)** – an early marker of **iron-restricted erythropoiesis**.
+- **Errors** – **Heinz bodies**, **Pappenheimer bodies** and **Howell-Jolly bodies** may be mistaken for reticulum; precipitated stain; too few cells counted (high imprecision).
+
+## Summary
+- Good wedge smears (small drop, 30–45° spreader, one smooth push, rapid air drying) show a thick-to-thin film with a feathered edge and monolayer; angle and drop size are adjusted for PCV; thick smears (1–1.5 cm circle, unfixed, dried thoroughly) are used for parasites.
+- Romanowsky stains combine eosin and methylene blue/azure B (Romanowsky effect) at buffer pH 6.8–7.2: Leishman (self-fixing, 1–2 + 8–10 minutes) for routine films, Giemsa (pH 7.2, 3 % for 30–45 minutes or 10 % for 10–15 minutes) for parasites, Field's for rapid thick films; pH and technique faults cause colour and precipitate problems.
+- Red cells are described by size (microcytes, macrocytes, anisocytosis), colour (hypochromia, polychromasia), shape (target cells, spherocytes, elliptocytes, schistocytes, sickle cells, tear-drops, acanthocytes, echinocytes, stomatocytes), inclusions (Howell-Jolly, basophilic stippling, Pappenheimer, Heinz, Cabot rings), arrangement (rouleaux, agglutination) and NRBC, each linked to conditions.
+- White cells are identified by size, nucleus and cytoplasm; abnormal features include left shift, toxic granulation and Döhle bodies, hypersegmentation (megaloblastic), Pelger-Huët, reactive lymphocytes, blasts with Auer rods and smudge cells; critical findings are referred promptly.
+- Malaria microscopy uses thick films for screening (≥ 100 fields) and thin films for species; *P. falciparum* shows small multiple and accolé rings, banana gametocytes and Maurer's clefts in normal-sized cells, while *P. vivax* shows enlarged cells, all stages, amoeboid trophozoites and Schüffner's dots; density is counted against 200 WBC (8,000/µl if unknown) and falciparum is reported urgently.
+- Reticulocytes are stained supravitally with new methylene blue, counted per 1,000 red cells (Miller disc), normal 0.5–2.5 %, corrected for PCV and maturation (RPI), raised in haemolysis and bleeding and low in marrow failure; automated methods add IRF and Ret-He.
+
+## Check your understanding
+1. Describe how to make a good wedge smear and list the features of a good smear.
+2. How would you adjust smear-making for a patient with severe anaemia?
+3. Why is a thick smear not fixed with methanol?
+4. Explain the Romanowsky effect.
+5. Describe the Leishman staining procedure.
+6. Why is Giemsa preferred for malaria?
+7. What do target cells, spherocytes and schistocytes suggest?
+8. What are Howell-Jolly bodies and basophilic stippling associated with?
+9. Define hypersegmentation of neutrophils and its significance.
+10. What features suggest a blast cell?
+11. Compare *P. falciparum* and *P. vivax* on blood films in five features.
+12. Calculate parasite density if 150 parasites are counted against 200 WBC and the WBC count is 6,000/µl.
+13. Describe the reticulocyte count procedure.
+14. Calculate the corrected reticulocyte count for retic 6 % and PCV 30 %.
+
+## Answers
+1. Place a 2–3 mm drop near the frosted end, hold a spreader at 30–45°, let the blood spread along its edge, push forward in one smooth movement and air dry quickly; a good smear covers two-thirds to three-quarters of the slide, is thick to thin with a smooth feathered edge and has no holes, ridges or streaks.
+2. Use a steeper spreader angle (and/or larger drop or faster push) because low PCV blood spreads thin.
+3. The red cells must be lysed (dehaemoglobinised) during staining so that the parasites can be seen through the thick layer; fixation would prevent lysis.
+4. The purple colour of nuclear chromatin and neutrophil granules produced by the interaction of azure B and eosin Y.
+5. Cover the smear with Leishman stain for 1–2 minutes (fixation), add double the volume of buffered water at pH 6.8, mix and stain for 8–10 minutes, wash with buffered water and air dry.
+6. At pH 7.2 it shows parasite chromatin and cytoplasm clearly and displays Schüffner's dots and Maurer's clefts that help identify species.
+7. Target cells – thalassaemia, HbC/HbE, liver disease, post-splenectomy; spherocytes – hereditary spherocytosis or autoimmune haemolytic anaemia; schistocytes – microangiopathic haemolysis (DIC, TTP, HUS) or mechanical valves.
+8. Howell-Jolly bodies – hyposplenism/post-splenectomy and megaloblastic anaemia; basophilic stippling – lead poisoning, thalassaemia and megaloblastic anaemia.
+9. At least 5 % of neutrophils with five lobes or any neutrophil with six or more lobes; an early sign of megaloblastic anaemia (B12 or folate deficiency).
+10. Large size, high nucleus-to-cytoplasm ratio, fine open chromatin, visible nucleoli, and Auer rods in myeloid blasts.
+11. Falciparum – normal-sized cells, mainly rings and gametocytes, small multiple and accolé rings, banana-shaped gametocytes, Maurer's clefts; vivax – enlarged pale cells, all stages, amoeboid trophozoites, schizonts with 12–24 merozoites, round gametocytes, Schüffner's dots.
+12. (150 ÷ 200) × 6,000 = 4,500 parasites/µl.
+13. Mix equal volumes of EDTA blood and new methylene blue, incubate 15–20 minutes, make thin smears, count reticulocytes among 1,000 red cells under oil immersion (with a Miller disc) and express as a percentage.
+14. 6 × (30 ÷ 45) = 4 %.
+
+
+=== Unit 4 – Anaemia & Haematological Disorders: Study Notes
+## What you will learn in this unit
+- Definition and classification of anaemia
+- Iron deficiency and iron studies (awareness)
+- Megaloblastic and haemolytic anaemias – laboratory features
+- Haemoglobinopathies – sickle cell tests and thalassaemia screening
+- Leukaemias – basic recognition on CBC and blood film
+- Assisting with bone marrow examination
+
+> Why this matters to you: anaemia is one of the most common health problems in the world, and in India it affects more than half of women and two-thirds of young children. The laboratory decides what kind of anaemia a person has – and that decides whether they need iron, vitamin B12, genetic counselling or urgent referral for leukaemia. Your accurate CBC and smear are the start of that journey.
+
+## 1. Anaemia – definition and classification
+- **Definition** – a **decrease in haemoglobin concentration** (or red cell mass) below the normal for age, sex and physiological state, reducing the blood's **oxygen-carrying capacity**.
+- **WHO haemoglobin thresholds for anaemia (sea level)**:
+
+| Population | Anaemia if Hb below (g/dL) | Severe anaemia (g/dL) |
+|---|---|---|
+| Children 6–59 months | **11.0** | < 7.0 |
+| Children 5–11 years | **11.5** | < 8.0 |
+| Children 12–14 years | **12.0** | < 8.0 |
+| Non-pregnant women (≥ 15 years) | **12.0** | < 8.0 |
+| **Pregnant women** | **11.0** | < 7.0 |
+| Men (≥ 15 years) | **13.0** | < 8.0 |
+
+  - **Mild/moderate** categories lie between; adjustments for **altitude** and **smoking** (WHO 2024 guideline updated thresholds for some age groups – follow the current version).
+- **Symptoms and signs** – **fatigue**, weakness, **breathlessness on exertion**, palpitations, dizziness, headache, **pallor**, tachycardia; **koilonychia** (spoon nails), **angular cheilitis**, **glossitis** (iron/B12), **jaundice** (haemolysis), **neurological signs** (B12 deficiency).
+- **Morphological classification (by MCV and MCH)**:
+
+| Type | Indices | Common causes |
+|---|---|---|
+| **Microcytic hypochromic** | **MCV < 80 fL**, MCH < 27 pg | **Iron deficiency**, **thalassaemia** (trait and disease), **anaemia of chronic disease** (some), **sideroblastic anaemia**, lead poisoning |
+| **Normocytic normochromic** | MCV 80–100 fL | **Acute blood loss**, **anaemia of chronic disease/inflammation**, **chronic kidney disease**, **haemolysis** (many), **marrow failure** (aplastic anaemia), marrow infiltration, mixed deficiency |
+| **Macrocytic** | **MCV > 100 fL** | **Megaloblastic** – **vitamin B12** or **folate deficiency**; **non-megaloblastic** – alcohol, liver disease, hypothyroidism, **reticulocytosis**, myelodysplasia, drugs (e.g. hydroxyurea, methotrexate) |
+
+- **Pathophysiological classification** – **decreased production** (nutritional deficiency, marrow failure, CKD), **increased destruction (haemolysis)**, **blood loss** (acute or chronic – e.g. hookworm, menstruation, GI bleeding).
+- **Basic laboratory work-up** – **CBC** with indices and **RDW**, **peripheral smear**, **reticulocyte count**; then targeted tests – **iron studies**, **B12/folate**, **haemolysis screen** (bilirubin, LDH, haptoglobin, DAT), **Hb HPLC/electrophoresis**, **stool for occult blood/ova**, renal and liver function, **bone marrow** if needed.
+
+> In India: **NFHS-5 (2019–21)** found anaemia in **57 % of women aged 15–49 years** and **67 % of children aged 6–59 months**. The **Anaemia Mukt Bharat** programme (2018) uses a **6 × 6 × 6 strategy** – six target groups, six interventions (including **prophylactic iron-folic acid**, **deworming**, behaviour change, **testing and treatment** using digital haemoglobinometers, mandatory **fortified foods** in public programmes, and addressing non-nutritional causes such as malaria and fluorosis) and six institutional mechanisms.
+
+## 2. Iron deficiency anaemia and iron studies (awareness)
+- **Most common cause of anaemia worldwide.**
+- **Causes** – **inadequate intake** (vegetarian diets low in bioavailable iron, poor diet), **increased requirement** (infancy, adolescence, **pregnancy**), **blood loss** (**menstruation**, **hookworm infestation**, GI bleeding – ulcers, cancer, piles, NSAIDs), **malabsorption** (coeliac disease, after gastric surgery).
+- **Stages** – (1) **iron depletion** (low ferritin, normal Hb), (2) **iron-deficient erythropoiesis** (low transferrin saturation, raised zinc protoporphyrin, low Ret-He), (3) **iron deficiency anaemia** (low Hb, microcytic hypochromic).
+- **Blood picture** – **microcytic hypochromic** red cells, **anisocytosis** (**high RDW**), **pencil cells**, target cells (few); **platelets** often raised; reticulocytes low for the degree of anaemia.
+- **Iron studies**:
+
+| Test | Iron deficiency | Anaemia of chronic disease | β-thalassaemia trait |
+|---|---|---|---|
+| **Serum ferritin** (iron stores) | **Low** (< 15 µg/L; < 30 often used) | **Normal or high** (acute phase) | Normal or high |
+| **Serum iron** | Low | Low | Normal |
+| **TIBC / transferrin** | **High** | **Low or normal** | Normal |
+| **Transferrin saturation** | **Low** (< 16 %) | Low or normal | Normal |
+| **RDW** | **High** | Normal | Normal or slightly raised |
+| **RBC count** | **Low** | Low | **Normal or high** |
+| **HbA₂** | Normal or low | Normal | **Raised (> 3.5 %)** |
+
+- **Mentzer index = MCV ÷ RBC count (× 10¹²/L)** – a **screening** aid: **< 13** suggests **thalassaemia trait**; **> 13** suggests **iron deficiency** (not diagnostic – confirm with HPLC and iron studies).
+- **Response to iron therapy** – **reticulocyte rise in 5–10 days**, Hb rise of about **1–2 g/dL in 2–3 weeks**; continue iron for about **3 months after Hb normalises** to replete stores.
+
+## 3. Megaloblastic and haemolytic anaemias (laboratory features)
+- **Megaloblastic anaemia** – **defective DNA synthesis** due to **vitamin B12** or **folate** deficiency.
+  - **Causes** – B12: **pernicious anaemia** (autoimmune – intrinsic factor antibodies), **strict vegetarian/vegan diet** (common in India), gastric or ileal surgery, *H. pylori*, **metformin**, fish tapeworm; folate: poor diet, **pregnancy**, alcohol, malabsorption, haemolysis, drugs (methotrexate, phenytoin).
+  - **Blood picture** – **macrocytic** anaemia (**MCV often > 110 fL**), **oval macrocytes**, **hypersegmented neutrophils**, **pancytopenia** possible, **Howell-Jolly bodies**, Cabot rings, low reticulocytes.
+  - **Biochemistry** – raised **LDH** and **bilirubin** (ineffective erythropoiesis), low **serum B12** / **folate**; **methylmalonic acid** and **homocysteine** raised.
+  - **Marrow** – **hypercellular**, **megaloblasts** (nuclear–cytoplasmic asynchrony), **giant metamyelocytes**.
+  - **B12 deficiency** can cause **neurological damage** (subacute combined degeneration) – treat early; never give folate alone if B12 deficiency is possible.
+- **Haemolytic anaemias** – **shortened red cell survival**.
+  - **Inherited** – **membrane defects** (**hereditary spherocytosis** – spherocytes, raised MCHC, positive **osmotic fragility**/EMA flow test), **enzyme defects** (**G6PD deficiency** – haemolysis after oxidant drugs (e.g. primaquine, dapsone), infections, fava beans; **bite cells**, Heinz bodies; screened by **fluorescent spot test**/quantitative assay – important before **primaquine** for vivax malaria), **haemoglobinopathies** (sickle cell, thalassaemia).
+  - **Acquired** – **autoimmune haemolytic anaemia** (**DAT positive**, spherocytes), **microangiopathic** (schistocytes – DIC, TTP, HUS), **malaria**, infections, **snake bite** (some), drugs, mechanical valves, **PNH**.
+  - **Laboratory signs of haemolysis** – **raised reticulocytes**, **polychromasia**, **raised unconjugated bilirubin**, **raised LDH**, **low haptoglobin**, **urinary urobilinogen** (and **haemoglobinuria/haemosiderinuria** in intravascular haemolysis), specific cell shapes on the film.
+
+## 4. Haemoglobinopathies – sickle cell test and thalassaemia screening
+- **Haemoglobinopathies** – inherited disorders of haemoglobin: **structural variants** (HbS, HbE, HbC, HbD) and **thalassaemias** (reduced chain synthesis); mostly **autosomal recessive** – **carriers (traits)** are healthy but two carrier parents have a **25 %** chance in each pregnancy of an affected child.
+- **Sickle cell disease (SCD)** – HbSS (and compound states such as HbS-β-thalassaemia); red cells **sickle** under **low oxygen**, causing **haemolysis**, **vaso-occlusive pain crises**, **acute chest syndrome**, **stroke**, **splenic sequestration**, infections; **sickle cell trait (HbAS)** usually asymptomatic.
+- **Sickling test (slide test)**:
+  - **Principle** – a **reducing agent** (**2 % sodium metabisulphite**) **deoxygenates** haemoglobin; red cells containing **HbS** **sickle**.
+  - **Procedure** – mix **1 drop of blood + 1–2 drops of fresh 2 % sodium metabisulphite** on a slide; **cover with a coverslip** and **seal the edges** (petroleum jelly/wax) to exclude air; examine after **30 minutes** and up to **24 hours** (in a moist chamber) for **sickle or holly-leaf** shaped cells.
+  - **Positive** in both **SCD and trait** (cannot distinguish); use fresh reagent; include positive and negative **controls**.
+- **Sickle solubility test** – **HbS** is **insoluble** in a high-molarity phosphate buffer with **sodium dithionite** (reducing agent) and **saponin** (lyses cells) → **turbid** solution (lines behind the tube not visible) – positive; HbA remains soluble (clear). Also does not distinguish SS from AS; false negatives in infants (high HbF) and severe anaemia.
+- **Confirmatory tests** – **haemoglobin electrophoresis** (alkaline and acid pH), **HPLC** (high-performance liquid chromatography – **quantifies HbA, HbA₂, HbF, HbS, HbE**, etc.; the **standard screening and diagnostic** method in many centres), **capillary electrophoresis**, **isoelectric focusing** (newborn screening), and **DNA analysis** (molecular – mutation detection, prenatal diagnosis). **Point-of-care tests** (lateral-flow antibody tests – e.g. HemoTypeSC, Sickle SCAN) are used in **mass screening**.
+- **Thalassaemias**:
+  - **β-thalassaemia trait (minor)** – mild **microcytosis** (MCV often 60–70 fL), **low MCH**, **normal or high RBC count**, little or no anaemia, **target cells**, basophilic stippling; **HbA₂ > 3.5 %** on HPLC.
+  - **β-thalassaemia major** – severe anaemia from **6–24 months** of age, **transfusion dependence**, **hepatosplenomegaly**, bone changes ("hair-on-end" skull), **very high HbF**, **NRBCs**, marked poikilocytosis.
+  - **α-thalassaemia** – deletion of α genes (1–4 genes affected); **HbH disease** (3 genes – **HbH inclusions** with brilliant cresyl blue "golf-ball" cells), **Hb Bart's hydrops fetalis** (4 genes – fatal); α-trait shows microcytosis with **normal HbA₂** (DNA test needed).
+  - **HbE-β-thalassaemia** – common in **eastern and north-eastern India**; variable severity.
+- **Thalassaemia screening tests**:
+  - **Red cell indices** – MCV < 80 fL and/or **MCH < 27 pg** → further testing (MCH is the most reliable screening index).
+  - **NESTROFT (Naked Eye Single Tube Red Cell Osmotic Fragility Test)** – developed in **India**; **20 µl blood in 5 ml of 0.36 % buffered saline**; after **20–30 minutes**, look at a line (black line on white paper) **through the tube**: **clear** (line visible) → **negative** (normal red cells lyse); **turbid** (line not visible) → **positive** (thalassaemic microcytes are **resistant to lysis**). Inexpensive mass-screening test with **high sensitivity** for β-thal trait, but **positive in iron deficiency** too – confirm by **HPLC**.
+  - **HPLC/electrophoresis** for **HbA₂** and variants; **iron studies** to exclude iron deficiency (which can lower HbA₂).
+- **Prevention** – **carrier screening** (school/college, **antenatal**, premarital), **genetic counselling**, **prenatal diagnosis** (chorionic villus sampling at **10–13 weeks**, DNA analysis), **newborn screening** for SCD.
+
+> In India: India has a large burden of haemoglobinopathies – **β-thalassaemia carrier** rates of about **3–4 %** nationally (higher in some communities), and **sickle cell disease** concentrated among **tribal populations** of central, western and southern India. The **National Sickle Cell Anaemia Elimination Mission** (launched **1 July 2023**) aims to **screen about 7 crore people aged 0–40 years** in affected areas and **eliminate sickle cell disease as a public health problem by 2047**, using point-of-care tests, HPLC confirmation, **sickle cell status cards** and counselling. Thalassaemia prevention includes antenatal screening and HPLC under state programmes.
+
+## 5. Leukaemias – basic recognition
+- **Leukaemia** – **clonal malignant proliferation** of white cell precursors in the **bone marrow**, spilling into the blood.
+
+| Type | Typical age | CBC and film features | Key notes |
+|---|---|---|---|
+| **Acute lymphoblastic leukaemia (ALL)** | **Children** (peak 2–5 years); also adults | Anaemia, **thrombocytopenia**, WBC low/normal/high, **lymphoblasts** (small–medium, scanty cytoplasm, no granules, inconspicuous nucleoli) | Most common childhood cancer; good cure rates in children with modern therapy |
+| **Acute myeloid leukaemia (AML)** | **Adults** (increasing with age) | Anaemia, thrombocytopenia, **myeloblasts** (larger, more cytoplasm, **granules**, prominent nucleoli, **Auer rods**); **APL (promyelocytic, M3)** – abnormal promyelocytes, **DIC** – a **medical emergency** | Diagnosis needs **≥ 20 % blasts** in blood or marrow (WHO; some genetic types diagnosed at lower %); ICC/WHO 2022 classifications |
+| **Chronic myeloid leukaemia (CML)** | Adults 30–60 years | **Very high WBC** (often > 100 × 10⁹/L) with **all stages of granulocytes** (myelocytes, metamyelocytes – "**myelocyte bulge**"), **basophilia**, **eosinophilia**, raised platelets; **massive splenomegaly** | **Philadelphia chromosome t(9;22) – BCR::ABL1** fusion; treated with **tyrosine kinase inhibitors** (imatinib) |
+| **Chronic lymphocytic leukaemia (CLL)** | **Older adults** (> 60) | **Lymphocytosis** (≥ 5 × 10⁹/L clonal B cells) of **small mature lymphocytes**, many **smudge cells** | Confirmed by **flow cytometry**; often indolent |
+
+- **Warning signs on CBC/film** that need **urgent pathologist review** – **blasts**, **pancytopenia**, **very high WBC**, **unexplained thrombocytopenia with anaemia**, **leukoerythroblastic picture**, **Auer rods**, **abnormal promyelocytes with bleeding**.
+- **Further diagnosis (awareness)** – **bone marrow aspiration and biopsy**, **cytochemistry** (myeloperoxidase/Sudan Black B – positive in myeloid blasts; PAS), **flow cytometry immunophenotyping** (CD markers), **cytogenetics** and **molecular tests** (FISH, PCR – e.g. BCR::ABL1, PML::RARA).
+- **Other haematological malignancies** – **lymphomas** (Hodgkin, non-Hodgkin), **multiple myeloma** (rouleaux, high ESR, **M-protein** on electrophoresis, plasma cells), **myelodysplastic syndromes**, **myeloproliferative neoplasms** (polycythaemia vera – JAK2, essential thrombocythaemia, myelofibrosis – tear-drop cells).
+- **Other important disorders** – **aplastic anaemia** (pancytopenia, hypocellular marrow), **ITP** (isolated thrombocytopenia, large platelets), **dengue** (thrombocytopenia, leucopenia, **rising haematocrit** – warning of plasma leakage).
+
+## 6. Bone marrow examination – assisting
+- **Indications** – unexplained **cytopenias**, suspected **leukaemia/lymphoma/myeloma**, staging of malignancies, **pyrexia of unknown origin** (e.g. TB, **kala-azar – LD bodies**), storage disorders, assessment of **iron stores** (Perls' stain).
+- **Procedures** – **bone marrow aspiration (BMA)** – liquid marrow for smears (cytology), flow cytometry, cytogenetics; **trephine biopsy (BMB)** – a core of bone and marrow for **histology** (cellularity, fibrosis, infiltration).
+- **Sites** – **posterior superior iliac spine** (preferred in adults – both aspiration and biopsy), **anterior iliac crest**, **sternum** (adults – **aspiration only**, at the **2nd intercostal space** level of the manubrium/body; risk of penetration), **anterior tibia** (**infants < 1–2 years**).
+- **Needles** – **Salah** or **Klima** aspiration needles (with **guard**), **Jamshidi** needle for trephine biopsy.
+- **Role of the laboratory technician/assistant**:
+  - **Before** – ensure **consent** is taken by the doctor; check **patient identity**, CBC and **coagulation** results (platelets, PT/APTT) per protocol; prepare a **sterile tray** (antiseptic, drapes, **local anaesthetic** (e.g. 2 % lignocaine), syringes, needles, aspiration and biopsy needles, gauze, dressing), **labelled clean slides** (8–10), **EDTA tubes** (for flow cytometry/cytogenetics/molecular – heparin tubes for cytogenetics per lab), **fixative (10 % neutral buffered formalin)** container for the trephine, watch glass/Petri dish.
+  - **Positioning** – **lateral decubitus** (knees drawn up) or **prone** for posterior iliac crest; supine for sternum.
+  - **During** – assist with **asepsis**; after aspiration (**0.2–0.5 ml** first pull for smears – larger volumes cause **dilution with blood**), **make smears immediately** (marrow **clots quickly**): place drops on slides, **tilt to drain blood**, pick up **marrow particles (spicules)** and spread (**squash or wedge** smears); check for **visible particles** ("gritty" fat-like specks); place additional aspirate in **EDTA** tubes for special tests; place the **trephine core** gently in **formalin** (do not crush); **touch imprints** of the core on slides if requested.
+  - **After** – **pressure** on the site for **5–10 minutes** (longer if thrombocytopenic), **sterile dressing**, observe for **bleeding** and pain, advise the patient to lie on the site, keep dry for 24 hours; **label** all samples with patient ID, site, date; complete **request forms**; dispatch promptly; **dispose** of sharps safely.
+- **Staining and processing** – marrow smears stained with **Leishman/MGG**, **Perls' Prussian blue** (iron stores and **ring sideroblasts**), cytochemistry; trephine **decalcified**, processed and stained (H&E, reticulin).
+- **Complications (rare)** – **bleeding/haematoma**, infection, pain, and very rarely **sternal perforation** (sternal aspiration).
+
+## Summary
+- Anaemia is Hb below WHO thresholds (e.g. men < 13, non-pregnant women < 12, pregnant women and young children < 11 g/dL); it is classified by MCV (microcytic, normocytic, macrocytic) and mechanism (production, destruction, loss) and investigated with CBC, smear, reticulocytes and targeted tests; NFHS-5 shows very high prevalence in India, addressed by Anaemia Mukt Bharat's 6 × 6 × 6 strategy.
+- Iron deficiency (intake, requirement, blood loss including hookworm, malabsorption) gives microcytic hypochromic cells with high RDW, low ferritin, high TIBC and low saturation, distinguished from anaemia of chronic disease and β-thal trait (normal/high RBC, raised HbA₂, Mentzer index < 13); iron therapy raises reticulocytes in 5–10 days.
+- Megaloblastic anaemia (B12 or folate deficiency) shows oval macrocytes, hypersegmented neutrophils, pancytopenia and raised LDH, and B12 deficiency can damage nerves; haemolytic anaemias (spherocytosis, G6PD deficiency, haemoglobinopathies, AIHA, microangiopathy, malaria) show reticulocytosis, unconjugated bilirubin, raised LDH and low haptoglobin.
+- Sickling (2 % metabisulphite, sealed) and solubility (dithionite) tests detect HbS but not genotype; HPLC, electrophoresis, point-of-care and DNA tests confirm; β-thal trait shows microcytosis with HbA₂ > 3.5 %, screened by MCH < 27 pg and India's NESTROFT (0.36 % saline – turbid = positive); carrier screening, counselling and prenatal diagnosis prevent disease, and India's Sickle Cell Mission targets elimination by 2047.
+- ALL (children, lymphoblasts), AML (adults, myeloblasts, Auer rods, APL with DIC), CML (very high WBC with all granulocyte stages, basophilia, Philadelphia chromosome) and CLL (older adults, small lymphocytes, smudge cells) are recognised on CBC and film and need urgent review, marrow, cytochemistry, flow cytometry and genetics.
+- Bone marrow aspiration and trephine (posterior iliac crest in adults, sternum for aspiration only, tibia in infants) need a prepared sterile tray, immediate smears with particles, EDTA samples, formalin-fixed cores, firm pressure afterwards, correct labelling and safe disposal.
+
+## Check your understanding
+1. State the WHO Hb thresholds for anaemia in men, non-pregnant women and pregnant women.
+2. Classify anaemia by MCV with two causes of each type.
+3. List four causes of iron deficiency anaemia relevant to India.
+4. How do iron studies differ between iron deficiency and anaemia of chronic disease?
+5. What is the Mentzer index and how is it interpreted?
+6. Describe the blood picture of megaloblastic anaemia.
+7. List five laboratory signs of haemolysis.
+8. Why is G6PD testing important before primaquine therapy?
+9. Describe the sickling slide test and its limitation.
+10. Describe NESTROFT and how to interpret it.
+11. What HPLC finding confirms β-thalassaemia trait?
+12. Compare ALL, AML, CML and CLL in age group and film findings.
+13. Which sites are used for bone marrow aspiration in adults and infants?
+14. Describe the technician's role in making marrow smears.
+
+## Answers
+1. Men < 13.0 g/dL, non-pregnant women < 12.0 g/dL, pregnant women < 11.0 g/dL.
+2. Microcytic – iron deficiency, thalassaemia; normocytic – acute blood loss, chronic kidney disease (or anaemia of chronic disease); macrocytic – B12 or folate deficiency, alcohol/liver disease.
+3. Low dietary iron (vegetarian diets), pregnancy, menstrual blood loss, hookworm infestation (also GI bleeding and malabsorption).
+4. Iron deficiency – low ferritin, high TIBC, low saturation; anaemia of chronic disease – normal or high ferritin, low or normal TIBC.
+5. MCV divided by RBC count; less than 13 suggests thalassaemia trait and more than 13 suggests iron deficiency – a screening aid only.
+6. Macrocytic anaemia with oval macrocytes, hypersegmented neutrophils, possible pancytopenia, Howell-Jolly bodies and low reticulocytes.
+7. Raised reticulocytes, polychromasia, raised unconjugated bilirubin, raised LDH, low haptoglobin (also haemoglobinuria and characteristic cell shapes).
+8. Primaquine is an oxidant drug that can cause severe haemolysis in G6PD-deficient patients.
+9. Blood is mixed with fresh 2 % sodium metabisulphite under a sealed coverslip and examined for sickled cells after 30 minutes to 24 hours; it cannot distinguish sickle cell disease from trait.
+10. 20 µl of blood in 5 ml of 0.36 % buffered saline, read after 20–30 minutes against a black line; clear (line visible) is negative and turbid (line not visible) is positive because thalassaemic cells resist lysis; iron deficiency can also be positive.
+11. HbA₂ greater than 3.5 %.
+12. ALL – children, lymphoblasts; AML – adults, myeloblasts with Auer rods; CML – middle-aged adults, very high WBC with all granulocyte stages and basophilia; CLL – older adults, small mature lymphocytes and smudge cells.
+13. Adults – posterior superior iliac spine (also anterior iliac crest, sternum for aspiration only); infants – anterior tibia.
+14. Make smears immediately before clotting, drain blood by tilting, spread the marrow particles by squash or wedge technique, ensure particles are present, put extra aspirate in EDTA for special tests and label all slides.
+
+=== Unit 5 – Coagulation: Study Notes
+## What you will learn in this unit
+- The basics of haemostasis – primary, secondary and fibrinolysis
+- Pre-analytical requirements for coagulation tests
+- Bleeding time and clotting time
+- Prothrombin time (PT) and INR
+- Activated partial thromboplastin time (APTT)
+- Fibrinogen and D-dimer (awareness)
+
+> Why this matters to you: coagulation tests decide whether a patient can safely have surgery, whether a warfarin dose is right, and whether a bleeding patient has DIC. These tests are extremely sensitive to how the sample is taken – a half-filled tube or a heparin-contaminated sample can give a dangerously wrong result.
+
+## 1. Haemostasis basics
+- **Haemostasis** – the process that **stops bleeding** while keeping blood **fluid** in normal vessels; a balance between **procoagulant**, **anticoagulant** and **fibrinolytic** forces.
+- **1. Vascular phase** – **vasoconstriction** of the injured vessel.
+- **2. Primary haemostasis – platelet plug**:
+  - **Adhesion** – platelets stick to exposed **collagen** via **von Willebrand factor (vWF)** binding to platelet **glycoprotein Ib (GPIb)**.
+  - **Activation and secretion** – platelets change shape and release **ADP**, **thromboxane A₂** (inhibited by **aspirin**), serotonin, calcium.
+  - **Aggregation** – **GPIIb/IIIa** receptors bind **fibrinogen**, linking platelets into a **plug**.
+- **3. Secondary haemostasis – coagulation (fibrin formation)**:
+  - **Classical cascade** (used to understand laboratory tests):
+    - **Extrinsic pathway** – **tissue factor (TF)** + **factor VII** → activates factor X – measured by **PT**.
+    - **Intrinsic pathway** – **XII → XI → IX (with VIII)** → activates factor X – measured by **APTT**.
+    - **Common pathway** – **X (with V) → prothrombin (II) → thrombin → fibrinogen (I) → fibrin**; **factor XIII** cross-links fibrin to stabilise the clot.
+  - **Cell-based model** (how it works in the body) – **initiation** (TF–VIIa on cells generates a little thrombin), **amplification** (thrombin activates platelets, V, VIII, XI), **propagation** (large "thrombin burst" on activated platelet surfaces).
+  - **Calcium (factor IV)** and **phospholipid** are needed for several steps – which is why **citrate** (binding calcium) prevents clotting and why calcium is added back in tests.
+  - **Vitamin K-dependent factors** – **II, VII, IX, X** (and proteins C and S) – reduced by **warfarin** and **vitamin K deficiency**.
+- **Natural anticoagulants** – **antithrombin** (inhibits thrombin and Xa – enhanced by **heparin**), **protein C and protein S** (inactivate Va and VIIIa), **tissue factor pathway inhibitor (TFPI)**.
+- **4. Fibrinolysis** – **plasminogen → plasmin** (activated by **tPA**, urokinase) breaks down fibrin into **fibrin degradation products (FDPs)**, including **D-dimer** (from cross-linked fibrin).
+- **Bleeding disorders (examples)** – **platelet** problems (thrombocytopenia, platelet dysfunction, **von Willebrand disease** – most common inherited bleeding disorder) cause **mucocutaneous bleeding** (petechiae, nosebleeds, menorrhagia); **coagulation factor** deficiencies (**haemophilia A – factor VIII**, **haemophilia B – factor IX**, X-linked) cause **deep bleeding** (joints – haemarthrosis, muscles); **acquired** – liver disease, vitamin K deficiency, anticoagulants, **DIC**.
+- **Thrombotic disorders** – DVT, PE, inherited thrombophilia (factor V Leiden, protein C/S/antithrombin deficiency), antiphospholipid syndrome.
+
+## 2. Pre-analytical requirements
+- **Tube** – **3.2 % trisodium citrate**, **9 : 1** ratio – fill to the **mark** (within **±10 %**); **under-filling** → excess citrate → **falsely prolonged** PT/APTT.
+- **High haematocrit (> 55 %)** – less plasma for the same citrate → falsely prolonged results – **adjust citrate volume**: **citrate (ml) = 0.00185 × blood volume (ml) × (100 − Hct %)** (CLSI H21).
+- **Collection** – clean venepuncture, **minimal tourniquet** time, avoid **traumatic draws** (tissue factor activates clotting); with a **butterfly set**, collect a **discard tube** first (to fill tubing dead space and keep the ratio); **order of draw** – citrate **before** heparin, EDTA and serum tubes; **never** draw from a **heparinised line** (or flush adequately and discard per policy).
+- **Mixing** – gently invert **3–4 times**.
+- **Rejection** – **clotted**, **haemolysed** (may affect some methods), **under/over-filled**, **wrong tube**, **delayed**, **heparin contamination** suspected.
+- **Processing** – centrifuge to obtain **platelet-poor plasma** (platelets **< 10 × 10⁹/L**) – e.g. **1,500 × g for 15 minutes** at room temperature; test **PT within 24 hours** and **APTT within 4 hours** (for most samples); **freeze** at −20 °C or colder (−70 °C preferred) if delayed, thaw at 37 °C before testing.
+- **Patient information** – **anticoagulant therapy** (warfarin, heparin, DOACs), timing of last dose, bleeding history, liver disease.
+
+## 3. Bleeding time and clotting time
+- **Bleeding time (BT)** – the time for bleeding to stop from a **standard small skin wound** – reflects **platelet function and number** and **vessel wall** (primary haemostasis).
+  - **Duke method** – puncture of the **earlobe** (or fingertip) with a lancet; blot with filter paper every **30 seconds** (without touching the wound) until bleeding stops; **normal about 1–5 minutes**.
+  - **Ivy method** – **BP cuff at 40 mmHg** on the upper arm; standard incisions on the **forearm** (template device – **template bleeding time**); blot every 30 seconds; **normal about 2–7 (up to 9) minutes**.
+  - **Prolonged in** – **thrombocytopenia**, **platelet function defects** (aspirin, uraemia), **von Willebrand disease**, vascular disorders.
+  - **Limitations** – poorly **reproducible**, operator-dependent, may leave scars; **does not predict surgical bleeding** – largely replaced by **platelet function analysers (PFA-100/200)** and **platelet aggregation studies**; still taught and used in some settings.
+- **Clotting time (CT)** – the time for whole blood to clot – a crude test of the **intrinsic pathway** (insensitive).
+  - **Capillary tube method** – fill a capillary tube from a finger prick; break small pieces every **30 seconds** until a **fibrin thread** forms; **normal about 2–8 minutes** (method-dependent).
+  - **Lee-White method** – **1 ml venous blood** in each of **3 glass tubes** at **37 °C**; tilt tubes every 30 seconds; time until the blood **clots firmly** (tube can be inverted); **normal about 4–10 minutes**.
+  - **Prolonged in** – **severe** factor deficiencies (e.g. haemophilia), **heparin therapy**, afibrinogenaemia; **normal CT does not exclude mild disorders** – replaced by **APTT**.
+  - **20-minute whole blood clotting test (20WBCT)** – used in **snakebite** (viper envenomation) – 2 ml blood in a **new, clean, dry glass** tube, left undisturbed for **20 minutes**, then tilted: **unclotted blood = coagulopathy** → anti-snake venom indicated (recommended in Indian **national snakebite protocols**).
+
+## 4. Prothrombin time (PT) and INR
+- **Principle** – measures the time for **citrated platelet-poor plasma** to clot after adding **thromboplastin** (**tissue factor + phospholipid**) and **calcium** at **37 °C**; tests the **extrinsic and common pathways** – factors **VII, X, V, II (prothrombin)** and **fibrinogen**.
+- **Manual (tilt-tube) method** – pre-warm reagent (calcium-thromboplastin) and plasma at **37 °C**; add **0.1 ml plasma + 0.2 ml reagent**, start the stopwatch, **tilt** the tube and stop the watch when a **clot** forms; test **in duplicate**; run with **normal control plasma**.
+- **Automated coagulometers** – detect clot by **optical** (change in light transmission/scatter) or **mechanical** (ball movement) methods – more precise; most labs use them.
+- **Normal** – about **11–16 seconds** (depends on reagent and instrument – each lab establishes its **reference range** and **mean normal PT (MNPT)** from at least 20 healthy people).
+- **INR (International Normalised Ratio)** – standardises PT results across different thromboplastins for **patients on warfarin (vitamin K antagonists)**:
+  - **INR = (patient PT ÷ MNPT)^ISI**, where **ISI (International Sensitivity Index)** is provided by the reagent manufacturer (calibrated against the **WHO international reference thromboplastin**; ISI close to **1.0** is preferred).
+  - Example: patient PT 30 s, MNPT 12 s, ISI 1.0 → INR = (30/12)^1.0 = **2.5**.
+  - **Therapeutic ranges** – **INR 2.0–3.0** for most indications (DVT/PE, atrial fibrillation); **2.5–3.5** for some **mechanical heart valves** (per guidelines).
+- **Prolonged PT/INR** – **warfarin**, **vitamin K deficiency** (malnutrition, antibiotics, obstructive jaundice, **newborn** – vitamin K at birth), **liver disease**, **DIC**, deficiency of VII, X, V, II or fibrinogen, **massive transfusion**, some **snake venoms**; also affected by **DOACs** (variable).
+- **Critical values** – e.g. **INR > 4.5–5** – notify the clinician immediately (per laboratory policy).
+- **Point-of-care INR** devices – capillary blood; used for warfarin self-monitoring/clinics (need QC and correlation).
+
+## 5. Activated partial thromboplastin time (APTT)
+- **Principle** – citrated plasma is incubated with a **contact activator** (**kaolin, silica, celite or ellagic acid**) and **phospholipid** ("partial thromboplastin" – no tissue factor) for a set time (e.g. **3–5 minutes** at 37 °C), then **calcium chloride** is added and the **clotting time** measured; tests the **intrinsic and common pathways** – factors **XII, XI, IX, VIII, X, V, II, fibrinogen** (plus prekallikrein, HMWK).
+- **Normal** – about **25–40 seconds** (reagent/instrument-specific).
+- **Prolonged APTT** – **haemophilia A (VIII)** and **B (IX)**, factor XI or XII deficiency, **von Willebrand disease** (low VIII), **unfractionated heparin**, **lupus anticoagulant** (antiphospholipid – *paradoxically associated with thrombosis*), liver disease, DIC, vitamin K deficiency (later), DOACs (some).
+- **Heparin monitoring** – **unfractionated heparin** therapy is monitored with APTT (therapeutic range often **1.5–2.5 × control**, or calibrated by **anti-Xa** levels); **low-molecular-weight heparin** is **not** monitored by APTT (anti-Xa if needed).
+- **Mixing studies** – mix patient plasma **1 : 1 with normal pooled plasma** and repeat the APTT (or PT):
+  - **Corrects** → **factor deficiency** (normal plasma supplies the missing factor).
+  - **Does not correct** → **inhibitor** (e.g. lupus anticoagulant, factor VIII inhibitor – check after incubation, as some inhibitors are time-dependent).
+- **Interpreting PT and APTT together**:
+
+| PT | APTT | Possible causes |
+|---|---|---|
+| **Prolonged** | Normal | **Factor VII** deficiency, **early warfarin**/vitamin K deficiency, early liver disease |
+| Normal | **Prolonged** | **Haemophilia A or B**, factor XI/XII deficiency, **vWD**, **heparin**, **lupus anticoagulant** |
+| **Prolonged** | **Prolonged** | **DIC**, **liver disease**, **advanced warfarin/vitamin K deficiency**, common pathway deficiency (X, V, II, fibrinogen), massive transfusion, high-dose heparin |
+| Normal | Normal | Normal coagulation, or **platelet/vascular** disorders, **factor XIII** deficiency, mild deficiencies |
+
+## 6. Fibrinogen and D-dimer (awareness)
+- **Fibrinogen** – **factor I**, an **acute phase protein**; **normal about 2–4 g/L** (200–400 mg/dL).
+  - **Clauss method** (reference) – diluted plasma + **excess thrombin**; the clotting time is **inversely proportional** to fibrinogen concentration (read from a **calibration curve**).
+  - **Low** – **DIC**, **massive haemorrhage** (especially **obstetric** – fibrinogen < 2 g/L predicts severe PPH), liver disease, thrombolytic therapy, inherited afibrinogenaemia/dysfibrinogenaemia; **high** – inflammation, pregnancy.
+  - **Replacement** – **cryoprecipitate** or **fibrinogen concentrate**.
+- **Thrombin time (TT)** – plasma + thrombin; prolonged with **heparin**, low or abnormal fibrinogen, **dabigatran**, high FDPs.
+- **D-dimer** – a **fibrin degradation product** formed when **plasmin** breaks down **cross-linked fibrin** – shows that **clot formation and breakdown** are occurring.
+  - **Methods** – **latex agglutination** (semi-quantitative), **immunoturbidimetric** (quantitative, automated), **ELISA**, **point-of-care** tests.
+  - **Uses** – **excluding DVT/PE** in patients with **low clinical probability** (a **negative** D-dimer has **high negative predictive value**); **DIC** diagnosis (with platelets, PT, fibrinogen – ISTH DIC score); monitoring (e.g. COVID-19 coagulopathy).
+  - **Raised in many conditions** – DVT/PE, DIC, **surgery, trauma, infection, cancer, pregnancy, older age**, liver disease – so a **positive** result is **non-specific**; age-adjusted cut-offs (**age × 10 µg/L FEU** for patients > 50) are used in some protocols.
+- **DIC (disseminated intravascular coagulation)** – widespread activation of coagulation (sepsis, trauma, obstetric complications – abruption, amniotic fluid embolism; APL; snake bite) → **consumption** of platelets and factors → **bleeding** and **microthrombosis**; lab: **low platelets**, **prolonged PT/APTT**, **low fibrinogen**, **raised D-dimer**, **schistocytes**.
+
+## Summary
+- Haemostasis involves vasoconstriction, a platelet plug (adhesion via vWF–GPIb, activation with ADP and thromboxane, aggregation via GPIIb/IIIa–fibrinogen), fibrin formation (extrinsic TF–VII tested by PT, intrinsic XII–XI–IX–VIII tested by APTT, common X–V–II–fibrinogen, XIII cross-linking; cell-based initiation, amplification and propagation) controlled by antithrombin, proteins C/S and TFPI, and fibrinolysis by plasmin producing D-dimer.
+- Coagulation samples need 3.2 % citrate at 9 : 1 (±10 %), citrate adjustment for Hct > 55 %, clean draws with discard tubes for butterflies, correct order of draw, gentle mixing, platelet-poor plasma (1,500 g, 15 minutes), PT within 24 hours and APTT within 4 hours.
+- Bleeding time (Duke 1–5 minutes, Ivy 2–7 minutes) tests primary haemostasis but is poorly reproducible; clotting time (capillary 2–8, Lee-White 4–10 minutes) is insensitive; the 20-minute whole blood clotting test detects venom-induced coagulopathy in snakebite.
+- PT (thromboplastin + calcium, about 11–16 s) tests factors VII, X, V, II and fibrinogen; INR = (PT/MNPT)^ISI standardises warfarin monitoring (target 2–3, or 2.5–3.5 for some valves); prolonged PT occurs with warfarin, vitamin K deficiency, liver disease and DIC.
+- APTT (contact activator + phospholipid + calcium, about 25–40 s) tests the intrinsic and common pathways, is prolonged in haemophilia, vWD, heparin and lupus anticoagulant, monitors unfractionated heparin, and mixing studies separate deficiencies (correct) from inhibitors (do not correct); combined PT/APTT patterns guide diagnosis.
+- Fibrinogen (Clauss, 2–4 g/L) is low in DIC and massive bleeding; thrombin time detects heparin and fibrinogen problems; D-dimer has high negative predictive value for excluding DVT/PE but is non-specific when positive; DIC shows low platelets and fibrinogen, prolonged clotting times, raised D-dimer and schistocytes.
+
+## Check your understanding
+1. Describe the steps of primary haemostasis.
+2. Which factors are tested by PT and which by APTT?
+3. Name the vitamin K-dependent clotting factors.
+4. Why must a citrate tube be filled to the mark?
+5. Why is a discard tube used with a butterfly set?
+6. What are the normal values of Ivy bleeding time and Lee-White clotting time?
+7. Describe the 20-minute whole blood clotting test and its use.
+8. Explain the principle of PT.
+9. Calculate the INR for PT 24 s, MNPT 12 s, ISI 1.2.
+10. What is the usual therapeutic INR range?
+11. List five causes of a prolonged APTT.
+12. How does a mixing study help?
+13. Interpret: PT normal, APTT prolonged, corrected by mixing.
+14. Why is a positive D-dimer non-specific?
+15. List the laboratory features of DIC.
+
+## Answers
+1. Platelets adhere to exposed collagen through vWF binding GPIb, become activated and release ADP and thromboxane A₂, and aggregate through GPIIb/IIIa binding fibrinogen to form a plug.
+2. PT – factors VII, X, V, II and fibrinogen; APTT – XII, XI, IX, VIII, X, V, II and fibrinogen.
+3. Factors II, VII, IX and X (and proteins C and S).
+4. To keep the 9 : 1 blood-to-citrate ratio; under-filling leaves excess citrate, which falsely prolongs clotting times.
+5. To fill the dead space of the tubing with blood so that the citrate tube receives the correct volume and ratio.
+6. Ivy about 2–7 minutes; Lee-White about 4–10 minutes.
+7. 2 ml of blood is placed in a new clean dry glass tube, left undisturbed for 20 minutes and tilted; unclotted blood shows venom-induced coagulopathy, indicating anti-snake venom.
+8. Thromboplastin (tissue factor and phospholipid) with calcium is added to citrated platelet-poor plasma at 37 °C and the time to clot is measured, testing the extrinsic and common pathways.
+9. (24 ÷ 12)^1.2 = 2^1.2 ≈ 2.3.
+10. 2.0–3.0 for most indications (2.5–3.5 for some mechanical heart valves).
+11. Haemophilia A or B, von Willebrand disease, unfractionated heparin, lupus anticoagulant, factor XI or XII deficiency, liver disease or DIC.
+12. Mixing patient plasma 1 : 1 with normal plasma corrects the test if a factor is deficient but not if an inhibitor is present.
+13. A deficiency of an intrinsic pathway factor such as VIII, IX or XI (e.g. haemophilia) or vWD.
+14. D-dimer rises whenever fibrin is formed and broken down – surgery, trauma, infection, cancer, pregnancy, older age and liver disease – not only in thrombosis.
+15. Low platelets, prolonged PT and APTT, low fibrinogen, raised D-dimer and schistocytes on the film.
+
+=== Unit 6 – Automation & QC: Study Notes
+## What you will learn in this unit
+- Principles of 3-part and 5-part haematology cell counters
+- Reading histograms, scattergrams and flags
+- Calibration and quality control (internal and external)
+- When to review a peripheral smear – correlation with analyser results
+- Daily maintenance and troubleshooting of cell counters
+
+> Why this matters to you: today almost every CBC is produced by an automated analyser – fast and precise, but not foolproof. Platelet clumps, cold agglutinins, lipaemia and blasts can all fool a machine. The skilled technologist knows how the analyser works, keeps it calibrated and controlled, recognises suspicious flags and knows when to look at a slide.
+
+## 1. Principles of automated haematology analysers
+- **Electrical impedance (Coulter principle)** – cells suspended in an **electrolyte** solution pass one by one through a **small aperture** between two electrodes; each non-conducting cell causes a **pulse** of increased electrical **resistance** proportional to its **volume**.
+  - **Number of pulses = cell count**; **pulse height = cell size**.
+  - Used for **RBC** and **platelet** counts (same channel, separated by size thresholds – platelets about **2–20/30 fL**, red cells about **36–360 fL**) and **WBC** (after red cells are lysed).
+  - **Hydrodynamic focusing** (sheath flow) and **sweep flow** reduce errors from cells passing off-centre or recirculating.
+- **Haemoglobin** – measured **photometrically** after lysis of red cells, usually by a **cyanide-free SLS (sodium lauryl sulphate)** or similar method (older analysers – cyanmethaemoglobin).
+- **Calculated and derived parameters** – **MCV** (from the RBC volume distribution), **Hct = RBC × MCV**, **MCH = Hb ÷ RBC**, **MCHC = Hb ÷ Hct**, **RDW** (width of RBC histogram), **MPV** and **PDW** (platelets).
+- **3-part differential analysers** – after lysis, white cells shrink to different sizes; **impedance** sorts them into **three groups** by volume:
+  - **Lymphocytes** (small – about **35–90 fL**).
+  - **"Mid" cells / MID / MXD** (about **90–160 fL**) – **monocytes, eosinophils, basophils**, and abnormal cells (blasts) may fall here.
+  - **Granulocytes** (large – about **160–450 fL**) – mainly neutrophils.
+  - **Cheaper**, simpler; widely used in small laboratories and clinics; less information for abnormal samples.
+- **5-part differential analysers** – combine **flow cytometry** principles:
+  - **Laser light scatter** – **forward scatter (size)**, **side scatter (internal complexity/granularity)**.
+  - **Fluorescence** – nucleic acid dyes (RNA/DNA content – used for **reticulocytes**, **NRBC**, **immature cells**).
+  - **Other technologies** – **VCS** (Volume, Conductivity, Scatter – Beckman Coulter), **cytochemistry** (**peroxidase staining** – Siemens), **impedance + radiofrequency** (conductivity – Sysmex for immature cells).
+  - Report **neutrophils, lymphocytes, monocytes, eosinophils, basophils**, often **NRBC**, **immature granulocytes (IG)**, **reticulocytes** (with **IRF**, **Ret-He**), **platelet** fractions (e.g. **immature platelet fraction – IPF**), **body fluid** counts.
+- **Advantages** – speed, **precision** (counting thousands of cells), small sample volume, **automatic sampling** (closed-tube piercing – safer), **flags** for abnormal samples, data management and **LIS interfacing**.
+- **Limitations** – cannot recognise all **abnormal morphology**; affected by **interferences** (see flags); still need **smear review** for flagged samples.
+
+## 2. Histograms, scattergrams and flags
+- **Histograms** – size distribution curves:
+  - **RBC histogram** – a **single bell-shaped** curve (normal); **shifted left** (microcytosis), **shifted right** (macrocytosis), **broad** base (anisocytosis – high RDW), **bimodal** (two red cell populations – e.g. **after transfusion**, **iron therapy response**, sideroblastic anaemia, mixed deficiency), a **raised left end** (platelet clumps, giant platelets, fragments, microcytes interfering), raised right end (**agglutination**).
+  - **Platelet histogram** – a right-skewed curve from about 2–20 fL that should return to baseline; **not returning to baseline** suggests **giant platelets, clumps or microcytes/fragments**.
+  - **WBC histogram (3-part)** – three peaks (lymphocyte, mid, granulocyte); **raised left of lymphocyte region** (before 35 fL) suggests **NRBC**, **platelet clumps**, **lysis-resistant red cells** (e.g. in **HbS, HbC, target cells**, neonates) or **malaria parasites**.
+- **Scattergrams/scatterplots (5-part)** – each dot is a cell plotted by scatter/fluorescence; separate **clusters** for each WBC type; **abnormal clusters** (blasts, atypical lymphocytes, IG) trigger **flags**.
+- **Common flags and interferences**:
+
+| Problem | Effect on results | Clues | Action |
+|---|---|---|---|
+| **Platelet clumps (EDTA-dependent or poor collection)** | **Falsely low platelets**, possibly **falsely high WBC** | Flag "PLT clumps", abnormal platelet and WBC histograms | Check the **film** (feathered edge); **recollect** in citrate or vortex; report with comment |
+| **Giant platelets** | Falsely low platelets (counted as RBC) | Platelet histogram not returning to baseline | Film estimate; manual count |
+| **Cold agglutinins** | **Falsely low RBC**, **falsely high MCV and MCHC** (> 36 g/dL), low Hct; Hb correct | Very **high MCHC**, agglutination on film | **Warm sample to 37 °C** for 15–30 minutes and rerun (or replace plasma with saline) |
+| **Lipaemia, high WBC, paraproteins** | **Falsely high Hb** → falsely high MCH, MCHC | High MCHC; milky plasma | **Plasma replacement** (spin, replace plasma with diluent) or correct Hb |
+| **Nucleated red cells (NRBC)** | **Falsely high WBC** (older analysers) | NRBC flag; peak below lymphocyte region | Correct WBC for NRBC (from film or analyser NRBC channel) |
+| **Lysis-resistant RBC** (HbS, HbC, target cells, neonates) | Falsely high WBC | WBC histogram abnormality | Extended lysis/manual WBC/film |
+| **Blasts, atypical lymphocytes, immature granulocytes, left shift** | Differential unreliable | Abnormal scattergram flags | **Smear review** by trained staff; pathologist review |
+| **Red cell fragments/microcytes** | Falsely high platelets | Platelet histogram distortion | Film, optical platelet count |
+| **Sample clotted** | Low platelets, wrong counts | Flags, clots visible | Reject and recollect |
+| **Old sample (> 24 h)** | Raised MCV, Hct; poor differential | Increased MCV with normal Hb | Note age; recollect if needed |
+| **Haemolysis (in vitro)** | Low RBC and Hct, high MCHC | Pink plasma | Recollect |
+
+- **Critical values** – e.g. **Hb < 7 g/dL**, **platelets < 20 × 10⁹/L** (or < 50 per policy), **WBC < 2 or > 30 × 10⁹/L**, **neutrophils < 0.5 × 10⁹/L**, blasts present – **verify** and **notify the clinician immediately**, recording who was informed and when.
+
+## 3. Calibration and controls
+- **Calibration** – adjusting the analyser so its results agree with **reference values** of a **calibrator** (material with assigned values **traceable** to reference methods, e.g. ICSH reference methods).
+  - **When** – at **installation**, after **major maintenance or part replacement** (e.g. aperture, laser), when **QC shows a persistent shift/trend**, and at **regular intervals** per manufacturer/laboratory policy (e.g. **every 6 months**).
+  - **Procedure** – after **cleaning** and **background check**, run the calibrator **multiple times** (e.g. 10–11 runs), compare means with assigned values, adjust **calibration factors** if outside limits, **verify** with controls, **document**.
+- **Internal quality control (IQC)** – running **control materials** (stabilised blood with known ranges) to check **precision and accuracy** every day.
+  - **Levels** – **three levels** (**low, normal, high**) – run at least **once a day** (often each **shift**, and after maintenance/reagent changes).
+  - **Plot** results on **Levey-Jennings charts** (mean ± 1, 2, 3 SD).
+  - **Westgard rules** (multi-rule QC):
+
+| Rule | Meaning | Action |
+|---|---|---|
+| **1₂s** | One control outside ±2 SD | **Warning** – check other rules |
+| **1₃s** | One control outside ±3 SD | **Reject** run (random error) |
+| **2₂s** | Two consecutive controls (or two levels) outside the same ±2 SD | **Reject** (systematic error) |
+| **R₄s** | One control > +2 SD and another < −2 SD in the same run (range > 4 SD) | **Reject** (random error) |
+| **4₁s** | Four consecutive controls on the same side beyond ±1 SD | **Reject** (systematic error/shift) |
+| **10ₓ** | Ten consecutive controls on the same side of the mean | **Reject** (systematic shift/trend) |
+
+  - **When QC fails** – **do not report** patient results; investigate (control material expired/mishandled? reagent lot? clog? calibration?), **correct**, **rerun** QC, then **re-test** affected patient samples since the last acceptable QC; **document** all actions.
+  - **Other IQC methods** – **patient-based QC** – **moving averages** of red cell indices (**Bull's algorithm** – MCV, MCH, MCHC are very stable in a patient population), **retained patient samples** (re-run a sample from the previous day), **duplicate testing**, **delta checks** (comparison with the patient's previous results – large unexplained changes suggest **wrong sample** or error).
+- **External quality assessment (EQAS)/proficiency testing** – the laboratory tests **unknown samples** sent by an external scheme and is scored against peers (e.g. **SDI**, z-scores); poor performance triggers investigation.
+
+> In India: laboratories participate in national haematology EQAS programmes (for example those run by **AIIMS, New Delhi** and **CMC Vellore**) and international schemes; **NABL accreditation (ISO 15189)** requires IQC, EQAS participation, calibration traceability and documented corrective actions.
+
+## 4. Peripheral smear correlation – when to review a film
+- **Why** – analysers **flag** but do not diagnose; a film confirms counts and detects morphology (blasts, parasites, schistocytes, sickle cells, rouleaux) that analysers miss.
+- **Smear review criteria** – laboratories set rules (based on the **International Consensus Group for Hematology Review – ISLH "41 rules", 2005**), for example:
+  - **First-time** abnormal results (e.g. WBC < 4 or > 30 × 10⁹/L, platelets < 100 or > 1,000 × 10⁹/L, Hb < 7 g/dL, MCV < 75 or > 105 fL – per local rules).
+  - **Any suspect flag** (blasts, IG, atypical lymphocytes, NRBC, left shift, platelet clumps, RBC agglutination, fragments).
+  - **Abnormal differential** (e.g. absolute lymphocytes > 5 × 10⁹/L in adults, monocytes > 1.5, eosinophils > 2, basophils > 0.5 × 10⁹/L).
+  - **Delta check failures**, **clinical request** (e.g. suspected malaria, haemolysis, leukaemia), **paediatric/neonatal** samples per policy.
+- **What to check on the film** – **verify platelet count** (estimate, clumps), **WBC estimate** (cells per high-power field), **differential** (abnormal cells), **RBC morphology** (correlate with indices – e.g. microcytic hypochromic cells with low MCV/MCH; high MCHC – spherocytes or agglutination), **parasites**, **NRBC**.
+- **WBC estimate from film** – average WBCs per **high-power (40×) field** × **2,000** ≈ WBC/µl (rough check; varies with microscope and smear thickness).
+- **Reporting** – amend results where needed (e.g. "platelet count unreliable due to clumping; adequate on smear"), add **morphology comments**, refer critical findings.
+
+## 5. Daily maintenance and troubleshooting
+- **Daily start-up**:
+  1. Check **reagent levels** and **expiry** (diluent, lyse, cleaner, sheath); **waste** container (empty – handle as biohazard).
+  2. Perform **start-up** cycle – automatic **rinsing** and **background check** (counts near zero – e.g. WBC < 0.2–0.3, RBC < 0.02, Hb < 0.1–0.2, platelets < 10 – per manufacturer); repeat if high.
+  3. Run **QC** (all levels); review and accept before patient testing.
+  4. Check **temperature** (room and reagents) and **printer/LIS** connection.
+- **Daily shutdown** – **cleaning cycle** with manufacturer's **cleanser** (often **dilute hypochlorite** or enzymatic cleaner) to remove protein deposits; wipe sample probe; record.
+- **Periodic maintenance** (weekly/monthly per manufacturer) – **aperture cleaning**, probe cleaning, check tubing, **replace filters**, **calibration** when due, **preventive maintenance** by service engineers; **log** all maintenance.
+- **Common problems and troubleshooting**:
+
+| Problem | Possible causes | Actions |
+|---|---|---|
+| **High background counts** | Contaminated diluent, dirty apertures/baths, electrical noise | Prime with fresh diluent, run cleaning cycle, check grounding |
+| **Clog/aperture blockage** (erratic counts, clog flags) | Clots in samples, protein build-up, debris | Clean aperture (backflush/zap), run cleanser, check samples for clots |
+| **Air bubbles** | Empty reagent, loose tubing, leaks | Replace/prime reagents, tighten tubing |
+| **QC out of range** | Expired/mishandled controls, reagent lot change, calibration drift, clog | Check control handling (mix, warm), new vial, clean, recalibrate if needed, document |
+| **Hb errors** | Dirty Hb flow cell, lamp failure, lipaemia | Clean flow cell, check blank, service |
+| **Sample not aspirated / short sample** | Low volume, clots, probe blockage | Check volume, clean probe |
+| **LIS errors** | Interface problems | Manual entry with double check; IT support |
+
+- **Biosafety** – wear **PPE**, treat waste as **infectious**, disinfect spills (1 % hypochlorite or as per manufacturer), decontaminate the analyser before **service** (decontamination certificate).
+- **Documentation** – **maintenance logs**, **QC records**, **calibration** reports, **reagent lot** changes (with lot-to-lot verification), **breakdown** and **repair** records, **corrective actions**.
+
+## Summary
+- Automated analysers count and size cells by electrical impedance (Coulter principle – pulse number = count, height = size; RBC 36–360 fL, platelets 2–20/30 fL), measure Hb photometrically (SLS), and calculate MCV, Hct, MCH, MCHC, RDW, MPV; 3-part analysers sort lysed WBCs into lymphocytes, mid cells and granulocytes by size, while 5-part analysers use laser scatter, fluorescence, VCS, peroxidase or radiofrequency to give a full differential, NRBC, IG, reticulocytes and IPF.
+- Histograms and scattergrams reveal microcytosis, macrocytosis, anisocytosis, dual populations, giant platelets and clumps; flags and interferences include platelet clumps (low platelets), cold agglutinins (low RBC, high MCV and MCHC – warm to 37 °C), lipaemia (high Hb), NRBC and lysis-resistant cells (high WBC) and abnormal cells (smear review); critical values are verified and notified.
+- Calibration with traceable calibrators is done at installation, after major maintenance, for persistent QC shifts and at set intervals; IQC uses three levels daily on Levey-Jennings charts with Westgard rules (1₂s warning; 1₃s, 2₂s, R₄s, 4₁s, 10ₓ reject), with patient-based QC (Bull's algorithm), delta checks and EQAS (e.g. AIIMS, CMC Vellore) under NABL/ISO 15189.
+- Smear review follows ISLH-based rules (first-time abnormal counts, flags, abnormal differentials, delta failures, clinical requests) to verify platelets and WBC estimates, morphology and parasites, with amended reports and comments.
+- Daily start-up (reagents, background check, QC), shutdown cleaning, periodic maintenance and systematic troubleshooting of high background, clogs, bubbles, QC failures, Hb errors and LIS problems, with biosafety and full documentation, keep the analyser reliable.
+
+## Check your understanding
+1. Explain the Coulter (impedance) principle.
+2. How does a 3-part analyser separate white cells?
+3. What technologies do 5-part analysers use?
+4. What does a bimodal RBC histogram suggest?
+5. How do platelet clumps affect results and how should you respond?
+6. How do cold agglutinins affect the CBC and how is this corrected?
+7. Why can lipaemia give a falsely high haemoglobin?
+8. When should an analyser be calibrated?
+9. Explain the 1₃s, 2₂s and R₄s Westgard rules.
+10. What should you do when QC fails?
+11. What is a delta check?
+12. List five smear review criteria.
+13. Describe daily start-up of a cell counter.
+14. List three causes of high background counts.
+
+## Answers
+1. Cells in an electrolyte pass through an aperture between electrodes; each cell causes a pulse of resistance – the number of pulses gives the count and pulse height gives cell volume.
+2. After red cell lysis, white cells shrink to different sizes and impedance sorts them into lymphocytes (35–90 fL), mid cells (90–160 fL) and granulocytes (160–450 fL).
+3. Laser light scatter (forward and side), fluorescence staining of nucleic acids, VCS technology, peroxidase cytochemistry and radiofrequency conductivity combined with impedance.
+4. Two red cell populations – e.g. after transfusion, response to iron or B12 therapy, sideroblastic anaemia or mixed deficiency.
+5. They give falsely low platelet counts and sometimes falsely high WBC; check the film for clumps, recollect in citrate (or vortex), and report with a comment.
+6. They cause falsely low RBC and Hct with falsely high MCV and MCHC; warm the sample to 37 °C and rerun (or replace plasma with saline).
+7. Turbidity in the Hb measurement increases light absorbance, so the photometer reads more haemoglobin than is present.
+8. At installation, after major maintenance or part replacement, when QC shows persistent shifts or trends, and at regular scheduled intervals.
+9. 1₃s – one control outside ±3 SD (reject, random error); 2₂s – two consecutive controls outside the same ±2 SD limit (reject, systematic error); R₄s – one control above +2 SD and another below −2 SD in the same run (reject, random error).
+10. Stop reporting patient results, investigate the cause (controls, reagents, clogs, calibration), correct it, rerun QC, retest affected patient samples, and document.
+11. Comparison of a patient's current result with their previous result; large unexplained differences suggest a wrong sample or analytical error.
+12. First-time abnormal counts, suspect flags (blasts, IG, NRBC, clumps), abnormal absolute differential counts, delta check failure, clinical request (e.g. malaria), and neonatal samples per policy.
+13. Check reagent levels and expiry, empty waste, run start-up rinse and background check, run all QC levels and accept, and check LIS connection.
+14. Contaminated diluent, dirty apertures or baths, and electrical noise or poor grounding.
+
+=== Practical Guide – Haematology
+## How to use this guide
+Practise each technique under supervision until you can perform it accurately and safely. Always follow **standard precautions**, use **calibrated equipment** and record results on worksheets. Items marked ★ are **critical** – errors can lead to wrong diagnosis or unsafe practice.
+
+## Practical 1 – Haemoglobin by Sahli and cyanmethaemoglobin methods
+**A. Sahli's method**
+1. Fill the Sahli tube with **0.1 N HCl** to the **2 g/dL (20 %)** mark.
+2. Draw blood to the **20 µl** mark of the Sahli pipette; wipe the outside; expel into the acid; rinse the pipette with the acid. ★
+3. Mix and leave for **10 minutes**.
+4. Add **distilled water** drop by drop, mixing with the stirrer, until the colour **matches** the comparator (view against daylight/white background).
+5. Read the **lower meniscus** in g/dL; record.
+
+**B. Cyanmethaemoglobin method**
+1. Pipette **5 ml of Drabkin's reagent** into a labelled tube (use an automatic pipette – **never mouth-pipette**). ★
+2. Add **20 µl** of well-mixed EDTA blood; rinse the tip in the reagent; mix.
+3. Stand for **at least 3–10 minutes** (per reagent).
+4. Set the **colorimeter/spectrophotometer** to **540 nm** (green filter); zero with **reagent blank**.
+5. Read the **test** and the **HiCN standard**; calculate Hb.
+6. Run a **control** blood sample; record; dispose of cyanide waste safely. ★
+- **Compare** your Sahli and HiCN results for the same samples – note the difference and discuss the limitations of Sahli's method.
+
+## Practical 2 – Manual cell counts
+**RBC count**
+1. Dilute **1 : 200** (20 µl blood + 4 ml Hayem's/formol-citrate); mix gently for 2–3 minutes.
+2. Charge the **Neubauer chamber** (Newton's rings visible; no overflow, no bubbles). ★
+3. Wait **2–3 minutes**; count in **5 medium squares** of the central square (80 small squares) using the **L-rule**.
+4. **RBC/µl = N × 10,000**.
+
+**WBC count**
+1. Dilute **1 : 20** (20 µl blood + 0.38 ml Türk's fluid); mix.
+2. Charge the chamber; wait 2–3 minutes.
+3. Count in the **4 corner large squares** under low power.
+4. **WBC/µl = N × 50**; correct for NRBC if present.
+
+**Platelet count**
+1. Dilute **1 : 20** in **1 % ammonium oxalate**; mix; charge the chamber.
+2. Place in a **moist chamber** for **15–20 minutes**. ★
+3. Count in the **central large square** (25 medium squares) under high power (reduced light or phase contrast).
+4. **Platelets/µl = N × 200**; confirm with a **smear estimate**.
+
+## Practical 3 – Smear preparation and DLC
+1. Make **three wedge smears** from one EDTA sample; select the best (thick-to-thin, smooth feathered edge). ★
+2. Label with patient ID and date (pencil on frosted end).
+3. Stain with **Leishman** (1–2 minutes stain + 8–10 minutes with buffer pH 6.8); wash; dry.
+4. Scan at low power; select the **monolayer**.
+5. Count **100 WBCs** under oil immersion in a **battlement** pattern; tally each type.
+6. Calculate **absolute counts**; describe **RBC morphology** (size, colour, shape, inclusions), **platelet** adequacy (estimate) and any **abnormal cells**. ★
+7. **Malaria smear** – make a **thick and thin** smear; stain with **Giemsa (pH 7.2)**; examine **100 thick-film fields**; identify species on the thin film; calculate parasite density.
+8. **Reticulocyte count** – supravital stain (new methylene blue), count per **1,000 RBCs**; calculate % and corrected count.
+
+## Practical 4 – ESR (Westergren)
+1. Mix **1.6 ml blood + 0.4 ml 3.8 % citrate** (4 : 1) (or use pre-filled ESR tubes).
+2. Fill the **Westergren tube** to the **zero** mark without bubbles. ★
+3. Place **exactly vertical** in the stand at room temperature, away from vibration and sunlight. ★
+4. Start the timer; read the **clear plasma column (mm)** at **exactly 60 minutes**.
+5. Record with temperature; note any **hazy** interface (high reticulocytes) or **sloping** column.
+
+## Practical 5 – PT/INR and APTT
+**Sample** – correctly filled **3.2 % citrate** tube; centrifuge to platelet-poor plasma (1,500 × g, 15 minutes). ★
+
+**PT (manual tilt-tube)**
+1. Pre-warm thromboplastin–calcium reagent and plasma at **37 °C**.
+2. Add **0.1 ml plasma** to a tube in the water bath; after 1–2 minutes add **0.2 ml reagent** and start the stopwatch.
+3. Tilt gently every few seconds; stop when a **clot** forms; repeat in **duplicate**; average.
+4. Test **normal control plasma** in parallel; calculate **INR = (PT/MNPT)^ISI**. ★
+
+**APTT**
+1. Add **0.1 ml plasma + 0.1 ml APTT reagent** (activator + phospholipid); incubate at 37 °C for the stated time (e.g. 3–5 minutes).
+2. Add **0.1 ml pre-warmed 0.025 M CaCl₂** and start timing; record the clotting time; duplicate.
+3. Run **normal and abnormal controls**.
+4. **Mixing study** – repeat on a 1 : 1 mix of patient and normal plasma for prolonged results; interpret.
+
+**Bleeding time and clotting time (demonstration)** – Duke/Ivy BT and capillary/Lee-White CT; **20WBCT** for snakebite simulation.
+
+## Practical 6 – Cell counter operation
+1. Perform **start-up**: reagent check, background count, **QC** (3 levels) – plot on **Levey-Jennings charts** and apply **Westgard rules**. ★
+2. Run patient samples – ensure **mixing** (8–10 inversions or rocker), correct **ID/barcode**, adequate volume, **no clots**.
+3. Review each result: **flags**, **histograms/scattergrams**, **critical values**, **delta checks**. ★
+4. Apply **smear review criteria**; perform a film review on flagged samples and correlate.
+5. Practise recognising **interferences** with provided case printouts – platelet clumps, cold agglutinins (warm and rerun), lipaemia, NRBC.
+6. Perform **shutdown** cleaning; record **maintenance**; troubleshoot a simulated **clog** or **high background**.
+
+**Case printouts for practice**:
+
+| Case | Key results | Interpretation |
+|---|---|---|
+| 1 | Hb 8.2, MCV 62, MCH 19, RBC 4.1, RDW 19 % | Microcytic hypochromic, high RDW, Mentzer 15 → likely **iron deficiency** (confirm ferritin) |
+| 2 | Hb 11.5, MCV 64, MCH 20, RBC 5.9, RDW 13.5 % | Mentzer 10.8, high RBC → likely **β-thal trait** (HPLC for HbA₂) |
+| 3 | Hb 7.0, MCV 118, WBC 3.1, platelets 95 | Macrocytic pancytopenia → film for hypersegmented neutrophils; **B12/folate** |
+| 4 | Platelets 45 with "PLT clumps" flag; patient well | Check film for clumps → **pseudothrombocytopenia**; recollect in citrate |
+| 5 | RBC 2.1, Hb 10.5, MCV 125, MCHC 40 | **Cold agglutinin** interference → warm to 37 °C and rerun |
+| 6 | WBC 85, flags "blasts?", Hb 7.5, platelets 22 | **Urgent** film review → suspected **acute leukaemia** – notify pathologist/clinician |
+
+## Self-check list
+- ☐ I can explain haematopoiesis and haemoglobin structure and choose the right anticoagulant. ★
+- ☐ I can estimate Hb by the cyanmethaemoglobin method safely and explain the limits of Sahli's method.
+- ☐ I can perform manual RBC, WBC and platelet counts and calculate results. ★
+- ☐ I can prepare and stain good thin and thick smears. ★
+- ☐ I can perform a DLC and recognise normal and abnormal RBC and WBC morphology. ★
+- ☐ I can identify *P. falciparum* and *P. vivax* and calculate parasite density. ★
+- ☐ I can perform ESR, PCV, red cell indices and reticulocyte counts.
+- ☐ I can describe anaemia work-up, iron studies, sickling, NESTROFT and HPLC screening.
+- ☐ I can recognise blood findings suggesting leukaemia and refer urgently. ★
+- ☐ I can assist in bone marrow aspiration and prepare marrow smears.
+- ☐ I can collect and process coagulation samples correctly and perform PT/INR and APTT. ★
+- ☐ I can operate a cell counter with QC, interpret flags and apply smear review rules. ★
+
+## References and further reading
+- Bain, B. J., Bates, I., Laffan, M. A. (eds). *Dacie and Lewis Practical Haematology*. Elsevier (latest edition).
+- Godkar, P. B., Godkar, D. P. *Textbook of Medical Laboratory Technology*. Bhalani Publishing House.
+- Bain, B. J. *Blood Cells: A Practical Guide*. Wiley-Blackwell.
+- International Council for Standardization in Haematology (ICSH) – recommendations on haemoglobin measurement, ESR, blood film morphology grading.
+- Clinical and Laboratory Standards Institute (CLSI) – H21 (coagulation sample collection), GP41 (venepuncture and order of draw), H20 (leucocyte differential), H26 (performance of haematology analysers).
+- World Health Organization. *Basic Malaria Microscopy* (learner's guide) and *Haemoglobin concentrations for the diagnosis of anaemia* (guideline, 2024).
+- Ministry of Health and Family Welfare, India. *Anaemia Mukt Bharat* operational guidelines; *National Sickle Cell Anaemia Elimination Mission* guidelines; NCVBDC malaria diagnosis guidelines.
+
+Alignment: ICSH and CLSI haematology standards and the ASCP Medical Laboratory Technician (MLT) haematology content domain, with India-specific programmes (Anaemia Mukt Bharat, Sickle Cell Mission, NCVBDC).

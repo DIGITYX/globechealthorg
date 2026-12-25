@@ -1,0 +1,839 @@
+SUBJECT: Blood Donation, Collection & Component Preparation
+
+=== Unit 1 – Donor Recruitment & Selection: Study Notes
+## What you will learn in this unit
+- Why voluntary non-remunerated blood donation is the foundation of a safe blood supply
+- How to motivate, recruit and retain blood donors
+- Donor eligibility criteria (WHO and the NBTC 2017 guidelines)
+- How to use the donor questionnaire and interview
+- Haemoglobin estimation and vital-sign checks before donation
+- Temporary and permanent deferral criteria and how to communicate them
+
+> Why this matters to you: every unit of blood begins with a person who chose to help a stranger. Your job is to keep that donor safe and to make sure that the blood they give is safe for the patient. Careful selection is the first and cheapest safety step in the entire transfusion chain – no laboratory test can fully replace it.
+
+## 1. Blood donation – the global picture
+- **Blood cannot be manufactured** – patients depend on human donors for red cells, plasma and platelets.
+- **Who needs blood?** – women with **obstetric haemorrhage**, children with **severe anaemia** (e.g. malaria, malnutrition), **trauma** and **surgery** patients, people with **thalassaemia**, **sickle cell disease**, **haemophilia**, **cancer** and **chemotherapy**, **dengue** with severe bleeding or thrombocytopenia, burns and kidney disease.
+- **WHO facts** –
+  - About **118 million blood donations** are collected worldwide each year, with large inequalities: high-income countries collect far more donations per 1,000 people than low-income countries.
+  - WHO estimates that donation by **about 1 % of the population** (10 donations per 1,000 people) is generally the minimum to meet a nation's **basic** needs; needs are higher where health systems are more advanced.
+  - **World Blood Donor Day** – **14 June** (birthday of **Karl Landsteiner**, who discovered the ABO blood groups in 1901).
+- **Types of blood donors**:
+
+| Type | Description | Safety |
+|---|---|---|
+| **Voluntary non-remunerated donor (VNRD)** | Gives blood **freely**, of their own free will, and receives **no money or payment in kind** that could be considered a substitute for money (small tokens, refreshments and travel reimbursement are acceptable) | **Safest** – lowest prevalence of transfusion-transmissible infections (TTIs); most likely to answer screening questions honestly |
+| **Family/replacement donor** | Gives blood when a **relative or friend** needs it, or to "replace" blood used | Higher TTI risk; pressure to donate may lead to hiding risk factors |
+| **Paid (commercial) donor** | Gives blood in exchange for **money** | Highest risk – **banned** in India and discouraged by WHO |
+| **Autologous donor** | Donates blood for **their own** later use (e.g. before planned surgery) | Used in special situations |
+
+- **WHO goal** – **100 % voluntary non-remunerated blood donation** (World Health Assembly resolution **WHA28.72, 1975** and the **Melbourne Declaration, 2009**). Many countries have achieved it; others still rely partly on replacement donors.
+
+> In India: the **National Blood Policy (2002)** and the **National Blood Transfusion Council (NBTC)**, working with the **State Blood Transfusion Councils (SBTCs)** and **NACO**, promote voluntary donation. **Professional (paid) donation was banned** following the **Supreme Court judgment in *Common Cause v. Union of India* (1996)**, and replacement donation is being phased down. **National Voluntary Blood Donation Day** is observed on **1 October**. The **e-RaktKosh** portal shows blood stock in blood centres and lets donors register and find camps.
+
+## 2. Donor motivation, recruitment and retention
+- **Why people donate** – **altruism** (wish to help), **social responsibility**, **personal experience** (a family member needed blood), **religious or community values**, **peer influence** (friends, workplace, college), **recognition**, **curiosity** or a free **health check**.
+- **Why people do not donate (barriers)** – **fear** of needles, pain, fainting, or of "becoming weak"; **myths** (e.g. "donation causes weakness or impotence", "blood takes months to replace"); **lack of information** on where and how; **inconvenient** times or places; **bad previous experience**; **deferral** without explanation; **mistrust** (beliefs that blood is sold).
+- **Recruitment strategies**:
+  - **Education and awareness** – talks in colleges, workplaces, community groups; posters; social media; **facts that bust myths** (a healthy adult has about **5 litres** of blood; a donation of **350–450 ml** is replaced – the **plasma volume within 24–48 hours** and **red cells within a few weeks**).
+  - **Blood donation camps** – organised with colleges, **NSS/NCC**, corporates, religious and social organisations, **Red Cross**.
+  - **Targeting low-risk populations** – students, regular repeat donors, women's groups, workplaces.
+  - **Convenient access** – fixed blood centres with flexible hours, **mobile blood collection vans**, online appointments.
+  - **Positive donor experience** – friendly, skilled staff, short waits, privacy, refreshments, recognition.
+- **Retention – the key to safety** – **regular repeat donors** are the **safest** group (they have been screened before and understand risk questions). Strategies: **thank-you messages**, **donor cards** and **recall reminders** (SMS, app), **recognition** (certificates, events for 25/50/100 donations), **feedback** on how their blood helped, **donor clubs** (e.g. "Club 25" – young people pledging 25 donations by age 25).
+- **Ethical recruitment** – donation must be **voluntary and informed**; never use **coercion**, **payment** or pressure (e.g. making donation a condition for a service); respect a person's **right to refuse** or withdraw.
+- **Pre-donation information** – before donation, donors should receive information on the **donation process**, **possible reactions**, **testing** of their blood for infections, **confidentiality**, and the importance of **self-deferral** if they have risk factors (and the option of **confidential unit exclusion** where offered).
+
+## 3. Donor eligibility criteria
+- **Purpose** – to protect (1) the **donor** from harm (e.g. anaemia, fainting, cardiac stress) and (2) the **recipient** from TTIs and other harm (e.g. drugs in donor blood).
+- **International guidance** – **WHO "Blood donor selection: guidelines on assessing donor suitability for blood donation" (2012)**, **Council of Europe Guide** (EDQM), **AABB Standards** (USA), **US FDA** rules; criteria differ slightly between countries.
+- **NBTC – Guidelines for Blood Donor Selection and Blood Donor Referral (2017)** – the national criteria used in India (always check for the **latest revision** and DGHS/CDSCO rules).
+
+| Criterion | NBTC 2017 (India) – key values |
+|---|---|
+| **Age** | **18–65 years** (first-time donors above 60 years are not usually accepted; donors above 60 may continue if regular and fit – per guidelines) |
+| **Weight** | **≥ 45 kg** – **350 ml** donation; **> 55 kg** – **450 ml** donation (apheresis: ≥ 50 kg) |
+| **Haemoglobin** | **≥ 12.5 g/dL** (same for men and women) |
+| **Pulse** | **60–100 per minute**, regular |
+| **Blood pressure** | **Systolic 100–140 mmHg, diastolic 60–90 mmHg** |
+| **Temperature** | Normal (afebrile, ≤ 37.5 °C) |
+| **Donation interval (whole blood)** | **Men – 90 days (3 months)**; **women – 120 days (4 months)** |
+| **Apheresis interval** | At least **48 hours** between procedures; not more than **2 in a week** and **24 in a year** |
+| **Meal** | Donor should have had a **meal** within the last 4 hours; adequate sleep; no **alcohol intoxication** |
+
+- **International comparison** – e.g. the **USA** uses minimum Hb **12.5 g/dL for women and 13.0 g/dL for men** and a **56-day (8-week)** whole-blood interval; the **UK** uses **125 g/L for women, 135 g/L for men** and intervals of **12 weeks (men) and 16 weeks (women)**; the **EU Directive 2004/33/EC** sets minimum Hb **125 g/L women, 135 g/L men**. These differences reflect national iron status, donor populations and policies.
+- **General health** – the donor should be **in good health**, mentally alert, **not** under the influence of alcohol or drugs, without skin infection at the venepuncture site, and able to give **informed consent**.
+
+## 4. Donor questionnaire and interview
+- **Donor registration** – identity verification (photo ID where required), contact details, age, sex, previous donations (date of last donation – check interval), **blood group** if known.
+- **Medical history questionnaire** – standardised, covering:
+  - **Current health** – feeling well today? fever, cold, infections? recent medicines (antibiotics, aspirin, anticoagulants, isotretinoin, finasteride…)?
+  - **Past and chronic illness** – heart disease, high/low blood pressure, epilepsy, diabetes (insulin use), asthma, kidney/liver disease, cancer, bleeding disorders, **jaundice/hepatitis**, tuberculosis, malaria, recent fever with rash (dengue, chikungunya, Zika).
+  - **Surgery, transfusion, dental procedures**, vaccinations, tattoos, piercing, acupuncture.
+  - **Pregnancy, delivery, abortion, breastfeeding** (women).
+  - **Travel** (malaria-endemic areas in non-endemic countries; vCJD-risk countries in some national rules).
+  - **Risk behaviours** for TTIs – injecting drug use, multiple sexual partners, sex for money or drugs, sexual contact with a person with HIV/hepatitis, recent sexually transmitted infection, imprisonment (some guidelines).
+- **The interview** – a **trained** staff member or medical officer reviews the questionnaire **in private**, asks follow-up questions in **simple, non-judgemental language** and in the donor's **own language**, and makes the **acceptance/deferral decision** under the **medical officer's** responsibility.
+- **Confidentiality** – answers are **private**; the donor must feel safe to answer honestly; forms are stored securely.
+- **Informed consent** – the donor signs (or thumb-prints) consent for **donation** and for **testing** of their blood (including for HIV, hepatitis B, hepatitis C, syphilis and malaria) and agrees to be **informed and referred** if a test is reactive.
+
+## 5. Haemoglobin estimation and vitals
+- **Why check Hb?** – to protect the **donor** from **iron-deficiency anaemia** and ensure the donated unit has adequate red cell content.
+- **Methods used at donor sites**:
+
+| Method | Principle | Comment |
+|---|---|---|
+| **Copper sulphate method** | A drop of blood is dropped into **copper sulphate solution of specific gravity 1.053** (equivalent to Hb **12.5 g/dL**); if the drop **sinks within 15 seconds**, Hb is **≥ 12.5 g/dL** | Cheap, qualitative screening; solution must be fresh and checked; false results if technique is poor |
+| **Portable haemoglobinometer (e.g. HemoCue)** | Capillary blood in a **cuvette**; photometric measurement of azide-methaemoglobin | Quantitative, fast, accurate if technique is good; widely used |
+| **Automated haematology analyser** | Venous sample | Most accurate; used in fixed centres |
+| **Non-invasive haemoglobin devices** | Spectrophotometric measurement through the skin | Convenient; accuracy varies – confirm borderline results |
+| **Sahli's method** | Acid haematin, visual comparison | **Not recommended** for donor screening (inaccurate) |
+
+- **Capillary sample technique** – clean the **finger** (middle or ring finger) with alcohol and let dry, puncture with a **sterile single-use lancet**, **wipe away the first drop**, collect the next drop without squeezing hard (squeezing dilutes with tissue fluid and gives **falsely low** values).
+- **Vital signs** – **pulse** (rate and regularity), **blood pressure**, **temperature**, **weight** (measured or reliably reported); general appearance (pallor, jaundice, intoxication, skin lesions at the venepuncture site, signs of injecting drug use).
+- **Donors who fail Hb** – explain kindly, **advise iron-rich diet** and referral for evaluation (especially men and post-menopausal women, in whom anaemia may signal **gastro-intestinal blood loss**); invite them back after the deferral period.
+
+## 6. Deferral criteria
+- **Deferral** – a decision that a person **cannot donate** – **temporary** (for a period of time) or **permanent**.
+- **Examples of temporary deferral (NBTC 2017 – check current list)**:
+
+| Condition or event | Deferral period (indicative) |
+|---|---|
+| **Tattoo, body piercing, acupuncture** | **12 months** |
+| **Receiving blood transfusion** | **12 months** |
+| **Major surgery** | **12 months** (after recovery) |
+| **Minor surgery** | **6 months** |
+| **Malaria** (treated) | **3 months** after full recovery (endemic area) |
+| **Typhoid** | **12 months** after recovery |
+| **Dengue, chikungunya** | **6 months** after recovery |
+| **Pregnancy and delivery** | **12 months** after delivery (and not while breastfeeding) |
+| **Abortion/miscarriage** | **6 months** |
+| **Fever, cold, minor infection, on antibiotics** | Until fully recovered and the course is completed (period per guideline) |
+| **Live attenuated vaccines** (e.g. MMR, yellow fever, oral polio) | Usually **2–4 weeks** depending on vaccine (per national list) |
+| **Rabies vaccination after a bite** | **12 months** |
+| **Aspirin/NSAIDs** | Defer only for **platelet** donation (usually **3 days** after aspirin) |
+| **Recent alcohol intoxication** | Until no longer under the influence (usually 24 hours) |
+| **High-risk exposure** (e.g. sexual contact with a person with HIV/hepatitis, needle-stick injury) | Usually **12 months** |
+
+- **Permanent deferral (examples)** – **HIV, hepatitis B or C** infection (confirmed reactive), **injecting drug use**, **cancer** (most types), serious **heart disease**, **epilepsy** with recent fits or on treatment (per guideline), **bleeding disorders**, **insulin-dependent diabetes**, severe **chronic kidney or liver disease**, **chronic lung disease** with breathlessness, **polycythaemia vera**, **leprosy**, receipt of **human pituitary-derived growth hormone** or **dura mater grafts** (CJD risk), and **people at high risk of TTIs** as defined by national guidelines.
+- **Note on high-risk group deferral** – national rules on deferring groups (e.g. **sex workers**, **men who have sex with men**, **transgender persons**) differ greatly between countries; many countries (e.g. UK 2021, USA 2023) have moved to **individual risk-based assessment** (questions about recent sexual behaviour for **all** donors). India's 2017 guidelines include permanent deferral of certain groups; this provision has been **challenged in the Supreme Court** – follow the **current** national rules and treat every donor with **dignity** and **without discrimination**.
+- **Communicating deferral** – explain the **reason** privately and respectfully, state whether it is **temporary** (give the **return date**) or **permanent**, give health advice or **referral** where needed (e.g. anaemia, high BP), **thank** the person for wishing to help, and **record** the deferral in the **donor register** (and, where available, the **donor deferral database** to prevent donation at another centre).
+- **Donor referral** – donors with a **reactive TTI result** are **informed confidentially**, **counselled** and **referred** for **confirmatory testing** and care (e.g. to an **ICTC** for HIV in India) – this is part of the NBTC 2017 "**donor referral**" guidance (covered in the Transfusion Safety subject).
+
+## Summary
+- Blood cannot be manufactured; WHO estimates about 118 million donations a year and that donation by about 1 % of the population meets basic needs; voluntary non-remunerated donors are the safest, replacement donors carry higher risk and paid donation is banned in India (Supreme Court 1996); WHO's goal is 100 % VNRD.
+- Donors are motivated by altruism, responsibility, experience and peers, and held back by fear, myths, inconvenience and poor experiences; recruitment uses education, camps, low-risk groups and convenience, while retention of regular donors – the safest group – uses thanks, reminders, recognition and clubs, always without coercion.
+- NBTC 2017 criteria include age 18–65, weight ≥ 45 kg (350 ml) or > 55 kg (450 ml), Hb ≥ 12.5 g/dL, pulse 60–100, BP 100–140/60–90, afebrile, intervals of 90 days (men) and 120 days (women), and apheresis at least 48 hours apart; other countries set different Hb and interval values.
+- A confidential, standardised questionnaire and private interview cover current health, illnesses, procedures, pregnancy, travel and TTI risk behaviours, followed by informed consent for donation, testing and referral.
+- Hb is checked by copper sulphate (specific gravity 1.053), portable haemoglobinometer, analyser or non-invasive devices (not Sahli), with correct capillary technique, alongside pulse, BP, temperature, weight and general appearance.
+- Temporary deferrals (e.g. tattoo 12 months, transfusion 12 months, malaria 3 months, dengue 6 months, delivery 12 months) and permanent deferrals (e.g. HIV/HBV/HCV, injecting drug use, cancer, serious heart disease) protect donors and recipients; deferral must be explained respectfully, recorded and followed by referral when needed.
+
+## Check your understanding
+1. Why is a voluntary non-remunerated donor safer than a paid donor?
+2. What WHO benchmark describes the minimum donation rate for basic needs?
+3. Why is World Blood Donor Day held on 14 June?
+4. List four barriers to blood donation and one way to overcome each.
+5. Why are regular repeat donors important?
+6. State the NBTC 2017 criteria for age, weight, haemoglobin, pulse and blood pressure.
+7. What is the minimum interval between whole-blood donations for men and women in India?
+8. Describe the copper sulphate method.
+9. Why should the first drop of capillary blood be wiped away and the finger not squeezed?
+10. Give five temporary deferral conditions with their periods.
+11. Give five causes of permanent deferral.
+12. How should you tell a donor that they have been deferred?
+
+## Answers
+1. Voluntary donors give blood without financial pressure, are more likely to answer risk questions honestly and have a lower prevalence of transfusion-transmissible infections.
+2. Donation by about 1 % of the population (10 donations per 1,000 people).
+3. It is the birthday of Karl Landsteiner, who discovered the ABO blood groups.
+4. Fear of needles – reassurance and skilled staff; myths about weakness – education with facts on replacement; inconvenience – camps, mobile vans, flexible hours; bad experience – friendly service and good donor care.
+5. They have been screened before, understand the risk questions and have the lowest TTI rates, giving a stable and safe supply.
+6. Age 18–65 years; weight ≥ 45 kg for 350 ml and > 55 kg for 450 ml; Hb ≥ 12.5 g/dL; pulse 60–100 regular; BP systolic 100–140 and diastolic 60–90 mmHg.
+7. 90 days for men and 120 days for women.
+8. A drop of blood is dropped into copper sulphate solution of specific gravity 1.053; if it sinks within 15 seconds the Hb is at least 12.5 g/dL.
+9. The first drop contains tissue fluid and skin contaminants, and squeezing dilutes the sample with tissue fluid, giving falsely low results.
+10. Tattoo or piercing – 12 months; transfusion – 12 months; minor surgery – 6 months; malaria – 3 months after recovery; dengue – 6 months after recovery (also delivery 12 months, abortion 6 months).
+11. HIV, hepatitis B or C infection, injecting drug use, most cancers, serious heart disease, bleeding disorders, insulin-dependent diabetes.
+12. Privately and respectfully, explaining the reason, whether it is temporary (with a return date) or permanent, giving health advice or referral, thanking them and recording the deferral.
+
+=== Unit 2 – Blood Collection: Study Notes
+## What you will learn in this unit
+- Types of blood bags and anticoagulant-preservative solutions
+- The step-by-step phlebotomy procedure for blood donation
+- Mixing, weighing and monitoring the volume collected
+- Collecting samples for testing
+- Care of the donor immediately after donation
+
+> Why this matters to you: a well-collected unit is the starting point for every component that a patient will receive. Poor skin disinfection can contaminate the bag with bacteria; slow flow or poor mixing can produce clots; over- or under-filling upsets the anticoagulant ratio. The collection step is where the quality of the unit is decided.
+
+## 1. Blood bags
+- **Blood bags** – **sterile, pyrogen-free, closed systems** made of **medical-grade PVC** (plasticised with **DEHP** or alternative plasticisers) or **polyolefin**; each bag has an **integral donor tubing** with a **16-gauge needle** (with needle guard), **anticoagulant-preservative solution**, numbered **segments** and **ports**.
+- **Types of blood bags**:
+
+| Bag type | Configuration | Use |
+|---|---|---|
+| **Single bag** | One primary bag | **Whole blood** only |
+| **Double bag** | Primary + one satellite | Red cells + plasma |
+| **Triple bag** | Primary + two satellites | Red cells + plasma + **platelets** (or cryoprecipitate) |
+| **Quadruple bag** | Primary + three satellites, often with **additive solution (SAGM)** | Red cells in additive + plasma + platelets; buffy-coat or PRP systems |
+| **Top-and-bottom (T&B) bag** | Outlets at both top and bottom of the primary bag | **Buffy-coat method** with automated extractors |
+| **Bags with in-line leucocyte filter** | Integrated filter | **Leucoreduced** red cells and/or whole blood |
+| **Bags with diversion pouch** | First 20–30 ml diverted into a pouch | Reduces **bacterial contamination** from skin; pouch blood used for **test samples** |
+
+- **Sizes** – **350 ml** and **450 ml** collection bags (the bag volume must match the donor's weight and the intended collection volume).
+- **Inspection before use** – check **expiry date**, **batch number**, **integrity** (no leaks, discoloration or cloudiness of anticoagulant), **labels** intact, correct type for intended components; **record** the batch number.
+
+## 2. Anticoagulant-preservative and additive solutions
+- **Purpose** – prevent clotting and keep cells **viable** during storage.
+- **Components and their functions**:
+  - **Citrate (sodium citrate, citric acid)** – **anticoagulant**: binds **calcium** (calcium is needed for coagulation).
+  - **Phosphate** – buffer; helps maintain **2,3-DPG** and pH.
+  - **Dextrose (glucose)** – **energy** for red cell metabolism (ATP production).
+  - **Adenine** – helps red cells **regenerate ATP**, extending shelf life.
+  - **Mannitol** – stabilises red cell **membrane** (reduces haemolysis).
+- **Solutions and red cell shelf life (at 2–6 °C)**:
+
+| Solution | Contents | Shelf life of red cells |
+|---|---|---|
+| **ACD** (acid citrate dextrose) | Citrate, dextrose | 21 days (older; now mainly for apheresis) |
+| **CPD** (citrate phosphate dextrose) | Citrate, phosphate, dextrose | **21 days** |
+| **CPDA-1** (CPD + adenine) | + adenine | **35 days** |
+| **SAGM** (additive solution: saline, adenine, glucose, mannitol) – added to red cells after plasma removal | Additive | **42 days** |
+| Other additive solutions (AS-1, AS-3, AS-5, PAGGSM) | Various | Up to **42 days** (per licence) |
+
+- **Volume of anticoagulant** – a **350 ml** bag contains **49 ml** CPDA-1 and a **450 ml** bag **63 ml** – a ratio of about **14 ml per 100 ml of blood**. The ratio matters:
+  - **Under-collection (too little blood)** → **excess citrate**, which may affect red cells and coagulation tests and makes the unit unsuitable for some components; follow the blood centre SOP (e.g. low-volume units may be used only as red cells or discarded).
+  - **Over-collection** → **too little anticoagulant** → risk of **clotting** and poor preservation.
+
+## 3. The phlebotomy procedure for donation
+**Preparation**
+1. **Identify the donor** – ask the donor to state **full name** and **date of birth**; check against the **donor form**; confirm that screening and consent are complete and the donor is **accepted**.
+2. **Label** – apply the **unique donation identification number (DIN)** labels to the **donor form**, **primary bag**, **satellite bags** and **sample tubes** – at the **donor's chair**, before collection (avoid pre-labelling many bags). **Double-check** that all numbers match.
+3. **Position** the donor comfortably on a donor couch (semi-reclining), arm extended and supported.
+4. **Hand hygiene**; wear **gloves**.
+5. **Select the vein** – usually the **median cubital** (or **cephalic/basilic**) vein in the **antecubital fossa**; apply a **tourniquet** or **BP cuff inflated to 40–60 mmHg**; ask the donor to **open and close the hand** a few times; palpate a **large, firm, straight** vein; avoid sites with **scars, skin lesions, bruising** or signs of injecting drug use.
+6. **Release** the tourniquet while preparing the site.
+
+**Skin disinfection – the most important step against bacterial contamination**
+7. Disinfect with **2 % chlorhexidine gluconate in 70 % isopropyl alcohol** (or the agent per SOP – e.g. povidone-iodine with alcohol) using **back-and-forth friction for at least 30 seconds**, covering an area of about **4–5 cm**; allow to **dry completely (at least 30 seconds)**.
+8. **Do not touch** the site after disinfection (if re-palpation is needed, repeat the disinfection).
+
+**Venepuncture**
+9. Clamp the donor tubing (per bag design) and place the bag **below** the donor's arm on the **mixer-weigher** (or scale).
+10. Re-apply the tourniquet/cuff; **remove the needle cap**; anchor the vein by stretching the skin **below** the site.
+11. Insert the **16-gauge needle**, **bevel up**, at an angle of about **15–30 degrees**, in **one smooth movement**; once blood flows, lower the angle and **secure** the needle with tape.
+12. Open the clamp/break the seal; with a **diversion pouch**, the **first 20–30 ml** go into the pouch – fill **sample tubes** from the pouch; then open flow to the **primary bag**.
+13. Ask the donor to **gently squeeze** a soft ball or open and close the hand every 10–15 seconds to maintain flow.
+
+**During collection**
+14. **Mix** blood with anticoagulant continuously (**automatic mixer-weigher** or **manual gentle inversion every 30–45 seconds**).
+15. **Observe the donor** throughout – face, colour, sweating, breathing, talk with them (early signs of a **vasovagal reaction**: pallor, sweating, yawning, dizziness, nausea).
+16. **Monitor the time** – a standard collection should take about **8–10 minutes** and usually **not more than 12–15 minutes**; units taking longer (e.g. **> 12 min**) may be **unsuitable** for **platelet** and **FFP/cryoprecipitate** preparation because of **activation of coagulation** – note the time on the form (follow SOP).
+17. **Stop** when the target **weight/volume** is reached (the mixer-weigher alarms and clamps automatically).
+
+**Ending the collection**
+18. **Release** the tourniquet/cuff **first**; **clamp** the tubing.
+19. Place **sterile gauze** over the site, **withdraw the needle** smoothly, and **immediately** activate the **needle guard**; apply **firm pressure** (donor keeps the **arm straight**, raised, **not bent**) for **3–5 minutes**.
+20. **Strip** the donor tubing (push blood from tubing into the bag, mix, allow the tubing to refill with anticoagulated blood) and **seal** it into **segments** (with a **heat sealer** or metal clips) – segments are used later for **compatibility testing**.
+21. **Discard** the needle and sharps into a **puncture-proof container** (never recap by hand).
+22. Check labels again, record **start and end time**, **volume**, **bag batch**, **phlebotomist** and any **reaction**.
+23. Place the unit in the appropriate **temperature** conditions (see Unit 5) – for **platelet** preparation, keep whole blood at **20–24 °C** (e.g. on **butane-1,4-diol cooling plates**) until processing; otherwise cool towards **2–6 °C**.
+
+## 4. Mixing and weighing
+- **Why weigh?** – volume is controlled by **weight**: **1 ml of blood ≈ 1.053 g** (specific gravity of whole blood).
+  - Example: **350 ml × 1.053 = about 368 g** of blood; **450 ml × 1.053 = about 474 g**. The **tare weight** of the empty bag (with anticoagulant) is added – each blood centre prepares a **weight chart** for its bag types.
+- **Acceptable volume** – typically **350 ml ± 10 %** and **450 ml ± 10 %** (i.e. **315–385 ml** and **405–495 ml**) – follow the blood centre SOP and national standards.
+- **Automated mixer-weighers (blood collection monitors)** – rock the bag gently, **weigh continuously**, display **volume and flow rate**, **alarm** for **low flow** and **completion**, **clamp** the tubing automatically, and record **collection time**; they reduce **clotting** and errors.
+- **Manual method** – place the bag on a **scale** or **spring balance** below the arm, **invert gently every 30–45 seconds**, and watch the weight.
+- **Quality checks** – **clots** in the unit → discard or exclude from component preparation; **haemolysis**; **lipaemia** (if marked); **under- or over-weight** units → handle per SOP.
+
+## 5. Sample collection for testing
+- **Samples** are collected **at the time of donation**, labelled with the **same DIN** as the bag:
+  - **EDTA tube** – **ABO and Rh (D) grouping**, **antibody screening**, **NAT** (where done), **haemoglobin/haematology** (where done).
+  - **Plain or clot-activator (serum) tube** – **TTI screening** (HIV 1/2, HBsAg, anti-HCV, syphilis, malaria) – or **EDTA plasma** according to kit requirements.
+- **From diversion pouch** or by the **integral sampling site/port**, or, if neither is available, from the **donor tubing** after collection (per SOP) – samples must **never** be taken from the bag in a way that breaks the closed system.
+- **Labelling** – at the **donor's side**; check that **numbers on bag, segments, form and tubes match**.
+- **Handling** – keep upright, avoid haemolysis, send to the laboratory with a **worksheet/list**; store at **2–8 °C** if testing is delayed (per kit insert).
+- **Units remain in quarantine** until all tests are **complete and non-reactive**.
+
+## 6. Post-donation care
+- **Immediately after donation**:
+  - Keep the donor **lying or reclining for a few minutes**; then help them **sit up slowly**; observe for **dizziness** or **pallor**.
+  - **Check the venepuncture site** – bleeding stopped? apply a **bandage/plaster**.
+  - Escort the donor to the **refreshment area**; give **fluids** (water, juice) and a **snack**; ask them to stay for **at least 10–15 minutes**.
+- **Post-donation advice (verbal and written leaflet)**:
+  - **Drink plenty of fluids** for the next 24–48 hours; eat regular meals.
+  - **Keep the bandage** on for **4–6 hours**; if bleeding starts, **press and raise** the arm.
+  - Avoid **heavy lifting** or strenuous exercise with that arm, and **strenuous activity** for the rest of the day.
+  - Avoid **smoking** for a short period and **alcohol** for the rest of the day.
+  - **Do not** undertake **hazardous occupations** (e.g. driving heavy vehicles, working at heights, piloting) for the rest of the day or as per guideline.
+  - If **dizzy or faint**: **lie down or sit with head between knees**, raise legs.
+  - **Contact the blood centre** if they feel unwell, develop **bruising, pain, numbness or tingling** in the arm, or **become ill (e.g. fever) within a few days** (post-donation information may affect the safety of the unit – e.g. a new infection).
+- **Recognition and recall** – thank the donor, provide a **donor card/certificate** and the **next eligible date**; invite them to donate again.
+- **Records** – the **donor register** and **collection record** document every donation (donor details, DIN, bag type and batch, volume, time, phlebotomist, reactions).
+
+## Summary
+- Blood bags are sterile closed systems (single, double, triple, quadruple, top-and-bottom, with in-line filters or diversion pouches) of 350 or 450 ml, inspected for expiry, integrity and batch before use.
+- Anticoagulant-preservative solutions contain citrate (anticoagulant), phosphate, dextrose and adenine; CPD gives 21 days, CPDA-1 35 days and SAGM additive 42 days of red-cell storage; 49 ml (350 ml bag) or 63 ml (450 ml bag) of CPDA-1 keeps a ratio of about 14 ml per 100 ml, so under- and over-collection must be avoided.
+- The collection procedure includes positive identification, bedside DIN labelling, vein selection, chlorhexidine–alcohol disinfection for 30 seconds with drying, a single clean 16 G puncture, diversion of the first 20–30 ml, continuous mixing, observation of the donor, collection in about 8–10 (maximum 12–15) minutes, safe needle removal, segment sealing and correct temperature handling.
+- Volume is controlled by weight (1 ml ≈ 1.053 g; 350 ml ≈ 368 g, 450 ml ≈ 474 g, ± 10 %) with automated mixer-weighers that mix, weigh, alarm and clamp.
+- EDTA and serum samples, labelled with the same DIN at the donor's side, are used for grouping, antibody screening and TTI testing, and units stay in quarantine until all tests are non-reactive.
+- Post-donation care includes rest, observation, site care, refreshments, written advice on fluids, activity and warning signs, recognition, the next eligible date and complete records.
+
+## Check your understanding
+1. List five types of blood bags and their uses.
+2. What is the purpose of a diversion pouch?
+3. Name the components of CPDA-1 and give the function of each.
+4. State the red cell shelf life with CPD, CPDA-1 and SAGM.
+5. How much CPDA-1 is in a 350 ml and a 450 ml bag? Why does under-collection matter?
+6. Describe the skin disinfection step.
+7. Why should collection time normally not exceed 12–15 minutes?
+8. Calculate the weight of 450 ml of blood.
+9. What are the functions of an automated mixer-weigher?
+10. Which tubes are collected for testing and what tests are done on each?
+11. List six items of post-donation advice.
+12. Why should donors inform the blood centre if they become ill after donation?
+
+## Answers
+1. Single – whole blood; double – red cells and plasma; triple – red cells, plasma and platelets; quadruple with SAGM – components with additive; top-and-bottom – buffy-coat method (also bags with in-line filters for leucoreduction).
+2. The first 20–30 ml of blood, which may contain skin bacteria, is diverted into a pouch away from the main bag and used for test samples, reducing bacterial contamination.
+3. Citrate – anticoagulant (binds calcium); phosphate – buffer and 2,3-DPG maintenance; dextrose – energy; adenine – ATP regeneration and longer shelf life.
+4. CPD 21 days; CPDA-1 35 days; SAGM 42 days.
+5. 49 ml and 63 ml; under-collection leaves excess citrate relative to blood, which can harm red cells and makes the unit unsuitable for some components.
+6. Disinfect a 4–5 cm area with 2 % chlorhexidine in 70 % isopropyl alcohol using back-and-forth friction for at least 30 seconds, let it dry completely and do not touch it again.
+7. Slow collection activates coagulation, so the unit may contain microclots and reduced labile factors and platelets, making it unsuitable for platelet and plasma components.
+8. 450 × 1.053 = about 474 g (plus the bag's tare weight).
+9. It mixes blood with anticoagulant, weighs continuously, shows volume and flow, alarms for low flow or completion, clamps the tubing and records collection time.
+10. EDTA – ABO/Rh grouping, antibody screening and NAT; serum (or plasma per kit) – HIV, HBsAg, HCV, syphilis and malaria testing.
+11. Drink plenty of fluids, keep the bandage on for 4–6 hours, avoid heavy lifting and strenuous activity, avoid alcohol and smoking for a while, avoid hazardous occupations that day, lie down if dizzy, and contact the centre if unwell.
+12. A new infection or illness may mean the donated unit is unsafe and must be withdrawn or quarantined.
+
+=== Unit 3 – Donor Reactions & Care: Study Notes
+## What you will learn in this unit
+- The types and frequency of adverse donor reactions
+- Recognition and management of vasovagal reactions
+- Haematoma, nerve injury, arterial puncture and other local complications
+- Donor care, counselling and follow-up
+- Recording and reporting donor adverse events
+
+> Why this matters to you: most donors feel fine after giving blood, but a small number feel faint, bruise or – rarely – suffer a nerve injury. How you respond in the first minute decides whether the donor recovers quickly and comes back, or never donates again. Safe, kind donor care is the best recruitment tool a blood centre has.
+
+## 1. Adverse donor reactions – overview
+- **Frequency** – adverse reactions occur in roughly **1–5 % of whole-blood donations** (most are **mild**); **serious** reactions are **rare**.
+- **Higher risk groups** – **first-time** donors, **young** donors (especially **under 20**), **low body weight / low blood volume**, **female** donors, donors who are **anxious**, **dehydrated**, **hungry** or **short of sleep**, and those in **hot, crowded** camps.
+- **International classification** – the **ISBT/International Haemovigilance Network (IHN)/AABB "Standard for Surveillance of Complications Related to Blood Donation" (2014)** groups donor complications as:
+  - **Local symptoms** – **blood outside vessels** (haematoma, arterial puncture, delayed bleeding), **pain** (nerve injury, other arm pain), **localised infection/inflammation**, **other major blood vessel injury** (thrombophlebitis, arteriovenous fistula, compartment syndrome, pseudoaneurysm).
+  - **Generalised symptoms** – **vasovagal reactions** (immediate or **delayed**, with or without loss of consciousness, with or without injury).
+  - **Apheresis-related** – **citrate reaction**, **haemolysis**, **air embolism**, **infiltration**.
+  - **Allergic** reactions (local or generalised, e.g. to disinfectant or latex).
+  - **Other serious complications** – e.g. cardiac events (very rare), plus **severity** (non-severe/severe) and **imputability**.
+
+## 2. Vasovagal reaction
+- **Definition** – a **generalised reaction** caused by activation of the **autonomic nervous system** (vagal stimulation) – **fall in heart rate and blood pressure** – triggered by **anxiety, pain, sight of blood, volume loss**, heat and fasting. It is the **most common** donor reaction.
+- **Timing** – most occur **during or soon after** donation (before leaving the centre); **delayed** reactions occur **after leaving** (often within hours), with a risk of **falls and injury**.
+- **Signs and symptoms**:
+  - **Mild** – **pallor**, **sweating**, **dizziness/light-headedness**, **yawning**, **nausea**, feeling warm or cold, weakness, **slow pulse** (sometimes rapid at first), low BP.
+  - **Moderate** – **vomiting**, **brief loss of consciousness (syncope)** < 60 seconds.
+  - **Severe** – loss of consciousness **> 60 seconds**, **convulsive movements**, **incontinence**, **injury** from falling.
+- **Distinguish from other causes** – **hypoglycaemia** (diabetic history), **hyperventilation** (tingling around mouth, carpopedal spasm, fast breathing), **cardiac events** (chest pain, irregular pulse – call medical officer and emergency help).
+- **Management**:
+  1. **Stop the donation immediately** – release the tourniquet/cuff, remove the needle (if fainting occurs during collection), apply pressure.
+  2. **Call for help** – medical officer/nurse; never leave the donor alone.
+  3. **Position** – lay the donor **flat** and **raise the legs** (or **Trendelenburg** – head-down) to increase venous return; if outside the couch area, help the donor **lie down safely** to prevent falls.
+  4. **Loosen tight clothing**; ensure **fresh air**; **cold compress** to the forehead/neck may help.
+  5. **Monitor** **pulse, BP, breathing and level of consciousness** at regular intervals; record.
+  6. If **vomiting** – turn the head to the **side** to prevent aspiration; keep a **kidney tray** and tissues ready.
+  7. **Unconscious** donor – check **airway, breathing, circulation**; **recovery position** if breathing; if **not breathing normally** start **CPR** and call emergency services; **convulsions** – protect from injury, do not restrain or put anything in the mouth; after the episode, recovery position.
+  8. **Hyperventilation** – reassure, ask the donor to **breathe slowly** (some protocols use rebreathing – follow SOP).
+  9. **Recovery** – once recovered, sit up **slowly**, give **oral fluids**; keep under observation for **at least 30 minutes** (longer after loss of consciousness); **do not allow** the donor to **drive** or leave alone after a moderate/severe reaction – arrange an escort.
+  10. **Medical officer** assesses; **IV fluids** occasionally needed (normal saline) for prolonged hypotension; **refer** to hospital if not recovering, injured or cardiac symptoms.
+- **Prevention**:
+  - **Hydration** – donors drink about **500 ml of water** in the **30 minutes before** donation (shown to reduce reactions).
+  - **Meal** within the previous few hours, adequate **sleep**.
+  - **Applied muscle tension (AMT)** – donors **tense leg, buttock and abdominal muscles** repeatedly during and after donation to maintain BP.
+  - **Reassurance**, distraction, a **calm** environment, avoid heat and crowding, keep **anxious** donors **away** from seeing others faint.
+  - **Rest after donation** and gradual sitting up; refreshments; **post-donation advice** on delayed reactions (sit or lie down at once if dizzy).
+  - Extra caution with **young, first-time and low-weight** donors (some countries apply **estimated blood volume** limits).
+
+## 3. Haematoma and other local complications
+- **Haematoma (bruise)** – blood leaking into tissues around the venepuncture site; **most common local complication**.
+  - **Causes** – needle passing through the vein, **inadequate pressure** after needle removal, **bending the arm** after donation, fragile veins, repeated attempts.
+  - **Signs** – swelling, discoloration, tenderness; may appear **during** collection (stop at once) or **after**.
+  - **Management** – **stop** the collection if forming, remove the needle, apply **firm pressure** with the arm **raised and straight** for **5–10 minutes**, apply a **cold pack** for the first 24 hours (wrapped, 10–15 minutes at a time); after 24–48 hours **warm** compresses may help absorption; reassure that discoloration will fade over **1–2 weeks**; advise to avoid heavy lifting; **follow up** large haematomas (risk of **compartment syndrome** – severe pain, swelling, numbness → urgent medical review).
+- **Arterial puncture** – the needle enters the **brachial artery** (lies **deep and medial** in the antecubital fossa, near the basilic vein).
+  - **Signs** – **bright red**, **pulsatile** blood flow, **very rapid** filling of the bag (e.g. < 3–4 minutes), **pain** at the site.
+  - **Management** – **stop immediately**, remove the needle, apply **firm pressure for at least 10 minutes**, check the **radial pulse**, apply a pressure dressing, observe for **haematoma**, inform the **medical officer**; follow up; report. The unit may need to be discarded or handled per SOP. Rare late complications: **pseudoaneurysm**, **arteriovenous fistula**.
+- **Nerve injury** – injury to nerves near the venepuncture site (e.g. **medial antebrachial cutaneous nerve**, **lateral antebrachial cutaneous nerve**, **median nerve**) by the **needle** directly or by **pressure** from a haematoma.
+  - **Signs** – **sharp, shooting, electric** pain at needle insertion, radiating **down the forearm or hand**, **tingling**, **numbness**, **burning**.
+  - **Management** – **remove the needle immediately** if the donor reports such pain; do not continue; apply cold if a haematoma; reassure (most nerve injuries **recover fully within weeks to months**); **document** and **follow up**; refer to a doctor if symptoms persist (beyond about **2 weeks**) or there is weakness.
+  - **Prevention** – select **visible, palpable** veins; prefer the **median cubital** vein; avoid **deep or blind probing** and **lateral needle movement**; avoid **medial (basilic) side** where nerves and the artery are close; use correct insertion angle.
+- **Other local complications** – **delayed bleeding** (re-bleeding after leaving – press and raise), **thrombophlebitis** (red, tender cord along the vein – refer), **local infection** (rare, prevented by aseptic technique), **allergic reaction** to disinfectant or plaster (itching, rash – remove the cause), **tendon injury** (rare).
+
+## 4. Apheresis-specific reactions (awareness)
+- **Citrate reaction** – citrate anticoagulant **returned** to the donor binds **ionised calcium** → **tingling around the lips and fingers (perioral paraesthesia)**, **chills**, muscle twitching; severe cases **tetany**, arrhythmia. **Management** – slow the return/flow rate, **oral calcium** (e.g. calcium tablets or milk) per protocol, IV calcium only under medical supervision.
+- **Haemolysis** (equipment fault – red/pink plasma), **air embolism** (very rare with modern machines – air detectors), **infiltration** of returned fluid, **vasovagal** reactions, **allergic** reactions.
+
+## 5. Donor care and counselling
+- **Donor-centred care** – greeting, **privacy**, **clear explanation**, **dignity**, **comfort**, skilled phlebotomy, **minimal waiting time**, **thanks and recognition**.
+- **Pre-donation counselling** – information about the procedure and possible reactions; addressing **fears**; encouraging **self-deferral** of those with risk behaviours; explaining **testing** and **confidential notification**.
+- **Counselling after a reaction** – reassure that reactions are **common and usually harmless**; explain what happened and **what to do** if symptoms recur at home; give **contact numbers**; assess whether the donor may **donate again** (most can, with preventive measures – hydration, AMT; some may need a **longer interval** or deferral after a **severe** reaction).
+- **Post-donation counselling for TTI-reactive donors** – done **confidentially** by **trained counsellors** under NBTC/NACO guidance: inform the donor that a screening test was **reactive**, explain that **confirmatory testing** is needed, **refer** (e.g. HIV – **ICTC**; hepatitis – a **physician/hepatology** clinic), discuss **deferral** from further donation, provide **emotional support**, and **document** the referral. Never disclose results to anyone else.
+- **Donor follow-up** – telephone follow-up after significant reactions (e.g. next day), especially **nerve injury, large haematoma, loss of consciousness**; record the **outcome**.
+- **Donor feedback and complaints** – collect feedback, respond to complaints, use them for **improvement**.
+
+## 6. Records and reporting
+- **Records required** (per DGHS/Drugs & Cosmetics Rules and accreditation standards) – **donor registration and screening forms**, **donor register**, **collection records**, **deferral register**, **adverse donor reaction register/forms**, **TTI-reactive donor notification and referral register**, **camp records**, **equipment and consumables records**.
+- **Adverse donor reaction form** – donor ID and DIN, date and time, **type of reaction** (standard classification), **severity**, **time of onset** (during, after, delayed), **actions taken**, **outcome**, **staff involved**, whether the unit was **completed or discarded**, **follow-up**.
+- **Donor haemovigilance** – reporting of donor adverse events to the national system – in India, the **Haemovigilance Programme of India (HvPI)** includes a **donor haemovigilance** component (via the **National Institute of Biologicals**, with NBTC) – see the Transfusion Safety subject.
+- **Analysis and improvement** – monitor **reaction rates** (e.g. per 1,000 donations), by **donor type** (first-time vs repeat), **age**, **site** (camp vs centre), **staff**; target interventions (hydration, AMT, staff training, camp environment).
+- **Confidentiality** – donor records are **confidential**; access limited to authorised staff; retain for the period required by law and standards.
+
+> In India: blood centres must keep records as required under the **Drugs and Cosmetics Rules, 1945**, and **NABH** blood centre accreditation standards include **donor safety**, **adverse event** monitoring and **donor notification and counselling**. Camps must follow the NBTC/SBTC camp guidelines, including the presence of a **medical officer** and **emergency kit** (oxygen, IV fluids, emergency drugs).
+
+## Summary
+- Adverse donor reactions occur in about 1–5 % of donations, mostly mild, and are more common in first-time, young, low-weight, female, anxious, fasting or dehydrated donors; the ISBT/IHN/AABB standard classifies local, generalised (vasovagal), apheresis, allergic and other complications.
+- Vasovagal reactions (pallor, sweating, dizziness, nausea, slow pulse, low BP, syncope, sometimes convulsions) are managed by stopping donation, calling for help, lying flat with legs raised, loosening clothing, monitoring, airway care, recovery with fluids and observation (no driving after severe reactions); prevention uses pre-donation water, meals, sleep, applied muscle tension, reassurance and gradual recovery.
+- Haematoma is treated with pressure, elevation, cold then warmth and follow-up; arterial puncture (bright red, pulsatile, fast flow) needs immediate needle removal and at least 10 minutes' pressure; nerve injury (shooting pain, tingling, numbness) requires immediate needle removal, documentation and follow-up, and is prevented by careful vein selection and avoiding probing.
+- Apheresis donors may have citrate reactions (perioral tingling) managed by slowing return and oral calcium, plus rare haemolysis or air embolism.
+- Donor-centred care includes respectful service, pre-donation counselling, reassurance and advice after reactions, confidential counselling and referral of TTI-reactive donors, follow-up and feedback.
+- Registers and adverse-reaction forms record each event's type, severity, timing, action and outcome; donor haemovigilance under HvPI and trend analysis drive improvement while protecting confidentiality.
+
+## Check your understanding
+1. Which donors are at higher risk of reactions?
+2. List the four main groups of donor complications in the international standard.
+3. What causes a vasovagal reaction?
+4. Describe the signs of a mild and a severe vasovagal reaction.
+5. List the steps in managing a donor who faints.
+6. What is applied muscle tension and why is it used?
+7. How would you recognise and manage an arterial puncture?
+8. What are the signs of nerve injury during venepuncture and what must you do?
+9. How is a haematoma managed?
+10. What is a citrate reaction?
+11. What should post-donation counselling of a TTI-reactive donor include?
+12. What information is recorded on an adverse donor reaction form?
+
+## Answers
+1. First-time, young (especially under 20), low-weight, female, anxious, dehydrated, fasting or sleep-deprived donors, and those in hot crowded settings.
+2. Local symptoms (blood outside vessels, pain, infection, vessel injury), generalised vasovagal reactions, apheresis-related complications and allergic reactions (plus other serious complications).
+3. Autonomic (vagal) activation triggered by anxiety, pain, the sight of blood, volume loss, heat or fasting, causing a fall in heart rate and blood pressure.
+4. Mild – pallor, sweating, dizziness, yawning, nausea, weakness; severe – loss of consciousness for more than 60 seconds, convulsive movements, incontinence or injury.
+5. Stop donation and remove the needle, call for help, lay flat with legs raised, loosen clothing, monitor pulse, BP and consciousness, protect the airway (turn head if vomiting, recovery position if unconscious, CPR if not breathing), give fluids on recovery, observe at least 30 minutes, arrange an escort and record the event.
+6. Repeated tensing of leg, buttock and abdominal muscles during and after donation, which maintains blood pressure and reduces vasovagal reactions.
+7. Bright red pulsatile blood, very rapid bag filling and pain; stop immediately, remove the needle, press firmly for at least 10 minutes, check the radial pulse, dress, observe, inform the medical officer and follow up.
+8. Sharp, shooting or electric pain radiating down the arm, tingling or numbness; remove the needle immediately, do not continue, document, reassure and follow up, referring if symptoms persist.
+9. Stop collection, remove the needle, apply firm pressure with the arm straight and raised for 5–10 minutes, cold packs for 24 hours then warmth, reassure and follow up large haematomas.
+10. A reaction in apheresis donors caused by returned citrate binding ionised calcium, causing perioral and finger tingling, chills and twitching; managed by slowing return and giving oral calcium.
+11. Confidential explanation that a screening test was reactive, the need for confirmatory testing, referral to the appropriate service, deferral from donation, emotional support and documentation.
+12. Donor and donation IDs, date and time, type and severity of reaction, time of onset, actions taken, outcome, staff involved, fate of the unit and follow-up.
+
+
+=== Unit 4 – Component Preparation: Study Notes
+## What you will learn in this unit
+- Why blood is separated into components
+- The principles of centrifugation (light and heavy spins)
+- Preparation and quality of packed red blood cells (PRBC)
+- Preparation and quality of fresh frozen plasma (FFP)
+- Platelet concentrates – PRP and buffy-coat methods
+- Cryoprecipitate preparation and uses
+- Labelling of components and ISBT 128 awareness
+
+> Why this matters to you: one donation separated into components can help three or more patients – red cells for an anaemic mother, plasma for a bleeding patient with liver disease, and platelets for a child with leukaemia. Each component needs the right spin, the right timing and the right temperature, or it loses its value.
+
+## 1. Why blood components?
+- **Component therapy** – giving patients **only the part of blood they need** (red cells, plasma, platelets, cryoprecipitate) instead of whole blood.
+- **Advantages**:
+  - **One donation helps several patients** – better use of a scarce resource.
+  - **Optimal storage** for each component – red cells at **2–6 °C**, platelets at **20–24 °C** with agitation, plasma **frozen** – each lasts longer and keeps its function.
+  - **Reduced risks** – less **volume overload** (TACO), fewer **allergic** and **febrile** reactions (less plasma and fewer leucocytes in red cell units), avoidance of unnecessary exposure.
+  - **Plasma for fractionation** – surplus plasma can be sent for manufacture of **albumin, immunoglobulin and clotting factor concentrates**.
+- **WHO** promotes **component separation** and **appropriate clinical use**; most high-income countries transfuse almost no whole blood.
+
+> In India: **NBTC** and the **National Blood Policy** aim to increase component separation; most licensed blood centres with **Blood Component Separation Units (BCSU)** separate the large majority of collected units. The licence to prepare components is granted under the **Drugs and Cosmetics Rules, 1945** (Schedule F, Part XII-B), which set requirements for space, equipment, staff and quality control.
+
+## 2. Principles of centrifugation
+- **Centrifugation** separates blood components according to their **specific gravity (density)** and **size**:
+  - **Red cells** – heaviest (specific gravity about **1.08–1.10**) → settle at the **bottom**.
+  - **Buffy coat** – **white cells and platelets** – a thin layer **between** red cells and plasma (leucocytes about 1.07, platelets about 1.04).
+  - **Plasma** – lightest (about **1.025–1.03**) → **top**.
+- **Relative centrifugal force (RCF)**, expressed in **× g**, depends on **speed (rpm)** and the **radius** of the rotor:
+  - **RCF = 1.118 × 10⁻⁵ × r × (rpm)²**, where r = radius in cm.
+  - Because RCF depends on the radius, the **rpm alone is not enough** – each blood centre **calibrates** and **validates** settings for its own centrifuge and bags.
+- **Two kinds of spin**:
+
+| Spin | Typical settings (indicative – validate locally) | Purpose |
+|---|---|---|
+| **Light (soft) spin** | About **1,000–2,000 × g** for **5–10 minutes** | Sediments **red cells**, leaves **platelets suspended** in plasma → **platelet-rich plasma (PRP)** |
+| **Heavy (hard) spin** | About **3,000–5,000 × g** for **5–10 minutes** | Sediments **red cells and platelets** → **platelet-poor plasma** (for FFP) and buffy coat; also used to concentrate platelets from PRP |
+
+- **Refrigerated centrifuges** – set to the correct **temperature** – **20–24 °C** when platelets are to be prepared, **about 4 °C** for red cells/plasma-only processing.
+- **Good practice** – **balance** the centrifuge buckets (equal weights, using balance bags/weights), place bags **upright** with tubing secured, use **gentle acceleration and braking** (to avoid remixing layers), **validate** programs, record **run logs**, and maintain and **calibrate** (speed, temperature, timer) regularly.
+- **Equipment** – **refrigerated centrifuge**, **plasma expressor** (manual press) or **automated component extractor** (optical sensors for layer separation), **tube sealer**, **sterile connecting device** (for sterile docking), **balances**, **platelet agitator/incubator**, **plasma freezers/blast freezers**, **laminar air flow** (for open processes – now avoided).
+
+## 3. Packed red blood cells (PRBC)
+- **Preparation**:
+  1. **Heavy spin** (or light spin if PRP/platelets are also prepared) of whole blood.
+  2. **Express** plasma (or PRP) into a satellite bag with a plasma expressor/automated extractor, leaving red cells in the primary bag.
+  3. If using **additive solution (SAGM)**, **add it** to the red cells and mix gently.
+  4. **Seal** the tubing; label; store at **2–6 °C**.
+- **Characteristics**:
+
+| Product | Volume (approx.) | Haematocrit | Shelf life (2–6 °C) |
+|---|---|---|---|
+| **Red cells in CPDA-1 (packed)** | 200–300 ml | **65–75 %** (should not exceed 80 %) | **35 days** |
+| **Red cells in additive solution (SAGM)** | 250–350 ml | **50–70 %** | **42 days** |
+
+- **Each unit** of red cells raises the **Hb by about 1 g/dL** (or **Hct by about 3 %**) in an average adult not bleeding.
+- **Modified red cell products**:
+  - **Leucoreduced red cells** – filtered to remove white cells: residual leucocytes **< 5 × 10⁶ per unit** (AABB) or **< 1 × 10⁶** (Council of Europe); reduce **febrile non-haemolytic reactions**, **HLA alloimmunisation** and **CMV transmission**. Done by **pre-storage** (in-line filters – preferred) or **bedside** filtration.
+  - **Washed red cells** – plasma removed by washing with saline; for patients with **severe allergic reactions** or **IgA deficiency with anti-IgA**; shelf life **24 hours** (open system) after washing.
+  - **Irradiated red cells** – **gamma or X-ray irradiation (minimum 25 Gy)** to prevent **transfusion-associated graft-versus-host disease (TA-GvHD)** in at-risk patients (e.g. intrauterine transfusions, stem cell transplant, certain immunodeficiencies, **directed donations from relatives**); shelf life reduced (e.g. up to 14 days after irradiation, per standards).
+  - **Frozen (cryopreserved) red cells** – with **glycerol**, at **≤ −65 °C** for years – for **rare blood groups** (e.g. **Bombay phenotype**, first described in Mumbai in 1952).
+- **Quality control (QC) parameters** (sample of units, e.g. 1 % or 4 per month per standard) – **volume**, **haematocrit**, **haemolysis at end of storage (< 0.8 % of red cell mass – Council of Europe; < 1 % – AABB/FDA)**, **sterility**, **residual leucocytes** for leucoreduced units.
+
+## 4. Fresh frozen plasma (FFP)
+- **Definition** – plasma separated from whole blood (or collected by apheresis) and **frozen rapidly** within a set time to preserve **labile coagulation factors** (**factor V and factor VIII**).
+- **Preparation**:
+  1. **Heavy spin** of whole blood (or of PRP after platelet preparation).
+  2. Express **platelet-poor plasma** into a satellite bag.
+  3. **Freeze** within **6–8 hours** of collection (per national standards – many Indian SOPs use **6 hours**; international standards allow up to **8 hours**, or **24 hours** for "**plasma frozen within 24 hours (PF24)**", which has slightly lower factor VIII) – using a **blast freezer** to achieve **rapid freezing** (core temperature below **−30 °C** within about **1 hour** is the ideal in European standards).
+- **Storage** – **at or below −18 °C** for up to **1 year** (AABB); European standards: **below −25 °C for 36 months**; many Indian blood centres store at **−30 °C to −40 °C** – follow the licence/SOP.
+- **Volume** – about **200–300 ml** from a whole-blood unit (apheresis plasma larger).
+- **Quality** – **factor VIII ≥ 0.7 IU/ml** in at least 75 % of units tested (European standard); **residual cells** low (red cells, platelets, leucocytes); bag **integrity** (check for **cracks** – frozen bags are brittle; handle carefully, store in **protective cartons**).
+- **Thawing** – in a **plasma thawer/water bath at 30–37 °C** (bag inside a protective plastic overwrap), about **20–30 minutes**; **never** in a microwave or hot water. After thawing: transfuse **as soon as possible** – usually within **6 hours** if kept at room temperature, or store at **2–6 °C** for **up to 24 hours** (labile factors decline); some standards allow **thawed plasma** up to **5 days** at 2–6 °C for selected uses. **Do not refreeze.**
+- **Indications (examples)** – **multiple coagulation factor deficiency** with **bleeding** (e.g. **liver disease**, **DIC**, **massive transfusion**), **reversal of warfarin** when prothrombin complex concentrate is not available, **TTP** (plasma exchange), specific factor deficiencies when concentrates are unavailable. **Not** for volume replacement or nutrition.
+- **Other plasma products** – **cryo-poor plasma (cryosupernatant)** – used in **TTP** plasma exchange; **plasma for fractionation** – sent to licensed fractionators.
+
+## 5. Platelet concentrates
+- **Random donor platelets (RDP)** – prepared from **whole-blood donations**; one unit from one donation; adults usually need a **pool of 4–6 units** (an "**adult dose**").
+- **Single donor platelets (SDP)** – collected by **apheresis** from one donor; one SDP ≈ **6–8 RDPs** – **at least 3 × 10¹¹ platelets** per unit; fewer donor exposures.
+- **Methods of preparation from whole blood**:
+
+| Method | Steps | Features |
+|---|---|---|
+| **Platelet-rich plasma (PRP) method** (common in North America and India) | (1) **Light spin** of whole blood → **PRP** expressed into a satellite bag; (2) **heavy spin** of PRP → platelets sediment; (3) express most plasma (→ FFP), leaving **50–70 ml** of plasma with the platelets; (4) **rest** the platelet button for **about 1 hour** at 20–24 °C undisturbed, then place on the **agitator** to resuspend | Simple; works with standard triple/quadruple bags |
+| **Buffy-coat (BC) method** (common in Europe) | (1) **Heavy spin** of whole blood → red cells, buffy coat and plasma; (2) express plasma (top) and red cells (bottom) – **top-and-bottom bags** with automated extractors; (3) **pool 4–6 buffy coats** with plasma or **platelet additive solution (PAS)**; (4) **light spin** of the pool → platelet-rich supernatant transferred to a storage bag (often through a **leucocyte filter**) | Gives a pooled adult dose, lower leucocyte contamination, better red cell and plasma yields |
+
+- **Timing** – whole blood intended for platelets must be kept at **20–24 °C** (not refrigerated) and processed within the time limit in the SOP (often **within 6–8 hours**, or up to **24 hours** for buffy-coat processing with controlled cooling plates – per standards).
+- **Storage** – **20–24 °C** with **continuous gentle agitation** (flatbed or elliptical agitator, about **60–70 cycles per minute**) in **gas-permeable** bags; shelf life **5 days** (up to **7 days** with approved **bacterial detection** or **pathogen reduction** systems). **Never refrigerate** platelets (cold causes shape change and rapid clearance) – except specially licensed **cold-stored platelets** for bleeding patients in some countries.
+- **Quality control**:
+  - **Platelet count** – **≥ 5.5 × 10¹⁰ per RDP unit** in at least 75 % of units tested (AABB; India's D&C rules set the minimum per their schedule, about **4.5–5.5 × 10¹⁰** – check current rule); **≥ 3 × 10¹¹** per SDP.
+  - **pH at end of storage ≥ 6.2** (low pH damages platelets).
+  - **Volume** (e.g. 50–70 ml for RDP), **residual leucocytes**, **red cell contamination**, **swirling** (a visual check – healthy discoid platelets "swirl" when the bag is gently moved against light; loss of swirling suggests poor quality).
+  - **Bacterial contamination** – platelets carry the **highest risk** of **septic transfusion reactions** because of room-temperature storage; strategies include **diversion pouches**, careful **skin disinfection**, **bacterial culture/rapid tests** and **pathogen reduction** (e.g. amotosalen-UVA, riboflavin-UV).
+- **Indications (examples)** – **prophylaxis** in **thrombocytopenia** due to marrow failure (e.g. count **< 10 × 10⁹/L** in stable patients), before procedures (thresholds vary), **active bleeding** with low count or platelet dysfunction, **massive transfusion**. **Not** usually indicated in **immune thrombocytopenia (ITP)** unless life-threatening bleeding, and **contra-indicated** in **TTP/HIT** except for life-threatening bleeding.
+
+> In India: in **dengue**, the national guidelines (NCVBDC) advise that **prophylactic platelet transfusion is not recommended** in stable patients even with low counts; platelets are given for **significant bleeding** or very low counts with risk factors. Unnecessary demand for platelets during dengue season creates shortages – blood centre staff can help by explaining evidence-based use.
+
+## 6. Cryoprecipitate
+- **Definition** – the **cold-insoluble** fraction of plasma that **precipitates** when **FFP is thawed slowly at 1–6 °C**; rich in **fibrinogen**, **factor VIII**, **von Willebrand factor**, **factor XIII** and **fibronectin**.
+- **Preparation**:
+  1. **Thaw FFP slowly at 1–6 °C** (in a refrigerator overnight or in a **circulating cold water bath** – a "cryo bath").
+  2. A white **precipitate** forms; **heavy spin** at **1–6 °C**.
+  3. Express the **supernatant (cryo-poor plasma)** into a satellite bag, leaving the precipitate in **10–20 ml** of plasma.
+  4. **Refreeze** the cryoprecipitate **within 1 hour**.
+- **Storage** – **at or below −18 °C** (or colder per SOP) for up to **1 year** (European: below −25 °C, 36 months).
+- **Content (per unit from one donation)** – **factor VIII ≥ 80 IU** (AABB; at least 70 IU in European standards) and **fibrinogen ≥ 150 mg** (AABB; ≥ 140 mg in European standards).
+- **Thawing and use** – thaw at **30–37 °C**; **pool** if required; transfuse within **4–6 hours** at room temperature (do not refrigerate after thawing).
+- **Indications** – **hypofibrinogenaemia** (e.g. fibrinogen **< 1.5 g/L** with bleeding – in **massive haemorrhage**, **obstetric haemorrhage**, **DIC**), **dysfibrinogenaemia**, **factor XIII deficiency**; **haemophilia A** and **von Willebrand disease** **only** when **factor concentrates** are not available. Adult dose often **10 units** (or about **1 unit per 5–10 kg**), raising fibrinogen by about **0.5–1 g/L**.
+
+## 7. Labelling of components and ISBT 128 awareness
+- **Every component label must show (minimum)**:
+  - **Name and address** of the **blood centre** and **licence number**.
+  - **Unique donation identification number (DIN)**.
+  - **Component name** (e.g. "Red Cells in SAGM", "Fresh Frozen Plasma", "Platelet Concentrate – Random Donor"), with modifications (leucoreduced, irradiated).
+  - **ABO group and Rh (D) type**.
+  - **Volume**, **anticoagulant/additive** solution.
+  - **Date of collection** and **date of expiry** (and time where relevant, e.g. platelets, thawed plasma).
+  - **Storage temperature**.
+  - **Test results** – "**non-reactive** for HIV 1/2, HBsAg, HCV, syphilis and malaria" (or equivalent statement); **antibody screen** where done.
+  - **Instructions** – e.g. "Do not use if there is visible haemolysis or leakage", "Transfuse through a 170–200 micron filter", "Compatibility test before use".
+- **Label changes** – **quarantine labels** are replaced with **final (release) labels** only after **all tests are complete** and **non-reactive** and **QC requirements** are met – ideally by **computerised release** with **barcode** checks.
+- **ISBT 128** – the **international information standard** for medical products of human origin (blood, cells, tissues, organs, milk), managed by **ICCBBA** (International Council for Commonality in Blood Banking Automation).
+  - **Globally unique Donation Identification Number** – **13 characters**: **facility identification number (5)** + **year (2)** + **sequence number (6)**, followed by **flag characters** and a **check character**.
+  - **Standard product codes** (e.g. for "Red cells, SAGM, leucoreduced, irradiated"), **ABO/Rh codes**, **expiry date/time codes**, **special testing codes**.
+  - **Barcodes (Code 128 and 2-D codes)** and a **standard label layout** – usually **four quadrants**: **upper left – DIN**, **upper right – ABO/Rh**, **lower left – product description**, **lower right – expiry date and special testing**.
+  - **Benefits** – **traceability** from donor to recipient (and back – look-back), fewer transcription errors, international compatibility (e.g. rare blood exchange), integration with hospital systems.
+- **Electronic blood centre management systems** – link donor, collection, testing, component and issue records; enforce **release rules**; generate labels.
+
+> In India: the **Drugs and Cosmetics Rules** prescribe label contents; **e-RaktKosh** and state systems use **barcode labelling** and track units from donation to issue. **ISBT 128** is used by several Indian blood centres and is recommended for nationwide traceability as systems modernise.
+
+## Summary
+- Component therapy gives each patient only what is needed, lets one donation help several patients, allows optimal storage, reduces reactions and supplies plasma for fractionation; India licenses component separation under Schedule F Part XII-B.
+- Centrifugation separates red cells (heaviest), buffy coat and plasma (lightest) by specific gravity; RCF depends on rpm and rotor radius, so programs must be calibrated; light spins make PRP and heavy spins make platelet-poor plasma, with correct temperatures, balancing and gentle braking.
+- Packed red cells (CPDA-1 Hct 65–75 %, 35 days; SAGM 50–70 %, 42 days; 2–6 °C) raise Hb by about 1 g/dL per unit; leucoreduced, washed, irradiated (≥ 25 Gy) and frozen products serve special needs; QC includes volume, Hct, haemolysis and sterility.
+- FFP is frozen within 6–8 hours (PF24 within 24 hours), stored at ≤ −18 °C for 1 year (or colder for longer), contains factor VIII ≥ 0.7 IU/ml, is thawed at 30–37 °C and used for bleeding with multiple factor deficiencies – never for volume replacement.
+- Platelets (RDP by PRP or buffy-coat methods, SDP ≥ 3 × 10¹¹ by apheresis) are stored at 20–24 °C with agitation for 5 days (7 with bacterial safety measures), need counts ≥ 5.5 × 10¹⁰ per RDP and pH ≥ 6.2, carry the highest bacterial risk and should be used per evidence (e.g. not prophylactically in stable dengue).
+- Cryoprecipitate is made by thawing FFP at 1–6 °C, contains ≥ 80 IU factor VIII and ≥ 150 mg fibrinogen per unit, is stored frozen for 1 year and is used mainly for fibrinogen replacement.
+- Labels must show the centre, DIN, component, ABO/Rh, volume, solution, dates, storage and test results, and are released only after testing; ISBT 128 provides a 13-character global DIN, product codes, barcodes and a four-quadrant label for traceability.
+
+## Check your understanding
+1. List four advantages of component therapy.
+2. On what principle does centrifugation separate blood?
+3. Why must RCF, not just rpm, be validated?
+4. Distinguish a light spin from a heavy spin and give their uses.
+5. Describe the preparation of PRBC with SAGM and state its shelf life.
+6. What are leucoreduced, washed and irradiated red cells used for?
+7. Why must FFP be frozen quickly and what are its storage conditions?
+8. How should FFP be thawed and used?
+9. Compare the PRP and buffy-coat methods of platelet preparation.
+10. Why are platelets stored at 20–24 °C with agitation, and what is their shelf life?
+11. List three QC tests for platelets.
+12. Describe cryoprecipitate preparation and its main indication.
+13. What information must a component label carry?
+14. What are the parts of an ISBT 128 DIN?
+
+## Answers
+1. One donation helps several patients, each component is stored optimally, fewer reactions and less volume overload, and surplus plasma can be fractionated.
+2. Differences in specific gravity and size – red cells settle at the bottom, the buffy coat in the middle and plasma at the top.
+3. RCF depends on both speed and rotor radius, so the same rpm gives different forces in different centrifuges; settings must be calibrated for each machine.
+4. A light spin (about 1,000–2,000 × g) sediments red cells but leaves platelets in plasma, producing PRP; a heavy spin (about 3,000–5,000 × g) sediments red cells and platelets, producing platelet-poor plasma and concentrating platelets.
+5. Spin the whole blood, express plasma into a satellite bag, add SAGM to the red cells, mix, seal, label and store at 2–6 °C; shelf life 42 days.
+6. Leucoreduced – prevent febrile reactions, HLA alloimmunisation and CMV transmission; washed – severe allergic reactions or IgA deficiency with antibodies; irradiated – prevent TA-GvHD in at-risk patients.
+7. To preserve the labile factors V and VIII; stored at or below −18 °C for up to 1 year (colder for longer per standards).
+8. Thaw at 30–37 °C in a plasma thawer or water bath in an overwrap, transfuse as soon as possible (within about 6 hours at room temperature or within 24 hours at 2–6 °C), and never refreeze.
+9. PRP method – light spin to get PRP, heavy spin of PRP, remove plasma, rest and resuspend; buffy-coat method – heavy spin, extract plasma and red cells with top-and-bottom bags, pool 4–6 buffy coats with plasma or PAS, light spin and transfer the platelet-rich supernatant.
+10. Cold causes platelet activation and rapid clearance, and agitation in gas-permeable bags allows gas exchange to keep pH stable; shelf life 5 days (7 with bacterial safety measures).
+11. Platelet count, pH at end of storage, volume, residual leucocytes, red cell contamination, swirling and bacterial testing (any three).
+12. Thaw FFP slowly at 1–6 °C, spin at 1–6 °C, remove the cryo-poor supernatant leaving the precipitate in 10–20 ml of plasma and refreeze within 1 hour; mainly used for fibrinogen replacement in bleeding with hypofibrinogenaemia.
+13. Blood centre name, address and licence, DIN, component name and modifications, ABO/Rh, volume, anticoagulant or additive, collection and expiry dates, storage temperature, test results and usage instructions.
+14. A 5-character facility identification number, a 2-digit year and a 6-digit sequence number (13 characters), followed by flag characters and a check character.
+
+=== Unit 5 – Storage & Cold Chain: Study Notes
+## What you will learn in this unit
+- Storage temperatures and shelf lives of blood and components
+- Blood bank refrigerators, plasma freezers and platelet agitators/incubators
+- Temperature monitoring, alarms and records
+- Transport of blood and components – the blood cold chain
+- Handling equipment failure and inventory management
+
+> Why this matters to you: a perfectly collected and tested unit can become useless – or dangerous – if it is stored too warm, too cold or for too long. Red cells kept warm can grow bacteria; frozen plasma that partly thaws loses its clotting factors; refrigerated platelets stop working. Keeping the "cold chain" unbroken from donor to patient is a core skill of every blood centre worker.
+
+## 1. Storage temperatures and shelf life
+- **The blood cold chain** – the system of **people, equipment and procedures** that keeps blood and components at the **correct temperature** from **collection** to **transfusion**.
+
+| Product | Storage temperature | Shelf life | Key points |
+|---|---|---|---|
+| **Whole blood** | **2–6 °C** | **21 days (CPD)**, **35 days (CPDA-1)** | If for platelet preparation, keep at **20–24 °C** until processing |
+| **Red cells (packed)** | **2–6 °C** | **35 days (CPDA-1)**, **42 days (SAGM)** | **Washed** – 24 hours; **irradiated** – reduced (e.g. 14 days); **open system** – 24 hours |
+| **Frozen red cells** | **≤ −65 °C** (high glycerol) | **10 years** (per standard) | Deglycerolised before use; then 24 hours (or longer with closed systems) |
+| **Fresh frozen plasma** | **≤ −18 °C** (colder preferred, e.g. −25 to −40 °C) | **1 year** (up to 36 months below −25 °C – European standards) | **Thawed** – use promptly (≤ 24 h at 2–6 °C) |
+| **Cryoprecipitate** | **≤ −18 °C** (colder preferred) | **1 year** (European: 36 months below −25 °C) | **Thawed** – use within **4–6 hours**, do not refrigerate |
+| **Platelets (RDP/SDP)** | **20–24 °C** with **continuous agitation** | **5 days** (7 days with bacterial detection/pathogen reduction) | **Never refrigerate** (except licensed cold-stored products) |
+| **Granulocytes (apheresis)** | **20–24 °C**, **no agitation** | **24 hours** | Transfuse as soon as possible; irradiate |
+
+- **Why these temperatures?**
+  - **Red cells at 2–6 °C** – slows **metabolism** (glycolysis) so the cells keep ATP and 2,3-DPG longer, and **inhibits bacterial growth**. **Freezing** (without cryoprotectant) causes **haemolysis**; **warming above 6 °C** speeds deterioration and bacterial growth.
+  - **Plasma frozen** – preserves **labile factors V and VIII**.
+  - **Platelets at 20–24 °C** – cold causes **shape change** and rapid **clearance** by the liver after transfusion; agitation allows **oxygen and CO₂ exchange** through gas-permeable bags, keeping **pH** stable.
+- **Storage lesion** – progressive changes in stored red cells: fall in **ATP** and **2,3-DPG** (left shift of oxygen dissociation – recovers within hours to a day after transfusion), **rise in plasma potassium** (important in **neonatal** and **massive** transfusion, and with irradiated units), **haemolysis**, **microvesicles**, shape change (echinocytes). Older units are still safe within their shelf life for most patients (large trials found no benefit from "fresh" blood for most adults).
+
+## 2. Blood bank refrigerators and freezers
+- **Blood bank refrigerators** – **not** domestic refrigerators. Requirements (WHO and national standards):
+  - Maintain **2–6 °C** throughout the cabinet, with **forced-air circulation** (fan) for **uniform temperature**.
+  - **Continuous temperature recording** (**chart recorder** or **electronic data logger**) and a **digital display**.
+  - **Audible and visual alarms** for **high (> 6 °C)** and **low (< 2 °C)** temperature, **power failure**, door open; alarm sensors in a **thermal mass** (e.g. a bottle of glycerol/water simulating a blood bag) to reflect **product temperature**, not air.
+  - **Glass doors** (for visibility) with locks; **shelves/drawers** labelled for **untested (quarantine)**, **tested (released)**, **reserved/cross-matched**, **discard**; **ABO groups** separated.
+  - Connected to **UPS/generator** backup.
+  - **Capacity** matching the centre's workload; **not overloaded** (blocking air flow).
+- **Plasma freezers** – **deep freezers** at **−30 °C to −40 °C** (or **−80 °C** for long-term/rare items); **blast freezers** (very low temperature with high air flow) for **rapid freezing** of FFP; with **recorders**, **alarms** and **backup**; **chest-type** or upright; store plasma in **protective cartons** to prevent cracks.
+- **Platelet incubators and agitators** – **platelet agitator** (**flatbed** – horizontal back-and-forth, about **60–70 strokes per minute**, or **elliptical/rotator**) placed **inside a temperature-controlled platelet incubator** at **20–24 °C**, with **temperature recording** and **alarm** for agitation failure. **Agitation stopped for more than 24 hours** (cumulative per standards) may make platelets unsuitable – follow SOP.
+- **Other cold chain equipment** – **plasma thawers** (dry or water-bath at **30–37 °C**), **walk-in cold rooms** in large centres, **insulated transport boxes**, **ice packs/phase-change materials**, **temperature indicators**.
+- **Daily care** – keep **doors closed** and opened briefly, **clean** regularly (spills – disinfect), **defrost** freezers per manufacturer, check **door seals**, keep **ventilation** around the unit, never store **food, drinks, reagents or samples** with blood (except as permitted in separate, labelled compartments).
+- **Validation and maintenance** – **installation and performance qualification** (temperature **mapping** at multiple points), **preventive maintenance** contracts, **calibration** of thermometers and sensors (traceable to standards, at least **annually**), **alarm checks** (test high/low alarms – often **monthly/quarterly**), **records** of all.
+
+## 3. Temperature monitoring
+- **Manual monitoring** – read and **record** the temperature from an **independent calibrated thermometer** (and the display) at least **every 4 hours** or **twice a day** as per SOP (many Indian blood centres record **every 4 hours** or each shift), with **signature**; review the **chart recorder** daily, **change charts weekly**, and **file** them.
+- **Continuous electronic monitoring** – **data loggers** and **remote monitoring systems** (SMS/email alerts to staff) – increasingly used; still need **daily review**.
+- **Temperature log contents** – **equipment ID**, date, time, **temperature reading**, **min/max** since last reading (if available), **initials**, **action taken** for any deviation.
+- **When the temperature goes out of range**:
+  1. **Respond to the alarm immediately** – check the door, power, display and independent thermometer.
+  2. **Correct the cause** if simple (door ajar, overloading).
+  3. If not corrected quickly, **transfer the contents** to a **backup** unit at the correct temperature (keep an **emergency plan** and backup equipment).
+  4. **Quarantine** the affected units; the **medical officer/quality manager** decides whether they can be **used or discarded**, based on the **duration and magnitude** of the excursion and validated data.
+  5. **Record** the incident, **investigate** (root cause), **repair**, and implement **corrective and preventive action (CAPA)**.
+- **Alarm settings** – alarms should activate **before** products go out of range (e.g. set at **2.5 °C and 5.5 °C** for a 2–6 °C fridge, per SOP) to allow time to act.
+
+## 4. Transport of blood and components
+- **Principles** – maintain the **correct temperature**, **protect** units from damage, keep **documentation** and **traceability**, minimise **transit time**.
+- **Transport temperatures (WHO and international guidance)**:
+
+| Product | Transport temperature | Notes |
+|---|---|---|
+| **Whole blood / red cells** | **1–10 °C** (2–10 °C) | Transport time usually limited (e.g. maximum **24 hours**); use validated boxes |
+| **Platelets** | **20–24 °C** | Do not place on ice packs; transport time as short as possible (e.g. < 24 hours without agitation) |
+| **FFP / cryoprecipitate (frozen)** | **Keep frozen** (e.g. ≤ −18 °C, with dry ice or frozen packs) | Prevent thawing and cracking |
+| **Thawed plasma/cryo** | Per product (2–6 °C or room temp) | Use promptly |
+
+- **Transport boxes** – **insulated**, **validated** (tested to hold the required temperature for a stated **time** under expected **outside temperatures**, e.g. Indian summer conditions), **cleaned**, labelled with **contents and handling instructions**.
+  - **Coolant** – **conditioned ice packs** or **phase-change materials**; **never** let red cells touch **frozen ice packs** directly (risk of **freezing and haemolysis**) – use **separators** (e.g. cardboard, bubble wrap).
+  - **Temperature indicators/data loggers** in the box; check temperature **on dispatch and receipt**.
+- **Documentation** – **dispatch note** listing **DINs, components, ABO/Rh, expiry**, **time of dispatch**, **temperature**, **sender**; **receipt** record with **time, temperature, condition**, **receiver's signature**.
+- **Inter-hospital/inter-centre transfers** and **blood storage centres** – units must stay within the cold chain; the receiving facility inspects and records.
+- **Within the hospital** – blood is issued in a **carrier box**; **transfusion should start within 30 minutes** of removal from controlled storage (or as per local validated policy); **unused red cells** out of controlled storage for **more than 30 minutes** should **not be returned** to stock unless kept in a **validated box** with temperature evidence (the "**30-minute rule**" – many centres now use validated time limits and indicators).
+- **Never** store blood in **ward refrigerators** not designed for blood, or near **heaters**, in **direct sunlight**, or in vehicles without temperature control.
+
+> In India: the **Drugs and Cosmetics Rules** permit **Blood Storage Centres (BSCs)** at **FRUs and CHCs** (licensed to store blood obtained from a parent licensed blood centre), helping make blood available for **emergency obstetric care** in rural areas. BSCs depend completely on a sound **cold chain**: a **blood bank refrigerator** with recorder, **power backup**, trained staff and **validated transport** from the mother blood centre.
+
+## 5. Inspection, inventory and equipment failure
+- **Visual inspection** – before release, issue and transport: check for **haemolysis** (red/pink plasma), **clots**, **abnormal colour** (e.g. **dark purple/black** red cells, **brown** plasma – suggest **bacterial contamination**), **cloudiness**, **gas bubbles**, **leaks**, **damaged ports**, **labels**, **expiry**; **compare segment colour with bag** (bacterial contamination may make the bag darker than segments). Remove and **quarantine** any doubtful unit; inform the medical officer.
+- **Inventory management**:
+  - **FIFO / FEFO** – **First In, First Out** / **First Expiry, First Out** – use oldest valid units first to reduce **wastage** through expiry.
+  - **Stock levels** – maintain **ideal stock** for each group (e.g. **days of supply**), avoid **overstocking** (expiry) and **shortage**; use **e-RaktKosh** or blood centre software to monitor; **inter-centre exchange** of short-dated units.
+  - **Wastage monitoring** – causes: **expiry** (especially platelets with 5-day life), **breakage**, **temperature excursions**, **reactive TTI**, **haemolysis**, **under-collection**, **returned units**; target reductions.
+  - **Reserved/cross-matched units** – release back to stock if not used within the set time (e.g. 24–72 hours) to avoid expiry.
+- **Equipment failure and emergencies** – written **contingency plan**: **backup refrigerators/freezers**, **generator/UPS**, emergency contact numbers for **engineering** and **service providers**, **cold boxes** with conditioned ice packs ready, procedure to **transfer** stock, **recording** and **assessment** of affected units.
+- **Discard** – expired, reactive, damaged or out-of-temperature units are **discarded** as **biomedical waste** (yellow category – incineration/plasma pyrolysis/deep burial per the **Bio-Medical Waste Management Rules, 2016**; blood bags after **pre-treatment/disinfection** per rules), with a **discard register**.
+
+## Summary
+- The blood cold chain keeps whole blood and red cells at 2–6 °C (21 days CPD, 35 CPDA-1, 42 SAGM), FFP and cryoprecipitate frozen at ≤ −18 °C (or colder) for 1 year or longer, platelets at 20–24 °C with agitation for 5 days, and granulocytes at 20–24 °C for 24 hours; these conditions protect red cell metabolism, labile factors and platelet function, and stored red cells develop a reversible storage lesion.
+- Blood bank refrigerators (2–6 °C, fan, recorder, alarms with thermal mass, backup power, labelled sections), deep and blast freezers, platelet incubators with agitators (60–70 strokes/min) and plasma thawers need validation, calibration, alarm testing and maintenance.
+- Temperatures are recorded at least every 4 hours or as per SOP, with continuous recorders or remote loggers; excursions require immediate checks, transfer to backup, quarantine, a medical decision, investigation and CAPA.
+- Transport keeps red cells at 1–10 °C, platelets at 20–24 °C and plasma frozen in validated insulated boxes with separators and indicators, with dispatch and receipt records; transfusion should start soon after issue and units out of controlled storage beyond validated limits are not returned.
+- Units are inspected for haemolysis, clots, abnormal colour, leaks and labels; inventory uses FIFO/FEFO, ideal stock levels and wastage monitoring; contingency plans cover equipment failure; discarded units are handled under the BMW Rules 2016 with records.
+
+## Check your understanding
+1. State the storage temperature and shelf life of red cells (CPDA-1 and SAGM), FFP, cryoprecipitate and platelets.
+2. Why are platelets not refrigerated?
+3. Why should red cells never touch frozen ice packs?
+4. What is the red cell storage lesion?
+5. List six features of a blood bank refrigerator.
+6. Why is the alarm sensor placed in a thermal mass?
+7. What should be done when a refrigerator alarm sounds?
+8. What temperature is required during transport of red cells and of platelets?
+9. What is the "30-minute rule"?
+10. List five abnormalities to look for on visual inspection.
+11. What is FEFO and why is it used?
+12. What is a Blood Storage Centre in India?
+
+## Answers
+1. Red cells 2–6 °C – 35 days (CPDA-1) or 42 days (SAGM); FFP ≤ −18 °C – 1 year; cryoprecipitate ≤ −18 °C – 1 year; platelets 20–24 °C with agitation – 5 days.
+2. Cold causes platelet shape change and activation, so they are rapidly cleared after transfusion and lose effectiveness.
+3. Contact with frozen packs can freeze red cells, causing haemolysis.
+4. Progressive changes during storage – fall in ATP and 2,3-DPG, rise in plasma potassium, haemolysis, microvesicles and shape change.
+5. Maintains 2–6 °C with forced-air circulation, continuous recorder, high/low and power alarms, independent thermometer, labelled sections for quarantine, released, reserved and discard units, locks, glass door and backup power.
+6. So that the alarm reflects the temperature of the blood product rather than brief changes in air temperature when the door opens.
+7. Respond immediately, check door, power and thermometer, correct the cause, transfer units to a backup unit if needed, quarantine affected units, get a medical decision, record, investigate and take corrective action.
+8. Red cells 1–10 °C; platelets 20–24 °C.
+9. Red cells removed from controlled storage for more than 30 minutes without validated temperature control should not be returned to stock, and transfusion should start within that time.
+10. Haemolysis, clots, abnormal colour (dark red cells or brown plasma), cloudiness, gas bubbles, leaks or damaged ports, label problems and expiry.
+11. First Expiry, First Out – issuing units that expire soonest first, to reduce wastage through expiry.
+12. A licensed facility (e.g. at an FRU or CHC) that stores blood received from a parent licensed blood centre for emergency use, especially obstetric emergencies.
+
+=== Practical Guide – Blood Donation, Collection & Component Preparation
+## How to use this guide
+This guide covers the practical skills of the course. Practise each skill under supervision, first on **models** and in **simulation**, then in a licensed blood centre. Items marked ★ are **critical** – an error can harm a donor or a patient.
+
+## Practical 1 – Donor screening
+**Equipment** – donor registration forms and questionnaire (NBTC format), weighing scale, BP apparatus, thermometer, Hb equipment, deferral register, information leaflets.
+
+**Steps**:
+1. Greet the donor, explain the process and check **identity** and **age**.
+2. Ask the donor to complete the **questionnaire** (help if needed, in their language).
+3. Conduct a **private interview** – review every answer, ask follow-up questions, check the **last donation date**. ★
+4. Measure **weight, pulse, BP, temperature**; observe general appearance and arms. ★
+5. Estimate **Hb** (Practical 2). ★
+6. Decide – **accept** or **defer** (temporary/permanent) per **NBTC criteria**, with the **medical officer**.
+7. If accepted, obtain **informed consent** for donation and testing. ★
+8. If deferred, explain kindly, give the **return date** or referral, and **record** in the deferral register.
+
+**Case practice**:
+
+| Donor | Findings | Decision |
+|---|---|---|
+| A – Male, 24 years, 62 kg, Hb 13.8, BP 120/80, last donation 2 months ago | Interval < 90 days | **Defer** until 90 days have passed |
+| B – Female, 30 years, 50 kg, Hb 12.8, BP 110/70, first donation | All criteria met | **Accept – 350 ml** bag |
+| C – Male, 40 years, 70 kg, tattoo 4 months ago | Tattoo < 12 months | **Defer** for 12 months from tattoo |
+| D – Female, 28 years, 52 kg, delivered baby 8 months ago, breastfeeding | Within 12 months of delivery | **Defer** |
+| E – Male, 45 years, 80 kg, BP 170/104 | BP outside limits | **Defer**; advise medical review for hypertension |
+| F – Male, 19 years, 58 kg, Hb 12.0 | Hb < 12.5 | **Defer**; dietary advice and evaluation |
+
+## Practical 2 – Haemoglobin estimation
+**A. Copper sulphate method**
+1. Check that the **copper sulphate solution (sp. gr. 1.053)** is **fresh** (prepared and checked per SOP; changed after a set number of tests or daily) and at room temperature.
+2. Clean the fingertip with alcohol, let dry, puncture with a **sterile lancet**, wipe the first drop. ★
+3. Collect a free-flowing drop in a **capillary tube** or dropper; release it from about **1 cm** above the solution.
+4. Observe for **15 seconds** – **sinks** → Hb **≥ 12.5 g/dL** (accept); **floats or rises** → **fails** (confirm with a quantitative method before deferral, per SOP).
+5. Dispose of the lancet in a **sharps container**. ★
+
+**B. Portable haemoglobinometer (cuvette method)**
+1. Run the **control cuvette/check** daily; record.
+2. Puncture as above; wipe the first **two drops**; fill the **cuvette** in one go without air bubbles; wipe the outside.
+3. Insert into the analyser; read and **record** the result in g/dL.
+4. ★ Do not squeeze the finger hard; ★ discard cuvettes as biomedical waste.
+
+## Practical 3 – Blood collection on a model
+**Equipment** – venepuncture **arm model**, blood bag (350/450 ml), mixer-weigher or scale, tourniquet/BP cuff, chlorhexidine–alcohol swabs, gauze, tape, sample tubes, tube sealer/clips, sharps container, gloves, DIN labels.
+
+**Checklist** (practise until every step is automatic):
+- ☐ Identify the donor (name, date of birth) and match with the form ★
+- ☐ Inspect the bag – expiry, batch, integrity ★
+- ☐ Label bag, satellites, tubes and form with the **same DIN** at the chair ★
+- ☐ Select the vein (median cubital preferred); apply cuff at 40–60 mmHg
+- ☐ Disinfect – 30 seconds friction, dry 30 seconds; no re-palpation ★
+- ☐ Insert the 16 G needle bevel up in one smooth movement; secure
+- ☐ Divert the first 20–30 ml; fill sample tubes from the pouch
+- ☐ Ensure mixing; watch flow; observe and talk to the donor ★
+- ☐ Note start and end time (target ≤ 12–15 minutes)
+- ☐ Stop at target weight; release cuff; clamp
+- ☐ Remove the needle with gauze, activate the safety guard; pressure with arm straight ★
+- ☐ Strip and seal the tubing into segments
+- ☐ Recheck labels; record volume, time, batch, reaction
+- ☐ Place the unit at the correct temperature (20–24 °C if platelets are planned)
+
+## Practical 4 – Component separation
+**Steps for a triple bag (PRP method)**:
+1. Check that whole blood is within the **time limit** and has been kept at **20–24 °C**; inspect for **clots** and correct **volume**. ★
+2. **Balance** the centrifuge buckets (weigh opposite pairs; use balance weights). ★
+3. **Light spin** at the validated program (20–24 °C).
+4. Transfer the bag gently to the **plasma expressor**; express **PRP** into the first satellite bag, leaving red cells; seal.
+5. Add **SAGM** (if quadruple) to red cells, mix, seal; label; store at **2–6 °C**.
+6. **Heavy spin** of the PRP bag.
+7. Express **platelet-poor plasma** into the next satellite, leaving **50–70 ml** of plasma with the platelet button; seal.
+8. **Freeze** the plasma within the time limit (blast freezer) → **FFP**. ★
+9. **Rest** the platelet bag for about **1 hour** at 20–24 °C, then place it on the **agitator** in the incubator. ★
+10. Record **times, weights/volumes, operator and centrifuge program** on the processing record.
+
+**Cryoprecipitate** – thaw selected FFP at **1–6 °C**, heavy spin at 1–6 °C, remove supernatant leaving **10–20 ml**, refreeze within **1 hour**.
+
+**QC practice** – measure **volume** (weight ÷ 1.03 for plasma, ÷ 1.06 for red cells – per SOP), **Hct** of red cells, **platelet count** and **pH** of platelets, record and compare with standards.
+
+## Practical 5 – Labelling
+1. Print or prepare labels from the **blood centre system** for each component.
+2. Check **DIN**, **component name**, **ABO/Rh** (from completed grouping), **volume**, **collection and expiry dates/times**, **storage temperature**. ★
+3. Apply the **final label** only after **all TTI tests are non-reactive** and grouping is confirmed – **two-person check** or barcode verification. ★
+4. Identify the **four quadrants** on an ISBT 128 label (DIN, ABO/Rh, product, expiry/special tests).
+5. Place labels **smoothly**, without covering the bag's **manufacturer details** or **ports**.
+
+## Practical 6 – Temperature logs
+1. At the set times, read the **display** and the **independent thermometer** of each refrigerator, freezer and platelet incubator; record with **time and signature**. ★
+2. Check the **chart recorder** is working (pen, chart, power); change the chart weekly and file it.
+3. Check **agitator** movement.
+4. **Test alarms** as scheduled (e.g. warm the probe gently or use the test function) and record.
+5. Practise the **excursion response** with a scenario: "Refrigerator reads 9 °C at 2 a.m." – check door and power, transfer units to backup, quarantine, inform the medical officer, record and investigate. ★
+6. Practise packing a **transport box** – conditioned ice packs, separator, red cell units, temperature indicator, dispatch note.
+
+## Self-check list
+- ☐ I can explain the value of voluntary non-remunerated donation and recruit donors ethically.
+- ☐ I can apply NBTC 2017 eligibility and deferral criteria correctly. ★
+- ☐ I can estimate Hb by copper sulphate and haemoglobinometer methods. ★
+- ☐ I can collect blood with correct identification, labelling, disinfection, mixing and timing. ★
+- ☐ I can recognise and manage vasovagal reactions, haematoma, arterial puncture and nerve injury. ★
+- ☐ I can counsel donors and record adverse reactions.
+- ☐ I can explain centrifugation and prepare red cells, FFP, platelets and cryoprecipitate. ★
+- ☐ I can label components and explain ISBT 128.
+- ☐ I can state storage temperatures and shelf lives of all components. ★
+- ☐ I can monitor and record temperatures and respond to excursions. ★
+- ☐ I can pack and document blood for transport.
+
+## References and further reading
+- National Blood Transfusion Council (NBTC), MoHFW. *Guidelines for Blood Donor Selection and Blood Donor Referral* (2017).
+- Directorate General of Health Services (DGHS), MoHFW. *Technical Manual on Transfusion Medicine* (latest edition).
+- National Blood Policy (2002) and NBTC/NACO guidelines on voluntary blood donation and blood camps.
+- Drugs and Cosmetics Rules, 1945 – Schedule F, Part XII-B (blood centres and blood components).
+- AABB. *Technical Manual* and *Standards for Blood Banks and Transfusion Services* (latest editions).
+- Council of Europe (EDQM). *Guide to the Preparation, Use and Quality Assurance of Blood Components* (latest edition).
+- World Health Organization. *Blood Donor Selection: Guidelines on Assessing Donor Suitability for Blood Donation* (2012); *Manual on the Management, Maintenance and Use of Blood Cold Chain Equipment* (2005).
+- ISBT/IHN/AABB. *Standard for Surveillance of Complications Related to Blood Donation* (2014).
+- ICCBBA. *ISBT 128 Standard – Technical Specification*.
+
+Alignment: WHO and NBTC donor-selection standards, AABB and Council of Europe component standards, and India's Drugs and Cosmetics Rules for blood centres.

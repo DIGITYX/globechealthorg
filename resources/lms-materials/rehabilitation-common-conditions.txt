@@ -1,0 +1,997 @@
+SUBJECT: Rehabilitation of Common Conditions
+
+=== Unit 1 – Orthopaedic Conditions: Study Notes
+## What you will learn in this unit
+- Why rehabilitation matters – the WHO Rehabilitation 2030 perspective
+- Rehabilitation of low back pain and neck pain
+- Osteoarthritis of the knee and hip
+- Rehabilitation after fractures (post-immobilisation)
+- Rehabilitation after total knee and total hip replacement
+- Frozen shoulder
+- Sports injuries – sprains and strains
+
+> Why this matters to you: aches in the back, knees and shoulders are among the commonest reasons people stop working, stop walking and lose independence. As a rehabilitation worker assisting the physiotherapist, you help people move again – safely, step by step, with exercises they can continue at home.
+
+## 1. Rehabilitation – the big picture
+- **WHO definition** – rehabilitation is "**a set of interventions designed to optimise functioning and reduce disability in individuals with health conditions in interaction with their environment**".
+- **Global need** – an estimated **2.4 billion people** (about **1 in 3**) live with a health condition that could benefit from rehabilitation (Global Burden of Disease analysis, 2019); **musculoskeletal disorders** – especially **low back pain** – are the **largest contributor**.
+- **WHO Rehabilitation 2030** – a **call for action** (launched **2017**) to **strengthen rehabilitation** in health systems; the **2023 World Health Assembly resolution (WHA76.6)** urged countries to integrate rehabilitation into **primary health care** and **universal health coverage**.
+- **The rehabilitation team** – **physiotherapist** (leads the exercise and mobility plan), occupational therapist, physician/physiatrist, orthopaedic surgeon, neurologist, nurse, speech therapist, psychologist, prosthetist/orthotist, social worker, **rehabilitation/physiotherapy assistant** – and the **patient and family**.
+- **Your role as an assistant** – carry out exercises and activities **as planned by the physiotherapist**, observe and **report** responses, ensure **safety**, encourage and educate patients, **document**, and **refer back** when anything changes (Unit 5).
+- **ICF framework** – rehabilitation targets **body functions and structures** (pain, strength, ROM), **activities** (walking, dressing) and **participation** (work, social life), considering **environmental and personal factors**.
+
+> In India: rehabilitation services are expanding through **District Early Intervention Centres (RBSK)**, the **National Programme for Health Care of the Elderly (NPHCE)**, **Ayushman Arogya Mandirs** (which include rehabilitation and palliative services in the expanded primary health care package), and **disability programmes** under the **Rights of Persons with Disabilities Act, 2016**. Physiotherapy is a recognised profession under the **National Commission for Allied and Healthcare Professions (NCAHP) Act, 2021**.
+
+## 2. Low back pain and neck pain
+- **Low back pain (LBP)** – the **leading cause of years lived with disability** worldwide (GBD).
+  - **Types** – **non-specific LBP** (about **90 %** – no single identifiable cause; muscles, joints, discs), **specific** causes (disc herniation with **radiculopathy/sciatica**, spinal stenosis, spondylolisthesis, fracture, infection, tumour, inflammatory spondyloarthritis).
+  - **Duration** – **acute** (< 6 weeks), **subacute** (6–12 weeks), **chronic** (> 12 weeks).
+  - **Red flags** (need **urgent medical review** – report immediately):
+    - **Cauda equina syndrome** – **saddle anaesthesia** (numbness around the anus/genitals), **new bladder or bowel dysfunction** (retention, incontinence), **bilateral** leg symptoms, **progressive weakness** – a **surgical emergency**.
+    - **History of cancer**, **unexplained weight loss**, **night pain** not relieved by rest, age **< 20 or > 50** with new pain (per guidelines).
+    - **Fever**, IV drug use, immunosuppression (infection).
+    - **Significant trauma**, osteoporosis, long-term steroids (fracture).
+    - **Progressive neurological deficit** (foot drop, widespread weakness).
+  - **Yellow flags** – **psychosocial** factors that predict **chronicity**: fear-avoidance beliefs ("movement will damage my back"), **catastrophising**, low mood, job dissatisfaction, passive coping, compensation issues.
+  - **Evidence-based management (e.g. NICE NG59, WHO 2023 guideline on chronic primary LBP)**:
+    - **Education and reassurance** – most LBP is **not serious** and **improves**; **stay active**; **avoid bed rest**.
+    - **Exercise therapy** – **general exercise**, **core stabilisation/motor control**, **strengthening**, **stretching**, **walking**, **Pilates/yoga** – tailored to the person; **graded activity**; group or individual.
+    - **Manual therapy** – by physiotherapists as part of a package.
+    - **Psychological approaches** – cognitive behavioural approaches for chronic pain; address fear-avoidance.
+    - **Return to work** – early, with modified duties if needed.
+    - **Not recommended** – prolonged rest, routine imaging for non-specific LBP, passive treatments alone.
+  - **Typical exercises (as prescribed)** – **pelvic tilts**, **knee-to-chest** stretches, **bridging**, **cat-camel**, **bird-dog (quadruped arm/leg lifts)**, **abdominal bracing**, **prone press-ups (McKenzie extension)** for certain presentations, **hamstring stretch**, **walking programme**.
+  - **Posture and body mechanics** – lift with **hips and knees**, keep the load **close to the body**, avoid **twisting** while lifting; frequent position changes; ergonomic workstations.
+- **Neck pain** – common with **poor posture** (prolonged mobile/computer use – "text neck"), stress, **cervical spondylosis**, whiplash.
+  - **Red flags** – trauma, neurological signs (arm weakness, numbness, gait disturbance – **myelopathy**), fever, weight loss, severe headache with neck stiffness, dizziness/visual disturbance (vascular).
+  - **Rehabilitation** – education, **posture correction**, **ROM exercises** (rotation, side flexion, flexion/extension within comfort), **chin tucks** (deep neck flexor training), **isometric** neck exercises, **scapular retraction** and shoulder exercises, **stretching** (upper trapezius, levator scapulae), **ergonomic** advice (screen at eye level, breaks every 30–45 minutes), stress management; **cervical collars** only for short periods if prescribed.
+
+## 3. Osteoarthritis of the knee and hip
+- **Osteoarthritis (OA)** – **degenerative joint disease** with **cartilage loss**, bone changes (**osteophytes**, sclerosis), and joint inflammation; most common in **knees, hips, hands**; risk factors – **age**, **female sex**, **obesity**, previous **injury**, **occupational loading** (kneeling, squatting), genetics, **malalignment**.
+- **Symptoms** – **pain on activity** relieved by rest, **short morning stiffness** (< 30 minutes), **crepitus**, **reduced ROM**, swelling, **difficulty climbing stairs, squatting, rising from the floor**, deformity (**genu varum** – bow legs – common in knee OA).
+- **Radiological grading** – **Kellgren–Lawrence grades 0–4**.
+- **Core treatment (OARSI, NICE, ACR guidelines)** – **for everyone with OA**:
+  1. **Education and self-management**.
+  2. **Exercise** – **strengthening** (especially **quadriceps** and **hip abductors**), **aerobic** activity (walking, cycling, **aquatic exercise**), **ROM and flexibility**, **balance**; **mind–body** exercise (tai chi, yoga).
+  3. **Weight loss** if overweight (losing **5–10 %** of body weight reduces pain and improves function).
+- **Knee OA exercise programme (examples – as prescribed)**:
+  - **Static quadriceps** (press the back of the knee into a towel, hold 5–10 seconds).
+  - **Straight leg raise (SLR)**.
+  - **Short arc / inner range quads** (over a rolled towel), **terminal knee extension**.
+  - **Sit-to-stand** from a chair (functional strength).
+  - **Step-ups** (low step), **mini-squats** (partial, pain-free), **hamstring curls**.
+  - **Hip abductor** strengthening (side-lying leg raise, band exercises).
+  - **Calf raises**, **hamstring and calf stretches**.
+  - **Stationary cycling**, **walking** programme with graded increases.
+  - **Pain guidance** – mild pain during exercise (e.g. ≤ 3–5/10) that settles within **24 hours** is acceptable; increasing pain/swelling the next day → reduce load and inform the physiotherapist.
+- **Hip OA** – **hip abductor and extensor** strengthening (bridging, side-lying abduction, clams), **ROM** (especially internal rotation and extension), stretching of **hip flexors**, aerobic activity, **walking aids** (a **stick held in the hand opposite** the painful hip).
+- **Other measures** – **footwear** (cushioned, supportive), **knee braces/insoles** (selected patients), **walking aids**, **heat/cold** for pain, **activity modification** (avoid prolonged deep squatting/cross-legged sitting if painful; use chairs, raised toilet seats), medicines and injections (doctor), **joint replacement** when severe and conservative care fails.
+
+> In India: **knee OA** is very common, especially in **women** after 50; traditional activities involving **deep squatting**, **floor sitting** and **Indian-style toilets** load the knee heavily. Practical advice – use a **Western-style commode** or a **commode chair/raised seat**, sit on chairs for meals and prayers where possible, and keep doing **quadriceps exercises** daily.
+
+## 4. Fractures – post-immobilisation rehabilitation
+- **Fracture healing stages** – **inflammation** (days), **soft callus** (2–3 weeks), **hard callus** (weeks 3–12 – varies with bone and age), **remodelling** (months to years); **healing time** varies (e.g. **upper limb 6–8 weeks**, **lower limb 12 weeks** or more in adults; faster in children; slower in older adults, smokers, diabetics).
+- **Phases of rehabilitation**:
+
+| Phase | Goals | Activities (as prescribed) |
+|---|---|---|
+| **During immobilisation** (cast, splint, fixation) | Prevent **complications**, maintain function of **free joints** | **Elevation** (reduce swelling), **active movements of joints above and below** the cast (e.g. fingers, shoulder for forearm fractures), **isometric exercises** of muscles inside the cast, **breathing exercises**, **circulation** checks, safe **mobility** with aids, **weight-bearing as ordered** |
+| **Early post-immobilisation** (after cast removal) | Restore **ROM**, reduce **stiffness and swelling** | **Active and active-assisted ROM**, gentle **stretching**, **skin care**, **swelling control**, **functional** use, hydrotherapy where available |
+| **Strengthening and function** | Restore **strength, endurance, balance, function** | **Progressive resistance**, **closed-chain** exercises, **balance/proprioception**, **gait training**, **return to work/sport** activities |
+
+- **Weight-bearing status (ordered by the surgeon – never change it yourself)**:
+
+| Term | Meaning |
+|---|---|
+| **NWB – Non-weight-bearing** | No weight on the limb (foot off the floor) |
+| **TTWB/TDWB – Toe-touch/touch-down weight-bearing** | Foot touches the floor for balance only |
+| **PWB – Partial weight-bearing** | A set amount (e.g. 25–50 % of body weight – may be practised on a weighing scale) |
+| **WBAT – Weight-bearing as tolerated** | As much as comfortable |
+| **FWB – Full weight-bearing** | Full weight |
+
+- **Walking aids** – **crutches** (axillary or elbow), **walkers (frames)**, **sticks**; correct **height** (top of the aid at the **wrist crease** with arms by the side, elbow flexed **15–30°**; axillary crutches **2–3 finger-breadths** below the armpit – weight on the **hands**, not the armpits).
+  - **Gait patterns** – **three-point gait** (both crutches with the affected leg, then the good leg – NWB/PWB), **four-point** and **two-point** gaits (bilateral involvement/progression), **swing-to/swing-through**.
+  - **Stairs** – "**Up with the good, down with the bad**" – going up: good leg first, then crutches and affected leg; going down: crutches and affected leg first, then good leg; use the handrail.
+- **Complications to watch and report** – increasing **pain**, **swelling**, numbness, colour change, **tight cast** (compartment syndrome – severe pain on passive stretch – emergency), **stiffness**, **muscle wasting**, **DVT** (calf pain, swelling, warmth – report immediately), **complex regional pain syndrome** (burning pain, swelling, colour/temperature changes), **delayed union/non-union**, **pressure sores** under casts, loss of **fixation**.
+
+> In India: **road traffic injuries** and **falls** cause a large number of fractures; many patients come from rural areas and return home early – so teaching **home exercises**, **walking-aid use** and **warning signs** before discharge is essential.
+
+## 5. Total knee and total hip replacement
+- **Total knee replacement (TKR / total knee arthroplasty)** – for **severe knee OA** (or RA) with pain and disability not controlled by conservative care.
+  - **Early rehabilitation (day 0–1 onwards, per surgeon protocol)** – **early mobilisation** (often **same day or next day**) with a **walker**, **weight-bearing as tolerated** (cemented implants usually), **ankle pumps** (DVT prevention), **static quads**, **SLR**, **heel slides**, **knee extension** (no pillow under the knee – prevents **flexion contracture**), **ice/cryotherapy** and elevation for swelling, **pain control** before exercise.
+  - **ROM goals (typical)** – **full extension (0°)** and **flexion of about 90°** by discharge or 2 weeks, **110–120°** by about 6 weeks (needed for stairs, sitting, rising from chairs).
+  - **Progression** – walker → **sticks/one stick**, stairs, **stationary cycling**, strengthening (quads, hamstrings, hip), balance, functional tasks; return to daily activities over **6–12 weeks**; avoid high-impact activities long-term.
+  - **Watch for** – wound problems, **infection** (fever, redness, discharge), **DVT/PE** (calf pain, breathlessness – emergency), stiffness, excessive swelling.
+- **Total hip replacement (THR / total hip arthroplasty)** – for severe hip OA, **fracture neck of femur** in older adults, avascular necrosis.
+  - **Hip precautions** (depend on **surgical approach** and the surgeon – usually for about **6–12 weeks**):
+    - **Posterior approach** (common) – **avoid**: **hip flexion beyond 90°** (no low chairs, bending to pick things up, sitting on the floor), **adduction past the midline** (no crossing legs – use a **pillow/abduction wedge** between the legs), **internal rotation** (do not turn the knee/toes inwards).
+    - **Anterior approach** – **avoid** hip **extension** with **external rotation** (e.g. stepping back with the toes turned out).
+    - Many surgeons now use **fewer or no precautions** – always follow the **current protocol** for that patient.
+  - **Rehabilitation** – early mobilisation, **ankle pumps**, **gluteal and quadriceps isometrics**, **heel slides** (within precautions), **hip abduction** (standing/lying), **bridging** (as allowed), **gait training** with walker → sticks, **stairs**, **transfers** (raised chair and **raised toilet seat**, **long-handled aids** – reacher, sock aid, long shoe-horn), car transfers.
+  - **Dislocation signs** – sudden **severe pain**, **shortened and rotated** leg, inability to bear weight – **emergency**.
+- **Prehabilitation** – exercise and education **before** surgery improve early recovery.
+
+## 6. Frozen shoulder (adhesive capsulitis)
+- **What it is** – **inflammation and fibrosis** of the **shoulder joint capsule**, causing **pain** and **progressive loss of both active and passive movement**; common between **40 and 60 years**, more in **women**, strongly associated with **diabetes** (also thyroid disease, after immobilisation, stroke, cardiac surgery).
+- **Capsular pattern** – greatest loss of **external rotation**, then **abduction**, then **internal rotation**.
+- **Phases** (overlapping, total **1–3 years**):
+  1. **Freezing (painful) phase** – increasing pain, especially at **night**, gradual stiffness – about **2–9 months**.
+  2. **Frozen (stiff) phase** – pain decreases but **stiffness** dominates – about **4–12 months**.
+  3. **Thawing phase** – gradual return of movement – about **5–24 months**.
+- **Rehabilitation (by phase, as prescribed)**:
+  - **Painful phase** – **pain relief** (heat, analgesics, steroid injection by doctor), **gentle pain-free ROM** – **pendulum (Codman's) exercises**, **active-assisted** exercises with a stick/wand; avoid aggressive stretching.
+  - **Stiff phase** – **progressive stretching** within tolerance – **wand exercises** (flexion, external rotation), **wall/finger climbing**, **towel stretch** (internal rotation behind the back), **cross-body stretch**, **pulley exercises**, **scapular** exercises; **joint mobilisation** by physiotherapist.
+  - **Thawing phase** – **strengthening** (rotator cuff with bands, scapular stabilisers), functional retraining.
+  - **Home programme** – short, frequent sessions (e.g. several times daily); **heat before** stretching; mild discomfort acceptable but not severe pain.
+- **Diabetes control** and **patience** – explain the long natural course; most people improve substantially.
+
+## 7. Sports injuries – sprains and strains
+- **Sprain** – injury to a **ligament** (joint to joint – e.g. **lateral ankle sprain** – **anterior talofibular ligament**, the most common sports injury); **strain** – injury to a **muscle or tendon** (e.g. **hamstring strain**, calf strain).
+- **Grades**:
+
+| Grade | Damage | Signs |
+|---|---|---|
+| **I (mild)** | Stretching/microscopic tears | Mild pain and swelling, no instability, full function soon |
+| **II (moderate)** | Partial tear | Moderate pain, swelling, bruising, some loss of function, mild laxity |
+| **III (severe)** | **Complete rupture** | Severe pain (or little pain if nerve fibres torn), marked swelling, **instability**, loss of function – may need surgery |
+
+- **Acute management – from PRICE/RICE to "PEACE & LOVE"** (Dubois & Esculier, 2020):
+  - **First days – PEACE**: **P**rotect (limit movement that increases pain for 1–3 days), **E**levate, **A**void anti-inflammatories (and ice used excessively) – they may impair healing, **C**ompress (bandage, taping), **E**ducate (active recovery, avoid unnecessary passive treatments).
+  - **After the first days – LOVE**: **L**oad (early, pain-guided loading and activity), **O**ptimism (positive expectations), **V**ascularisation (pain-free aerobic exercise), **E**xercise (restore mobility, strength and proprioception).
+  - **Ice** – may be used for short periods for **pain relief** (wrapped, **10–15 minutes**), never directly on skin.
+- **Rehabilitation stages** – (1) protection and pain control, (2) **ROM** and gentle loading, (3) **strengthening** (progressive, eccentric for hamstrings), (4) **proprioception/balance** (single-leg stance, wobble board – **reduces recurrence** of ankle sprains), (5) **sport-specific** drills (running, cutting, jumping), (6) **return to sport** criteria (full ROM, strength ≥ 90 % of the other side, functional tests, confidence).
+- **Prevention** – **warm-up programmes** (e.g. **FIFA 11+** reduces injuries in footballers), strength and balance training, appropriate footwear, gradual training load increases, adequate rest.
+- **Refer** – suspected **fracture** (Ottawa ankle rules – bone tenderness at specific points or inability to bear weight for 4 steps), **complete ruptures**, Achilles tendon rupture (positive **Thompson test**), knee injuries with locking/instability, head injuries (**concussion** – remove from play).
+
+## Summary
+- Rehabilitation optimises functioning and reduces disability; about 2.4 billion people could benefit, with low back pain the largest contributor; WHO Rehabilitation 2030 and WHA76.6 push for integration into primary care; assistants deliver physiotherapist-planned programmes within the ICF framework, supported in India by RBSK, NPHCE, Ayushman Arogya Mandirs, the RPwD Act and the NCAHP Act.
+- Most low back pain is non-specific; red flags (cauda equina, cancer, infection, fracture, progressive deficit) need urgent referral, yellow flags predict chronicity; management is education, staying active, tailored exercise, psychological approaches and early return to work; neck pain responds to posture correction, ROM, chin tucks, isometrics, scapular exercises and ergonomics.
+- Knee and hip OA are managed with education, strengthening (quadriceps, hip abductors), aerobic and balance exercise, weight loss and aids, with pain that settles within 24 hours acceptable, and practical Indian advice on squatting and toilets.
+- Fracture rehabilitation moves from protection during immobilisation (elevation, free-joint ROM, isometrics) to ROM and then strengthening and function, following the surgeon's weight-bearing orders (NWB, TTWB, PWB, WBAT, FWB), correct walking-aid fitting and gait, and watching for compartment syndrome, DVT and CRPS.
+- TKR rehabilitation includes early mobilisation, ankle pumps, quads, SLR, full extension and flexion of about 90° then 110–120°; THR rehabilitation follows approach-specific precautions (posterior – no flexion > 90°, no crossing, no internal rotation) with aids and dislocation awareness.
+- Frozen shoulder (capsular pattern ER > abduction > IR; freezing, frozen and thawing phases over 1–3 years; linked to diabetes) is managed with gentle pendulum and assisted exercises early and progressive stretching and strengthening later.
+- Sprains (ligaments) and strains (muscles/tendons) are graded I–III and managed with PEACE then LOVE, staged rehabilitation including proprioception, return-to-sport criteria, warm-up programmes such as FIFA 11+, and referral for suspected fractures or ruptures.
+
+## Check your understanding
+1. Define rehabilitation according to WHO.
+2. What is the role of a rehabilitation assistant?
+3. List five red flags in low back pain.
+4. What are yellow flags and why do they matter?
+5. List the core evidence-based treatments for non-specific low back pain.
+6. Name five exercises for knee osteoarthritis.
+7. What guidance can you give about pain during OA exercise?
+8. What exercises are done while a limb is in a cast?
+9. Define NWB, PWB and WBAT.
+10. How do you fit an elbow crutch or walking stick?
+11. Explain "up with the good, down with the bad".
+12. What are the typical knee ROM goals after TKR?
+13. List the posterior-approach hip precautions.
+14. Describe the three phases of frozen shoulder.
+15. Explain the PEACE & LOVE approach.
+
+## Answers
+1. A set of interventions designed to optimise functioning and reduce disability in individuals with health conditions in interaction with their environment.
+2. To carry out exercises and activities planned by the physiotherapist, observe and report responses, ensure safety, encourage and educate patients, document and refer back when things change.
+3. Saddle anaesthesia, new bladder or bowel dysfunction, history of cancer or unexplained weight loss, fever or infection risk, significant trauma or osteoporosis, progressive neurological deficit.
+4. Psychosocial factors such as fear-avoidance, catastrophising, low mood and job dissatisfaction that predict chronic pain and disability, so they must be addressed.
+5. Education and reassurance, staying active and avoiding bed rest, tailored exercise therapy, manual therapy as part of a package, psychological approaches for chronic pain and early return to work.
+6. Static quadriceps, straight leg raise, sit-to-stand, step-ups, mini-squats, hip abductor strengthening, cycling (any five).
+7. Mild pain (about 3–5/10 or less) that settles within 24 hours is acceptable; increasing pain or swelling the next day means reducing the load and informing the physiotherapist.
+8. Elevation, active movements of the joints above and below the cast, isometric exercises of the muscles inside the cast, breathing exercises and safe mobility with aids.
+9. NWB – no weight on the limb; PWB – a prescribed partial amount of body weight; WBAT – as much weight as is comfortable.
+10. The handle should be at the wrist crease with the arm by the side so that the elbow is bent 15–30° when holding it.
+11. Going upstairs, step up with the good leg first; going downstairs, lead with the crutches and affected leg.
+12. Full extension and about 90° flexion by discharge or 2 weeks, and about 110–120° by 6 weeks.
+13. No hip flexion beyond 90°, no crossing legs or adduction past the midline, and no internal rotation (for the period set by the surgeon).
+14. Freezing – increasing pain especially at night with developing stiffness (2–9 months); frozen – less pain but marked stiffness (4–12 months); thawing – gradual return of movement (5–24 months).
+15. In the first days, Protect, Elevate, Avoid anti-inflammatories, Compress and Educate; afterwards, Load, Optimism, Vascularisation and Exercise.
+
+=== Unit 2 – Neurological Conditions: Study Notes
+## What you will learn in this unit
+- Stroke – recovery stages and principles of rehabilitation
+- Positioning and mobility after stroke
+- Parkinson's disease rehabilitation
+- Spinal cord injury – basics of rehabilitation
+- Cerebral palsy – basics of rehabilitation
+- Peripheral nerve injuries
+
+> Why this matters to you: neurological conditions change how people move, feel and live. Recovery depends on many hours of practice – far more than therapists alone can provide. Assistants, nurses and families who position, move and practise with patients correctly every day make a huge difference to how much a person recovers.
+
+## 1. Stroke – stages of recovery
+- **Stroke** – sudden loss of brain function due to **ischaemia** (about **85 %**) or **haemorrhage**; a leading cause of **death and adult disability** worldwide and in India.
+- **Common impairments** – **hemiplegia/hemiparesis** (weakness of one side), **sensory loss**, **spasticity**, **poor balance**, **aphasia** (language), **dysarthria**, **dysphagia** (swallowing – risk of aspiration), **visual field loss**, **neglect** (ignoring one side – usually left neglect after right brain stroke), **cognitive and mood** changes (post-stroke depression), **fatigue**, **incontinence**, **shoulder pain**.
+- **Recovery pattern** – most recovery occurs in the **first 3 months**, continuing more slowly up to **6–12 months** and beyond; **neuroplasticity** – the brain reorganises with **repetitive, task-specific practice**.
+- **Brunnstrom stages of motor recovery** (classic description):
+
+| Stage | Features |
+|---|---|
+| **1** | **Flaccidity** – no voluntary movement |
+| **2** | **Spasticity begins**; basic **synergy** patterns appear as associated reactions |
+| **3** | **Spasticity peaks**; voluntary movement only in **synergy** patterns (e.g. flexor synergy of the arm) |
+| **4** | Spasticity declines; some movements **out of synergy** |
+| **5** | More complex movement combinations; synergies less dominant |
+| **6** | **Isolated joint movements**; spasticity minimal |
+| **7** | **Normal** motor function |
+
+- **Stroke rehabilitation principles** (e.g. AHA/ASA, NICE, Australian guidelines):
+  - **Stroke unit care** with a multidisciplinary team improves survival and independence.
+  - **Early mobilisation** – start **out-of-bed activity** within **24–48 hours** when medically stable, with **short, frequent** sessions (very early, high-dose mobilisation within the first 24 hours was **not** beneficial in the AVERT trial).
+  - **Task-specific, repetitive practice** of meaningful activities (sit-to-stand, walking, reaching, grasping), as much **practice** as tolerated.
+  - **Specific techniques** (as prescribed) – **constraint-induced movement therapy** (CIMT – restraining the good arm to force use of the affected arm, for selected patients), **mirror therapy**, **treadmill/gait training**, **balance training**, **strength training**, **electrical stimulation**, **robot-assisted** therapy.
+  - **Managing complications** – **shoulder subluxation/pain**, **spasticity** (stretching, positioning, splints, botulinum toxin by doctor), **contractures**, **pressure injuries**, **DVT**, **falls**, **aspiration pneumonia** (swallow screening before oral intake – report coughing/choking with food or drink), **depression**.
+  - **Family training** and **secondary prevention** (BP, diabetes, smoking, medications).
+
+## 2. Positioning and mobility after stroke
+- **Aims of positioning** – **comfort**, prevent **pressure injuries**, **contractures**, **shoulder pain**, **swelling**, **aspiration**, and encourage **normal alignment** and **awareness** of the affected side.
+- **Positioning principles**:
+  - **Change position at least every 2 hours** (more often if at risk of pressure injuries).
+  - **Lying on the affected side** – encourages **weight-bearing and sensory input** on the affected side; shoulder **brought forward (protracted)** – not lying directly on the point of the shoulder; good leg forward on a pillow.
+  - **Lying on the unaffected side** – affected arm **supported forward on a pillow** (shoulder protracted, elbow straight or slightly bent), affected leg forward on a pillow (hip and knee slightly bent).
+  - **Supine** – limited time (may increase extensor tone and aspiration risk); head slightly raised; pillow under the **affected shoulder/arm**; avoid pillows under knees for long periods.
+  - **Sitting in a chair** – hips well back, **upright** trunk, feet **flat** on the floor, affected arm **supported** on a table or pillow (not hanging – prevents **subluxation**).
+  - **Head of bed raised 30°** when eating or if swallowing is impaired (aspiration risk).
+- **Protecting the affected shoulder** – **never pull** on the affected arm when moving or lifting the patient; support the arm during transfers; use arm supports/lap trays; avoid **overhead pulley exercises** (can cause shoulder pain); report shoulder pain or swelling of the hand (**shoulder–hand syndrome**).
+- **Mobility progression (as prescribed)**:
+  1. **Bed mobility** – **rolling** to both sides, **bridging**, moving up the bed.
+  2. **Lying to sitting** – via side-lying, pushing up with the arm(s).
+  3. **Sitting balance** – static then dynamic (reaching).
+  4. **Sit-to-stand** – feet back, **lean forward** ("nose over toes"), equal weight on both legs where possible.
+  5. **Transfers** (bed ↔ chair/wheelchair/commode) – usually **towards the stronger side** at first; **pivot transfer**; **sliding board** for weaker patients; use **gait belts** and correct body mechanics; ensure brakes on wheelchairs.
+  6. **Standing balance** and **weight shifting**.
+  7. **Walking** – with physical assistance, **parallel bars**, **walking aids** (quad stick, hemi-walker), **ankle–foot orthosis (AFO)** for foot drop; **stairs** (up with the good, down with the affected).
+  8. **Upper limb** – reaching, grasping, functional tasks (eating, grooming).
+- **Preventing falls** – supervision, appropriate aids, footwear, clutter-free environment, call bell within reach, awareness of **neglect** (approach from the affected side to encourage attention, but place essential items within reach).
+
+## 3. Parkinson's disease
+- **Parkinson's disease (PD)** – a **progressive neurodegenerative** disorder due to loss of **dopamine**-producing neurons (substantia nigra); usually after **60 years**.
+- **Cardinal motor features ("TRAP")** – **T**remor at rest (pill-rolling), **R**igidity (lead-pipe/cogwheel), **A**kinesia/**bradykinesia** (slowness, reduced amplitude), **P**ostural instability (later); also **shuffling gait**, **festination**, **freezing of gait** (feet "stuck" – often at doorways, turns), **stooped posture**, **reduced arm swing**, **soft voice**, **micrographia**, **masked face**.
+- **Non-motor features** – depression, anxiety, sleep problems, constipation, orthostatic hypotension, cognitive impairment, pain, fatigue.
+- **Staging – Hoehn and Yahr** – **1** (unilateral), **2** (bilateral, no balance impairment), **3** (mild–moderate bilateral with postural instability, independent), **4** (severe disability, can still walk/stand unassisted), **5** (wheelchair or bed-bound unless aided).
+- **Rehabilitation (European Physiotherapy Guideline for PD; as prescribed)**:
+  - **Exercise** – regular **aerobic** exercise, **strength**, **flexibility** (especially trunk extension, hip flexors, hamstrings, calves), **balance** – exercise may slow functional decline.
+  - **Large-amplitude movement training** (e.g. **LSVT BIG**) – practising exaggerated, big movements; **LSVT LOUD** for voice (speech therapist).
+  - **Cueing strategies** – **external cues** to start and maintain movement: **visual** (lines/stripes on the floor to step over, laser canes), **auditory** (**metronome**, music rhythm, counting), **attentional** (thinking "big steps"); useful for **freezing**.
+  - **Cognitive movement strategies** – breaking complex movements (e.g. **rising from a chair**, **turning in bed**) into **simple steps** performed consciously.
+  - **Gait training** – longer steps, heel strike, arm swing, **wide turns** (walk in an arc rather than pivoting).
+  - **Falls prevention** – home safety, footwear, avoid **dual tasking** while walking (carrying and talking), balance training; **orthostatic hypotension** advice (rise slowly).
+  - **Timing** – exercise during "**on**" periods (when medication is working).
+  - **Tai chi**, **dance** (e.g. tango) and **boxing-based** classes are evidence-supported options.
+
+## 4. Spinal cord injury (SCI) – basics
+- **Causes** – **trauma** (falls – including **falls from trees and roofs**, **road traffic accidents**, diving into shallow water, violence) and **non-traumatic** (tuberculosis of the spine – important in India, tumours, degenerative disease, infections).
+- **Classification**:
+  - **Level of injury** – the lowest segment with normal function; **tetraplegia** (cervical injury – arms, trunk and legs affected) vs **paraplegia** (thoracic, lumbar or sacral – trunk and/or legs).
+  - **Completeness** – **ASIA Impairment Scale (AIS)**: **A** = complete (no motor or sensory function in **S4–S5**), **B** = sensory incomplete, **C** = motor incomplete (most key muscles below level < grade 3), **D** = motor incomplete (most ≥ grade 3), **E** = normal.
+- **Key complications and their prevention**:
+
+| Complication | Key points |
+|---|---|
+| **Pressure injuries** | **Pressure relief every 15–30 minutes** in a wheelchair (push-ups, leaning forward/sideways), **turning every 2–3 hours** in bed, pressure-relieving cushions/mattresses, daily **skin checks** with mirror |
+| **Autonomic dysreflexia** (injuries at **T6 or above**) | **Medical emergency** – sudden **very high BP**, **pounding headache**, flushing/sweating above the injury, **slow heart rate**, blocked nose; triggered by a stimulus below the injury (**full bladder/blocked catheter** – most common, **constipation**, tight clothing, pressure sore, ingrown toenail). **Sit the person upright**, lower legs, **loosen clothing**, **check and drain the bladder/catheter**, check bowel, monitor BP, call the doctor |
+| **Orthostatic hypotension** | Dizziness when sitting up – gradual elevation, **tilt table**, abdominal binder, compression stockings, leg raise if faint |
+| **Spasticity and contractures** | Daily **stretching**, **positioning**, splints, standing programmes |
+| **Bladder and bowel dysfunction** | **Intermittent catheterisation**, bowel programmes – risk of UTIs, kidney damage |
+| **Respiratory problems** (high cervical injuries) | Breathing exercises, **assisted cough**, secretion clearance |
+| **DVT** | Early mobilisation, stockings, anticoagulants (doctor) |
+| **Pain, depression, osteoporosis, heterotopic ossification** | Monitor and refer |
+
+- **Rehabilitation goals (depend on level)** – maximum **independence** in **bed mobility, transfers** (sliding board, depression transfers), **wheelchair skills** (propulsion, wheelies for kerbs, pressure relief), **ADLs**, **standing** (frames, orthoses), **walking** for some incomplete or low injuries (orthoses, aids), **home and vehicle modification**, **vocational rehabilitation**, **sexual health** and **psychological** support; lifelong **self-management** education.
+- **Handling** – during the acute stage, **spinal precautions** (log-rolling) as ordered; never move a suspected acute spinal injury without proper immobilisation.
+
+## 5. Cerebral palsy (CP) – basics
+- **Cerebral palsy** – a group of **permanent disorders of movement and posture** caused by **non-progressive** disturbances in the **developing fetal or infant brain** (before, during or soon after birth – e.g. **prematurity**, **birth asphyxia**, infections, jaundice/kernicterus, stroke).
+- **Types (by movement disorder)** – **spastic** (most common, about **70–80 %** – **hemiplegia, diplegia, quadriplegia**), **dyskinetic** (dystonia, athetosis), **ataxic**, **mixed**.
+- **Associated problems** – intellectual disability, epilepsy, vision/hearing problems, speech and feeding difficulties, drooling, contractures, hip dislocation, scoliosis, constipation, poor nutrition.
+- **Gross Motor Function Classification System (GMFCS)** – **Level I** (walks without limitations) to **Level V** (transported in a manual wheelchair; severe limitation of head and trunk control).
+- **Rehabilitation principles** – **early intervention** (high-risk infants), **family-centred** care, **goal-directed, activity-based** therapy in **play**, **home programmes** done by parents daily:
+  - **Positioning** – supported sitting, standing frames, side-lying, prone positioning; avoid "W-sitting" persistence.
+  - **Stretching** of tight muscles (calves, hamstrings, hip adductors), **strengthening**, **balance**.
+  - **Functional mobility** – rolling, crawling, sitting, standing, walking with aids (walkers, crutches), wheelchairs.
+  - **Orthoses** – **ankle–foot orthoses (AFOs)**, hand splints; **botulinum toxin** and surgery by doctors as needed.
+  - **Hand function**, **communication** (speech therapy, AAC devices), **feeding** support, **education** and **inclusion** (school), **assistive technology**.
+- **Carer education** – correct **handling** (lifting with good body mechanics, positioning for feeding), recognising problems (hip pain, seizures, chest infections).
+
+> In India: **District Early Intervention Centres (DEICs)** under **RBSK** screen and manage **developmental delays** and disabilities including CP; the **RPwD Act 2016** recognises **cerebral palsy** as a specified disability with entitlements (education, aids and appliances through schemes such as **ADIP**, UDID card).
+
+## 6. Peripheral nerve injuries
+- **Causes** – **trauma** (fractures, cuts, compression), **entrapment** (carpal tunnel syndrome), **leprosy** (still important in India – ulnar, median, common peroneal and facial nerves), **diabetes**, injections, prolonged pressure (e.g. "Saturday night palsy" of the radial nerve).
+- **Seddon classification**:
+
+| Type | Damage | Recovery |
+|---|---|---|
+| **Neurapraxia** | **Conduction block**, nerve intact (e.g. compression) | **Full recovery** in days to weeks |
+| **Axonotmesis** | **Axon damaged**, sheath intact | Recovery by **regeneration** – about **1 mm per day** (about 1 inch/month) – usually good |
+| **Neurotmesis** | **Complete division** of the nerve | **No recovery without surgical repair**; recovery incomplete |
+
+- **Common nerve injuries**:
+
+| Nerve | Typical cause | Deformity/signs | Rehabilitation (as prescribed) |
+|---|---|---|---|
+| **Radial nerve** | Fracture shaft of humerus, pressure | **Wrist drop** (cannot extend wrist and fingers) | **Cock-up (wrist extension) splint**, dynamic extension splint, ROM, strengthening as recovery occurs |
+| **Ulnar nerve** | Elbow injury, leprosy | **Claw hand** (ring and little fingers), weak grip, small-muscle wasting | Anti-claw splint, intrinsic muscle exercises, sensory protection |
+| **Median nerve** | Wrist cuts, **carpal tunnel syndrome**, leprosy | **Ape-thumb** deformity, loss of opposition, numbness thumb–index–middle fingers | Splints (night wrist splint for CTS), nerve and tendon gliding, opposition exercises |
+| **Common peroneal nerve** | Fibular neck fracture, pressure (tight casts, crossed legs), leprosy | **Foot drop** (cannot dorsiflex – high-stepping gait) | **AFO/foot-drop splint**, ankle ROM, stretching of calf, gait training |
+| **Facial nerve (Bell's palsy)** | Idiopathic, viral | Facial weakness, inability to close the eye | **Eye protection** (lubricants, taping at night), facial exercises, most recover within weeks–months |
+
+- **General rehabilitation principles** – **protect** anaesthetic (numb) skin (risk of burns, wounds – check daily, use protective gloves/footwear – crucial in **leprosy**), **maintain ROM** and prevent **contractures** (passive ROM, splints), **support** paralysed muscles (splints to prevent overstretching), **strengthen** muscles as **reinnervation** occurs, **sensory re-education**, **functional training** and adaptive devices; monitor for **recovery** (e.g. advancing **Tinel's sign**).
+
+> In India: India accounts for over **half of the world's new leprosy cases**; **Grade 2 disability** (visible deformity) in new cases is a key indicator. Under the **National Leprosy Eradication Programme (NLEP)**, **disability prevention and medical rehabilitation (DPMR)** includes **self-care** training (daily soaking, oiling and inspection of hands and feet), **protective footwear (MCR footwear)**, **splints** and **reconstructive surgery**.
+
+## Summary
+- Stroke (ischaemic about 85 %) causes hemiplegia, sensory loss, spasticity, balance, speech, swallowing, visual, neglect, cognitive and mood problems; most recovery occurs in the first 3 months through neuroplasticity; Brunnstrom's seven stages describe motor recovery; rehabilitation uses stroke units, early (24–48 hours), short frequent mobilisation, task-specific repetitive practice, techniques such as CIMT and mirror therapy, and complication management including swallowing safety.
+- Stroke positioning changes at least every 2 hours (affected-side lying with the shoulder forward, supported arm in sitting, head up 30° for eating), never pulling on the affected arm; mobility progresses from rolling and sitting balance to sit-to-stand, transfers, standing and walking with aids and AFOs, with falls and neglect precautions.
+- Parkinson's disease (TRAP features, freezing, non-motor symptoms; Hoehn and Yahr stages) is managed with aerobic, strength, flexibility and balance exercise, large-amplitude training, visual, auditory and attentional cueing, cognitive movement strategies, gait training with wide turns, falls prevention and exercise during "on" periods.
+- Spinal cord injury is classified by level (tetraplegia/paraplegia) and ASIA grades A–E; pressure relief every 15–30 minutes, turning every 2–3 hours, emergency management of autonomic dysreflexia (sit up, loosen clothing, check bladder), orthostatic hypotension care, spasticity, bladder/bowel and respiratory management support independence goals.
+- Cerebral palsy (non-progressive brain injury; spastic types 70–80 %; GMFCS I–V) needs early, family-centred, play-based therapy with positioning, stretching, strengthening, mobility aids, orthoses and inclusion, supported in India by DEICs and the RPwD Act.
+- Peripheral nerve injuries (neurapraxia, axonotmesis with about 1 mm/day regeneration, neurotmesis needing repair) cause wrist drop, claw hand, ape thumb, foot drop and facial palsy; rehabilitation protects numb skin, maintains ROM with splints, strengthens with reinnervation and retrains function, with leprosy self-care under NLEP.
+
+## Check your understanding
+1. List eight impairments that can follow a stroke.
+2. Describe Brunnstrom stages 1, 3 and 6.
+3. When should mobilisation start after stroke and what did the AVERT trial show?
+4. How should a patient be positioned lying on the affected side?
+5. Why must you never pull on the affected arm?
+6. List the steps of mobility progression after stroke.
+7. What does TRAP stand for in Parkinson's disease?
+8. Give three types of cueing used for freezing of gait.
+9. Define ASIA grade A and grade D.
+10. Describe the signs and immediate management of autonomic dysreflexia.
+11. How often should a wheelchair user with SCI relieve pressure?
+12. What is GMFCS?
+13. Describe the Seddon classification of nerve injuries.
+14. Which nerve injury causes foot drop and how is it managed?
+15. Why is skin protection important in leprosy-related nerve damage?
+
+## Answers
+1. Hemiplegia, sensory loss, spasticity, poor balance, aphasia, dysphagia, visual field loss, neglect, cognitive changes, depression, fatigue, incontinence, shoulder pain (any eight).
+2. Stage 1 – flaccidity with no voluntary movement; stage 3 – spasticity peaks with movement only in synergy patterns; stage 6 – isolated joint movements with minimal spasticity.
+3. Within 24–48 hours when medically stable, with short frequent sessions; AVERT showed that very early, high-dose mobilisation within 24 hours was not beneficial.
+4. Lying on the affected side with the affected shoulder brought forward (not lying on its point) and the good leg forward on a pillow.
+5. Pulling can injure the weak shoulder, causing subluxation and pain.
+6. Bed mobility and rolling, lying to sitting, sitting balance, sit-to-stand, transfers, standing balance and weight shifting, walking with aids and stairs.
+7. Tremor at rest, Rigidity, Akinesia/bradykinesia, Postural instability.
+8. Visual (lines on the floor), auditory (metronome or music) and attentional (thinking "big steps").
+9. A – complete, with no motor or sensory function in S4–S5; D – motor incomplete with most key muscles below the level at grade 3 or more.
+10. Sudden very high BP, pounding headache, flushing and sweating above the injury, slow pulse and blocked nose; sit the person upright, lower the legs, loosen clothing, check and drain the bladder or catheter, check the bowel, monitor BP and call the doctor.
+11. Every 15–30 minutes.
+12. The Gross Motor Function Classification System – five levels from I (walks without limitations) to V (transported in a wheelchair with severe limitation of head and trunk control).
+13. Neurapraxia – conduction block with full recovery; axonotmesis – axon damage with regeneration about 1 mm per day; neurotmesis – complete division needing surgical repair.
+14. Common peroneal nerve injury; managed with an AFO or foot-drop splint, ankle ROM, calf stretching and gait training.
+15. Numb skin cannot feel injury, so burns and wounds go unnoticed and can lead to ulcers, infection and deformity; daily self-care and protective footwear prevent this.
+
+=== Unit 3 – Cardio-respiratory Conditions: Study Notes
+## What you will learn in this unit
+- COPD and pulmonary rehabilitation
+- Post-COVID-19 rehabilitation
+- Phases of cardiac rehabilitation
+- Post-surgical chest care
+- Measuring exercise tolerance and monitoring safety during exercise
+
+> Why this matters to you: breathlessness makes people afraid to move, and moving less makes breathlessness worse. Pulmonary and cardiac rehabilitation break this cycle. They are among the most effective treatments in medicine – but only if exercise is prescribed, monitored and progressed safely.
+
+## 1. COPD and pulmonary rehabilitation
+- **Chronic obstructive pulmonary disease (COPD)** – persistent **airflow limitation** (chronic bronchitis, emphysema) usually due to **smoking** and, especially in India, **household air pollution** from **biomass fuel** (wood, dung, crop residue) and outdoor pollution; symptoms – **breathlessness**, **chronic cough**, sputum, **exacerbations**.
+- **The cycle of breathlessness** – breathlessness → **avoidance of activity** → **deconditioning** (weak muscles) → more breathlessness at lower effort → anxiety, isolation, depression.
+- **Pulmonary rehabilitation (PR)** – "**a comprehensive intervention based on thorough patient assessment followed by patient-tailored therapies, including exercise training, education and behaviour change**" (ATS/ERS); improves **exercise capacity**, **breathlessness**, **quality of life** and reduces **hospital admissions** (especially when started **after an exacerbation**). Typical programme – **6–12 weeks** (commonly **8 weeks**), **2–3 supervised sessions per week**, plus home exercise.
+- **Components**:
+  - **Assessment** – history, **dyspnoea grade (mMRC 0–4)**, **CAT** (COPD Assessment Test), **6-minute walk test** (section 5), SpO₂, comorbidities, goals.
+  - **Aerobic training** – **walking** (ground or treadmill), **cycling**; **20–30 minutes** (can be **interval** – short bouts with rests), **3–5 times a week**; intensity guided by **breathlessness score** (e.g. **Borg CR10 dyspnoea 3–4**, "moderate to somewhat severe") or 60–80 % of peak work rate.
+  - **Resistance training** – arms and legs (weights, bands, sit-to-stand), 2–3 sets of 8–12 repetitions.
+  - **Breathing techniques** – **pursed-lip breathing** (inhale through the nose, exhale slowly through pursed lips – about twice as long as inhalation – reduces breathlessness and air trapping), **breathing control/diaphragmatic breathing**, **recovery positions** (forward-leaning sitting or standing with arms supported – "**tripod**" position).
+  - **Airway clearance** (for sputum) – **active cycle of breathing technique (ACBT)** – breathing control, **thoracic expansion** exercises, **forced expiration technique (huffing)**; positioning; devices (e.g. oscillating PEP).
+  - **Education and self-management** – disease understanding, **inhaler technique** (check and correct – errors are very common), **action plans** for exacerbations, **energy conservation** (plan, pace, prioritise, position), **smoking cessation**, nutrition, **vaccination** (influenza, pneumococcal), **oxygen** use and safety (no smoking/flames), anxiety and panic control.
+- **Safety** – supplemental **oxygen** during exercise if prescribed (aim to keep **SpO₂ ≥ 88–90 %** or as per physician), monitor **SpO₂, HR**, breathlessness; **stop** for chest pain, severe breathlessness not settling, dizziness, SpO₂ falling below the prescribed limit; reschedule during **exacerbations**.
+- **Other chronic respiratory conditions** benefiting from PR – **bronchiectasis**, **interstitial lung disease**, **post-TB lung disease** (common in India), asthma, pre- and post-lung surgery.
+
+> In India: **COPD** is a leading cause of death; **household air pollution** (more than half of rural households have historically used solid fuels – reduced by schemes such as **Pradhan Mantri Ujjwala Yojana** for LPG) and **tobacco** are major causes. **Post-tuberculosis lung disease** affects many people who complete TB treatment; the **National TB Elimination Programme** recognises the need for **post-TB care**, including pulmonary rehabilitation.
+
+## 2. Post-COVID-19 rehabilitation
+- **Post-COVID-19 condition ("long COVID")** – WHO definition: symptoms usually starting within **3 months** of probable or confirmed SARS-CoV-2 infection, lasting **at least 2 months**, not explained by an alternative diagnosis.
+- **Common problems** – **fatigue**, **breathlessness**, **post-exertional symptom exacerbation (PESE)** (worsening of symptoms after physical or mental effort, often delayed by 12–72 hours), **cognitive dysfunction ("brain fog")**, **muscle weakness** (especially after ICU stay – **ICU-acquired weakness**), **joint pain**, **palpitations**, **orthostatic intolerance (e.g. POTS)**, **dysfunctional breathing**, sleep disturbance, anxiety, depression, PTSD, loss of smell.
+- **Rehabilitation approach (WHO 2021–2023 guidance)**:
+  - **Screen before exercise** – exclude **cardiac involvement** (myocarditis), **exercise-induced desaturation**, **orthostatic intolerance** and **PESE** – people with **PESE** should **not** follow standard **graded exercise** programmes.
+  - **Pacing and energy management** – "**stop, rest, pace**"; plan activities, alternate with rest, stay within the **energy envelope**, avoid "boom and bust".
+  - **Breathing pattern retraining** – diaphragmatic, nasal breathing, slow exhalation; **positions** for breathlessness.
+  - **Gradual return to activity** – **symptom-titrated** progression for those **without PESE** (e.g. phased return to exercise – starting with **very low-intensity** activities and progressing only if symptoms remain stable for several days).
+  - **Strength, balance and functional training** – especially after hospitalisation/ICU.
+  - **Cognitive strategies** – lists, routines, reducing multitasking; **psychological support**.
+  - **Return to work** – gradual, with workplace adjustments.
+- **Red flags during exercise/recovery** – **chest pain**, **palpitations with dizziness**, **SpO₂ drop** (e.g. **below 92 %** or a fall of **≥ 3 %** on exertion – per WHO guidance), **fainting**, **severe breathlessness**, new **leg swelling** – stop and refer to the doctor.
+
+## 3. Cardiac rehabilitation
+- **Cardiac rehabilitation (CR)** – a **multidisciplinary** programme of **exercise training**, **education**, **risk factor management** and **psychosocial support** for people with **coronary heart disease** (after MI, angioplasty/PCI, CABG), **heart failure**, valve surgery and other heart conditions; reduces **cardiovascular death and readmissions** and improves **quality of life**.
+- **Phases of cardiac rehabilitation**:
+
+| Phase | Setting and timing | Content |
+|---|---|---|
+| **Phase I – inpatient** | In hospital, from **day 1–2** after the event/surgery when stable | **Early mobilisation** (sitting, standing, walking short distances, stairs before discharge), **breathing exercises** and chest care (after surgery), **ROM** exercises, **education** (risk factors, medications, warning symptoms, activity at home), discharge planning |
+| **Phase II – early outpatient (supervised)** | Starts **1–4 weeks** after discharge; typically **6–12 weeks** (e.g. **2–3 sessions/week**) | **Supervised, monitored exercise** (HR, BP, symptoms, sometimes ECG), **individual exercise prescription**, education (diet, smoking cessation, stress, medicines), psychological support, return to work/driving/sexual activity advice |
+| **Phase III – maintenance (community/home)** | After phase II, **long-term** (some systems call lifelong maintenance **phase IV**) | **Independent** regular exercise in community or home settings, continued risk-factor control, support groups |
+
+- **Exercise prescription (FITT principle)**:
+  - **F**requency – **3–5 days per week** (aerobic), resistance **2–3 days**.
+  - **I**ntensity – **moderate**: **40–70 % of heart rate reserve**, or **RPE 11–14 on the Borg 6–20 scale** ("light" to "somewhat hard"), or the "**talk test**" (able to talk but not sing). Note – **beta-blockers** blunt the heart rate response, so **RPE** is especially useful.
+  - **T**ime – **20–60 minutes**, built up gradually, with **warm-up and cool-down of 5–10 minutes** (reduces risk of arrhythmias and ischaemia).
+  - **T**ype – **aerobic** (walking, cycling, stepping), plus **light resistance** (bands, light weights) once stable.
+- **Heart rate reserve (Karvonen) method** – **target HR = [(HRmax − HRrest) × % intensity] + HRrest** (HRmax may be estimated as 220 − age, but symptom-limited exercise testing is better).
+  - Example: age 60, resting HR 70; HRmax ≈ 160; at 50 % → (160 − 70) × 0.5 + 70 = **115 bpm**.
+- **Stop exercise and report** (warning signs) – **chest pain/angina**, **severe breathlessness**, **dizziness/light-headedness**, **palpitations/irregular pulse**, **nausea**, **pallor, cold sweat**, **unusual fatigue**, **fall in systolic BP > 10 mmHg** with increasing workload, **excessive rise in BP** (e.g. SBP > 220–250 mmHg per protocol), **SpO₂ < 88–90 %**, new ECG changes (if monitored). Know the **emergency plan** (call for help, **CPR**, **AED** location).
+- **Heart failure rehabilitation** – similar, with **lower starting intensity**, **fluid/weight monitoring** (sudden weight gain of > 2 kg in 3 days – report), and recognition of **decompensation** (increasing breathlessness, orthopnoea, oedema).
+
+## 4. Post-surgical chest care
+- **Why** – after **thoracic, cardiac** and **upper abdominal surgery**, anaesthesia, pain and immobility cause **reduced lung volumes**, **atelectasis** (lung collapse), **retained secretions**, **pneumonia**, **hypoxaemia**, **DVT/PE**, deconditioning – **postoperative pulmonary complications** (PPCs).
+- **Pre-operative education ("prehab")** – teaching **breathing exercises**, **supported cough**, **incentive spirometry**, early mobilisation plans – reduces PPCs.
+- **Post-operative chest care (as prescribed)**:
+  - **Early mobilisation** – sitting out of bed and walking **as early as possible** (often **day 1**) – the most effective intervention.
+  - **Deep breathing exercises** – **thoracic expansion** (slow deep breath in, **hold 3 seconds**, relaxed breath out), **3–5 breaths**, repeated **hourly** while awake.
+  - **Incentive spirometry** – visual feedback device encouraging slow deep breaths (e.g. 10 breaths per hour while awake) – as an **adjunct**, not a substitute for mobilisation.
+  - **Supported (splinted) cough and huff** – hold a **pillow/folded towel firmly** over the incision (or use a "cough lock"/hugging pillow after sternotomy) to reduce pain while coughing or huffing.
+  - **Positioning** – **upright sitting**, side-lying; avoid slumping.
+  - **Pain control** before chest physiotherapy – coordinate with nursing.
+  - **Circulatory exercises** – **ankle pumps**, quadriceps and gluteal contractions (DVT prevention).
+  - **Shoulder exercises** after thoracotomy (prevent stiffness).
+- **Sternal precautions after cardiac surgery (median sternotomy)** – traditionally: **avoid pushing/pulling with arms** (e.g. using arms to rise from chair or bed), **no lifting** of more than about **2–5 kg** (per surgeon), **no reaching both arms overhead or behind** – for about **6–8 weeks** while the sternum heals; many centres now use **"Keep Your Move in the Tube"** (keeping upper arms close to the body during activities) – **follow the local protocol**. Report sternal **clicking**, **wound discharge** or **fever**.
+- **Monitoring** – **SpO₂**, respiratory rate, breath sounds (by therapist), sputum (colour, amount), pain, **drains/lines/catheters** (take care during mobilisation), **orthostatic hypotension**.
+
+## 5. Exercise tolerance – testing and monitoring
+- **6-minute walk test (6MWT)** (ATS guidelines 2002) – the patient walks **as far as possible** in **6 minutes** along a flat **30-metre corridor**, turning around cones; **standardised encouragement** at each minute; rests allowed (timer continues); record **distance (m)**, **SpO₂, HR** (before, during if monitored, after), **Borg dyspnoea and fatigue**, rests, symptoms.
+  - **Healthy adults** typically walk about **400–700 m**; a change of about **30 m** is considered **clinically important** in chronic respiratory disease.
+  - **Contraindications/stop criteria** – recent unstable angina/MI, uncontrolled high BP or HR; **stop** for chest pain, intolerable dyspnoea, leg cramps, staggering, diaphoresis, pale appearance, SpO₂ below the safe limit.
+- **Other field tests** – **incremental shuttle walk test (ISWT)**, **1-minute or 30-second sit-to-stand test**, **2-minute step test**, **Timed Up and Go**.
+- **Borg scales**:
+
+| Scale | Range | Use | Target zone (typical) |
+|---|---|---|---|
+| **Borg RPE (6–20)** – rating of perceived exertion | 6 (no exertion) to 20 (maximal) | Exercise intensity (cardiac, general) | **11–14** (light to somewhat hard) for moderate training |
+| **Borg CR10 (0–10)** – category-ratio scale | 0 (nothing) to 10 (maximal) | **Breathlessness** or fatigue (respiratory) | **3–4** (moderate to somewhat severe) in PR |
+
+- **Talk test** – moderate intensity if the person **can talk but not sing**; too hard if they cannot speak in full sentences.
+- **mMRC dyspnoea scale** – **0** (breathless only with strenuous exercise) to **4** (too breathless to leave the house or breathless when dressing).
+- **Monitoring during exercise** – **HR** (pulse/oximeter), **SpO₂**, **BP** (before, during for cardiac patients, after), **symptoms** (RPE, dyspnoea), **appearance** (colour, sweating), **ECG** in monitored settings; record **pre-exercise**, **peak** and **recovery** values.
+- **Pre-exercise checks** – resting HR, BP, SpO₂ within **safe limits** set by the physiotherapist/doctor (e.g. resting SBP not > 180–200 mmHg or DBP > 100–110 mmHg; resting HR not > 120 bpm; no new chest pain; blood glucose in diabetics – **avoid exercise if < 70 mg/dL** without carbohydrate, or very high with ketones), medication taken, appropriate clothing and footwear, inhaler/GTN spray available.
+
+## Summary
+- COPD (smoking and, in India, biomass smoke) causes breathlessness and a cycle of deconditioning; pulmonary rehabilitation (6–12 weeks, 2–3 supervised sessions weekly) combines assessment (mMRC, CAT, 6MWT), aerobic and resistance training guided by dyspnoea scores, pursed-lip and diaphragmatic breathing, recovery positions, ACBT airway clearance, education on inhalers, action plans, energy conservation, smoking cessation and oxygen, with safety monitoring; it also helps bronchiectasis, ILD and post-TB lung disease.
+- Post-COVID-19 condition (symptoms lasting ≥ 2 months) includes fatigue, breathlessness, PESE, brain fog, weakness and orthostatic intolerance; rehabilitation screens for cardiac problems, desaturation and PESE, uses pacing, breathing retraining, symptom-titrated return to activity (not graded exercise when PESE is present), strength work and cognitive and psychological support, stopping for red flags.
+- Cardiac rehabilitation has phase I (inpatient early mobilisation and education), phase II (supervised outpatient exercise for 6–12 weeks) and phase III (long-term maintenance); exercise follows FITT – 3–5 days, moderate intensity (40–70 % HRR, RPE 11–14, talk test), 20–60 minutes with 5–10 minute warm-up and cool-down, aerobic plus light resistance – with Karvonen calculations and clear stop criteria.
+- Post-surgical chest care prevents PPCs through pre-operative education, early mobilisation, deep breathing, incentive spirometry, supported cough, positioning, pain control, circulatory exercises and sternal precautions (or "Keep Your Move in the Tube") after sternotomy.
+- Exercise tolerance is measured with the 6MWT (30 m corridor, standard encouragement, about 30 m clinically important change), shuttle, sit-to-stand and step tests; Borg RPE (6–20), Borg CR10, the talk test and mMRC guide intensity, with HR, SpO₂, BP and symptoms monitored and pre-exercise safety checks.
+
+## Check your understanding
+1. Explain the cycle of breathlessness in COPD.
+2. List the components of pulmonary rehabilitation.
+3. Describe pursed-lip breathing and its benefit.
+4. What is ACBT?
+5. What is post-exertional symptom exacerbation and why does it matter?
+6. List three red flags during post-COVID rehabilitation.
+7. Describe the three phases of cardiac rehabilitation.
+8. Explain the FITT principle for cardiac rehabilitation.
+9. Calculate the target heart rate at 60 % HRR for a 50-year-old with a resting HR of 80.
+10. List six reasons to stop exercise in a cardiac patient.
+11. Why is early mobilisation important after surgery?
+12. What are sternal precautions?
+13. How is a 6-minute walk test performed?
+14. Compare the Borg RPE and CR10 scales.
+
+## Answers
+1. Breathlessness leads to avoiding activity, which causes deconditioning, so breathlessness occurs at lower effort, increasing anxiety and inactivity.
+2. Assessment, aerobic and resistance exercise training, breathing techniques, airway clearance, education and self-management (inhalers, action plans, energy conservation, smoking cessation, nutrition, vaccination, oxygen) and psychosocial support.
+3. Breathing in through the nose and out slowly through pursed lips for about twice as long; it reduces breathlessness and air trapping.
+4. The active cycle of breathing technique – breathing control, thoracic expansion exercises and the forced expiration technique (huffing) to clear sputum.
+5. Worsening of symptoms after physical or mental effort, often delayed; people with PESE should not follow standard graded exercise and need pacing instead.
+6. Chest pain, palpitations with dizziness, oxygen saturation falling below 92 % or by 3 % or more, fainting, severe breathlessness, new leg swelling (any three).
+7. Phase I – inpatient early mobilisation and education; phase II – supervised, monitored outpatient exercise and education for 6–12 weeks; phase III – long-term independent maintenance.
+8. Frequency 3–5 days a week, Intensity moderate (40–70 % HRR or RPE 11–14), Time 20–60 minutes with warm-up and cool-down, Type aerobic plus light resistance.
+9. HRmax ≈ 170; (170 − 80) × 0.6 + 80 = 134 beats per minute.
+10. Chest pain, severe breathlessness, dizziness, palpitations or irregular pulse, nausea, pallor or cold sweat, fall in systolic BP with increasing workload, excessive BP rise, low oxygen saturation.
+11. It improves lung volumes and clears secretions, preventing atelectasis, pneumonia, DVT and deconditioning – the most effective intervention against postoperative pulmonary complications.
+12. Restrictions after median sternotomy (for about 6–8 weeks) – avoiding pushing or pulling with the arms, lifting more than about 2–5 kg and reaching both arms overhead or behind – or the newer "Keep Your Move in the Tube" approach.
+13. The patient walks as far as possible for 6 minutes along a flat 30 m corridor with standardised encouragement, resting if needed; distance, SpO₂, HR, Borg scores and symptoms are recorded.
+14. Borg RPE runs from 6 to 20 and rates overall exertion (target 11–14 for moderate training); Borg CR10 runs from 0 to 10 and rates breathlessness or fatigue (target 3–4 in pulmonary rehabilitation).
+
+
+=== Unit 4 – Geriatric Rehabilitation: Study Notes
+## What you will learn in this unit
+- Ageing and function – why older people need a different approach
+- Falls and balance – risk assessment and prevention exercise
+- Frailty – recognition and rehabilitation
+- Osteoporosis – safe exercise and fracture prevention
+- Arthritis in older people
+- Maintaining independence – ADLs, aids and home adaptation
+
+> Why this matters to you: the world's population is ageing fast, and older people are the largest group using rehabilitation services. A fall, a fracture or a short hospital stay can be the start of a downward spiral. Good rehabilitation keeps older people walking, confident and living in their own homes.
+
+## 1. Ageing and function
+- **Population ageing** – by **2030**, **1 in 6 people** worldwide will be **60 or older**; by **2050** the number of people aged 60+ will reach about **2.1 billion** (WHO). The UN declared **2021–2030 the Decade of Healthy Ageing**.
+- **Healthy ageing (WHO)** – "the process of developing and maintaining the **functional ability** that enables wellbeing in older age"; functional ability depends on **intrinsic capacity** (physical and mental capacities) and the **environment**.
+- **WHO ICOPE (Integrated Care for Older People)** – screening and care pathways for declines in **intrinsic capacity** – **mobility**, **cognition**, **vitality (nutrition)**, **vision**, **hearing**, **psychological** wellbeing (depression) – plus continence and social care.
+- **Normal age-related changes relevant to rehabilitation**:
+
+| System | Change | Effect on function |
+|---|---|---|
+| **Muscle** | **Sarcopenia** – loss of muscle mass and strength (about **1–2 % per year** after 50; power declines faster) | Difficulty rising, climbing stairs, slower walking, falls |
+| **Bone** | Loss of bone density | **Osteoporosis**, fragility fractures |
+| **Joints** | Cartilage wear, stiffness | Pain, reduced ROM |
+| **Nervous system** | Slower reaction time, reduced proprioception and vibration sense | Poor balance, falls |
+| **Cardiovascular** | Reduced maximal HR and cardiac output, **orthostatic hypotension** | Fatigue, dizziness on standing |
+| **Respiratory** | Reduced elasticity, weaker cough | Reduced endurance, infections |
+| **Senses** | Reduced vision, hearing | Falls, communication difficulties |
+| **Cognition** | Slower processing; dementia risk rises with age (not normal ageing) | Learning new exercises may need more repetition |
+
+- **Key principle** – older people **respond well to exercise** – strength gains occur even in people in their **90s**; "**it is never too late**".
+- **Hospital-associated deconditioning** – older adults lose strength rapidly in bed (bed rest can cost several per cent of leg strength per day); **early mobilisation** and avoiding unnecessary bed rest are essential ("**get up, get dressed, get moving**").
+- **Communication tips** – face the person, speak clearly (not shouting), check hearing aids and glasses, give **one instruction at a time**, demonstrate, allow extra time, use **written/pictorial** handouts, involve carers, respect dignity – address the person, not only the carer.
+
+> In India: the population aged **60+** was about **10 %** (around **149 million**) in **2022** and is projected to reach about **20 %** by **2050** (India Ageing Report 2023, UNFPA). The **National Programme for Health Care of the Elderly (NPHCE)** provides **geriatric clinics and physiotherapy/rehabilitation units** at district hospitals, services at CHCs, and **regional geriatric centres**; **Ayushman Arogya Mandirs** include **elderly care** in the primary health package; the **Maintenance and Welfare of Parents and Senior Citizens Act, 2007** gives legal protection; and **AB PM-JAY** has been extended to **all citizens aged 70 and above** (2024) regardless of income.
+
+## 2. Falls and balance
+- **Burden** – about **28–35 %** of people aged **65+** fall each year, rising to **32–42 %** over 70 (WHO); falls are the **second leading cause of unintentional injury deaths** worldwide; consequences include **hip fracture**, head injury, **fear of falling**, loss of confidence, reduced activity, **long lies** (unable to get up – dehydration, pressure injuries), care-home admission.
+- **Risk factors** – **multifactorial**:
+  - **Intrinsic** – **previous falls** (strongest predictor), **muscle weakness**, **gait and balance problems**, **age**, **visual impairment**, **cognitive impairment**/dementia, **orthostatic hypotension**, **urinary incontinence/urgency**, foot problems, **Parkinson's**, stroke, **arthritis**, depression, **fear of falling**.
+  - **Medicines** – **polypharmacy** (4 or more medicines), **sedatives/hypnotics**, **antidepressants**, **antipsychotics**, antihypertensives, diuretics, opioids – "**fall-risk-increasing drugs**".
+  - **Extrinsic/environmental** – poor **lighting**, **slippery floors** (wet bathrooms), **loose rugs**, clutter, **lack of grab bars**, steep stairs without rails, inappropriate **footwear** (loose slippers), unsafe walking aids, **pets**.
+  - **Behavioural** – rushing to the toilet, climbing on stools, alcohol.
+- **World Falls Guidelines (2022)** – **opportunistic case-finding** (ask all older adults about falls), **risk stratification** (low, intermediate, high), and for high-risk people a **multifactorial falls risk assessment and intervention**.
+- **Screening questions** – "Have you **fallen in the past year**?", "Do you feel **unsteady** when standing or walking?", "Do you **worry about falling**?"
+- **Balance and gait tests**:
+
+| Test | How | Interpretation (typical cut-offs) |
+|---|---|---|
+| **Timed Up and Go (TUG)** | Rise from a chair, walk **3 m** at usual pace, turn, walk back, sit down | **≥ 12 seconds** (World Falls Guidelines) suggests increased fall risk |
+| **30-second chair stand** | Number of full stands from a chair in 30 s, arms crossed | Below age norms (e.g. **< 12** for age 60–64, **< 8** for 85–89) = increased risk |
+| **Four-stage balance test** | Feet side-by-side, semi-tandem, **tandem**, **single-leg** – hold each 10 s | Unable to hold **tandem stance for 10 s** = increased risk |
+| **Berg Balance Scale** | **14 items**, scored 0–4, **maximum 56** | **≤ 45** often used to indicate fall risk |
+| **Gait speed** | Usual pace over 4 m (or 10 m) | **< 0.8 m/s** indicates increased risk of poor outcomes |
+| **Short Physical Performance Battery (SPPB)** | Balance, gait speed, chair stands – **0–12** | **≤ 9** suggests frailty/mobility limitation |
+
+- **Interventions (evidence-based)**:
+  - **Exercise** – the **single most effective** intervention: programmes with **balance and functional exercises** plus **strength** training, at least **3 times a week**, progressed over time, continued long-term (at least **3 hours per week** in total; benefits after about **12 weeks**) – e.g. **Otago Exercise Programme** (home-based – reduces falls by about **35 %**), **tai chi**, **FaME**, group classes. **Walking alone** is **not** an effective falls-prevention exercise for high-risk people.
+  - **Medication review** – reduce fall-risk-increasing drugs (doctor/pharmacist).
+  - **Home hazard assessment and modification** (occupational therapist) – most effective for **high-risk** people.
+  - **Vision** – cataract surgery, avoid **multifocal glasses** when walking outdoors.
+  - **Footwear and foot care** – well-fitting, closed-heel shoes, thin firm soles.
+  - **Orthostatic hypotension management** – rise slowly, fluids, medication review.
+  - **Continence** management, **vitamin D** (in deficient people), **cardiac** assessment for unexplained falls/syncope.
+  - **Education** – what to do after a fall, **personal alarms**, **getting up from the floor** technique.
+- **Getting up from the floor (if uninjured)** – (1) stay calm, check for injury; (2) **roll onto the side**; (3) **get onto hands and knees** (crawl to a sturdy chair); (4) place hands on the chair seat; (5) bring the **stronger leg forward** (half-kneel); (6) push up and **turn to sit** on the chair; rest. **If injured or unable** – call for help, keep warm, move to relieve pressure, wait for help. **Carers** should **not lift** a fallen person manually – use help, lifting cushions/hoists where available, after checking for injury.
+- **Fear of falling** – measured with **FES-I** (Falls Efficacy Scale – International); address with graded exposure, practice of balance and floor-rise, education.
+
+## 3. Frailty
+- **Frailty** – "a clinically recognisable state of **increased vulnerability** resulting from **age-associated decline in reserve and function** across multiple physiological systems such that the ability to cope with everyday or acute stressors is compromised" (WHO); frail older people may have a **minor event** (e.g. a urinary infection or new medicine) cause a **major change** in health (e.g. immobility, delirium, falls).
+- **Frailty is not inevitable** and is **potentially reversible**, especially early (**pre-frailty**).
+- **Recognition**:
+  - **Fried frailty phenotype** – **5 criteria**: **unintentional weight loss** (≥ 4.5 kg or 5 % in a year), **self-reported exhaustion**, **weak grip strength**, **slow walking speed**, **low physical activity**; **3 or more = frail**, **1–2 = pre-frail**.
+  - **Clinical Frailty Scale (CFS – Rockwood)** – **1 (very fit)** to **9 (terminally ill)**; **5 = mildly frail**, 6 = moderately frail, 7 = severely frail.
+  - **Quick tools** – gait speed **< 0.8 m/s**, **TUG > 10–12 s**, PRISMA-7 questionnaire, **grip strength** (dynamometer).
+- **Frailty syndromes (geriatric giants)** – **falls**, **immobility**, **delirium** (acute confusion), **incontinence**, **susceptibility to medication side effects**.
+- **Interventions**:
+  - **Multicomponent exercise** – **progressive resistance training** (the most important component – e.g. 2–3 sets of 8–12 repetitions at moderate intensity, **2–3 times a week**), **balance**, **gait** and **functional** training (sit-to-stand, stairs), **aerobic** activity – adapted to the person (chair-based if needed), with gradual progression.
+  - **Nutrition** – adequate **protein** (about **1.0–1.2 g/kg/day** for older adults, more if ill), energy, vitamin D; screen for malnutrition (**MNA – Mini Nutritional Assessment**); address dental and swallowing problems.
+  - **Medication review** (deprescribing).
+  - **Comprehensive Geriatric Assessment (CGA)** – multidimensional, multidisciplinary assessment (medical, functional, psychological, social, environmental) with a care plan – improves outcomes.
+  - **Social engagement**, managing **loneliness**, carer support.
+- **In hospital** – prevent **delirium** (orientation, glasses/hearing aids, sleep, hydration, mobility) and **deconditioning** (mobilise, sit out for meals, walk to the toilet).
+
+## 4. Osteoporosis
+- **Osteoporosis** – a skeletal disease of **low bone mass** and **micro-architectural deterioration**, leading to **fragility** and **fractures** from **low-trauma** events (falling from standing height or less).
+- **Diagnosis** – **DEXA** (dual-energy X-ray absorptiometry) **T-score ≤ −2.5** = osteoporosis; **−1.0 to −2.5** = osteopenia (low bone mass); **FRAX** tool estimates **10-year fracture probability**.
+- **Common fractures** – **vertebral** (compression – loss of **height**, **kyphosis** "dowager's hump", back pain – many are unnoticed), **hip** (neck of femur – high mortality, about **20–30 % within a year**), **wrist** (distal radius – Colles' fracture, often the **first** fragility fracture), proximal humerus, pelvis.
+- **Risk factors** – **female sex** (especially **post-menopause**), **age**, **previous fragility fracture**, **family history** (parental hip fracture), **low BMI**, **smoking**, **alcohol**, **long-term corticosteroids**, **rheumatoid arthritis**, **early menopause**, **low calcium and vitamin D**, **physical inactivity**, some medicines (anticonvulsants, aromatase inhibitors), hyperthyroidism.
+- **Exercise for bone health (e.g. Royal Osteoporosis Society "Strong, Steady and Straight" consensus, 2019)**:
+  - **Strong** – **muscle strengthening** (progressive resistance) **2–3 times a week** for all major muscle groups.
+  - **Bone loading – impact exercise** – for people **without previous vertebral fractures** and who can tolerate it: **moderate impact** (e.g. **jogging on the spot**, **stamping**, skipping, heel drops), building up to about **50 moderate impacts** on most days; for those with fractures or frailty – **low impact** (brisk walking, stair climbing, heel raises) as tolerated.
+  - **Steady** – **balance training** (tai chi, dance, Otago) – reduces falls.
+  - **Straight** – **posture** exercises (back extensor strengthening, chin tucks, scapular retraction) and **spine-sparing techniques** in daily activities.
+- **Precautions (especially with vertebral fractures or high risk)** – **avoid** repeated or loaded **forward bending (spinal flexion)** combined with **twisting** – e.g. sit-ups, toe touches, lifting heavy objects with a bent back; teach **hip-hinge** movement (bending at the hips and knees with a straight back); avoid high-risk activities for falls.
+- **Vertebral fracture pain** – short-term rest in comfortable positions, gentle mobilisation, breathing exercises, pain relief, posture support, gradual return to activity; **hydrotherapy** can help.
+- **Other measures** – **calcium** (about **1000–1200 mg/day** – diet first – milk, curd, paneer, ragi, sesame, leafy greens, small fish with bones), **vitamin D** (sunlight exposure, supplements when deficient), **protein**, **stop smoking**, limit **alcohol**, **falls prevention**, **medicines** (bisphosphonates, denosumab etc. – doctor), **hip protectors** for high-risk care-home residents.
+- **Fracture Liaison Services** – identify people with a fragility fracture and ensure osteoporosis assessment and treatment to **prevent the next fracture**.
+
+> In India: osteoporosis is common and occurs **earlier** – often **10–20 years earlier** than in Western populations – with widespread **vitamin D deficiency** despite sunshine (indoor lifestyles, skin coverage, pollution, darker skin), low calcium intake and limited access to DEXA. Hip fractures in older adults frequently lead to **long immobility** at home; early surgery and **home-based rehabilitation** reduce complications.
+
+## 5. Arthritis in older people
+- **Osteoarthritis** – the commonest arthritis in older people (Unit 1); with ageing, **multiple joints** and **comorbidities** (heart disease, diabetes, obesity, falls risk) complicate management.
+- **Rheumatoid arthritis (RA)** – **autoimmune**, **inflammatory**, **symmetrical polyarthritis** of **small joints** (hands, wrists, feet) and larger joints; **prolonged morning stiffness** (> 1 hour), swelling, fatigue; deformities (**ulnar deviation**, **swan-neck**, **boutonnière**); **disease-modifying drugs** (doctor) have transformed outcomes.
+  - **Rehabilitation** – **flare (active inflammation)**: **rest** inflamed joints, **gentle ROM** (to prevent stiffness – **avoid** vigorous exercise), **splints** (wrist/hand resting splints), **cold**; **remission/stable**: **strengthening**, **aerobic** exercise, **ROM**, **hand exercises**, **joint protection** principles.
+  - **Cervical spine** – **atlanto-axial instability** in long-standing RA – **avoid** forceful neck movements; report neck pain with neurological symptoms.
+- **Gout** – sudden, severe joint inflammation (often the **big toe**) due to **uric acid crystals**; rest the joint in an acute attack, then mobilise.
+- **Joint protection and energy conservation principles** (for all arthritis):
+  - **Respect pain** – pain lasting more than **1–2 hours** after activity means it was too much.
+  - **Use larger, stronger joints** (carry bags on the forearm or shoulder rather than with fingers; push doors with the shoulder/hip).
+  - **Avoid prolonged static positions** and **tight gripping**; change position regularly.
+  - **Use adaptive equipment** – **thick-handled** cutlery and pens, jar openers, tap turners, kettle tippers, long-handled reachers, raised toilet seats, perching stools.
+  - **Balance rest and activity** – **pacing**, plan the day, spread heavy tasks across the week, sit for tasks.
+  - **Maintain ideal body weight**.
+- **Heat and cold** – **heat** (warm packs, warm water) for **stiffness** and before exercise; **cold** for **acute inflammation/swelling**; always check skin sensation and use a barrier (older skin burns more easily).
+- **Aquatic therapy (hydrotherapy)** – warm water reduces joint loading and pain, allowing exercise – very useful for arthritis.
+
+## 6. Maintaining independence
+- **Activities of daily living (ADLs)**:
+  - **Basic (personal) ADLs** – **bathing**, **dressing**, **toileting**, **transferring**, **continence**, **feeding**, grooming, mobility – measured by the **Barthel Index** (**0–100**) or **Katz Index**.
+  - **Instrumental ADLs (IADLs)** – **cooking**, **shopping**, **managing money**, **medications**, **using the telephone**, **housework**, **transport/travel**, laundry – measured by the **Lawton IADL Scale**.
+- **Reablement** – short-term, intensive, **goal-focused** support at home to help people **regain skills and confidence** (e.g. after hospital discharge) – "**doing with**, not **doing for**"; reduces long-term care needs.
+- **Assistive products** – WHO **Priority Assistive Products List** (e.g. walking aids, wheelchairs, hearing aids, spectacles, pill organisers, shower chairs, commodes, grab bars) – **only about 1 in 10** people who need assistive technology have access in many low- and middle-income countries (WHO GReAT report 2022).
+- **Walking aids for older people**:
+
+| Aid | Support level | Notes |
+|---|---|---|
+| **Single-point stick** | Least support – balance and mild pain relief | Held in the **hand opposite** the weaker/painful leg; height at the wrist crease |
+| **Quadripod/tripod stick** | More stable base | Useful after stroke; flat side away from the body |
+| **Walking frame (Zimmer frame)** | High stability – must be lifted | For poor balance; walk "into" the frame, not behind it |
+| **Wheeled walker (2 or 4 wheels – rollator)** | Smoother walking, less effort | Rollators have **brakes and a seat** – teach to **lock brakes before sitting** |
+| **Wheelchair** | For those unable to walk safely or long distances | Correct size, cushion, brakes, footplates |
+
+- **Home adaptations** – **grab bars** near the toilet and in the shower, **non-slip mats**, **shower chair/bath board**, **raised toilet seat or commode**, **handrails on both sides** of stairs, **good lighting** (night lights to the toilet), remove **loose rugs and clutter**, frequently used items at **waist to shoulder height**, chairs with **arms** and suitable **height**, bed at the right height (feet flat when sitting), **personal alarm** or mobile phone within reach, ramps for wheelchair users.
+- **Cognitive impairment and dementia** – keep routines, simple step-by-step instructions, demonstration, familiar environment, exercise remains beneficial (may slow decline), supervision for safety, carer involvement; recognise **delirium** (sudden confusion) – report urgently.
+- **Continence** – pelvic floor exercises (taught by physiotherapists), timed toileting, accessible toilets and clothing – incontinence is a major reason for falls and care-home admission.
+- **Social participation** – loneliness and isolation harm health; encourage **group exercise**, community groups, senior citizen associations, intergenerational activities, **day-care centres**.
+- **Elder abuse** – physical, psychological, financial, sexual abuse and **neglect**; signs – unexplained injuries, fear of carer, poor hygiene, missing money; **report** through proper channels (in India – **Elder Line 14567**).
+
+> In India: most older people live with **family**; carers are usually **untrained women family members**. Teaching families **safe transfers**, **home exercises** and **home modifications** that fit local homes (e.g. **floor-level living**, **Indian-style toilets**, **steps at entrances**) is a key part of rehabilitation. Assistive devices are provided free or subsidised under the **ADIP scheme** and **Rashtriya Vayoshri Yojana** (aids for senior citizens from BPL families); **Elder Line – 14567** is the national helpline for senior citizens.
+
+## Summary
+- Populations are ageing (1 in 6 people 60+ by 2030; India about 10 % now and 20 % by 2050); healthy ageing means maintaining functional ability through intrinsic capacity and environment (WHO ICOPE); ageing brings sarcopenia, bone loss, slower reactions and orthostatic hypotension, but older people respond well to exercise, and hospital deconditioning must be prevented; NPHCE, Ayushman Arogya Mandirs, PM-JAY for 70+ and the 2007 Act support older Indians.
+- About a third of people over 65 fall yearly; risk is multifactorial (previous falls, weakness, balance, vision, cognition, medicines, environment); screening uses questions and tests such as TUG ≥ 12 s, 30-second chair stand, four-stage balance, Berg ≤ 45, gait speed and SPPB; strength and balance exercise (e.g. Otago, tai chi, 3 hours a week) is the most effective intervention, alongside medication review, home modification, vision, footwear and teaching how to get up from the floor.
+- Frailty (Fried phenotype ≥ 3 criteria; Clinical Frailty Scale 1–9) increases vulnerability but is potentially reversible with multicomponent exercise led by progressive resistance training, adequate protein, deprescribing, comprehensive geriatric assessment and delirium and deconditioning prevention.
+- Osteoporosis (T-score ≤ −2.5) causes vertebral, hip and wrist fractures; "Strong, Steady and Straight" exercise combines strengthening, appropriate impact, balance and posture, avoiding loaded flexion with twisting, with calcium, vitamin D, lifestyle measures and fracture liaison services; it occurs earlier in India with common vitamin D deficiency.
+- Arthritis in older people includes OA, RA (rest and gentle ROM in flares, strengthening in remission, cervical precautions) and gout; joint protection, energy conservation, adaptive equipment, heat or cold and hydrotherapy help.
+- Independence is measured with the Barthel and Lawton scales and promoted through reablement, assistive products, correctly used walking aids, home adaptations, dementia-friendly approaches, continence care, social participation and recognition and reporting of elder abuse (Elder Line 14567), with Indian family carers trained and aids provided under ADIP and Rashtriya Vayoshri Yojana.
+
+## Check your understanding
+1. Define healthy ageing according to WHO.
+2. List five age-related changes that affect function.
+3. Why is bed rest harmful for older people in hospital?
+4. List six risk factors for falls.
+5. Describe the Timed Up and Go test and its cut-off.
+6. What is the most effective intervention to prevent falls?
+7. Describe how an uninjured older person can get up from the floor.
+8. List the five Fried frailty criteria.
+9. What does a DEXA T-score of −2.8 mean?
+10. Explain "Strong, Steady and Straight".
+11. Which movements should people with vertebral fractures avoid?
+12. How does rehabilitation differ between an RA flare and remission?
+13. Give four joint protection principles.
+14. Differentiate basic ADLs and instrumental ADLs, with a scale for each.
+15. List six home adaptations that reduce falls.
+
+## Answers
+1. The process of developing and maintaining the functional ability that enables wellbeing in older age.
+2. Sarcopenia, bone loss, joint stiffness, slower reaction time and reduced proprioception, orthostatic hypotension, reduced vision and hearing, reduced endurance (any five).
+3. Older adults lose muscle strength rapidly in bed, leading to deconditioning, falls, loss of independence and other complications.
+4. Previous falls, muscle weakness, balance and gait problems, visual impairment, cognitive impairment, orthostatic hypotension, polypharmacy and sedatives, environmental hazards, poor footwear, fear of falling (any six).
+5. The person rises from a chair, walks 3 m, turns, walks back and sits down; 12 seconds or more suggests increased fall risk.
+6. Exercise with balance, functional and strength components, at least three times a week (about 3 hours a week), progressed and continued long-term.
+7. Stay calm and check for injury, roll onto the side, get onto hands and knees, crawl to a sturdy chair, place hands on the seat, bring the stronger leg forward, push up and turn to sit.
+8. Unintentional weight loss, self-reported exhaustion, weak grip strength, slow walking speed and low physical activity.
+9. Osteoporosis (T-score ≤ −2.5).
+10. Strong – strengthening exercise; Steady – balance training to prevent falls; Straight – posture exercises and spine-sparing techniques, with appropriate impact exercise for bone.
+11. Repeated or loaded forward bending combined with twisting, such as sit-ups, toe touches and lifting with a bent back.
+12. During a flare – rest inflamed joints, gentle ROM, splints and cold; in remission – strengthening, aerobic exercise, ROM and hand exercises with joint protection.
+13. Respect pain, use larger stronger joints, avoid prolonged static positions and tight gripping, use adaptive equipment, balance rest and activity, maintain body weight (any four).
+14. Basic ADLs are personal self-care tasks (bathing, dressing, toileting, feeding), measured by the Barthel Index; instrumental ADLs are complex tasks needed to live independently (cooking, shopping, money, medicines), measured by the Lawton IADL Scale.
+15. Grab bars, non-slip mats, shower chair, raised toilet seat or commode, handrails on stairs, good lighting and night lights, removing rugs and clutter, items within easy reach (any six).
+
+=== Unit 5 – Home Programmes & Documentation: Study Notes
+## What you will learn in this unit
+- Designing and teaching home exercise programmes
+- Patient and carer education
+- Setting SMART goals
+- Progress notes and outcome measures
+- Referral back to the physiotherapist and other professionals
+
+> Why this matters to you: patients spend only a few hours a week with therapists – the rest of their recovery happens at home. A clear home programme, good teaching and accurate records turn therapy sessions into real, lasting progress, and they keep patients safe when things change.
+
+## 1. Home exercise programmes (HEPs)
+- **Why** – rehabilitation needs **dose** (repetition and practice) that clinic sessions alone cannot provide; HEPs promote **self-management**, maintain gains after discharge and reduce costs; but **adherence** is often poor (commonly estimated at **only 30–50 %**) unless programmes are well designed and supported.
+- **Principles of a good HEP**:
+  - **Prescribed by the physiotherapist**; the assistant **teaches, reinforces and monitors** – never adds, removes or progresses exercises without agreement.
+  - **Few exercises** – usually **3–5 key exercises** (more reduces adherence).
+  - **Specific to goals** that matter to the patient (e.g. "to walk to the temple", "to climb stairs to my flat").
+  - **Clear dosage** – **sets, repetitions, hold time, frequency** (times per day/week), **intensity** (e.g. resistance band colour, RPE), **rest**.
+  - **Clear instructions** – **simple language** (in the patient's own language), **pictures or videos** (e.g. recorded on the patient's phone), large print for older people.
+  - **Safety information** – what is **normal** (mild muscle soreness, slight increase in pain settling within 24 hours) and what is **not** (sharp or increasing pain, swelling, dizziness, chest pain, breathlessness – stop and contact).
+  - **Fits daily routine** – link exercises to daily habits (e.g. after brushing teeth, during TV advertisements, while waiting for tea).
+  - **Equipment available at home** – chair, towel, stairs, water bottles as weights, **resistance bands**, wall.
+  - **Progression plan** – when and how exercises will be reviewed and progressed.
+- **Teaching method – "show, do, check"**:
+  1. **Explain** the purpose of each exercise.
+  2. **Demonstrate** it.
+  3. **Patient performs** it while you observe and correct.
+  4. **Teach-back** – the patient (or carer) **explains and demonstrates** it back to you.
+  5. **Give the written/pictorial sheet** and check they can read and understand it.
+  6. **Record** what was taught and to whom.
+- **Improving adherence** – involve the patient in choosing goals and exercises, address **barriers** (time, pain, fear, forgetting, lack of space, low motivation, low literacy), **exercise diaries** or calendars, phone reminders/apps, **follow-up calls**, praise progress, involve family, **group sessions**, **telerehabilitation**.
+- **Sample HEP format**:
+
+| Exercise | Picture | How to do it | Dose | Notes |
+|---|---|---|---|---|
+| Sit-to-stand | (picture) | Sit at edge of chair, feet back, lean forward, stand up without using hands, sit slowly | 10 repetitions × 2 sets, twice daily | Use a firm chair with arms; hands on armrests if needed |
+| Heel raises | (picture) | Hold the kitchen counter, rise onto toes, lower slowly | 10 × 2, daily | Stop if dizzy |
+| Straight leg raise | (picture) | Lie on back, other knee bent, tighten thigh, lift straight leg 20–30 cm, hold 5 s | 10 × 2, twice daily | — |
+
+- **Telerehabilitation** – delivering rehabilitation **remotely** via video calls, apps, phone – evidence shows similar outcomes for many conditions (e.g. after joint replacement, cardiac and pulmonary rehab); ensure **safety** (someone present, clear space, emergency plan), **privacy** and **consent**.
+
+## 2. Patient and carer education
+- **Goals of education** – understanding of the **condition**, **expected recovery**, **self-management skills**, **safety**, **when to seek help**, **confidence (self-efficacy)**.
+- **Health literacy** – many people have limited ability to understand health information; use **plain language**, avoid jargon (say "**thigh muscle**" not "quadriceps"), **chunk and check** (small amounts, check understanding), **pictures**, demonstrations, **teach-back**, written materials at a simple reading level, **local language**.
+- **Adult learning principles** – adults learn best when information is **relevant** to their problems, **practical**, builds on **experience**, and they are **actively involved**.
+- **Behaviour change** – motivational interviewing approach (ask about their goals, explore ambivalence, support autonomy), **small achievable steps**, **self-monitoring**, **feedback**, **social support**, **action planning** ("what, when, where, how").
+- **Pain education** – explaining that **hurt does not always mean harm** (especially in chronic pain), that the nervous system can become **sensitised**, and that graded activity helps – reduces fear and improves function.
+- **Carer training** – essential when patients depend on others:
+  - **Safe handling and transfers** – correct body mechanics (feet apart, bend knees, keep the back straight, keep the load close, avoid twisting), use of **transfer belts**, **sliding boards**, **hoists**; **never lift** a person under the armpits; know limits and ask for help.
+  - **Positioning** – pressure area care, turning schedules, positioning after stroke.
+  - **Assisting exercises** – passive/assisted ROM as taught.
+  - **Recognising warning signs** – new weakness, confusion, chest pain, breathlessness, falls, pressure injury, DVT signs, infection.
+  - **Carer wellbeing** – carer **strain/burnout** is common; encourage respite, support groups and self-care; the **Zarit Burden Interview** can measure burden.
+- **Discharge education checklist** – exercises (HEP), mobility aid use, home safety, medications (refer to nurse/doctor), warning signs and who to contact, follow-up appointments, community resources.
+
+## 3. SMART goals
+- **Goal setting** – a **collaborative** process between the patient (and family) and the team; patient-centred goals improve **motivation, adherence and outcomes**.
+- **SMART** – goals should be:
+
+| Letter | Meaning | Question to ask |
+|---|---|---|
+| **S** | **Specific** | What exactly will the person do? |
+| **M** | **Measurable** | How will we know it is achieved (distance, time, assistance level, score)? |
+| **A** | **Achievable** (Agreed) | Is it realistic given the condition and resources? Does the patient agree? |
+| **R** | **Relevant** (Realistic) | Does it matter to the patient's life and priorities? |
+| **T** | **Time-bound** | By when? |
+
+- **Examples**:
+  - Poor goal – "Improve walking."
+  - **SMART goal** – "**Mrs R will walk 50 metres from her bedroom to the kitchen using a walking frame with supervision of one person, within 2 weeks.**"
+  - Poor goal – "Better knee."
+  - **SMART goal** – "**Mr S will climb 12 stairs to his first-floor flat using one handrail and a stick, independently, by 6 weeks after his knee replacement.**"
+- **Short-term and long-term goals** – long-term goals (e.g. return to work at 3 months) are broken into **short-term goals** (weekly steps).
+- **Goal Attainment Scaling (GAS)** – rates goal achievement from **−2** (much less than expected) to **+2** (much more than expected), with **0** = expected outcome achieved – useful for individualised goals.
+- **Levels of assistance (used in goals and notes)**:
+
+| Level | Meaning |
+|---|---|
+| **Independent** | No help or supervision needed (may use an aid – "modified independent") |
+| **Supervision / standby** | Someone nearby for safety or cues, no physical contact |
+| **Minimal assistance** | Patient performs about **75 %** or more of the effort |
+| **Moderate assistance** | Patient performs about **50–74 %** of the effort |
+| **Maximal assistance** | Patient performs about **25–49 %** of the effort |
+| **Dependent / total assistance** | Patient performs less than **25 %** |
+
+## 4. Progress notes and outcome measures
+- **Why document** – **legal record**, **communication** among the team, **continuity of care**, evidence of **progress** (for decisions and funding), **accountability**, **quality improvement**, research and audit. "**If it is not documented, it was not done.**"
+- **Principles** – **accurate**, **objective** (what you saw/measured, not opinions), **clear and legible**, **contemporaneous** (written at the time or soon after), **dated and timed**, **signed** with name and designation, use **approved abbreviations** only, **never alter** previous entries (draw a **single line** through errors, initial and date – or use the electronic correction process), **confidential**.
+- **SOAP format** – the most widely used structure:
+
+| Section | Content | Example (knee OA session) |
+|---|---|---|
+| **S – Subjective** | What the patient **reports** – pain, function, adherence, concerns | "Knee pain 4/10 on stairs, 2/10 at rest. Did home exercises 5 of 7 days. Walked to the market yesterday." |
+| **O – Objective** | What you **observe and measure** | "Sit-to-stand 10 reps without hands. 30 s chair stand = 11. Walked 6 min with stick, no rest. Knee flexion 110° (as measured by physiotherapist). No swelling." |
+| **A – Assessment** | Interpretation – progress towards goals, response to treatment (the assistant reports observations; the physiotherapist makes clinical judgements) | "Improving – chair stand up from 8 last week. Short-term goal (independent sit-to-stand) achieved." |
+| **P – Plan** | What will happen next | "Continue HEP; step-ups added by physiotherapist. Review in 1 week. Patient to walk 15 min daily." |
+
+- **Other formats** – **DAR** (Data, Action, Response), **narrative**, **flow charts**, **electronic records** (EHR) with templates.
+- **Incident reporting** – any **fall**, **injury**, **adverse event** or **near-miss** during therapy must be **reported** (incident form) and documented factually.
+- **Outcome measures** – standardised tools to **measure change**; should be **valid**, **reliable** and **responsive**; measured at **baseline**, at intervals and at **discharge**.
+
+| Area | Common outcome measures |
+|---|---|
+| **Pain** | **NPRS** (Numeric Pain Rating Scale 0–10), **VAS** (Visual Analogue Scale), **Wong–Baker FACES** (children, cognitive impairment) |
+| **Back/neck function** | **Oswestry Disability Index (ODI)**, **Roland–Morris Disability Questionnaire**, **Neck Disability Index (NDI)** |
+| **Knee/hip** | **WOMAC**, **KOOS/HOOS**, **Oxford Knee/Hip Score** |
+| **Upper limb** | **DASH/QuickDASH**, **SPADI** (shoulder) |
+| **Balance and falls** | **Berg Balance Scale**, **TUG**, **FES-I**, four-stage balance test |
+| **Mobility/gait** | **10-metre walk test** (gait speed), **6MWT**, **Functional Ambulation Category** |
+| **Strength/function** | **30-second chair stand**, **5 times sit-to-stand**, grip strength, **SPPB** |
+| **ADLs** | **Barthel Index**, **Functional Independence Measure (FIM)**, **Lawton IADL** |
+| **Stroke** | **Fugl-Meyer Assessment**, **Modified Rankin Scale**, **Motor Assessment Scale** |
+| **Spasticity** | **Modified Ashworth Scale (0–4)** |
+| **Respiratory** | **mMRC**, **CAT**, **6MWT**, Borg CR10 |
+| **Quality of life** | **EQ-5D**, **SF-36** |
+| **Patient-specific** | **Patient-Specific Functional Scale (PSFS)** – patient names activities and rates them 0–10 |
+
+- **Minimal clinically important difference (MCID)** – the smallest change that matters to patients (e.g. about **2 points** or **30 %** on the NPRS; about **30 m** on the 6MWT in COPD); helps interpret whether change is meaningful.
+- **Manual muscle testing (Oxford/MRC scale 0–5)** – **0** no contraction, **1** flicker, **2** movement with gravity eliminated, **3** full range against gravity, **4** against some resistance, **5** normal strength (usually tested by the physiotherapist; assistants should know the scale to understand notes).
+
+## 5. Referral back to the physiotherapist
+- **Scope of practice** – the rehabilitation assistant works **under the supervision/delegation** of a qualified physiotherapist; works within the **plan of care**; does not **diagnose**, **change the plan**, or perform techniques outside training (e.g. manipulation).
+- **When to refer back (or stop and report)**:
+  - **Red flags or new symptoms** – new or worsening **pain**, **numbness/weakness**, **bladder/bowel changes**, **chest pain**, **breathlessness**, **dizziness/fainting**, **calf pain and swelling**, **fever**, wound problems, **sudden confusion**.
+  - **Adverse responses** – increased pain or swelling lasting > 24 hours after exercise, falls during or between sessions.
+  - **No progress** – goals not being met after the expected time, plateau.
+  - **Rapid progress** – goals achieved early – exercises need progression.
+  - **Change in medical status** – new diagnosis, hospital admission, medication change (e.g. starting anticoagulants, beta-blockers).
+  - **Non-adherence** or barriers you cannot resolve.
+  - **Patient requests** – wants to change goals, reports dissatisfaction, needs equipment or home modifications.
+  - **Psychosocial concerns** – low mood, suspected abuse/neglect, carer strain, safeguarding issues.
+  - **Discharge readiness** – goals achieved; needs a discharge plan.
+- **How to refer** – timely (urgent issues **immediately** by phone/in person – then document), using a structured format such as **SBAR**:
+  - **S – Situation**: "I am calling about Mr K, 68, after left TKR; he has new right calf pain and swelling today."
+  - **B – Background**: "Day 10 post-op, doing home programme; walking with a walker."
+  - **A – Assessment (observation)**: "Right calf warm, swollen, tender; he is not breathless; vitals – HR 96, SpO₂ 97 %."
+  - **R – Recommendation/Request**: "I have stopped exercises; please could he be assessed today for possible DVT?"
+- **Referral to other professionals (through the team)** – occupational therapist (ADLs, home modifications), speech and language therapist (swallowing, communication), dietitian, psychologist/counsellor, social worker (benefits, carer support), orthotist/prosthetist, doctor/nurse, community services and **self-help groups**.
+- **Discharge and follow-up** – discharge summary (goals achieved, outcome measures, HEP, recommendations), **follow-up plan**, how to **re-access** services, community exercise options (e.g. falls classes, cardiac/pulmonary maintenance groups, yoga, walking groups).
+
+> In India: rehabilitation is increasingly delivered at **district hospitals (NPHCE units, DEICs)**, **Ayushman Arogya Mandirs** and through **community-based rehabilitation** workers and **ASHAs**, with **telerehabilitation** via **eSanjeevani**. Assistants often work far from the supervising physiotherapist, so **clear documentation**, **phone/video consultation** and **prompt referral** are essential. Persons with disabilities can obtain a **UDID (Unique Disability ID) card** to access benefits under the **RPwD Act 2016**.
+
+## Summary
+- Home exercise programmes provide the practice dose rehabilitation needs; they are prescribed by the physiotherapist, limited to 3–5 goal-linked exercises with clear dosage, simple illustrated instructions, safety advice, routine-linked timing, home equipment and a progression plan, taught by explain–demonstrate–perform–teach-back, with adherence supported by diaries, reminders, follow-up, family and telerehabilitation.
+- Patient and carer education builds understanding, self-management, safety and confidence using plain language, chunk-and-check, teach-back, adult learning and behaviour-change techniques, pain education and carer training in handling, positioning, assisted exercise, warning signs and carer wellbeing, with a discharge checklist.
+- SMART goals are Specific, Measurable, Achievable, Relevant and Time-bound, set collaboratively, split into short- and long-term goals, may be rated with Goal Attainment Scaling and use standard assistance levels from independent to dependent.
+- Documentation is accurate, objective, contemporaneous, signed and never altered, usually in SOAP format, with incident reporting; outcome measures (NPRS, ODI, WOMAC, Berg, TUG, 6MWT, Barthel, FIM, Modified Ashworth, mMRC, EQ-5D, PSFS) are used at baseline, intervals and discharge and interpreted with MCID; the Oxford scale grades muscle strength 0–5.
+- Assistants work within the physiotherapist's plan and refer back promptly for red flags, adverse responses, lack of or rapid progress, medical changes, non-adherence, psychosocial concerns and discharge readiness, using SBAR, and involve other professionals through the team; in India, rehabilitation reaches people through NPHCE, DEICs, Ayushman Arogya Mandirs, CBR workers, eSanjeevani and UDID-linked benefits.
+
+## Check your understanding
+1. Why are home exercise programmes necessary?
+2. How many exercises should a home programme usually contain and why?
+3. List the elements of a clear exercise dosage.
+4. Describe the "show, do, check" teaching method including teach-back.
+5. Give five ways to improve adherence.
+6. What is health literacy and how do you allow for it?
+7. List the body-mechanics rules for carers doing transfers.
+8. Rewrite "improve walking" as a SMART goal.
+9. Define minimal, moderate and maximal assistance.
+10. What does each part of a SOAP note contain?
+11. How should you correct an error in a paper record?
+12. Name an outcome measure for back pain, knee OA, balance, ADLs and spasticity.
+13. What is the MCID?
+14. List eight situations in which you should refer back to the physiotherapist.
+15. Explain SBAR with an example.
+
+## Answers
+1. Rehabilitation needs more practice than clinic sessions can provide; home programmes promote self-management, maintain gains and reduce costs.
+2. Usually 3–5, because more exercises reduce adherence.
+3. Sets, repetitions, hold time, frequency, intensity (e.g. band colour or RPE) and rest.
+4. Explain the purpose, demonstrate, have the patient perform it while you correct, ask the patient or carer to explain and show it back (teach-back), give a written or pictorial sheet and record what was taught.
+5. Involve the patient in goals and exercise choice, address barriers, use diaries or calendars, phone reminders, follow-up calls, praise progress, involve family, group sessions, telerehabilitation (any five).
+6. A person's ability to obtain, understand and use health information; allow for it with plain language, chunk and check, pictures, demonstration, teach-back and simple written materials in the local language.
+7. Feet apart, bend the knees, keep the back straight, keep the load close, avoid twisting, use transfer aids, never lift under the armpits and ask for help when needed.
+8. For example: "Mrs R will walk 50 metres from her bedroom to the kitchen using a walking frame with supervision of one person, within 2 weeks."
+9. Minimal – the patient does about 75 % or more of the effort; moderate – about 50–74 %; maximal – about 25–49 %.
+10. Subjective – what the patient reports; Objective – what is observed and measured; Assessment – interpretation of progress; Plan – what will happen next.
+11. Draw a single line through the error so it remains readable, initial and date it, and write the correct entry – never erase or use correction fluid.
+12. Oswestry Disability Index (back pain), WOMAC (knee OA), Berg Balance Scale or TUG (balance), Barthel Index (ADLs), Modified Ashworth Scale (spasticity).
+13. The minimal clinically important difference – the smallest change in a measure that matters to patients.
+14. New or worsening pain, new numbness or weakness, bladder or bowel changes, chest pain or breathlessness, dizziness, calf pain and swelling, fever, falls, adverse responses lasting over 24 hours, no progress, rapid progress, change in medical status, non-adherence, psychosocial or safeguarding concerns, discharge readiness (any eight).
+15. Situation, Background, Assessment, Recommendation – e.g. "Mr K, day 10 after TKR, has new calf pain and swelling (S); he is walking with a walker on a home programme (B); the calf is warm, swollen and tender, HR 96, SpO₂ 97 % (A); I have stopped exercises – please assess him today for possible DVT (R)."
+
+=== Practical Guide – Rehabilitation of Common Conditions
+## How to use this practical guide
+This guide sets out the practical skills for this subject step by step. Practise each skill under the supervision of a qualified physiotherapist until you can perform it safely and confidently. Items marked ★ are **critical** – missing them can cause harm. Always work within the physiotherapist's plan of care, follow local protocols and record what you do.
+
+## General safety before every session ★
+1. ★ **Check the plan of care** – exercises, precautions (weight-bearing status, hip/sternal precautions), contraindications.
+2. **Identify** the patient (two identifiers), introduce yourself, explain and obtain **consent**.
+3. ★ **Pre-exercise check** – ask about **new symptoms** (chest pain, breathlessness, dizziness, new pain, falls); measure **HR, BP, SpO₂** as required; check blood glucose for diabetics if indicated; confirm medicines taken (inhaler, GTN available).
+4. **Environment** – clear space, non-slip floor, stable chair, equipment checked (bands not frayed, walking aids with intact ferrules, wheelchair brakes on).
+5. **Clothing and footwear** – comfortable clothes, secure closed shoes.
+6. **Hand hygiene** before and after contact.
+7. ★ **Know when to stop** – chest pain, severe breathlessness, dizziness, sudden severe pain, SpO₂ below the set limit, confusion, pallor/sweating – stop, stay with the patient, call for help, report.
+
+## Practical 1 – Exercise programme for low back pain
+**Aim**: deliver a physiotherapist-prescribed exercise session for non-specific low back pain.
+1. ★ **Screen for red flags** each session (bladder/bowel changes, saddle numbness, progressive leg weakness, unexplained weight loss, fever) – if present, **stop and refer urgently**.
+2. Record pain (**NPRS 0–10**) and function (e.g. activity the patient finds difficult).
+3. **Warm-up** – walking or gentle movement for 5 minutes.
+4. Lead the prescribed exercises, for example:
+   - **Pelvic tilts** (lying, knees bent) – 10 repetitions.
+   - **Knee-to-chest stretch** – hold 20–30 seconds × 3 each side.
+   - **Bridging** – hold 5 s, 10 repetitions.
+   - **Bird-dog** (on hands and knees, lift opposite arm and leg, keep back level) – 10 each side.
+   - **Cat-camel** – 10 slow repetitions.
+   - **Hamstring stretch** – 30 s × 3 each side.
+   - **Walking** programme – start with a tolerable time (e.g. 10 minutes) and progress.
+5. Correct **technique** (neutral spine, smooth breathing, no breath holding).
+6. **Educate** – back pain is common and usually not serious; **stay active**; avoid bed rest; pacing; **lifting technique** (bend knees and hips, load close, no twisting).
+7. Address **fear** – reassure that movement is safe and helpful.
+8. Record exercises, dose, response (pain during/after) and advice given (SOAP).
+
+## Practical 2 – Exercise programme for knee osteoarthritis
+**Aim**: deliver and teach a strengthening and functional programme for knee OA.
+1. Record pain (NPRS), stiffness, and a functional baseline (e.g. **30-second chair stand**, TUG).
+2. **Warm-up** – 5–10 minutes stationary cycling or walking.
+3. Lead the prescribed exercises:
+   - **Static quadriceps** – hold 5–10 s, 10 repetitions.
+   - **Straight leg raise** – 10 × 2.
+   - **Inner range quads** over a rolled towel – hold 5 s, 10 repetitions.
+   - **Sit-to-stand** – 10 × 2 (add slower lowering for progression).
+   - **Step-ups** on a low step – 10 each leg.
+   - **Side-lying hip abduction** or band exercise – 10 × 2.
+   - **Calf raises** – 10 × 2.
+   - **Hamstring and calf stretches** – 30 s × 3.
+4. ★ Explain the **pain rule** – mild pain (≤ 3–5/10) settling within 24 hours is acceptable; report increased pain or swelling the next day.
+5. Advise on **weight management**, **footwear**, **walking aid** (stick in the opposite hand), **avoiding prolonged deep squatting**, use of a **Western commode/raised seat**, heat for stiffness.
+6. Teach the **home programme** (3–5 exercises) with teach-back and a pictorial sheet.
+7. Document and plan review (re-measure chair stand in 4–6 weeks).
+
+## Practical 3 – Exercise and mobility programme after stroke
+**Aim**: assist the physiotherapist's stroke rehabilitation plan safely.
+1. ★ Check **swallowing status**, **BP limits**, **cognition/communication** and **precautions**; ensure the patient is medically cleared.
+2. ★ **Positioning** – demonstrate correct **side-lying on the affected and unaffected sides**, supine and **sitting** with the affected arm supported; **never pull on the affected arm**.
+3. **Bed mobility** – assist **rolling** to both sides and **bridging**; lying to sitting via side-lying.
+4. **Sitting balance** – sit on the edge of the bed, feet flat, reach in different directions.
+5. ★ **Sit-to-stand** – feet back, "nose over toes", encourage equal weight through both legs; use a **gait belt**; guard on the **affected side**.
+6. **Transfers** – bed to chair (chair at about 45° on the stronger side, brakes on), pivot transfer or sliding board as planned.
+7. **Task-specific practice** – repeated reaching, grasping and placing objects; practise sit-to-stand repeatedly.
+8. **Walking** (as planned) – parallel bars, quad stick or hemi-walker, AFO if prescribed; guard from the affected side and slightly behind.
+9. Observe and report: **shoulder pain**, **hand swelling**, **fatigue**, BP changes, **neglect**, signs of **aspiration**, mood changes.
+10. Teach the **carer** positioning, safe transfers and a simple home programme.
+11. Document level of assistance for each task (e.g. "sit-to-stand – minimal assistance of one").
+
+## Practical 4 – Pulmonary rehabilitation session
+**Aim**: conduct a supervised pulmonary rehabilitation exercise session.
+1. ★ **Pre-exercise checks** – recent exacerbation? Resting **HR, SpO₂, BP**, **breathlessness (Borg CR10)**; **reliever inhaler** available; **oxygen** prescription and flow rate if used.
+2. **Warm-up** – 5–10 minutes (marching, arm swings, shoulder rolls).
+3. **Aerobic training** – walking or cycling **20–30 minutes** (intervals if needed), aiming for **Borg breathlessness 3–4**; monitor **SpO₂ and HR**.
+4. ★ Stop and rest if SpO₂ falls below the prescribed limit (e.g. **< 88 %**), severe breathlessness, chest pain or dizziness; use **recovery positions** and **pursed-lip breathing**.
+5. **Resistance training** – sit-to-stand, step-ups, arm raises with light weights/bands – 2–3 sets of 8–12.
+6. **Breathing techniques** – teach **pursed-lip breathing**, **breathing control**, **recovery positions**; **ACBT** for sputum clearance if prescribed.
+7. **Cool-down** – 5 minutes slow walking and stretches; record **recovery values**.
+8. **Education topic** of the day (e.g. **inhaler technique** – check and correct; energy conservation; action plan; smoking cessation).
+9. Record distances, times, intensity, SpO₂/HR (rest, peak, recovery) and symptoms.
+
+## Practical 5 – Falls-prevention class
+**Aim**: lead a group strength and balance class for older adults (planned by the physiotherapist).
+1. ★ **Screen participants** – medical clearance, recent falls, dizziness, BP, walking aids, vision/hearing needs; know the **emergency plan**.
+2. ★ **Set up safely** – sturdy chairs with backs (and arms) for support, non-slip floor, clear space, water, good lighting; position participants near support (chair back or wall).
+3. **Warm-up** (seated, then standing) – marching, shoulder rolls, ankle circles – 5–10 minutes.
+4. **Strength exercises** – **sit-to-stand**, **heel raises**, **toe raises**, **side leg raises**, **knee bends (mini-squats)**, **back knee bends** – holding the chair back; 10 repetitions, progressing to 2–3 sets; add **ankle weights** as prescribed.
+5. **Balance exercises** – **tandem stand**, **tandem walk** (heel-to-toe), **single-leg stand**, **sideways walking**, **figure-of-eight walking**, **reaching** – with support reduced gradually (two hands → one hand → fingertip → no hands).
+6. **Floor-rise practice** – teach the **getting up from the floor** technique to appropriate participants, with mats and support.
+7. **Cool-down and stretches** – calves, hamstrings, chest.
+8. **Education** – home safety, footwear, vision, medication review, rising slowly, what to do after a fall.
+9. Record attendance, progression and any incidents; reassess **TUG / 30-second chair stand / four-stage balance** at baseline and after 12 weeks.
+
+## Practical 6 – Preparing a home programme leaflet
+**Aim**: produce a clear, safe, patient-specific home exercise leaflet from the physiotherapist's prescription.
+1. Header – patient name, date, therapist name and contact number, **goal** in the patient's words.
+2. Select **3–5 exercises** prescribed by the physiotherapist.
+3. For each exercise – **picture** (drawing or photo of the patient doing it), **simple instructions** (short sentences, local language), **dose** (reps, sets, holds, times per day), **equipment** used at home.
+4. ★ **Safety box** – "Stop and contact us if you have…" (chest pain, dizziness, breathlessness, sharp or increasing pain, swelling, falls).
+5. **What is normal** – mild soreness that settles within 24 hours.
+6. **Diary/calendar** to tick off sessions.
+7. **Review date** and how to contact the team.
+8. Check readability (large print, plain words), teach it with **teach-back**, give a copy to the patient and carer, and file a copy/record in the notes.
+
+## Practical 7 – Progress documentation
+**Aim**: document a rehabilitation session accurately using SOAP and outcome measures.
+1. Write **date, time** and session type.
+2. **S** – the patient's reported pain (NPRS), function, adherence and concerns (in their words where useful).
+3. **O** – vital signs, exercises performed with dose, level of assistance, outcome measures (e.g. TUG 14 s, 30 s chair stand = 9, 6MWT 320 m), observations (gait, swelling, wound).
+4. **A** – progress towards **SMART goals** (as observed); report clinical interpretation to the physiotherapist.
+5. **P** – plan for the next session, HEP changes (by physiotherapist), referrals.
+6. ★ Record any **incidents** or **adverse responses** and the action taken; complete an **incident form** if required.
+7. ★ **Sign** with name and designation; use approved abbreviations; correct errors with a single line; keep records **confidential**.
+8. **Refer back** promptly when red flags, lack of progress, rapid progress or changes in status occur – use **SBAR**.
+
+## Self-check list
+- [ ] I can perform the pre-exercise safety check and know when to stop exercise.
+- [ ] I can recognise red flags in back pain and refer urgently.
+- [ ] I can deliver and teach exercise programmes for low back pain and knee OA.
+- [ ] I can explain weight-bearing terms and fit and teach walking aids, including stairs.
+- [ ] I know hip precautions after THR and sternal precautions after cardiac surgery.
+- [ ] I can position a stroke patient correctly and assist mobility without pulling on the affected arm.
+- [ ] I can use cueing strategies for freezing of gait in Parkinson's disease.
+- [ ] I can recognise and respond to autonomic dysreflexia.
+- [ ] I can run a pulmonary rehabilitation session with appropriate monitoring and breathing techniques.
+- [ ] I can calculate a target heart rate with the Karvonen method and use RPE and the talk test.
+- [ ] I can carry out the 6MWT, TUG, 30-second chair stand and four-stage balance tests.
+- [ ] I can lead a safe falls-prevention class and teach getting up from the floor.
+- [ ] I can give safe exercise advice for osteoporosis and arthritis.
+- [ ] I can prepare a home exercise leaflet and teach it using teach-back.
+- [ ] I can write SMART goals and SOAP progress notes, and refer back using SBAR.
+
+## References and further reading
+- Kisner C, Colby LA, Borstad J. *Therapeutic Exercise: Foundations and Techniques*. 8th ed. F.A. Davis.
+- O'Sullivan SB, Schmitz TJ, Fulk GD. *Physical Rehabilitation*. 7th ed. F.A. Davis.
+- World Health Organization. *Rehabilitation 2030: A Call for Action* (2017) and WHA76.6 *Strengthening rehabilitation in health systems* (2023).
+- World Health Organization. *Package of Interventions for Rehabilitation (PIR)*, 2023.
+- World Health Organization. *Integrated Care for Older People (ICOPE)* guidance, 2019/2024.
+- Montero-Odasso M, et al. *World guidelines for falls prevention and management for older adults*. Age and Ageing, 2022.
+- Spruit MA, et al. ATS/ERS statement: *Key concepts and advances in pulmonary rehabilitation*, 2013.
+- WHO. *Clinical management of COVID-19: living guideline* (rehabilitation sections) and *Support for rehabilitation: self-management after COVID-19-related illness*.
+- British Association for Cardiovascular Prevention and Rehabilitation (BACPR) Standards and Core Components; ACSM's *Guidelines for Exercise Testing and Prescription*.
+- National Institute for Health and Care Excellence. NG59 *Low back pain and sciatica in over 16s*; NG226 *Osteoarthritis in over 16s*; NG236 *Stroke rehabilitation in adults*.
+- Royal Osteoporosis Society. *Strong, Steady and Straight* consensus statement, 2019.
+- Dubois B, Esculier JF. *Soft-tissue injuries simply need PEACE and LOVE*. Br J Sports Med, 2020.
+- Government of India. National Programme for Health Care of the Elderly (NPHCE); Rights of Persons with Disabilities Act, 2016; National Leprosy Eradication Programme (DPMR guidelines).
+
+**Alignment:** WHO Rehabilitation 2030 and the WHO Package of Interventions for Rehabilitation; World Physiotherapy standards for physiotherapy practice and support personnel; international clinical guidelines (NICE, ATS/ERS, World Falls Guidelines); Indian programmes – NPHCE, RBSK/DEIC, NLEP and the RPwD Act 2016.

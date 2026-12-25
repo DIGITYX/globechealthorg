@@ -1,0 +1,803 @@
+SUBJECT: Venipuncture & Capillary Collection
+
+=== Unit 1 – Circulation & Veins: Study Notes
+## What you will learn in this unit
+- The composition of blood and why it is collected
+- The circulatory system and how veins differ from arteries
+- Veins of the arm and hand used for blood collection
+- The median cubital, cephalic and basilic veins – choosing the safest vein
+- Veins and sites to avoid
+- Arteries and nerves near collection sites
+
+> Why this matters to you: a phlebotomist who knows the anatomy of the arm draws blood with one painless stick – and never hits an artery or a nerve. Most serious phlebotomy injuries happen because the wrong vein was chosen or the needle was pushed too deep in the wrong place. Anatomy is your first safety tool.
+
+## 1. Blood and why we collect it
+- **Blood** – about **5 litres** in an adult; **plasma** (about 55 % – water, proteins, electrolytes, nutrients, hormones, waste) and **cells** (about 45 % – **red cells**, **white cells**, **platelets**).
+- **Plasma vs serum** – **plasma** is obtained from **anticoagulated** blood (contains fibrinogen); **serum** is the fluid left after blood **clots** (no fibrinogen). The tube you choose decides which you get.
+- **Why blood is collected** – **diagnosis** (e.g. anaemia, infection, diabetes, kidney and liver disease), **monitoring** treatment (e.g. INR for warfarin, drug levels), **screening** (newborn screening, antenatal tests), **blood transfusion** (grouping and crossmatch), **research**, and **therapeutic phlebotomy** (removing blood in polycythaemia or haemochromatosis).
+- **The phlebotomist's role** – collect the **right sample** from the **right patient**, in the **right tube**, at the **right time**, **safely and painlessly**, label it correctly and send it in the right conditions. **Up to 70 % of laboratory errors** occur in the **pre-analytical phase** (before testing) – much of it during collection.
+
+## 2. The circulatory system – arteries, veins and capillaries
+- **Heart** – pumps blood through two circuits: **pulmonary** (right heart → lungs → left heart) and **systemic** (left heart → body → right heart).
+- **Arteries** – carry blood **away from** the heart; **thick muscular walls**, **high pressure**, **pulsate**; blood is **bright red** (oxygenated – except pulmonary artery); lie **deeper**; used for **arterial blood gases** (radial artery – a specialised procedure).
+- **Veins** – carry blood **towards** the heart; **thinner walls**, **low pressure**, contain **valves** (prevent backflow – felt as small bumps; avoid inserting the needle into a valve), blood **dark red**; many are **superficial** – easy to see and feel – so **venous blood** is used for most tests.
+- **Capillaries** – tiny vessels (one cell thick) connecting arterioles and venules, where exchange takes place; **capillary blood** (from skin puncture) is a **mixture** of arterial, venous and capillary blood plus some tissue fluid.
+- **Comparison**:
+
+| Feature | Arteries | Veins |
+|---|---|---|
+| Direction | Away from heart | Towards heart |
+| Wall | Thick, elastic, muscular | Thin, less elastic |
+| Pressure | High | Low |
+| Pulse | **Present** | **Absent** |
+| Valves | None (except heart) | **Present** |
+| Blood colour | Bright red | Dark red |
+| Bleeding if punctured | Spurts/pulsatile | Steady flow |
+| Location | Deeper | Many superficial |
+
+## 3. Veins of the arm and hand
+- **Antecubital fossa** – the triangular area at the **front of the elbow** – the **first choice** area for venipuncture because its veins are **large**, **superficial** and **well anchored**.
+- **Two common patterns of antecubital veins**:
+  - **"H-shaped" pattern** (about 70 % of people) – **cephalic vein** (lateral, thumb side), **basilic vein** (medial, little-finger side), joined by the **median cubital vein** running diagonally across the fossa.
+  - **"M-shaped" pattern** – **median cephalic**, **median basilic** and **median antebrachial** veins forming an "M"; the **median vein (median antebrachial)** and its branches are used.
+- **The three main veins (CLSI GP41 order of preference)**:
+
+| Vein | Location | Features | Preference |
+|---|---|---|---|
+| **Median cubital vein** (median vein in M pattern) | **Centre** of the antecubital fossa | **Large, well anchored**, **least painful**, **less likely to roll**, **far from major nerves and arteries** | **1st choice** |
+| **Cephalic vein** | **Lateral (thumb) side** of the arm | Harder to feel in some people, may **roll**, but **relatively safe** (few nerves/arteries nearby); good in **obese** patients | **2nd choice** |
+| **Basilic vein** | **Medial (little-finger) side** of the arm | Large and easy to feel but **rolls easily**, **more painful**, lies **close to the brachial artery and the median nerve** | **Last choice** in the fossa – only if no other vein is suitable |
+
+- **Hand veins** – **dorsal metacarpal veins** on the **back of the hand** – used when antecubital veins are not accessible; **smaller**, more **painful**, **roll** easily; use a **butterfly (winged) set** with **smaller gauge** (e.g. 22–23 G) and small tubes.
+- **Other sites** – **forearm** veins (dorsal or lateral side), **wrist** – **avoid the palmar (volar) side of the wrist** (nerves and tendons close to the surface); **leg, ankle and foot veins** – only with **physician permission** (risk of **thrombosis** and infection, especially in diabetic and vascular patients) – follow institutional policy.
+- **Vein feel** – a good vein feels **soft, bouncy, resilient**; a **thrombosed (sclerosed)** vein feels **hard, cord-like** and rolls; an **artery** **pulsates**; a **tendon** feels hard and does not bounce.
+
+## 4. Vein selection technique
+- **Inspect and palpate both arms** – ask the patient if they have a **preferred arm** or any **restrictions** (mastectomy, fistula, IV line).
+- **Apply the tourniquet** (Unit 3) and ask the patient to **make a fist** (no vigorous pumping).
+- **Palpate** with the **tip of the index finger** (most sensitive – not the thumb, which has a pulse) – press and release to judge **depth, direction and size**; trace the **path** of the vein.
+- **Aids for finding veins** – let the arm **hang down** for a few minutes, **warm compress** (e.g. warm towel for 3–5 minutes – increases blood flow), gentle **tapping** (avoid hard slapping), **vein illumination devices** (infrared/transillumination – vein finders).
+- **Release the tourniquet** if the search takes **longer than 1 minute**; wait **2 minutes** before reapplying (prevents haemoconcentration).
+
+## 5. Veins and sites to avoid
+- **Arm on the side of a mastectomy (with lymph node removal)** – risk of **lymphoedema** and infection; traditionally **avoided**; current **CLSI GP41 (2017)** allows it only after **consultation with the patient's physician** – follow local policy. Bilateral mastectomy – consult the physician.
+- **Arm with an arteriovenous (AV) fistula or graft** (dialysis access) – **never** use for blood collection or BP measurement; protect the fistula (patient's "lifeline").
+- **Arm with an IV infusion** – avoid (results **diluted/contaminated** by IV fluid); use the other arm; if no alternative, ask the nurse to **stop the infusion for at least 2 minutes**, apply the tourniquet **below** the IV site, draw from a vein **below** the IV, **discard** the first 5 ml (or a discard tube), and **document** that the sample came from an arm with an IV.
+- **Sites with haematoma, bruising, burns, scars, tattoos, rashes, infection or oedema** – inaccurate results, pain, infection risk (if a haematoma site must be used, draw **below/distal** to it).
+- **Thrombosed/sclerosed veins** – hard, cord-like – poor flow.
+- **Arm with a cannula/catheter, recent surgery, fracture or cast**, **paralysed arm** (stroke – reduced sensation; draw from the other arm when possible).
+- **Inner (palmar) wrist** – nerves, tendons.
+- **Arteries** – never collect venous samples from an artery.
+- **Lower limbs** – only with physician approval.
+
+## 6. Arteries and nerves near collection sites
+- **Brachial artery** – runs **deep** in the **medial part** of the antecubital fossa, **close to the basilic vein**; feel for a **pulse** before inserting near the medial side.
+  - **Signs of accidental arterial puncture** – **bright red** blood, **pulsing/spurting** flow into the tube, **rapid filling**, pain.
+  - **Action** – **remove the needle**, apply **firm pressure for at least 5 minutes (longer if on anticoagulants)**, check for bleeding and haematoma, inform the supervisor, label the sample (if used) as possible arterial (results such as blood gases or some chemistries differ), document.
+- **Median nerve** – runs **close to the brachial artery** in the **medial** antecubital fossa – injury from **deep** or **medial** needle insertion or **probing**; causes **sharp, shooting, electric** pain, **tingling/numbness** in the hand.
+- **Lateral and medial antebrachial cutaneous nerves** – run **near the cephalic and basilic veins** respectively, superficially; injury causes pain/tingling along the forearm.
+- **Radial nerve** (superficial branch) – near the **cephalic vein at the wrist** – avoid the lateral wrist ("intern's vein" area).
+- **Prevention of nerve injury** – choose the **median cubital** vein first; **never blindly probe** or move the needle **sideways**; insert at a **shallow angle** (≤ 30°); do **not** go deep; **avoid the medial fossa and wrist**; if the patient reports **shooting pain or tingling**, **remove the needle immediately**.
+
+## Summary
+- Blood (about 5 L; plasma or serum plus cells) is collected for diagnosis, monitoring, screening, transfusion and treatment; most laboratory errors arise before testing, much of it at collection.
+- Arteries carry blood away from the heart under high pressure with a pulse and bright red blood; veins carry dark red blood towards the heart at low pressure with valves and are mostly superficial, so venous blood is used for most tests; capillary blood is a mixture.
+- The antecubital fossa is the first-choice area, with H- or M-shaped vein patterns: the median cubital is the first choice (large, anchored, safe), cephalic second (lateral, safe but may roll), basilic last (medial, near the brachial artery and median nerve); hand veins need butterfly sets, and leg veins need physician permission.
+- Veins are located by inspection and fingertip palpation (soft, bouncy), helped by gravity, warmth and vein finders, with the tourniquet released after 1 minute.
+- Avoid mastectomy arms (unless approved by the physician), AV fistula arms (never), IV arms (or follow the stop-2-minutes/draw-below rule), haematomas, burns, scars, oedema, sclerosed veins, the palmar wrist and arteries.
+- The brachial artery and median nerve lie deep in the medial fossa; arterial puncture (bright red, pulsing) needs needle removal and at least 5 minutes' pressure; nerve injury (shooting pain, tingling) is prevented by choosing the median cubital vein, shallow angles and no probing, and requires immediate needle removal.
+
+## Check your understanding
+1. What is the difference between plasma and serum?
+2. Why is venous blood used for most laboratory tests?
+3. List five differences between arteries and veins.
+4. Describe the H-shaped pattern of antecubital veins.
+5. Why is the median cubital vein the first choice?
+6. Why is the basilic vein the last choice?
+7. How do you palpate a vein and why use the index finger?
+8. List three aids for locating a difficult vein.
+9. Why must an arm with an AV fistula never be used?
+10. How should blood be drawn if the only available arm has an IV infusion?
+11. How do you recognise an accidental arterial puncture and what do you do?
+12. Which nerves can be injured during venipuncture and how is injury prevented?
+
+## Answers
+1. Plasma comes from anticoagulated blood and contains fibrinogen; serum is the fluid left after blood has clotted and lacks fibrinogen.
+2. Veins are superficial, easy to locate, have low pressure and provide adequate volumes safely.
+3. Arteries carry blood away from the heart, have thick walls, high pressure, a pulse, no valves and bright red blood; veins carry blood to the heart, have thin walls, low pressure, no pulse, valves and dark red blood.
+4. The cephalic vein on the lateral side and the basilic vein on the medial side, joined by the median cubital vein running diagonally across the fossa.
+5. It is large, well anchored, less likely to roll, less painful and away from major arteries and nerves.
+6. It rolls easily, is more painful and lies close to the brachial artery and median nerve.
+7. Press and release with the tip of the index finger to judge size, depth and direction; the fingertip is most sensitive and, unlike the thumb, has no pulse to confuse.
+8. Letting the arm hang down, applying a warm compress, gentle tapping or a vein illumination device.
+9. It is the dialysis patient's vascular access; puncture can damage it, cause infection or clotting and threaten their dialysis.
+10. Ask the nurse to stop the infusion for at least 2 minutes, apply the tourniquet below the IV, draw from a vein below it, discard the first 5 ml and document the situation.
+11. Bright red pulsing blood with rapid filling; remove the needle, apply firm pressure for at least 5 minutes, check for haematoma, inform the supervisor and document.
+12. The median nerve and the lateral and medial antebrachial cutaneous nerves (and the superficial radial nerve at the wrist); prevented by choosing the median cubital vein, using a shallow angle, not probing or going deep and avoiding the medial fossa and wrist.
+
+=== Unit 2 – Equipment: Study Notes
+## What you will learn in this unit
+- Needles – gauges, lengths and parts
+- The evacuated tube system (ETS)
+- Syringes, transfer devices and butterfly (winged) sets
+- Blood collection tubes, colours and additives
+- Tourniquets and other supplies
+- Safety devices and sharps disposal
+
+> Why this matters to you: choosing the right needle and tube is as important as finding the right vein. Too small a needle can destroy red cells; the wrong tube can make a potassium result dangerously wrong; and an unsafe needle can infect you. Know your tray and you will draw better samples, more safely.
+
+## 1. Needles
+- **Parts** – **bevel** (slanted tip), **shaft**, **lumen** (hollow inside), **hub** (attaches to holder/syringe); **multi-sample needles** have a **second (back) end** covered by a **rubber sleeve** that pierces tube stoppers and prevents leakage between tubes.
+- **Gauge (G)** – the **diameter** of the lumen; **the higher the gauge number, the smaller the needle**.
+
+| Gauge | Typical use |
+|---|---|
+| **16–17 G** | **Blood donation** (large bore) |
+| **18 G** | Large-volume collection, transfusion cannulas (rarely for routine draws) |
+| **20 G** | Large veins, large volumes |
+| **21 G** | **Standard** for routine adult venipuncture |
+| **22 G** | **Smaller veins**, older adults, children |
+| **23 G** | **Butterfly** sets for hand veins, children, fragile veins |
+| **25 G** | Very small veins – **rarely** used (risk of **haemolysis**, slow flow) |
+
+- **Hub colours** are often used to identify gauge (e.g. many international brands: **21 G green**, **22 G black**, **23 G blue/light blue**) – but colours **vary between manufacturers**; always read the label.
+- **Length** – usually **1 to 1.5 inches (25–38 mm)** for venipuncture; shorter for butterflies (**½–¾ inch**).
+- **Haemolysis risk** – small needles (**> 23 G**) with strong vacuum or forceful syringe pulling damage red cells.
+- **Inspect** each needle – **sealed**, within **expiry**, **sterile**; never use a needle that is bent, blunt or dropped. **Single use only.**
+
+## 2. The evacuated tube system (ETS)
+- **Components** – **multi-sample needle**, **tube holder (adapter/barrel)** and **evacuated tubes** (with a pre-measured **vacuum** that draws a fixed volume of blood).
+- **Advantages** – **closed system** (blood goes directly into tubes – less exposure), **multiple tubes** from one venipuncture, **correct blood-to-additive ratio** (vacuum controls volume), standardised, efficient – the **standard method** recommended by **WHO and CLSI**.
+- **Holder** – **single use** (discard with the needle – CLSI/OSHA; prevents needle-stick injuries from unthreading); some holders have **built-in safety** (needle retraction/ejection).
+- **Use** – screw the needle into the holder, insert the vein, then **push each tube** onto the back needle inside the holder (hold the holder steady), let it **fill until the vacuum is exhausted**, remove, **mix**, insert the next tube.
+- **Limitations** – strong vacuum may **collapse small/fragile veins** – use **smaller tubes (low-vacuum/paediatric)**, a **butterfly**, or a **syringe**.
+
+## 3. Syringes, transfer devices and butterfly sets
+- **Syringe method** – useful for **small, fragile or rolling veins** (the phlebotomist controls the **pull**), e.g. older adults, children.
+  - Pull the plunger **slowly and gently** – forceful pulling **collapses the vein** and causes **haemolysis**.
+  - **Transfer** blood to tubes using a **safety transfer device** (a holder-like device that pierces the stopper) – **never** push the needle through the stopper by hand or remove stoppers to pour (needle-stick, aerosol and **wrong ratio** risks); fill tubes in the **correct order** and let the **vacuum** draw blood (do not push the plunger).
+  - Activate the **needle safety feature** before transfer.
+- **Butterfly (winged infusion) set** – a short needle (**21–25 G**, usually **23 G**) with **plastic "wings"** and **flexible tubing** attached to a holder (Luer adapter) or syringe.
+  - **Uses** – **hand veins**, **small/difficult** veins, **children**, **elderly**, patients in **awkward positions**.
+  - **Advantages** – **shallow angle** (10–15°), better **control**, less vein collapse.
+  - **Disadvantages** – **higher cost**, **needle-stick risk** (choose **safety butterflies**), the tubing contains **air (dead space)** – when the **first tube is a citrate (coagulation) tube**, collect a **discard tube** first to prime the tubing and keep the correct fill ratio.
+- **Lancets** – for capillary puncture (Unit 4).
+
+## 4. Blood collection tubes and additives
+- **Tube stopper colours** follow a widely used **international convention** (ISO 6710 recommends colour codes, but manufacturers differ – **always read the label**):
+
+| Stopper colour (common) | Additive | Sample | Common tests | Inversions (typical) |
+|---|---|---|---|---|
+| **Blood culture bottles** (aerobic, anaerobic) | Broth medium | Whole blood | **Blood culture** | Gentle mixing |
+| **Light blue** | **Sodium citrate 3.2 %** (9 : 1) | Plasma | **Coagulation** (PT, APTT, fibrinogen, D-dimer) | **3–4** |
+| **Black** | Sodium citrate (4 : 1) | Whole blood | **ESR** (Westergren) | 8–10 |
+| **Red** (plain glass) / **red** plastic with **clot activator** | None / **silica clot activator** | **Serum** | Biochemistry, serology, blood bank (some) | 0 (glass) / **5** (plastic) |
+| **Gold/yellow (SST – serum separator tube)** | Clot activator + **gel separator** | Serum | **Biochemistry**, hormones, serology | **5** |
+| **Green / light green (PST)** | **Lithium or sodium heparin** (± gel) | Plasma | **Urgent biochemistry**, ammonia, some special tests | **8–10** |
+| **Lavender/purple** (also **pink** for blood bank) | **K₂EDTA** (or K₃EDTA) | Whole blood/plasma | **CBC**, ESR (some), **HbA1c**, blood grouping and crossmatch (pink), **molecular** tests | **8–10** |
+| **Grey** | **Sodium fluoride** (glycolysis inhibitor) + **potassium oxalate** (anticoagulant) | Plasma | **Glucose**, lactate, alcohol | **8–10** |
+| **Royal blue** | None/EDTA/heparin (trace-element free) | Serum/plasma | **Trace elements**, toxicology | Per type |
+| **Tan** | K₂EDTA (lead-free) | Whole blood | **Lead** | 8–10 |
+| **White/pearl** | EDTA + gel | Plasma | **Molecular** tests (viral load) | 8–10 |
+
+- **Additive functions** – **anticoagulants** (EDTA, citrate, heparin, oxalate) prevent clotting (EDTA, citrate and oxalate **bind calcium**; heparin **activates antithrombin**); **clot activators** (silica, thrombin) speed clotting; **gel separators** form a barrier between cells and serum/plasma after centrifugation; **antiglycolytic agents** (fluoride) stop cells consuming glucose.
+- **Clotting time for serum tubes** – allow **30 minutes** (SST) upright before centrifugation (longer for patients on anticoagulants; plain glass about 60 minutes); then centrifuge as per manufacturer.
+- **Tube volume and fill** – fill until the **vacuum is exhausted** (do not under-fill – wrong ratio, especially **citrate**); **check expiry** (vacuum is lost over time).
+- **Mixing** – **gentle inversion** (one inversion = turn upside down and back) immediately after collection – **never shake** (haemolysis).
+- **Special handling** – **on ice** (e.g. **ammonia**, lactate, blood gases (if delayed), some hormones like ACTH), **protect from light** (**bilirubin**, vitamins B12, A, carotene – wrap in foil), **keep at 37 °C** (**cold agglutinins**, cryoglobulins).
+
+## 5. Tourniquet and other supplies
+- **Tourniquet** – increases **venous filling** (blocks venous return but not arterial flow), making veins **larger and easier** to find.
+  - **Types** – **single-use latex-free** strips (preferred for infection control), reusable **buckle/clip** tourniquets (must be **cleaned** between patients), **BP cuff** inflated to about **40 mmHg** (below diastolic) as an alternative.
+  - **Application** – **7.5–10 cm (3–4 inches)** above the site; tight enough to slow venous flow but **not** to stop the arterial pulse; quick-release loop with ends **pointing up** (away from the site).
+  - **Time limit** – **no longer than 1 minute** – prolonged application causes **haemoconcentration** (falsely raised **proteins, calcium, cholesterol, cells**), **potassium** changes, **haemolysis**, **petechiae** and discomfort.
+  - **Latex allergy** – use **latex-free** tourniquets and gloves; ask every patient.
+- **Other supplies (phlebotomy tray)** – **gloves** (nitrile, well-fitting), **70 % isopropyl alcohol** swabs (routine), **chlorhexidine-alcohol** (blood cultures – Unit 4), **sterile gauze**, **adhesive bandages/tape** (non-latex; paper tape for fragile skin), **needles, holders, butterflies, syringes, transfer devices**, **tubes** (various), **labels** and pen, **sharps container**, **tube rack**, **hand sanitiser**, **requisition forms**, **warm packs**, **vein finder** (optional), **ammonia inhalants are no longer recommended** for fainting.
+- **Phlebotomy chair** – with **arm rests** and a **safety bar/arm** to prevent falls if the patient faints; **bed** or couch for patients prone to fainting.
+
+## 6. Safety devices and sharps disposal
+- **Needle-stick injuries** – risk of **HBV** (about **6–30 %** after exposure to infected blood in non-immune persons), **HCV** (about **1.8 %**) and **HIV** (about **0.3 %**) transmission per percutaneous exposure (CDC/WHO estimates).
+- **Engineered safety devices (sharps with sharps injury protection)** – **safety needles** with **hinged caps** or **sliding shields**, **retractable** needles, **safety butterflies** (push-button retraction), **safety lancets** (auto-retracting), **holders with needle ejection**; activate the safety feature **immediately after withdrawal**, with **one hand**, **away from** yourself.
+- **Rules**:
+  - **Never recap** a used needle by hand (if unavoidable, use a **one-handed scoop** technique).
+  - **Never bend, break or cut** used needles by hand.
+  - **Dispose immediately** into a **sharps container** at the point of use – **puncture-proof, leak-proof**, labelled, with a **biohazard symbol**; **do not overfill** (close when **¾ full**).
+  - **Do not** carry uncapped needles around or leave sharps on trays/beds.
+  - Report all sharps injuries.
+- **Personal protective equipment** – **gloves** for every collection (change between patients; hand hygiene before and after), **lab coat**, **eye protection/face shield** if splashes are likely.
+- **Hepatitis B vaccination** for all phlebotomists (with **anti-HBs** check after the course).
+
+> In India: under the **Bio-Medical Waste Management Rules, 2016 (amended 2018)**, sharps (needles, lancets, blades) go into **white translucent puncture-proof, leak-proof, tamper-proof containers**; **needle cutters/destroyers** (hub cutters) may be used to cut needles at the point of use; **contaminated plastic** items (tubing, syringes without needles) go into **red bags** after disinfection where required; **soiled gauze and cotton** go into **yellow bags**. Glass tubes go into **blue** cardboard boxes/containers. Follow the hospital's colour coding.
+
+## Summary
+- Needles have a bevel, shaft, lumen and hub; higher gauge means smaller diameter – 21 G for routine adults, 22–23 G for small veins and butterflies, 16–17 G for donation; hub colours vary, and very small needles risk haemolysis.
+- The evacuated tube system (multi-sample needle, single-use holder, vacuum tubes) is the closed, standard method giving correct fill ratios; syringes suit fragile veins with gentle pulling and safety transfer devices; butterfly sets suit hand and small veins but need a discard tube before citrate tubes.
+- Tubes are colour-coded by additive – light blue citrate (coagulation, 3–4 inversions), black citrate (ESR), red/gold serum (clot activator, gel, 5 inversions, clot 30 minutes), green heparin, lavender/pink EDTA (CBC, grouping), grey fluoride (glucose), royal blue and tan for trace elements and lead – filled fully and mixed gently, with ice, light protection or warmth for special tests.
+- Tourniquets (latex-free, 7.5–10 cm above the site, no more than 1 minute) improve vein filling but cause haemoconcentration if prolonged; the tray includes gloves, antiseptics, gauze, tape, tubes, labels and sharps containers, and the chair needs a safety arm.
+- Needle-stick risks for HBV, HCV and HIV are prevented by safety-engineered devices activated immediately, no recapping, immediate disposal into puncture-proof containers closed at ¾ full, PPE and HBV vaccination; in India, BMW Rules 2016 require white translucent sharps containers and colour-coded waste.
+
+## Check your understanding
+1. Name the parts of a needle.
+2. Which gauge is larger – 21 G or 23 G? Which gauge is standard for adults?
+3. Why can a very small needle cause haemolysis?
+4. List four advantages of the evacuated tube system.
+5. Why should a holder be discarded with the needle?
+6. When would you choose a syringe and how do you transfer blood safely?
+7. Why is a discard tube needed with a butterfly when the first tube is citrate?
+8. Give the additive and main use of light blue, gold, lavender and grey tubes.
+9. Why must tubes never be shaken?
+10. How long should a serum separator tube stand before centrifugation?
+11. Name three tests needing special handling and the handling required.
+12. What are the effects of leaving a tourniquet on too long?
+13. List five rules for safe sharps handling.
+14. Which BMW colour category is used for sharps in India?
+
+## Answers
+1. Bevel, shaft, lumen and hub (with a rubber-sleeved back end on multi-sample needles).
+2. 21 G is larger; 21 G is standard for routine adult venipuncture.
+3. Red cells are damaged as they are forced through the narrow lumen under strong vacuum or pulling.
+4. Closed system with less exposure, multiple tubes from one puncture, correct blood-to-additive ratio, standardised and efficient.
+5. To avoid needle-stick injuries while unscrewing the used needle and to prevent cross-contamination.
+6. For small, fragile or rolling veins; pull gently and transfer blood with a safety transfer device in the correct order, letting the vacuum fill the tubes.
+7. The tubing contains air that would under-fill the citrate tube and alter the 9 : 1 ratio.
+8. Light blue – sodium citrate, coagulation tests; gold – clot activator and gel, serum biochemistry; lavender – EDTA, CBC; grey – sodium fluoride/potassium oxalate, glucose.
+9. Shaking damages red cells and causes haemolysis.
+10. About 30 minutes upright (longer for patients on anticoagulants).
+11. Ammonia – on ice; bilirubin – protected from light; cold agglutinins – kept at 37 °C (also lactate on ice, vitamins protected from light).
+12. Haemoconcentration with falsely raised proteins, calcium, cholesterol and cells, potassium changes, haemolysis, petechiae and discomfort.
+13. Activate safety devices immediately, never recap by hand, never bend or break needles, dispose immediately into a puncture-proof sharps container at the point of use, close containers at ¾ full and report all injuries.
+14. White translucent puncture-proof, leak-proof, tamper-proof containers.
+
+=== Unit 3 – Venipuncture: Study Notes
+## What you will learn in this unit
+- Patient identification – the most important step
+- Consent and communication
+- Patient preparation, positioning and site selection
+- The step-by-step routine venipuncture procedure (WHO and CLSI GP41)
+- The order of draw
+- Labelling, handling and dealing with a failed draw
+
+> Why this matters to you: a perfect sample from the wrong patient is worse than no sample at all – it can lead to a wrong transfusion or a wrong diagnosis. A standard procedure, followed in the same order every time, keeps both patients and phlebotomists safe and gives the laboratory samples it can trust.
+
+## 1. Patient identification
+- **Why** – **misidentification** errors can cause **wrong diagnosis**, **wrong treatment** and **fatal transfusion reactions**; patient identification is **WHO Patient Safety Solution No. 2** and an **International Patient Safety Goal** (Joint Commission/NABH).
+- **Rules**:
+  - Use **at least two identifiers** – usually **full name** and **date of birth** (or **unique hospital ID/UHID**); **never** use **room or bed number** as an identifier.
+  - **Ask the patient to state** their full name and date of birth (**open question** – "Please tell me your full name and date of birth") – **do not** ask "Are you Mr Sharma?" (confused, deaf or anxious patients may say yes).
+  - **Compare** the answers with the **requisition form/electronic order** and the **identification wristband** (inpatients); **any discrepancy** – **do not collect** until it is resolved.
+  - **Unconscious, confused, very young or non-speaking patients** – confirm identity with the **wristband** and a **nurse/relative/caregiver**, and document who confirmed.
+  - **Unidentified emergency patients** – use the hospital's **temporary emergency ID** system (e.g. "Unknown Male 01" with a unique number) linked to the wristband.
+  - **Outpatients** – ask for identifiers and, where policy requires, **photo ID**.
+- **Check the requisition** – **tests ordered**, **special requirements** (fasting, timed, on ice, light protection), **patient diet/medication** status, and any **restrictions**.
+
+## 2. Consent and communication
+- **Introduce yourself** (name and role), explain the **procedure** in simple words and its **purpose**, and obtain **consent**:
+  - **Implied consent** – the patient extends the arm after explanation (common for routine venipuncture).
+  - **Verbal or written consent** – for certain tests or situations per law/policy (e.g. **HIV testing** with pre-test counselling under the **HIV/AIDS Act, 2017** in India, **genetic tests**, research).
+  - **Minors** – consent from **parents/guardians** (and assent from the child as appropriate).
+  - **Right to refuse** – a competent adult may **refuse**; do not force; **inform** the nurse/doctor and **document**.
+- **Ask about** – **latex allergy**, **previous fainting** during blood draws (if so, have the patient **lie down**), **bleeding tendency** or **anticoagulant** use (longer pressure), **arm restrictions** (mastectomy, fistula), **fasting** status (if required), **preferred arm**.
+- **Communication** – be **calm, confident and kind**; warn before the needle ("**a sharp scratch now**"); do **not** say "this won't hurt"; maintain **privacy and dignity**; use an **interpreter** when needed; extra care with **children** (involve parents, distraction, topical anaesthetic per policy), **elderly** (fragile skin and veins), and **anxious** patients.
+
+## 3. Patient preparation and positioning
+- **Fasting** – for tests such as **fasting glucose** and **lipids** (fasting usually **8–12 hours** – water allowed); confirm and record fasting time.
+- **Timing** – some tests depend on time: **diurnal variation** (e.g. **cortisol** – morning; iron), **timed** tests (OGTT, therapeutic drug monitoring – Unit 4), **post-prandial** glucose (2 hours after a meal).
+- **Posture** – changing from lying to standing **increases** plasma concentrations of **proteins and protein-bound substances** by up to **10 %** (fluid shift); keep posture **consistent** (e.g. outpatient seated for 15 minutes when policy requires).
+- **Other factors** – **exercise** (raises CK, lactate), **stress**, **smoking**, **caffeine**, **alcohol**, **medications** (record if relevant).
+- **Positioning** – **seated** in a phlebotomy chair with **arm rest** and **safety bar**, or **lying** in bed; arm **extended** and supported **downward** in a straight line from shoulder to wrist (not bent at the elbow); **never** draw blood from a **standing** patient or one sitting on a **stool without support** (fainting risk). Remove **chewing gum** or food from the mouth (choking risk if faint).
+
+## 4. The routine venipuncture procedure (evacuated tube system)
+**Before the procedure**
+1. **Review the requisition**; prepare the **tray**: tubes (checked for **expiry**, correct type and number), needle and holder (or butterfly), tourniquet, gloves, antiseptic swabs, gauze, bandage, labels, sharps container within **arm's reach**.
+2. **Approach the patient**, introduce yourself, **identify** the patient (two identifiers – patient states), check the wristband. ★
+3. **Explain** the procedure and obtain **consent**; ask about allergies, fainting, restrictions.
+4. **Hand hygiene** (alcohol rub or soap and water). ★
+5. **Position** the patient and arm.
+
+**Vein selection**
+6. Apply the **tourniquet** 7.5–10 cm above the intended site; ask the patient to **form a fist** (no pumping).
+7. **Select the vein** – palpate with the index finger (median cubital first); if it takes > 1 minute, **release** the tourniquet and reapply after 2 minutes.
+8. **Release the tourniquet** (optional at this stage, per policy) while you clean the site.
+
+**Cleaning**
+9. Put on **well-fitting gloves**. ★
+10. **Disinfect** the site with **70 % isopropyl alcohol** for **30 seconds** (WHO), moving from the centre **outwards** in concentric circles or with friction; let it **air dry completely (about 30 seconds)** – wet alcohol causes **stinging** and **haemolysis**. ★
+11. **Do not touch** the site after cleaning (if you must re-palpate, **clean again**).
+
+**Venipuncture**
+12. Re-apply the tourniquet (if released); assemble the needle and holder (if not done); **inspect the needle tip**.
+13. **Anchor the vein** – hold the patient's arm below the site and pull the skin **taut** with your thumb **2.5–5 cm below** the site (keeps the vein from rolling) – **never** use the "two-finger" technique (finger above and below the site – needle-stick risk). ★
+14. Hold the holder with the **bevel up**; insert the needle **smoothly and quickly** into the vein at an angle of **15–30°** (usually **≤ 30°**), in line with the vein; a slight "**give**" is felt on entering. ★
+15. **Hold the holder steady**; push the **first tube** onto the back needle fully, keeping the arm **downward** (tube **below** the site – prevents **backflow/reflux** of additive into the vein).
+16. **Release the tourniquet as soon as blood flows** into the first tube (and in any case **within 1 minute** of application). ★
+17. Allow each tube to **fill completely** (until the vacuum is exhausted); remove it and **gently invert** the required number of times; insert the next tube in the **correct order of draw** (section 5). ★
+18. Ask the patient to **open the fist**.
+
+**Completing the procedure**
+19. When the last tube is filled and removed, place a **folded gauze** lightly over the site (do not press while the needle is in), **withdraw the needle** smoothly at the same angle, and **immediately activate the safety device**. ★
+20. **Apply pressure** with the gauze (ask the patient to press **with the arm straight** – **not bent**, which can cause haematoma) for **2–3 minutes** (longer for patients on **anticoagulants**). ★
+21. **Dispose** of the needle and holder as one unit into the **sharps container** immediately. ★
+22. **Label** the tubes **at the bedside**, in the patient's presence (section 6). ★
+23. **Check the site** – bleeding stopped? Apply a **bandage** (paper tape or non-latex); advise the patient to keep it on for **15 minutes** at least and avoid heavy lifting with that arm for a few hours.
+24. **Check the patient** – any dizziness? Offer water; ensure they are well before leaving.
+25. **Remove gloves**, perform **hand hygiene**, thank the patient.
+26. **Send** samples to the laboratory promptly with **correct handling** (ice, light protection, temperature); complete records (time of collection, collector, any problems). ★
+
+## 5. Order of draw (CLSI GP41)
+- **Purpose** – prevent **carry-over (cross-contamination)** of **additives** from one tube into the next via the back needle (e.g. **EDTA** contamination falsely **raises potassium** and **lowers calcium**; **clot activator** shortens **clotting times**; **heparin** affects coagulation tests).
+- **CLSI order (for both glass and plastic tubes)**:
+
+| Order | Tube | Reason |
+|---|---|---|
+| 1 | **Blood culture** bottles (or sterile tubes) | **Sterility** – first to avoid contamination |
+| 2 | **Sodium citrate (light blue)** – coagulation | Must not be contaminated by clot activators, heparin or EDTA |
+| 3 | **Serum tubes** – plain or with clot activator, with or without gel (red, gold) | Clot activator would affect coagulation if drawn before citrate |
+| 4 | **Heparin** (green, light green) with or without gel | Heparin would affect coagulation and serum tests if earlier |
+| 5 | **EDTA** (lavender, pink, white/pearl, tan) | EDTA would raise K⁺ and lower Ca²⁺ in later tubes |
+| 6 | **Glycolytic inhibitor** (grey – fluoride/oxalate) | Fluoride/oxalate affect electrolytes, enzymes and cell morphology |
+
+- **Memory aid** – "**B**lood **C**ulture **S**hould **S**tart, **H**eparin **E**ven **G**oes later" (Culture, Citrate, Serum, Heparin, EDTA, Grey) – or use your laboratory's own chart.
+- **Citrate as the first tube** – with a **straight needle**, a **discard tube** is no longer required for routine PT/APTT (CLSI); with a **butterfly**, collect a **discard tube** (plain or citrate) first to fill the tubing dead space.
+- **Syringe draws** – fill transfer tubes in the **same order** using a transfer device.
+- **Capillary collections** have a **different order** (Unit 4).
+
+## 6. Labelling and handling
+- **Label at the bedside**, **immediately after** collection, **in the patient's presence** – **never pre-label** tubes or label away from the patient (risk of **wrong blood in tube – WBIT**). ★
+- **Minimum label information** – **patient's full name**, **unique ID (UHID)**, **date of birth**, **date and time of collection**, **collector's initials/ID**; plus **test/department** and **special information** (e.g. "fasting", "2 h post-dose", "arm with IV") as required; **barcode labels** from the LIS are placed **straight**, along the tube, **without covering** the fill window (the analyser must see the sample level).
+- **Confirm** the label matches the **wristband/requisition** before leaving.
+- **Handling after collection**:
+  - Keep tubes **upright**; **serum** tubes clot for 30 minutes before centrifuging.
+  - Send **promptly** – most samples should be **centrifuged within 2 hours** of collection (CLSI GP44) – delays cause **glucose fall** (about **5–7 % per hour** in unseparated blood), **potassium rise**, and changes in other analytes.
+  - **Special conditions** – ice slurry (ammonia, lactate), **foil** (bilirubin), **37 °C** (cold agglutinins), **room temperature** (e.g. CBC, coagulation – do not refrigerate citrate for PT/APTT).
+  - **Transport** in **leak-proof bags** with **absorbent material**, request forms in a **separate pocket**; **pneumatic tube** systems validated for the sample type.
+- **Sample rejection by the laboratory** – unlabelled/mislabelled, mismatched forms, **haemolysed**, **clotted** (EDTA, citrate), **insufficient volume**, wrong tube, delayed, broken containers.
+
+## 7. Failed draws and difficult venipuncture
+- **When no blood flows or flow stops – possible causes and corrections**:
+
+| Problem | Correction |
+|---|---|
+| **Bevel against the vein wall** | Rotate the needle slightly (quarter turn) or pull back very slightly |
+| **Needle not deep enough** (bevel partly in the skin) | Advance the needle slightly into the vein |
+| **Needle too deep** (through the vein) | Withdraw slightly until blood flows |
+| **Needle beside the vein** (missed) | Withdraw to just below the skin, re-anchor and redirect **only if you can feel the vein** – **never probe blindly** |
+| **Collapsed vein** (too much vacuum, small vein) | Release tourniquet, wait, re-apply; use a **smaller tube** or syringe |
+| **Tube lost vacuum** (expired, cracked, pushed in before needle entered) | Use a **new tube** |
+| **Rolling vein** | Anchor firmly; consider another site |
+
+- **Two-attempt rule** – a phlebotomist should make **no more than two** unsuccessful attempts on a patient; then ask a **more experienced colleague** (CLSI and many policies) – patient comfort and vein preservation come first.
+- **Difficult patients** – **obese** (cephalic vein, longer needle, vein finder), **elderly** (fragile skin and veins – smaller needles, gentle tourniquet or none, syringe/butterfly, careful pressure), **dehydrated/shocked** (poor veins – warm, gravity), **chemotherapy/IV drug users** (scarred veins – alternate sites, ask the patient), **children** (Unit 4 – capillary or butterfly, restraint by parent, distraction), **patients with tremors or agitation** (assistance).
+- **Haemolysis prevention** – correct needle size (not too small), let alcohol **dry**, avoid **prolonged tourniquet** and **fist pumping**, avoid **forceful syringe pulling or pushing**, fill tubes **fully**, **gentle mixing**, avoid **traumatic/probing** draws, do not draw through **IV catheters** (except when policy allows and with proper technique).
+
+## Summary
+- Identification uses at least two identifiers stated by the patient and checked against the requisition and wristband – never bed numbers – with special procedures for unconscious and unidentified patients; requisitions are checked for tests and special requirements.
+- The phlebotomist introduces themselves, explains, obtains consent (implied, verbal or written; guardians for minors; right to refuse), asks about latex allergy, fainting, anticoagulants and arm restrictions, and communicates kindly.
+- Fasting, timing, posture, exercise, stress and drugs affect results; patients are seated in a chair with arm rests and safety bar or lying down, with the arm extended downward.
+- Routine ETS venipuncture follows set steps: tray, identification, consent, hand hygiene, tourniquet, vein selection, gloves, 70 % alcohol for 30 seconds and full drying, anchoring below the site, bevel-up insertion at 15–30°, tourniquet release when blood flows (within 1 minute), complete filling and gentle mixing, gauze, withdrawal, immediate safety activation, pressure with a straight arm, disposal, bedside labelling, site and patient check, hand hygiene and prompt dispatch.
+- The CLSI order of draw (blood culture, citrate, serum, heparin, EDTA, fluoride) prevents additive carry-over; a discard tube is needed with butterflies before citrate.
+- Tubes are labelled at the bedside with name, ID, DOB, date/time and collector, never pre-labelled; samples are centrifuged within 2 hours, handled per special requirements and transported safely; failed draws are corrected by needle adjustment without blind probing, with a two-attempt limit, special care for difficult patients and measures to prevent haemolysis.
+
+## Check your understanding
+1. Why must the patient state their own name rather than answering "Are you…?"
+2. Why is the bed number not an acceptable identifier?
+3. How do you identify an unconscious patient?
+4. What types of consent apply to venipuncture?
+5. Why should a patient never be sitting on a stool without support?
+6. How long should alcohol be applied and why must it dry?
+7. How do you anchor a vein and why is the two-finger technique unsafe?
+8. When should the tourniquet be released?
+9. Why should the arm be held downward with the tube below the site?
+10. State the CLSI order of draw and explain why EDTA must come after serum and heparin tubes.
+11. What information must be on a sample label and when is the tube labelled?
+12. List four causes of no blood flow and their corrections.
+13. What is the two-attempt rule?
+14. List five ways to prevent haemolysis.
+
+## Answers
+1. Confused, deaf or anxious patients may answer "yes" to the wrong name; an open question confirms identity reliably.
+2. Patients move between beds and rooms, so bed numbers do not uniquely identify a person.
+3. Check the identification wristband and confirm with a nurse, relative or caregiver, documenting who confirmed.
+4. Implied consent (extending the arm after explanation), verbal or written consent for certain tests (e.g. HIV with counselling), and guardian consent for minors, with the right to refuse.
+5. If the patient faints they may fall and be injured.
+6. For 30 seconds, then allowed to air dry completely about 30 seconds, because wet alcohol stings and can cause haemolysis.
+7. Pull the skin taut with the thumb 2.5–5 cm below the site while holding the arm; the two-finger method places a finger above the site where the needle may stick you if the patient moves.
+8. As soon as blood begins to flow into the first tube and always within 1 minute of application.
+9. To prevent blood and additive in the tube flowing back (reflux) into the patient's vein.
+10. Blood culture, citrate, serum, heparin, EDTA, fluoride; EDTA carry-over would falsely raise potassium and lower calcium in later serum or plasma tubes and affect other tests.
+11. Full name, unique ID, date of birth, date and time of collection, and collector's initials (plus test and special information); labelled at the bedside immediately after collection in the patient's presence.
+12. Bevel against the vein wall – rotate slightly; needle not deep enough – advance slightly; needle too deep – withdraw slightly; collapsed vein or lost vacuum – release tourniquet, use smaller or new tube.
+13. A phlebotomist should not make more than two unsuccessful attempts on a patient and should then ask a more experienced colleague.
+14. Use an appropriate needle size, let alcohol dry, avoid prolonged tourniquet and fist pumping, avoid forceful syringe pulling, fill tubes fully, mix gently and avoid traumatic draws.
+
+
+=== Unit 4 – Capillary & Special Collections: Study Notes
+## What you will learn in this unit
+- When capillary (skin) puncture is used and its limitations
+- Finger-stick and heel-stick sites and technique
+- Newborn heel-prick screening (dried blood spots)
+- Blood culture collection
+- The glucose tolerance test
+- Therapeutic drug monitoring (TDM) collections
+- Point-of-care testing (POCT)
+
+> Why this matters to you: a newborn's heel, a child's finger, a set of blood culture bottles, a timed drug level – each needs its own technique. A contaminated blood culture can lead to days of unnecessary antibiotics; a drug level taken at the wrong time can lead to a wrong dose. Special collections reward precision.
+
+## 1. Capillary (skin) puncture – when and why
+- **Capillary blood** – obtained by puncturing the skin (dermal puncture); a mixture of **arterial, venous and capillary** blood with some **interstitial and intracellular fluid**.
+- **Indications**:
+  - **Infants and young children** (especially **under 1 year** – heel; **older children** – finger), whose veins are small and blood volume limited (**removing large volumes** can cause **anaemia** in neonates).
+  - **Adults** with **difficult or fragile veins**, severe burns, **obesity**, **thrombotic tendency**, or veins to be **preserved** (e.g. chemotherapy).
+  - **Point-of-care testing** – glucose, haemoglobin, HbA1c, INR, malaria RDTs, HIV rapid tests.
+  - **Newborn screening** (dried blood spots).
+- **Not suitable for** – **blood cultures**, most **coagulation** tests (except POC INR), **ESR**, tests requiring **large volumes**, and patients who are **dehydrated** or have **poor peripheral circulation** (shock, oedema – results inaccurate).
+- **Differences from venous values** – capillary **glucose** is **higher** than venous (especially after meals); **potassium**, **total protein**, **calcium** are slightly lower or higher; **Hb, WBC** may be **higher** and **platelets lower** – the laboratory and clinicians must know the sample type (**label "capillary"**).
+
+## 2. Capillary puncture technique
+- **Equipment** – **safety lancets/incision devices** (single-use, auto-retracting – **depth-controlled**), **microcollection tubes** (colour-coded, with additives), **capillary tubes** (e.g. heparinised for blood gases/PCV), **warming device**, 70 % alcohol, gauze, bandage (**not** for infants under 2 – choking risk), sharps container.
+- **Sites**:
+
+| Patient | Site | Details |
+|---|---|---|
+| **Adults and children over about 1 year** | **Finger** – **palmar surface** of the **distal phalanx** of the **middle or ring finger** of the **non-dominant hand** | Puncture slightly **off-centre**, **perpendicular** (across) to the **fingerprint lines** (so the drop forms well rather than running along the grooves); **avoid** the **thumb** (pulse, thicker skin), **index finger** (more sensitive, callused), **little finger** (thin tissue – bone close), the **side/tip** of the finger, and fingers on the side of a mastectomy or with rings/swelling |
+| **Infants under 1 year** (and not yet walking) | **Heel** – **medial or lateral plantar surface** (the sides of the bottom of the heel) | **Avoid** the **posterior curvature** (back of the heel – bone very close → risk of **osteomyelitis**), the **arch**, the **centre** of the heel, previous puncture sites, and bruised or infected areas; **never** puncture **fingers of infants** (bone close to skin) |
+| **Ear lobe** | Rarely used | Some POC tests (e.g. blood gases in special settings) |
+
+- **Depth** – incision devices are designed to **limit depth**; for **heel puncture**, depth must **not exceed about 2.0 mm** (less for premature infants – devices ~0.85–1.0 mm) to avoid bone injury; finger devices usually **1.5–2.4 mm** depending on the patient (choose the device per manufacturer and policy).
+- **Procedure (finger)**:
+  1. **Identify** the patient, explain, hand hygiene, gloves.
+  2. Select the site; **warm** the site if cold (warm compress **≤ 42 °C** for **3–5 minutes**) – increases blood flow up to **7-fold** ("arterialised" blood).
+  3. Clean with **70 % alcohol**; **allow to dry completely** (alcohol causes **haemolysis** and falsely affects glucose).
+  4. **Hold the finger firmly**; place the lancet **firmly** on the site and **activate**; dispose of the lancet immediately in the sharps container.
+  5. **Wipe away the first drop** with clean gauze (contains **tissue fluid** and residual alcohol) – except where the device manufacturer specifies otherwise for certain POC tests.
+  6. Collect subsequent drops by **gentle, intermittent pressure** (hold–release) **away from the puncture site** – **do not squeeze** or "**milk**" hard (causes **haemolysis** and **tissue fluid contamination** – falsely low Hb, high potassium).
+  7. Touch the **collection tube/scoop** to the **drop** (not to the skin); let blood **flow freely**; **tap** tubes gently to settle blood; **cap and mix** (invert gently per manufacturer – e.g. 8–10 times for EDTA microtubes).
+  8. Apply **pressure** with gauze until bleeding stops; bandage (adults/older children).
+  9. **Label** the microtubes (and mark "capillary"); dispose of waste; hand hygiene.
+- **Order of draw for capillary collections (CLSI GP42)** – different from venipuncture because platelets begin to clump at the site:
+  1. **Blood gas** (capillary tube) – first.
+  2. **EDTA** tubes (CBC – platelets clump quickly).
+  3. **Other additive tubes** (heparin, fluoride).
+  4. **Serum** tubes – last.
+- **Blood smears from capillary blood** – make immediately from a fresh drop (no anticoagulant).
+
+## 3. Heel prick in newborns – screening and collection
+- **Heel puncture procedure** – **warm** the heel (≤ 42 °C, 3–5 minutes); position the infant **supine** with the foot **lower than the heart**; hold the heel firmly (thumb at the arch, index finger at the back of the heel); clean with alcohol and **dry**; puncture the **medial or lateral plantar** surface with a **heel incision device** (depth ≤ 2.0 mm); **wipe the first drop**; collect drops with gentle intermittent pressure; apply gauze pressure and **elevate the foot**; **no adhesive bandage** on neonates (skin damage, choking risk later).
+- **Pain relief** – **breastfeeding** during the procedure, **skin-to-skin** contact, **oral sucrose** (per protocol), **swaddling**, non-nutritive sucking – recommended by WHO and neonatal guidelines; heel incision devices hurt less than manual lancets; **venipuncture by a skilled operator** may hurt less than heel lancing for larger volumes.
+- **Newborn screening (dried blood spot – DBS / "Guthrie card")**:
+  - **Purpose** – detect **treatable congenital disorders** before symptoms appear, e.g. **congenital hypothyroidism**, **congenital adrenal hyperplasia (CAH)**, **G6PD deficiency**, **phenylketonuria (PKU)** and other inborn errors of metabolism, **galactosaemia**, **biotinidase deficiency**, **haemoglobinopathies** (sickle cell disease), **cystic fibrosis** (depending on the country's panel).
+  - **Timing** – usually **after 24–48 hours** of age (after feeding is established, for metabolic tests) and **before discharge**; often **48–72 hours** (follow the national programme); repeat if collected too early, after transfusion, or if the infant is premature/sick (per protocol).
+  - **Filter paper card** – check **expiry**; **do not touch** the circles; complete the **demographic** section (name, mother's name, ID, date and time of birth and collection, weight, gestation, feeding, antibiotics, transfusion).
+  - **Collection** – let a **large drop** form and **touch the filter paper to the drop** (from **one side only**) so that the blood **soaks through** and **fills the entire printed circle** in **one application** – **do not** layer multiple drops, **do not** press the paper on the heel, **do not** fill from both sides; both sides of the circle should look **evenly saturated**.
+  - **Drying** – dry **horizontally**, at **room temperature**, **away from sunlight and heat**, for **at least 3–4 hours**; **do not stack** wet cards or place in plastic bags while wet.
+  - **Transport** – send dried cards in **paper envelopes** to the screening laboratory **within 24 hours** of drying (per programme); record dispatch.
+  - **Common reasons for rejection** – insufficient blood (circles not filled), **layering/clotting**, **serum rings** (squeezing, alcohol), **contamination**, **wet when packed**, **missing information**, **old card**.
+- **Other neonatal collections** – **bilirubin** (protect from light – amber microtubes), **blood glucose** (POC with neonatal-validated meters), **capillary blood gases** (heparinised capillary, warmed heel).
+
+> In India: newborn screening is provided under **Rashtriya Bal Swasthya Karyakram (RBSK)** guidelines and by several **state programmes**, commonly including **congenital hypothyroidism**, **CAH**, **G6PD deficiency** and **galactosaemia/PKU**, with **sickle cell screening** in high-prevalence areas under the National Sickle Cell Anaemia Elimination Mission. Early detection of congenital hypothyroidism (about **1 in 1,000–2,500** newborns in Indian studies) prevents intellectual disability with a simple daily tablet.
+
+## 4. Blood cultures
+- **Purpose** – detect **bacteria or fungi** in the blood (**bacteraemia, septicaemia, endocarditis**, fever of unknown origin) and determine **antibiotic sensitivity**.
+- **Timing** – **before antibiotics** are started (or just before the next dose); ideally when fever is rising (but do **not delay** antibiotics in sepsis to wait for a fever spike).
+- **Number and volume** – **adults**: **2 sets** (each set = **one aerobic + one anaerobic bottle**) from **two separate venipuncture sites** (or separate times), **8–10 ml per bottle** (**20 ml per set**) – **volume is the most important factor** for detecting bacteraemia; **children**: **paediatric bottles**, volume by **weight** (e.g. **1–3 ml** for neonates/infants, more for older children per laboratory table), usually aerobic only unless anaerobes suspected.
+- **Procedure – preventing contamination** (skin flora such as **coagulase-negative staphylococci** give **false positives** – unnecessary antibiotics, longer stays):
+  1. **Identify** the patient; check the order; label bottles **without covering the barcodes**; mark the **fill line** (target volume) on each bottle.
+  2. **Hand hygiene**; gloves (sterile gloves if re-palpation might be needed).
+  3. **Remove the flip-caps** and disinfect the **bottle septa** with **70 % alcohol** (allow to dry) – do **not** use iodine on some bottle tops (per manufacturer).
+  4. **Skin antisepsis** – **2 % chlorhexidine gluconate in 70 % isopropyl alcohol** with **back-and-forth friction for 30 seconds**, **dry for 30 seconds** (povidone-iodine needs about **2 minutes** to dry; tincture of iodine 30 seconds); **do not re-palpate** the site (or use sterile gloves).
+  5. **Collect** with a **butterfly set and holder/adapter** – fill the **aerobic bottle first** (the tubing air goes into the aerobic bottle), then the **anaerobic**; with a **syringe**, inoculate the **anaerobic bottle first** (avoid introducing air) – **do not change needles** between collection and inoculation (WHO/CLSI current advice – changing needles increases needle-stick risk without reducing contamination significantly).
+  6. **Keep bottles upright** below the site, watch the **fill level** (vacuum may overfill).
+  7. **Blood cultures before other tubes** (order of draw).
+  8. **Avoid drawing through existing IV lines** unless specifically for catheter-related bloodstream infection (paired peripheral and line cultures, labelled clearly).
+  9. **Label** each bottle with patient details, **site** (e.g. "right antecubital", "central line"), **date/time**, collector; transport to the laboratory **promptly at room temperature** (do **not** refrigerate) – load into the automated system ideally within **2 hours** (per laboratory).
+- **Quality indicator** – **blood culture contamination rate** – target **< 3 %** (international benchmark; newer CLSI M47 guidance aims for **≤ 1 %**), with feedback to collectors; also monitor **single-set** cultures and **fill volumes**.
+
+## 5. Glucose tolerance test (GTT)
+- **Purpose** – diagnose **diabetes mellitus**, **impaired glucose tolerance (IGT)** and **gestational diabetes (GDM)**.
+- **WHO 75 g oral glucose tolerance test (OGTT) – non-pregnant adults**:
+  - **Preparation** – **unrestricted diet** (≥ 150 g carbohydrate/day) and usual activity for **3 days** before; **overnight fast of 8–14 hours** (water allowed); no smoking during the test; note medications.
+  - **Procedure** – collect a **fasting** sample (grey **fluoride** tube or as per lab; check that the patient is fasting – some labs check fasting glucose first and do not proceed if it is already clearly diabetic per policy); give **75 g anhydrous glucose** (or 82.5 g glucose monohydrate) dissolved in **250–300 ml water**, drunk within **5 minutes**; record the **start time**; the patient **rests seated** (no food, smoking or exercise); collect the **2-hour** sample (other times – e.g. 30, 60, 90 min – if ordered).
+  - **Children** – **1.75 g/kg** body weight up to **75 g**.
+  - **Interpretation (WHO, venous plasma glucose)**:
+
+| Category | Fasting plasma glucose | 2-hour plasma glucose |
+|---|---|---|
+| **Normal** | < 110 mg/dL (6.1 mmol/L) (ADA: < 100) | < 140 mg/dL (7.8 mmol/L) |
+| **Impaired fasting glucose (IFG)** | 110–125 mg/dL (ADA: 100–125) | — |
+| **Impaired glucose tolerance (IGT)** | < 126 | **140–199 mg/dL** |
+| **Diabetes mellitus** | **≥ 126 mg/dL (7.0 mmol/L)** | **≥ 200 mg/dL (11.1 mmol/L)** |
+
+- **Gestational diabetes testing**:
+  - **IADPSG/WHO 2013 criteria** – **fasting 75 g OGTT** at **24–28 weeks**: GDM if **any one** value is met – **fasting ≥ 92 mg/dL**, **1-hour ≥ 180 mg/dL**, **2-hour ≥ 153 mg/dL**.
+
+> In India: the **MoHFW national guidelines for diagnosis and management of GDM** recommend a **single-step test** (based on **DIPSI**) – **75 g oral glucose given irrespective of the last meal (non-fasting)**, with a **2-hour plasma glucose ≥ 140 mg/dL** diagnosing GDM; testing is done at the **first antenatal visit** and repeated at **24–28 weeks** if negative. This "one-step, non-fasting" approach suits women who travel long distances to clinics.
+
+- **Sample handling** – **fluoride** tubes (glycolysis inhibition – though fluoride takes 1–2 hours to act fully; **centrifuge promptly** or use **citrate-fluoride** tubes / ice) – glucose falls about **5–7 % per hour** in unseparated blood at room temperature; **label each sample with the exact time** (fasting, 1 h, 2 h).
+- **Stop the test and inform the doctor** if the patient **vomits** (test invalid), feels faint or shows **hypoglycaemia** symptoms.
+- **POC glucose meters are not used for diagnosis** of diabetes (only for monitoring/screening).
+
+## 6. Therapeutic drug monitoring (TDM)
+- **Purpose** – measure **drug concentrations** in blood to keep them within the **therapeutic range** – for drugs with a **narrow therapeutic index** (small difference between effective and toxic levels), **variable metabolism**, or suspected **toxicity/non-compliance**.
+- **Examples** – **digoxin**, **lithium**, **anticonvulsants** (phenytoin, valproate, carbamazepine), **aminoglycosides** (gentamicin, amikacin), **vancomycin**, **theophylline**, **immunosuppressants** (tacrolimus, ciclosporin – EDTA whole blood), **methotrexate**.
+- **Timing is everything**:
+  - **Trough level** – the **lowest** concentration, collected **just before the next dose** (e.g. within **30 minutes before**) – used for most drugs (e.g. **vancomycin** trough, **tacrolimus**, anticonvulsants at **steady state**).
+  - **Peak level** – the **highest** concentration, collected at a set time **after** the dose (e.g. **aminoglycosides – 30 minutes after the end of a 30-minute IV infusion**; oral drugs 1–2 hours after per drug).
+  - **Specific timings** – **digoxin** at least **6 hours** (ideally 8–12 hours) **after** the dose (distribution phase); **lithium** **12 hours after** the last dose.
+  - **Steady state** – usually after about **4–5 half-lives** of regular dosing.
+- **Tube** – as specified by the laboratory – usually **serum (plain red) or plasma**; **avoid gel separator tubes** for some drugs (the gel can **absorb** certain drugs, e.g. some anticonvulsants, tricyclics – follow lab instructions); **EDTA whole blood** for tacrolimus/ciclosporin.
+- **Documentation** – record the **time of the last dose**, **dose and route**, **time of collection**, and whether it is a **peak or trough**; draw from the **arm opposite** an IV infusion of the drug.
+- **Coordinate** with nursing staff so that doses and collections are timed correctly.
+
+## 7. Point-of-care testing (POCT)
+- **Definition** – testing **at or near the patient**, outside the central laboratory, with **results available quickly** to guide immediate care (ISO 22870 standard).
+- **Examples** – **blood glucose meters**, **haemoglobin** meters (e.g. HemoCue/digital haemoglobinometers), **HbA1c**, **INR**, **blood gases and electrolytes**, **cardiac troponin**, **lactate**, **ketones**, **urine dipsticks**, **pregnancy tests**, rapid tests for **malaria, HIV, HBsAg, syphilis, dengue**, **COVID-19** antigen tests.
+- **Advantages** – **speed** (faster clinical decisions), small sample volume (capillary), use in **remote areas**, ambulances, emergency departments, ICUs, clinics and **community** settings.
+- **Risks** – errors from **untrained operators**, poor **sample technique** (squeezing, alcohol), **expired strips**, inadequate **QC**, **haematocrit and interference** effects (e.g. glucose meters with **very low or high Hct**, maltose/icodextrin with some strips, poor perfusion), **transcription errors**, lack of documentation.
+- **Quality requirements** – **trained and certified** operators (competency assessment), **IQC** (control solutions run per manufacturer – e.g. daily or each new lot), **EQA**, **device maintenance**, **lot verification**, **storage** of strips (temperature, humidity, closed vials), **result recording** (connectivity to LIS/EMR where possible), **POCT committee** oversight with the laboratory, **confirmation** of critical or unexpected results by the laboratory.
+- **Technique for glucose meters** – clean hands/site, **dry** completely, wipe the first drop if required by the manufacturer, apply the drop to the **strip** correctly, read and **record** with time and operator.
+
+> In India: POCT is used widely in **Ayushman Arogya Mandirs (health and wellness centres)**, **antenatal care** (digital haemoglobinometers under Anaemia Mukt Bharat), **NCD screening** (glucometers), malaria RDTs by **ASHAs**, and in **ambulances**. The **Free Diagnostics Service Initiative** of the National Health Mission supports essential diagnostics, including point-of-care tests, at public facilities.
+
+## Summary
+- Capillary puncture suits infants, patients with difficult veins and POC tests but not blood cultures, most coagulation tests, ESR, large volumes or poorly perfused patients; capillary values differ from venous and must be labelled.
+- Finger punctures use the palmar distal phalanx of the middle or ring finger, off-centre and across fingerprint lines; heel punctures in infants under 1 year use the medial or lateral plantar surface (≤ 2.0 mm deep), avoiding the posterior curve and arch; warming, full alcohol drying, wiping the first drop and gentle intermittent pressure without squeezing are essential, with the capillary order of draw blood gas → EDTA → other additives → serum.
+- Newborn screening dried blood spots are collected after 24–48 hours (per programme) by filling each circle from one side in a single application, drying horizontally for 3–4 hours without stacking and sending promptly; pain is reduced by breastfeeding, skin-to-skin contact and sucrose; India screens through RBSK and state programmes.
+- Blood cultures (before antibiotics; 2 sets of aerobic + anaerobic bottles, 8–10 ml each from separate sites in adults; weight-based in children) need chlorhexidine-alcohol antisepsis with drying, disinfected bottle tops, aerobic first with butterflies, no re-palpation, correct labelling and room-temperature transport, with contamination targets below 3 % (ideally ≤ 1 %).
+- The WHO 75 g OGTT (3 days' normal diet, 8–14 hours' fast, fasting and 2-hour samples in fluoride tubes) diagnoses diabetes (≥ 126 fasting or ≥ 200 mg/dL at 2 hours) and IGT (140–199); GDM uses IADPSG (92/180/153) or India's non-fasting DIPSI single step (2-hour ≥ 140 mg/dL); vomiting invalidates the test.
+- TDM needs exact timing (troughs just before the next dose, aminoglycoside peaks 30 minutes after infusion, digoxin ≥ 6 hours, lithium 12 hours after dose), correct tubes (avoid gel for some drugs, EDTA for tacrolimus) and documented dose and collection times.
+- POCT gives rapid results near the patient but requires trained operators, QC, EQA, proper strip storage, recording and laboratory oversight.
+
+## Check your understanding
+1. List four situations where capillary puncture is preferred and four where it is unsuitable.
+2. Which fingers and part of the finger are used, and why across the fingerprint lines?
+3. Which parts of an infant's heel may be punctured and which must be avoided?
+4. Why is the first drop wiped away and why must you not squeeze?
+5. State the order of draw for capillary collections.
+6. Describe how to fill a newborn screening card correctly.
+7. List four reasons why newborn screening cards are rejected.
+8. How many blood culture sets and what volume per bottle are recommended for adults?
+9. Describe skin antisepsis for blood cultures.
+10. Which bottle is filled first with a butterfly and why?
+11. Describe the preparation for and procedure of a 75 g OGTT.
+12. State the WHO criteria for diabetes on the OGTT.
+13. How is GDM diagnosed under India's national guidelines?
+14. When should a vancomycin trough and an aminoglycoside peak be collected?
+15. List four requirements for quality in POCT.
+
+## Answers
+1. Preferred – infants and young children, adults with difficult or fragile veins, POC testing, newborn screening; unsuitable – blood cultures, most coagulation tests, ESR, large-volume tests, dehydrated or poorly perfused patients.
+2. The middle or ring finger of the non-dominant hand, on the palmar surface of the distal phalanx, slightly off-centre; across the fingerprint lines so the drop forms rather than running along the grooves.
+3. The medial or lateral plantar surfaces of the heel; avoid the posterior curvature, the arch, the centre of the heel and previous or damaged sites.
+4. The first drop contains tissue fluid and residual alcohol; squeezing causes haemolysis and dilution with tissue fluid, giving wrong results.
+5. Blood gas, EDTA, other additive tubes, then serum tubes.
+6. Let a large drop form and touch the paper to the drop from one side only so the blood soaks through and fills each circle in one application, without layering or touching the heel, then dry horizontally for 3–4 hours away from heat and sunlight.
+7. Insufficient blood, layering or clotted spots, serum rings from squeezing or alcohol, wet cards packed, missing information or expired cards.
+8. Two sets (aerobic and anaerobic) from separate sites, 8–10 ml per bottle (about 20 ml per set).
+9. Apply 2 % chlorhexidine in 70 % alcohol with back-and-forth friction for 30 seconds, allow to dry 30 seconds, and do not re-palpate.
+10. The aerobic bottle, because the air in the tubing goes into it rather than into the anaerobic bottle.
+11. Three days of unrestricted carbohydrate diet and an overnight fast of 8–14 hours; take a fasting sample, give 75 g anhydrous glucose in 250–300 ml water over 5 minutes, keep the patient seated without food or smoking, and take a 2-hour sample in fluoride tubes, labelling times.
+12. Fasting plasma glucose ≥ 126 mg/dL or 2-hour plasma glucose ≥ 200 mg/dL.
+13. A non-fasting 75 g oral glucose load with a 2-hour plasma glucose ≥ 140 mg/dL, done at the first antenatal visit and repeated at 24–28 weeks if negative.
+14. Vancomycin trough – just before the next dose (within 30 minutes); aminoglycoside peak – 30 minutes after the end of a 30-minute infusion.
+15. Trained and competency-assessed operators, internal QC and EQA, correct strip storage and lot verification, recording of results with operator and time, and laboratory oversight with confirmation of critical results.
+
+=== Unit 5 – Complications: Study Notes
+## What you will learn in this unit
+- Haematoma – causes, prevention and management
+- Syncope (fainting) and other patient reactions
+- Nerve injury and arterial puncture
+- Needle-stick injury – immediate first aid, reporting and post-exposure prophylaxis
+- Other complications – haemolysis, excessive bleeding, infection, allergies, petechiae and seizures
+
+> Why this matters to you: complications are uncommon but real. A phlebotomist who prevents haematomas, recognises a fainting patient early, stops the moment a patient feels electric pain and knows exactly what to do after a needle-stick protects both the patient and themselves – and keeps the trust that makes patients come back.
+
+## 1. Haematoma
+- **Definition** – a collection of **blood leaking into tissues** around the puncture site – a **swelling** and later **bruise**; the **most common** complication of venipuncture.
+- **Causes**:
+  - Needle **passes through** the vein (too deep) or the **bevel is only partly** in the vein.
+  - **Probing** or excessive needle movement.
+  - **Withdrawing the needle before releasing the tourniquet**.
+  - **Inadequate pressure** after withdrawal, or the patient **bending the arm** while pressing.
+  - **Fragile veins** (elderly, steroids), **anticoagulant/antiplatelet** therapy, **thrombocytopenia**.
+  - Use of **small superficial veins** or the **basilic** vein; **arterial puncture**.
+- **Recognition** – swelling forming **during** the draw, discomfort, later discoloration.
+- **Management** – **release the tourniquet**, **remove the needle immediately**, apply **firm direct pressure** with gauze for at least **2–5 minutes** (longer if on anticoagulants) with the **arm straight and raised**; apply a **cold pack** (wrapped) to reduce swelling and pain; reassure the patient that bruising fades in **1–2 weeks**; **do not** use the site again for that collection; **document**; refer if the swelling is **large, increasing, very painful, or with numbness** (risk of **compartment syndrome** or nerve compression).
+- **Prevention** – select **appropriate veins** (median cubital), **anchor** well, correct **angle and depth**, **avoid probing**, **release the tourniquet before withdrawing**, **adequate pressure** with a straight arm, extra care with anticoagulated or elderly patients, consider a **pressure bandage** in high-risk patients.
+
+## 2. Syncope (fainting) and other patient reactions
+- **Syncope (vasovagal reaction)** – sudden **transient loss of consciousness** from a reflex **drop in heart rate and blood pressure**, triggered by **anxiety, fear of needles, sight of blood, pain, fasting, dehydration, heat** or standing up suddenly.
+- **Warning signs (pre-syncope)** – **pallor**, **sweating**, **light-headedness/dizziness**, **nausea**, **yawning**, blurred vision, feeling hot or cold, **hyperventilation**, slow or weak pulse.
+- **Management**:
+  1. **Stop the procedure immediately** – **release the tourniquet**, **remove the needle**, apply pressure to the site (activate safety device and dispose of sharps).
+  2. **Call for help**; **do not leave** the patient.
+  3. **Protect the patient from falling** – if seated, **lower the head** (between the knees) or better **recline/lie the patient flat** with **legs raised**; if they fall, protect the head.
+  4. **Loosen tight clothing**; ensure fresh air; apply a **cold compress** to the forehead/back of neck.
+  5. **Monitor** consciousness, breathing and pulse; if **unconscious** – check **airway, breathing and circulation**, **recovery position** if breathing; start **CPR** if not breathing normally and call the **emergency team**.
+  6. **Do not use ammonia inhalants** (no longer recommended – risk of airway irritation and asthma).
+  7. When recovered, let the patient **rest** and sit up slowly; give **water** or juice (if fully alert); observe for **at least 15–30 minutes**; the patient should **not drive** for a period (e.g. 30 minutes or as per policy) after fainting; arrange an escort.
+  8. **Document** the incident and inform the nurse/doctor; note on the patient's record so they can **lie down** for future draws.
+- **Prevention** – ask about **previous fainting**; draw from **lying** patients if prone to faint; **reassure**, distraction, ensure the patient has **eaten/drunk** (unless fasting test), keep the room **cool**, observe the patient's face throughout; **applied muscle tension** for known fainters.
+- **Other reactions** – **pain and anxiety** (reassure, topical anaesthetic for children per policy), **nausea/vomiting** (stop, provide emesis basin, turn head to the side), **hyperventilation** (calm, slow breathing), **seizures** (rare – stop procedure, protect from injury, do not restrain or put anything in the mouth, call for help, recovery position afterwards).
+
+## 3. Nerve injury and arterial puncture
+- **Nerve injury** – rare but can cause **long-lasting pain** (complex regional pain syndrome in very rare cases) and medico-legal claims.
+  - **Causes** – needle inserted **too deep**, **too fast**, at a **steep angle**, **probing** or **lateral movement**, use of the **basilic vein**/medial fossa, the **palmar wrist** or the **lateral wrist** (superficial radial nerve), **haematoma** compressing a nerve, multiple attempts.
+  - **Symptoms** – **sharp, electric or shooting pain**, **tingling (pins and needles)**, **numbness**, **burning** radiating down the arm/fingers – during or after the procedure.
+  - **Action** – **remove the needle immediately** – **do not continue** or redirect; apply pressure; **ask** about symptoms; **document** (time, site, symptoms, action); **inform** the supervisor/doctor; advise the patient to report persistent symptoms; refer for **medical assessment** if symptoms persist (most resolve within days to weeks).
+  - **Never** ignore the patient's report of shooting pain.
+- **Arterial puncture** – see Unit 1: **bright red, pulsing** blood, rapid filling; **remove the needle**, **firm pressure for at least 5 minutes** (10 minutes if on anticoagulants), check **distal pulse** and haematoma, inform the supervisor, **document**; inform the laboratory that the sample may be **arterial** (or recollect) because some results differ.
+- **Prevention** – **median cubital first**, **palpate for a pulse** before inserting in the medial fossa, shallow angle, no probing, avoid the wrist.
+
+## 4. Needle-stick (sharps) injury
+- **Risk** – exposure to blood-borne pathogens: **HBV**, **HCV**, **HIV** (see Unit 2 for transmission risks); highest risk with **hollow-bore needles** containing **visible blood**, **deep injury**, needle used in a **vein or artery**, and a source patient with **high viral load**.
+- **Immediate first aid** (WHO/NACO):
+  1. **Do not panic.**
+  2. **Wash** the wound **immediately** with **soap and running water** for several minutes; **allow it to bleed freely** – **do not squeeze**, scrub, **suck** or **bite** the wound.
+  3. **Do not** apply **bleach, strong antiseptics** or caustic agents to the wound (they damage tissue).
+  4. **Mucous membrane exposure** (eyes, mouth) – **flush** with plenty of **clean water or saline**; eyes – irrigate; remove contact lenses afterwards; rinse the mouth and spit (do not swallow).
+  5. **Intact skin splash** – wash with soap and water.
+- **Report immediately** to the **supervisor** and the designated **occupational health/PEP officer** (in India – usually the **medical officer/ART centre/ICTC** link per the hospital's **PEP** policy), document the incident (**incident report** – date, time, device, depth, source).
+- **Risk assessment** – **type of exposure** (percutaneous, mucous membrane, non-intact skin), **source status** – test the **source patient** for **HIV, HBsAg and anti-HCV** with **consent** (pre-test counselling), and the **exposed worker's baseline** status (HIV, HBV – anti-HBs/vaccination status, HCV).
+- **Post-exposure prophylaxis (PEP)**:
+  - **HIV PEP** – start **as soon as possible**, ideally **within 2 hours**, and **not later than 72 hours**; **28-day** course of **antiretroviral drugs** – in India, **NACO** recommends a **three-drug regimen** (e.g. **tenofovir + lamivudine + dolutegravir**) as per current guidelines; follow-up HIV testing (e.g. at **6 weeks, 3 months and 6 months** – or as per the latest NACO schedule); counselling on safe practices (condoms, no blood donation) during follow-up.
+  - **HBV** – depends on the worker's **vaccination and anti-HBs** status: **vaccinated responders** (anti-HBs ≥ 10 mIU/ml) need **no treatment**; **unvaccinated/non-responders** exposed to an HBsAg-positive (or unknown) source – **hepatitis B immunoglobulin (HBIG)** (ideally within **24 hours**, up to 7 days) and **HBV vaccination**.
+  - **HCV** – **no PEP** available; **follow-up testing** (HCV RNA/antibody) and early **treatment** with direct-acting antivirals if infection occurs.
+- **Confidentiality and support** – exposures and results are **confidential**; provide **counselling** and emotional support.
+- **Prevention** – **HBV vaccination** of all staff, **safety-engineered devices**, **no recapping**, **sharps containers at the point of use**, **never** pass sharps hand to hand, **training**, adequate **lighting** and **staffing**, **gloves** (reduce the volume of blood transferred), care with **agitated** patients (get assistance).
+
+> In India: **NACO's National Guidelines for HIV Care and Treatment** include occupational **PEP**; every hospital should have a **PEP policy**, **24-hour access** to PEP drugs (often through the **ART centre** or casualty), and an **exposure register**. The **BMW Rules 2016** and **NABH** standards require sharps safety and staff immunisation.
+
+## 5. Other complications
+- **Haemolysis** – rupture of red cells **in vitro** (in the tube) – the **most common reason** for sample rejection.
+  - **Effects** – falsely **raised potassium**, **LDH**, **AST**, **phosphate**, **magnesium**; interference with many assays; pink/red serum or plasma.
+  - **Causes** – **small needle** with strong vacuum, **forceful syringe** pulling/pushing, **wet alcohol**, **prolonged tourniquet**, **fist pumping**, **under-filled** tubes, **vigorous shaking**, **probing/traumatic** draws, **squeezing** capillary sites, drawing through **IV catheters**, **extreme temperatures** during transport, **delayed separation**.
+  - **Prevention** – see Unit 3; recollect if haemolysed.
+- **Excessive bleeding** – in patients on **anticoagulants** (warfarin, heparin, DOACs), **antiplatelets** (aspirin, clopidogrel), with **thrombocytopenia**, liver disease or bleeding disorders – apply **longer pressure** (5–10 minutes) until bleeding stops; **do not leave** until bleeding has stopped; pressure bandage; inform the nurse if it does not stop.
+- **Petechiae** – tiny red spots below the tourniquet – may indicate **platelet or capillary problems**, or a tourniquet left too long; be alert for **excessive bleeding**.
+- **Infection** – rare; prevented by **hand hygiene**, **proper antisepsis**, **not touching** the cleaned site, **sterile single-use** equipment; advise the patient to keep the site clean and report redness or swelling.
+- **Allergies** – to **latex** (gloves, tourniquets, bandages – can be severe/anaphylaxis), **antiseptics** (chlorhexidine, iodine), **adhesives** – ask before the procedure; use alternatives; know the **emergency response** for anaphylaxis (call for help; adrenaline by trained staff).
+- **Vein damage/thrombosis** – from repeated punctures at the same site – **rotate sites**, use proper technique, preserve veins in patients needing long-term treatment.
+- **Reflux of additive** – back-flow of tube contents into the patient's vein (rare) – keep the **arm downward** and **tubes below the site**, remove the last tube before releasing pressure.
+- **Collapsed vein** – too much vacuum/pull – use smaller tubes or gentle syringe draw.
+- **Iatrogenic anaemia** – **repeated blood sampling**, especially in **neonates** and **ICU** patients, can cause anaemia – **minimise volumes** (small tubes, combine tests, avoid unnecessary repeats).
+- **Patient refusal or distress** – respect the decision, inform the clinician, document.
+- **Documentation of complications** – record **what happened**, **actions taken**, **who was informed** and **follow-up**, in the patient record and **incident reporting system**; complications are used for **quality improvement** and **training**.
+
+## Summary
+- Haematoma, the most common complication, results from through-and-through puncture, partial bevel entry, probing, withdrawing before releasing the tourniquet, poor pressure or bending the arm and fragile or anticoagulated patients; it is managed by removing the needle, firm pressure with a straight raised arm, cold packs, documentation and referral for large or painful swelling, and prevented by good vein choice and technique.
+- Syncope (pallor, sweating, dizziness, nausea, yawning) requires stopping the procedure, removing the needle, calling for help, protecting the patient from falling by lying them down with legs raised, monitoring, ABC/recovery position/CPR as needed, rest and observation without ammonia inhalants, and documentation; it is prevented by asking about previous fainting and drawing lying down.
+- Nerve injury (sharp, electric, shooting pain, tingling) requires immediate needle removal without redirecting, documentation and referral if persistent; arterial puncture (bright red pulsing blood) requires at least 5–10 minutes of pressure, checking the distal pulse and informing the laboratory.
+- Needle-stick injuries require immediate washing with soap and water while letting it bleed (no squeezing, sucking or bleach), flushing mucosa, immediate reporting, source and baseline testing with consent, HIV PEP as soon as possible (ideally within 2 hours, not after 72 hours, 28 days of three drugs per NACO), HBV management by vaccination status (HBIG plus vaccine for non-immune staff), HCV follow-up and confidential counselling; prevention relies on vaccination and safety devices.
+- Other complications include haemolysis (raised K⁺, LDH; caused by small needles, wet alcohol, prolonged tourniquet, shaking), excessive bleeding in anticoagulated or thrombocytopenic patients, petechiae, infection, latex and antiseptic allergies, vein damage, additive reflux, collapsed veins and iatrogenic anaemia, all documented for quality improvement.
+
+## Check your understanding
+1. List five causes of haematoma.
+2. How do you manage a haematoma that starts forming during collection?
+3. List the warning signs of an impending faint.
+4. Describe the steps if a seated patient faints during venipuncture.
+5. Why are ammonia inhalants no longer recommended?
+6. What symptoms suggest nerve injury and what must you do?
+7. How long should pressure be applied after accidental arterial puncture?
+8. Describe the first aid after a needle-stick injury.
+9. Within what time should HIV PEP be started and for how long is it taken?
+10. How is HBV post-exposure management decided?
+11. Why is there no PEP for HCV and what is done instead?
+12. List six causes of haemolysis.
+13. How would you manage a patient on warfarin who keeps bleeding after venipuncture?
+14. What is iatrogenic anaemia and how is it reduced?
+
+## Answers
+1. Needle through the vein, bevel partly in the vein, probing, withdrawing the needle before releasing the tourniquet, inadequate pressure or bending the arm, fragile veins or anticoagulant therapy.
+2. Release the tourniquet, remove the needle immediately, apply firm pressure with the arm straight and raised, apply a cold pack, reassure, document and refer if large or painful.
+3. Pallor, sweating, dizziness, nausea, yawning, blurred vision, feeling hot or cold and hyperventilation.
+4. Stop the procedure, release the tourniquet and remove the needle, call for help, prevent a fall by lowering the head or lying the patient flat with legs raised, loosen clothing, monitor ABC, use the recovery position or CPR if needed, let them rest and observe, then document.
+5. They can irritate the airway and trigger asthma or breathing problems.
+6. Sharp, electric or shooting pain, tingling or numbness radiating down the arm; remove the needle immediately without redirecting, apply pressure, document, inform the supervisor and refer if symptoms persist.
+7. At least 5 minutes, and about 10 minutes if the patient is on anticoagulants.
+8. Wash the wound immediately with soap and running water, let it bleed freely without squeezing, scrubbing or sucking, avoid bleach or caustic agents, flush mucous membranes with water or saline, and report immediately.
+9. As soon as possible, ideally within 2 hours and not later than 72 hours; taken for 28 days.
+10. By the worker's vaccination and anti-HBs status and the source's HBsAg status – immune responders need nothing; unvaccinated or non-responders exposed to a positive or unknown source receive HBIG and HBV vaccination.
+11. No vaccine or effective prophylactic drug prevents HCV infection; the worker is followed up with HCV testing and treated early with direct-acting antivirals if infected.
+12. Small needles with strong vacuum, forceful syringe use, wet alcohol, prolonged tourniquet, fist pumping, under-filled tubes, vigorous shaking, probing, squeezing capillary sites, drawing through IV catheters.
+13. Apply firm continuous pressure for longer (5–10 minutes or more) with the arm straight, do not leave until bleeding stops, apply a pressure bandage, and inform the nurse if it persists.
+14. Anaemia caused by repeated blood sampling, especially in neonates and ICU patients; reduced by using small tubes, combining tests and avoiding unnecessary repeat samples.
+
+=== Practical Guide – Venipuncture & Capillary Collection
+## How to use this guide
+Practise each skill first on an **arm model** (or heel/finger model), then under **direct supervision** on patients after you have been assessed as competent. Use the checklists to assess yourself and each other. Items marked ★ are **critical** – failure in any of these is an automatic "not yet competent".
+
+## Practical 1 – Venipuncture on an arm model (evacuated tube system)
+**Competency checklist**:
+- ☐ Reviews the requisition and prepares all equipment (tubes in order, checked for expiry)
+- ☐ Introduces self; **identifies the patient with two identifiers stated by the patient**; checks wristband ★
+- ☐ Explains the procedure; obtains consent; asks about allergies, fainting and arm restrictions
+- ☐ Performs **hand hygiene** and wears gloves ★
+- ☐ Positions the patient safely (chair with safety arm or bed)
+- ☐ Applies tourniquet 7.5–10 cm above the site; **not longer than 1 minute** ★
+- ☐ Palpates and selects an appropriate vein (median cubital first)
+- ☐ Cleans with 70 % alcohol for 30 seconds and **lets it dry**; does not re-touch ★
+- ☐ Anchors the vein below the site with the thumb (no two-finger technique) ★
+- ☐ Inserts the needle bevel up at 15–30° smoothly
+- ☐ Fills tubes in the **correct order of draw**, completely, mixing each gently ★
+- ☐ Releases the tourniquet once blood flows
+- ☐ Places gauze, withdraws the needle and **activates the safety device immediately** ★
+- ☐ Applies pressure with the arm straight
+- ☐ Disposes of needle and holder as one unit into the sharps container ★
+- ☐ **Labels tubes at the bedside** with name, ID, DOB, date/time, initials ★
+- ☐ Checks the site and patient; applies bandage
+- ☐ Removes gloves, hand hygiene, thanks the patient; dispatches samples correctly
+
+**Butterfly and syringe practice** – practise a hand-vein draw with a 23 G safety butterfly (including a **discard tube** before a citrate tube) and a syringe draw with a **safety transfer device**.
+
+## Practical 2 – Order of draw
+1. Arrange a set of tubes (blood culture, light blue, red/gold, green, lavender, grey) in the **correct CLSI order** within 1 minute. ★
+2. Explain to a partner the **reason** for each position (additive carry-over).
+3. Scenario practice:
+
+| Tests ordered | Tubes in correct order |
+|---|---|
+| CBC, PT/INR, glucose | **Light blue → lavender → grey** |
+| Blood culture, electrolytes (serum), CBC | **Culture bottles → gold/red → lavender** |
+| APTT using a butterfly, liver function (serum), HbA1c | **Discard tube → light blue → gold/red → lavender** |
+| Ammonia (heparin, on ice), lactate (fluoride, on ice), CBC | **Green → lavender → grey** (place ammonia and lactate tubes on ice slurry immediately) |
+
+4. Identify the effect of drawing **EDTA before a serum tube** for potassium and calcium (falsely high K⁺, falsely low Ca²⁺).
+
+## Practical 3 – Capillary puncture
+**Finger-stick (adult/child model)**:
+1. Identify, explain, hand hygiene, gloves.
+2. Select the **middle or ring finger**, palmar surface, off-centre; **warm** if cold.
+3. Clean with alcohol; **let it dry**. ★
+4. Puncture with a **safety lancet** across the fingerprint lines; dispose of the lancet immediately. ★
+5. **Wipe the first drop**; collect drops with gentle intermittent pressure – **no squeezing**. ★
+6. Fill microtubes in the **capillary order** (EDTA before serum); cap and mix.
+7. Apply pressure; bandage; label "capillary".
+8. Perform a **POC glucose** and **haemoglobin** test, run the **control solution** and record results with time and operator.
+
+**Heel-stick (infant model)**:
+1. Warm the heel (≤ 42 °C, 3–5 minutes); position foot below heart level.
+2. Identify the **safe zones** (medial and lateral plantar surfaces) – mark them on a foot diagram. ★
+3. Clean, dry, puncture with a **heel incision device**; wipe first drop.
+4. Fill a **newborn screening card** – each circle from **one side**, in **one application**, without touching the paper to the skin. ★
+5. Dry horizontally for 3–4 hours (demonstrate drying rack); complete the card details.
+6. Apply pressure; elevate the foot; no adhesive bandage.
+
+## Practical 4 – Blood culture technique
+1. Check the order, label bottles (barcode uncovered), mark the **fill line** (8–10 ml adults). ★
+2. Remove caps and disinfect bottle tops with 70 % alcohol; let dry.
+3. **Skin antisepsis** with chlorhexidine-alcohol – **30 seconds friction, 30 seconds drying**; no re-palpation. ★
+4. Collect with a **safety butterfly** – **aerobic bottle first**, then anaerobic; keep bottles upright and below the site; monitor volume. ★
+5. Collect the second set from a **different site**.
+6. Then collect other tubes in the order of draw.
+7. Label with site, date/time and initials; send at room temperature promptly.
+8. **Discussion** – review a monthly blood culture contamination report (e.g. 18 contaminated out of 450 sets = **4 %** – above the 3 % target): list causes and corrective actions (training, chlorhexidine kits, sterile gloves, dedicated phlebotomy team).
+
+## Practical 5 – Complications role-play
+- **Scenario A** – the patient becomes pale and sweaty during the draw → stop, remove needle, recline, legs raised, call for help, monitor, document. ★
+- **Scenario B** – the patient reports electric pain down the forearm → **remove the needle immediately**, document, inform supervisor. ★
+- **Scenario C** – you sustain a needle-stick from a used butterfly → **wash with soap and water**, let bleed, report immediately, complete the incident form, describe PEP steps and timelines. ★
+- **Scenario D** – a haematoma forms during collection → release tourniquet, remove needle, pressure, cold pack, document.
+
+## Self-check list
+- ☐ I can locate the antecubital veins and explain why the median cubital is first choice. ★
+- ☐ I know which sites to avoid (mastectomy, fistula, IV arm, wrist) and why. ★
+- ☐ I can select the correct needle, holder, butterfly, syringe and tubes.
+- ☐ I always identify patients with two identifiers stated by the patient and label at the bedside. ★
+- ☐ I can perform venipuncture following the WHO/CLSI steps. ★
+- ☐ I can state and apply the CLSI order of draw (venous and capillary). ★
+- ☐ I can perform finger and heel punctures safely and fill newborn screening cards correctly.
+- ☐ I can collect blood cultures with low contamination risk. ★
+- ☐ I can perform an OGTT and timed TDM collections correctly.
+- ☐ I can perform POC tests with quality control.
+- ☐ I can prevent and manage haematoma, syncope, nerve injury and arterial puncture. ★
+- ☐ I know the first aid and PEP steps for needle-stick injury. ★
+
+## References and further reading
+- McCall, R. E., Tankersley, C. M. *Phlebotomy Essentials*. Wolters Kluwer (latest edition).
+- Clinical and Laboratory Standards Institute. **GP41** – *Collection of Diagnostic Venous Blood Specimens* (7th edition); **GP42** – *Collection of Capillary Blood Specimens*; **NBS01** – *Dried Blood Spot Specimen Collection for Newborn Screening*; **M47** – *Principles and Procedures for Blood Cultures*; **GP44** – *Processing, Handling and Storage of Blood Specimens*.
+- World Health Organization. *WHO Guidelines on Drawing Blood: Best Practices in Phlebotomy* (2010).
+- World Health Organization. *Definition and diagnosis of diabetes mellitus and intermediate hyperglycaemia* (2006) and *Diagnostic criteria and classification of hyperglycaemia first detected in pregnancy* (2013).
+- Ministry of Health and Family Welfare, India. *Diagnosis and Management of Gestational Diabetes Mellitus – Technical and Operational Guidelines*; *RBSK* newborn screening guidance.
+- National AIDS Control Organisation (NACO). *National Guidelines for HIV Care and Treatment* – post-exposure prophylaxis.
+- Bio-Medical Waste Management Rules, 2016 (as amended).
+
+Alignment: NHA Certified Phlebotomy Technician (CPT) content areas, CLSI GP41/GP42 standards and WHO best practices in phlebotomy, with India-specific BMW, NACO PEP, GDM and newborn screening guidance.

@@ -1,0 +1,780 @@
+SUBJECT: Caregiver Support & Self-Care
+
+=== Unit 1 – Family Caregivers: Study Notes
+## What you will learn in this unit
+- Who family caregivers are and the roles they play
+- Caregiver burden – causes, signs and effects
+- Assessing burden with the Zarit Burden Interview
+- Training family caregivers in practical skills
+- Respite options and community resources
+
+> Why this matters to you: most care for people with long-term illness, disability, dementia or terminal illness is given at home by family members – often unpaid, untrained and exhausted. In India, families (usually women) provide the great majority of this care. When we support caregivers, we protect both the patient and the person who looks after them.
+
+## 1. Who is a family caregiver?
+- A **family caregiver (informal or unpaid carer)** is a **relative, partner, friend or neighbour** who provides **regular, unpaid help** to a person who is ill, disabled, frail or dying. A **formal (paid) caregiver** is a trained or employed care worker (e.g. home health aide, nurse, GDA).
+- **Who cares?**
+  - Mostly **women** – wives, daughters, daughters-in-law, mothers – worldwide and especially in India, where care is shaped by **joint and extended family traditions**, gender norms and duty (seva).
+  - **Older spouses** caring for each other.
+  - **Young carers** – children and adolescents who care for parents or siblings, often missing school.
+  - **"Sandwich generation"** – people caring for both children and ageing parents.
+  - **Migrant families** – where adult children live far away, care may fall on one person or on paid helpers.
+- **Situations needing family care**: **dementia**, **stroke**, **cancer and palliative care**, **heart, lung and kidney failure** (including dialysis), **severe mental illness**, **intellectual and developmental disabilities** (autism, cerebral palsy), **spinal cord injury**, **frailty**, **bedridden** older people, children with **chronic illness**.
+- **Global picture**: WHO notes that the number of people needing long-term care is rising quickly with population ageing; much of the world's dementia care (about half of all dementia care hours, according to WHO's Global Status Report on dementia) is given by **informal caregivers**.
+
+> In India: about **150 million** people are aged 60 and above (around 10–11 % of the population, rising to about one-fifth by 2050 – UNFPA India Ageing Report 2023); an estimated **8–9 million** people live with dementia; and most care is provided by families. Formal long-term care services (home care, day care, nursing homes, respite) are limited and mostly in cities. **Pallium India** and many state palliative care programmes (notably in **Kerala**) train family caregivers and community volunteers.
+
+## 2. Roles of family caregivers
+| Area | Examples of tasks |
+|---|---|
+| **Personal care** | Bathing, toileting, dressing, grooming, feeding, oral care, continence care |
+| **Health care tasks** | Giving medicines, monitoring blood sugar and BP, wound and pressure-area care, catheter and stoma care, tube feeding, oxygen, injections (e.g. insulin), physiotherapy exercises |
+| **Mobility and safety** | Helping with walking, transfers, turning in bed, preventing falls, supervising people with dementia |
+| **Household tasks** | Cooking special diets, cleaning, laundry, shopping |
+| **Coordination** | Taking the person to appointments, managing documents, insurance and schemes, talking with doctors, arranging help |
+| **Emotional and social support** | Companionship, reassurance, managing behaviour changes, keeping the person connected with family and community |
+| **Decision-making** | Advocating for the person, helping with treatment and end-of-life decisions, managing finances (sometimes legally) |
+| **Night care** | Waking at night for toileting, turning, agitation – often the most exhausting part |
+- Family caregivers are **partners in care** – they know the person best, notice changes early and carry out much of the treatment plan. Health workers should **involve them, respect their knowledge and support them**.
+
+## 3. Caregiver burden
+- **Caregiver burden** – the **physical, emotional, social and financial strain** that caregivers experience as a result of caring. It includes:
+  - **Objective burden** – the actual tasks, time, money and disruption (e.g. 12 hours a day of care, lost job).
+  - **Subjective burden** – how the caregiver **feels** about it (stress, sadness, resentment, guilt, feeling trapped).
+- **Factors increasing burden**:
+  - **Patient factors** – high dependence, **behavioural and psychological symptoms of dementia** (aggression, wandering, sleeplessness), incontinence, severe mental illness, terminal illness, long duration of illness.
+  - **Caregiver factors** – older age, poor health, being the **only carer**, female gender in unequal households, low income, lack of knowledge and skills, other responsibilities (job, children), poor relationship with the patient, personal history of depression.
+  - **Social factors** – **lack of support** from other family members, isolation, **stigma** (e.g. mental illness, HIV), lack of services, **financial costs** (medicines, transport, lost income), lack of information about schemes.
+- **Signs of caregiver strain**:
+  - **Physical**: fatigue, sleep problems, back pain (from lifting), headaches, weight change, neglect of own health (missed check-ups, poorly controlled BP or diabetes), frequent illness.
+  - **Emotional**: anxiety, **depression**, irritability, anger, guilt, hopelessness, crying, feeling overwhelmed.
+  - **Social**: withdrawal from friends and activities, family conflict, loss of employment.
+  - **Behavioural**: increased alcohol or tobacco use, skipping meals, **harsh or neglectful care** (risk of **elder or patient abuse** when the carer is overwhelmed).
+  - **Warning signs needing urgent help**: thoughts of self-harm or harming the patient, severe depression, collapse of the caring arrangement.
+- **Effects on health**: caregivers have **higher rates of depression and anxiety**, poorer physical health and, in some studies, higher mortality, especially when strain is high. Caregiver burnout often leads to **early institutional placement** or poorer care for the patient.
+- **Positive aspects of caregiving** – many caregivers also report **meaning, love, closeness, personal growth and satisfaction**; recognising these helps caregivers cope.
+
+## 4. The Zarit Burden Interview (ZBI)
+- Developed by **Steven Zarit** and colleagues (**1980**), originally for caregivers of people with dementia; now used worldwide (and translated into Hindi, Bengali, Tamil, Kannada, Malayalam and other Indian languages) for caregivers of many conditions.
+- **Standard version: 22 items**, each scored **0–4** on how often the caregiver feels a certain way:
+  - **0 = Never, 1 = Rarely, 2 = Sometimes, 3 = Quite frequently, 4 = Nearly always**.
+- **Example items** (paraphrased): Do you feel that because of the time you spend with your relative you don't have enough time for yourself? Do you feel stressed between caring and meeting other responsibilities? Do you feel your health has suffered because of your involvement? Do you feel you don't have as much privacy as you would like? Do you feel your social life has suffered? Do you feel you have lost control of your life? Do you feel you should be doing more for your relative? **Overall, how burdened do you feel in caring for your relative?**
+- **Total score 0–88**; commonly used interpretation:
+| Score | Level of burden |
+|---|---|
+| **0–20** | Little or no burden |
+| **21–40** | Mild to moderate burden |
+| **41–60** | Moderate to severe burden |
+| **61–88** | Severe burden |
+- **Short forms**: **12-item** and **4-item screening** versions (a 4-item score of 8 or more suggests high burden needing fuller assessment).
+- **How to use it**:
+  1. Explain the purpose; assure **confidentiality**; ask in a **private** space without the patient present if possible.
+  2. Let the caregiver answer honestly – there are no right or wrong answers.
+  3. Calculate the score; **discuss** the results with the caregiver.
+  4. Use it to **plan support** (education, respite, counselling, practical help) and **repeat** it to monitor change.
+  5. **Screen for depression** (e.g. PHQ-9) and suicidal thoughts if the burden is high.
+- **Other tools**: **Caregiver Strain Index**, **Carers' Checklist**, the **Kingston Caregiver Stress Scale**; in the UK, local authorities perform **carer's assessments** under the **Care Act 2014**.
+
+## 5. Training caregivers
+- **Why train?** Caregivers who have **skills and knowledge** feel **more confident**, make fewer errors, have **lower burden** and provide **safer care**; patients have fewer complications and hospital readmissions.
+- **What to teach** (based on the patient's needs):
+| Topic | Skills |
+|---|---|
+| **Understanding the illness** | What the condition is, what to expect, warning signs, prognosis in simple words |
+| **Medicines** | Names, doses, times, side effects, using a **pill box/chart**, storing safely, what to do if a dose is missed; opioids for pain in palliative care |
+| **Personal care** | Bathing in bed, oral care, hair and nail care, dressing, toileting, **continence care** and skin protection |
+| **Pressure-area care and positioning** | Turning every 2–3 hours, using pillows, checking skin, keeping it clean and dry, air mattress use |
+| **Safe moving and handling** | Turning in bed, sitting up, bed-to-chair transfers, using a slide sheet or gait belt; protecting their own back |
+| **Feeding and nutrition** | Positioning upright, small frequent meals, thickened fluids for swallowing problems, tube feeding and care of the tube |
+| **Specific procedures** | Catheter care, stoma care, wound dressing, insulin injection, blood sugar testing, nebuliser, oxygen safety (no smoking or flames), suction |
+| **Dementia care** | Communication (simple sentences, one step at a time, calm tone), daily routines, managing agitation and wandering, home safety |
+| **Emergencies** | When and how to call for help (108, the doctor, palliative team), what to do if the person falls, chokes, has a seizure, or becomes very unwell |
+| **Self-care** | Recognising their own stress, taking breaks, asking for help |
+- **Teaching methods**:
+  - **Explain → demonstrate → let the caregiver practise → give feedback → check again ("teach-back")**.
+  - Use **simple language**, pictures, videos and leaflets in the local language.
+  - Teach in **small steps**; do not overload in one session.
+  - Train **more than one family member** where possible so care can be shared.
+  - Provide a **written care plan** and contact numbers.
+  - **Follow up** – home visits, phone calls, tele-support.
+- **Evidence-based programmes**: **WHO iSupport** (2019) – an online self-help skills training and support programme for **carers of people with dementia**, adapted in several countries (including Indian adaptations); **REACH II** (USA) dementia caregiver intervention; **Pallium India** caregiver training modules; family psychoeducation programmes for severe mental illness (e.g. NIMHANS).
+
+## 6. Respite options
+- **Respite care** – **short-term care** for the patient that gives the **caregiver a break** – from a few hours to several days or weeks. Respite helps prevent burnout and allows caregivers to rest, work, attend to their own health or family events.
+| Type | Description |
+|---|---|
+| **Informal respite** | Other family members, friends or neighbours take over for some hours or days |
+| **In-home respite** | A trained care worker, nurse or volunteer comes to the home |
+| **Day care centres** | The patient attends a centre for the day (e.g. dementia day care, senior citizen day care centres, day care for adults with disabilities) |
+| **Residential/short-stay respite** | The patient stays for a short period in a hospice, nursing home, old-age home or respite facility |
+| **Hospital/hospice respite admission** | A planned short admission, especially in palliative care |
+| **Emergency respite** | When the caregiver suddenly falls ill or has a crisis |
+- **Barriers to respite**: limited services (especially in rural India), cost, **guilt** ("I should do it myself"), cultural expectations, patient's resistance, lack of information.
+- **Helping caregivers use respite**: discuss it early as a **normal part of care**, explain the benefits for both the caregiver and patient, help them **plan** (who, when, what the substitute needs to know), and reassure them about **quality**.
+
+> In India: resources include **senior citizen day care centres** and old-age homes supported under the **Atal Vayo Abhyuday Yojana (AVYAY)** of the Ministry of Social Justice and Empowerment; the national **Elderline helpline 14567**; **Dementia India Alliance**, **ARDSI** (Alzheimer's and Related Disorders Society of India) day care and support groups; hospices and home-care programmes (e.g. Pallium India, CanSupport, Karunashraya, state palliative care networks in Kerala); **National Trust** schemes for persons with autism, cerebral palsy, intellectual and multiple disabilities (e.g. **Niramaya** health insurance, **Samarth** respite care homes, **Gharaunda** group homes); and community volunteers through **Neighbourhood Networks in Palliative Care**.
+
+## Summary
+- Family caregivers – mostly women, older spouses, young carers and the "sandwich generation" – provide unpaid personal care, health tasks, mobility support, household work, coordination, emotional support, decisions and night care; they are partners in care.
+- Caregiver burden is objective (tasks, time, money) and subjective (feelings); it increases with patient dependence, behaviour problems, being the sole carer, poor health, low income, lack of support and stigma; signs include fatigue, depression, irritability, withdrawal, neglect of own health and risk of harsh care.
+- The Zarit Burden Interview (22 items, 0–4 each, total 0–88; 0–20 little, 21–40 mild–moderate, 41–60 moderate–severe, 61–88 severe) assesses burden; short forms exist; discuss results and screen for depression.
+- Training caregivers (illness, medicines, personal care, pressure care, safe moving, feeding, procedures, dementia care, emergencies, self-care) using explain–demonstrate–practise–teach-back improves confidence and safety; WHO iSupport is one example.
+- Respite care – informal, in-home, day care, residential, hospice or emergency – prevents burnout; in India, AVYAY, Elderline 14567, ARDSI, hospices and National Trust schemes are resources.
+
+## Check your understanding
+1. Define a family caregiver and distinguish formal and informal care.
+2. List six roles of family caregivers.
+3. What is caregiver burden? Distinguish objective and subjective burden.
+4. List eight factors that increase caregiver burden.
+5. Describe the physical, emotional and social signs of caregiver strain.
+6. Describe the Zarit Burden Interview – number of items, scoring and interpretation.
+7. How should you administer the ZBI?
+8. List eight topics to include when training caregivers.
+9. What is the teach-back method?
+10. Describe four types of respite care and three barriers to using respite.
+
+## Answers
+1. A relative, partner, friend or neighbour who gives regular unpaid help to a person who is ill, disabled, frail or dying; informal care is unpaid family care, formal care is given by paid trained workers.
+2. Any six: personal care, health care tasks, mobility and safety, household tasks, coordination of appointments and documents, emotional and social support, decision-making and advocacy, night care.
+3. The physical, emotional, social and financial strain of caregiving; objective burden is the actual tasks, time, money and disruption, and subjective burden is how the caregiver feels about it.
+4. Any eight: high patient dependence, behavioural symptoms of dementia, incontinence, severe mental or terminal illness, long duration, caregiver's older age or poor health, being the only carer, low income, lack of skills, other responsibilities, poor relationship, lack of family support, isolation, stigma, financial costs.
+5. Physical – fatigue, poor sleep, back pain, headaches, neglect of own health; emotional – anxiety, depression, irritability, guilt, hopelessness; social – withdrawal, family conflict, job loss.
+6. 22 items scored 0 (never) to 4 (nearly always), total 0–88; 0–20 little or no burden, 21–40 mild to moderate, 41–60 moderate to severe, 61–88 severe.
+7. Explain the purpose, ensure privacy and confidentiality, let the caregiver answer honestly, calculate and discuss the score, use it to plan support, repeat to monitor and screen for depression if high.
+8. Any eight: understanding the illness, medicines, personal care, pressure-area care and positioning, safe moving and handling, feeding, specific procedures, dementia care, emergencies, self-care.
+9. Asking the caregiver to explain or demonstrate in their own words what they have been taught, to check that they have understood correctly.
+10. Types: informal, in-home, day care centres, residential short stay, hospice respite admission, emergency respite. Barriers: limited services, cost, guilt or cultural expectations, patient resistance, lack of information.
+
+=== Unit 2 – Supporting Caregivers: Study Notes
+## What you will learn in this unit
+- Giving information and education to caregivers
+- Providing emotional support
+- Practical and financial help – services, schemes and entitlements
+- Caregiver support groups
+- Preparing caregivers for bereavement
+
+> Why this matters to you: caregivers often say the hardest part is not the physical work but feeling alone, uninformed and unheard. A few minutes of listening, clear information and connection to help can change the whole caring experience.
+
+## 1. Assessing the caregiver's needs
+- **Every caregiver deserves their own assessment**, separate from the patient's. Ask about:
+  - **Their understanding** of the illness and what they want to know.
+  - **Tasks** they perform and **skills** they need.
+  - **Their own health** – physical and mental (sleep, mood, chronic illnesses).
+  - **Support available** – other family members, friends, community.
+  - **Financial situation** – costs, loss of income, entitlements.
+  - **Work and other responsibilities** – children, job, studies.
+  - **Feelings** about caring – burden (e.g. Zarit), worries, hopes.
+  - **Future planning** – what will happen if the caregiver cannot continue.
+- **Approach**: private conversation, open questions ("How are *you* managing?"), active listening, no judgement, and document a **caregiver support plan**.
+
+## 2. Information and education
+- **What caregivers commonly want to know**:
+  - **What is wrong** – the diagnosis and how it will progress.
+  - **What to expect** – likely changes, prognosis, end-of-life signs.
+  - **How to provide care** – practical skills (Unit 1).
+  - **Medicines** – purpose, side effects, schedule.
+  - **Warning signs** and **whom to call**, day and night.
+  - **Services and entitlements** available.
+  - **How to look after themselves**.
+- **Good practice in giving information**:
+  - **Ask first** what they know and want to know ("ask–tell–ask").
+  - Give information in **small, clear amounts**, in their language, avoiding jargon.
+  - Use **written material**, pictures, videos and trusted websites/helplines.
+  - **Check understanding**; repeat over several visits – stress reduces memory.
+  - Respect the **patient's confidentiality and wishes** about what can be shared – usually patients want family involved, but ask.
+  - Provide a **single point of contact** (e.g. named nurse, palliative care team phone number, ASHA).
+- **Health literacy** – many caregivers have limited literacy; use **pictorial medicine charts**, colour-coded pill boxes and demonstrations.
+
+## 3. Emotional support
+- **Common emotions of caregivers**: love and commitment, **sadness and grief** (for the person they knew – "ambiguous loss" in dementia), **fear**, **anxiety**, **guilt** (not doing enough, wanting a break, feeling relieved), **anger and frustration** (at the illness, the patient, other relatives, the system), **loneliness**, **shame** (especially with stigmatised illnesses), **exhaustion**, and sometimes **resentment** – all are normal.
+- **Supportive skills**:
+  - **Active listening** – full attention, eye contact, nodding, **reflecting** feelings ("It sounds like you feel exhausted and alone"), summarising.
+  - **Validation** – acknowledge that their feelings are understandable and normal.
+  - **Empathy, not sympathy** – try to understand their perspective rather than pity.
+  - **Avoid** minimising ("At least…"), giving quick advice too early, or judging.
+  - **Recognise their efforts** – praise what they do well.
+  - **Normalise taking breaks** and asking for help.
+  - **Problem-solving together** – identify one or two problems that matter most and plan small steps.
+  - **Hope** – realistic hope (comfort, good days, meaningful time) rather than false reassurance.
+- **Psychological first aid (WHO, 2011)** principles – **Look, Listen, Link**: look for safety and urgent needs, listen to concerns, link to practical help and services – useful in crises.
+- **Counselling and therapy** – refer caregivers with **high burden, depression or anxiety** to counsellors, psychologists or psychiatrists; **cognitive behavioural therapy** and **problem-solving therapy** reduce caregiver depression; **Tele-MANAS (14416)** offers free mental health support in India.
+- **Spiritual support** – faith, prayer, meaning-making, chaplains or community religious leaders, as the caregiver wishes.
+
+## 4. Practical and financial help
+- **Practical help**:
+  - **Home-care services** – home nursing, physiotherapy, palliative home care, community health workers (ASHAs, ANMs, CHOs at Ayushman Arogya Mandirs).
+  - **Equipment** – wheelchairs, walkers, commodes, air mattresses, hospital beds (some NGOs and palliative care units lend equipment), hearing aids, oxygen concentrators.
+  - **Home modifications** – grab bars, ramps, raised toilet seats, good lighting, removing tripping hazards.
+  - **Transport** to appointments (102/108 in emergencies; NGO transport; teleconsultation via **eSanjeevani** to reduce travel).
+  - **Help with medicines** – free medicines at public facilities, **Janaushadhi Kendras** for affordable generics, home delivery.
+  - **Respite** (Unit 1).
+  - **Sharing care** – encourage a **family meeting** to divide tasks fairly among relatives.
+- **Financial help and entitlements (examples in India – eligibility varies; check current rules)**:
+| Scheme / support | Main benefit |
+|---|---|
+| **Ayushman Bharat PM-JAY** | Cashless hospitalisation up to ₹5 lakh per family per year; all senior citizens aged 70+ covered since 2024 |
+| **State health insurance schemes** | Additional cover in many states |
+| **National Social Assistance Programme (NSAP)** – **Indira Gandhi National Old Age Pension**, **Widow Pension**, **Disability Pension** | Monthly pensions for eligible poor households (central share plus state top-up) |
+| **Rights of Persons with Disabilities Act, 2016** and **UDID card** (Unique Disability ID) | Access to disability benefits, concessions, reservations, assistive devices (**ADIP scheme**) |
+| **National Trust schemes** (Niramaya, Samarth, Gharaunda, Sahyogi caregiver training) | For autism, cerebral palsy, intellectual and multiple disabilities |
+| **Maintenance and Welfare of Parents and Senior Citizens Act, 2007** | Legal right of parents/senior citizens to maintenance from children/relatives; tribunals |
+| **Rashtriya Vayoshri Yojana** | Free assistive devices for senior citizens below the poverty line or with low income |
+| **Ni-kshay Poshan Yojana** | Nutrition support for TB patients |
+| **Pradhan Mantri National Dialysis Programme** | Free dialysis in district hospitals |
+| **Rashtriya Arogya Nidhi / Health Minister's Discretionary Grant / CM relief funds** | Financial help for poor patients with serious illnesses |
+| **Tax benefits** | Income-tax deductions for medical expenses of dependants with disability (Section 80DD) and specified diseases (Section 80DDB), health insurance premiums (80D) |
+| **Leave policies** | Some employers offer carer's leave; government child care leave for women employees (and single male parents) |
+- **Health worker's role**: know the main schemes, help families **apply** (documents, forms, referral to social workers, Common Service Centres), and connect them with **NGOs and community groups**.
+- **International examples**: carer's allowances (UK Carer's Allowance), paid family leave, long-term care insurance (Japan, Germany), respite entitlements.
+
+## 5. Caregiver support groups
+- **Support groups** – regular meetings (in person or online) where caregivers share experiences, information and coping strategies, facilitated by a professional, a trained volunteer or an experienced caregiver.
+- **Benefits**: reduce **isolation**; normalise feelings; provide **practical tips** from people with lived experience; improve knowledge; build **friendship and mutual help**; reduce stress and depression; advocate for better services.
+- **Types**: condition-specific (dementia, cancer, stroke, autism, mental illness, kidney disease), general carer groups, online groups (WhatsApp, video calls), peer mentoring ("buddy" schemes), **family psychoeducation** groups run by mental health services.
+- **Running a support group (basic steps)**:
+  1. Identify the need and the target group.
+  2. Choose a **convenient time and place** (accessible, private); consider arranging care for the patient during meetings.
+  3. Set **ground rules** – confidentiality, respect, one person speaks at a time, no pressure to speak, no judgement.
+  4. Structure – welcome, introductions, sharing round, a topic or guest speaker (e.g. a dietitian on swallowing problems), discussion, practical tips, closing.
+  5. Facilitator's role – encourage participation, manage dominant voices, ensure safety, identify members needing individual help, keep it hopeful.
+  6. Keep regular (e.g. monthly) and evaluate.
+- **Examples**: ARDSI chapters and dementia carer groups, cancer support groups (CanSupport, Indian Cancer Society), autism parent groups (Action for Autism), mental health family groups (e.g. at NIMHANS), Pallium India caregiver meets.
+
+## 6. Bereavement preparation
+- When the patient has a **life-limiting illness**, caregivers benefit from **preparation for the death and for life after it**. Being prepared is associated with **less complicated grief** and depression after the death.
+- **Elements of bereavement preparation**:
+  - **Honest information** about prognosis and what to expect in the last days (signs of dying, changes in breathing, intake).
+  - **Advance care planning** – discussing the patient's wishes (place of death, treatments wanted or not wanted, spiritual wishes) while the patient can participate.
+  - **Practical preparation** – whom to call when death occurs, death certificate, funeral arrangements and rituals, organ/eye donation wishes, documents (bank accounts, property, insurance, **will**, nominations, pension papers), guardianship of children.
+  - **Emotional preparation** – encourage saying what needs to be said ("thank you", "I love you", "forgive me", "I forgive you", "goodbye"); **legacy activities** (photos, letters, recordings, memory boxes); spiritual rituals.
+  - **Anticipatory grief** – recognise and normalise grief before death.
+  - **Including children** – honest, age-appropriate information (see End-of-Life Care).
+  - **Plan for support after death** – who will support the caregiver; bereavement services; follow-up call.
+- **After the death**:
+  - **Bereavement follow-up** – a phone call, letter or visit from the care team within a few weeks; memorial services.
+  - **Risk assessment** – identify those at risk of **prolonged grief** (sudden or traumatic death, very dependent relationship, prior mental illness, poor support, multiple losses) and refer.
+  - **Caregiver's "role loss"** – after years of caring, the carer may feel empty, lose identity and routine, and face financial and housing changes – offer support to rebuild life.
+  - **Prolonged grief disorder** (ICD-11 – intense yearning or preoccupation lasting at least **6 months** with functional impairment) needs specialist help.
+
+## Summary
+- Assess caregivers' own needs – understanding, tasks, skills, health, support, finances, work, feelings and future plans – and document a support plan.
+- Give information in small, clear, repeated steps using ask–tell–ask, written and visual material, respecting patient confidentiality, with a single contact point.
+- Emotional support uses active listening, validation, empathy, recognition, problem-solving and realistic hope; psychological first aid (look, listen, link); refer for counselling when burden or depression is high (Tele-MANAS 14416).
+- Practical help includes home care, equipment, home modifications, transport, medicines, respite and sharing care; financial entitlements in India include PM-JAY, pensions (NSAP), UDID and disability benefits, National Trust schemes, the Maintenance and Welfare of Parents Act, Rashtriya Vayoshri Yojana, tax benefits and relief funds.
+- Support groups reduce isolation and share practical tips; they need ground rules, structure and skilled facilitation.
+- Bereavement preparation includes honest information, advance care planning, practical and emotional preparation, legacy work and planned follow-up; after death, assess grief risk and support caregivers through role loss.
+
+## Check your understanding
+1. What should a caregiver needs assessment include?
+2. List five principles for giving information to caregivers.
+3. List six common emotions of caregivers.
+4. Describe four supportive communication skills.
+5. What are the three principles of psychological first aid?
+6. List five types of practical help for caregivers.
+7. Name six financial schemes or entitlements in India that may help caregivers.
+8. What are the benefits of caregiver support groups, and what ground rules should they have?
+9. List six elements of bereavement preparation.
+10. What is "role loss" after caregiving ends?
+
+## Answers
+1. Understanding of the illness, tasks and skills, their own physical and mental health, support available, finances, work and responsibilities, feelings and burden, and future planning.
+2. Any five: ask first what they know, give small clear amounts in their language, use written and visual material, check understanding and repeat, respect the patient's wishes, provide a single contact point.
+3. Any six: love, sadness and grief, fear and anxiety, guilt, anger and frustration, loneliness, shame, exhaustion, resentment.
+4. Any four: active listening, reflecting feelings, validation, empathy, recognising efforts, problem-solving together, offering realistic hope.
+5. Look (for safety and urgent needs), Listen (to concerns), Link (to practical help and services).
+6. Any five: home-care services, equipment, home modifications, transport and teleconsultation, help with medicines, respite, family task-sharing.
+7. Any six: PM-JAY, state insurance schemes, NSAP pensions, UDID and disability benefits, National Trust schemes, Maintenance and Welfare of Parents Act, Rashtriya Vayoshri Yojana, Ni-kshay Poshan, free dialysis, relief funds, tax deductions.
+8. They reduce isolation, normalise feelings, share practical tips, improve knowledge, build mutual help and reduce stress; ground rules – confidentiality, respect, one speaker at a time, no pressure to speak, no judgement.
+9. Any six: honest information, advance care planning, practical preparation (contacts, certificates, rituals, documents, will), emotional preparation (saying goodbye), legacy activities, recognising anticipatory grief, including children, planning support after death.
+10. The sense of emptiness, loss of identity, routine and purpose (and sometimes income or housing) that caregivers experience after the person they cared for dies.
+
+=== Unit 3 – Stress in Care Workers: Study Notes
+## What you will learn in this unit
+- Stress and how it affects the body and mind
+- Compassion fatigue
+- Burnout – signs, stages and measurement
+- Moral distress and moral injury
+- Vicarious trauma
+- Risk factors at work
+
+> Why this matters to you: health and care workers give their time, skill and compassion every day – often in difficult conditions. WHO estimates show high levels of anxiety, depression and burnout among health workers worldwide, especially since COVID-19. Recognising stress early, in yourself and your colleagues, is the first step to staying well and continuing to care well.
+
+## 1. Stress – basic concepts
+- **Stress** – the body's and mind's response to **demands (stressors)** that are perceived as challenging or threatening.
+- **Acute stress (fight-or-flight response)** – the **sympathetic nervous system** and **adrenal glands** release **adrenaline and cortisol**: faster heartbeat and breathing, raised BP, alertness, muscle tension. Helpful for short emergencies.
+- **Chronic stress** – when stressors continue without recovery, cortisol and arousal stay high, leading to **fatigue, poor sleep, high BP, weakened immunity, digestive problems, anxiety, depression** and increased risk of heart disease.
+- **Eustress vs distress**: moderate stress can improve performance (**Yerkes–Dodson curve** – performance rises with arousal up to a point, then falls); excessive stress reduces performance and health.
+- **Stress depends on appraisal** (Lazarus and Folkman): how a person evaluates the demand and their **coping resources**.
+- **Common signs of stress**:
+| Area | Signs |
+|---|---|
+| **Physical** | Headaches, muscle tension, back pain, fatigue, sleep problems, palpitations, stomach upset, frequent infections |
+| **Emotional** | Irritability, anxiety, low mood, feeling overwhelmed, tearfulness, mood swings |
+| **Cognitive** | Poor concentration, forgetfulness, indecision, negative thinking, worrying |
+| **Behavioural** | Withdrawal, increased alcohol, tobacco or caffeine use, overeating or loss of appetite, lateness, absenteeism, conflicts |
+
+## 2. Compassion fatigue
+- **Compassion fatigue** – described by **Charles Figley (1995)** as "**the cost of caring**" – a state of **physical and emotional exhaustion** and a **reduced capacity for empathy** that results from **repeated exposure to the suffering of others** while helping them. It combines **secondary traumatic stress** and **burnout**.
+- **Who is at risk**: nurses, doctors, paramedics, palliative and oncology staff, ICU and emergency staff, mental health workers, social workers, family caregivers.
+- **Signs**:
+  - Feeling **numb**, detached or emotionally drained.
+  - **Reduced empathy** – less patience with patients, cynicism.
+  - **Intrusive thoughts** or images of patients' suffering; dreams about work.
+  - **Avoidance** of certain patients or situations.
+  - Irritability, sadness, hopelessness, anxiety.
+  - Sleep disturbance, exhaustion, physical complaints.
+  - Feeling that one's work makes no difference.
+- **Onset**: can be **sudden** (after a single distressing case) or **gradual**.
+- **Compassion satisfaction** – the **pleasure and meaning** derived from helping others – protects against compassion fatigue.
+- **Measurement**: the **Professional Quality of Life Scale (ProQOL)** (B. Hudnall Stamm) – measures **compassion satisfaction**, **burnout** and **secondary traumatic stress**.
+- Compassion fatigue is **not a sign of weakness**; it is a natural consequence of caring work that can be **prevented and treated**.
+
+## 3. Burnout
+- **WHO definition (ICD-11, code QD85)** – burnout is "a syndrome conceptualised as resulting from **chronic workplace stress that has not been successfully managed**". It is an **occupational phenomenon**, **not a medical condition**, and refers specifically to the **work context**.
+- **Three dimensions (Christina Maslach)**:
+  1. **Emotional exhaustion** – feeling drained, depleted of energy.
+  2. **Depersonalisation / cynicism** – increased mental distance from one's job, negative or callous feelings towards patients and colleagues.
+  3. **Reduced professional efficacy / personal accomplishment** – feeling ineffective, incompetent, unproductive.
+- **Measurement**: the **Maslach Burnout Inventory (MBI)** – including a Human Services Survey for health workers; the **Copenhagen Burnout Inventory**; the **Oldenburg Burnout Inventory**; the single-item burnout measure.
+- **Stages of burnout** – several models exist; a commonly taught **five-stage model**:
+| Stage | Features |
+|---|---|
+| **1. Honeymoon** | High energy, enthusiasm, commitment, job satisfaction; may take on too much |
+| **2. Onset of stress (balancing act)** | Some days harder than others; early signs – fatigue, sleep problems, irritability, less time for self |
+| **3. Chronic stress** | Persistent stress – exhaustion, cynicism, procrastination, anger, physical illness, increased use of alcohol/caffeine |
+| **4. Burnout** | Symptoms become critical – feelings of emptiness, self-doubt, pessimism, withdrawal, physical symptoms intensify; difficult to cope with work |
+| **5. Habitual burnout** | Burnout is embedded – chronic sadness, depression, chronic fatigue; may leave the profession |
+- (**Freudenberger**, who first described burnout in **1974**, later outlined a **12-stage** progression – from a compulsion to prove oneself and working harder, through neglect of needs, conflict, denial, withdrawal, behavioural changes, depersonalisation and inner emptiness, to depression and complete burnout.)
+- **Signs of burnout**:
+  - **Exhaustion** that rest does not relieve.
+  - **Dread** of going to work; loss of motivation.
+  - **Cynicism**, detachment, treating patients as "cases" or "beds".
+  - **Reduced performance**, more **errors**, forgetfulness.
+  - **Increased sick leave**, lateness, thinking of quitting.
+  - Physical symptoms, insomnia, frequent illness.
+  - **Depression** and **substance misuse** may develop.
+- **Consequences**:
+  - **For staff** – depression, anxiety, substance misuse, relationship problems, suicide risk (doctors and nurses have higher suicide rates than the general population in several countries).
+  - **For patients** – **more medical errors**, lower patient satisfaction, less empathy, poorer quality of care.
+  - **For organisations** – absenteeism, high **staff turnover**, recruitment costs, low morale.
+- **Burnout vs depression**: burnout is **work-related**; depression affects **all areas of life** (loss of pleasure everywhere, persistent low mood for 2 weeks or more); they overlap, and burnout can lead to depression – screen and refer if needed.
+
+## 4. Moral distress and moral injury
+- **Moral distress** – first described by **Andrew Jameton (1984)** in nursing – occurs when a person **knows the ethically right action** but feels **constrained from taking it** (by institutional policies, lack of resources, hierarchy, legal concerns, family demands, time pressure).
+- **Examples**:
+  - Providing **aggressive treatment** that seems to prolong suffering at the end of life because the family insists.
+  - **Discharging a patient too early** because of bed shortages.
+  - Being unable to give adequate time or pain relief due to **staff shortages** or drug stock-outs.
+  - Witnessing **disrespectful care** or poor practice by others without being able to intervene.
+  - **Rationing** (e.g. ventilators during COVID-19).
+- **Effects**: frustration, anger, guilt, powerlessness, **moral residue** (lingering distress that builds over time – the "**crescendo effect**"), burnout, and leaving the job.
+- **Moral injury** – a deeper wound from **perpetrating, failing to prevent, or witnessing acts that transgress deeply held moral beliefs** (originally described in military veterans; now recognised in health care, e.g. during pandemics) – leading to guilt, shame, loss of trust and meaning.
+- **Responses**: name the distress; discuss with colleagues and supervisors; use **ethics committees** and **clinical ethics consultation**; involve senior decision-makers; advocate for policy changes; participate in **moral distress debriefs**; seek support.
+
+## 5. Vicarious trauma
+- **Vicarious trauma** (McCann and Pearlman, 1990) – a **cumulative transformation** in the helper's **inner experience and view of the world** (beliefs about safety, trust, control, intimacy and meaning) resulting from **empathic engagement with people who have experienced trauma** and hearing their stories.
+- **Secondary traumatic stress (STS)** – the **trauma-like symptoms** (intrusive images, avoidance, hyperarousal) that can follow **indirect exposure** to trauma, sometimes after a single case – similar to PTSD symptoms.
+- **Who is at risk**: emergency, trauma and burns staff; paramedics; forensic and **sexual assault** examiners; child protection workers; mental health workers; disaster responders; staff caring for victims of violence, abuse or road accidents.
+- **Signs**: intrusive thoughts and nightmares about patients' experiences, **hypervigilance** (feeling unsafe, over-protective of family), **changed worldview** (cynicism, loss of trust in people), emotional numbness, avoidance, anger, sleep problems, feeling helpless.
+- **Prevention and support**: training in **trauma-informed care**, limiting caseloads of very traumatic cases, **regular supervision**, peer support, **debriefing**, self-care, maintaining life outside work, and professional counselling (e.g. trauma-focused therapy) if symptoms persist.
+- **Post-traumatic growth** – some staff also experience positive change (greater appreciation of life, compassion, meaning).
+
+## 6. Risk factors at work
+| Category | Risk factors |
+|---|---|
+| **Workload and pace** | High patient numbers, **staff shortages**, long hours, **double shifts**, overtime, no breaks, high pace, constant interruptions |
+| **Shift work** | **Night shifts**, rotating shifts – disturbed sleep and circadian rhythm |
+| **Emotional demands** | Frequent deaths, suffering, children's illness, angry or grieving families, end-of-life decisions |
+| **Lack of control** | Little say in decisions, rigid hierarchies, unpredictable schedules |
+| **Lack of support** | Poor supervision, unsupportive managers, isolated work (e.g. home care, rural posts) |
+| **Lack of resources** | Shortage of equipment, medicines, beds; outdated technology |
+| **Effort–reward imbalance** | Low pay, **delayed salaries**, contract jobs, lack of recognition, poor career progression |
+| **Workplace violence and harassment** | Verbal abuse, physical assault by patients or relatives (a serious issue in Indian hospitals), bullying, sexual harassment |
+| **Role conflict and ambiguity** | Unclear responsibilities, conflicting demands, working outside one's competence |
+| **Organisational culture** | Blame culture, poor communication, unfair treatment, lack of teamwork |
+| **Infection and safety risks** | Exposure to infections (COVID-19, TB), needle-stick injuries, radiation, heavy lifting |
+| **Administrative burden** | Excessive documentation, data entry, bureaucracy |
+| **Personal factors** (interacting with work) | Perfectionism, high self-criticism, difficulty saying no, lack of social support, caring responsibilities at home, financial stress, previous trauma or mental illness |
+- **Models**: the **Job Demand–Control–Support model** (Karasek and Theorell) – highest strain when **demands are high**, **control is low** and **support is low**; the **Effort–Reward Imbalance model** (Siegrist) – high effort with low reward causes strain.
+
+> In India: concerns include high patient loads in public hospitals, vacancies, long duty hours for resident doctors, contractual employment of many NHM staff, delayed payments, and **violence against health workers**. Several states have laws protecting health workers and institutions from violence, and the **Epidemic Diseases (Amendment) Act, 2020** made violence against health workers during epidemics a cognisable, non-bailable offence. The **NMC** and courts have addressed resident doctors' duty hours and mental health; the National Task Force (2024) set up by the Supreme Court examined safety of health professionals.
+
+## Summary
+- Stress is the response to demands; acute stress (adrenaline, cortisol) helps briefly, chronic stress harms health; signs are physical, emotional, cognitive and behavioural.
+- Compassion fatigue (Figley – "the cost of caring") is exhaustion and reduced empathy from repeated exposure to suffering; compassion satisfaction protects; ProQOL measures both.
+- Burnout (ICD-11 QD85, occupational phenomenon) has three dimensions – exhaustion, depersonalisation/cynicism, reduced efficacy (Maslach); it progresses through stages (honeymoon, onset of stress, chronic stress, burnout, habitual burnout); it harms staff, patients and organisations; distinguish from depression.
+- Moral distress (Jameton) is knowing the right action but being constrained; moral residue builds up; moral injury is a deeper wound from transgressing moral beliefs.
+- Vicarious trauma changes the helper's worldview after empathic engagement with trauma; secondary traumatic stress causes PTSD-like symptoms; trauma-informed care and supervision help.
+- Workplace risks include workload, shift work, emotional demands, low control and support, scarce resources, effort–reward imbalance, violence, role conflict, blame culture and administrative burden, interacting with personal factors (Karasek and Siegrist models).
+
+## Check your understanding
+1. Distinguish acute and chronic stress and list four signs of stress in each of the physical, emotional, cognitive and behavioural areas.
+2. Define compassion fatigue and list six signs.
+3. What does the ProQOL measure?
+4. Give the WHO definition and three dimensions of burnout.
+5. Describe the five stages of burnout.
+6. What are the consequences of burnout for staff, patients and organisations?
+7. How does burnout differ from depression?
+8. Define moral distress and give three examples.
+9. Distinguish vicarious trauma and secondary traumatic stress.
+10. List eight workplace risk factors for stress and burnout.
+11. Explain the Job Demand–Control–Support model.
+
+## Answers
+1. Acute stress is a short-term fight-or-flight response; chronic stress persists without recovery and harms health. Physical – headaches, tension, fatigue, sleep problems; emotional – irritability, anxiety, low mood, feeling overwhelmed; cognitive – poor concentration, forgetfulness, indecision, worrying; behavioural – withdrawal, more alcohol/caffeine, appetite changes, absenteeism.
+2. The physical and emotional exhaustion and reduced capacity for empathy from repeated exposure to others' suffering while helping them; signs – numbness, reduced empathy, intrusive thoughts, avoidance, irritability, hopelessness, sleep problems, exhaustion.
+3. Compassion satisfaction, burnout and secondary traumatic stress.
+4. A syndrome resulting from chronic workplace stress that has not been successfully managed (an occupational phenomenon); exhaustion, depersonalisation/cynicism and reduced professional efficacy.
+5. Honeymoon (enthusiasm), onset of stress (early signs), chronic stress (persistent exhaustion and cynicism), burnout (critical symptoms, emptiness, withdrawal), habitual burnout (embedded chronic sadness and fatigue).
+6. Staff – depression, anxiety, substance misuse, relationship problems, suicide risk; patients – more errors, less empathy, lower satisfaction; organisations – absenteeism, turnover, costs, low morale.
+7. Burnout is work-related and specific to the work context; depression affects all areas of life with persistent low mood and loss of pleasure for two weeks or more; they overlap and burnout can lead to depression.
+8. Knowing the ethically right action but being constrained from taking it; examples – aggressive end-of-life treatment against one's judgement, early discharge due to bed shortages, inadequate pain relief due to staff or drug shortages.
+9. Vicarious trauma is a cumulative change in the helper's worldview and beliefs from empathic engagement with trauma survivors; secondary traumatic stress is PTSD-like symptoms (intrusion, avoidance, hyperarousal) after indirect exposure, sometimes after a single case.
+10. Any eight: high workload and staff shortages, long hours and night shifts, emotional demands, lack of control, lack of support, lack of resources, effort–reward imbalance, workplace violence and harassment, role conflict, blame culture, infection and safety risks, administrative burden.
+11. Strain is highest when job demands are high, control over work is low and social support is low; increasing control and support reduces strain.
+
+=== Unit 4 – Self-Care Strategies: Study Notes
+## What you will learn in this unit
+- What self-care means for health and care workers
+- Making a personal self-care plan
+- Professional and personal boundaries
+- Mindfulness and relaxation techniques
+- Sleep, diet and exercise – including for shift workers
+- Reflective practice
+
+> Why this matters to you: "You cannot pour from an empty cup." Self-care is not a luxury or selfishness – it is a professional responsibility that keeps you safe, kind and effective. The WHO, the UK Nursing and Midwifery Council and many professional bodies expect health workers to look after their own well-being so they can care for others.
+
+## 1. What is self-care?
+- **Self-care** – the **deliberate actions** people take to **maintain and improve their physical, mental, emotional, social and spiritual well-being**, prevent illness and cope with stress.
+- **WHO** describes self-care more broadly as "the ability of individuals, families and communities to promote health, prevent disease, maintain health, and cope with illness and disability with or without the support of a health worker" – for health workers, it includes protecting their own well-being.
+- **Dimensions of self-care**:
+| Dimension | Examples |
+|---|---|
+| **Physical** | Sleep, nutrition, hydration, exercise, health check-ups, rest days |
+| **Emotional** | Expressing feelings, journaling, therapy, laughter, doing things you enjoy |
+| **Psychological/mental** | Learning, hobbies, limiting news and social media, mindfulness |
+| **Social** | Time with family and friends, community activities, asking for support |
+| **Spiritual** | Prayer, meditation, time in nature, values, sense of meaning |
+| **Professional** | Breaks at work, boundaries, supervision, learning, setting realistic goals, taking leave |
+- **Self-care is individual** – what restores one person may not suit another; it should be **sustainable**, not occasional.
+- **Self-care does not replace organisational responsibility** – safe staffing, fair pay and supportive workplaces (Unit 5) are equally important; asking exhausted staff to "do more yoga" while ignoring systemic problems is not enough.
+
+## 2. The personal self-care plan
+- A **personal self-care plan** is a **written plan** that helps you recognise your stress, plan healthy habits and know where to get help.
+- **Steps**:
+  1. **Assess yourself** – how are you sleeping, eating, moving? How is your mood? Use tools such as the **ProQOL** or a simple self-check ("traffic light": green – well; amber – warning signs; red – need help).
+  2. **Identify your stressors** – at work and at home.
+  3. **Identify your warning signs** – e.g. irritability, poor sleep, headaches, withdrawing from friends, drinking more tea/alcohol, dreading work.
+  4. **List what helps you** – activities that restore you (walking, prayer, music, cooking, talking to a friend, gardening).
+  5. **Set SMART goals** – e.g. "I will walk for 30 minutes on 5 days a week"; "I will leave work within 30 minutes of the end of my shift on 4 days a week"; "I will have tea with a colleague at break time".
+  6. **Plan daily, weekly and monthly actions**.
+  7. **List your support people** – family, friends, colleagues, supervisor, mentor.
+  8. **Know when and where to get professional help** – occupational health, employee assistance programme, counsellor, doctor, **Tele-MANAS 14416**, crisis helplines.
+  9. **Review the plan regularly** (e.g. monthly) and adapt it.
+- **Example plan (template)**:
+| Area | My actions | When |
+|---|---|---|
+| Body | Sleep 7–8 hours; pack lunch and water bottle; 20-minute walk | Daily |
+| Mind | 10 minutes of breathing/meditation; reading | Daily |
+| Relationships | Phone a friend; family dinner without phones | Weekly |
+| Work | Take my break; say "no" to extra shifts when exhausted; talk to supervisor | Each shift/weekly |
+| Spirit | Prayer or time in nature | Weekly |
+| Warning signs | Snapping at family, not sleeping, dreading work | Watch |
+| If warning signs | Talk to my mentor; book leave; call EAP/Tele-MANAS | Within a week |
+
+## 3. Boundaries
+- **Boundaries** – the **limits** that define a **safe, professional relationship** with patients and families, and healthy limits between **work and personal life**.
+- **Professional boundaries with patients** – the relationship exists **for the patient's benefit**; the health worker has **power** (knowledge, access to private information and the body) and must use it responsibly.
+  - **Boundary crossings** (minor, sometimes harmless – e.g. accepting a small token of thanks, sharing a little personal information to build rapport) versus **boundary violations** (harmful – e.g. **romantic or sexual relationships** with patients, **financial dealings**, accepting **expensive gifts**, **favouritism**, sharing personal problems with patients, **secrecy**, social-media friendships with current patients).
+  - **Warning signs** of over-involvement: thinking about a patient constantly outside work, giving personal phone numbers, visiting off duty, feeling that only you can care for a patient, keeping secrets, defending the relationship to colleagues.
+  - Follow your **professional code of conduct** (e.g. Indian Nursing Council, NMC, NCAHP codes; UK NMC Code) and hospital policies on gifts, social media and confidentiality.
+- **Boundaries between work and personal life**:
+  - **Leave work at work** – a "transition ritual" (changing clothes, washing hands and face, a short walk, music on the way home).
+  - **Limit work calls and messages** during time off where possible.
+  - **Take breaks and leave** – use annual leave to rest.
+  - **Say no** respectfully to extra duties when you are exhausted ("I'm not able to take an extra shift this week, but I can help next week").
+  - **Assertive communication** – express needs clearly and respectfully, using "**I**" statements ("I feel overwhelmed with four admissions at once; I need help with two").
+- **Emotional boundaries** – **empathy** (understanding and caring) without **over-identification** (taking on the patient's distress as your own); "**compassion**" (caring with a wish to help) is more sustainable than "**empathic distress**".
+
+## 4. Mindfulness and relaxation
+- **Mindfulness** – "**paying attention, on purpose, in the present moment, non-judgementally**" (Jon Kabat-Zinn). **Mindfulness-Based Stress Reduction (MBSR)** (Kabat-Zinn, 1979) and **Mindfulness-Based Cognitive Therapy (MBCT)** have evidence for reducing stress, anxiety and depression and preventing relapse of depression; mindfulness programmes for health workers reduce burnout in many studies.
+- **Simple techniques**:
+| Technique | How to do it |
+|---|---|
+| **Mindful breathing** | Sit comfortably; focus on the breath going in and out; when the mind wanders, gently bring attention back; 3–10 minutes |
+| **Box breathing (4-4-4-4)** | Breathe in for 4 counts, hold for 4, breathe out for 4, hold for 4; repeat 4 times – calms the nervous system quickly (used by emergency services and armed forces) |
+| **Slow breathing / extended exhale** | Breathe in for 4, out for 6–8 – activates the parasympathetic ("rest and digest") system |
+| **Grounding (5-4-3-2-1)** | Notice 5 things you can see, 4 you can touch, 3 you can hear, 2 you can smell, 1 you can taste – brings you back to the present during anxiety |
+| **Body scan** | Lie down; move attention slowly from toes to head, noticing sensations without judging |
+| **Progressive muscle relaxation (Jacobson)** | Tense a muscle group for 5 seconds, then relax for 10–20 seconds, moving through the body |
+| **Mindful moments at work** | One mindful breath before entering a patient's room; mindful handwashing; noticing your feet on the floor |
+| **"STOP" practice** | **S**top, **T**ake a breath, **O**bserve (thoughts, feelings, body), **P**roceed |
+| **Guided imagery** | Imagining a calm, safe place in detail |
+| **Yoga and pranayama** | Asanas, breathing exercises (e.g. anulom vilom, bhramari), meditation – the **Common Yoga Protocol** of the Ministry of AYUSH |
+| **Prayer, chanting, meditation** | According to personal beliefs |
+- **WHO "Doing What Matters in Times of Stress" (2020)** – an illustrated self-help guide teaching five skills: **grounding**, **unhooking** from difficult thoughts, **acting on your values**, **being kind** (to self and others) and **making room** for difficult feelings; free in many languages.
+- **Self-compassion** (Kristin Neff) – three parts: **self-kindness** (instead of harsh self-criticism), **common humanity** (recognising that everyone struggles and makes mistakes), and **mindfulness** (holding painful feelings in balanced awareness).
+
+## 5. Sleep, diet and exercise
+### 5.1 Sleep
+- Adults need about **7–9 hours** of sleep. Lack of sleep impairs **concentration, judgement, mood and immunity** and increases **errors** – being awake for 17–19 hours affects performance similar to a blood alcohol level of about 0.05 %.
+- **Sleep hygiene**:
+  - Keep a **regular sleep schedule** where possible.
+  - Make the bedroom **dark, quiet and cool**; use eye masks and earplugs after night shifts.
+  - **Avoid caffeine** for about 6 hours before sleep; avoid alcohol (it disturbs sleep quality) and heavy meals late at night.
+  - **Limit screens** for 30–60 minutes before bed.
+  - Wind-down routine – shower, reading, relaxation.
+  - Get **daylight** exposure after waking; physical activity during the day.
+- **Shift workers (night shifts)**:
+  - **Nap before a night shift** (e.g. 1–2 hours in the afternoon) and a **short nap (10–20 minutes)** during the night break if allowed.
+  - Wear **sunglasses** on the way home in the morning to reduce light exposure; go to bed soon after arriving home.
+  - Protect daytime sleep – tell family, switch off the phone.
+  - **Rotate shifts forward** (morning → evening → night) where schedules allow; avoid too many consecutive nights.
+  - **Drive safely** after nights – avoid driving when very drowsy (consider transport or a nap).
+  - Have regular health check-ups – shift work increases risks of **sleep disorders, obesity, diabetes, heart disease** and some cancers.
+### 5.2 Diet
+- Eat **regular, balanced meals** – vegetables, fruits, whole grains/millets, pulses, protein, healthy fats (see Nutrition & Health Promotion).
+- **Do not skip meals** on busy shifts – carry healthy snacks (fruits, nuts, roasted chana, sprouts, curd).
+- **Stay hydrated** – keep a water bottle; dehydration worsens fatigue and headaches.
+- **Limit** caffeine (no more than about 3–4 cups of tea/coffee a day), sugary drinks and fried snacks from canteens; avoid using food or alcohol to cope with stress.
+- On night shifts – a light meal before the shift, small snacks during the night, avoid heavy meals between midnight and 6 a.m.
+### 5.3 Exercise
+- **WHO recommends 150–300 minutes of moderate activity** per week (e.g. brisk walking) plus muscle-strengthening on 2 or more days (Nutrition & Health Promotion).
+- Benefits for stress: reduces anxiety and depression, improves sleep and energy, releases endorphins, improves resilience.
+- **Practical ideas**: walking or cycling to work, using stairs, short stretching breaks during shifts, yoga, sports, dancing, group activities with friends; **core and back strengthening** to prevent back injuries from lifting.
+### 5.4 Other healthy habits
+- **Avoid tobacco** (including smokeless) and **limit alcohol**; seek help if you are using substances to cope.
+- **Regular health check-ups**, vaccinations (hepatitis B, influenza, COVID-19 as recommended), and **care of your own chronic conditions**.
+- **Social connection** – time with loved ones and friends outside work.
+- **Hobbies and fun** – music, art, gardening, reading, games.
+- **Financial well-being** – budgeting and planning reduce a major source of stress.
+
+## 6. Reflective practice
+- **Reflection** – thinking carefully about an experience to learn from it and improve; **reflective practice** – making reflection a regular habit (see also End-of-Life Care, Unit 5).
+- **Why it helps self-care**: processing emotions after difficult events, recognising your strengths and achievements, identifying patterns of stress, learning to cope, reducing rumination, and supporting professional growth.
+- **Models**:
+| Model | Stages / questions |
+|---|---|
+| **Gibbs' Reflective Cycle (1988)** | Description → Feelings → Evaluation → Analysis → Conclusion → Action plan |
+| **Driscoll's model (2007)** | **What?** (what happened) → **So what?** (what does it mean, what did I learn) → **Now what?** (what will I do next) |
+| **Kolb's experiential learning cycle (1984)** | Concrete experience → Reflective observation → Abstract conceptualisation → Active experimentation |
+| **Schön (1983)** | **Reflection-in-action** (during the event) and **reflection-on-action** (afterwards) |
+| **Johns' model of structured reflection** | Cue questions about aesthetics, personal, ethics, empirics and reflexivity |
+- **Methods**: **reflective journal** (a private diary of experiences, feelings and learning), **reflective conversations** with a mentor or supervisor, **group reflection** (e.g. Balint groups for doctors – discussing the doctor–patient relationship; Schwartz Rounds), **reflective accounts** for professional portfolios and revalidation.
+- **Tips for a reflective journal**:
+  - Write regularly (e.g. 10 minutes after a shift, or weekly).
+  - **Describe** the event briefly; focus on **your feelings and thoughts**, what went well, what was hard, what you learned.
+  - **Include positive experiences** ("three good things" – writing down three things that went well each day has been shown to reduce burnout in health workers).
+  - Be **honest and kind** to yourself; avoid harsh self-judgement.
+  - **Protect confidentiality** – do not include names or identifiable patient details.
+  - Review entries periodically to notice patterns and growth.
+
+## Summary
+- Self-care is deliberate action to maintain physical, emotional, psychological, social, spiritual and professional well-being; it is a professional responsibility but does not replace organisational support.
+- A personal self-care plan identifies stressors and warning signs, lists what helps, sets SMART goals and daily/weekly actions, names support people and professional help (e.g. Tele-MANAS 14416), and is reviewed regularly.
+- Professional boundaries keep relationships safe (avoid violations such as romantic, financial or secret relationships, expensive gifts and social-media friendships with patients); work–life boundaries include transition rituals, breaks, leave, saying no and assertive "I" statements; compassion is more sustainable than empathic distress.
+- Mindfulness (MBSR, MBCT) and relaxation techniques – mindful breathing, box breathing, extended exhale, 5-4-3-2-1 grounding, body scan, progressive muscle relaxation, STOP, yoga and pranayama, WHO "Doing What Matters" and self-compassion – reduce stress.
+- Sleep 7–9 hours with good sleep hygiene and shift-work strategies; eat regular balanced meals and stay hydrated; exercise 150–300 minutes a week; avoid tobacco and limit alcohol; maintain health check-ups, social connection, hobbies and financial well-being.
+- Reflective practice (Gibbs, Driscoll, Kolb, Schön, Johns) through journals, mentoring and group reflection processes emotions and supports growth; include "three good things" and protect confidentiality.
+
+## Check your understanding
+1. Define self-care and list its six dimensions with one example each.
+2. List the steps in creating a personal self-care plan.
+3. Give two SMART self-care goals.
+4. Distinguish a boundary crossing from a boundary violation, with examples.
+5. List four signs of over-involvement with a patient.
+6. How can health workers maintain boundaries between work and personal life?
+7. Define mindfulness and describe three mindfulness or relaxation techniques.
+8. What are the five skills in WHO's "Doing What Matters in Times of Stress"?
+9. List five sleep hygiene tips and three tips for night-shift workers.
+10. Describe Driscoll's reflective model.
+11. Give four tips for keeping a reflective journal.
+
+## Answers
+1. Deliberate actions to maintain and improve one's well-being; physical (sleep), emotional (journaling), psychological (hobbies), social (time with friends), spiritual (prayer or nature), professional (breaks and supervision).
+2. Assess yourself, identify stressors, identify warning signs, list what helps, set SMART goals, plan daily/weekly/monthly actions, list support people, know where to get professional help, review regularly.
+3. Examples: "I will walk for 30 minutes on 5 days a week for the next month"; "I will take my full meal break on at least 4 shifts each week."
+4. A crossing is a minor departure from usual practice that may be harmless (accepting a small token, sharing a little personal information); a violation is harmful and exploits the relationship (romantic/sexual relationship, financial dealings, expensive gifts, secrecy).
+5. Any four: thinking about the patient constantly outside work, giving personal phone numbers, visiting off duty, believing only you can care for them, keeping secrets, defending the relationship to colleagues.
+6. Transition rituals after work, limiting work calls during time off, taking breaks and leave, saying no to extra duties when exhausted, and assertive communication of needs.
+7. Paying attention on purpose, in the present moment, non-judgementally; techniques – mindful breathing, box breathing (4-4-4-4), 5-4-3-2-1 grounding, body scan, progressive muscle relaxation, STOP.
+8. Grounding, unhooking from difficult thoughts, acting on your values, being kind, and making room for difficult feelings.
+9. Sleep hygiene – regular schedule, dark quiet cool room, no caffeine for about 6 hours before bed, avoid alcohol and heavy late meals, limit screens before bed. Night shifts – nap before the shift and briefly during breaks, wear sunglasses going home and sleep soon after, protect daytime sleep, avoid driving when drowsy.
+10. What? (describe what happened), So what? (what it means and what I learned), Now what? (what I will do differently next time).
+11. Any four: write regularly, focus on feelings and learning, include positive experiences ("three good things"), be honest and kind to yourself, protect confidentiality, review entries for patterns.
+
+=== Unit 5 – Team Support: Study Notes
+## What you will learn in this unit
+- Debriefing after deaths and critical incidents
+- Schwartz Rounds – awareness
+- Peer support programmes
+- Clinical supervision
+- A healthy workplace culture – organisational responsibilities
+
+> Why this matters to you: no one can cope with the emotional demands of health care alone. Teams that support each other – talking after hard shifts, noticing when a colleague is struggling, learning without blame – deliver safer care and keep their staff. Every team member, not only managers, can help build this culture.
+
+## 1. Debriefing after deaths and critical incidents
+- **Debriefing** – a **structured conversation** after an event (a death, a failed resuscitation, a violent incident, a serious error, a child's death, a mass-casualty event) to **review what happened, share feelings, learn and support** the team.
+- **Hot and cold debriefs**:
+| Feature | Hot debrief | Cold debrief |
+|---|---|---|
+| **When** | Immediately or within minutes–hours of the event | Hours to days (or weeks) later |
+| **Length** | Short (5–15 minutes) | Longer (30–60 minutes) |
+| **Focus** | Immediate well-being, safety, urgent learning, practical tasks (e.g. restocking, informing family) | Detailed review of events, systems, learning, emotional processing, action plans |
+| **Led by** | Team leader or senior clinician | Trained facilitator |
+- **Principles**:
+  - **Psychological safety** – a non-judgemental, confidential space; the purpose is learning and support, **not blame**.
+  - **Voluntary participation**; include all team members (doctors, nurses, paramedics, students, support staff, security if involved).
+  - **Structured approach** – e.g.:
+    1. **Facts** – what happened (timeline).
+    2. **Feelings** – how people are feeling now.
+    3. **What went well**.
+    4. **What could be improved** (individual and system factors).
+    5. **Learning points and actions** (who will do what).
+    6. **Support** – check on each person; information about further help.
+  - **Frameworks**: **TALK** (Target, Analysis, Learning points, Key actions), **STOP5** (Summarise, Things that went well, Opportunities to improve, Points to action – in about 5 minutes), **PEARLS** (in simulation and clinical debriefs), the **"diamond" debrief**.
+  - **Follow up** – check on staff in the following days; watch for signs of distress (sleep problems, intrusive thoughts, withdrawal); offer referral.
+- **Evidence note**: **single-session, compulsory "psychological debriefing"** (e.g. older Critical Incident Stress Debriefing used to prevent PTSD) is **not recommended** by WHO or NICE for preventing PTSD and may sometimes be harmful. Preferred approaches are **psychological first aid**, **supportive team debriefs focused on learning and well-being**, **active monitoring** and **access to evidence-based treatment** (e.g. trauma-focused CBT, EMDR) for those who develop symptoms.
+- **After a patient death** (especially unexpected or a child): brief team pause ("**the pause**" – a moment of silence to honour the person, used in many emergency departments), hot debrief, informing the family with support, staff check-in, cold debrief, attending memorials if appropriate.
+
+## 2. Schwartz Rounds – awareness
+- **Schwartz Rounds** – structured **multidisciplinary forums** where staff (clinical and non-clinical) come together regularly (often monthly, for about an hour, frequently over lunch) to **discuss the emotional and social aspects of working in health care**.
+- **Origin**: founded in **1997** by the **Schwartz Center for Compassionate Healthcare** (Boston, USA), set up by **Kenneth Schwartz**, a lawyer who, before his death from lung cancer in 1995, wrote about how the compassion of his caregivers made "the unbearable bearable". Introduced in the UK in **2009** by the **Point of Care Foundation**, now running in hundreds of NHS organisations.
+- **Format**:
+  - A **panel of 2–4 staff** (e.g. a nurse, a doctor, a porter, a receptionist) each briefly shares their **experience** of a patient case or a theme (e.g. "A patient I will never forget", "When things go wrong", "Caring for colleagues").
+  - A **trained facilitator** opens the discussion to the **audience**, who reflect on similar experiences.
+  - The focus is **feelings and relationships**, **not clinical problem-solving**.
+  - **Confidential**, open to **all staff**, voluntary.
+- **Benefits (evaluations)**: reduced **psychological distress**, increased **empathy and compassion**, better **teamwork and understanding across professions**, staff feeling **less isolated**, more supportive culture.
+- **Similar approaches**: **Balint groups** (for doctors – discussing the doctor–patient relationship), **team time**, **reflective practice groups**, **"Death cafés"** (informal discussions about death).
+
+## 3. Peer support
+- **Peer support** – support provided by **colleagues with similar roles and experiences**, who understand the work.
+- **Informal peer support** – everyday kindness: asking "**How are you, really?**", sharing a break, covering for each other, noticing changes in a colleague's behaviour, thanking each other.
+- **Formal peer support programmes** – trained peer supporters who offer **confidential, non-judgemental** one-to-one support after difficult events and signpost to professional help. Examples:
+  - **TRiM (Trauma Risk Management)** – originally from the UK military, used by ambulance services and police; trained practitioners assess and support colleagues after traumatic events (at about 72 hours and 1 month).
+  - **"Second victim" programmes** – e.g. **RISE (Resilience In Stressful Events, Johns Hopkins)**, **forYOU (University of Missouri)** – support staff involved in **adverse events or medical errors**, who often experience guilt, shame, anxiety and loss of confidence.
+  - **Buddy systems** – pairing new staff with experienced colleagues; buddy check-ins during crises (e.g. COVID-19).
+  - **Peer support groups** for specific groups (new graduates, ICU nurses, residents).
+- **Psychological first aid (PFA)** for colleagues – **Look, Listen, Link** (WHO): notice a colleague in distress, listen without pressuring, connect them to practical help and support.
+- **Recognising a colleague in difficulty** – changes in behaviour (irritability, withdrawal, tearfulness), mistakes, lateness or absence, increased alcohol use, comments about hopelessness or not coping, neglect of appearance. **Ask directly and kindly**; if they mention **suicidal thoughts**, take it seriously, stay with them, and help them get urgent help (supervisor, occupational health, crisis line, emergency department).
+- **Benefits**: early support, reduced stigma about seeking help, faster recovery, stronger teams.
+
+## 4. Supervision
+- **Clinical supervision** – a **formal, regular, protected** process in which a practitioner meets with a **trained supervisor** to reflect on their work, develop knowledge and skills, and receive support, in order to **improve the quality of care** and **support well-being**. It is **not** performance management or disciplinary action.
+- **Proctor's model (1986) – three functions of supervision**:
+| Function | Focus | Examples |
+|---|---|---|
+| **Normative (managerial/accountability)** | Standards, policies, ethics, quality of practice | Reviewing whether care follows guidelines; documentation standards |
+| **Formative (educational)** | Learning and skill development | Discussing a difficult case; learning new techniques; feedback |
+| **Restorative (supportive)** | Emotional support, well-being | Talking about the emotional impact of work, stress, coping |
+- **Forms**: **one-to-one**, **group supervision**, **peer supervision**, **team supervision**; in person or online.
+- **Good practice**:
+  - **Regular** (e.g. monthly, 45–60 minutes) and **protected time**.
+  - A **supervision agreement/contract** – frequency, confidentiality (with limits – e.g. risk to patients or self), roles, record-keeping.
+  - The **supervisee sets the agenda**; the supervisor listens, asks reflective questions, gives feedback and support.
+  - Brief **records** of themes and agreed actions (without patient-identifiable details).
+- **Professions with strong supervision traditions**: mental health, social work, psychology, palliative care, midwifery (**A-EQUIP** model in the UK – Advocating for Education and Quality Improvement), counselling.
+- **Benefits**: improved clinical practice, reflective skills, job satisfaction, lower burnout and staff turnover, safer care.
+- **Line management supervision** (task allocation, appraisal) differs from **clinical supervision**, although supportive supervision (see Primary Health Care) shares the same spirit of mentoring.
+
+## 5. A healthy workplace culture
+- **Organisational factors are the main drivers of burnout** – so solutions must include the **organisation**, not only individual coping.
+- **WHO guidelines on mental health at work (2022)** and the **WHO/ILO policy brief** recommend:
+  - **Organisational interventions** – address psychosocial risks (workload, job control, schedules, teamwork, recognition).
+  - **Manager training** in mental health – to recognise and respond to distress and support staff.
+  - **Worker training** in mental health literacy and awareness.
+  - **Individual interventions** – stress management, psychosocial support.
+  - **Return-to-work** support and **reasonable accommodations** for workers with mental health conditions.
+- **Features of a healthy workplace culture**:
+| Feature | Examples |
+|---|---|
+| **Safe staffing and fair workload** | Adequate nurse–patient ratios, limits on duty hours, reasonable shift patterns, cover for leave |
+| **Rest and recovery** | Protected breaks, rest rooms, access to food and water, on-call rooms, leave encouraged |
+| **Psychological safety** (Amy Edmondson) | Staff can speak up, ask questions, admit mistakes and raise concerns without fear of humiliation or punishment |
+| **Just and learning culture** | Errors analysed for system causes (not blame); accountability for reckless behaviour; support for staff involved in incidents ("second victims") |
+| **Respect and inclusion** | Zero tolerance for **bullying, harassment and discrimination**; anti-sexual harassment committees (in India, **Internal Committees** under the **POSH Act, 2013**) |
+| **Safety from violence** | Security staff, CCTV, controlled access, alarm systems, de-escalation training, reporting and legal follow-up (state laws protecting health workers, Epidemic Diseases Amendment 2020) |
+| **Recognition and appreciation** | Thanking staff, sharing positive feedback from patients, awards, celebrating achievements |
+| **Participation and control** | Staff involved in decisions, flexible rostering where possible |
+| **Fair pay and career development** | Timely salaries, training opportunities, career pathways |
+| **Access to support** | Employee assistance programmes, counselling, occupational health, peer support, supervision, Schwartz Rounds |
+| **Leadership** | Visible, compassionate leaders who model self-care and check on staff; **compassionate leadership** (attending, understanding, empathising, helping – Michael West) |
+| **Well-being monitoring** | Staff surveys, burnout measures, exit interviews – and acting on results |
+- **Frameworks and examples**:
+  - **The Quadruple Aim** (Bodenheimer and Sinsky, 2014) – adds **improving the work life of health care providers** to the Triple Aim (better patient experience, better population health, lower costs) – later the **Quintuple Aim** added **health equity**.
+  - **Magnet Recognition Program** (American Nurses Credentialing Center) – hospitals with excellent nursing work environments.
+  - **NHS Health and Wellbeing Framework** (UK).
+  - **WHO Global Strategy on Human Resources for Health: Workforce 2030** and the **WHO Charter on Health Worker Safety (2020)** – "Health worker safety: a priority for patient safety" (World Patient Safety Day 2020).
+
+> In India: initiatives include **iGOT** and other online training platforms for health workers, **NIMHANS** and **Tele-MANAS** support, state health worker protection laws, the **POSH Act 2013** Internal Committees, **NABH** standards on staff health and safety (occupational health, vaccination, violence prevention), and recommendations of the **Supreme Court's National Task Force (2024)** on safety and working conditions of medical professionals – such as improved security, rest rooms and grievance mechanisms.
+
+- **What every team member can do**: greet and thank colleagues, check on each other after hard events, share breaks, offer help, speak up respectfully about unsafe practice, report violence and harassment, include new and junior staff, celebrate successes, and model healthy boundaries.
+
+## Summary
+- Debriefing after deaths and critical incidents – hot (brief, immediate) and cold (longer, reflective) – should be psychologically safe, voluntary, structured (facts, feelings, what went well, what to improve, actions, support) and followed up; compulsory single-session psychological debriefing to prevent PTSD is not recommended – use psychological first aid and access to treatment.
+- Schwartz Rounds (Schwartz Center, 1997; UK 2009) are monthly multidisciplinary forums where panels share the emotional side of care and the audience reflects – reducing distress and isolation.
+- Peer support ranges from everyday kindness to formal programmes (TRiM, second-victim programmes like RISE, buddy systems) and psychological first aid; recognise colleagues in difficulty and respond to suicidal thoughts urgently.
+- Clinical supervision is regular, protected reflective support with normative, formative and restorative functions (Proctor), with a clear agreement and confidentiality.
+- A healthy workplace culture (WHO 2022 mental health at work guidelines) includes safe staffing, rest, psychological safety, just culture, respect and anti-harassment measures (POSH Act), safety from violence, recognition, participation, fair pay, access to support, compassionate leadership and well-being monitoring; the Quadruple Aim adds clinician well-being to health system goals.
+
+## Check your understanding
+1. Compare hot and cold debriefs.
+2. List the steps of a structured debrief.
+3. Why is compulsory single-session psychological debriefing not recommended, and what is preferred?
+4. What are Schwartz Rounds, and how did they begin?
+5. Give three examples of formal peer support programmes.
+6. How would you recognise and support a colleague in difficulty?
+7. Define clinical supervision and describe Proctor's three functions.
+8. What should a supervision agreement include?
+9. List eight features of a healthy workplace culture.
+10. What is psychological safety, and why does it matter?
+11. What is the Quadruple Aim?
+
+## Answers
+1. Hot debriefs happen immediately, last 5–15 minutes and focus on well-being, safety and urgent learning, led by the team leader; cold debriefs happen hours to days later, last longer and review events, systems, learning and emotions in detail, led by a trained facilitator.
+2. Facts (what happened), feelings, what went well, what could be improved, learning points and actions, and support/follow-up.
+3. Evidence shows it does not prevent PTSD and may sometimes cause harm; preferred approaches are psychological first aid, supportive learning-focused team debriefs, active monitoring and access to evidence-based treatment.
+4. Monthly multidisciplinary forums where a panel of staff shares the emotional and social experience of caring and the audience reflects; started in 1997 by the Schwartz Center in Boston, founded by Kenneth Schwartz, and introduced in the UK in 2009.
+5. Any three: TRiM (Trauma Risk Management), second-victim programmes (RISE, forYOU), buddy systems, peer support groups.
+6. Notice changes such as irritability, withdrawal, tearfulness, mistakes, lateness, increased alcohol use or hopeless comments; ask directly and kindly, listen, link to support, and if there are suicidal thoughts stay with them and get urgent help.
+7. A formal, regular, protected reflective process with a trained supervisor to improve care and support well-being; normative (standards and accountability), formative (learning and skills) and restorative (emotional support).
+8. Frequency and duration, confidentiality and its limits, roles and responsibilities, and how records will be kept.
+9. Any eight: safe staffing, rest and breaks, psychological safety, just culture, respect and anti-harassment, safety from violence, recognition, participation, fair pay and career development, access to support, compassionate leadership, well-being monitoring.
+10. A shared belief that it is safe to speak up, ask questions, admit mistakes and raise concerns without fear of humiliation or punishment; it improves learning, teamwork and patient safety.
+11. Better patient experience, better population health, lower costs and improved work life of health care providers (later the Quintuple Aim added health equity).
+
+=== Practical Guide – Caregiver Support & Self-Care
+## How to use this guide
+Complete these activities during community, palliative care, hospital and classroom sessions under supervision. Obtain consent from caregivers, protect their privacy and never include identifiable details in written work. Your supervisor signs each item when you complete it competently. Critical items are marked ★.
+
+## 1. Caregiver burden assessment
+- ★ Administers the Zarit Burden Interview (22-item or short form) to a family caregiver (or in role-play) in a private, respectful way, calculates the score and interprets it.
+- ★ Completes a caregiver needs assessment (understanding, tasks, health, support, finances, feelings, future plans) and prepares a caregiver support plan with referrals.
+- Identifies at least three schemes, services or NGOs relevant to the caregiver and explains how to access them.
+
+## 2. Caregiver training session
+- ★ Plans and delivers a caregiver training session on one practical skill (e.g. pressure-area care, safe turning, mouth care, giving medicines, insulin injection, feeding a person with swallowing difficulty) using explain–demonstrate–practise–teach-back.
+- Prepares a simple pictorial handout in the local language.
+- Explains warning signs and whom to call.
+
+## 3. Personal self-care plan
+- ★ Completes a self-assessment (e.g. ProQOL or traffic-light self-check) and writes a personal self-care plan with stressors, warning signs, SMART goals, support people and sources of professional help.
+- Demonstrates two relaxation techniques (e.g. box breathing and 5-4-3-2-1 grounding) and teaches one to a peer.
+- Reviews the plan after one month and notes changes.
+
+## 4. Debriefing role-play
+- ★ Takes part in and helps lead a simulated hot debrief after an unexpected death or failed resuscitation, using a structured format (facts, feelings, what went well, improvements, actions, support) in a non-judgemental way.
+- Describes how a cold debrief, Schwartz Round and peer support programme differ.
+- Role-plays recognising and supporting a colleague who is struggling (including asking about suicidal thoughts and linking to help).
+
+## 5. Reflective journal
+- ★ Keeps a reflective journal for at least four weeks, with entries using Gibbs' or Driscoll's model and "three good things", without identifiable patient details.
+- Writes one structured reflective account on a challenging caregiving or clinical experience, including an action plan.
+- Discusses the journal themes with a mentor or supervisor.
+
+## Self-check: am I ready?
+- I can assess family caregivers' burden and needs and connect them with training, emotional support, respite and practical and financial help.
+- I can prepare caregivers for bereavement and support them afterwards.
+- I can recognise stress, compassion fatigue, burnout, moral distress and vicarious trauma in myself and colleagues.
+- I have a personal self-care plan with boundaries, relaxation, sleep, diet, exercise and reflection.
+- I know how debriefing, Schwartz Rounds, peer support, supervision and a healthy workplace culture support teams.

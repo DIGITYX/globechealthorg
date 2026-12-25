@@ -1,0 +1,972 @@
+SUBJECT: Patient Assessment in Emergencies
+
+=== Unit 1 – Approach to Assessment: Study Notes
+## What you will learn in this unit
+- Why a structured assessment saves lives
+- Scene size-up and scene safety
+- Standard precautions and personal protective equipment
+- Mechanism of injury and nature of illness
+- Forming a general impression
+- Medical versus trauma assessment pathways
+- Reassessment intervals
+
+> Why this matters to you: in an emergency, the first few minutes decide the outcome. A structured, step-by-step assessment helps you find and treat life threats in the right order, even when you are under pressure, the scene is chaotic and the patient cannot tell you what is wrong. The same approach is used by emergency teams around the world.
+
+## 1. The structured approach – overview
+- International emergency systems (e.g. **NREMT/AAOS** in the USA, **JRCALC** in the UK, **PHTLS**, **AMLS**, **ATLS** and **ERC** courses) use a similar sequence:
+| Step | Purpose |
+|---|---|
+| **1. Scene size-up** | Safety, precautions, number of patients, resources, mechanism/nature of illness |
+| **2. Primary survey (primary assessment)** | Form a **general impression** and find and treat **immediate life threats** using **XABCDE**; decide **priority** and need for rapid transport |
+| **3. History taking** | Chief complaint, **SAMPLE**, **OPQRST**, pertinent negatives |
+| **4. Secondary survey (secondary assessment)** | Systematic **head-to-toe** or **focused** examination; full set of **vital signs**; monitoring devices |
+| **5. Reassessment** | Repeat primary survey, vital signs and checks of interventions at set intervals; identify **trends** and deterioration |
+- **"Treat as you find"** – life-threatening problems are treated **immediately when found** in the primary survey (e.g. control severe bleeding, open the airway) before moving on.
+- The order may be **adapted** – for example, in a responsive medical patient, history is often taken before the physical examination; in a critically injured patient, the secondary survey may be done **en route** to hospital or not at all if the team is busy with life-saving care.
+
+## 2. Scene size-up
+- **Begins before you reach the patient** – with the dispatch information and your observations on arrival.
+- **Components**:
+  1. **Scene safety** – your own safety first, then your team, bystanders and the patient. Look for:
+     - **Traffic** (park safely, use warning lights, high-visibility clothing, cones).
+     - **Fire, smoke, gas leaks, electricity** (downed power lines), **hazardous materials** (placards, spills, unusual smells, multiple people collapsed – think chemical exposure).
+     - **Unstable structures**, water, ice, steep slopes.
+     - **Violence** – weapons, aggressive people, crowds, crime scenes, domestic violence; wait for **police** if needed ("staging" at a safe distance).
+     - **Animals** (dogs).
+     - **Infection risks**.
+     - If the scene is unsafe and cannot be made safe – **do not enter**; call the appropriate service (police, fire, hazmat).
+  2. **Standard precautions / PPE** – decide what you need before contact (below).
+  3. **Number of patients** – count; if there are **more patients than your crew can manage**, call for more resources and start **triage** (Unit 5).
+  4. **Need for additional resources** – more ambulances, ALS, fire service (extrication), police, utility companies, helicopter, hazmat team.
+  5. **Mechanism of injury (MOI)** or **nature of illness (NOI)** – see section 4.
+  6. **Consider spinal motion restriction** if the mechanism suggests possible spinal injury.
+- **Scene size-up is continuous** – situations change (a crowd becomes hostile, a fire spreads); keep reassessing.
+
+## 3. Standard precautions
+- **Standard precautions** – infection-prevention practices used for **all patients**, assuming that **blood, body fluids, secretions, excretions (except sweat), non-intact skin and mucous membranes may be infectious**.
+- **Key elements**:
+  - **Hand hygiene** – before and after patient contact, after removing gloves, after contact with body fluids (alcohol-based hand rub or soap and water; soap and water if hands are visibly soiled).
+  - **Gloves** – for any contact with blood or body fluids, mucous membranes, non-intact skin; change between patients.
+  - **Eye/face protection** (goggles, face shields) and **masks** – when splashes or sprays are likely (airway management, suctioning, vomiting, bleeding wounds).
+  - **Gowns/aprons** – when clothing may be soiled.
+  - **Respiratory hygiene and cough etiquette** – masks for coughing patients.
+  - **Safe sharps handling** – no recapping, immediate disposal in puncture-proof containers.
+  - **Cleaning and disinfection** of equipment and vehicles.
+  - **Safe waste disposal** (biomedical waste rules – in India, the **Bio-Medical Waste Management Rules, 2016**).
+- **Transmission-based precautions** (added when needed):
+  - **Contact** – gloves and gown (e.g. MRSA, scabies, diarrhoea).
+  - **Droplet** – surgical mask (e.g. influenza, meningococcal infection).
+  - **Airborne** – **N95/FFP2 respirator** (e.g. **TB, measles, chickenpox**, and aerosol-generating procedures in COVID-19).
+- **Vaccination** of health workers (hepatitis B, influenza, COVID-19, tetanus) and **post-exposure prophylaxis** after needle-stick injuries (report immediately; HIV PEP should start ideally within 2 hours and no later than 72 hours).
+
+## 4. Mechanism of injury and nature of illness
+- **Mechanism of injury (MOI)** – **how** the patient was injured: the forces and energy involved. It helps **predict injuries** and decide the **level of care** and destination.
+- **Types**:
+  - **Blunt trauma** – an object strikes the body without penetrating (road crashes, falls, assaults with blunt objects, blasts) – may cause **hidden internal injuries**.
+  - **Penetrating trauma** – an object pierces the skin (stabbing, gunshot, impalement) – damage depends on the path, velocity and organs involved.
+  - **Blast, burns, crush, drowning, electrical** injuries.
+- **Kinetic energy** – **KE = ½ × mass × velocity²** – doubling the speed **quadruples** the energy, so speed is the major factor in injury severity.
+- **Road traffic collision patterns**: **frontal** (head, chest, abdomen, knees–femur–hip), **lateral/side-impact** (chest, pelvis, neck), **rear-end** (whiplash neck injury), **rollover**, **ejection** (very high risk). Look at **vehicle damage** – intrusion into the passenger compartment, steering wheel deformity, windscreen "starring" (head strike), airbag deployment, seat belt use.
+- **High-risk mechanisms** (often used as criteria for transport to a trauma centre – e.g. the **US National Guideline for the Field Triage of Injured Patients, 2021**):
+  - **Ejection** from a vehicle (partial or complete).
+  - **Death of another occupant** in the same vehicle.
+  - **Falls from a height of more than about 3 metres (10 feet)**.
+  - **Significant intrusion** into the passenger compartment; **rollover**.
+  - **Pedestrian or cyclist struck** by a vehicle (thrown, run over or with significant impact).
+  - **Motorcycle crash** at significant speed (especially without a helmet).
+  - **Penetrating injuries** to the head, neck, chest, abdomen or limbs proximal to the elbow or knee.
+  - Special considerations – **older adults** (injuries from low-energy falls), **anticoagulant** use, **pregnancy beyond 20 weeks**, children, burns.
+
+> In India: road traffic injuries cause about **1.7 lakh deaths a year** (MoRTH, *Road Accidents in India 2022* – about 1.68 lakh deaths), with **two-wheeler riders and pedestrians** most affected; common mechanisms include two-wheeler crashes without helmets, high-speed highway collisions, falls from buildings and trees, and occupational injuries. The **Motor Vehicles (Amendment) Act, 2019** introduced Good Samaritan protection and stricter penalties.
+
+- **Nature of illness (NOI)** – for **medical** patients: the general type of illness or **chief complaint** – e.g. chest pain, breathing difficulty, altered mental status, seizure, abdominal pain, poisoning, allergic reaction. Gather clues from the **scene**: medicines, oxygen equipment, inhalers, insulin, empty pill bottles, alcohol, drug paraphernalia, smells (gas), temperature of the room (heat/cold), vomit, and **bystanders, family or caregivers**.
+- **Caution**: MOI and NOI guide suspicion, but **do not replace assessment** – a patient with a "minor" mechanism can be seriously ill, and a dramatic mechanism may cause few injuries.
+
+## 5. General impression
+- The **general impression** is formed in the **first few seconds** as you approach the patient – "**from the doorway**" – before touching them.
+- **Note**:
+  - **Age and sex** (approximate).
+  - **Level of consciousness** – awake and interacting? Confused? Unresponsive?
+  - **Position** – sitting upright struggling to breathe (tripod position), lying still, curled in pain.
+  - **Skin colour** – pale, cyanotic (blue), flushed, mottled.
+  - **Obvious life threats** – **major bleeding**, **noisy or absent breathing**, severe distress.
+  - **Chief complaint** – what the patient (or bystander) says is wrong.
+  - **Trauma or medical?**
+- **Decision**: **"Sick" or "not sick"** – does the patient look **critically ill/unstable** (needs immediate intervention and rapid transport) or **stable**? Experienced providers trust this impression but **confirm with the primary survey**.
+- **Introduce yourself**, obtain **consent** (implied in unresponsive patients), and ask the **chief complaint**: "Hello, I'm ... from the ambulance service. What's happened today?"
+
+## 6. Medical versus trauma assessment
+- **The primary survey is the same** for all patients, but the **order and emphasis** of history and examination differ:
+| Patient | Approach after the primary survey |
+|---|---|
+| **Trauma – significant MOI or multiple injuries, or unstable** | **Rapid full-body (head-to-toe) trauma assessment** (DCAP-BTLS) to find all injuries quickly → baseline vital signs → SAMPLE history (from patient/bystanders) → rapid transport; detailed secondary survey en route if time permits |
+| **Trauma – minor, isolated injury (e.g. cut finger, twisted ankle), stable** | **Focused examination** of the injured area → vital signs → SAMPLE history |
+| **Medical – responsive patient** | **History first** – chief complaint, **OPQRST**, **SAMPLE** → **focused examination** of the related body system → vital signs |
+| **Medical – unresponsive or altered patient** | **Rapid full-body medical assessment** (head-to-toe looking for clues – medical alert bracelet, needle marks, rash, injuries, signs of stroke) → vital signs → history from family/bystanders/scene clues |
+- **Both trauma and medical problems may coexist** – e.g. a person who **fainted** (medical cause) and then **fell** (trauma); a diabetic patient who crashed a car because of **hypoglycaemia**. Always ask "**Why did this happen?**".
+- **Assessment-based management** – findings guide treatment; when in doubt, **treat the most serious possibility**.
+
+## 7. Reassessment intervals
+- **Reassessment** – repeating key parts of the assessment to detect **changes** and **check the effect of treatments**.
+- **What to reassess**:
+  1. **Primary survey** – airway, breathing, circulation, level of consciousness.
+  2. **Vital signs** – pulse, respirations, BP, SpO₂, skin, pupils, glucose (if indicated), temperature, pain score.
+  3. **Chief complaint** – is it better or worse?
+  4. **Interventions** – oxygen flow and mask fit, bleeding control and tourniquets, splints (distal circulation), IV lines, airway devices, medication effects.
+  5. **Secondary survey findings** – any new findings.
+- **Frequency (common EMS standard)**:
+| Patient status | Reassess vital signs at least |
+|---|---|
+| **Stable** | **Every 15 minutes** |
+| **Unstable** (critical, abnormal vital signs, altered consciousness, severe trauma, deteriorating) | **Every 5 minutes** |
+| **After every intervention or change in condition** | Immediately |
+- **Trending** – a single set of vital signs is a snapshot; the **trend** (e.g. pulse rising from 90 to 110 to 130 with BP falling) reveals deterioration early.
+- **Early warning scores** – e.g. **NEWS2 (National Early Warning Score 2, Royal College of Physicians, 2017)** – used by ambulance services and hospitals to detect deterioration (scores respiration rate, SpO₂, oxygen use, systolic BP, pulse, consciousness/new confusion, temperature; a score of **5 or more**, or **3 in any one parameter**, prompts urgent review; **7 or more** – emergency response).
+- **Documentation** – record findings and times on the patient care record; report changes to the receiving team.
+
+## Summary
+- Structured assessment follows scene size-up → primary survey (general impression and XABCDE) → history → secondary survey → reassessment, treating life threats as they are found.
+- Scene size-up covers safety (traffic, fire, hazmat, violence, structures), standard precautions, number of patients, additional resources, MOI/NOI and spinal precautions, and is continuous.
+- Standard precautions (hand hygiene, gloves, eye and face protection, gowns, respiratory hygiene, sharps safety, cleaning, waste disposal) apply to all patients, with contact, droplet and airborne precautions as needed.
+- MOI predicts injury (KE = ½mv²); high-risk mechanisms include ejection, death of another occupant, falls over 3 m, intrusion, rollover, pedestrian/cyclist struck, motorcycle crashes and penetrating injuries; NOI and scene clues guide medical assessment.
+- The general impression ("sick or not sick") is formed in seconds from age, consciousness, position, skin colour, obvious life threats and chief complaint.
+- Trauma patients with significant MOI get a rapid head-to-toe assessment; minor injuries get a focused exam; responsive medical patients get history first; unresponsive medical patients get a rapid full-body exam.
+- Reassess every 15 minutes if stable, every 5 minutes if unstable, and after every intervention; watch trends and use early warning scores such as NEWS2.
+
+## Check your understanding
+1. List the five steps of a structured patient assessment.
+2. What does "treat as you find" mean?
+3. List six hazards to look for during scene safety assessment.
+4. List the components of scene size-up.
+5. What are standard precautions? List six elements.
+6. When are airborne precautions required?
+7. Explain why speed is so important in injury severity.
+8. List six high-risk mechanisms of injury.
+9. What is a general impression and what do you note?
+10. How does the assessment approach differ between a responsive medical patient and a trauma patient with a significant mechanism?
+11. How often should vital signs be reassessed in stable and unstable patients?
+12. What is NEWS2 and when does it prompt urgent review?
+
+## Answers
+1. Scene size-up, primary survey, history taking, secondary survey, reassessment.
+2. Life-threatening problems found during the primary survey are treated immediately before continuing the assessment.
+3. Any six: traffic, fire/smoke, gas leaks, electricity, hazardous materials, unstable structures, water/ice, violence or weapons, crowds, animals, infection risks.
+4. Scene safety, standard precautions/PPE, number of patients, need for additional resources, mechanism of injury or nature of illness, consideration of spinal motion restriction.
+5. Infection-prevention practices used for all patients assuming blood and body fluids may be infectious; hand hygiene, gloves, eye/face protection and masks, gowns, respiratory hygiene, safe sharps handling, cleaning/disinfection, safe waste disposal.
+6. For diseases spread by airborne particles, such as TB, measles and chickenpox, and during aerosol-generating procedures for some infections (e.g. COVID-19) – using N95/FFP2 respirators.
+7. Kinetic energy equals half the mass times velocity squared, so doubling speed quadruples the energy transferred to the body.
+8. Any six: ejection, death of another occupant, fall over about 3 m, significant intrusion, rollover, pedestrian/cyclist struck, motorcycle crash, penetrating injury to head, neck, torso or proximal limbs.
+9. The first impression formed in seconds before touching the patient; note age and sex, consciousness, position, skin colour, obvious life threats, chief complaint, trauma or medical, and whether the patient looks sick or not sick.
+10. A responsive medical patient has history (OPQRST, SAMPLE) taken first, then a focused examination and vital signs; a trauma patient with significant mechanism has a rapid full-body trauma assessment first, then vital signs, history and rapid transport.
+11. At least every 15 minutes if stable and every 5 minutes if unstable, plus after every intervention or change.
+12. The National Early Warning Score 2, which scores respiratory rate, SpO₂, oxygen use, systolic BP, pulse, consciousness and temperature; a total of 5 or more, or 3 in a single parameter, prompts urgent review, and 7 or more an emergency response.
+
+=== Unit 2 – Primary Survey: Study Notes
+## What you will learn in this unit
+- The purpose of the primary survey and the XABCDE sequence
+- X – catastrophic haemorrhage
+- A – airway with cervical spine control
+- B – breathing: rate, effort, sounds and SpO₂
+- C – circulation: pulse, skin, capillary refill and bleeding
+- D – disability: AVPU, pupils and glucose
+- E – exposure and environment
+- Making the priority decision
+
+> Why this matters to you: the primary survey finds the problems that kill fastest – in the order they kill. Massive bleeding can kill in minutes, a blocked airway in a few minutes, failed breathing soon after, and shock over the next hour. If you follow XABCDE every time, you will not miss them.
+
+## 1. Purpose and sequence
+- The **primary survey** aims to **identify and immediately correct life-threatening problems**. It should be completed in about **60–90 seconds** for most patients, while treating problems as they are found.
+- **XABCDE** – the international sequence (used by PHTLS, the UK Ambulance Service guidelines, military medicine and many other systems):
+| Letter | Component |
+|---|---|
+| **X** | **eXsanguinating (catastrophic) haemorrhage** |
+| **A** | **Airway** (with cervical spine control when indicated) |
+| **B** | **Breathing** (ventilation and oxygenation) |
+| **C** | **Circulation** (perfusion and other bleeding) |
+| **D** | **Disability** (neurological status) |
+| **E** | **Exposure / Environment** |
+- **Variations**:
+  - **ABCDE** (without X) – used in many hospital and medical settings.
+  - **CAB** – used **only for cardiac arrest**: if the patient is **unresponsive and not breathing normally** (or only gasping), **start chest compressions immediately** (AHA/ERC CPR guidelines).
+  - **MARCH** (military – **M**assive haemorrhage, **A**irway, **R**espiration, **C**irculation, **H**ypothermia/head injury).
+- **Team approach** – in a team, several steps can be done **simultaneously** (horizontal approach): one person controls bleeding while another manages the airway.
+
+## 2. X – Catastrophic haemorrhage
+- **Catastrophic (exsanguinating) external bleeding** – visible, life-threatening bleeding (spurting or pouring blood, a large pool of blood, blood soaking through clothes rapidly, traumatic amputation) – can cause death **within minutes**, faster than an airway problem. **Control it first.**
+- **Look**: sweep quickly from head to toe (including under the patient and in clothing) for major bleeding.
+- **Actions**:
+  1. **Direct pressure** – firm pressure with gloved hands and dressings directly on the wound.
+  2. **Wound packing** – for deep wounds in junctional areas (groin, armpit, neck) – pack gauze (preferably **haemostatic gauze**) tightly into the wound and hold pressure for at least 3 minutes (or as per product).
+  3. **Tourniquet** – for life-threatening **limb** bleeding not controlled by direct pressure (or immediately if direct pressure is not possible – e.g. amputation, multiple casualties, unsafe scene): apply **5–8 cm (2–3 inches) above the wound** ("high and tight" if the wound site is unclear), not over a joint; tighten until **bleeding stops** and the distal pulse disappears; **note the time** of application; do not loosen in the field.
+  4. **Pressure dressings** and **elevation** as additional measures.
+- **Public awareness**: "**Stop the Bleed**" (American College of Surgeons) and similar bleeding-control training for the public.
+- (Details in Trauma Care & Immobilisation.)
+
+## 3. A – Airway with cervical spine control
+- **Assess**:
+  - **Is the patient talking?** A patient who **speaks in full sentences** has a **patent airway** (for now).
+  - **Look** – mouth and throat for **obstruction** (vomit, blood, teeth, food, foreign bodies), swelling (burns, anaphylaxis), facial trauma.
+  - **Listen** for abnormal sounds:
+| Sound | Possible cause |
+|---|---|
+| **Snoring** | Partial obstruction by the **tongue** (reduced consciousness) |
+| **Gurgling** | **Fluid** in the airway – blood, vomit, secretions – needs **suction** |
+| **Stridor** (high-pitched sound, usually on inspiration) | **Upper airway narrowing** – swelling (anaphylaxis, burns, croup, epiglottitis), foreign body – **emergency** |
+| **Hoarse voice** | Laryngeal swelling or injury (e.g. inhalation burns) |
+| **Silence** with breathing effort | **Complete obstruction** – emergency |
+  - **Feel** for air movement.
+- **Cervical spine control**: if spinal injury is possible (significant MOI, altered consciousness, neck pain, neurological deficit), **maintain manual in-line stabilisation** of the head while managing the airway.
+- **Airway interventions** (according to training level):
+  - **Positioning** – **head-tilt chin-lift** (no suspected spinal injury) or **jaw thrust** (suspected spinal injury); recovery position for unconscious breathing patients without spinal injury.
+  - **Suction** – rigid (Yankauer) suction for the mouth; avoid prolonged suction (limit to about 10–15 seconds in adults).
+  - **Airway adjuncts**: **oropharyngeal airway (OPA)** for unconscious patients **without a gag reflex** (size from the incisors/corner of the mouth to the angle of the jaw); **nasopharyngeal airway (NPA)** for patients with a gag reflex or clenched jaw (avoid with suspected basal skull fracture/major facial injury – relative contraindication).
+  - **Foreign body airway obstruction (choking)**: conscious adult – encourage coughing; if ineffective, **5 back blows and 5 abdominal thrusts** (ERC sequence) or abdominal thrusts (AHA); chest thrusts for pregnant or obese patients; infants – **5 back blows and 5 chest thrusts**; if unconscious – start CPR and look in the mouth before ventilations.
+  - **Advanced airways** (supraglottic airways such as i-gel, endotracheal intubation) by trained ALS providers.
+
+## 4. B – Breathing
+- **Assess** (look, listen, feel, measure):
+| Component | What to check | Normal (adult) |
+|---|---|---|
+| **Rate** | Count for 30 seconds × 2 (or a full minute if irregular) | **12–20 breaths/min** |
+| **Rhythm** | Regular or irregular (e.g. Cheyne–Stokes, agonal gasps) | Regular |
+| **Depth (tidal volume)** | Adequate chest rise or shallow | Adequate |
+| **Effort / work of breathing** | **Accessory muscle use** (neck, shoulders), **intercostal/subcostal recession** (retractions), **nasal flaring**, tripod position, **speaking in short phrases or single words**, **see-saw breathing**, grunting (children) | No effort, speaks full sentences |
+| **Chest movement** | **Symmetry**, **paradoxical movement** (flail chest), wounds (sucking chest wound) | Symmetrical |
+| **Breath sounds** | Auscultate both sides (apices, bases, mid-axillary): **equal air entry**? Wheeze, crackles, absent sounds | Equal, clear |
+| **Skin colour** | **Cyanosis** (blue lips, tongue) – a **late sign** of hypoxia | Pink |
+| **SpO₂** | Pulse oximetry | **94–98 %** on air (target **88–92 %** in patients at risk of hypercapnic respiratory failure, e.g. COPD) |
+- **Abnormal breath sounds**:
+  - **Wheeze** – narrowed lower airways (asthma, COPD, anaphylaxis, heart failure).
+  - **Crackles (crepitations)** – fluid in alveoli (pulmonary oedema, pneumonia).
+  - **Absent or reduced sounds on one side** – **pneumothorax**, haemothorax, collapse, large effusion.
+  - **Silent chest** in asthma – **life-threatening**.
+- **Life-threatening chest conditions to recognise** (trauma): **tension pneumothorax** (severe distress, absent breath sounds on one side, low BP, distended neck veins, tracheal deviation – late), **open pneumothorax** (sucking chest wound), **massive haemothorax**, **flail chest**, **cardiac tamponade**.
+- **Interventions**:
+  - **Oxygen** – give to **hypoxic** patients to achieve target saturations (BTS/JRCALC guidance): **high-flow oxygen (15 L/min via a non-rebreather mask)** for critically ill patients (e.g. shock, major trauma, cardiac arrest, anaphylaxis, severe sepsis) initially; **titrate** for others; avoid unnecessary oxygen in normoxic patients (e.g. uncomplicated heart attack or stroke with normal SpO₂).
+  - **Assisted ventilation** with a **bag-valve-mask (BVM)** if breathing is **absent or inadequate** (very slow, very shallow, agonal) – adult rate about **10 breaths/min** (one every 6 seconds) with visible chest rise.
+  - **Position** – sitting up for breathing difficulty (if not contraindicated).
+  - **Seal open chest wounds** with a **vented chest seal**; **needle decompression** of tension pneumothorax by trained providers.
+  - **Bronchodilators** (e.g. salbutamol) for wheeze, as per protocol.
+
+## 5. C – Circulation
+- **Assess**:
+| Component | What to check | Normal (adult) / significance |
+|---|---|---|
+| **Pulse** | **Radial** (conscious patients) and **carotid** (unconscious); rate, rhythm, strength | **60–100/min**, regular, strong; absent radial with present carotid suggests **low BP** (rough guide); **absent carotid** – cardiac arrest → CPR |
+| **Skin colour** | Pale, grey, cyanotic, flushed, mottled | Pink (check lips, nail beds, conjunctiva in dark skin) |
+| **Skin temperature** | Cool, cold, warm, hot | Warm |
+| **Skin condition (moisture)** | **Clammy/sweaty (diaphoretic)**, dry | Dry |
+| **Capillary refill time (CRT)** | Press a fingernail bed (or sternum/forehead in children) for 5 seconds; time for colour to return | **≤ 2 seconds**; prolonged in shock, cold environment and older people (less reliable in adults) |
+| **Blood pressure** | Usually measured in the secondary survey but early in unstable patients | Systolic < 90 mmHg in adults suggests shock (late sign) |
+| **Bleeding** | Look for **external bleeding** not already controlled; consider **internal bleeding** – chest, abdomen, **pelvis**, long bones (femur), and "**on the floor and four more**" | — |
+- **Signs of shock (inadequate perfusion)**: **rising pulse (tachycardia)**, **pale, cool, clammy skin**, **prolonged CRT**, **rapid breathing**, **anxiety, restlessness, confusion**, thirst, reduced urine, and **falling BP (late)**. Remember: **young adults, children and athletes compensate well** – BP may stay normal until they suddenly collapse; **beta-blocker** users may not develop tachycardia; older people may decompensate quickly.
+- **Interventions**:
+  - Control remaining bleeding; **pelvic binder** for suspected pelvic fracture (high-energy mechanism with signs of shock).
+  - **Position** – supine; keep warm (prevent **hypothermia** – part of the "**lethal triad**" of hypothermia, acidosis and coagulopathy in trauma).
+  - **Oxygen** as required.
+  - **IV/IO access and fluids** (ALS) – **permissive hypotension** in bleeding trauma patients (small fluid boluses to maintain a radial pulse/systolic around 80–90 mmHg, except in head injury), **tranexamic acid** within 3 hours of injury (per protocol).
+  - **Rapid transport** to definitive care (surgery) – "**load and go**".
+  - **CPR and defibrillation** if no pulse.
+
+## 6. D – Disability
+- **Level of consciousness – AVPU**:
+| Level | Meaning |
+|---|---|
+| **A – Alert** | Eyes open spontaneously, aware, responds normally (assess orientation – person, place, time, event) |
+| **V – Voice** | Responds to verbal stimulus (opens eyes, speaks or moves when spoken to) |
+| **P – Pain** | Responds only to a painful stimulus (e.g. trapezius squeeze, supraorbital pressure) |
+| **U – Unresponsive** | No response to voice or pain |
+- **ACVPU** – the NEWS2 version adds **C – new Confusion**.
+- A patient at **P or U** on AVPU is roughly equivalent to a **GCS of 8 or less** – the **airway is at risk**.
+- The **Glasgow Coma Scale** (Unit 4) gives a more detailed score, usually in the secondary survey.
+- **Pupils** – size, equality and reaction to light (**PERRL – Pupils Equal, Round, Reactive to Light**):
+  - **Unequal pupils** (one dilated, sluggish) with reduced consciousness – raised intracranial pressure/brain herniation (emergency).
+  - **Pinpoint pupils** – opioid overdose, organophosphate poisoning, pontine stroke.
+  - **Bilaterally dilated, fixed** – severe brain injury, hypoxia, some drugs, death.
+- **Blood glucose** – check in **every patient with altered consciousness, seizures, stroke symptoms, confusion, or diabetes**: **hypoglycaemia (below 70 mg/dL – about 4 mmol/L)** is a common, quickly reversible cause of altered mental status; treat as per protocol (oral glucose if able to swallow; IV dextrose or IM glucagon if not).
+- **Quick neurological checks**: **limb movement and sensation** (all four limbs), **facial droop, arm drift, speech** (stroke – **BE-FAST**: **B**alance, **E**yes, **F**ace, **A**rms, **S**peech, **T**ime), seizure activity, posture (decorticate/decerebrate).
+
+## 7. E – Exposure and environment
+- **Exposure** – **remove or cut clothing** as needed to **look for hidden injuries** (bleeding, wounds, burns, rashes, deformities) – e.g. a **purpuric rash** in meningococcal sepsis, a stab wound in the back.
+- **Respect dignity** – expose only what is needed, cover the patient afterwards, use screens, explain what you are doing, consider gender and cultural sensitivity; **preserve forensic evidence** (cut around holes in clothing, bag clothing) in assault cases.
+- **Environment**:
+  - **Prevent and treat hypothermia** – cover with blankets, remove wet clothing, warm the ambulance – even in hot climates, trauma patients lose heat quickly.
+  - **Hyperthermia** – heat stroke (hot skin, altered consciousness) – start **rapid cooling**.
+  - Measure **temperature**.
+  - Look for clues – medicines, alcohol, drugs, insulin pumps, medical alert jewellery, implanted devices.
+- **Logroll** to examine the back when needed (with spinal precautions) – often combined with placing the patient on a device.
+
+## 8. The priority decision
+- At the end of the primary survey, decide the patient's **priority** and **plan**:
+  - **High priority / time-critical (rapid transport, early pre-alert)** – e.g. poor general impression; unresponsive or not following commands (AVPU P/U); airway compromise; breathing difficulty with abnormal signs; signs of shock; uncontrolled bleeding; **chest pain with BP below 100 systolic or suspected heart attack**; **stroke symptoms** within the treatment window; severe pain; complicated childbirth; major trauma; anaphylaxis; sepsis with abnormal vital signs.
+  - **Stable** – continue history and secondary survey on scene, then transport as appropriate.
+- **"Stay and play" vs "load and go"** – for **time-critical trauma**, limit on-scene time (ideally **under 10 minutes** – the "**platinum ten minutes**") and perform further care en route; the "**golden hour**" concept emphasises rapid access to definitive care (surgery) for major trauma.
+- **Call for help early** – ALS backup, senior clinical advice, specialist teams.
+
+## Summary
+- The primary survey finds and treats immediate life threats in order – XABCDE – in about 60–90 seconds; CAB is used for cardiac arrest; teams can work in parallel.
+- X: control catastrophic external bleeding first – direct pressure, wound packing (haemostatic gauze), tourniquet 5–8 cm above the wound with time noted.
+- A: assess talking, look, listen (snoring, gurgling, stridor, silence) and feel; protect the cervical spine; head-tilt chin-lift or jaw thrust, suction, OPA/NPA, choking manoeuvres, advanced airways if trained.
+- B: rate (12–20), rhythm, depth, effort, symmetry, breath sounds, colour and SpO₂ (94–98 %; 88–92 % in at-risk COPD); give oxygen to target, BVM ventilation if inadequate, seal open chest wounds; recognise tension pneumothorax.
+- C: pulse (60–100), skin colour, temperature and moisture, CRT ≤2 s, BP, external and internal bleeding (chest, abdomen, pelvis, long bones); recognise shock early; keep warm, pelvic binder, fluids and TXA by protocol, rapid transport.
+- D: AVPU/ACVPU (P or U ≈ GCS ≤8), pupils (PERRL), blood glucose (<70 mg/dL), limb movement and BE-FAST.
+- E: expose to find hidden injuries with dignity, preserve evidence, prevent hypothermia, check temperature and clues.
+- Decide priority: time-critical patients need rapid transport and pre-alert (scene time under 10 minutes for major trauma).
+
+## Check your understanding
+1. What does XABCDE stand for, and why does X come first?
+2. When is CAB used instead of ABC?
+3. How do you control catastrophic limb bleeding?
+4. What do snoring, gurgling and stridor indicate?
+5. When would you use a jaw thrust instead of a head-tilt chin-lift?
+6. What are the indications and contraindications for an OPA and an NPA?
+7. List eight components of the breathing assessment.
+8. What are the target oxygen saturations, and when is high-flow oxygen used?
+9. List eight signs of shock and explain why blood pressure is a late sign.
+10. List four sites of hidden internal bleeding in trauma.
+11. Describe AVPU and its significance.
+12. Why should blood glucose be checked in patients with altered consciousness?
+13. What should you consider during exposure?
+
+## Answers
+1. eXsanguinating haemorrhage, Airway, Breathing, Circulation, Disability, Exposure/Environment; catastrophic bleeding can kill within minutes, faster than airway problems.
+2. In cardiac arrest – when a patient is unresponsive and not breathing normally, chest compressions start immediately.
+3. Direct pressure; wound packing for junctional wounds; a tourniquet 5–8 cm above the wound (not over a joint) tightened until bleeding stops, with the time recorded.
+4. Snoring – partial obstruction by the tongue; gurgling – fluid in the airway needing suction; stridor – upper airway narrowing (swelling or foreign body), an emergency.
+5. When a cervical spine injury is suspected.
+6. OPA – unconscious patients without a gag reflex; NPA – patients with a gag reflex or clenched jaw, avoided (relative contraindication) with suspected basal skull fracture or major facial injury.
+7. Any eight: rate, rhythm, depth, effort (accessory muscles, recession, flaring, speech), chest symmetry and paradoxical movement, wounds, breath sounds, skin colour, SpO₂.
+8. 94–98 % for most patients and 88–92 % for those at risk of hypercapnic failure (e.g. COPD); high-flow oxygen (15 L/min via non-rebreather) for critically ill patients such as shock, major trauma, cardiac arrest, anaphylaxis and severe sepsis.
+9. Tachycardia, pale skin, cool and clammy skin, prolonged CRT, rapid breathing, anxiety/restlessness, confusion, thirst, reduced urine, and low BP; BP falls late because the body compensates by raising heart rate and constricting vessels until about 30 % or more of blood volume is lost.
+10. Chest, abdomen, pelvis and long bones (femur) – plus the floor (external).
+11. Alert, responds to Voice, responds to Pain, Unresponsive; P or U roughly equals GCS 8 or less, meaning the airway is at risk.
+12. Hypoglycaemia is a common, quickly reversible cause of altered consciousness that must not be missed.
+13. Removing clothing to look for hidden injuries or rashes while preserving dignity and forensic evidence, preventing hypothermia, measuring temperature and looking for clues (medicines, medical alert jewellery, devices).
+
+=== Unit 3 – Secondary Survey and History: Study Notes
+## What you will learn in this unit
+- The purpose of the secondary survey
+- The systematic head-to-toe examination (DCAP-BTLS)
+- Focused examinations by body system
+- The SAMPLE history
+- OPQRST for pain and other symptoms
+- Past medical history, medicines and allergies
+- Communication skills for history taking
+
+> Why this matters to you: once immediate threats are controlled, a careful examination and history uncover the injuries and illnesses that are not obvious – the fractured pelvis, the overdose, the missed allergy. Good history taking is also the most powerful diagnostic tool: in many medical emergencies, the history gives the diagnosis.
+
+## 1. Purpose of the secondary survey
+- The **secondary survey (secondary assessment)** is a **systematic, detailed examination** and **history** performed **after the primary survey** (and after life threats are managed) to:
+  - Identify **all injuries** or **signs of illness** not found in the primary survey.
+  - Obtain a **full set of vital signs** (Unit 4).
+  - Gather the **history**.
+  - Guide **treatment and destination** decisions.
+- **When**: on scene for stable patients; **en route** for time-critical patients; it may **not be completed** if the crew is occupied with life-saving interventions.
+- **Techniques**: **inspection** (look), **palpation** (feel), **auscultation** (listen) – and percussion (by advanced providers).
+
+## 2. Head-to-toe examination
+- **DCAP-BTLS** – a memory aid for what to look and feel for at each body area:
+| Letter | Finding |
+|---|---|
+| **D** | **Deformities** |
+| **C** | **Contusions** (bruises) |
+| **A** | **Abrasions** |
+| **P** | **Punctures / Penetrations** |
+| **B** | **Burns** |
+| **T** | **Tenderness** |
+| **L** | **Lacerations** |
+| **S** | **Swelling** |
+- (Some systems add **TIC** – **T**enderness, **I**nstability, **C**repitus – for bones.)
+- **Systematic sequence**:
+| Area | What to assess |
+|---|---|
+| **Head and scalp** | DCAP-BTLS; bleeding; skull depressions; **Battle's sign** (bruising behind the ear) and **raccoon eyes** (periorbital bruising) – signs of **basal skull fracture** (usually appear hours later) |
+| **Face** | Symmetry, wounds, facial fractures (instability), **eyes** (pupils, foreign bodies, injuries), **ears and nose** – blood or **clear fluid (CSF)** leakage, **mouth** – loose teeth, bleeding, swelling, smell of breath (alcohol, ketones – fruity smell in diabetic ketoacidosis) |
+| **Neck** | DCAP-BTLS, **tracheal position** (deviation – late sign of tension pneumothorax), **jugular venous distension (JVD)** – tension pneumothorax, cardiac tamponade, heart failure; **subcutaneous emphysema** (crackling under the skin – air leak); stoma or medical devices; **cervical spine tenderness** (gently palpate the midline); apply a collar if indicated |
+| **Chest** | DCAP-BTLS, **symmetry**, **paradoxical movement** (flail chest), **open wounds** (sucking chest wound), crepitus, tenderness, **breath sounds** in all areas, heart sounds (if trained), surgical scars, pacemaker |
+| **Abdomen** | Look for distension, bruising (e.g. **seat-belt sign**), wounds, **evisceration**, pulsating mass; **palpate all four quadrants** gently (tenderness, **guarding**, rigidity, rebound) – start away from the painful area |
+| **Pelvis** | Inspect for deformity, wounds, bleeding; **do not "spring" or rock the pelvis** in trauma (it can worsen bleeding) – if a pelvic fracture is suspected from mechanism and signs, **apply a pelvic binder**; check for incontinence, **priapism** (spinal injury), genital injuries or bleeding (with dignity and consent) |
+| **Lower limbs** | DCAP-BTLS, deformity, shortening and rotation (hip fracture), **PMS** – **Pulse, Motor function, Sensation** in each foot |
+| **Upper limbs** | DCAP-BTLS, deformity, **PMS** in each hand (radial pulse, grip strength, sensation), medical alert bracelets, needle marks, IV sites |
+| **Back (posterior)** | **Logroll** (with spinal precautions) to inspect and palpate the back, spine and buttocks for injuries, bleeding, tenderness and step deformities |
+- **Rapid trauma assessment** – the same sequence done **quickly (60–90 seconds)** in patients with significant MOI, before transport.
+- **Detailed physical examination** – a slower, more thorough version, usually **en route**.
+
+## 3. Focused examination
+- A **focused examination** assesses **only the body system or area** related to the chief complaint – used for **stable medical patients** and **isolated minor injuries**.
+| Chief complaint | Focused assessment (examples) |
+|---|---|
+| **Breathing difficulty** | Work of breathing, speech, RR, SpO₂, breath sounds, wheeze/crackles, cyanosis, accessory muscles, ankle oedema, JVD, peak flow (asthma), temperature |
+| **Chest pain** | Vital signs, skin, pulse rhythm, **12-lead ECG**, breath sounds, JVD, oedema, BP in both arms (suspected aortic dissection) |
+| **Abdominal pain** | Inspection, palpation of four quadrants, distension, guarding, vital signs, vomiting, bowel and urine changes, pregnancy possibility in women of reproductive age |
+| **Altered mental status** | GCS, pupils, glucose, temperature, **stroke scale (BE-FAST)**, signs of head injury, needle marks, breath odour, medical alert jewellery, neck stiffness and rash (meningitis) |
+| **Suspected stroke** | **BE-FAST** or **Cincinnati Prehospital Stroke Scale** (facial droop, arm drift, speech) or **FAST**, time last known well, glucose, severity scales (e.g. **LAMS**, **RACE**) to identify large-vessel occlusion |
+| **Seizure** | Injuries (tongue biting, head injury), glucose, temperature, post-ictal state, pregnancy (eclampsia) |
+| **Allergic reaction** | Airway swelling, voice, breathing (wheeze/stridor), skin (urticaria, angioedema), BP – **anaphylaxis** criteria |
+| **Isolated limb injury** | DCAP-BTLS of the limb, deformity, PMS distal to the injury, joint above and below |
+
+## 4. The SAMPLE history
+- **SAMPLE** is the standard memory aid for a focused history:
+| Letter | Ask about | Example questions |
+|---|---|---|
+| **S – Signs and Symptoms** | What the patient feels (symptoms) and what you observe (signs) | "What is bothering you most?" "Do you have any pain, breathlessness, nausea, dizziness?" |
+| **A – Allergies** | Medicines, foods, latex, insect stings, others; type of reaction | "Are you allergic to any medicines or anything else? What happens when you take it?" |
+| **M – Medications** | Prescription, over-the-counter, herbal/Ayurvedic, recreational drugs; recent changes; **anticoagulants**, insulin, inhalers, oral contraceptives, **adherence** | "What medicines do you take? Have you taken them today? Any new medicines?" |
+| **P – Past medical history (pertinent)** | Illnesses, operations, hospitalisations, pregnancies, implanted devices | "Do you have heart problems, diabetes, asthma, epilepsy, high BP? Have you had this before?" |
+| **L – Last oral intake** | Last food and drink (time and what) – relevant for surgery/anaesthesia, diabetes, poisoning | "When did you last eat or drink? What was it?" (also last menstrual period in women of reproductive age, last bowel movement where relevant) |
+| **E – Events leading up to** | What happened before the illness or injury | "What were you doing when this started? What happened just before the fall?" |
+- **Pertinent negatives** – important symptoms the patient **does not** have (e.g. "denies chest pain or breathlessness") – record them because they help diagnosis.
+- **Sources of history**: the **patient** (best), **family, caregivers, bystanders, witnesses**, the **scene**, medicine packets, **prescriptions and discharge summaries**, medical alert cards, **ABHA/health records apps**, and **care home records**.
+
+## 5. OPQRST for pain (and other symptoms)
+| Letter | Question | Example |
+|---|---|---|
+| **O – Onset** | When did it start? What were you doing? Sudden or gradual? | "It started suddenly while I was climbing the stairs" |
+| **P – Provocation / Palliation** | What makes it worse? What makes it better (rest, position, medicines)? | "Worse when I walk; better when I rest" |
+| **Q – Quality** | What does it feel like? (Let the patient describe it) | Crushing, pressure, tight, sharp, stabbing, burning, tearing, aching, colicky |
+| **R – Region / Radiation** | Where is it? Does it spread anywhere? | Centre of the chest spreading to the left arm and jaw |
+| **S – Severity** | How bad is it on a scale of 0–10 (0 = no pain, 10 = worst imaginable)? Use **faces scales** for children or people with communication difficulties | "8 out of 10" |
+| **T – Time** | How long has it lasted? Is it constant or does it come and go? Has it happened before? | "Constant for 40 minutes; never this bad before" |
+- **Additional pain-related questions**: associated symptoms (sweating, nausea, breathlessness, dizziness, fever), treatments tried, effect on activities.
+- **Pain assessment tools**: **Numeric Rating Scale (0–10)**, **Wong–Baker FACES** (children over about 3 years), **FLACC** (Face, Legs, Activity, Cry, Consolability – infants and non-verbal patients), **PAINAD/Abbey** (dementia).
+- **Red-flag pain features**: sudden severe ("thunderclap") headache – subarachnoid haemorrhage; **tearing chest pain radiating to the back** – aortic dissection; **crushing central chest pain with sweating** – heart attack; **severe abdominal pain with collapse** – ruptured abdominal aortic aneurysm or ectopic pregnancy; **testicular pain** in young males – torsion.
+
+## 6. Past medical history, medicines and allergies – deeper points
+- **Past medical history** – focus on conditions that change risk or management:
+  - **Cardiovascular**: heart attack, angina, heart failure, arrhythmias, **pacemaker/ICD**, valve disease, hypertension, stroke.
+  - **Respiratory**: asthma (previous ICU admissions/intubation – high risk), COPD (home oxygen), TB.
+  - **Endocrine**: diabetes (type, insulin), thyroid disease, adrenal insufficiency (steroid dependence – needs emergency steroids).
+  - **Neurological**: epilepsy, dementia, previous stroke, multiple sclerosis.
+  - **Kidney and liver** disease (dialysis, fistula arm – **avoid BP cuffs and cannulas** on the fistula arm).
+  - **Bleeding disorders** (haemophilia), **sickle cell disease**.
+  - **Mental health conditions**, substance use.
+  - **Pregnancy** (current or possible), recent childbirth.
+  - **Recent surgery**, hospital admissions, **immunosuppression** (cancer chemotherapy, transplant, HIV).
+  - **Advance directives/DNACPR** documents.
+- **Medicines – high-risk groups to note**:
+  - **Anticoagulants and antiplatelets** (warfarin, apixaban, rivaroxaban, dabigatran, aspirin, clopidogrel) – **higher bleeding risk**, especially head injuries.
+  - **Insulin and sulphonylureas** – hypoglycaemia.
+  - **Beta-blockers** – may **mask tachycardia** in shock; overdose causes bradycardia.
+  - **Opioids, benzodiazepines, antidepressants, antipsychotics** – overdose, sedation.
+  - **Steroids** – immunosuppression, adrenal crisis if stopped.
+  - **Diuretics** – dehydration, electrolyte problems.
+  - **Recreational drugs and alcohol**.
+  - **Traditional/herbal medicines** – may interact or contain toxic substances (e.g. heavy metals).
+  - Bring **medicines or a list** to the hospital.
+- **Allergies** – record the substance **and the reaction** (rash, swelling, breathing difficulty, anaphylaxis – vs side effects such as nausea, which are not allergies); check for **medical alert bracelets**; communicate allergies clearly at handover.
+
+## 7. Communication skills for history taking
+- **Introduce yourself** and explain your role; use the patient's **preferred name**.
+- **Get down to eye level**, show calm confidence, and **reassure**.
+- **Open questions first** ("Tell me what happened"), then **closed questions** to clarify ("Is the pain constant?").
+- **Listen actively**; avoid interrupting; **summarise** back.
+- **Avoid leading questions** ("The pain goes to your arm, doesn't it?").
+- Use **simple language**; avoid jargon; check understanding.
+- **Language barriers** – use interpreters (family members only if necessary; be careful in sensitive situations), translation apps, pictures; India's linguistic diversity often requires flexibility.
+- **Sensitive questions** (pregnancy, sexual history, drug use, domestic violence, self-harm) – ask **privately** and non-judgementally, explaining why you need to know.
+- **Respect culture, dignity and privacy**; obtain consent for examination; offer a chaperone for intimate examinations.
+- **Patients who cannot communicate** (unconscious, aphasic, intoxicated, very young, dementia, learning disability) – use **caregivers, scene clues, documents**, and observe behaviour.
+- **Document** history clearly, using the patient's words in quotes where useful.
+
+## Summary
+- The secondary survey (after life threats are managed) finds all injuries and illness signs, obtains full vital signs and history, and guides treatment and destination; it may be done en route or omitted in critical patients.
+- The head-to-toe examination uses DCAP-BTLS (and TIC) through head, face, neck (trachea, JVD, cervical tenderness), chest, abdomen (four quadrants), pelvis (no springing – use a binder if suspected), limbs (PMS) and back (logroll).
+- Focused examinations target the body system related to the complaint (breathing, chest pain, abdomen, altered mental status, stroke – BE-FAST, seizure, allergy, limb injury).
+- SAMPLE: Signs/symptoms, Allergies, Medications, Past history, Last oral intake, Events; record pertinent negatives; use all sources of information.
+- OPQRST: Onset, Provocation/Palliation, Quality, Region/Radiation, Severity (0–10, FACES, FLACC, PAINAD), Time; know red-flag pain patterns.
+- Note high-risk history (cardiac devices, asthma admissions, diabetes, steroid dependence, dialysis fistula, bleeding disorders, pregnancy, immunosuppression, DNACPR) and high-risk medicines (anticoagulants, insulin, beta-blockers, sedatives, steroids); record allergies with reactions.
+- Use good communication: introductions, open then closed questions, active listening, no leading questions, interpreters, privacy for sensitive topics, and other sources when patients cannot communicate.
+
+## Check your understanding
+1. What are the purposes of the secondary survey, and when may it be done en route or omitted?
+2. What does DCAP-BTLS stand for?
+3. What are Battle's sign and raccoon eyes, and what do they suggest?
+4. What signs might you find in the neck that suggest tension pneumothorax?
+5. Why should the pelvis not be "sprung" in trauma?
+6. What does PMS mean and where is it checked?
+7. Give the focused assessment for a patient with suspected stroke.
+8. What does SAMPLE stand for? Give one question for each letter.
+9. What are pertinent negatives?
+10. What does OPQRST stand for?
+11. Name three pain assessment tools for different patient groups.
+12. List five high-risk medicines and why each matters.
+13. List six communication tips for history taking.
+
+## Answers
+1. To find all injuries and signs of illness, obtain full vital signs and history, and guide treatment and destination; it is done en route for time-critical patients and may be omitted if the crew is busy with life-saving care.
+2. Deformities, Contusions, Abrasions, Punctures/Penetrations, Burns, Tenderness, Lacerations, Swelling.
+3. Battle's sign is bruising behind the ear and raccoon eyes is bruising around the eyes; both suggest basal skull fracture.
+4. Tracheal deviation (late), jugular venous distension and subcutaneous emphysema.
+5. Rocking or compressing an unstable pelvic fracture can disrupt clots and worsen bleeding; a binder should be applied instead if a fracture is suspected.
+6. Pulse, Motor function and Sensation – checked in each hand and foot (distal to injuries, before and after splinting).
+7. BE-FAST or Cincinnati scale (balance, eyes, facial droop, arm drift, speech), time last known well, blood glucose, GCS, and a severity scale (e.g. LAMS/RACE) for large-vessel occlusion.
+8. Signs/symptoms ("What is bothering you most?"), Allergies ("Are you allergic to any medicines?"), Medications ("What medicines do you take?"), Past history ("Do you have heart disease, diabetes or asthma?"), Last oral intake ("When did you last eat or drink?"), Events ("What were you doing when this started?").
+9. Important symptoms or signs that the patient does not have, which help narrow the diagnosis (e.g. "no chest pain").
+10. Onset, Provocation/Palliation, Quality, Region/Radiation, Severity, Time.
+11. Numeric Rating Scale (adults), Wong–Baker FACES (children), FLACC (infants/non-verbal), PAINAD/Abbey (dementia).
+12. Any five: anticoagulants/antiplatelets (bleeding, especially head injury), insulin/sulphonylureas (hypoglycaemia), beta-blockers (mask tachycardia), opioids/benzodiazepines (overdose, sedation), steroids (immunosuppression, adrenal crisis), diuretics (dehydration, electrolytes), herbal medicines (interactions, toxins).
+13. Any six: introduce yourself, get to eye level and reassure, use open then closed questions, listen actively and summarise, avoid leading questions, use simple language, use interpreters, ask sensitive questions privately, respect dignity and obtain consent, use other sources when the patient cannot communicate.
+
+=== Unit 4 – Vital Signs and Monitoring: Study Notes
+## What you will learn in this unit
+- Measuring pulse, blood pressure, respiration and temperature accurately
+- Normal ranges for adults and children
+- Pulse oximetry – use and limitations
+- Blood glucose measurement
+- Capnography – introduction
+- 3-lead and 12-lead ECG monitoring
+- The Glasgow Coma Scale
+
+> Why this matters to you: vital signs are the language of emergency care. They tell you how sick a patient is, whether they are getting better or worse, and whether your treatment is working. Accurate measurement and correct interpretation – including knowing the limits of each device – prevent dangerous mistakes.
+
+## 1. Pulse
+- **Sites**: **radial** (wrist – routine in conscious adults), **carotid** (neck – in unconscious patients or when the radial is absent; never press both sides at once), **brachial** (inner upper arm – infants), **femoral** (groin), **dorsalis pedis** and **posterior tibial** (feet – distal circulation), **apical** (auscultation over the heart – infants, irregular rhythms).
+- **Assess**:
+  - **Rate** – count for **30 seconds × 2**, or a **full 60 seconds** if irregular.
+  - **Rhythm** – regular or irregular (regularly irregular vs irregularly irregular – e.g. **atrial fibrillation**).
+  - **Strength/quality** – strong (bounding) or weak (thready).
+- **Abnormal**:
+  - **Tachycardia** (adult > 100/min) – pain, anxiety, fever, **shock**, hypoxia, dehydration, arrhythmias, stimulant drugs, hyperthyroidism.
+  - **Bradycardia** (adult < 60/min) – athletes (normal), **beta-blockers**, heart block, hypothermia, hypoxia in children (ominous), raised intracranial pressure (with hypertension and irregular breathing – **Cushing's triad**), opioid or organophosphate poisoning.
+
+## 2. Blood pressure
+- **Blood pressure** – the force of blood against artery walls: **systolic** (during contraction) / **diastolic** (during relaxation), measured in **mmHg**.
+- **Methods**:
+  - **Auscultation** with a sphygmomanometer and stethoscope (listening for **Korotkoff sounds** – first sound = systolic, disappearance = diastolic).
+  - **Palpation** – feeling the return of the radial pulse as the cuff deflates (systolic only) – useful in noisy environments.
+  - **Automated (oscillometric) devices** – convenient for repeated readings; may be inaccurate with arrhythmias, movement, very low BP or shivering – confirm manually if in doubt.
+- **Technique**:
+  1. Patient seated or lying, arm supported at **heart level**; rest for a few minutes where possible.
+  2. **Correct cuff size** – the bladder should cover about **80 % of the arm circumference**; a cuff that is **too small gives falsely high** readings, too large gives falsely low readings.
+  3. Place the cuff about **2–3 cm above the elbow crease**, bladder over the brachial artery.
+  4. Estimate systolic by palpation, inflate about 20–30 mmHg above it, deflate slowly (**2–3 mmHg per second**).
+  5. Record systolic/diastolic, the **arm used**, position and time.
+  6. Do **not** use an arm with a **dialysis fistula**, lymphoedema/mastectomy side, IV infusion or injury.
+- **Interpretation (adults)**:
+| Category | BP (mmHg) |
+|---|---|
+| **Normal** | Below 120/80 |
+| **Elevated / high-normal** | 120–139/80–89 (classification varies by guideline) |
+| **Hypertension** | 140/90 or above (ISH/ESC; AHA 2017 uses 130/80) |
+| **Hypertensive emergency** | Very high BP (often ≥ 180/120) **with** acute organ damage (stroke, heart failure, chest pain, kidney injury, eclampsia) |
+| **Hypotension** | Systolic **below 90** mmHg (or a fall of 40 mmHg from baseline) – consider shock |
+- **Pulse pressure** – systolic minus diastolic: **narrowing** in shock and tamponade; **widening** in raised intracranial pressure.
+- **Postural (orthostatic) hypotension** – a fall of ≥20 systolic or ≥10 diastolic on standing – dehydration, blood loss, medicines, older people (check only if safe).
+- **Shock index** = heart rate ÷ systolic BP – **above 1.0** suggests significant shock (useful trend).
+
+## 3. Respiration
+- **Count without the patient knowing** (people change breathing when watched) – e.g. while appearing to take the pulse; count for **30 seconds × 2** or a full minute.
+- **Assess rate, rhythm, depth and effort** (see Unit 2).
+- **Respiratory rate is the most sensitive early sign of deterioration** and is often poorly measured – always count it properly.
+- **Abnormal patterns**:
+| Pattern | Description | Causes |
+|---|---|---|
+| **Tachypnoea** | Fast (adult > 20) | Hypoxia, pain, anxiety, fever, sepsis, acidosis, pneumonia, PE, heart failure |
+| **Bradypnoea** | Slow (adult < 12) | Opioids, sedatives, head injury, hypothermia, exhaustion (pre-arrest) |
+| **Kussmaul breathing** | Deep, rapid, laboured | **Diabetic ketoacidosis**, other metabolic acidosis |
+| **Cheyne–Stokes** | Cycles of increasing then decreasing depth with apnoea | Brain injury, stroke, heart failure, dying |
+| **Ataxic (Biot's)** | Irregular, unpredictable with pauses | Brain-stem injury |
+| **Agonal breathing** | Occasional gasps | **Cardiac arrest** – start CPR |
+
+## 4. Temperature
+- **Normal core temperature** about **36.5–37.5 °C** (varies by site and time of day).
+- **Sites**: **tympanic** (ear – quick, common in EMS), **oral** (under the tongue – not in unconscious patients or young children), **axillary** (armpit – about 0.5 °C lower than core; used in children), **temporal artery** (forehead infrared), **rectal** (most accurate core estimate in infants), oesophageal/bladder (hospital).
+- **Abnormal**:
+  - **Fever (pyrexia)** – **≥ 38.0 °C** – infection, inflammation, heat stroke, drugs.
+  - **Hyperthermia/heat stroke** – core temperature typically **above 40 °C** with **altered mental status** – emergency (rapid cooling).
+  - **Hypothermia** – core temperature **below 35 °C** (mild 32–35, moderate 28–32, severe below 28 °C) – exposure, immersion, trauma, older people, alcohol; use low-reading thermometers.
+- **Sepsis clue**: fever **or** low temperature with fast heart rate, fast breathing and confusion – consider sepsis (e.g. **qSOFA** – RR ≥ 22, altered mentation, systolic BP ≤ 100 – or NEWS2 ≥ 5 with suspected infection).
+
+## 5. Normal vital signs by age (approximate – ranges vary between references)
+| Age | Heart rate (/min) | Respiratory rate (/min) | Systolic BP (mmHg) |
+|---|---|---|---|
+| **Newborn (0–1 month)** | 100–180 | 30–60 | 60–90 |
+| **Infant (1–12 months)** | 100–160 | 25–50 | 70–100 |
+| **Toddler (1–3 years)** | 90–150 | 20–30 | 80–110 |
+| **Preschool (3–6 years)** | 80–140 | 20–30 | 80–110 |
+| **School age (6–12 years)** | 70–120 | 18–25 | 85–120 |
+| **Adolescent (12–18 years)** | 60–100 | 12–20 | 95–130 |
+| **Adult** | 60–100 | 12–20 | 90–120 (normal below 120) |
+- **Minimum acceptable systolic BP in children aged 1–10 years** ≈ **70 + (2 × age in years)** mmHg (PALS formula); below this suggests **hypotension**.
+- **In children**, **bradycardia** is often due to **hypoxia** and is a **pre-arrest sign**; **tachycardia** and **prolonged capillary refill** are early signs of shock; **hypotension is a very late sign**.
+
+## 6. Pulse oximetry
+- **Pulse oximetry** measures **oxygen saturation of haemoglobin in arterial blood (SpO₂)** non-invasively by shining red and infrared light through a pulsating capillary bed (finger, earlobe, toe), and displays the **pulse rate**.
+- **Normal SpO₂**: **94–98 %** in healthy adults breathing air at sea level; **88–92 %** target in patients at risk of **hypercapnic respiratory failure** (e.g. COPD, severe obesity, neuromuscular disease, chest wall deformity) as per the **British Thoracic Society** guideline; **below 90 %** is significant hypoxaemia.
+- **Correct use**: choose the right probe (adult/paediatric/neonatal), place on a **warm, clean** finger, wait for a **good waveform (pleth)** and stable reading before recording; note the oxygen flow and device being used.
+- **Limitations – when SpO₂ may be misleading**:
+| Problem | Effect |
+|---|---|
+| **Poor perfusion** (shock, cold extremities, vasoconstriction, hypothermia) | No reading or inaccurate low reading |
+| **Movement, shivering, seizures** | Artefact |
+| **Carbon monoxide poisoning** | **Falsely normal/high** SpO₂ (carboxyhaemoglobin is read as oxyhaemoglobin) – the patient may be severely hypoxic; use CO-oximetry (SpCO) if available |
+| **Methaemoglobinaemia** (e.g. dapsone, nitrates, some local anaesthetics) | Readings tend towards about 85 % regardless of true saturation |
+| **Severe anaemia** | SpO₂ may be normal even though **oxygen content** is low |
+| **Nail polish, artificial nails, dirt** | Inaccurate readings – remove or use another site |
+| **Bright ambient light** | Interference – shield the probe |
+| **Darker skin pigmentation** | Studies have shown pulse oximeters can **overestimate** saturation in people with darker skin, risking missed hypoxaemia (**occult hypoxaemia**) – regulators (e.g. the US FDA, the UK review in 2024) have called for improved devices; interpret borderline readings with caution and look at the whole patient |
+| **Venous pulsation, arrhythmias** | Inaccurate readings |
+- **Remember**: SpO₂ measures **oxygenation, not ventilation** – a patient on high-flow oxygen can have normal SpO₂ while **CO₂ is rising** (respiratory failure); always assess **breathing rate, effort and consciousness** too.
+
+## 7. Blood glucose
+- **Capillary blood glucose (CBG)** – measured with a **glucometer** from a fingertip (side of the finger) or heel (infants).
+- **Technique**: check the meter and strip expiry and calibration (quality control solutions as per policy); clean the site and **let it dry** (alcohol or sugary residue on the finger can give false readings); use a single-use **lancet**; wipe away the first drop if the policy says so; apply blood to the strip; record the value and time; dispose of the lancet in a sharps box.
+- **Interpretation (mg/dL; mmol/L = mg/dL ÷ 18)**:
+| Value | Meaning |
+|---|---|
+| **Below 70 mg/dL (< 4.0 mmol/L)** | **Hypoglycaemia** – treat (below 54 mg/dL is clinically significant/severe) |
+| **70–140 mg/dL** (approximately) | Normal random range (fasting normal 70–99) |
+| **Above 200 mg/dL (> 11.1 mmol/L)** | **Hyperglycaemia** – with symptoms suggests diabetes; check for **DKA** (ketones, Kussmaul breathing, dehydration, vomiting, abdominal pain) or **hyperosmolar hyperglycaemic state** (very high glucose, often > 600 mg/dL, severe dehydration, confusion – older type 2 patients) |
+| **"HI" or "LO"** on the meter | Beyond the meter's range – treat clinically and confirm in hospital |
+- **When to check**: altered consciousness, confusion, seizures, stroke symptoms, collapse, known diabetes, unusual behaviour (hypoglycaemia can mimic intoxication or stroke), sepsis, alcohol intoxication, children who are unwell.
+- **Limitations**: poor perfusion (shock), severe anaemia or polycythaemia, extreme temperatures and some substances may affect readings.
+
+## 8. Capnography – introduction
+- **Capnography** – **continuous measurement of exhaled carbon dioxide (CO₂)**, displayed as a **number (end-tidal CO₂ – EtCO₂)** and a **waveform (capnogram)**. **Capnometry** shows only the number.
+- **Normal EtCO₂**: **35–45 mmHg** (about 4.7–6.0 kPa).
+- **How it is measured**: via a sensor attached to an **endotracheal tube or supraglottic airway**, or a **nasal cannula sampling line** in spontaneously breathing patients.
+- **Normal waveform**: a **"square box" shape** – phase I (baseline – inspiration/dead space), phase II (rapid rise), phase III (alveolar plateau – the end of this is EtCO₂), phase 0 (inspiration – rapid fall).
+- **Uses**:
+| Use | Interpretation |
+|---|---|
+| **Confirming endotracheal tube placement** | A persistent waveform confirms the tube is in the trachea; **no waveform = tube in the oesophagus ("no trace = wrong place")** – waveform capnography is the **gold standard** (AHA, ERC, Difficult Airway Society) |
+| **Monitoring ventilation** | **High EtCO₂ (> 45)** – hypoventilation (opioids, sedation, exhaustion, COPD); **low EtCO₂ (< 35)** – hyperventilation, low cardiac output, pulmonary embolism |
+| **CPR quality** | EtCO₂ **below about 10 mmHg** suggests poor-quality compressions (improve compressions); a **sudden rise** (e.g. to 35–40 mmHg or more) may indicate **return of spontaneous circulation (ROSC)** |
+| **Bronchospasm** | **"Shark-fin"** sloping waveform – asthma, COPD |
+| **Sedation and opioid monitoring** | Early detection of apnoea or hypoventilation before SpO₂ falls |
+| **Metabolic states** | Low EtCO₂ in DKA (compensatory hyperventilation), sepsis |
+| **Head injury** | Target normal EtCO₂ (about 35–40 mmHg) – avoid hyperventilation, which reduces brain blood flow |
+
+## 9. ECG monitoring – 3-lead and 12-lead
+- **Electrocardiogram (ECG)** – records the **electrical activity of the heart** from electrodes on the skin.
+- **3-lead (or 4/5-lead) monitoring** – for **continuous rhythm monitoring** (rate and rhythm, detection of arrhythmias, cardiac arrest rhythms); **not adequate** for diagnosing heart attack.
+  - **Electrode placement (limb leads)** – colour codes differ:
+| Electrode | AHA (USA) colours | IEC (Europe/UK/many Indian devices) colours | Position |
+|---|---|---|---|
+| **Right arm (RA)** | **White** | **Red** | Right shoulder/upper chest below the clavicle (or right wrist) |
+| **Left arm (LA)** | **Black** | **Yellow** | Left shoulder/upper chest |
+| **Left leg (LL)** | **Red** | **Green** | Left lower chest/abdomen (or left ankle) |
+| **Right leg (RL – ground)** | **Green** | **Black** | Right lower chest/abdomen (or right ankle) |
+  - Memory aids (AHA): "**white on right, smoke (black) over fire (red)**"; IEC: "**Ride Your Green Bike**" (red – right arm, yellow – left arm, green – left leg, black – right leg).
+- **12-lead ECG** – records the heart from **12 views**; essential to identify **acute coronary syndromes**, especially **ST-elevation myocardial infarction (STEMI)**, and many arrhythmias.
+  - **Limb electrodes** on the arms and legs (or proximal limbs) plus **six chest (precordial) electrodes**:
+| Lead | Position |
+|---|---|
+| **V1** | **4th intercostal space, right sternal border** |
+| **V2** | **4th intercostal space, left sternal border** |
+| **V3** | Midway between V2 and V4 |
+| **V4** | **5th intercostal space, mid-clavicular line** |
+| **V5** | Anterior axillary line, same horizontal level as V4 |
+| **V6** | Mid-axillary line, same horizontal level as V4 and V5 |
+  - **Preparation**: explain, ensure privacy (cover the chest), clean dry skin (shave or clip hair if needed; wipe sweat), patient lying still and relaxed, limbs supported; avoid placing electrodes over bone, wounds or devices.
+  - **Timing**: guidelines (AHA/ESC) recommend a **12-lead ECG within 10 minutes** of first medical contact for patients with suspected acute coronary syndrome (chest pain); **transmit** the ECG to the receiving hospital where possible to activate the cath lab early.
+- **Basic rhythm recognition** (for awareness – detailed interpretation is taught separately): **normal sinus rhythm** (regular, 60–100, P before every QRS); **sinus tachycardia/bradycardia**; **atrial fibrillation** (irregularly irregular, no P waves); **ventricular tachycardia** (broad, fast regular complexes); **ventricular fibrillation** (chaotic – cardiac arrest – shock); **asystole** (flat line – check leads and gain; CPR); **pulseless electrical activity (PEA)** – an organised rhythm without a pulse.
+- **Artefacts** – movement, shivering, loose electrodes or 50-Hz electrical interference can mimic arrhythmias – always **check the patient**, not just the monitor.
+
+## 10. Glasgow Coma Scale (GCS)
+- Developed by **Teasdale and Jennett (Glasgow, 1974)** – the international standard for assessing **level of consciousness**, especially in head injury.
+- **Three components** (best response):
+| Component | Response | Score |
+|---|---|---|
+| **Eye opening (E)** | Spontaneous | **4** |
+| | To sound (voice) | **3** |
+| | To pressure (pain) | **2** |
+| | None | **1** |
+| **Verbal response (V)** | Oriented (knows name, place, time) | **5** |
+| | Confused (talks but disoriented) | **4** |
+| | Words (inappropriate words) | **3** |
+| | Sounds (moaning, groaning – incomprehensible) | **2** |
+| | None | **1** |
+| **Motor response (M)** | Obeys commands | **6** |
+| | Localises to pressure (moves hand towards the stimulus) | **5** |
+| | Normal flexion (withdraws from pressure) | **4** |
+| | Abnormal flexion (decorticate posture) | **3** |
+| | Extension (decerebrate posture) | **2** |
+| | None | **1** |
+- **Total score 3–15** – record as components (e.g. **E3 V4 M6 = 13**), not just the total; record "**NT**" (not testable) if a component cannot be assessed (e.g. **V-T** when intubated, eyes swollen shut).
+- **Severity of head injury**: **mild 13–15**, **moderate 9–12**, **severe 3–8** ("**GCS 8 – intubate**" – the airway is at risk).
+- **Applying a painful stimulus**: **fingertip/nail-bed pressure** (peripheral) to test eye and limb responses; **trapezius squeeze** or **supraorbital notch pressure** (central) to test localisation. Explain to relatives what you are doing.
+- **GCS-P (2018)** – GCS minus the **pupil reactivity score** (0 = both react, 1 = one unreactive, 2 = both unreactive) – gives a wider range (1–15) that better predicts outcome.
+- **Paediatric GCS** – adapted verbal scores for young children (e.g. 5 = coos/babbles or age-appropriate words; 4 = irritable cry; 3 = cries to pain; 2 = moans to pain; 1 = none).
+- **A fall of 2 or more points** in GCS (or a drop of 1 point in the motor score) is significant deterioration – reassess airway and inform the team urgently.
+- **Confounding factors**: alcohol and drugs, sedation, hypoglycaemia, hypoxia, hypotension, hypothermia, language barriers, hearing impairment, dementia, pre-existing disability.
+
+## Summary
+- Pulse: sites, rate (count 30 s × 2 or 60 s if irregular), rhythm and strength; tachycardia and bradycardia have many causes (Cushing's triad, beta-blockers, hypoxia in children).
+- BP: correct cuff size (80 % of arm), arm at heart level, slow deflation, avoid fistula arms; normal <120/80, hypertension ≥140/90 (130/80 in AHA), hypotension systolic <90; pulse pressure and shock index (>1.0) help.
+- Respiratory rate is the most sensitive sign of deterioration – count it covertly; recognise Kussmaul, Cheyne–Stokes, ataxic and agonal breathing.
+- Temperature 36.5–37.5 °C; fever ≥38 °C, heat stroke >40 °C with confusion, hypothermia <35 °C; consider sepsis (qSOFA, NEWS2).
+- Children have higher heart and breathing rates and lower BP; minimum systolic in ages 1–10 ≈ 70 + 2 × age; bradycardia and hypotension are late, ominous signs.
+- Pulse oximetry targets 94–98 % (88–92 % in at-risk COPD) and is unreliable with poor perfusion, motion, CO poisoning, methaemoglobinaemia, anaemia, nail polish and darker skin; it measures oxygenation, not ventilation.
+- Glucose: hypoglycaemia <70 mg/dL (severe <54), hyperglycaemia >200 mg/dL – check DKA/HHS; check in all altered patients.
+- Capnography (EtCO₂ 35–45 mmHg) confirms tube placement ("no trace = wrong place"), monitors ventilation, CPR quality (<10 poor; sudden rise = ROSC) and bronchospasm (shark fin).
+- 3-lead ECG monitors rhythm; 12-lead ECG (V1–V6 placement) within 10 minutes for chest pain detects STEMI; know colour codes and artefacts.
+- GCS (E4 V5 M6; 3–15): mild 13–15, moderate 9–12, severe ≤8; record components; GCS-P and paediatric versions exist; a 2-point fall is significant.
+
+## Check your understanding
+1. List six pulse sites and when you would use the carotid pulse.
+2. Give four causes each of tachycardia and bradycardia.
+3. Describe correct BP measurement technique and the effect of a cuff that is too small.
+4. What is the shock index and what value suggests shock?
+5. Why is respiratory rate so important, and how should it be counted?
+6. Describe Kussmaul and Cheyne–Stokes breathing and their causes.
+7. Give the normal heart rate and respiratory rate for an infant and an adult, and the formula for minimum systolic BP in children.
+8. List six situations in which pulse oximetry may be misleading.
+9. What blood glucose values indicate hypoglycaemia and hyperglycaemia?
+10. What is the normal EtCO₂, and what are four uses of capnography?
+11. Describe the placement of V1–V6.
+12. Give the components and scoring of the GCS and the severity categories.
+
+## Answers
+1. Radial, carotid, brachial, femoral, dorsalis pedis, posterior tibial (and apical); carotid in unconscious patients or when the radial pulse cannot be felt.
+2. Tachycardia – pain, anxiety, fever, shock, hypoxia, dehydration, stimulants; bradycardia – athletes, beta-blockers, heart block, hypothermia, hypoxia in children, raised intracranial pressure, opioid/organophosphate poisoning.
+3. Patient seated or lying with arm supported at heart level, correct cuff (bladder covering about 80 % of the arm), cuff 2–3 cm above the elbow, estimate systolic by palpation, inflate 20–30 mmHg above it and deflate at 2–3 mmHg per second, record arm and position; a cuff that is too small gives falsely high readings.
+4. Heart rate divided by systolic BP; a value above 1.0 suggests significant shock.
+5. It is the most sensitive early sign of deterioration; count without the patient knowing for 30 seconds × 2 or a full minute.
+6. Kussmaul – deep, rapid, laboured breathing in diabetic ketoacidosis/metabolic acidosis; Cheyne–Stokes – cycles of increasing and decreasing depth with apnoea in brain injury, stroke, heart failure or dying.
+7. Infant – HR 100–160, RR 25–50; adult – HR 60–100, RR 12–20; minimum systolic BP for ages 1–10 ≈ 70 + (2 × age in years).
+8. Any six: poor perfusion/cold extremities, movement or shivering, carbon monoxide poisoning, methaemoglobinaemia, severe anaemia, nail polish, bright light, darker skin pigmentation, arrhythmias.
+9. Hypoglycaemia below 70 mg/dL (severe below 54 mg/dL); hyperglycaemia above 200 mg/dL (with symptoms).
+10. 35–45 mmHg; uses – confirming endotracheal tube placement, monitoring ventilation, assessing CPR quality and detecting ROSC, identifying bronchospasm, monitoring sedation, guiding ventilation in head injury.
+11. V1 – 4th intercostal space right sternal border; V2 – 4th intercostal space left sternal border; V3 – midway between V2 and V4; V4 – 5th intercostal space mid-clavicular line; V5 – anterior axillary line at V4 level; V6 – mid-axillary line at V4 level.
+12. Eye opening 1–4, verbal 1–5, motor 1–6, total 3–15; mild 13–15, moderate 9–12, severe 3–8.
+
+=== Unit 5 – Special Patients and Decisions: Study Notes
+## What you will learn in this unit
+- The Paediatric Assessment Triangle and assessing children
+- Assessing older patients
+- Assessing pregnant patients
+- Assessing patients with disabilities
+- Triage categories – single patients and mass-casualty incidents
+- Transport decisions and choosing the right hospital
+
+> Why this matters to you: children are not small adults, older people often present atypically, pregnant women are two patients in one, and people with disabilities need adapted communication. Recognising these differences – and then sending each patient to the right hospital at the right speed – is where good assessment turns into good outcomes.
+
+## 1. Children – the Paediatric Assessment Triangle (PAT)
+- The **PAT** (American Academy of Pediatrics – Pediatric Education for Prehospital Professionals, **PEPP**/**APLS**) is a **rapid "across the room" assessment** (30–60 seconds) **without touching the child**, to form a general impression.
+- **Three sides**:
+| Side | What to observe | Abnormal findings |
+|---|---|---|
+| **Appearance** (most important – reflects brain perfusion and oxygenation) | **TICLS**: **T**one (muscle tone – moving, limp?), **I**nteractiveness (alert, interested in surroundings, reaching for toys?), **C**onsolability (can the carer comfort the child?), **L**ook/gaze (eye contact or vacant stare?), **S**peech/cry (strong cry or weak, muffled, hoarse?) | Limp, listless, not interested, inconsolable, vacant stare, weak cry |
+| **Work of breathing** | Abnormal airway sounds (stridor, grunting, wheeze, snoring), **abnormal positioning** (tripod, sniffing position, refusing to lie down), **retractions** (intercostal, subcostal, suprasternal), **nasal flaring**, **head bobbing** in infants | Any of these indicate respiratory distress |
+| **Circulation to skin** | **Pallor**, **mottling**, **cyanosis** | Signs of poor perfusion or hypoxia |
+- **Interpreting the PAT**:
+| Appearance | Work of breathing | Circulation | Likely physiological state |
+|---|---|---|---|
+| Normal | Abnormal | Normal | **Respiratory distress** |
+| Abnormal | Abnormal | Normal or abnormal | **Respiratory failure** |
+| Normal | Normal | Abnormal | **Compensated shock** |
+| Abnormal | Normal | Abnormal | **Decompensated (hypotensive) shock** |
+| Abnormal | Normal | Normal | **Primary brain dysfunction or systemic problem** (head injury, seizure, hypoglycaemia, toxins, sepsis) |
+| Abnormal | Abnormal | Abnormal | **Cardiopulmonary failure/arrest** |
+- **After the PAT**: hands-on **ABCDE** (primary survey), then history (from the child and carer) and secondary survey.
+- **Key differences in children**:
+  - **Airway**: large head and occiput (pad under the shoulders), large tongue, smaller and more easily obstructed airway, **infants are nose breathers** (clear the nose).
+  - **Breathing**: higher rates, rely on the diaphragm (abdominal breathing), tire quickly; **respiratory problems are the commonest cause of paediatric cardiac arrest**.
+  - **Circulation**: compensate for shock with **tachycardia** and vasoconstriction; **hypotension is a late sign**; small blood volume (about **80 ml/kg**) – small losses matter.
+  - **Temperature**: lose heat quickly (large surface area) – keep warm.
+  - **Glucose**: limited reserves – check glucose in sick children.
+  - **Development**: approach according to age – let toddlers stay with carers, examine **toe-to-head** in young children (less frightening), use distraction and play, explain to older children; **respect adolescents' privacy**.
+- **Danger signs in children (WHO IMCI general danger signs)**: **unable to drink or breastfeed**, **vomits everything**, **convulsions**, **lethargic or unconscious**; plus fast breathing, chest in-drawing, stridor in a calm child, severe dehydration, non-blanching rash (meningococcal sepsis), bulging fontanelle.
+- **Safeguarding** – consider **non-accidental injury** when the history does not match the injury (e.g. bruises in a non-mobile infant, unusual burns, delays in seeking care); document carefully and report according to law (in India, the **POCSO Act, 2012** requires mandatory reporting of sexual offences against children; child abuse concerns to **Childline 1098** / the Child Welfare Committee).
+
+## 2. Older patients
+- **Physiological changes of ageing** affect assessment:
+  - **Reduced physiological reserve** – decompensate quickly.
+  - **Heart**: stiff vessels (higher systolic BP), **conduction disease**, reduced response to stress; medicines (**beta-blockers**) **mask tachycardia** – a "normal" pulse does not exclude shock; "normal" BP may be low for a hypertensive patient.
+  - **Lungs**: reduced cough reflex and lung elasticity – pneumonia risk.
+  - **Thermoregulation**: risk of hypothermia and heat illness; **fever may be absent** in infection.
+  - **Brain**: **delirium** is common with illness (infection, dehydration, medicines) – any **sudden confusion** is an emergency until proven otherwise; distinguish from **dementia** (chronic) by asking carers about the **baseline**.
+  - **Bones**: **osteoporosis** – fractures with minor falls (hip, wrist, spine, ribs).
+  - **Skin**: thin and fragile – skin tears, pressure injuries.
+  - **Senses**: reduced hearing and vision – communication difficulties.
+- **Atypical presentations**:
+  - **Heart attack** without chest pain ("**silent MI**") – breathlessness, fatigue, confusion, collapse, nausea (especially in women and diabetics).
+  - **Infections** (urinary, pneumonia, sepsis) presenting as **confusion, falls, reduced mobility, or "just not right"**, without fever.
+  - **Abdominal emergencies** with minimal pain or tenderness.
+  - **Falls** – may be the symptom of an underlying illness (arrhythmia, stroke, infection, dehydration, medication effects) – always ask **why** the person fell, and how long they were on the floor ("**long lie**" – risk of rhabdomyolysis, pressure injuries, hypothermia, dehydration).
+- **Assessment tips**:
+  - Speak **clearly**, face the patient, check hearing aids and glasses; allow time.
+  - Obtain history from **carers and records** – baseline mobility, cognition, usual BP.
+  - Review **medicines** carefully – **polypharmacy** (5 or more medicines) is common; **anticoagulants** increase bleeding risk in head injury (lower threshold for CT – NICE head injury guideline).
+  - Consider **frailty** (e.g. **Clinical Frailty Scale**, 1–9) – influences treatment decisions and destination.
+  - Check for **advance directives/DNACPR** and the patient's wishes.
+  - Look for signs of **elder abuse or neglect** – unexplained injuries, poor hygiene, malnutrition, fearfulness, delay in seeking help (India: **Elderline 14567**, Maintenance and Welfare of Parents and Senior Citizens Act, 2007).
+  - **Trauma**: older adults may need **trauma centre** care even with lower-energy mechanisms (field triage guidelines lower the threshold for older adults, e.g. systolic BP < 110 mmHg considered abnormal in those aged 65+).
+
+## 3. Pregnant patients
+- **Always consider pregnancy** in women of reproductive age (about 12–50 years) – ask about the **last menstrual period**.
+- **Physiological changes in pregnancy** that affect assessment:
+| System | Change | Implication |
+|---|---|---|
+| **Cardiovascular** | Blood volume increases by about **40–50 %**; **heart rate rises by about 10–15/min**; **BP falls** in the second trimester (returns towards normal by term) | A pregnant woman can lose a large volume of blood before showing signs of shock – **shock signs appear late**; the fetus may already be compromised |
+| **Aortocaval compression** | After about **20 weeks**, the uterus compresses the inferior vena cava when supine | **Supine hypotensive syndrome** – position in **left lateral tilt** (15–30°) or manually displace the uterus to the left |
+| **Respiratory** | Increased oxygen demand, reduced functional residual capacity, diaphragm pushed up | Desaturates quickly – give oxygen early if hypoxic; difficult airway |
+| **Gastrointestinal** | Delayed gastric emptying, relaxed lower oesophageal sphincter | Higher **aspiration** risk |
+| **Uterus** | Fundus at the **umbilicus at about 20 weeks**, near the xiphisternum at about 36 weeks | Estimate gestation; uterus vulnerable in abdominal trauma |
+| **Blood** | Hypercoagulable state; mild dilutional anaemia | Higher risk of thromboembolism |
+- **Assessment**:
+  - **Two patients** – the **best care for the fetus is good care of the mother**.
+  - History: **gestation** (weeks, expected date of delivery), number of pregnancies and births (gravida/para), **antenatal care** problems (BP, diabetes, placenta previa, twins), **MCP card/antenatal records**.
+  - Ask about **vaginal bleeding**, **abdominal pain**, **leaking fluid** (ruptured membranes), **contractions** (frequency, duration), **fetal movements** (reduced movements are a warning sign), **headache, visual disturbance, swelling** (pre-eclampsia), **seizures** (eclampsia), urge to push.
+  - **BP** – **≥ 140/90** in pregnancy is significant; **≥ 160/110** is severe; with headache, visual symptoms, epigastric pain or seizures → **pre-eclampsia/eclampsia** – emergency (magnesium sulphate per protocol).
+  - **Trauma in pregnancy** – even minor trauma can cause **placental abruption** (abdominal pain, tenderness, vaginal bleeding – may be concealed, fetal distress); all pregnant trauma patients beyond 20 weeks need hospital assessment and fetal monitoring.
+  - **Obstetric emergencies**: **postpartum haemorrhage**, **ectopic pregnancy** (early pregnancy with abdominal pain, shoulder-tip pain, collapse), **placenta praevia** (painless bleeding), **abruption** (painful bleeding), **eclampsia**, **cord prolapse**, **breech or shoulder dystocia**, **imminent delivery**.
+  - **Cardiac arrest in pregnancy** – CPR with **manual uterine displacement**; perimortem caesarean (resuscitative hysterotomy) within about 5 minutes in hospital if the uterus is at or above the umbilicus.
+
+> In India: transport pregnant women to facilities with appropriate obstetric care (e.g. **FRU/CHC/district hospital with caesarean and blood services**, or a medical college for high-risk cases) using **102/108** free services under **JSSK**; inform the receiving facility in advance.
+
+## 4. Patients with disabilities
+- **Disability** includes **physical** (mobility impairment, amputation, spinal cord injury, cerebral palsy), **sensory** (blindness, deafness, deafblindness), **intellectual/learning disabilities**, **autism**, **communication disorders**, **mental illness**, and **chronic illnesses**. India's **Rights of Persons with Disabilities Act, 2016** recognises **21 types of disability**.
+- **Principles**:
+  - **Treat the person, not the disability** – speak **to the patient**, not only to the carer.
+  - **Find out the baseline** – ask the patient and carers what is normal for them (mobility, speech, behaviour, vital signs, cognition) – essential to detect change.
+  - **Ask how they communicate best** – sign language, writing, picture boards, communication devices, Braille, lip-reading.
+  - **Use carers and documents** – e.g. **hospital passports** (personal information about care needs, likes and dislikes, communication, medicines), care plans.
+  - **Allow more time**; reduce noise and light (especially in autism – sensory sensitivity); explain each step before touching; use simple, concrete language.
+  - **Respect assistive devices** – wheelchairs, ventilators, tracheostomies, feeding tubes, hearing aids, prostheses, service animals; bring them to hospital where possible.
+  - **Pain and illness may be expressed differently** – behaviour change may be the only sign (use observational pain tools); beware of "**diagnostic overshadowing**" (attributing new symptoms to the disability).
+  - **Consent and capacity** – assume capacity unless shown otherwise; use supported decision-making; involve legal guardians where appropriate.
+  - **Specific risks**: **spinal cord injury** (autonomic dysreflexia – very high BP with headache, triggered by a full bladder or bowel; respiratory weakness); **cerebral palsy** (aspiration, seizures); **Down syndrome** (heart disease, atlanto-axial instability, early dementia); **intellectual disability** (higher rates of epilepsy, constipation, aspiration pneumonia, under-reporting of pain).
+- **Deaf patients**: face them, ensure good lighting, write notes, use **sign language interpreters** (Indian Sign Language), video relay services.
+- **Blind patients**: introduce yourself, explain what you are doing, describe the environment, offer your arm for guidance.
+
+## 5. Triage
+### 5.1 Priority of a single patient
+- After assessment, classify the patient's **priority** (EMS often uses high/medium/low or colour codes):
+  - **High priority (time-critical)** – life-threatening problems needing rapid transport and early pre-alert (see Unit 2 list: unresponsive, airway/breathing problems, shock, uncontrolled bleeding, chest pain with low BP, stroke, severe pain, complicated childbirth, major trauma, anaphylaxis, sepsis).
+  - **Urgent but stable** – need hospital care soon but are stable.
+  - **Non-urgent** – may be suitable for **alternative care pathways** (primary care, teleconsultation) in systems that allow it.
+- **Hospital emergency department triage systems**: **Manchester Triage System** (UK – five colours: red immediate, orange very urgent, yellow urgent, green standard, blue non-urgent), **Emergency Severity Index (ESI)** (USA – levels 1–5), **Australasian Triage Scale**, **Canadian Triage and Acuity Scale (CTAS)**, **South African Triage Scale**; in India, many hospitals use **colour-coded triage** (red, yellow, green, black) following MoHFW emergency guidelines and the **Indian Emergency Care** initiatives.
+
+### 5.2 Mass-casualty incidents (MCI)
+- An **MCI** – an incident where the **number and severity of casualties exceed the available resources**.
+- **START (Simple Triage And Rapid Treatment)** – for adults (about **30–60 seconds per patient**):
+  1. **Can the patient walk?** → **GREEN** (minor – "walking wounded"); direct them to a collection point.
+  2. **Is the patient breathing?** If **no** → open the airway; if still not breathing → **BLACK** (dead/expectant); if breathing starts → **RED**.
+  3. **Respiratory rate > 30/min** → **RED** (immediate).
+  4. **Perfusion**: **radial pulse absent** or **capillary refill > 2 seconds** → **RED** (control bleeding).
+  5. **Mental status**: **cannot follow simple commands** → **RED**; **can follow commands** → **YELLOW** (delayed).
+  - Memory aid: **"RPM – 30, 2, can do"** (Respirations > 30, Perfusion > 2 seconds, Mental status – can't follow commands → red).
+  - Only **life-saving interventions** during triage: open the airway, control major bleeding (tourniquet), position.
+- **JumpSTART** – for children (about 1–8 years): differences – if not breathing after airway opening, **check pulse and give 5 rescue breaths** if a pulse is present; respiratory rate **< 15 or > 45** → red; **AVPU** (P inappropriate or U → red).
+- **Other systems**: **SALT** (Sort, Assess, Lifesaving interventions, Treatment/Transport – US national guideline), the **UK Ten Second Triage**, **Triage Sieve and Sort**.
+- **Triage categories (common)**:
+| Colour | Category | Examples |
+|---|---|---|
+| **Red** | **Immediate (Priority 1)** | Airway compromise, severe breathing problems, shock, uncontrolled bleeding |
+| **Yellow** | **Delayed/Urgent (Priority 2)** | Serious injuries but stable – fractures, burns without airway problems |
+| **Green** | **Minor (Priority 3)** | Walking wounded |
+| **Black** | **Dead or expectant** | Not breathing after airway opening; unsurvivable injuries given available resources |
+- **Re-triage** regularly – conditions change.
+- **MCI management** – incident command system, triage, treatment and transport areas, communication, distribution of patients among hospitals, family reunification, documentation (triage tags).
+
+> In India: the **National Disaster Management Authority (NDMA)** guidelines on **Medical Preparedness and Mass Casualty Management** (2007) and **Hospital Safety** (2016) require hospital disaster plans, triage areas and drills; the **NDRF** and **State Disaster Response Forces** support rescue; MCIs such as building collapses, train accidents and stampedes are managed under the **Incident Response System**.
+
+## 6. Transport decision and choosing the right hospital
+- **The right patient, to the right hospital, at the right time, by the right means.**
+- **Decisions to make**:
+  1. **How urgent?** Time-critical patients – minimal scene time, **lights and sirens** only when clinically justified, pre-alert.
+  2. **Which mode?** Ground ambulance (BLS/ALS), air ambulance for remote or time-critical cases (Patient Lifting, Moving & Transport).
+  3. **Which destination?** The **nearest appropriate facility** – not always the nearest hospital.
+- **Specialist destinations (examples)**:
+| Condition | Preferred destination | Key time targets |
+|---|---|---|
+| **Major trauma** (meets field triage criteria) | **Trauma centre** (Level I/II) with surgery, CT, blood bank, ICU – bypass smaller hospitals if within reasonable distance | Early surgical care ("golden hour") |
+| **STEMI** | Hospital with **primary PCI (cath lab)** | **First medical contact to device ≤ 90 minutes** (≤ 120 minutes including transfer); if PCI is not possible within 120 minutes, **fibrinolysis within 30 minutes** of arrival (or pre-hospital where available) |
+| **Acute stroke** | **Stroke-ready hospital** with **CT and thrombolysis**; for suspected large-vessel occlusion, a **comprehensive stroke centre** with **thrombectomy** | Thrombolysis within **4.5 hours** of symptom onset ("**time is brain**" – about 1.9 million neurons lost per minute); thrombectomy up to **6–24 hours** in selected patients |
+| **Severe burns** | **Burns unit/centre** | — |
+| **Obstetric emergencies** | Facility with **emergency obstetric care** (caesarean, blood) | — |
+| **Children (critically ill/injured)** | **Paediatric emergency/ICU** or trauma centre with paediatric capability | — |
+| **Severe head injury** | Hospital with **neurosurgery and CT** | — |
+| **Poisoning/snakebite** | Facility with ICU/ventilation and antidotes/**anti-snake venom** | ASV as early as possible |
+| **Cardiac arrest with ROSC** | Hospital with cardiac and critical care (PCI, ICU) | — |
+- **Factors in destination choice**: patient's condition and needs; **capabilities** and availability of the hospital (beds, specialists on duty, CT working); **travel time** and road/weather conditions; patient's preference (if stable) and **insurance/scheme empanelment** (e.g. PM-JAY hospitals) – but **never delay emergency care for financial reasons**; local protocols and **online medical direction** (advice from a doctor by phone).
+- **Pre-alert/early notification** to the receiving hospital – e.g. using **ATMIST** (trauma) or a structured format (age, condition, vital signs, treatment, ETA) – so the team, CT, cath lab or theatre is ready.
+
+> In India: emergency care networks are developing – e.g. the **National Programme for Trauma Care** (trauma care facilities along highways), **STEMI hub-and-spoke programmes** (e.g. Tamil Nadu's STEMI programme, Kerala, and the ICMR/MoHFW STEMI initiatives), **stroke units** in medical colleges and district hospitals (the national NCD programme has expanded stroke care), **108** ambulances with GPS-based dispatch and some states' hospital capability mapping. Under the **Motor Vehicles (Amendment) Act 2019** and the **2025 cashless treatment scheme for road accident victims**, hospitals must treat accident victims without delay.
+
+## Summary
+- The Paediatric Assessment Triangle (Appearance – TICLS, Work of breathing, Circulation to skin) gives a rapid impression – respiratory distress or failure, compensated or decompensated shock, brain/systemic dysfunction or cardiopulmonary failure – followed by ABCDE; children have different airways, higher rates, late hypotension, poor heat and glucose reserves; recognise IMCI danger signs and safeguarding concerns (POCSO, Childline 1098).
+- Older patients have less reserve, masked vital signs (beta-blockers), absent fever, delirium, osteoporosis and atypical presentations (silent MI, infection as confusion or falls); check baseline, medicines (anticoagulants), frailty, advance directives and signs of abuse.
+- Pregnancy: blood volume +40–50 %, HR +10–15, BP lower in mid-pregnancy, late shock signs, aortocaval compression beyond 20 weeks (left tilt), aspiration and rapid desaturation; assess gestation, bleeding, pain, contractions, fetal movements and BP (≥140/90 significant, pre-eclampsia/eclampsia); trauma risks abruption.
+- People with disabilities: speak to the person, establish baseline and communication method, use carers and hospital passports, allow time, respect devices, avoid diagnostic overshadowing, support decision-making; know specific risks (autonomic dysreflexia, aspiration).
+- Triage: single patients by priority; ED systems (Manchester, ESI); MCIs with START (walk → green; not breathing after airway → black; RR > 30, perfusion > 2 s or cannot follow commands → red; else yellow), JumpSTART for children, SALT; re-triage; NDMA guidelines in India.
+- Transport the right patient to the right hospital at the right time: trauma centres, PCI centres (FMC-to-device ≤ 90 min), stroke centres (thrombolysis within 4.5 h, thrombectomy up to 24 h), burns, obstetric, paediatric and neurosurgical units; consider capability, travel time and protocols; pre-alert; never delay for financial reasons.
+
+## Check your understanding
+1. What are the three sides of the Paediatric Assessment Triangle, and what does TICLS stand for?
+2. What does abnormal appearance with abnormal circulation but normal work of breathing suggest?
+3. List four anatomical or physiological differences in children that affect assessment.
+4. List the WHO IMCI general danger signs.
+5. Why can shock be missed in older patients, and how do infections commonly present in them?
+6. What questions should you ask after an older person falls?
+7. List five physiological changes in pregnancy and their implications.
+8. Why should a pregnant woman beyond 20 weeks be positioned in left lateral tilt?
+9. What BP values in pregnancy are significant, and what symptoms suggest pre-eclampsia?
+10. List six principles for assessing patients with disabilities.
+11. Describe START triage.
+12. How does JumpSTART differ from START?
+13. What are the key time targets for STEMI and stroke, and where should these patients be taken?
+
+## Answers
+1. Appearance, Work of breathing and Circulation to skin; TICLS – Tone, Interactiveness, Consolability, Look/gaze, Speech/cry.
+2. Decompensated (hypotensive) shock.
+3. Any four: large head and occiput, large tongue and small airway, infants are nose breathers, higher heart and breathing rates, reliance on the diaphragm and quick fatigue, compensation for shock with late hypotension, small blood volume, rapid heat loss, limited glucose reserves.
+4. Unable to drink or breastfeed, vomits everything, convulsions, lethargic or unconscious.
+5. Beta-blockers and reduced physiological response may prevent tachycardia, and a "normal" BP may be low for a hypertensive person; infections often present as confusion, falls, reduced mobility or "not right" without fever.
+6. Why did they fall (dizziness, chest pain, palpitations, weakness, tripping), did they lose consciousness, how long were they on the floor, did they hit their head, are they on anticoagulants, what injuries/pain do they have, and what is their usual mobility and cognition.
+7. Any five: blood volume +40–50 % (late shock signs), HR +10–15 (tachycardia harder to interpret), lower BP in mid-pregnancy, aortocaval compression after 20 weeks (supine hypotension), increased oxygen demand and reduced FRC (rapid desaturation), delayed gastric emptying (aspiration), hypercoagulability (thrombosis), uterine growth (abdominal trauma risk).
+8. To prevent the uterus compressing the inferior vena cava (supine hypotensive syndrome), which reduces venous return, cardiac output and fetal blood supply.
+9. ≥140/90 is significant and ≥160/110 is severe; headache, visual disturbances, epigastric pain, swelling and seizures (eclampsia) suggest pre-eclampsia.
+10. Any six: speak to the person, establish the baseline, ask how they communicate best, use carers and hospital passports, allow more time and reduce sensory stimuli, explain before touching, respect assistive devices, recognise different pain expressions and avoid diagnostic overshadowing, assume capacity and support decision-making.
+11. Walking patients are green; if not breathing, open the airway – still not breathing is black, breathing after opening is red; RR > 30 is red; absent radial pulse or CRT > 2 seconds is red; unable to follow simple commands is red; otherwise yellow.
+12. For children about 1–8 years: if not breathing after airway opening, check the pulse and give 5 rescue breaths if a pulse is present; RR < 15 or > 45 is red; mental status uses AVPU (inappropriate P or U is red).
+13. STEMI – first medical contact to PCI within 90 minutes (120 minutes with transfer), or fibrinolysis within 30 minutes if PCI is not possible within 120 minutes – take to a PCI-capable hospital; stroke – thrombolysis within 4.5 hours and thrombectomy up to 6–24 hours in selected patients – take to a stroke-ready hospital with CT (or a comprehensive stroke centre for suspected large-vessel occlusion).
+
+=== Practical Guide – Patient Assessment in Emergencies
+## How to use this guide
+Practise these skills in the skills lab with manikins, simulated patients and scenarios, then under supervision in ambulances and emergency departments. Always use standard precautions, obtain consent and respect dignity. Your trainer signs each item when you perform it competently. Critical items are marked ★.
+
+## 1. Primary survey scenarios
+- ★ Performs a scene size-up (safety, PPE, number of patients, resources, MOI/NOI, spinal precautions) in at least three scenarios (road crash, collapse at home, violent scene).
+- ★ Performs a complete XABCDE primary survey on a trauma and a medical scenario, treating life threats as found (bleeding control, airway positioning and suction, oxygen, BVM, recovery position) and stating the priority decision.
+- Manages a choking adult and infant on manikins.
+- Applies a tourniquet and packs a junctional wound on a training model, noting the time.
+
+## 2. Head-to-toe examination
+- ★ Performs a rapid trauma assessment (DCAP-BTLS) in 90 seconds and a detailed secondary survey on a simulated patient, including PMS in all four limbs and a logroll to examine the back.
+- Performs focused examinations for breathing difficulty, chest pain, abdominal pain and suspected stroke (BE-FAST).
+- Documents findings accurately on a patient care record.
+
+## 3. SAMPLE and OPQRST history taking
+- ★ Takes a SAMPLE history and an OPQRST pain history from a simulated patient, recording pertinent negatives.
+- Takes a history from a carer or bystander for an unresponsive patient, using scene clues.
+- Demonstrates communication with a patient who has a hearing impairment, a language barrier or a learning disability.
+
+## 4. GCS scoring
+- ★ Scores GCS correctly (by component) in at least five scenarios, including an intubated patient (V-T) and a child (paediatric verbal scale).
+- Demonstrates appropriate central and peripheral painful stimuli on a manikin and explains them to relatives.
+- Assesses pupils and AVPU/ACVPU, and recognises a significant fall in GCS.
+
+## 5. Pulse oximeter, glucometer and monitor use
+- ★ Measures pulse, respiratory rate (covertly), manual and automated BP (correct cuff size), temperature and SpO₂ accurately, and interprets them against normal ranges.
+- ★ Performs capillary blood glucose testing with quality control and safe sharps disposal, and interprets the result.
+- ★ Places 3-lead and 12-lead ECG electrodes correctly (V1–V6) and recognises artefact; identifies normal sinus rhythm, atrial fibrillation, VF and asystole on simulated strips.
+- Explains a normal capnography waveform and the meaning of no waveform after intubation.
+- Calculates NEWS2 for sample observations and states the response.
+
+## 6. Paediatric assessment practice
+- ★ Performs the Paediatric Assessment Triangle on simulated cases (video or role-play) and identifies the physiological state.
+- Measures paediatric vital signs and compares them with age-appropriate ranges; calculates the minimum systolic BP.
+- Identifies IMCI danger signs and safeguarding concerns in case scenarios.
+- Applies START and JumpSTART triage to a simulated mass-casualty scenario with triage tags.
+- Chooses the correct destination for trauma, STEMI, stroke, obstetric and paediatric scenarios and gives a pre-alert.
+
+## Self-check: am I ready?
+- I can size up a scene, use standard precautions and form a general impression.
+- I can perform an XABCDE primary survey and treat life threats as I find them.
+- I can complete a head-to-toe and focused examination and take SAMPLE and OPQRST histories.
+- I can measure and interpret vital signs, SpO₂, glucose, ECG basics, capnography basics and GCS.
+- I can adapt assessment for children, older people, pregnant women and people with disabilities.
+- I can triage single patients and mass casualties and choose the right hospital.

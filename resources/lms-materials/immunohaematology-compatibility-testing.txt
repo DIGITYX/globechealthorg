@@ -1,0 +1,918 @@
+SUBJECT: Immunohaematology & Compatibility Testing
+
+=== Unit 1 – Immunology Basics: Study Notes
+## What you will learn in this unit
+- What antigens and antibodies are and how they react
+- The classes of immunoglobulins and their importance in blood banking
+- Naturally occurring and immune antibodies; IgM and IgG blood group antibodies
+- The complement system and its role in red cell destruction
+- Agglutination and haemolysis – the reactions we read in the laboratory
+- Factors that affect antigen–antibody reactions in the test tube
+
+> Why this matters to you: every blood group test and crossmatch you perform is an antigen–antibody reaction. If you understand what makes these reactions happen – and what can stop them – you will read results correctly, recognise problems and keep patients safe from incompatible transfusions.
+
+## 1. Immunohaematology
+- **Immunohaematology** is the study of **antigens on blood cells** (red cells, white cells, platelets) and the **antibodies** directed against them. It is the scientific basis of **blood transfusion** (transfusion medicine), the investigation of **haemolytic disease of the fetus and newborn (HDFN)** and **autoimmune haemolytic anaemia (AIHA)**.
+- **History**:
+  - **1900–1901** – **Karl Landsteiner** discovered the **ABO** blood groups (Nobel Prize 1930).
+  - **1902** – Decastello and Sturli described group AB.
+  - **1908** – Ottenberg performed the first crossmatched transfusion.
+  - **1939–1940** – Levine and Stetson, and Landsteiner and Wiener, described the **Rh** system.
+  - **1945** – **Coombs, Mourant and Race** introduced the **antiglobulin (Coombs) test**.
+  - **1985 onwards** – **column agglutination (gel) technology** (Lapierre) and later solid-phase and automated methods.
+- The **International Society of Blood Transfusion (ISBT)** currently recognises **over 45 blood group systems** with more than **360 red cell antigens**; only a few are routinely important in transfusion.
+
+## 2. Antigens and antibodies
+- **Antigen** – a substance that can **stimulate an immune response** and **react specifically** with the antibody or immune cells produced.
+  - **Immunogen** – an antigen capable of **inducing** an immune response.
+  - **Immunogenicity** depends on **foreignness**, **molecular size** (usually above 10,000 daltons), **chemical complexity** (proteins are strongly immunogenic; carbohydrates less so), **dose**, **route** and the **recipient's genetic make-up**.
+  - **Epitope (antigenic determinant)** – the small part of an antigen that binds to an antibody.
+- **Red cell antigens** are carried on the red cell membrane as:
+  - **Carbohydrates** attached to proteins or lipids (e.g. **ABO**, Lewis, P, H antigens).
+  - **Proteins** (e.g. **Rh**, Kell, Duffy, Kidd, MNS).
+- **Immunogenicity of red cell antigens** – the **D antigen** (Rh) is the most immunogenic after A and B: a large proportion of **D-negative people transfused with D-positive blood** form **anti-D** (classic studies suggested up to about 80 % in healthy volunteers; lower in hospital patients). **Kell (K)** is next most immunogenic, followed by others such as c, E, Fyᵃ and Jkᵃ.
+- **Antibody (immunoglobulin, Ig)** – a **glycoprotein** produced by **plasma cells** (derived from B lymphocytes) in response to an antigen; it binds specifically to that antigen.
+- **Basic antibody structure**:
+  - **Y-shaped** molecule of **two identical heavy chains** and **two identical light chains** (kappa or lambda), held together by **disulphide bonds**.
+  - **Fab region** (fragment antigen-binding) – the two arms with **variable regions** that bind the antigen.
+  - **Fc region** (fragment crystallisable) – the stem; determines the class and **biological functions** (complement activation, binding to macrophages, crossing the placenta).
+  - **Hinge region** – allows flexibility of the arms.
+- **Primary and secondary immune response**:
+
+| Feature | Primary response | Secondary (anamnestic) response |
+|---|---|---|
+| **Exposure** | First exposure to antigen | Repeat exposure |
+| **Lag period** | Long (about 5–10 days or weeks) | Short (1–3 days) |
+| **Main antibody** | **IgM** first, then some IgG | **IgG** |
+| **Amount (titre)** | Low | **High** |
+| **Affinity** | Lower | Higher |
+| **Blood bank importance** | A patient may have no detectable antibody before transfusion | Previously sensitised patients can have a rapid rise in antibody after transfusion – cause of **delayed haemolytic transfusion reactions** (3–14 days) |
+
+## 3. Immunoglobulin classes
+- There are **five classes** of immunoglobulin, defined by the heavy chain type:
+
+| Class | Structure | Main features | Importance in blood banking |
+|---|---|---|---|
+| **IgG** | Monomer; 4 subclasses (IgG1–IgG4) | About **75–80 %** of serum Ig; secondary response; **crosses the placenta**; half-life about 21 days | Most clinically significant **immune** red cell antibodies (anti-D, anti-K, anti-Fyᵃ, anti-Jkᵃ); usually react best at **37 °C** and need the **antiglobulin test** to be detected; IgG1 and IgG3 activate complement and bind macrophages – cause **HDFN** and **delayed haemolysis** |
+| **IgM** | **Pentamer** (five units, J chain); largest | About 5–10 % of serum Ig; first antibody of the primary response; does **not** cross the placenta; very efficient at **complement activation** | **Naturally occurring** antibodies such as **anti-A and anti-B**; directly **agglutinate** saline-suspended cells at room temperature (**complete antibodies**); ABO antibodies cause **acute intravascular haemolysis** |
+| **IgA** | Monomer in serum, dimer in secretions | Found in secretions (tears, saliva, milk); mucosal protection | Some red cell antibodies are partly IgA; **anti-IgA** in **IgA-deficient** patients can cause **anaphylactic** transfusion reactions |
+| **IgD** | Monomer | Present on B cells as receptor; low in serum | Little importance |
+| **IgE** | Monomer | Allergy and parasite responses; binds mast cells | **Allergic** transfusion reactions (urticaria, itching) |
+
+- **Why IgM agglutinates saline-suspended cells but IgG usually does not**:
+  - Red cells carry a **negative surface charge** (from **sialic acid**), creating a repulsive zone around each cell (the **zeta potential**). Cells stay about **25 nm** apart.
+  - **IgM** is large (span about **30 nm**) with **10 binding sites**, so it can bridge two cells easily.
+  - **IgG** is small (span about **12–14 nm**) and usually cannot bridge the gap; IgG coats the cells (**sensitisation**) without visible agglutination. The **antiglobulin (Coombs) reagent** is needed to link IgG-coated cells together.
+- **Naturally occurring vs immune antibodies**:
+  - **Naturally occurring (non-red-cell-stimulated) antibodies** – present **without known exposure** to red cells, probably formed in response to similar antigens on bacteria, food and pollen. Usually **IgM**, react best at **room temperature or 4 °C**. Examples: **anti-A, anti-B**, anti-A1, anti-H, anti-M, anti-N, anti-Leᵃ, anti-Leᵇ, anti-P1. Anti-A and anti-B are clinically very important; most others are not, unless active at 37 °C.
+  - **Immune (red-cell-stimulated) antibodies** – formed after **exposure to foreign red cells** through **transfusion, pregnancy** or injection. Usually **IgG**, react best at **37 °C** and in the **antiglobulin phase**. Examples: anti-D, anti-c, anti-E, anti-K, anti-Fyᵃ, anti-Jkᵃ, anti-S.
+- **Alloantibody** – antibody against an antigen **not present on the person's own cells** (e.g. anti-K in a K-negative patient); **autoantibody** – antibody against the person's **own** red cell antigens (e.g. warm and cold autoimmune haemolytic anaemia).
+- **Clinically significant antibody** – one that can cause **haemolytic transfusion reactions, HDFN or reduced survival of transfused red cells**; generally antibodies **active at 37 °C** and/or in the antiglobulin test (Rh, Kell, Duffy, Kidd, S, s, U, and ABO).
+
+## 4. The complement system
+- **Complement** – a group of more than **30 plasma proteins** (C1–C9 and regulatory proteins) that, when activated in a **cascade**, help destroy microorganisms and cells coated with antibody.
+- **Pathways of activation**:
+  - **Classical pathway** – started when **C1q** binds to **antibody bound to antigen** (one IgM molecule, or at least two IgG1/IgG3 molecules close together) – the main pathway in red cell destruction.
+  - **Alternative pathway** – activated directly by microbial surfaces.
+  - **Lectin pathway** – mannose-binding lectin binds microbial sugars.
+- **Classical pathway sequence**: C1 → C4 → C2 → **C3 convertase** (C4b2a) → C3 split into **C3a and C3b** → **C5 convertase** → C5 → **membrane attack complex (MAC: C5b–C9)** → pores in the cell membrane → cell **lysis**.
+- **Results of complement activation on red cells**:
+  - **Complete activation (to C9)** → **intravascular haemolysis** – red cells burst in the circulation, releasing free haemoglobin (**haemoglobinaemia, haemoglobinuria**) – typical of **ABO-incompatible transfusion**; can cause shock, **disseminated intravascular coagulation (DIC)** and **acute kidney injury**.
+  - **Incomplete activation (stops at C3)** → red cells coated with **C3b/C3d** are removed by macrophages, mainly in the **liver** → **extravascular haemolysis**.
+  - **C3a and C5a (anaphylatoxins)** – cause inflammation, vasodilation and symptoms of reactions (fever, hypotension).
+- **Requirements**: complement needs **calcium and magnesium ions**; it is **inactivated by EDTA** (which binds calcium) and by **heating serum at 56 °C for 30 minutes**; it is labile and deteriorates in stored serum.
+- **In the laboratory**:
+  - **EDTA plasma** is now widely used for antibody screening and crossmatching; complement-dependent antibodies may show **reduced haemolysis** in EDTA plasma, but most clinically significant antibodies are detected by IgG antiglobulin reagents.
+  - **Polyspecific antihuman globulin (AHG)** reagents contain **anti-IgG and anti-C3d** to detect both IgG and complement on red cells (important in the **DAT** for AIHA and transfusion reactions).
+- **Antibodies known to bind complement and cause haemolysis** in vitro or in vivo: anti-A, anti-B, anti-H (Bombay), **anti-Jkᵃ and anti-Jkᵇ** (Kidd), anti-Leᵃ, anti-Vel, anti-PP1Pᵏ (anti-Tjᵃ).
+
+## 5. Agglutination and haemolysis
+- **Agglutination** – the **clumping of red cells** caused by antibodies bridging antigens on adjacent cells. It is the main **visible end point** in blood group serology.
+- **Two stages of agglutination**:
+  1. **Sensitisation** – antibody **binds** to the antigen on the red cell surface. Affected by temperature, pH, ionic strength, incubation time and antigen–antibody ratio.
+  2. **Lattice formation (agglutination)** – antibody bridges form between cells, creating visible clumps. Affected by the **distance between cells** (zeta potential), the **size of the antibody**, the number of antigen sites, and centrifugation.
+- **Haemolysis** – **rupture of red cells** with release of haemoglobin, seen in the test as **pink or red supernatant** and fewer cells. **Haemolysis in a test is a positive reaction** (it shows complement-activating antibody, e.g. anti-A, anti-B, anti-Jkᵃ, anti-Leᵃ) and must **never be ignored or read as negative**.
+- **Grading agglutination (tube method)** – after centrifugation, gently tilt and shake the tube and read the cell button against a light (with a concave mirror or magnifier):
+
+| Grade | Appearance |
+|---|---|
+| **4+** | One **solid clump**; clear background |
+| **3+** | Several **large clumps**; clear background |
+| **2+** | Medium-sized clumps; clear background |
+| **1+** | Small clumps; **turbid (cloudy) red background** |
+| **w+ (weak)** | Very small clumps visible with difficulty (microscope may help); turbid background |
+| **0 (negative)** | **No clumps**; smooth even suspension of cells |
+| **mf (mixed field)** | **Clumps among many free cells** – two cell populations (e.g. after transfusion, A3 subgroup, bone marrow transplant, fetomaternal haemorrhage) |
+| **H (haemolysis)** | Pink/red supernatant – partial (PH) or complete haemolysis |
+
+- **False-positive agglutination** can be due to **rouleaux** (stacking of red cells like coins, caused by high plasma proteins as in **multiple myeloma** or plasma expanders) – rouleaux disperse with **saline replacement**, whereas true agglutination does not; also contaminated reagents, dirty glassware, over-centrifugation, cold autoantibodies, Wharton's jelly in cord samples, drying on slides.
+- **False-negative** results can be due to **failure to add reagent or sample**, wrong cell suspension strength, **under-centrifugation**, over-vigorous shaking (breaking up agglutinates), **prozone** (antibody excess), weak or deteriorated reagents, wrong temperature, delay in reading, failure to wash cells adequately in antiglobulin tests (neutralising AHG).
+
+## 6. Factors affecting antigen–antibody reactions
+- **Temperature**:
+  - **IgM** antibodies react best at **4–22 °C** (cold-reacting); **IgG** antibodies react best at **37 °C** (warm-reacting). Testing is usually done at **room temperature (immediate spin)** and **37 °C with antiglobulin**.
+- **pH** – most antibodies react best at **pH 6.5–7.5**; some (e.g. anti-M) react better at lower pH.
+- **Ionic strength** – **low ionic strength saline (LISS)** reduces the cloud of ions around cells and antibodies, **speeding up antibody uptake**; this allows **shorter incubation (10–15 minutes instead of 30–60 minutes)** in the antiglobulin test.
+- **Incubation time** – enough time must be allowed for antibody binding (equilibrium); depends on the medium (saline 30–60 minutes, LISS 10–15 minutes, PEG 15 minutes).
+- **Antigen–antibody ratio**:
+  - Standard tests use **2 volumes of serum to 1 volume of 3–5 % red cell suspension** (tube) to give **antibody excess** that favours detection.
+  - **Prozone** – too much antibody (antibody excess) can block lattice formation and give a **false-negative**; diluting the serum restores the reaction.
+  - **Postzone** – antigen excess (too strong a cell suspension) reduces reactions.
+- **Centrifugation** – brings cells together to overcome repulsion; must follow calibrated **speed and time** (e.g. about **1000 × g for 15–20 seconds** in serological centrifuges – follow the manufacturer's calibration).
+- **Enhancement media and enzymes**:
+  - **Albumin (22 % bovine albumin)** – reduces zeta potential, helping IgG agglutinate (historical).
+  - **LISS** – increases rate of antibody uptake.
+  - **Polyethylene glycol (PEG)** – removes water, concentrating antibody near cells; very sensitive.
+  - **Proteolytic enzymes** (**papain, ficin, bromelin, trypsin**) – remove sialic acid and some proteins from the cell surface, reducing negative charge; **enhance** Rh, Kidd, Lewis, P and I antibodies, but **destroy** M, N, S (variable), **Duffy (Fyᵃ, Fyᵇ)** and some other antigens – useful in antibody identification.
+- **Antigen density and zygosity (dosage)** – cells **homozygous** for an antigen (e.g. Jk(a+b−)) carry more antigen sites and react more strongly than **heterozygous** cells (Jk(a+b+)) with some antibodies – the **dosage effect** – seen with **Kidd, Duffy, MNS** and some **Rh** (C, c, E, e) antibodies. Antibody screening cells should include homozygous expressions where possible.
+- **Antibody class and affinity**, **storage of samples and reagents** and **cell age** (stored cells lose some antigens) also matter.
+
+## Summary
+- Immunohaematology studies blood cell antigens and antibodies; Landsteiner discovered ABO in 1900–1901; ISBT recognises over 45 blood group systems.
+- Antigens (carbohydrate or protein) stimulate antibodies; immunogenicity depends on foreignness, size, complexity, dose and genetics; D is the most immunogenic red cell antigen after A and B, followed by K.
+- Antibodies are Y-shaped immunoglobulins with Fab and Fc regions; primary responses are IgM, secondary responses rapid and IgG – the basis of delayed haemolytic reactions.
+- IgM (pentamer, naturally occurring, e.g. anti-A, anti-B) agglutinates saline cells at room temperature and activates complement strongly; IgG (monomer, immune, crosses the placenta) reacts at 37 °C and usually needs the antiglobulin test.
+- Complement (classical pathway) leads to intravascular haemolysis when complete (ABO incompatibility) or extravascular haemolysis via C3b when incomplete; it needs calcium and is inactivated by EDTA and heat.
+- Agglutination occurs in two stages (sensitisation, lattice formation) and is graded 4+ to 0, with mixed field and haemolysis noted; haemolysis is a positive result; rouleaux and technical errors cause false results.
+- Temperature, pH, ionic strength, incubation time, antigen–antibody ratio (prozone), centrifugation, enhancement media, enzymes and dosage affect reactions.
+
+## Check your understanding
+1. Define immunohaematology and name its main clinical applications.
+2. Define antigen, immunogen and epitope; list five factors that affect immunogenicity.
+3. Describe the basic structure of an antibody molecule.
+4. Compare the primary and secondary immune response and explain their importance in transfusion.
+5. Compare IgM and IgG blood group antibodies under five headings.
+6. Why does IgG usually fail to agglutinate saline-suspended red cells?
+7. Distinguish naturally occurring and immune antibodies, with examples.
+8. Describe the classical complement pathway and the difference between intravascular and extravascular haemolysis.
+9. Why does EDTA affect complement activity?
+10. Describe the grading of tube agglutination reactions.
+11. What is rouleaux and how is it distinguished from true agglutination?
+12. List six factors that affect antigen–antibody reactions.
+13. Which antigens are destroyed and which antibodies are enhanced by proteolytic enzymes?
+
+## Answers
+1. The study of antigens on blood cells and their antibodies; applications include blood transfusion and compatibility testing, investigation of HDFN, autoimmune haemolytic anaemia and transfusion reactions.
+2. Antigen – a substance that reacts specifically with antibody; immunogen – an antigen that induces an immune response; epitope – the part of an antigen that binds the antibody. Factors – foreignness, molecular size, chemical complexity, dose, route, recipient genetics.
+3. Y-shaped molecule with two identical heavy and two identical light chains joined by disulphide bonds; two Fab arms with variable antigen-binding regions; an Fc stem that determines class and biological functions; a flexible hinge.
+4. Primary – first exposure, long lag, mainly IgM, low titre; secondary – repeat exposure, short lag, IgG, high titre and affinity. A sensitised patient may have undetectable antibody before transfusion but produce it rapidly afterwards, causing a delayed haemolytic reaction.
+5. IgM – pentamer, naturally occurring, reacts at 4–22 °C, agglutinates saline cells, strong complement activation, does not cross the placenta; IgG – monomer, immune, reacts at 37 °C, usually needs AHG, some subclasses activate complement, crosses the placenta (HDFN).
+6. Red cells repel each other because of their negative surface charge (zeta potential), keeping them about 25 nm apart; IgG spans only about 12–14 nm and cannot bridge them, so it only sensitises the cells.
+7. Naturally occurring – present without red cell exposure, usually IgM, cold-reacting (anti-A, anti-B, anti-M, anti-Leᵃ); immune – formed after transfusion or pregnancy, usually IgG, warm-reacting (anti-D, anti-K, anti-Fyᵃ, anti-Jkᵃ).
+8. C1q binds antigen–antibody complexes, then C4, C2, C3 convertase splits C3, C5 convertase, and C5b–C9 forms the membrane attack complex; complete activation lyses cells in the circulation (intravascular haemolysis), while activation stopping at C3 coats cells with C3b that macrophages remove (extravascular haemolysis).
+9. EDTA binds calcium (and magnesium) ions, which complement needs for activation.
+10. 4+ one solid clump, clear background; 3+ several large clumps; 2+ medium clumps, clear background; 1+ small clumps, turbid background; w+ tiny clumps; 0 no clumps, smooth suspension; mf clumps among free cells; H haemolysis.
+11. Stacking of red cells like coins caused by high plasma protein; rouleaux disperses when plasma is replaced with saline, whereas true agglutination remains.
+12. Any six: temperature, pH, ionic strength, incubation time, antigen–antibody ratio, centrifugation, enhancement media, enzymes, antigen density and dosage, antibody class and affinity, sample and reagent storage.
+13. Destroyed – M, N, S (variable), Fyᵃ and Fyᵇ; enhanced – Rh, Kidd, Lewis, P and I antibodies.
+
+=== Unit 2 – Blood Groups: Study Notes
+## What you will learn in this unit
+- The ABO system – antigens, antibodies, inheritance and subgroups
+- The Rh system – D antigen, weak D, partial D and other Rh antigens
+- Other important blood group systems – Kell, Duffy, Kidd and MNS
+- The Bombay phenotype and the H antigen
+- The clinical importance of blood groups in transfusion and pregnancy
+
+> Why this matters to you: ABO incompatibility is the most dangerous transfusion error – and it is almost always caused by human mistakes such as testing the wrong sample or giving blood to the wrong patient. A clear understanding of blood groups helps you test correctly and recognise when a result does not make sense.
+
+## 1. The ABO blood group system
+- The **ABO system (ISBT 001)** is the **most important** blood group system in transfusion because **almost everyone has naturally occurring anti-A and/or anti-B** against the ABO antigens they lack (**Landsteiner's law**).
+
+| Blood group | Antigens on red cells | Antibodies in plasma | Can receive red cells from | Can give red cells to |
+|---|---|---|---|---|
+| **A** | A | **Anti-B** | A, O | A, AB |
+| **B** | B | **Anti-A** | B, O | B, AB |
+| **AB** | A and B | **None** | AB, A, B, O ("universal recipient" for red cells) | AB |
+| **O** | None (H antigen only) | **Anti-A, anti-B and anti-A,B** | O only | O, A, B, AB ("universal donor" for red cells) |
+
+- **Plasma compatibility is the reverse**: **AB plasma** can be given to all groups (no antibodies – "universal plasma donor"); **O plasma** only to group O recipients.
+- **Frequency** varies by population: in India approximately **O about 30–37 %**, **B about 32–38 %**, **A about 22–25 %**, **AB about 7–10 %** (group B is relatively common in South Asia); in Western Europe, **O and A** are the most common (about 40–45 % each), **B about 8–10 %** and AB about 3–4 %.
+- **Biochemistry and genetics**:
+  - ABO antigens are **carbohydrate** structures built on a **precursor chain** on red cells (and in secretions).
+  - The **H gene (FUT1)** codes for an enzyme (fucosyltransferase) that adds **L-fucose** to the precursor, forming the **H antigen** – the base for A and B.
+  - The **ABO gene** on **chromosome 9** has three main alleles:
+    - **A allele** – codes for **N-acetylgalactosaminyl transferase**, adding **N-acetylgalactosamine** to H → **A antigen**.
+    - **B allele** – codes for **galactosyl transferase**, adding **D-galactose** to H → **B antigen**.
+    - **O allele** – produces **no active enzyme**; H antigen remains unchanged. Group O cells therefore have the **most H antigen**.
+  - **Amount of H antigen** by group: **O > A2 > B > A2B > A1 > A1B**.
+  - **Secretor status** – the **Se gene (FUT2)** controls H (and therefore A and B) substances in **saliva and body fluids**; about **80 %** of people are secretors.
+- **Inheritance** – A and B are **co-dominant**; O is **recessive**.
+
+| Genotype | Phenotype (blood group) |
+|---|---|
+| AA or AO | A |
+| BB or BO | B |
+| AB | AB |
+| OO | O |
+
+  - **Example**: parents A (AO) × B (BO) can have children of **any group** – A (AO), B (BO), AB, O (OO) – each with 25 % probability.
+  - Parents **O × O** can only have **O** children (except in rare cases such as cis-AB or Bombay – which is why blood groups alone are not used to prove paternity; DNA testing is used).
+- **Development**: ABO antigens are **weakly expressed at birth** and reach adult levels by about **2–4 years**; **anti-A and anti-B appear at 3–6 months** (newborns' plasma antibodies are mostly maternal IgG), so **reverse grouping is not done on newborns** (forward grouping only, often with confirmation later).
+- **ABO subgroups**:
+  - **A1 and A2** – the main subgroups of A: about **80 %** of group A people are **A1** and **20 % A2** (in Caucasians; A2 is less common in Asians). A1 cells react with **anti-A1 lectin (Dolichos biflorus)**; A2 cells do not.
+  - Some A2 and A2B people (about 1–8 % of A2 and 22–35 % of A2B) have **anti-A1** – usually a cold-reacting IgM antibody that is **rarely clinically significant** but causes **ABO discrepancies** in reverse grouping.
+  - **Weak A subgroups** (A3, Ax, Aend, Am, Ael) and **weak B subgroups** (B3, Bx, Bm, Bel) show weak, mixed-field or no reactions with anti-A or anti-B – these require special investigation (anti-A,B reagent, adsorption–elution, saliva studies, molecular testing).
+- **ABO antibodies**:
+  - **IgM** predominantly in group A and B people; group O people also have **IgG anti-A,B** – which can cross the placenta and cause **ABO HDFN** (usually mild) in group A or B babies of group O mothers.
+  - **Bind complement** and cause **rapid intravascular haemolysis** of incompatible red cells – ABO-incompatible transfusion can be **fatal even with a small volume**.
+
+## 2. The Rh system
+- The **Rh system (ISBT 004)** is the **second most important** blood group system. It is a complex **protein** system with **over 50 antigens**; the five main ones are **D, C, c, E and e**.
+- **Genes**: two closely linked genes on **chromosome 1** – **RHD** (codes for the D antigen) and **RHCE** (codes for C or c and E or e antigens).
+  - **"Rh-positive" means D-positive** – the person has the **D antigen**; **"Rh-negative" means D-negative** – usually because the **RHD gene is deleted** (in Caucasians) or inactive (in some Asians and Africans, e.g. RHD pseudogene).
+  - There is **no "d" antigen** – "d" simply means absence of D.
+- **Frequency of D-negative**: about **15 %** of Caucasians, about **5–8 %** of Indians, **3–5 %** of Black Africans and **less than 1 %** of East Asians (e.g. Chinese, Japanese).
+- **Rh antibodies**:
+  - Rh antibodies are **almost always immune** (formed after transfusion or pregnancy), **IgG**, react best at **37 °C** and in the **antiglobulin test** (some also in enzyme tests), and usually **do not bind complement** – causing **extravascular haemolysis**.
+  - **Anti-D** is the most important – it causes **severe HDFN** and **haemolytic transfusion reactions**. Other important Rh antibodies: **anti-c** (can cause severe HDFN), **anti-E**, **anti-C**, **anti-e**.
+- **Nomenclature** – several systems describe Rh antigens:
+
+| Fisher–Race (CDE) | Wiener (Rh-Hr) | Frequency (common examples) |
+|---|---|---|
+| **DCe** | **R1** | Most common D-positive haplotype in Caucasians and Indians |
+| **DcE** | **R2** | Common |
+| **Dce** | **R0** | Common in people of African origin |
+| **dce** | **r** | Most common D-negative haplotype |
+| **dCe** | **r′** | Rare |
+| **dcE** | **r″** | Rare |
+
+  - **Example genotype**: **R1r (DCe/dce)** – D-positive, C+c+E−e+; **rr (dce/dce)** – D-negative, C−c+E−e+.
+  - ISBT numerical terminology: RH1 (D), RH2 (C), RH3 (E), RH4 (c), RH5 (e).
+- **D variants**:
+  - **Weak D (formerly Dᵘ)** – the D antigen is **complete but present in reduced amount** on the red cell (due to RHD gene changes affecting membrane insertion). It may react **weakly or only in the antiglobulin phase** with anti-D. People with common weak D types (**types 1, 2 and 3**) can be treated as **D-positive** and usually **do not form anti-D**.
+  - **Partial D** – the D antigen **lacks one or more epitopes** (parts of the D protein are replaced, e.g. **DVI, DIIIa, DVa, DFR**). People with partial D **type as D-positive** (sometimes weakly) but can **form anti-D** against the missing epitopes if exposed to normal D-positive red cells. **DVI** is the most clinically important partial D in Caucasians.
+  - **Del** – very weak D detectable only by adsorption–elution; more common in East Asians.
+- **Practical rules for D typing** (international practice, e.g. AABB, BSH):
+  - **Donors**: test with sensitive methods including a test for **weak D**; donors with weak or partial D are labelled **D-positive** (because their cells can immunise D-negative recipients).
+  - **Patients and pregnant women**: use **monoclonal anti-D reagents that do not detect DVI** (so that DVI patients type as D-negative); if a weak or discrepant D result is found, **treat as D-negative for transfusion and anti-D prophylaxis** until RHD genotyping clarifies the type.
+  - Use **two different anti-D reagents** (or a reagent blend) per national guidelines.
+- **Rh null** – lacks all Rh antigens; very rare; associated with **stomatocytosis** and mild haemolytic anaemia.
+
+## 3. Other blood group systems
+- After ABO and Rh, the most clinically important systems in transfusion are **Kell, Duffy, Kidd and MNS** (antibodies are usually **IgG**, immune, react at **37 °C** and in the **AHG phase**).
+
+| System (ISBT) | Main antigens | Key points | Antibody characteristics |
+|---|---|---|---|
+| **Kell (006)** | **K (Kell)** and **k (Cellano)**; Kpᵃ/Kpᵇ, Jsᵃ/Jsᵇ | About **9 %** of Caucasians are K+ (less in Asians, about 1–2 % in Indians); K is highly immunogenic | **Anti-K** – IgG, can cause **severe HDFN** (suppresses fetal red cell production as well as haemolysis) and haemolytic transfusion reactions; girls and women of child-bearing age are often given **K-negative** blood in some countries |
+| **Duffy (008)** | **Fyᵃ, Fyᵇ** | **Fy(a−b−)** phenotype is found in most people of **West African origin** and about two-thirds of African Americans – the Duffy protein is the receptor for **Plasmodium vivax**, so Fy(a−b−) people are resistant to vivax malaria; Duffy antigens are **destroyed by enzymes** | **Anti-Fyᵃ** (more common) and anti-Fyᵇ – IgG; cause haemolytic transfusion reactions and HDFN (usually mild); show **dosage** |
+| **Kidd (009)** | **Jkᵃ, Jkᵇ** | Kidd protein is a **urea transporter**; Jk(a−b−) cells resist lysis in 2M urea | **Anti-Jkᵃ and anti-Jkᵇ** – IgG, often **bind complement**; show **dosage**; titres fall quickly and may become **undetectable** – a classic cause of **delayed haemolytic transfusion reactions** ("dangerous, elusive antibodies"); enhanced by enzymes |
+| **MNS (002)** | **M, N, S, s, U** | M and N on glycophorin A; S, s on glycophorin B; **U-negative** phenotype in some people of African origin | **Anti-M and anti-N** – usually **IgM**, naturally occurring, cold-reacting, **rarely significant**; **anti-S, anti-s and anti-U** – IgG, clinically significant, can cause HDFN and transfusion reactions |
+| **Lewis (007)** | Leᵃ, Leᵇ | Not made by red cells – **adsorbed from plasma**; antigens weaken in pregnancy | Anti-Leᵃ, anti-Leᵇ – IgM, naturally occurring, rarely clinically significant; do not cause HDFN |
+| **P1PK (003)** | P1 | Antigen strength varies | Anti-P1 – IgM, cold, usually insignificant |
+| **I (027)** | I, i | Newborns have i; adults I | Cold autoanti-I in **cold agglutinin disease** and after *Mycoplasma pneumoniae* infection; anti-i in infectious mononucleosis |
+
+- **Antibodies that are usually clinically significant**: ABO, **Rh (D, C, c, E, e)**, **Kell (K, k)**, **Duffy (Fyᵃ, Fyᵇ)**, **Kidd (Jkᵃ, Jkᵇ)**, **S, s, U**. Blood for patients with these antibodies must be **antigen-negative and AHG crossmatch compatible**.
+- **Antibodies that are usually not significant** (unless active at 37 °C): anti-M, anti-N, anti-Leᵃ, anti-Leᵇ, anti-P1, anti-A1, anti-H (except in Bombay), anti-I.
+
+## 4. The Bombay phenotype
+- **First described in Bombay (Mumbai), India, in 1952 by Dr Y. M. Bhende** and colleagues – hence the name **Bombay phenotype (Oh)**.
+- **Cause**: inheritance of two inactive copies of the **H gene (hh genotype, FUT1)** and usually also non-secretor (sese) status. Without H antigen, **A and B cannot be formed** even if the person inherits A or B genes.
+- **Features**:
+  - Red cells have **no H, no A and no B antigens**.
+  - Plasma contains **anti-A, anti-B and potent anti-H** – the **anti-H is IgM and IgG**, reacts strongly at **37 °C** and **binds complement** – it destroys **all normal red cells, including group O cells** (which are rich in H).
+- **Recognising Bombay phenotype in the laboratory**:
+  - **Forward grouping** looks like **group O** (no reaction with anti-A and anti-B).
+  - **Reverse grouping**: plasma agglutinates **A cells, B cells and also O cells** (and the person's serum reacts with O screening cells and all panel cells at all phases) – this is the clue.
+  - Red cells **do not react with anti-H lectin (Ulex europaeus)** – normal group O cells react strongly.
+  - **Saliva** contains no H substance (non-secretor).
+- **Transfusion**: a Bombay phenotype person can only receive **Bombay (Oh) blood**. Because the phenotype is rare, relatives (especially **siblings**) are tested, and **rare donor registries** and autologous donation or frozen blood are used.
+- **Para-Bombay** – very weak H and A or B on red cells (often with H, A or B in secretions); also needs specialist evaluation.
+- **Frequency**: about **1 in 10,000 in India** (higher in parts of Maharashtra, Karnataka and other regions, and in some communities where consanguineous marriage is common), compared with about **1 in a million in Europe**.
+
+> In India: rare donor registries and national networks (e.g. the **Rare Donor Registry of India**, maintained with the **ICMR – National Institute of Immunohaematology (NIIH), Mumbai**, and blood centres such as those of the Indian Red Cross and large hospital blood centres) help locate Bombay and other rare donors. The NIIH is India's national reference centre for immunohaematology.
+
+## 5. Clinical importance of blood groups
+- **Blood transfusion**: red cells must be **ABO and D compatible**; recipients with clinically significant antibodies need **antigen-negative, crossmatch-compatible** blood. **ABO-incompatible transfusion** remains a leading cause of serious transfusion harm and is reported as a **"never event"** in many countries.
+- **Haemolytic disease of the fetus and newborn (HDFN)**:
+  - Caused by **maternal IgG antibodies** crossing the placenta and destroying **fetal red cells** carrying the corresponding paternal antigen.
+  - **Anti-D HDFN** – the classic and most severe form; a **D-negative mother** becomes sensitised by **fetomaternal haemorrhage** (at delivery, miscarriage, abortion, ectopic pregnancy, amniocentesis, abdominal trauma, external cephalic version) or by D-positive transfusion; the **next D-positive baby** can develop anaemia, jaundice, **hydrops fetalis** or **kernicterus**.
+  - **Prevention** – **anti-D immunoglobulin (Rh immune globulin) prophylaxis**: given to D-negative women without anti-D at **28 weeks** (routine antenatal prophylaxis, single 1500 IU or two doses at 28 and 34 weeks per national policy), **within 72 hours of delivery of a D-positive baby** (dose adjusted by **Kleihauer–Betke** or flow cytometry test of fetal cells in maternal blood), and after **sensitising events**. Typical post-delivery dose **300 µg (1500 IU)** covers about **30 ml of fetal whole blood (15 ml red cells)** in some systems; others use 500 IU covering 4 ml fetal red cells – follow national guidelines.
+  - **Other antibodies** causing HDFN: **anti-c, anti-K** (severe), anti-E, anti-C, anti-Fyᵃ, anti-Jkᵃ, anti-S; **ABO HDFN** – common but usually **mild**, mainly in group A or B babies of **group O mothers**, can occur in the first pregnancy.
+  - **Antenatal testing**: all pregnant women have **ABO, D typing and antibody screening** at booking and again at **28 weeks** (at least for D-negative women); if antibodies are found, they are identified, **titrated or quantified**, and the fetus monitored (e.g. **middle cerebral artery Doppler**, cell-free fetal DNA for fetal RHD typing).
+- **Organ and stem cell transplantation**: ABO compatibility is important for solid organs (kidney, liver, heart); ABO-incompatible stem cell transplants are possible but cause **changes in blood group** and haemolysis risk.
+- **Disease associations**: group O – slightly higher risk of peptic ulcer and bleeding (lower von Willebrand factor), lower risk of thrombosis; group A – slightly higher risk of gastric cancer; Duffy-negative – resistance to vivax malaria. These are statistical associations and not used clinically for individuals.
+- **Forensic and anthropology** – historical use; now replaced by DNA.
+
+> In India: the **Drugs and Cosmetics Rules, 1945 (Schedule F, Part XII-B)**, revised as the **Drugs and Cosmetics (Amendment) Rules 2020** with blood banks now called **"blood centres"**, require ABO (forward and reverse) and Rh(D) grouping of all donors and recipients, antibody screening, and the testing of all donated units for **HIV, HBV, HCV, syphilis and malaria**. The **National Blood Transfusion Council (NBTC)** and **NACO** issue national guidelines; the **NBTC "Standards for Blood Centres and Transfusion Services"** and the **DGHS Transfusion Medicine Technical Manual** describe the procedures.
+
+## Summary
+- ABO is the most important system because naturally occurring anti-A and anti-B are present (Landsteiner's law); A and B are co-dominant, O recessive; the H gene makes H antigen, the base for A and B; A1 and A2 are the main subgroups; ABO antibodies are IgM (and IgG in group O), bind complement and cause intravascular haemolysis.
+- Rh-positive means D-positive; D is coded by RHD on chromosome 1; Rh antibodies are immune IgG, mostly non-complement-binding, and anti-D causes severe HDFN; weak D has reduced complete antigen, partial D lacks epitopes and can form anti-D; patients with discrepant D are treated as D-negative.
+- Kell (anti-K, severe HDFN), Duffy (destroyed by enzymes, Fy(a−b−) resists vivax), Kidd (dosage, evanescent, delayed haemolytic reactions) and S, s, U are clinically significant; anti-M, anti-N, Lewis, P1 and I antibodies are usually not.
+- The Bombay phenotype (hh, first described in Mumbai in 1952) lacks H, A and B antigens and has potent anti-H that destroys group O cells – it looks like group O on forward grouping but plasma reacts with O cells; only Bombay blood can be transfused.
+- Blood groups matter in transfusion, HDFN (prevented by anti-D prophylaxis at 28 weeks, after delivery and sensitising events), transplantation and some disease associations.
+
+## Check your understanding
+1. State Landsteiner's law and list the antigens and antibodies of each ABO group.
+2. Which group is the universal red cell donor and which is the universal plasma donor? Why?
+3. Explain how the H, A and B antigens are formed.
+4. Can parents of groups A and B have a group O child? Explain.
+5. Why is reverse grouping not performed on newborn babies?
+6. What are A1 and A2 subgroups and why is anti-A1 important?
+7. What does "Rh-negative" mean genetically?
+8. Distinguish weak D and partial D and explain their clinical significance.
+9. Write the Wiener terms for DCe, DcE and dce.
+10. Describe the clinical importance of the Kell, Duffy and Kidd systems.
+11. Why are Kidd antibodies called "dangerous"?
+12. How is the Bombay phenotype recognised in the laboratory and how is the patient transfused?
+13. Explain how anti-D HDFN develops and how it is prevented.
+
+## Answers
+1. People have naturally occurring antibodies against the ABO antigens they lack; A – A antigen, anti-B; B – B antigen, anti-A; AB – A and B antigens, no antibodies; O – no A or B antigens, anti-A, anti-B and anti-A,B.
+2. Group O is the universal red cell donor because its cells lack A and B antigens; group AB is the universal plasma donor because its plasma lacks anti-A and anti-B.
+3. The H gene enzyme adds fucose to a precursor chain to make H antigen; the A gene enzyme adds N-acetylgalactosamine to H to make A; the B gene enzyme adds galactose to H to make B; O alleles add nothing.
+4. Yes – if both parents are heterozygous (AO × BO), each child has a 25 % chance of being OO (group O).
+5. ABO antibodies appear only at 3–6 months; any antibodies in a newborn are mainly maternal IgG, so reverse grouping is unreliable.
+6. The main subgroups of A – A1 cells react with anti-A1 lectin, A2 cells do not; some A2 and A2B people have anti-A1, which causes discrepancies in reverse grouping but is rarely clinically significant.
+7. The D antigen is absent, usually because the RHD gene is deleted or inactive.
+8. Weak D – complete D antigen in reduced amount; common types (1, 2, 3) can be treated as D-positive and rarely form anti-D. Partial D – D antigen lacks some epitopes; may type D-positive but can form anti-D, so patients and pregnant women with discrepant D are treated as D-negative until clarified; donors with either are labelled D-positive.
+9. DCe – R1; DcE – R2; dce – r.
+10. Kell – K is highly immunogenic; anti-K causes severe HDFN and transfusion reactions. Duffy – antigens destroyed by enzymes; anti-Fyᵃ causes transfusion reactions; Fy(a−b−) resists vivax malaria. Kidd – antibodies show dosage, bind complement and become undetectable, causing delayed haemolytic reactions.
+11. Their titre falls quickly and they may become undetectable in screening, but they rise rapidly after re-exposure and bind complement, causing delayed (sometimes severe) haemolytic transfusion reactions.
+12. Forward grouping looks like group O, but the plasma agglutinates A, B and O cells; red cells do not react with anti-H lectin; saliva has no H. The patient can only receive Bombay (Oh) blood – from siblings, rare donor registries or autologous/frozen stocks.
+13. A D-negative mother is exposed to D-positive fetal cells (delivery, miscarriage, trauma, procedures) or a transfusion and forms IgG anti-D, which crosses the placenta in a later pregnancy and destroys the D-positive fetus's red cells; prevented by anti-D immunoglobulin at 28 weeks, within 72 hours of delivery of a D-positive baby (dose by Kleihauer test) and after sensitising events.
+
+=== Unit 3 – Grouping Techniques: Study Notes
+## What you will learn in this unit
+- Sample requirements and patient identification for blood grouping
+- Forward (cell) and reverse (serum/plasma) grouping
+- The slide method and its limitations
+- The tube method
+- Column agglutination (gel) technology and other modern methods
+- ABO and D grouping discrepancies – causes and how to resolve them
+
+> Why this matters to you: a blood group result is only as good as the sample, the technique and the person reading it. A grouping error can kill a patient. You will learn to perform each method carefully, to check that forward and reverse results agree, and never to issue a result that has not been resolved.
+
+## 1. Samples and identification
+- **Patient identification** is the single most important step. Most fatal ABO-incompatible transfusions result from **wrong blood in tube (WBIT)** errors or administration to the wrong patient, not from laboratory technical errors.
+- **Sample collection rules** (international practice – e.g. BSH, AABB, and NBTC/DGHS in India):
+  - Positively identify the patient at the bedside by **asking their full name and date of birth** (if conscious) and checking the **identification wristband** – at least **two identifiers** (full name, date of birth, hospital number/UHID).
+  - **Label the tube at the bedside** immediately after collection – **never pre-label tubes**; handwritten or bedside-printed labels with full name, date of birth, hospital number, date and time of collection and signature of the collector.
+  - **One patient at a time**.
+  - Many countries require **two separate samples** taken at different times (a **"group check" sample**) before issuing non-group O red cells, or electronic identification systems, to detect WBIT.
+- **Sample type**: **EDTA anticoagulated blood** (usually 3–6 ml) for grouping, antibody screening and crossmatching; clotted samples may also be used. Samples must not be haemolysed, diluted (e.g. drawn from an IV line) or clotted in EDTA tubes.
+- **Sample validity** for crossmatching: for patients **transfused or pregnant within the last 3 months**, the sample must be **no more than 72 hours (3 days) old** at the time of transfusion because new antibodies can form quickly.
+- **Request form** must match the sample exactly; the laboratory **rejects mislabelled or unlabelled samples** – a new sample must be collected (**zero tolerance**).
+- **Laboratory checks**: compare the result with the **patient's historical group**; any difference must be investigated before blood is issued.
+
+## 2. Forward and reverse grouping
+- **ABO grouping must include both**:
+  - **Forward (cell) grouping** – tests the patient's **red cells** with known **anti-A and anti-B** (and in some protocols **anti-A,B** and **anti-D**) reagents to detect **antigens**.
+  - **Reverse (serum/plasma) grouping** – tests the patient's **serum or plasma** with known **A1 and B reagent red cells** (and O cells as a control in some laboratories) to detect **antibodies**.
+- **The two results must agree** – this **double check** detects errors, weak subgroups, unexpected antibodies and other problems. **Any discrepancy must be resolved** before the group is reported (or group O red cells and AB plasma used in an emergency).
+
+| Anti-A | Anti-B | Anti-D | A1 cells | B cells | Interpretation |
+|---|---|---|---|---|---|
+| + | 0 | + | 0 | + | **A Rh(D) positive** |
+| 0 | + | + | + | 0 | **B Rh(D) positive** |
+| + | + | + | 0 | 0 | **AB Rh(D) positive** |
+| 0 | 0 | + | + | + | **O Rh(D) positive** |
+| 0 | 0 | 0 | + | + | **O Rh(D) negative** |
+
+- **Reagents**:
+  - **Monoclonal antisera** (from hybridoma cell lines – mouse IgM) are now standard: **anti-A (blue colour)**, **anti-B (yellow colour)**, **anti-A,B** (colourless – detects weak A subgroups), **anti-D (IgM monoclonal or IgM/IgG blend)**. Use **licensed reagents** within their expiry, stored at **2–8 °C**, following the manufacturer's instructions.
+  - **Reagent red cells** – A1 and B cells (and O cells) as **2–5 % suspensions** (pooled or single donor), usually prepared commercially or in-house daily, stored at 2–8 °C.
+- **Controls**: a **D control** (or autocontrol) is required when the D reagent contains enhancing substances or when the patient's cells react with all reagents (e.g. AB D-positive), to detect **false positives** due to autoantibodies or rouleaux.
+
+## 3. Slide method
+- **Principle**: patient's red cells are mixed with antisera on a **glass slide or white tile**; agglutination is observed visually.
+- **Procedure** (general):
+  1. Label a clean, dry slide or tile with patient identity and reagent names.
+  2. Place **one drop of anti-A, anti-B and anti-D** in separate labelled areas.
+  3. Add **one drop of patient whole blood or red cell suspension** at the strength stated in the reagent instructions (slide tests usually use a much stronger suspension than tube tests).
+  4. **Mix** each with a clean stick over an area of about 2 cm, using a separate stick for each.
+  5. **Rock gently** for up to **2 minutes** (anti-D tile test – usually on a viewing box at about 40 °C if required by the reagent).
+  6. Read for agglutination within the time; do not read after drying.
+- **Advantages**: quick, simple, cheap, useful for **emergency preliminary grouping**, field use and donor screening (preliminary).
+- **Limitations – why the slide method is not used for final grouping or crossmatch**:
+  - **Reverse grouping cannot be done** reliably on a slide.
+  - **Less sensitive** – may **miss weak A or B subgroups** and weak D.
+  - **Drying** at the edges can be **misread as agglutination**; rouleaux may cause false positives.
+  - **Biohazard** – open handling of blood.
+  - No permanent record.
+- **Current guidelines** (international and Indian) require **tube, gel/column or microplate** methods with **both forward and reverse grouping** for confirmed patient and donor grouping; slide grouping is only a preliminary screening test.
+
+## 4. Tube method
+- **Principle**: red cells and antibodies are mixed in **test tubes** (10 × 75 mm or 12 × 75 mm), **centrifuged** and read for agglutination or haemolysis. It is the **reference manual method**.
+- **Preparation of a 3–5 % red cell suspension**:
+  1. Place a few drops of whole blood (or packed cells) in a labelled tube.
+  2. **Wash** with normal saline: fill, centrifuge, remove the supernatant – usually **2–3 times** (removes plasma proteins and free antibodies).
+  3. Add one drop of packed washed cells to about **20 drops (1 ml) of saline** for approximately a **5 % suspension** (or as per SOP; e.g. 1 drop to 25–30 drops for 3–4 %); mix well. A correct suspension looks like a cherry-red, translucent fluid.
+- **Forward grouping (tube)**:
+  1. Label tubes: anti-A, anti-B, (anti-A,B), anti-D, (D control).
+  2. Add **one drop of each antiserum** to the corresponding tube.
+  3. Add **one drop of 3–5 % patient red cell suspension** to each.
+  4. **Mix** and **centrifuge** (e.g. about **1000 × g for 15–20 seconds**, or as calibrated).
+  5. **Gently resuspend** the cell button by tilting and shaking; read against a lighted background; **grade** the reaction (4+ to 0) and record immediately.
+  6. Some anti-D reagents require incubation – follow the manufacturer's instructions.
+- **Reverse grouping (tube)**:
+  1. Label tubes: A1 cells, B cells, (O cells).
+  2. Add **two drops of patient serum or plasma** to each tube.
+  3. Add **one drop of 3–5 % A1, B (and O) reagent cells**.
+  4. Mix, centrifuge, read and grade as above; **look for haemolysis** (positive).
+  5. If reactions are weak, **incubate at room temperature for 5–15 minutes** and re-centrifuge (or as per SOP).
+- **Expected strength**: forward grouping with monoclonal reagents is usually **3+ to 4+**; reverse grouping reactions are often **weaker (2+ to 4+)**. **Weaker than expected reactions** must be investigated.
+- **Advantages**: sensitive, flexible (can add incubation, enzymes, AHG), inexpensive, reference method, can detect haemolysis.
+- **Limitations**: labour-intensive, subjective reading, results not permanent, requires skill in resuspension.
+
+## 5. Column agglutination (gel) technology
+- **Principle**: developed by **Yves Lapierre (1985)**; uses **microtubes (columns)** in a **plastic card** containing **dextran gel** or **glass beads** acting as a **sieve** (filter), sometimes with **antibodies already incorporated** in the gel (anti-A, anti-B, anti-D) or with **antihuman globulin** (for DAT, IAT and crossmatch).
+  - Red cells (usually **0.8–1 % suspension** in a low ionic strength diluent) and plasma are added to a **reaction chamber** above the gel.
+  - After incubation (if needed), the card is **centrifuged** in a dedicated centrifuge.
+  - **Agglutinated cells** are **trapped** at the top of or within the gel – **positive**.
+  - **Unagglutinated cells** pass through the gel and form a **button at the bottom** – **negative**.
+- **Reading and grading (gel)**:
+
+| Grade | Appearance in the column |
+|---|---|
+| **4+** | Solid band of cells on **top** of the gel |
+| **3+** | Most agglutinates in the **upper half** of the gel |
+| **2+** | Agglutinates distributed **throughout** the gel |
+| **1+** | Small agglutinates mostly in the **lower half**, some cells at the bottom |
+| **0 (negative)** | All cells form a **button at the bottom** |
+| **Mixed field** | Band of agglutinates at the top **and** a button at the bottom |
+
+- **Typical gel card for ABO/D grouping**: columns for **anti-A, anti-B, anti-D, control** (forward) and **neutral columns** for reverse grouping with A1 and B cells; separate cards for **antibody screening, crossmatch (AHG)** and **DAT**.
+- **Advantages**:
+  - **Standardised**, reproducible results; **no washing step** for AHG tests (gel separates unbound globulin).
+  - **Stable end point** – cards can be **re-read** by a supervisor and **photographed or scanned** for records.
+  - Smaller sample volumes; suitable for **semi-automation and full automation** with barcode identification.
+  - **Sensitive** for IgG antibodies.
+- **Limitations**: higher cost, need for dedicated incubator and centrifuge, can detect clinically **insignificant** antibodies, false positives from **fibrin, clots or bacterial contamination**, **haemolysis is less easy to see**, cards must be stored correctly and checked for bubbles, drying and gel integrity before use.
+- **Other modern methods**:
+  - **Solid-phase red cell adherence** – antigens or antibodies attached to microplate wells; positive reactions show as a layer of cells across the well, negative as a button.
+  - **Microplate (microtitre) grouping** – used for high-volume donor grouping with automated readers.
+  - **Automated analysers** (gel, bead or solid-phase platforms) – barcode-linked sample identification, automated pipetting, reading and **interface to the laboratory information system (LIS)**, reducing transcription errors.
+  - **Molecular (DNA) blood group genotyping** – for weak/partial D, recently transfused patients, patients with positive DAT, fetal RHD from maternal plasma, and rare donor screening.
+
+## 6. Grouping discrepancies and resolution
+- An **ABO discrepancy** occurs when **forward and reverse grouping results do not agree**, or reactions are **weaker than expected**, or there is **mixed field**. The group must be recorded as **"undetermined"** until resolved; if transfusion is urgent, give **group O red cells** (D-negative if D type unknown in females of child-bearing potential) and **group AB plasma**.
+- **First steps**: **repeat the test** on the same sample with fresh reagents and washed cells; **request a new sample** to exclude WBIT; check the **patient's history** (age, diagnosis, recent transfusion, transplant, medicines, pregnancy, previous group).
+- **Classification of ABO discrepancies** (common textbook grouping):
+
+| Group | Problem | Examples of causes | Resolution |
+|---|---|---|---|
+| **Group I – weak or missing reverse reactions** | Expected antibodies weak or absent | **Newborns** (under 4–6 months), **elderly**, **hypogammaglobulinaemia**, immunosuppression, leukaemia, chemotherapy, bone marrow transplant | Incubate plasma with A1 and B cells at **room temperature for 15–30 minutes** or at **4 °C** (with O cells and autocontrol as controls); check immunoglobulin levels |
+| **Group II – weak or missing forward reactions** | Antigens weak or absent | **Weak A/B subgroups**, **leukaemia** (weakened antigens), **soluble blood group substances** in high concentration (e.g. ovarian cyst, stomach cancer) neutralising reagents | Use **anti-A,B**, incubate at room temperature or 4 °C, **adsorption–elution**, saliva studies, **washing cells** (for soluble substances), molecular testing |
+| **Group III – protein or plasma abnormalities** | Rouleaux | **Multiple myeloma**, Waldenström's macroglobulinaemia, high fibrinogen, **plasma expanders** (dextran), Wharton's jelly in cord blood | **Wash cells** thoroughly for forward grouping; **saline replacement** technique for reverse grouping |
+| **Group IV – miscellaneous** | Extra or unexpected reactions | **Cold autoantibodies (anti-I)**, **cold alloantibodies** (anti-M, anti-P1, anti-Leᵃ), **anti-A1 in A2/A2B people**, **acquired B antigen** (bacterial deacetylation of A in colon cancer or infection), **polyagglutination** (T activation), **recent transfusion of non-group-specific blood** (mixed field), **ABO-incompatible stem cell transplant**, **chimerism** (twins), **Bombay phenotype** | **Pre-warm** techniques or **warm-washed cells** (37 °C) for cold antibodies, **anti-A1 lectin** testing and reverse grouping with A2 cells, **antibody identification panel**, acidified anti-B for acquired B, check transfusion and transplant history, **anti-H lectin** for Bombay |
+
+- **Examples**:
+  1. **Forward: A; Reverse: reacts with A1 cells (weak 1+) and B cells (4+)**. Possible cause: **A2 subgroup with anti-A1** → test red cells with **anti-A1 lectin** (negative in A2) and test plasma with **A2 cells** (no reaction). Report as **A2** (or group A) and transfuse group A or O red cells per policy.
+  2. **Forward: O; Reverse: reacts with A1, B and O cells strongly at 37 °C**. Possible cause: **Bombay phenotype** → test with **anti-H lectin** (negative); refer to a reference laboratory.
+  3. **Forward: AB (weak mixed-field anti-A); Reverse: weak or no reactions; patient elderly with leukaemia**. Possible causes: weakened antigens and antibodies due to disease → extended incubation, anti-A,B, history; transfuse group O red cells until resolved.
+  4. **All forward and reverse tubes positive including O cells and autocontrol; agglutination disperses on warming**: **cold autoagglutinin** → **warm the sample to 37 °C**, wash cells with **warm saline**, repeat; use pre-warmed reverse grouping.
+- **D typing discrepancies**: weak or mixed-field D reactions, disagreement between two anti-D reagents, or a different D type from history → repeat, test with a second reagent, check transfusion history, **treat as D-negative** (for patients) pending investigation or RHD genotyping.
+- **Documentation**: record all tests, reactions, interpretations, investigations and the final resolved group; report unresolved discrepancies to the medical officer; **never alter results to fit expectations**.
+
+## Summary
+- Correct patient identification and bedside labelling are the most important safeguards; mislabelled samples are rejected; samples for crossmatch in recently transfused or pregnant patients must be no older than 72 hours; compare with historical groups.
+- ABO grouping requires forward (red cells with anti-A, anti-B, anti-D) and reverse (plasma with A1 and B cells) grouping that must agree; monoclonal reagents and controls are used.
+- The slide method is quick but only preliminary – it cannot do reverse grouping, may miss weak antigens and drying can mimic agglutination.
+- The tube method uses washed 3–5 % cell suspensions, set volumes, calibrated centrifugation and careful resuspension and grading; it is the reference manual method.
+- Column agglutination (gel) traps agglutinates in a gel sieve – positive at the top, negative as a bottom button; it is standardised, re-readable and suited to automation; solid-phase, microplate and molecular methods are also used.
+- ABO discrepancies (weak reverse, weak forward, rouleaux, miscellaneous such as cold antibodies, anti-A1, acquired B, recent transfusion, Bombay) must be investigated and resolved before reporting; give group O red cells and AB plasma if urgent.
+
+## Check your understanding
+1. Why is patient identification the most important step in blood grouping? What is WBIT?
+2. List the rules for labelling a blood grouping sample.
+3. Why must a crossmatch sample be no more than 72 hours old in some patients?
+4. What is the difference between forward and reverse grouping, and why are both performed?
+5. Interpret: anti-A 0, anti-B 4+, anti-D 4+, A1 cells 4+, B cells 0.
+6. List four limitations of the slide method.
+7. How do you prepare a 3–5 % red cell suspension?
+8. Describe the tube method for reverse grouping.
+9. Explain the principle of column agglutination and how positive and negative reactions appear.
+10. List four advantages and three limitations of gel technology.
+11. What should be done when an ABO discrepancy is found and blood is urgently needed?
+12. Describe four groups of causes of ABO discrepancies with one example each.
+13. How would you investigate a group A patient whose plasma agglutinates A1 cells weakly?
+
+## Answers
+1. Most fatal ABO-incompatible transfusions result from identification errors rather than technical errors; WBIT – wrong blood in tube – means the sample in the tube is from a different patient from the one on the label.
+2. Identify the patient with at least two identifiers (asking and checking the wristband), label at the bedside immediately after collection, never pre-label, include full name, date of birth, hospital number, date and time and collector's signature, one patient at a time.
+3. Transfusion or pregnancy within the last 3 months can stimulate new antibodies quickly; a recent sample ensures they are detected.
+4. Forward grouping tests red cells for antigens with known antisera; reverse grouping tests plasma for antibodies with known cells; both are done because each checks the other, detecting errors, subgroups and unexpected antibodies.
+5. Group B Rh(D) positive.
+6. Any four: cannot do reverse grouping, less sensitive (misses weak subgroups and weak D), drying may be misread as agglutination, rouleaux can give false positives, biohazard, no permanent record.
+7. Wash a few drops of blood 2–3 times with saline by centrifuging and removing the supernatant, then add one drop of packed washed cells to about 20–30 drops (around 1 ml) of saline and mix.
+8. Add two drops of patient serum or plasma to labelled tubes, add one drop of 3–5 % A1, B (and O) cells, mix, centrifuge, gently resuspend, read and grade, noting haemolysis; incubate at room temperature and re-spin if reactions are weak.
+9. A gel or bead column acts as a sieve; after centrifugation, agglutinated cells are trapped at the top or within the gel (positive), while unagglutinated cells pass through to form a button at the bottom (negative).
+10. Advantages – standardised, no washing for AHG, stable re-readable end point and records, small volumes, automation, sensitive; limitations – cost, equipment needed, detects insignificant antibodies, false positives from fibrin or contamination, haemolysis harder to see.
+11. Record the group as undetermined, repeat tests and request a new sample, investigate, and if transfusion is urgent give group O red cells (D-negative where needed) and group AB plasma until resolved.
+12. Group I – weak or missing antibodies (newborn, elderly, hypogammaglobulinaemia); Group II – weak or missing antigens (weak subgroups, leukaemia, soluble substances); Group III – rouleaux (myeloma, plasma expanders); Group IV – miscellaneous (cold antibodies, anti-A1, acquired B, recent transfusion, Bombay).
+13. Suspect A2 with anti-A1: test red cells with anti-A1 lectin (no reaction in A2), test plasma with A2 cells (no reaction) and with O cells and autocontrol at room temperature to exclude other cold antibodies; perform an antibody screen; report the subgroup and transfuse per policy.
+
+=== Unit 4 – Compatibility Testing: Study Notes
+## What you will learn in this unit
+- The purpose and steps of pre-transfusion (compatibility) testing
+- The antiglobulin (Coombs) principle and AHG reagents
+- The direct antiglobulin test (DAT) – method and uses
+- The indirect antiglobulin test (IAT) – method and uses
+- Antibody screening and an introduction to antibody identification
+- The major and minor crossmatch, immediate-spin crossmatch and electronic issue
+- Selecting blood in emergencies and for special patients
+
+> Why this matters to you: compatibility testing is the last laboratory safeguard before a unit of blood enters a patient's vein. Each step – checking identity, grouping, screening, crossmatching and labelling – exists because, without it, patients have died. Doing every step properly, every time, is how you prevent harm.
+
+## 1. Pre-transfusion testing
+- **Pre-transfusion (compatibility) testing** is the series of steps to select blood components that will **survive normally in the recipient** and **cause no harm**.
+- **Steps** (international standards – e.g. AABB, BSH, and NBTC/DGHS in India):
+  1. **Request and sample** – complete request form, correctly labelled sample, identity checks (Unit 3).
+  2. **Review of previous records** – historical blood group, known antibodies, special requirements (irradiated, CMV-negative, antigen-negative), previous transfusion reactions.
+  3. **Recipient testing** – **ABO and D grouping** (forward and reverse), **antibody screening** (IAT with screening cells).
+  4. **Antibody identification** if the screen is positive.
+  5. **Donor unit testing** – **confirm the ABO (and D for D-negative units) group** of the unit from a segment of the donor tube.
+  6. **Selection of the component** – ABO and D compatible, antigen-negative for clinically significant antibodies, correct component type and special requirements.
+  7. **Crossmatch** – immediate-spin or AHG crossmatch, or **electronic issue** where allowed.
+  8. **Labelling and issue** – compatibility label with recipient identity and unit number; issue records; bedside checks before transfusion.
+- **Group and screen ("type and screen")** – grouping and antibody screening are done in advance (e.g. for elective surgery); the sample is held and blood crossmatched or issued only if needed – reduces unnecessary crossmatching and wastage. A **Maximum Surgical Blood Ordering Schedule (MSBOS)** lists how many units to crossmatch (if any) for each operation.
+- **Crossmatch-to-transfusion (C/T) ratio** – number of units crossmatched ÷ number transfused; a ratio **≤ 2.0** is generally considered efficient.
+
+## 2. The antiglobulin (Coombs) test principle
+- **Developed by Coombs, Mourant and Race (1945)**, the antiglobulin test detects red cells **coated (sensitised) with IgG antibodies and/or complement**, which do not agglutinate on their own.
+- **Principle**: **antihuman globulin (AHG) reagent** contains antibodies against **human IgG** (and/or **C3d**); it binds to the Fc portions of IgG (or to complement) on adjacent sensitised red cells and **bridges them**, causing visible **agglutination**.
+- **AHG reagents**:
+  - **Polyspecific (broad-spectrum)** – **anti-IgG + anti-C3d** – used mainly for the **DAT**.
+  - **Monospecific** – **anti-IgG only** (preferred for **IAT, antibody screening and crossmatch**, to avoid detecting unimportant complement-binding cold antibodies), **anti-C3d** only, and others (anti-IgA, anti-IgM) for special investigations.
+  - Today mostly **monoclonal** or **polyclonal rabbit** reagents; also incorporated into **gel/AHG cards**.
+- **Washing** (tube method) – cells must be **washed at least 3–4 times** with large volumes of saline before adding AHG to **remove unbound globulins**, which would otherwise **neutralise** the AHG and cause **false-negative** results. (In gel/column methods, the gel separates cells from plasma, so washing is not needed.)
+- **IgG-sensitised control cells ("Coombs control cells", "check cells")** – added to **every negative tube AHG test**: they should now **agglutinate**, proving that the **AHG was present and active** and that washing was adequate. If check cells **do not agglutinate**, the negative result is **invalid** and the test must be **repeated**.
+- **Sources of error**:
+  - **False negatives** – inadequate washing, delay between washing and adding AHG (antibody elutes off), AHG omitted or inactive, wrong cell suspension, under-centrifugation, excessive shaking, incubation too short or at wrong temperature, wrong serum:cell ratio.
+  - **False positives** – over-centrifugation, dirty glassware, cells with a positive DAT used in IAT, contaminated saline (colloidal silica from glass bottles), bacterial contamination, cold agglutinins not removed, samples refrigerated before testing (complement uptake in clotted samples with polyspecific AHG).
+
+## 3. Direct antiglobulin test (DAT)
+- **Purpose**: detects **in vivo** sensitisation – red cells **already coated** with antibody and/or complement **inside the body**.
+- **Sample**: **EDTA** blood (prevents in-vitro complement uptake).
+- **Tube method**:
+  1. Prepare a 3–5 % suspension of the patient's red cells.
+  2. Place one drop in a labelled tube and **wash 3–4 times** with saline, decanting completely each time.
+  3. Add **two drops of polyspecific AHG** (or monospecific reagents in separate tubes).
+  4. Mix, centrifuge, resuspend gently, read and grade.
+  5. If negative, add **IgG-sensitised control cells**, centrifuge and confirm agglutination.
+  6. If positive with polyspecific AHG, repeat with **monospecific anti-IgG and anti-C3d** to determine what is coating the cells; a **saline (or 6 % albumin) control** checks for spontaneous agglutination.
+- **Gel method**: add 1 % cell suspension to an AHG (or DAT) card, centrifuge and read.
+- **Clinical uses of the DAT**:
+
+| Condition | What is coating the cells |
+|---|---|
+| **Haemolytic disease of the fetus and newborn (HDFN)** | Maternal IgG on the baby's (cord) red cells |
+| **Haemolytic transfusion reaction** | Recipient antibody on transfused donor red cells (may show **mixed-field**) |
+| **Warm autoimmune haemolytic anaemia (WAIHA)** | IgG (± C3d) autoantibody |
+| **Cold agglutinin disease (CAD)** | C3d only (IgM autoantibody binds in the cold, activates complement, then leaves the cells) |
+| **Drug-induced immune haemolysis** | IgG and/or C3d (e.g. penicillin, cephalosporins such as ceftriaxone, methyldopa) |
+| **Other** | IVIG treatment, anti-thymocyte globulin, passenger lymphocyte syndrome after transplant, some infections, high immunoglobulin states |
+
+- **Interpretation**: a **positive DAT is not diagnostic** on its own – some healthy people and many hospital patients have a positive DAT **without haemolysis**; correlate with **haemoglobin, reticulocytes, bilirubin, LDH, haptoglobin**, transfusion and medication history.
+- **Elution** – removes antibody from DAT-positive red cells (e.g. by **acid elution**, heat or freeze–thaw) so that it can be identified in an **eluate**; important in investigating transfusion reactions and HDFN.
+
+## 4. Indirect antiglobulin test (IAT)
+- **Purpose**: detects **in vitro** sensitisation – antibodies **in the patient's (or donor's) serum/plasma** that can coat red cells after incubation.
+- **Uses**: **antibody screening**, **antibody identification**, **AHG crossmatch**, **red cell antigen typing** with IgG antisera (e.g. weak D, Fyᵃ, Kell with some reagents), and **antibody titration** in pregnancy.
+- **Tube method (LISS-IAT)**:
+  1. Add **two drops of patient plasma/serum** to labelled tubes (one per screening cell or donor cell).
+  2. Add **one drop of 3–5 % reagent or donor red cells** (or cells suspended in LISS per manufacturer's instructions; LISS additive may be added).
+  3. Mix; (optional immediate-spin read for ABO-incompatibility or IgM antibodies).
+  4. **Incubate at 37 °C** – **15 minutes with LISS** (10–20 per manufacturer), **30–60 minutes in saline**, about 15 minutes with PEG (do not centrifuge before washing with PEG).
+  5. (Optional read at 37 °C.)
+  6. **Wash 3–4 times** with saline.
+  7. Add **two drops of anti-IgG (or polyspecific) AHG**; mix, centrifuge, read and grade.
+  8. Add **IgG-sensitised control cells** to all negative tubes and confirm agglutination.
+- **Gel IAT**: add **50 µl of 0.8 % LISS-suspended cells** and **25 µl of plasma** to the AHG column, **incubate 15 minutes at 37 °C**, centrifuge and read (volumes per manufacturer).
+- **Autocontrol** – patient's own cells and plasma tested by IAT – helps distinguish **alloantibodies** (autocontrol negative) from **autoantibodies** or a positive DAT (autocontrol positive).
+
+## 5. Antibody screening and identification
+- **Antibody screening** – the patient's plasma is tested by **IAT (and sometimes other phases)** against **two or three group O reagent red cells** from donors of **known phenotype**, selected to carry the important antigens: **D, C, c, E, e, K, k, Fyᵃ, Fyᵇ, Jkᵃ, Jkᵇ, S, s, M, N, Leᵃ, Leᵇ, P1** – preferably with **homozygous (double-dose)** expression of **Jkᵃ, Jkᵇ, Fyᵃ, Fyᵇ, S, s** and **C, c, E, e** where possible.
+- **Purpose**: to detect **unexpected (irregular) clinically significant alloantibodies** **before** blood is needed, so that **antigen-negative** blood can be found in time; also done for **pregnant women** (HDFN risk) and **donors** (to avoid transfusing plasma with antibodies).
+- **Screen-negative** patients can usually receive **ABO/D-compatible blood** with an immediate-spin crossmatch or electronic issue (where permitted); **screen-positive** patients need **antibody identification** and **AHG crossmatch** with **antigen-negative** units.
+- **Antibody identification** – testing the plasma against a **panel of 8–16 group O cells** of known phenotype (shown on an **antigram**):
+  1. Record reactions (phase, strength) for each panel cell and the autocontrol.
+  2. **Exclusion ("cross-out")** – for each **non-reacting** cell, cross out antigens it carries (preferably only when the cell is **homozygous** for that antigen, because of dosage) – those antibodies are unlikely.
+  3. Look at the remaining **un-excluded antigens** and find the **pattern** that matches the positive reactions.
+  4. Confirm with the **"rule of three"** – at least **three antigen-positive cells react and three antigen-negative cells do not** (p ≤ 0.05) – using extra selected cells if needed.
+  5. **Phenotype the patient's own red cells** – they should be **negative** for the antigen corresponding to the alloantibody (if not recently transfused).
+  6. Use additional techniques as needed – **enzyme-treated panels** (destroy Duffy, M, N, S; enhance Rh, Kidd), **neutralisation** (Lewis, P1 substances), **adsorption**, elution, **dithiothreitol (DTT)** treatment (destroys Kell and some other antigens; removes anti-CD38 interference from **daratumumab** therapy in myeloma patients).
+- **Multiple antibodies** and **autoantibodies** make identification complex – refer to a reference laboratory when necessary.
+- **Patient record and card** – once a clinically significant antibody is identified, it must be **recorded permanently** (laboratory system, patient notes, an **antibody card** for the patient) because antibodies may later become undetectable.
+
+## 6. Crossmatching
+- **Crossmatch** – the final test of compatibility between **recipient plasma and donor red cells** before transfusion.
+- **Major crossmatch** – **recipient's serum/plasma + donor's red cells** – detects antibodies in the recipient that would destroy the donor cells. **This is the crossmatch performed routinely.**
+- **Minor crossmatch** – **donor's plasma + recipient's red cells** – detects antibodies in the donor plasma against recipient cells. It is **no longer routinely performed** because donor plasma is **screened for antibodies** and **red cell concentrates contain little plasma**.
+- **Types of major crossmatch**:
+
+| Type | Method | Detects | When used |
+|---|---|---|---|
+| **Immediate-spin (IS) crossmatch** | Plasma + donor cells at room temperature, centrifuge immediately and read | **ABO incompatibility** (IgM anti-A, anti-B) – a final check of ABO | Patients with a **negative antibody screen** and no history of clinically significant antibodies |
+| **AHG (full / IAT) crossmatch** | Plasma + donor cells incubated at 37 °C, then AHG (tube or gel) | ABO incompatibility **and IgG antibodies** against donor antigens | Patients with a **positive screen** or **history** of clinically significant antibodies; in some countries and laboratories, all patients (where antibody screening is not routinely done or as policy) |
+| **Electronic (computer) crossmatch / electronic issue** | No serological crossmatch; the **laboratory information system** checks ABO/D compatibility between the validated recipient group and the donor unit | Prevents ABO-incompatible issue through computer logic | Only where **strict criteria** are met (see below) |
+
+- **Tube AHG crossmatch procedure**: label tube with recipient and donor unit number → 2 drops recipient plasma + 1 drop 3–5 % donor cells (from the unit's segment) → (immediate spin read) → LISS/37 °C incubation → wash 3–4 times → AHG → centrifuge, read → check cells if negative → record result.
+- **Interpretation**: **no agglutination or haemolysis at any phase** = **compatible**; any agglutination or haemolysis = **incompatible** – do not issue; investigate (antibody screen, identification, DAT of patient and donor cells, repeat grouping of patient and unit).
+- **Causes of incompatible crossmatch**: wrong ABO group of patient or unit (identification errors), **alloantibody** in the patient (including antibodies to low-frequency antigens not on screening cells), **autoantibody** (positive autocontrol, all units incompatible), **positive DAT of donor cells**, rouleaux, cold agglutinins, technical errors, **daratumumab** interference.
+- **Limitations of the crossmatch**: it **does not** prevent alloimmunisation; does not detect all ABO grouping errors in the patient if the wrong patient was sampled; does not prevent febrile, allergic, TRALI or infectious complications; does not detect antibodies too weak to detect (which may later cause delayed reactions).
+- **Electronic issue – common criteria** (e.g. BSH, AABB):
+  - **Validated LIS** with rules that prevent ABO-incompatible issue.
+  - Patient's ABO/D group determined **twice** (on the current sample and on a second sample or historical record), with **no discrepancies**.
+  - **Antibody screen negative** on the current sample and **no history** of clinically significant antibodies.
+  - Donor units' ABO/D **confirmed** and correctly entered (barcodes).
+  - Automated or controlled entry of results without manual transcription.
+
+## 7. Selection of blood components
+- **ABO selection for red cells**:
+
+| Recipient group | First choice | Acceptable alternatives (red cells) |
+|---|---|---|
+| **O** | O | None |
+| **A** | A | O |
+| **B** | B | O |
+| **AB** | AB | A, B or O (A or B preferred over O to conserve O stock) |
+
+- **ABO selection for plasma (FFP, cryoprecipitate)**: **O plasma → O only; A → A, AB; B → B, AB; AB → AB only** (AB plasma for all groups when the patient's group is unknown).
+- **Platelets** – ABO-identical preferred; non-identical platelets are acceptable (with high-titre anti-A/B testing or plasma reduction for group O platelets given to non-O recipients, per policy).
+- **D selection**: **D-negative** recipients – especially **girls and women of child-bearing potential** – should receive **D-negative red cells** (and platelets where possible; give **anti-D immunoglobulin** if D-positive platelets must be given). **D-positive** recipients can receive D-positive or D-negative.
+- **Antigen-negative blood** for patients with clinically significant antibodies (e.g. anti-K → K-negative units, confirmed by typing the units) and AHG crossmatch compatible.
+- **Emergency transfusion**:
+  - **Life-threatening haemorrhage before the group is known**: issue **group O red cells** (**O D-negative** for females under 50 years or of child-bearing potential and when the patient's sex is unknown; **O D-positive** acceptable for adult males and older females per policy) and **group AB plasma** (or group A low-titre plasma per policy).
+  - Switch to **group-specific** blood as soon as the group is determined on a correctly labelled sample (typically within 10–15 minutes).
+  - Crossmatch **retrospectively**; the doctor signs for **uncrossmatched blood**; follow the **massive haemorrhage protocol** (balanced ratios of red cells, plasma and platelets; tranexamic acid).
+- **Special requirements**:
+  - **Irradiated components** (gamma or X-ray, at least **25 Gy**) – to prevent **transfusion-associated graft-versus-host disease (TA-GvHD)**: intrauterine transfusion, neonatal exchange transfusion, Hodgkin lymphoma, stem cell transplant recipients, purine analogue therapy (fludarabine), congenital immunodeficiencies, **directed donations from relatives**, HLA-matched platelets.
+  - **Leucodepleted** components – reduce febrile reactions, HLA alloimmunisation and CMV transmission (universal in many countries).
+  - **CMV-negative** or leucodepleted components for intrauterine and neonatal transfusion and pregnancy (per policy).
+  - **Washed red cells** – for patients with severe allergic reactions or **IgA deficiency with anti-IgA**.
+  - **Phenotype-matched (Rh and K matched) red cells** – for **sickle cell disease, thalassaemia** and other chronically transfused patients, to reduce alloimmunisation.
+  - **Neonates** – group O or ABO-compatible with mother and baby, D-compatible, **fresh (under 5 days) for exchange transfusion**, irradiated as indicated; crossmatch against **maternal plasma** for the first 4 months if needed.
+- **Issue and bedside checks**: component checked for **appearance** (no clots, discolouration, leaks), **expiry**, correct **label matching the patient and compatibility tag**; transport in validated containers; at the bedside, **two trained staff or an electronic system** check the patient's identity (asking name and date of birth, wristband) against the compatibility label and unit; monitor vital signs before, **15 minutes after starting** and at the end; complete transfusion within **4 hours** of removal from storage for red cells.
+- **Transfusion reactions** – if a reaction is suspected (fever, chills, rash, breathlessness, back pain, hypotension, red urine): **stop the transfusion**, keep the IV line open with saline, check the patient's identity and the unit, inform the doctor and blood centre, send the **unit, giving set and post-transfusion samples** (EDTA for repeat grouping, DAT, antibody screen; clotted; urine) for investigation, report to **haemovigilance**.
+
+> In India: the **Haemovigilance Programme of India (HvPI)**, run by the **National Institute of Biologicals (NIB)** under the Pharmacovigilance Programme of India, collects reports of adverse transfusion reactions through the **Haemo-Vigil** software. NBTC guidelines recommend **antibody screening** of patients and donors and **AHG crossmatch** where screening is not done; component therapy and **voluntary non-remunerated blood donation** are national priorities.
+
+## Summary
+- Pre-transfusion testing covers request and sample checks, record review, ABO/D grouping, antibody screening, identification if positive, donor unit confirmation, component selection, crossmatch or electronic issue, and labelling and issue; group and screen and MSBOS reduce wastage.
+- The antiglobulin test uses AHG (anti-IgG ± anti-C3d) to bridge sensitised cells; tube tests need thorough washing and IgG-sensitised check cells on every negative result.
+- The DAT detects in-vivo coating (HDFN, transfusion reactions, AIHA, drug-induced haemolysis) using EDTA samples and polyspecific then monospecific AHG; a positive DAT must be correlated clinically; elution identifies the antibody.
+- The IAT detects antibodies in plasma after 37 °C incubation (LISS 15 minutes) and is used for screening, identification, AHG crossmatch, antigen typing and titration.
+- Antibody screening uses two or three group O cells with key antigens (homozygous where possible); identification uses a panel, exclusion, pattern matching, the rule of three, patient phenotyping and special techniques; antibodies are recorded permanently.
+- The major crossmatch (recipient plasma + donor cells) is immediate-spin for screen-negative patients and AHG for antibody patients; the minor crossmatch is obsolete; electronic issue needs strict criteria.
+- Select ABO/D-compatible, antigen-negative and special-requirement components; in emergencies use group O red cells and AB plasma; perform bedside checks and act promptly on suspected transfusion reactions.
+
+## Check your understanding
+1. List the steps of pre-transfusion testing.
+2. What is "group and screen" and what is the MSBOS?
+3. Explain the principle of the antiglobulin test.
+4. Why must cells be washed before adding AHG in the tube method, and why are IgG-sensitised control cells used?
+5. Distinguish the DAT and IAT, giving three uses of each.
+6. Why is EDTA blood used for the DAT?
+7. Which antigens should be present on antibody screening cells and why should some be homozygous?
+8. Describe the steps of antibody identification, including the rule of three.
+9. What is the difference between the major and minor crossmatch, and why is the minor crossmatch no longer routine?
+10. When is an immediate-spin crossmatch acceptable and when is an AHG crossmatch required?
+11. List the criteria for electronic issue.
+12. Which red cell groups may be given to group A, B, AB and O recipients?
+13. What blood is issued in an emergency before the patient's group is known?
+14. List five indications for irradiated components.
+15. What are the immediate actions if a transfusion reaction is suspected?
+
+## Answers
+1. Request and sample identification checks, review of previous records, ABO/D grouping, antibody screening, antibody identification if positive, confirmation of donor unit group, selection of component, crossmatch or electronic issue, labelling and issue with bedside checks.
+2. Group and screen – grouping and antibody screening performed in advance with the sample held, crossmatching only if blood is needed; MSBOS – a schedule listing the number of units to crossmatch (if any) for each surgical procedure.
+3. AHG contains antibodies to human IgG and/or complement that bind to globulin on adjacent sensitised red cells and bridge them, producing visible agglutination.
+4. Washing removes unbound globulins that would neutralise the AHG and cause false negatives; IgG-sensitised cells added to negative tests confirm that active AHG was present and washing was adequate – if they fail to agglutinate, the test is invalid.
+5. DAT – detects cells coated in vivo (HDFN, haemolytic transfusion reaction, AIHA, drug-induced haemolysis); IAT – detects antibodies in plasma after in-vitro incubation (antibody screen, identification, AHG crossmatch, antigen typing, titration).
+6. EDTA binds calcium and prevents in-vitro complement activation and uptake, which could cause a false positive.
+7. D, C, c, E, e, K, k, Fyᵃ, Fyᵇ, Jkᵃ, Jkᵇ, S, s, M, N, Leᵃ, Leᵇ, P1; homozygous expression gives stronger reactions with antibodies that show dosage (Kidd, Duffy, MNS, some Rh), so weak antibodies are not missed.
+8. Test plasma against a panel with autocontrol; cross out antigens on non-reacting (preferably homozygous) cells; find the pattern of remaining antigens matching the positive reactions; confirm with at least three antigen-positive reactive and three antigen-negative non-reactive cells; phenotype the patient's cells (should be antigen-negative); use enzymes, neutralisation, adsorption or DTT as needed.
+9. Major – recipient plasma with donor red cells, detects recipient antibodies against donor cells; minor – donor plasma with recipient cells. The minor is no longer routine because donor plasma is antibody-screened and red cell concentrates contain little plasma.
+10. Immediate-spin is acceptable when the antibody screen is negative and there is no history of clinically significant antibodies; AHG is required when the screen is positive or there is a history of such antibodies.
+11. Validated LIS that prevents ABO-incompatible issue, two concordant ABO/D determinations, negative current antibody screen and no history of significant antibodies, confirmed donor unit groups entered by barcode, no manual transcription.
+12. A – A or O; B – B or O; AB – AB, A, B or O; O – O only.
+13. Group O red cells (O D-negative for females of child-bearing potential or unknown sex; O D-positive acceptable for adult males per policy) and group AB plasma, switching to group-specific blood as soon as the group is known.
+14. Any five: intrauterine transfusion, neonatal exchange transfusion, Hodgkin lymphoma, stem cell transplant, purine analogue therapy such as fludarabine, congenital immunodeficiency, directed donations from relatives, HLA-matched platelets.
+15. Stop the transfusion, keep the line open with saline, check the patient identity and unit label, inform the doctor and blood centre, monitor and treat the patient, send the unit, giving set and post-transfusion blood and urine samples, and report to haemovigilance.
+
+=== Unit 5 – Quality: Study Notes
+## What you will learn in this unit
+- Quality management principles in the blood centre and transfusion laboratory
+- Quality control of reagents – antisera, reagent red cells and AHG
+- Quality control and maintenance of equipment
+- Internal quality control (IQC) and external quality assessment (EQAS)
+- Records, documentation and traceability
+- Common errors in immunohaematology and how to prevent them
+
+> Why this matters to you: in transfusion, a single error can be fatal and many errors leave no visible trace until a patient is harmed. A quality system makes sure that every reagent works, every machine is accurate, every result can be traced and every mistake is learned from.
+
+## 1. Quality management in transfusion
+- **Quality management system (QMS)** – the organisational structure, responsibilities, procedures, processes and resources for **ensuring quality**. Key elements (based on **ISO 15189** for medical laboratories, **ISO 9001**, **AABB Standards**, **WHO** guidance and in India **NABH Standards for Blood Centres and Transfusion Services**):
+  - **Organisation and management** – quality policy, quality manager, defined responsibilities.
+  - **Personnel** – qualified, trained and **competency-assessed** staff; continuing education.
+  - **Equipment** – selection, validation, calibration, maintenance.
+  - **Reagents and supplies** – qualification, acceptance testing, storage, QC.
+  - **Process control** – **standard operating procedures (SOPs)** for every procedure; validation of methods.
+  - **Documents and records** – controlled documents; accurate, traceable records.
+  - **Occurrence (incident) management** – reporting deviations, errors and near misses; investigation; **corrective and preventive action (CAPA)**.
+  - **Internal audits** and **management review**.
+  - **Process improvement** – using indicators and audit findings.
+  - **Facilities and safety** – biosafety, waste disposal, environmental monitoring.
+- **Good Manufacturing Practice (GMP)** – blood components are regulated as **biological medicines** in many countries (including India under the **Drugs and Cosmetics Act**), so blood centres must follow GMP principles.
+- **Quality control (QC)** vs **quality assurance (QA)**:
+  - **QC** – the **operational techniques** to check that **reagents, equipment and tests** perform as expected (e.g. daily reagent checks).
+  - **QA** – the **overall system** of planned activities to ensure that the **whole process** delivers safe, effective products and reliable results (includes QC, training, audits, documentation).
+
+## 2. Reagent quality control
+- **On receipt of each new lot (acceptance testing)**: check **licence, labelling, expiry date, storage temperature during transport**, appearance (no turbidity, precipitate or contamination); test with **known positive and negative cells** before putting into use; record lot numbers.
+- **Daily (or each day of use) QC** – each **antiserum and reagent cell** is tested with **known positive and negative controls**.
+
+| Reagent | QC test | Expected result |
+|---|---|---|
+| **Anti-A** | Test with **A1 cells** (positive), **A2B or A2 cells** (weak positive – checks potency in some protocols) and **B or O cells** (negative) | A1 positive (3+ to 4+), B/O negative |
+| **Anti-B** | Test with **B cells** (positive) and **A1 or O cells** (negative) | B positive, A/O negative |
+| **Anti-A,B** | Test with A and B cells (positive) and O cells (negative) | Positive with A and B |
+| **Anti-D** | Test with **D-positive cells** (ideally R1r – single-dose D) and **D-negative cells** (rr) | R1r positive, rr negative |
+| **Reagent A1 and B cells** | Test with known **anti-A and anti-B** (and check appearance – no haemolysis) | Correct reactions |
+| **AHG** | Test with **IgG-sensitised cells** (positive) and unsensitised cells (negative) | Positive with sensitised, negative with unsensitised |
+| **Antibody screening cells** | Test with a **weak anti-D** (e.g. about 0.1 IU/ml) or other weak antibody control by IAT | Weak positive with D+ cells – checks sensitivity of the whole IAT system |
+| **LISS and saline** | pH and appearance; saline pH about **6.5–7.5** | Within limits |
+| **Gel cards** | Check for drying, bubbles, gel level, seal integrity, expiry; daily positive and negative controls | Correct reactions |
+
+- **Additional reagent tests** (at acceptance or periodically, per SOP and national guidelines):
+  - **Specificity** – reacts only with the correct antigen.
+  - **Avidity** – speed and strength of agglutination on a slide (e.g. anti-A should agglutinate A1 cells within about **10 seconds**, with 4+ strength).
+  - **Titre** – highest dilution giving 1+ agglutination (e.g. monoclonal anti-A and anti-B often **at least 1:256** with A1/B cells; anti-D at least 1:32 or as specified by the manufacturer or national standard).
+  - **Intensity**, **stability**, **sterility**.
+- **Preparation of in-house reagent cells** (where done): from **fresh**, ABO-confirmed donor blood, **washed**, suspended to the correct strength, labelled with preparation date and **used within the validated period** (often 24 hours for in-house saline suspensions); pooled A1 or B cells from at least two to three donors are sometimes used.
+- **Storage**: antisera and reagent cells at **2–8 °C** in a monitored refrigerator, never frozen (unless specified), **not used beyond expiry**, kept away from direct light; **first expiry first out**.
+- **Records**: reagent name, manufacturer, lot number, expiry, date received and opened, QC results, the person performing QC and corrective actions taken for failures.
+
+## 3. Equipment quality control
+- **Equipment used in immunohaematology** and typical checks:
+
+| Equipment | Checks and frequency (typical – follow SOP and manufacturer) |
+|---|---|
+| **Blood bank refrigerators (2–6 °C)** for red cells | **Continuous temperature monitoring** with recording chart or data logger; manual reading at least **twice daily**; **audible and visual alarms** tested regularly (alarm set to sound before unsafe temperature – e.g. at 2 °C and 6 °C); backup power; defrosting and cleaning schedule |
+| **Reagent refrigerators (2–8 °C)** | Temperature recorded at least daily |
+| **Plasma freezers (−25 °C or colder; −30 °C or colder in some standards)** | Continuous monitoring and alarms; daily recording |
+| **Platelet incubator and agitator (20–24 °C)** | Temperature recorded every 4 hours or continuously; agitation speed checked (about 60–70 strokes per minute) |
+| **Serological centrifuges** | **Calibration** of speed (tachometer) and timer at installation, after repair and periodically (e.g. 3–6 monthly); **functional calibration** to determine optimal spin times for immediate-spin and AHG tests; cleaning |
+| **Cell washer (automated)** | Saline fill volume, complete decanting, AHG addition checks; daily or as specified |
+| **Water baths and incubators (37 °C)** | Temperature recorded daily (37 ± 1 °C); water level and cleanliness |
+| **Gel card centrifuge and incubator** | Daily functional check, temperature and speed checks; preventive maintenance |
+| **Automated analysers** | Daily start-up checks, IQC, maintenance logs, calibration by the service engineer |
+| **Thermometers and data loggers** | Calibration against a **reference (traceable) thermometer**, usually annually |
+| **Pipettes (automatic)** | Calibration checks of volume (gravimetric), e.g. 6–12 monthly |
+| **Blood transport boxes** | **Validation** that they keep the correct temperature (e.g. 2–10 °C for red cells) for the expected transport time |
+| **Plasma thawing bath** | Temperature 30–37 °C, cleanliness |
+| **Blood irradiator** | Dose mapping and dose verification (indicator labels), as per regulatory schedule |
+
+- **Equipment management**:
+  - **Qualification** at installation – **IQ (installation qualification), OQ (operational qualification) and PQ (performance qualification)**.
+  - **Preventive maintenance** schedule and **annual maintenance contract (AMC)**.
+  - **Equipment log** for each item – identification, location, service, repairs, calibration, breakdowns.
+  - **Out-of-range or failure**: label as **"out of service"**, move components to backup storage, assess the impact on products and results (quarantine if needed), repair, re-validate before use, document.
+
+## 4. Internal quality control and external quality assessment
+- **Internal quality control (IQC)** – testing **control samples of known reactivity** along with patient samples to confirm the **whole test system** (reagents, equipment, technique) works correctly **each day or each run**.
+  - **ABO/D grouping IQC** – known group samples (e.g. A1 D-positive, B D-negative or O D-negative), tested at least **once daily** (or each run on analysers), with expected reactions in both forward and reverse grouping.
+  - **Antibody screening/IAT IQC** – a **weak anti-D** (and sometimes a weak other antibody, e.g. anti-Fyᵃ or anti-K) as a positive control and an inert serum as a negative control.
+  - **Crossmatch** – IAT controls as for screening.
+  - **DAT** – positive (IgG-sensitised and C3d-coated cells) and negative controls.
+  - Results recorded; **failure** → do not release results; investigate (reagent, equipment, technique), correct and **repeat patient tests** performed since the last acceptable control.
+- **External quality assessment scheme (EQAS)** / **proficiency testing (PT)** – an **external organisation** sends **unknown samples** to many laboratories, which test them as routine samples and report results; the organiser compares results and returns a **performance report**.
+  - Examples: **UK NEQAS Blood Transfusion Laboratory Practice**, **College of American Pathologists (CAP)** proficiency testing, regional schemes such as those for Asia-Pacific; in India, EQAS programmes are offered by institutions such as **AIIMS New Delhi, PGIMER Chandigarh, CMC Vellore, the ICMR-NIIH** and NBTC-supported regional centres.
+  - **Benefits**: an independent check of accuracy, comparison with peers, identification of systematic problems, staff education, **accreditation requirement** (NABH, NABL, ISO 15189).
+  - **Unsatisfactory performance** → investigate root cause, take corrective action, document.
+- **Competency assessment of staff** – at induction, after training and periodically (e.g. annually): direct observation, blind samples, review of records, written tests.
+- **Quality indicators** for transfusion services (examples): rate of sample **rejection** for mislabelling, **WBIT** rate, **turnaround time** for emergency issue, **C/T ratio**, **wastage** of components (expiry), **transfusion reaction** rate, **EQAS** performance, number of **near misses**, **traceability** rate (fate of every unit documented).
+
+## 5. Records and traceability
+- **"If it isn't written down, it wasn't done."** Records must be **accurate, complete, legible, contemporaneous** (made at the time), **attributable** (who did it), **indelible** and **secure** – the **ALCOA** principles (Attributable, Legible, Contemporaneous, Original, Accurate).
+- **Key records in immunohaematology**:
+  - **Donor records** – donor registration, screening, consent, collection, ABO/D, antibody screen, TTI testing results.
+  - **Component records** – preparation, labelling, storage, release, issue, discard.
+  - **Patient (recipient) records** – request forms, sample receipt, grouping, antibody screening and identification, crossmatch, units issued, special requirements, transfusion reactions.
+  - **QC and equipment records**, temperature charts, reagent logs.
+  - **Training and competency records**.
+  - **Incident and deviation reports**, CAPA.
+- **Traceability (vein-to-vein)** – the ability to **trace each unit** from the **donor** through collection, testing, processing, storage and issue **to the recipient** (or final disposal), and back. It is essential for:
+  - **Look-back** – if a donor is later found to be infected (e.g. HIV seroconversion), previous donations and their recipients can be traced and informed.
+  - **Investigation of transfusion reactions** and transfusion-transmitted infections.
+  - **Recall** of defective components or reagents.
+- **Traceability tools**: **unique donation identification number (DIN)** on every unit and sample (e.g. **ISBT 128** barcode standard used internationally), **barcoded patient wristbands**, **LIS** with audit trails, issue registers, and **confirmation of transfusion** (the **"fate" of each unit** returned to the blood centre – transfused, wasted, returned).
+- **Error correction in records**: a single line through the error so that it remains legible, the correction written beside it, with **initials, date and reason**; never use correction fluid or overwrite; electronic systems keep an **audit trail**.
+- **Retention**: blood centre and transfusion records are kept for long periods (e.g. **at least 30 years for traceability data** in the EU Blood Directive; in India, as specified by the Drugs and Cosmetics Rules and NBTC/NABH standards – commonly **at least 5 years** for many records, with longer retention for donor and recipient traceability).
+- **Confidentiality** – donor and patient information protected (data protection laws, e.g. **GDPR** in the EU, the **Digital Personal Data Protection Act, 2023** in India).
+
+## 6. Common errors in immunohaematology
+- **Haemovigilance data** (e.g. UK **SHOT – Serious Hazards of Transfusion**) consistently show that **most serious transfusion incidents are due to human error**, especially **identification failures** – at sample collection, in the laboratory and at the bedside. Many errors involve **multiple steps** (the "**Swiss cheese**" model – several defences fail together).
+
+| Stage | Common errors | Prevention |
+|---|---|---|
+| **Pre-analytical (request and sample)** | Wrong patient sampled (**WBIT**), mislabelled or unlabelled sample, pre-labelled tubes, wrong request details, haemolysed or diluted sample, old sample, special requirements not communicated | Positive patient ID and bedside labelling, **zero-tolerance** labelling policy, **two-sample rule** or electronic ID, training and competency of phlebotomists and nurses, clear request forms |
+| **Analytical (testing)** | Sample mix-up in the laboratory, wrong reagent added or reagent omitted, wrong cell suspension strength, incorrect centrifugation, misreading or misrecording results, failure to resolve discrepancies, failure to wash adequately or add check cells, missing weak antibodies, using expired or failed reagents | **One sample at a time**, label tubes before adding reagents, add serum/plasma first (so missed additions are visible) as per SOP, **calibrated** equipment, daily QC, **second-person checks** or automation with barcodes, never interpret discrepant results without resolution, careful reading and grading |
+| **Post-analytical (interpretation, issue, administration)** | **Transcription errors**, wrong unit labelled or issued, failure to check historical records and antibodies, special requirements missed, unit collected for the wrong patient, **bedside check omitted** – wrong blood given | LIS with **barcodes** and **electronic issue rules**, compatibility labels printed from LIS, pickup slips with patient identifiers, **bedside identity check** with two people or electronic system, transfusion within time limits, staff training |
+| **Storage and handling** | Units left out of the refrigerator, wrong storage temperature, expired units issued, units returned and re-issued without checks | Temperature monitoring and alarms, **30-minute rule** (or validated time) for returns, FEFO stock rotation, issue only on request |
+
+- **Specific technical pitfalls**:
+  - Reading **haemolysis as negative**.
+  - **Over-shaking** a tube and breaking weak agglutinates (false negative) or not resuspending properly (false positive).
+  - Ignoring a **weaker-than-expected** reaction or **mixed field**.
+  - Using **unwashed cells** in reverse grouping when rouleaux is present.
+  - Testing with reagents **at the wrong temperature** (cold reagents straight from the refrigerator may increase cold reactions – allow to reach room temperature).
+  - **Neglecting the autocontrol** or DAT in antibody investigations.
+  - Not checking for **recent transfusion**, **pregnancy**, **transplant** or **daratumumab** therapy.
+- **Error management**:
+  - **Report all errors and near misses** in a **no-blame (just) culture** – the purpose is learning, not punishment (though wilful negligence is handled separately).
+  - **Investigate** – **root cause analysis (RCA)** using tools such as the "5 Whys" and fishbone (Ishikawa) diagrams.
+  - **CAPA** – corrective action (fix the problem now) and preventive action (stop it happening again – e.g. change the process, add a barcode check, retrain).
+  - **Haemovigilance reporting** to the national system.
+  - **Monitor** indicators to confirm improvement.
+
+> In India: NABH accreditation for blood centres (Standards for Blood Banks/Blood Centres and Transfusion Services) requires a full quality system with QC of reagents and equipment, IQC and EQAS participation, documentation and traceability; the **Drugs and Cosmetics Rules** specify record-keeping and storage requirements; and the **Haemovigilance Programme of India** collects adverse reaction and error reports nationally.
+
+## Summary
+- A quality management system covers organisation, trained and competent staff, validated equipment, qualified reagents, SOPs, controlled documents and records, incident management with CAPA, audits and improvement; QC checks reagents, equipment and tests, while QA covers the whole system.
+- Reagents undergo acceptance testing and daily QC with known positive and negative cells (A1, B, R1r, rr, IgG-sensitised cells, weak anti-D); specificity, avidity, titre and sterility are checked; storage is at 2–8 °C with records of lot numbers and results.
+- Equipment – blood refrigerators (2–6 °C) with continuous monitoring and alarms, freezers, platelet incubators, centrifuges (calibrated), cell washers, water baths, analysers, thermometers, pipettes and transport boxes – is qualified, calibrated, maintained and documented.
+- IQC with known samples each day or run and EQAS/proficiency testing with unknown external samples confirm accuracy; staff competency and quality indicators (sample rejection, WBIT, wastage, reactions, EQAS) are monitored.
+- Records follow ALCOA principles and provide vein-to-vein traceability (DIN, ISBT 128, barcodes, LIS, unit fate) for look-back, investigation and recall; errors are corrected properly and records retained securely.
+- Most serious transfusion incidents come from human identification errors; prevent pre-analytical, analytical, post-analytical and storage errors with positive ID, zero tolerance, QC, barcodes, LIS rules, bedside checks, no-blame reporting, RCA and CAPA.
+
+## Check your understanding
+1. List eight elements of a quality management system in a blood centre.
+2. Distinguish quality control and quality assurance.
+3. Describe the daily QC of anti-A, anti-B, anti-D and AHG reagents.
+4. What are specificity, avidity and titre of an antiserum?
+5. What temperature range is required for a blood bank refrigerator and how is it monitored?
+6. Why and how are serological centrifuges calibrated?
+7. Define IQC and EQAS, giving an example of each.
+8. What should be done if a daily IQC result fails?
+9. What are the ALCOA principles?
+10. What is vein-to-vein traceability and why is it important?
+11. How should an error in a paper record be corrected?
+12. List common pre-analytical, analytical and post-analytical errors in immunohaematology.
+13. Describe the steps of error management after a near miss.
+
+## Answers
+1. Any eight: organisation and quality policy, trained competent personnel, equipment management, reagents and supplies control, SOPs and process control, document and record control, occurrence management with CAPA, internal audits and management review, process improvement, facilities and safety.
+2. QC – operational checks that reagents, equipment and tests work correctly (e.g. daily reagent tests); QA – the overall planned system (including QC, training, audit, documentation) that ensures the whole process gives safe, reliable results.
+3. Anti-A – A1 cells positive and B or O cells negative; anti-B – B cells positive and A1 or O negative; anti-D – R1r cells positive and rr negative; AHG – IgG-sensitised cells positive and unsensitised cells negative; results recorded with lot numbers.
+4. Specificity – reacting only with the target antigen; avidity – speed and strength of agglutination (e.g. anti-A agglutinating A1 cells within about 10 seconds); titre – highest dilution that still gives 1+ agglutination.
+5. 2–6 °C, monitored continuously by a chart recorder or data logger with alarms, manual readings at least twice daily and regular alarm checks.
+6. To ensure the correct speed and time give clear, reproducible reactions without false positives or negatives; checked with a tachometer and timer and by functional calibration of optimal spin times, at installation, after repair and periodically.
+7. IQC – testing control samples of known reactivity with patient samples daily (e.g. known A1 D-positive sample, weak anti-D for IAT); EQAS – external unknown samples tested and results compared by an outside organiser (e.g. UK NEQAS, CAP, AIIMS or PGIMER schemes).
+8. Do not release results, investigate the reagent, equipment and technique, correct the problem, repeat the control and repeat patient tests performed since the last acceptable control, and document.
+9. Attributable, Legible, Contemporaneous, Original, Accurate.
+10. The ability to trace every unit from donor to recipient (or disposal) and back; important for look-back after donor infection, investigation of reactions and infections, and recall of defective products.
+11. Draw a single line through the error so it remains legible, write the correction beside it with initials, date and reason; never use correction fluid or overwrite.
+12. Pre-analytical – WBIT, mislabelled or pre-labelled samples, wrong request, poor samples; analytical – sample mix-up, reagent omitted or wrong, wrong suspension, wrong centrifugation, misreading, unresolved discrepancies, inadequate washing, expired reagents; post-analytical – transcription errors, wrong unit labelled or issued, missed antibodies or special requirements, missed bedside check.
+13. Report in a no-blame culture, investigate with root cause analysis (5 Whys, fishbone), take corrective and preventive action, report to haemovigilance, and monitor indicators to confirm improvement.
+
+=== Practical Guide – Immunohaematology & Compatibility Testing
+## How to use this guide
+Perform these procedures in the immunohaematology laboratory under the supervision of a qualified technologist or medical officer, using practice and QC samples first and patient samples only when authorised. Follow your laboratory's SOPs, use gloves and a laboratory coat, treat all samples as potentially infectious and dispose of waste correctly. Your supervisor signs each item when you are competent. Critical items are marked ★.
+
+## 1. Sample handling and identification
+- ★ Checks a request form and sample against acceptance criteria (two identifiers, bedside labelling details, date and time, signature) and correctly rejects a mislabelled sample.
+- Compares a current result with the patient's historical record and explains the action for a difference.
+- Prepares a 3–5 % red cell suspension (tube) and a 0.8–1 % suspension (gel) from washed cells.
+
+## 2. Slide grouping
+- Performs a preliminary ABO and D slide grouping with anti-A, anti-B and anti-D, reading within the stated time, and explains why the slide result cannot be used as the final group.
+
+## 3. Tube grouping (forward and reverse)
+- ★ Performs ABO and D tube grouping with forward (anti-A, anti-B, anti-A,B, anti-D, control) and reverse (A1, B, O cells) tests, centrifuges correctly, resuspends gently, grades reactions 4+ to 0 and records them immediately.
+- ★ Interprets results correctly for at least 20 samples, including recognising and reporting discrepancies rather than guessing.
+- Investigates a simulated ABO discrepancy (e.g. A2 with anti-A1, cold agglutinin, rouleaux, weak reverse in an elderly patient) using appropriate techniques and documents the resolution.
+
+## 4. Gel grouping
+- ★ Performs ABO/D grouping on a column agglutination card: checks the card before use, adds cells and plasma in correct volumes, centrifuges, reads and grades the columns.
+- Recognises mixed field and explains its possible causes.
+- Records results and stores or images cards as per SOP.
+
+## 5. Antiglobulin tests
+- ★ Performs a DAT with polyspecific AHG and, if positive, with monospecific anti-IgG and anti-C3d, including correct washing and IgG-sensitised control cells for negative tests.
+- ★ Performs an IAT antibody screen with two or three screening cells and autocontrol by tube (LISS) and gel methods, with controls.
+- Uses an antigram to identify a single alloantibody from panel results using exclusion and the rule of three.
+
+## 6. Crossmatch
+- ★ Performs an immediate-spin crossmatch and an AHG crossmatch (tube or gel) for a recipient and donor unit, records the unit number and result, and labels a compatible unit correctly.
+- Selects ABO/D-compatible red cells and plasma for given recipient groups and for an emergency with unknown group.
+- Describes the bedside check and the immediate actions for a suspected transfusion reaction.
+
+## 7. Reagent and equipment QC
+- ★ Performs daily reagent QC for anti-A, anti-B, anti-D, reagent cells and AHG using known positive and negative cells and records lot numbers and results.
+- Determines the titre and avidity of an anti-A or anti-B reagent.
+- ★ Records refrigerator, freezer, incubator and water bath temperatures, checks alarms and describes the action for an out-of-range reading.
+- Performs (or observes) a functional centrifuge calibration and records it.
+- Takes part in an EQAS exercise and reviews the performance report with the supervisor.
+- Completes an incident report for a simulated near miss (e.g. mislabelled sample) with root cause and CAPA.
+
+## Self-check: am I ready?
+- I understand antigens, antibodies, immunoglobulin classes, complement and the factors affecting agglutination.
+- I can explain the ABO, Rh, Kell, Duffy, Kidd and MNS systems and the Bombay phenotype and their clinical importance.
+- I can perform and interpret slide, tube and gel ABO/D grouping and investigate discrepancies.
+- I can perform DAT, IAT, antibody screening and immediate-spin and AHG crossmatches with correct controls.
+- I can select compatible components, including in emergencies and for special requirements.
+- I can perform reagent and equipment QC, take part in IQC and EQAS, keep traceable records and prevent and report errors.

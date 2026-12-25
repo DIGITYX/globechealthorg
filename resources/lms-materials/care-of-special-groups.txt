@@ -1,0 +1,1076 @@
+SUBJECT: Care of Special Groups
+
+=== Unit 1 – Mother & Newborn: Study Notes
+## What you will learn in this unit
+- The signs of normal pregnancy and the purpose and schedule of antenatal care
+- Postnatal care of the mother and the danger signs after birth
+- Breastfeeding – benefits, positions, good attachment and common problems
+- Essential care of the newborn – warmth, cord, eyes, skin and feeding
+- Newborn danger signs that need immediate referral
+- Kangaroo mother care for small and low-birth-weight babies
+
+> Why this matters to you: most maternal and newborn deaths happen around the time of birth and in the first week of life, and many are preventable with simple, skilled care – keeping the baby warm, early breastfeeding, clean cord care and recognising danger signs early. As a care worker you will often be the person who notices that something is wrong.
+
+## 1. Normal pregnancy
+- **Pregnancy** lasts about **40 weeks (280 days)** from the first day of the **last menstrual period (LMP)**. It is divided into three **trimesters**: first (0–13 weeks), second (14–27 weeks) and third (28 weeks to birth).
+- **Expected date of delivery (EDD)** – **Naegele's rule**: add **9 months and 7 days** to the first day of the LMP (or subtract 3 months and add 7 days). Example: LMP 10 January → EDD 17 October.
+- A baby born **before 37 completed weeks** is **preterm**; **37–41 weeks** is **term**; **42 weeks or more** is **post-term**.
+
+| Type of sign | Examples |
+|---|---|
+| **Presumptive (felt by the woman)** | Missed period, nausea and vomiting ("morning sickness"), breast tenderness and enlargement, frequent urination, tiredness, quickening (first fetal movements felt at about 18–20 weeks) |
+| **Probable (found by examiner)** | Enlarging uterus, softening of the cervix, positive urine or blood pregnancy test (hCG), Braxton Hicks contractions, ballottement |
+| **Positive (certain)** | Fetal heart sounds heard (Doppler from about 10–12 weeks), fetal movements felt by the examiner, fetus seen on ultrasound |
+
+- **Normal physical changes**: weight gain (about **10–12.5 kg** in total for a woman of normal weight), enlarging abdomen, darker skin on the nipples and a line on the abdomen (**linea nigra**), stretch marks, mild ankle swelling, backache, heartburn, constipation, varicose veins.
+- **Danger signs in pregnancy – seek care immediately**:
+  - **Vaginal bleeding** at any stage.
+  - **Severe headache, blurred vision, swelling of face and hands, fits** (signs of **pre-eclampsia/eclampsia**).
+  - **Severe abdominal pain**.
+  - **Fever** or foul-smelling discharge.
+  - **Leaking of fluid** before labour (rupture of membranes).
+  - **Reduced or absent fetal movements**.
+  - **Breathlessness**, severe weakness or pallor (severe anaemia).
+  - **Convulsions** or loss of consciousness.
+
+## 2. Antenatal care (ANC)
+- **Antenatal care** is the care given by skilled health workers to pregnant women to ensure the best health for mother and baby. Its purposes are to:
+  - **Confirm** the pregnancy and estimate the EDD.
+  - **Detect and manage** problems early (anaemia, high BP, diabetes, infections, abnormal position of baby).
+  - **Prevent** disease (tetanus vaccination, iron and folic acid, malaria and HIV prevention where relevant).
+  - **Prepare for birth** – birth plan, place of delivery, transport, money, blood donor, recognising danger signs.
+  - **Counsel** on nutrition, rest, breastfeeding, family planning after birth.
+- **WHO 2016 ANC model** recommends a **minimum of eight contacts**: one in the first trimester (by 12 weeks), two in the second trimester (20 and 26 weeks) and five in the third trimester (30, 34, 36, 38 and 40 weeks).
+- **Routine checks at an ANC visit**:
+  - **History** – LMP, previous pregnancies, illnesses, symptoms.
+  - **Weight** and **height** (BMI at first visit).
+  - **Blood pressure** – a reading of **140/90 mmHg or more** is high.
+  - **Abdominal examination** – fundal height (in cm roughly equals weeks after 20 weeks), position of the baby, fetal heart rate (normal **110–160 beats per minute**).
+  - **Tests** – haemoglobin, blood group and Rh, urine (protein and sugar), blood sugar, HIV, syphilis, hepatitis B; ultrasound as advised.
+  - **Supplements** – **iron and folic acid** daily; **calcium** in the second half of pregnancy; **folic acid** ideally from before conception to prevent neural tube defects.
+  - **Tetanus–diphtheria (Td) vaccine** – two doses in the first pregnancy (or a booster if previously vaccinated).
+- **Role of the care worker**: help with weighing, measuring BP, collecting urine samples, recording findings accurately, explaining danger signs, encouraging the woman to attend all visits and supporting a healthy diet and rest.
+
+> In India: the government recommends **at least four ANC check-ups** (with the first in the first trimester) and encourages more; services are provided free under the **Janani Shishu Suraksha Karyakram (JSSK)**. The **Pradhan Mantri Surakshit Matritva Abhiyan (PMSMA)** offers a free check-up by a doctor on the **9th of every month**. **Janani Suraksha Yojana (JSY)** gives cash assistance for institutional delivery, and **Pradhan Mantri Matru Vandana Yojana (PMMVY)** gives maternity benefit. The **Mother and Child Protection (MCP) card** records ANC, delivery, immunisation and growth. ASHAs mobilise women for ANC and accompany them for delivery.
+
+## 3. Postnatal care of the mother
+- The **postnatal (postpartum) period** is the **six weeks (42 days)** after birth. Most maternal deaths occur in the **first 24–48 hours**, so close monitoring is vital.
+- **WHO recommends**: stay in the facility for at least **24 hours** after a normal birth, and **at least four postnatal contacts** – within 24 hours, on day 3 (48–72 hours), between days 7 and 14, and at 6 weeks.
+- **Monitoring the mother**:
+  - **Vital signs** – temperature, pulse, BP and respiration; every 15 minutes in the first hour, then as per protocol.
+  - **Uterus (fundus)** – should be **firm and contracted**, at about the level of the umbilicus after birth, shrinking by about 1 cm a day (**involution**) and no longer palpable abdominally by about 10–14 days. A **soft, boggy uterus** means a risk of bleeding – rub the fundus and call for help.
+  - **Lochia** (vaginal discharge after birth): **rubra** (red, days 1–3/4), **serosa** (pinkish-brown, days 4–10), **alba** (yellowish-white, up to 4–6 weeks). Heavy bleeding (soaking a pad in less than an hour), large clots or a **foul smell** are abnormal.
+  - **Perineum** – swelling, pain, stitches, signs of infection; keep clean and dry, change pads regularly, wash front to back.
+  - **Bladder and bowels** – encourage passing urine within 6 hours; a full bladder prevents the uterus from contracting.
+  - **Breasts** – check for engorgement, cracked nipples and mastitis.
+  - **Mood** – "baby blues" are common in the first two weeks (tearfulness, mood swings); persistent low mood, loss of interest, inability to care for the baby or thoughts of self-harm suggest **postnatal depression** – report it.
+- **Danger signs after birth (mother)**:
+  - **Heavy vaginal bleeding** (postpartum haemorrhage – **PPH**, the leading cause of maternal death worldwide).
+  - **Fever**, foul-smelling lochia, lower abdominal pain (**puerperal sepsis**).
+  - **Severe headache, blurred vision, fits** (postpartum eclampsia).
+  - **Painful, red, swollen calf** (deep vein thrombosis) or sudden breathlessness and chest pain (pulmonary embolism).
+  - **Painful, red, hot breast with fever** (mastitis or abscess).
+  - **Severe low mood**, confusion or thoughts of harming herself or the baby.
+- **Postnatal counselling**: nutrition (extra 500 kcal a day while breastfeeding), rest, hygiene, continuing iron and folic acid for six months, pelvic floor exercises, **family planning** (birth spacing of at least 24 months is advised), danger signs and when to return.
+
+> In India: postnatal home visits by **ASHAs** under **Home-Based Newborn Care (HBNC)** – on days 3, 7, 14, 21, 28 and 42 for institutional births (plus day 1 for home births) – check both mother and baby. Mothers stay at least **48 hours** after delivery in a facility where possible.
+
+## 4. Breastfeeding
+- **WHO and UNICEF recommendations**:
+  - **Start breastfeeding within one hour of birth** (early initiation) – skin-to-skin contact helps.
+  - **Exclusive breastfeeding for six months** – no water, honey, ghutti, animal milk or other foods; only breast milk (and medicines or vitamins if prescribed).
+  - **Continue breastfeeding up to two years or beyond** with safe, adequate complementary foods from six months.
+  - **Feed on demand** – day and night, usually **8–12 times in 24 hours**.
+- **Colostrum** – the thick, yellowish first milk of the first 2–3 days; rich in **antibodies, protein and vitamin A**; it is the baby's "first immunisation" and must **never be discarded**.
+- **Benefits of breastfeeding**:
+
+| For the baby | For the mother |
+|---|---|
+| Complete nutrition for six months | Helps the uterus contract and reduces bleeding |
+| Protection against diarrhoea, pneumonia and ear infections | Delays the return of fertility (lactational amenorrhoea) |
+| Lower risk of sudden infant death, obesity and diabetes later | Lower risk of breast and ovarian cancer and type 2 diabetes |
+| Better brain development and bonding | Saves money and time; always ready and at the right temperature |
+
+- **Breastfeeding positions**:
+  - **Cradle hold** – baby lies across the mother's lap, head in the crook of her arm on the same side as the breast.
+  - **Cross-cradle hold** – the opposite arm supports the baby; good for newborns and small babies because the mother controls the head.
+  - **Football (clutch) hold** – baby tucked under the arm on the same side, legs towards the mother's back; useful after caesarean section, for twins and for large breasts.
+  - **Side-lying** – mother and baby lie on their sides facing each other; useful at night and after caesarean section.
+  - **Laid-back (biological nurturing)** – mother leans back and the baby lies on her chest, allowing the baby to find the breast.
+- **Four key points of good positioning** (WHO/UNICEF):
+  1. The baby's **head and body are in a straight line**.
+  2. The baby's **body is close** to the mother.
+  3. The **whole body is supported** (not just the head and shoulders).
+  4. The baby **faces the breast**, with the **nose opposite the nipple**.
+- **Four signs of good attachment**:
+  1. **More areola visible above** the baby's mouth than below.
+  2. **Mouth wide open**.
+  3. **Lower lip turned outwards**.
+  4. **Chin touching the breast**.
+  - Also: slow, deep sucks with pauses, audible swallowing, and no pain for the mother.
+- **Signs the baby is getting enough milk**: at least **6 wet nappies a day** after day 5, regular yellow stools, baby content after feeds, regaining birth weight by **10–14 days** and steady weight gain.
+- **Common problems and help**:
+
+| Problem | Cause and help |
+|---|---|
+| **Sore or cracked nipples** | Usually poor attachment – correct the position; apply a little breast milk to the nipple after feeds; air dry |
+| **Breast engorgement** | Breasts full, hard and painful, often days 3–5 – feed frequently, express a little milk to soften the areola, warm compress before and cold after feeds |
+| **Blocked duct and mastitis** | Tender lump or red, hot area, sometimes with fever – keep breastfeeding from that side, gentle massage, rest, fluids; medical review for antibiotics if fever persists |
+| **"Not enough milk" worry** | Usually a perceived problem – more frequent feeding and good attachment increase supply; check weight and wet nappies |
+| **Flat or inverted nipples** | Good attachment matters more than nipple shape; use breast-shaping and try different positions |
+
+- **Expressing breast milk**: wash hands, massage the breast, place thumb and fingers on the edge of the areola, press back towards the chest and then together, rotate around the breast. Expressed milk keeps for about **4 hours at room temperature**, **up to 4 days in a refrigerator** (follow local guidance) and is given by **cup or paladai**, not a bottle.
+
+> In India: the **MAA (Mothers' Absolute Affection) programme** promotes breastfeeding through counselling by ASHAs and facility staff. India observes **World Breastfeeding Week (1–7 August)**. The **Infant Milk Substitutes (IMS) Act** restricts the promotion of formula and feeding bottles. Harmful practices to discourage gently include **discarding colostrum**, giving **honey, ghutti, sugar water or animal milk** before breastfeeding (pre-lacteal feeds) and **delayed initiation**.
+
+## 5. Essential care of the newborn
+- A normal term newborn weighs about **2.5–4 kg**, has a length of about **50 cm**, head circumference about **33–35 cm**, **heart rate 110–160/min** and **respiratory rate 40–60/min**; normal axillary temperature **36.5–37.5 °C**.
+- **Immediate care at birth** (WHO Essential Newborn Care):
+  - **Dry the baby thoroughly** with a warm cloth immediately; remove the wet cloth.
+  - **Check breathing** – most babies cry or breathe on their own; if not, call for help and start resuscitation (Helping Babies Breathe – "the Golden Minute").
+  - **Skin-to-skin contact** on the mother's chest, covered with a dry cloth and a cap.
+  - **Delayed cord clamping** – wait **1–3 minutes** before clamping (unless resuscitation is needed).
+  - **Early breastfeeding** within the first hour.
+  - **Vitamin K** injection (1 mg IM; 0.5 mg for babies under 1.5 kg) to prevent bleeding.
+  - **Eye care** – clean the eyes; apply eye prophylaxis as per local policy.
+  - **Identification** – name band on the baby matching the mother.
+  - **Weigh** and examine the baby; record.
+  - **Birth-dose vaccines** – BCG, OPV-0 and hepatitis B birth dose (see Unit 2).
+
+### Warmth (the warm chain)
+- Newborns lose heat very quickly (large surface area, little fat) and **hypothermia** (axillary temperature **below 36.5 °C**) increases illness and death, especially in small babies.
+- **The warm chain**: warm delivery room (at least **25–28 °C**), immediate drying, skin-to-skin contact, early breastfeeding, **delay bathing for at least 24 hours** (WHO), appropriate clothing and cap, mother and baby kept together (rooming-in), warm transport, warm resuscitation, training and awareness.
+- **How to check warmth**: feel the baby's **feet** – warm feet mean the baby is warm enough; cold feet and a warm abdomen indicate cold stress; cold feet and cold abdomen mean hypothermia. Measure with a thermometer to confirm.
+- Avoid **overheating** too – do not put the baby in direct sun or close to a heater.
+
+### Cord care
+- **Dry cord care** – keep the stump **clean and dry**, leave it uncovered or loosely covered by a clean nappy folded below it.
+- **Do not apply** anything to the cord (ash, oil, cow dung, turmeric, powder) – these cause infection and **neonatal tetanus**.
+- **Chlorhexidine (7.1 % digluconate)** gel is recommended by WHO in settings with high neonatal mortality or where harmful substances are commonly applied – follow local policy.
+- The stump usually **falls off in 5–15 days**.
+- **Danger signs**: redness spreading to the skin around the umbilicus, pus, foul smell or bleeding.
+
+### Eye care
+- Clean each eye from the **inner to the outer corner** with a separate piece of sterile cotton moistened with sterile water or saline.
+- Report **swelling, redness or pus** – may be neonatal conjunctivitis (ophthalmia neonatorum), which needs urgent treatment.
+
+### Skin care and bathing
+- **Vernix caseosa** (white, cheesy coating) protects the skin – do not scrub it off.
+- **Delay the first bath for at least 24 hours** (or at least 6 hours if cultural reasons make this difficult); for small or low-birth-weight babies, delay longer and use **sponge baths** until stable.
+- Bathe quickly in a warm room with warm water (about **37 °C**, test with the elbow), dry immediately and dress warmly.
+- **Common normal findings**: milia (tiny white spots on the nose), erythema toxicum (blotchy rash), Mongolian blue spots on the lower back, peeling skin in term babies – all harmless.
+- **Jaundice**: yellow skin is common on days 2–5 (physiological), but jaundice **within 24 hours of birth**, spreading to the **palms and soles**, or lasting **more than 2 weeks** (3 weeks in preterm babies) needs urgent assessment.
+- **Nappy care**: change frequently, clean the area with water, dry well; first stool (**meconium**, black-green and sticky) should be passed within **24 hours** and urine within **24 hours**.
+
+### Safe sleep
+- Place babies to sleep **on their back**, on a firm, flat surface, without pillows, soft toys or loose blankets, in the same room as the parents, and away from tobacco smoke – reduces the risk of **sudden infant death syndrome (SIDS)**.
+
+## 6. Newborn danger signs
+- WHO **Integrated Management of Childhood Illness (IMCI)** – a newborn with **any** of these signs needs **urgent referral** to a hospital:
+
+| Danger sign | What you see |
+|---|---|
+| **Not feeding well** | Unable to suck or stopped feeding well |
+| **Convulsions** | Fits, jerking movements or stiffness |
+| **Fast breathing** | **60 breaths per minute or more** (count for a full minute) |
+| **Severe chest indrawing** | Lower chest wall pulls in when the baby breathes in |
+| **Fever** | Temperature **37.5 °C or above** |
+| **Low temperature** | Temperature **below 35.5 °C** (or feels cold) |
+| **Movement only when stimulated or no movement at all** | Lethargic or unconscious |
+
+- **Other warning signs**: **yellow palms and soles**, jaundice in the first 24 hours, umbilical redness extending to the skin, many or severe skin pustules, **bleeding**, **vomiting everything** or bile-stained (green) vomiting, **swollen abdomen**, no stool or urine in 24 hours, **grunting**, **cyanosis** (blue colour), very small baby (under 1.5 kg) or difficulty breathing.
+- **While arranging referral**: keep the baby **warm** (skin-to-skin), continue **breastfeeding** or give expressed breast milk if the baby can swallow, inform the receiving facility and record what you saw.
+
+> In India: the **Facility Based Newborn Care** network includes **Newborn Care Corners (NBCC)** in every delivery point, **Newborn Stabilisation Units (NBSU)** at FRUs and **Special Newborn Care Units (SNCU)** at district hospitals. ASHAs use the HBNC checklist to identify danger signs and refer babies; **Home-Based Care for Young Children (HBYC)** extends visits to 15 months. The **India Newborn Action Plan (INAP)** aims to bring neonatal mortality to a single digit.
+
+## 7. Kangaroo mother care (KMC)
+- **Kangaroo mother care** is the care of preterm or low-birth-weight (LBW) babies through **continuous skin-to-skin contact** with the mother (or another family member), **exclusive breastfeeding** and **early discharge with close follow-up**. It was developed in **Bogotá, Colombia (1978)** and is now recommended by WHO for **all babies with a birth weight of 2 kg or less** (WHO 2022 recommendation: start **immediately after birth**, even before the baby is stable, if possible).
+- **Low birth weight** – birth weight **under 2.5 kg**; **very low birth weight** – under 1.5 kg; **extremely low birth weight** – under 1 kg.
+- **Benefits**: keeps the baby **warm**, reduces **infections and deaths** (by about a third or more in studies), improves **breastfeeding and weight gain**, stabilises breathing and heart rate, improves bonding and **reduces maternal stress** and hospital stay.
+- **How to provide KMC**:
+  1. The mother wears a front-opening blouse or gown; the baby wears only a **cap, nappy and socks**.
+  2. Place the baby **upright between the mother's breasts**, chest to chest, head turned to one side and slightly extended so the airway is open.
+  3. The baby's hips are flexed and legs in a "frog" position.
+  4. Secure the baby with a **binder, cloth or KMC bag** that supports the bottom; cover with the mother's clothing or a shawl.
+  5. Continue for as many hours as possible – ideally **at least 8–20 hours a day**, gradually towards continuous; fathers and other family members can take turns.
+  6. Breastfeed frequently; if the baby cannot suck, give expressed breast milk by cup, paladai or tube.
+  7. The mother can sleep in a reclined position (about 15–30 degrees).
+- **Monitor**: breathing (watch for pauses – apnoea), colour, temperature, feeding and daily weight; teach the mother to recognise danger signs.
+- **Stopping KMC**: usually when the baby reaches about **2.5 kg** or becomes restless and uncomfortable in the KMC position.
+
+> In India: KMC is promoted in SNCUs and **KMC wards/lounges** under the National Health Mission, with **community KMC** follow-up by ASHAs. India has one of the largest numbers of LBW babies in the world, so KMC is one of the most important low-cost interventions.
+
+## Summary
+- Pregnancy lasts about 40 weeks from the LMP (EDD by Naegele's rule); signs are presumptive, probable and positive; danger signs include bleeding, severe headache or blurred vision, fits, severe pain, fever, leaking fluid and reduced fetal movements.
+- WHO recommends at least eight ANC contacts (India: at least four) with BP, weight, abdominal examination, blood and urine tests, iron–folic acid, calcium, Td vaccine and birth preparedness.
+- Postnatal care covers vital signs, a firm uterus, lochia, perineum, bladder, breasts and mood; danger signs include PPH, sepsis, eclampsia, DVT, mastitis and severe depression.
+- Breastfeeding should begin within one hour, be exclusive for six months and continue to two years; good positioning (straight, close, supported, facing) and attachment (more areola above, wide mouth, lip out, chin touching) prevent most problems.
+- Essential newborn care: drying, skin-to-skin, delayed cord clamping, early breastfeeding, vitamin K, the warm chain, dry cord care, eye care, delayed bathing and safe sleep.
+- IMCI newborn danger signs – poor feeding, convulsions, fast breathing (60+), severe chest indrawing, fever or low temperature, reduced movement – require urgent referral.
+- KMC (continuous skin-to-skin, exclusive breastfeeding, close follow-up) is recommended for all babies of 2 kg or less and greatly reduces deaths.
+
+## Check your understanding
+1. Calculate the EDD for a woman whose LMP was 5 March.
+2. List three presumptive, two probable and two positive signs of pregnancy.
+3. List eight danger signs in pregnancy.
+4. How many ANC contacts does WHO recommend, and what routine checks are done?
+5. Describe the three types of lochia and what makes lochia abnormal.
+6. List five danger signs in the mother after birth.
+7. What are the four key points of good positioning and the four signs of good attachment in breastfeeding?
+8. List the elements of the warm chain.
+9. How should the umbilical cord be cared for?
+10. List the IMCI newborn danger signs.
+11. What is kangaroo mother care and for which babies is it recommended?
+
+## Answers
+1. 12 December (add 9 months and 7 days).
+2. Presumptive – missed period, nausea and vomiting, breast changes, frequent urination, quickening; probable – enlarging uterus, positive hCG test, softened cervix, Braxton Hicks contractions; positive – fetal heart sounds, fetus on ultrasound, fetal movements felt by the examiner.
+3. Vaginal bleeding, severe headache, blurred vision, swelling of face and hands, convulsions, severe abdominal pain, fever, leaking fluid, reduced fetal movements, breathlessness or severe pallor.
+4. At least eight contacts; history, weight, BP, abdominal examination with fundal height and fetal heart, haemoglobin, blood group, urine protein and sugar, blood sugar, HIV, syphilis and hepatitis B tests, iron–folic acid and calcium, Td vaccine and counselling on danger signs and birth preparedness.
+5. Rubra – red, days 1–3/4; serosa – pinkish-brown, days 4–10; alba – yellowish-white, up to 4–6 weeks; abnormal if very heavy, contains large clots, is foul-smelling or returns to red after it has become pale.
+6. Any five: heavy bleeding, fever with foul lochia, severe headache or blurred vision or fits, painful swollen calf, breathlessness or chest pain, painful red breast with fever, severe low mood or thoughts of harm.
+7. Positioning – head and body in line, body close, whole body supported, facing the breast with the nose opposite the nipple; attachment – more areola above the mouth than below, mouth wide open, lower lip turned out, chin touching the breast.
+8. Warm delivery room, immediate drying, skin-to-skin contact, early breastfeeding, delayed bathing, appropriate clothing and cap, rooming-in, warm transport, warm resuscitation, training and awareness.
+9. Keep it clean and dry, leave it uncovered or below the nappy, apply nothing (chlorhexidine only where policy says), and report redness, pus, smell or bleeding.
+10. Not feeding well, convulsions, fast breathing (60/min or more), severe chest indrawing, fever 37.5 °C or above, temperature below 35.5 °C, and movement only when stimulated or no movement.
+11. Continuous skin-to-skin contact with the mother, exclusive breastfeeding and early discharge with close follow-up; recommended for all babies with a birth weight of 2 kg or less.
+
+=== Unit 2 – Children: Study Notes
+## What you will learn in this unit
+- Normal growth and how it is measured and plotted
+- Developmental milestones from birth to five years
+- Caring for a child in hospital – needs, play and communication
+- Child safety and safeguarding
+- The immunisation schedule
+- Recognising and managing fever and dehydration in children
+
+> Why this matters to you: children are not small adults. Their bodies, illnesses, emotions and needs differ at each age. Knowing what is normal helps you recognise what is not, and caring for a child always means caring for the family as well.
+
+## 1. Growth
+- **Growth** is the increase in **size** (weight, length/height, head circumference); **development** is the gain of **skills and functions** (motor, language, social, cognitive).
+- **Normal growth patterns**:
+
+| Measure | Typical pattern |
+|---|---|
+| **Weight** | Birth weight about 3 kg; may lose up to **10 %** in the first week, regained by 10–14 days; **doubles by 4–5 months**, **triples by 1 year**, about **four times by 2 years** |
+| **Length/height** | About 50 cm at birth; **75 cm at 1 year**; about **100 cm at 4 years**; then about 5–6 cm a year until puberty |
+| **Head circumference** | About **34–35 cm** at birth; about **45–46 cm at 1 year**; the anterior fontanelle closes by **12–18 months** |
+
+- **Measuring correctly**:
+  - **Weight** – use a calibrated baby scale for infants (naked or in a dry nappy) and a standing scale for older children; zero the scale; record to the nearest 10–100 g.
+  - **Length** – measure **lying down (recumbent)** with a length board for children **under 2 years** (two people – one holds the head against the headboard); **standing height** for children 2 years and over, without shoes.
+  - **Head circumference** – non-stretch tape around the widest part (just above the eyebrows and ears, around the back of the head).
+  - **Mid-upper arm circumference (MUAC)** – for children **6–59 months**: a MUAC **under 11.5 cm** indicates **severe acute malnutrition (SAM)**; 11.5–12.5 cm indicates moderate acute malnutrition.
+- **Growth charts**: the **WHO Child Growth Standards (2006)** describe how healthy, breastfed children grow under good conditions anywhere in the world; separate charts exist for boys and girls.
+  - Plot **weight-for-age**, **length/height-for-age** and **weight-for-length/height** at each visit and join the dots.
+  - The **direction of the line** matters more than one reading – a line rising parallel to the reference curves is good; a **flat or falling line** needs action.
+  - **Z-scores**: **below −2** = underweight, stunted or wasted (depending on the chart); **below −3** = severe.
+- **Forms of undernutrition**:
+  - **Stunting** – low height-for-age (chronic undernutrition).
+  - **Wasting** – low weight-for-height (acute undernutrition).
+  - **Underweight** – low weight-for-age (combination).
+  - **Overweight/obesity** – high weight-for-height or BMI-for-age – a growing problem worldwide.
+
+> In India: the **Mother and Child Protection card** contains WHO growth charts; growth monitoring is done at **Anganwadi centres** under **ICDS/Poshan Abhiyaan**. NFHS-5 (2019–21) found about **35 % of children under five stunted**, **19 % wasted** and **32 % underweight**. Children with SAM and complications are treated in **Nutrition Rehabilitation Centres (NRCs)**.
+
+## 2. Developmental milestones
+- **Milestones** are skills that most children achieve by a certain age. Children vary, but **marked delay** in any area or **loss of skills already gained** (regression) needs assessment.
+
+| Age | Gross motor | Fine motor | Language | Social |
+|---|---|---|---|---|
+| **6–8 weeks** | Lifts head briefly when prone | Follows objects with eyes | Coos | **Social smile** (by 6–8 weeks) |
+| **3–4 months** | **Holds head steady** | Hands to mouth, grasps rattle | Laughs, squeals | Recognises mother |
+| **6 months** | **Sits with support**, rolls over | Reaches and transfers objects hand to hand | Babbles ("ba", "da") | Responds to name; **stranger anxiety** begins (6–9 months) |
+| **9 months** | **Sits without support**, crawls, pulls to stand | **Pincer grasp** begins | "Mama", "dada" (non-specific) | Waves bye-bye, plays peek-a-boo |
+| **12 months** | **Walks with support** or a few steps alone | Neat pincer grasp, releases objects | **1–2 words with meaning** | Plays simple games, imitates |
+| **18 months** | **Walks well**, climbs stairs with help | Scribbles, tower of 3–4 cubes | **10–20 words**, points to body parts | Feeds self with spoon, copies household tasks |
+| **2 years** | **Runs**, kicks ball | Tower of 6–7 cubes, turns pages | **Two-word phrases** | Parallel play, beginning of toilet training |
+| **3 years** | Rides tricycle, climbs stairs alternating feet | Copies a circle | **Short sentences**, knows name and sex | Plays with others, shares |
+| **4–5 years** | Hops, skips | Copies a cross (4) and triangle (5), dresses self | Tells stories, counts | Cooperative play, understands rules |
+
+- **Red flags** – refer for assessment: no social smile by **2 months**, no head control by **4 months**, not sitting by **9 months**, not walking by **18 months**, no words by **16–18 months**, no two-word phrases by **2 years**, **loss of skills** at any age, not responding to sound or name, poor eye contact, persistent floppiness or stiffness.
+
+> In India: the **Rashtriya Bal Swasthya Karyakram (RBSK)** screens children from birth to 18 years for the "**4 Ds**" – **Defects at birth, Diseases, Deficiencies and Developmental delays including disabilities** – through mobile health teams and **District Early Intervention Centres (DEIC)**.
+
+## 3. The hospitalised child
+- Hospital can be frightening for children – unfamiliar people, pain, separation from family and loss of routine.
+- **Reactions to hospitalisation by age**:
+  - **Infants (under 1 year)** – distress at separation after about 6 months, disturbed feeding and sleep.
+  - **Toddlers (1–3 years)** – **separation anxiety** is strongest: **protest** (crying, clinging), **despair** (quiet, withdrawn) and **detachment** (seems to accept, but has lost trust) – described by Robertson and Bowlby. **Regression** (bed-wetting, baby talk) is common.
+  - **Preschoolers (3–6 years)** – fear of **bodily injury and pain**; may believe illness is a **punishment**; magical thinking.
+  - **School-age (6–12 years)** – fear of **loss of control**, missing school and friends; want explanations.
+  - **Adolescents** – concern about **privacy, body image, independence** and peers; may hide fears.
+- **Family-centred care**: the family is the constant in the child's life. Encourage **parents to stay** (rooming-in), involve them in care (feeding, bathing, comfort), share information honestly, respect their knowledge of the child and their culture.
+- **Atraumatic care** – minimise physical and emotional distress: prepare the child for procedures, use **topical anaesthetic** creams, sugar water or breastfeeding for infants during needle procedures, distraction, **comfort positions** (child held on the parent's lap) rather than restraint, and do painful procedures in a **treatment room**, not the bed ("the bed is a safe place").
+- **Pain assessment in children**: use age-appropriate tools – **FLACC** (Face, Legs, Activity, Cry, Consolability) for infants and non-verbal children; **Wong–Baker FACES** for children about 3 years and above; **numerical scale (0–10)** for older children.
+- **Safety in the ward**: cot sides up, correct name band, safe storage of medicines, **weight-based medicine doses** double-checked, no small objects for young children, supervision in play areas.
+
+## 4. Play and communication
+- **Play is the work of children** – it supports development and helps children cope with illness.
+- **Uses of play in hospital**:
+  - **Normal play** – keeps routine and development going.
+  - **Therapeutic play** – helps children express feelings (drawing, puppets, doll play).
+  - **Preparation play** – using dolls and real or toy equipment (stethoscope, bandage, mask) to explain procedures.
+  - **Distraction** – bubbles, music, stories, videos, counting games during procedures.
+- **Play by age**: infants – rattles, mobiles, faces, peek-a-boo; toddlers – push-pull toys, blocks, simple puzzles; preschoolers – pretend play, drawing, stories; school-age – board games, crafts, reading; adolescents – music, phones, games and contact with friends.
+- **Communicating with children**:
+  - Get down to the child's **eye level**, smile and use their **name**.
+  - Use **simple, honest language** suited to age; avoid frightening words ("cut", "dye", "shot").
+  - Tell the truth about pain – "This will feel like a sharp pinch, and then it will be over" – never say "it won't hurt" if it will.
+  - Give **choices** where possible ("Which arm shall we use?").
+  - **Listen** and take the child's fears seriously; praise cooperation.
+  - Respect **adolescents' privacy** and offer to speak with them alone; explain confidentiality and its limits.
+  - **Consent**: parents or guardians give consent for children; older children should be involved in decisions (**assent**); in some countries mature minors may consent for themselves (e.g. **Gillick competence** in the UK).
+
+## 5. Safety and safeguarding
+- **Common childhood injuries**: **falls**, **burns and scalds**, **drowning**, **poisoning** (kerosene, medicines, cleaning agents), **choking** on small objects, **road traffic injuries** and **dog bites**.
+- **Prevention**: supervision, cot sides and stair gates, keeping hot liquids and matches out of reach, covering wells and water tanks, locked storage for medicines and chemicals, age-appropriate toys (no small parts under 3 years), child car seats and helmets, safe sleep.
+- **Safeguarding** – protecting children from **abuse and neglect** and promoting their welfare. Everyone who works with children has a **duty** to act on concerns.
+- **Types of child abuse**:
+
+| Type | Possible signs |
+|---|---|
+| **Physical abuse** | Bruises in unusual places (face, ears, neck, back, buttocks), bruises on a non-mobile baby, patterned marks (hand, belt), burns (cigarette, immersion), fractures in infants, explanation that does not fit the injury, delay in seeking care |
+| **Sexual abuse** | Genital pain, bleeding or infection, sexualised behaviour unusual for age, pregnancy in a young girl, fear of a particular person, the child telling you |
+| **Emotional abuse** | Constant criticism or rejection, fearfulness, withdrawal, low self-esteem, delayed development |
+| **Neglect** | Poor growth, dirty and unsuitable clothing, untreated illness, missed immunisations, left alone or unsupervised, hunger |
+
+- **What to do if you have a concern**:
+  1. **Listen** calmly if a child tells you; do not show shock; **do not promise to keep it secret**.
+  2. **Do not ask leading questions** or investigate yourself.
+  3. **Record** exactly what you saw and what was said, in the child's words, with date and time.
+  4. **Report immediately** to your supervisor or the designated safeguarding lead, following your organisation's policy.
+  5. If the child is in immediate danger, contact the police or child helpline.
+
+> In India: the **Protection of Children from Sexual Offences (POCSO) Act, 2012** makes it **mandatory** for anyone (including health workers) who knows of sexual abuse of a child to **report** it to the police or the Special Juvenile Police Unit – failure to report is an offence. The **Juvenile Justice (Care and Protection of Children) Act, 2015** covers children in need of care and protection. **CHILDLINE 1098** (now integrated with the emergency number **112**) provides 24-hour help.
+
+## 6. Immunisation
+- **Immunisation** protects children from serious diseases by stimulating the immune system with vaccines. It is one of the most cost-effective health interventions.
+- WHO and every country publish a **national schedule**. The Indian Universal Immunization Programme schedule is given below as an example – always follow your national schedule.
+
+| Age | Vaccines (India UIP) |
+|---|---|
+| **Birth** | BCG, OPV-0 (zero dose), Hepatitis B birth dose (within 24 hours) |
+| **6 weeks** | OPV-1, Pentavalent-1 (DPT + Hep B + Hib), Rotavirus-1, fIPV-1, PCV-1 |
+| **10 weeks** | OPV-2, Pentavalent-2, Rotavirus-2 |
+| **14 weeks** | OPV-3, Pentavalent-3, Rotavirus-3, fIPV-2, PCV-2 |
+| **9–12 months** | MR-1 (measles–rubella), JE-1 (endemic districts), PCV booster, fIPV-3, Vitamin A (1st dose) |
+| **16–24 months** | MR-2, DPT booster-1, OPV booster, JE-2 (endemic districts), Vitamin A (2nd dose; then every 6 months up to 5 years) |
+| **5–6 years** | DPT booster-2 |
+| **10 years and 16 years** | Td (tetanus and adult diphtheria) |
+
+- **Cold chain** – vaccines must be stored at **+2 to +8 °C** (in an ice-lined refrigerator at the facility and vaccine carriers with ice packs in the field); never freeze freeze-sensitive vaccines (e.g. Pentavalent, Hep B, PCV); check the **vaccine vial monitor (VVM)** before use – discard if the inner square is the same colour as or darker than the outer circle.
+- **Safe injection** – one new **auto-disable (AD) syringe** for each injection; dispose of it in a puncture-proof container without recapping.
+- **After vaccination**: ask the family to wait **30 minutes** for observation; explain common mild reactions (fever, pain and swelling at the site, irritability) and their management; **Adverse Events Following Immunisation (AEFI)** such as high fever, seizures, persistent crying or signs of anaphylaxis must be reported and managed. Every vaccination team carries an **anaphylaxis kit** (adrenaline).
+- **Record** every dose on the child's card and the register; tell the family the date of the next visit.
+
+> In India: the **Universal Immunization Programme (UIP)** provides free vaccines; **Mission Indradhanush** and **Intensified Mission Indradhanush** reach unvaccinated and partly vaccinated children; **U-WIN** is the digital registry for vaccination records. HPV vaccination for adolescent girls is being introduced.
+
+## 7. Fever and dehydration in children
+### Fever
+- **Fever** – body temperature **38 °C or above** (axillary readings are about 0.5 °C lower than core).
+- Fever is a sign that the body is fighting infection; the **cause** matters more than the number.
+- **Measure**: digital thermometer in the **axilla** for young children (rectal or tympanic in some settings); avoid mercury thermometers.
+- **Warning signs in a child with fever – seek urgent medical care**:
+  - Age **under 3 months** with temperature 38 °C or above.
+  - **Lethargy**, unusual sleepiness or difficulty waking.
+  - **Convulsions**.
+  - **Stiff neck**, bulging fontanelle, severe headache, sensitivity to light (meningitis).
+  - **Non-blanching rash** (does not fade when a glass is pressed on it) – possible meningococcal infection.
+  - **Fast or difficult breathing**, chest indrawing.
+  - **Unable to drink or breastfeed**, vomiting everything.
+  - Fever lasting **more than 5 days** (or 2–3 days in malaria- or dengue-endemic areas, test early).
+- **Home and ward care**:
+  - Give **plenty of fluids** and continue breastfeeding.
+  - Dress the child in **light clothing**; keep the room comfortable – do not wrap tightly or expose to cold.
+  - **Paracetamol** at the correct weight-based dose (usually **15 mg/kg every 4–6 hours**, maximum 4 doses in 24 hours) if the child is distressed; **never give aspirin** to children (risk of Reye's syndrome).
+  - **Tepid sponging** is not routinely recommended; it can cause shivering and discomfort.
+  - Monitor temperature, fluid intake, urine output and behaviour.
+- **Febrile seizures** – occur in some children aged **6 months to 5 years** with fever; usually brief. During a seizure: place on the side, protect from injury, do not put anything in the mouth, time the seizure and call for help if it lasts more than **5 minutes**.
+
+### Dehydration
+- Children become dehydrated quickly with **diarrhoea, vomiting, fever** or poor intake.
+- **WHO assessment of dehydration**:
+
+| Sign | No dehydration | Some dehydration (two or more signs) | Severe dehydration (two or more signs) |
+|---|---|---|---|
+| **General condition** | Well, alert | **Restless, irritable** | **Lethargic or unconscious** |
+| **Eyes** | Normal | Sunken | Sunken |
+| **Thirst** | Drinks normally | **Drinks eagerly, thirsty** | **Drinks poorly or not able to drink** |
+| **Skin pinch** | Goes back quickly | Goes back **slowly** | Goes back **very slowly (more than 2 seconds)** |
+
+- **Management (WHO plans)**:
+  - **Plan A (no dehydration)** – treat at home: extra fluids (including **ORS** after each loose stool – 50–100 ml under 2 years, 100–200 ml for 2–10 years), continue feeding and breastfeeding, **zinc** for 10–14 days (10 mg/day under 6 months, 20 mg/day over 6 months), and return if danger signs appear.
+  - **Plan B (some dehydration)** – **ORS 75 ml/kg over 4 hours** in the health facility, then reassess.
+  - **Plan C (severe dehydration)** – **urgent IV fluids** (Ringer's lactate or normal saline) and referral; ORS by mouth or nasogastric tube if IV is not possible.
+- **Preparing ORS**: wash hands, use **one packet of low-osmolarity ORS in one litre of clean drinking water**, stir well, give by spoon or cup in small frequent sips; use within **24 hours**; if the child vomits, wait 10 minutes and continue more slowly.
+- **Prevention of diarrhoea**: exclusive breastfeeding, safe water, handwashing with soap, safe food, sanitation, **rotavirus and measles vaccination**, vitamin A.
+
+> In India: the **Intensified Diarrhoea Control Fortnight (IDCF)** – now part of the **STOP Diarrhoea campaign** – distributes ORS and zinc through ASHAs, who keep ORS and zinc at village level. **Integrated Management of Neonatal and Childhood Illness (IMNCI)** is India's adaptation of IMCI.
+
+## Summary
+- Weight doubles by 4–5 months and triples by 1 year; length is measured lying under 2 years; WHO growth charts and the direction of the growth line identify stunting, wasting and underweight; MUAC under 11.5 cm means SAM.
+- Milestones cover gross motor, fine motor, language and social skills; red flags (e.g. no social smile by 2 months, not walking by 18 months, regression) need referral.
+- Hospitalised children react according to age (separation anxiety in toddlers, fear of injury in preschoolers, privacy concerns in adolescents); family-centred and atraumatic care, age-appropriate pain tools and safety reduce harm.
+- Play (normal, therapeutic, preparation, distraction) and honest, simple communication at eye level help children cope; consent comes from parents with the child's assent.
+- Prevent injuries; recognise physical, sexual and emotional abuse and neglect; listen, record and report concerns without promising secrecy.
+- Immunise according to the national schedule, keep vaccines at +2 to +8 °C, check VVMs, use AD syringes, observe for 30 minutes and report AEFIs.
+- Fever is 38 °C or above; refer if under 3 months, lethargic, convulsing, with stiff neck, non-blanching rash or difficult breathing; give fluids and weight-based paracetamol, never aspirin.
+- Classify dehydration as none, some or severe and treat with WHO Plans A, B or C – ORS and zinc for most children, IV fluids for severe dehydration.
+
+## Check your understanding
+1. By what ages does a baby's weight double and triple?
+2. How should length be measured in a child under 2 years?
+3. What MUAC reading indicates severe acute malnutrition?
+4. State the expected ages for social smile, sitting without support, walking alone and two-word phrases.
+5. List six developmental red flags.
+6. Describe the three stages of a toddler's reaction to separation.
+7. What is atraumatic care? Give four examples.
+8. Name three pain assessment tools for children and the age groups they suit.
+9. List four types of child abuse with two signs of each.
+10. What should you do if a child tells you about abuse?
+11. Which vaccines are given at birth and at 6 weeks under India's UIP?
+12. List six warning signs in a child with fever.
+13. Classify dehydration and state the WHO treatment plan for each class.
+
+## Answers
+1. Doubles by 4–5 months; triples by 1 year.
+2. Lying down on a length board with two people – one holds the head against the headboard while the other straightens the legs and brings the footboard to the heels.
+3. Less than 11.5 cm in a child aged 6–59 months.
+4. Social smile by 6–8 weeks; sitting without support by about 9 months; walking alone by 12–15 months (well by 18 months); two-word phrases by 2 years.
+5. Any six: no social smile by 2 months, no head control by 4 months, not sitting by 9 months, not walking by 18 months, no words by 16–18 months, no phrases by 2 years, loss of skills, no response to sound or name, poor eye contact, persistent floppiness or stiffness.
+6. Protest – crying and clinging; despair – quiet and withdrawn; detachment – appears to accept but has lost trust.
+7. Care that minimises physical and emotional distress – e.g. preparing the child, topical anaesthetic cream, breastfeeding or sugar water for infants during injections, distraction, comfort positions on a parent's lap, doing procedures in a treatment room.
+8. FLACC – infants and non-verbal children; Wong–Baker FACES – about 3 years and above; numerical 0–10 scale – older children.
+9. Physical – bruises in unusual places, patterned marks, burns, fractures in infants; sexual – genital injury or infection, sexualised behaviour, disclosure; emotional – fearfulness, withdrawal, low self-esteem; neglect – poor growth, poor hygiene, untreated illness, missed immunisations.
+10. Listen calmly, do not promise secrecy, do not ask leading questions, record exactly what was said and seen, and report immediately to the supervisor or safeguarding lead (and the police under POCSO in India).
+11. Birth – BCG, OPV-0, hepatitis B birth dose; 6 weeks – OPV-1, Pentavalent-1, Rotavirus-1, fIPV-1, PCV-1.
+12. Any six: age under 3 months, lethargy, convulsions, stiff neck or bulging fontanelle, non-blanching rash, fast or difficult breathing, unable to drink, vomiting everything, fever over 5 days.
+13. No dehydration – Plan A (home fluids, ORS, zinc, continued feeding); some dehydration – Plan B (ORS 75 ml/kg over 4 hours); severe dehydration – Plan C (urgent IV fluids and referral).
+
+=== Unit 3 – Older People: Study Notes
+## What you will learn in this unit
+- The normal changes of ageing in each body system and their effect on care
+- Falls – risk factors, assessment and prevention
+- Dementia and delirium – how they differ and how to care for each
+- Continence care for older people
+- Elder abuse – types, signs and how to respond
+- Promoting independence, dignity and quality of life
+
+> Why this matters to you: people aged 60 and over are the fastest-growing part of the population in almost every country. They use more health care than any other group, and many have several long-term conditions at once. Good care for older people means preventing harm, recognising when something has changed and helping each person stay as independent as possible.
+
+## 1. Normal changes of ageing
+- **Ageing** is a gradual, lifelong process. Changes vary greatly between people and are influenced by genetics, lifestyle, illness and environment. **Ageing is not the same as illness** – confusion, incontinence and falls are **not** "just old age" and must be assessed.
+- WHO defines **healthy ageing** as "the process of developing and maintaining the **functional ability** that enables wellbeing in older age". The **UN Decade of Healthy Ageing (2021–2030)** aims to improve the lives of older people, their families and communities.
+
+| Body system | Normal changes | Effect on care |
+|---|---|---|
+| **Skin** | Thinner, drier, less elastic, less fat under the skin, slower healing, fewer sweat glands | Higher risk of **pressure injuries**, skin tears and bruising; feels cold easily; handle gently, moisturise, check skin daily |
+| **Musculoskeletal** | Loss of muscle mass and strength (**sarcopenia**), bone loss (**osteoporosis**), stiff joints, stooped posture | Higher risk of **falls and fractures**; encourage exercise, calcium, vitamin D |
+| **Cardiovascular** | Stiffer arteries, higher BP, slower heart response to stress | **Postural hypotension** (dizziness on standing) – rise slowly |
+| **Respiratory** | Weaker chest muscles, less elastic lungs, weaker cough | Higher risk of **chest infections**; encourage deep breathing, mobility, vaccination |
+| **Gastrointestinal** | Less saliva, dental problems, slower bowel movement, reduced appetite and thirst | **Constipation**, poor nutrition, **dehydration**; offer fluids regularly |
+| **Urinary** | Smaller bladder capacity, weaker bladder muscles, enlarged prostate in men, reduced kidney function | **Frequency, urgency, nocturia**, incontinence; medicine doses may need adjustment |
+| **Nervous system** | Slower reaction time, some slowing of memory recall, lighter sleep | Allow more time; **significant memory loss is not normal** |
+| **Senses** | Presbyopia (difficulty seeing close), cataracts, hearing loss (**presbycusis**), reduced taste, smell and touch | Ensure **glasses and hearing aids** are worn and working; good lighting; speak clearly |
+| **Immune system** | Weaker response | Infections may present **atypically** (confusion instead of fever) |
+| **Temperature regulation** | Less able to adjust to heat and cold | Risk of **hypothermia and heat stroke** |
+
+- **Atypical presentation**: illness in older people often shows as **"non-specific" changes** – new **confusion**, **falls**, **reduced mobility**, **incontinence** or **not eating** – rather than classic symptoms. Always report any sudden change.
+- **Geriatric giants** (Bernard Isaacs): **immobility, instability (falls), incontinence and intellectual impairment (dementia and delirium)** – often extended to include **iatrogenic problems** (harm from treatment, e.g. too many medicines).
+- **Polypharmacy** – taking **five or more medicines** – increases the risk of side effects, interactions, confusion and falls. Report new symptoms after a medicine change.
+- **Frailty** – a state of reduced reserve where a minor illness can cause a major decline. Signs: weight loss, exhaustion, weakness, slow walking, low activity (Fried criteria). The **Clinical Frailty Scale** (1–9) is widely used.
+
+## 2. Falls
+- A **fall** is "an event which results in a person coming to rest inadvertently on the ground or floor or other lower level" (WHO).
+- **Scale**: about **one in three people over 65** and **half of those over 80** fall each year; falls are the **second leading cause of unintentional injury deaths worldwide** (WHO). Consequences include **hip fracture**, head injury, long lie (lying on the floor for a long time), **fear of falling**, loss of confidence and independence.
+- **Risk factors**:
+
+| Intrinsic (person) | Extrinsic (environment and activity) |
+|---|---|
+| Previous falls | Poor lighting, especially at night |
+| Muscle weakness, poor balance and gait | Wet or slippery floors, especially bathrooms |
+| Poor vision | Loose rugs, clutter, cables, uneven floors and steps |
+| Dementia, delirium, depression | Unsuitable footwear (loose slippers, socks only) and long clothing |
+| Postural hypotension, dizziness | Beds and chairs that are too high or low |
+| Urinary urgency and nocturia | No grab rails or handrails |
+| **Medicines** – sedatives, sleeping tablets, antidepressants, antihypertensives, diuretics; polypharmacy | Walking aids that are wrong size or out of reach |
+| Foot problems, arthritis, Parkinson's disease, stroke | Call bell out of reach in hospital |
+
+- **Falls risk assessment**:
+  - Ask about **previous falls** (number, circumstances, injuries) – the strongest predictor.
+  - Observe **gait and balance** – the **Timed Up and Go (TUG) test**: the person stands up from a chair, walks 3 metres, turns, walks back and sits down; **12 seconds or more** suggests increased risk.
+  - Use a validated tool where required (e.g. **Morse Fall Scale** in hospitals, **STRATIFY**); note that tools support, but do not replace, clinical judgement.
+  - Check **lying and standing BP** (a fall of 20 mmHg systolic or 10 mmHg diastolic within 3 minutes of standing indicates postural hypotension).
+  - Review **medicines**, **vision**, **feet and footwear**, **continence**, **cognition** and the **environment**.
+- **Prevention – a multifactorial plan**:
+  - **Strength and balance exercise** programmes (e.g. **Otago Exercise Programme**, tai chi) – the most effective single intervention.
+  - **Medication review** to reduce or stop risky medicines.
+  - **Vision** check, cataract surgery when needed, single-lens glasses when walking outdoors.
+  - **Home hazard** modification – remove rugs and clutter, night lights, grab rails, raised toilet seat, non-slip mats.
+  - **Footwear** – well-fitting, closed-back shoes with non-slip soles.
+  - **Continence** plan – regular toileting, commode near the bed at night.
+  - **Bone health** – calcium, vitamin D and treatment of osteoporosis.
+  - **In hospital**: bed at the **lowest height**, brakes on, **call bell and personal items within reach**, regular **intentional rounding** ("4 Ps" – pain, position, personal needs, possessions), walking aids within reach, good lighting, assistance to the toilet, bed or chair alarms for high-risk patients. **Bed rails** are not a routine falls-prevention measure – assess individually because they can cause entrapment and more serious falls.
+- **After a fall**:
+  1. **Do not lift the person immediately** – stay calm, call for help.
+  2. Check for **danger**, **response**, **breathing** and **injuries** (head injury, pain, deformity, shortened and externally rotated leg – suspected hip fracture).
+  3. If injury or spinal injury is suspected, **do not move**; keep warm and call the nurse or doctor.
+  4. If uninjured, help the person get up safely using correct technique or a lifting device (see the moving and handling module) – never lift by the arms.
+  5. Record vital signs; observe for delayed signs of head injury (especially if on anticoagulants).
+  6. **Report and document** (incident form); review and update the falls plan.
+
+> In India: falls are a major cause of injury among older people; the **National Programme for Health Care of the Elderly (NPHCE)** provides geriatric clinics, physiotherapy and rehabilitation at district hospitals and Regional Geriatric Centres, and the **Longitudinal Ageing Study in India (LASI)** found that about one in eight older adults reported a fall in the previous two years.
+
+## 3. Dementia and delirium
+### Dementia
+- **Dementia** is a syndrome of **progressive decline in memory, thinking, behaviour and the ability to carry out everyday activities**, caused by disease of the brain. It is **not a normal part of ageing**.
+- WHO estimates that over **55 million people** live with dementia worldwide, with nearly **10 million new cases** every year; it is a leading cause of disability and dependence among older people.
+- **Types**: **Alzheimer's disease** (60–70 %), **vascular dementia** (after strokes), **dementia with Lewy bodies** (visual hallucinations, fluctuations, parkinsonism), **frontotemporal dementia** (behaviour and personality changes, often younger onset) and mixed dementia.
+- **Features**: memory loss (especially recent events), **disorientation** to time and place, difficulty with language (finding words), poor judgement, difficulty with familiar tasks, changes in mood and personality, and later loss of mobility, continence and swallowing.
+- **Behavioural and psychological symptoms of dementia (BPSD)**: agitation, aggression, wandering, repeated questions, sleep disturbance, "sundowning" (worse in the late afternoon and evening), hallucinations, suspicion, apathy. Behaviour is often a way of **communicating an unmet need** – pain, hunger, thirst, need for the toilet, boredom, fear, noise, being too hot or cold.
+- **Person-centred dementia care** (Tom Kitwood): see the **person first**, not the disease – know their **life history**, preferences, routines and what makes them feel safe ("This is me" or "About me" documents).
+- **Communicating with a person with dementia**:
+  - Approach **from the front**, at eye level; say your **name** and theirs.
+  - **Calm, quiet environment**; reduce noise and distractions.
+  - **Short, simple sentences**; **one question or instruction at a time**; give **time** to respond.
+  - Offer **simple choices** ("Would you like tea or coffee?") rather than open questions.
+  - Use **gestures, pictures and touch** (if welcomed).
+  - **Do not argue or correct** harshly – enter their reality; respond to the **feeling** behind the words ("You're looking for your mother – you must miss her. Tell me about her.").
+  - Avoid "Do you remember…?" questions that test memory.
+  - Use their name and **familiar objects**, photographs and music.
+- **Responding to distressed behaviour**: stay calm, look for and meet the **unmet need**, distract and redirect, do not restrain, keep a **behaviour chart** (ABC – Antecedent, Behaviour, Consequence) to identify triggers. Antipsychotic medicines should be a **last resort** because of serious side effects (stroke, death).
+- **Supportive environment**: good lighting, clear signs and pictures on doors (toilet), contrasting colours (e.g. coloured toilet seat), clocks and calendars, familiar personal items, safe walking routes, avoiding mirrors or patterned floors that may confuse.
+
+### Delirium
+- **Delirium** is an **acute confusional state** – a **sudden** (hours to days) disturbance of **attention and awareness** that **fluctuates** during the day. It is a **medical emergency** with high mortality and is often missed.
+- **Common in**: older people in hospital (up to a third of older medical inpatients), after surgery (especially hip fracture), in intensive care and at the end of life. People with dementia are at **much higher risk**.
+- **Types**: **hyperactive** (agitated, restless, hallucinating), **hypoactive** (quiet, drowsy, withdrawn – **most often missed**) and mixed.
+- **Causes – often more than one** (remember **"PINCH ME"**):
+  - **P**ain.
+  - **I**nfection (urinary, chest).
+  - **N**utrition (poor intake).
+  - **C**onstipation.
+  - **H**ydration (dehydration) and **H**ypoxia.
+  - **M**edication (sedatives, opioids, anticholinergics, alcohol withdrawal).
+  - **E**nvironment (unfamiliar place, noise, moves between wards, sensory loss) and **E**lectrolyte disturbance.
+  - Also urinary retention, low blood sugar, stroke and sleep deprivation.
+- **Screening**: the **4AT** test (Alertness, AMT4 – age, date of birth, place, year – Attention (months of the year backwards) and Acute change or fluctuating course) – a score of **4 or more** suggests delirium. The **Confusion Assessment Method (CAM)** is also widely used.
+
+| Feature | Delirium | Dementia |
+|---|---|---|
+| **Onset** | **Sudden** (hours to days) | **Gradual** (months to years) |
+| **Course** | **Fluctuates** during the day, often worse at night | Slowly progressive |
+| **Attention** | **Poor** – easily distracted | Usually normal in early stages |
+| **Consciousness** | Altered – drowsy or hyper-alert | Usually clear |
+| **Reversibility** | Usually **reversible** if the cause is treated | Usually not reversible |
+| **Action** | **Medical emergency – report immediately** | Long-term support and care planning |
+
+- **Preventing and managing delirium** (multicomponent – e.g. the **Hospital Elder Life Program**): ensure **glasses and hearing aids**, **orientation** (clock, calendar, name of staff, reason for being in hospital), **adequate fluids and food**, **early mobility**, **pain relief**, **sleep hygiene** (reduce night noise and light), **avoid unnecessary moves** between wards, avoid catheters and restraints, **involve family** (familiar faces), review medicines, treat the cause. Report any **sudden change in behaviour or alertness** immediately.
+
+> In India: an estimated **8.8 million** people aged 60 and over live with dementia (LASI-DAD, 2023). **ARDSI** and **Dementia India Alliance** support families. Under the **National Mental Health Programme** and NPHCE, memory clinics are available in some centres; awareness is low and dementia is often dismissed as "sathiya jana" (normal ageing).
+
+## 4. Continence care
+- **Urinary incontinence** – any **involuntary leakage of urine**. It is common in older people but **not a normal part of ageing**, is often treatable and causes great **embarrassment, skin damage, falls, isolation and depression**.
+- **Types of urinary incontinence**:
+
+| Type | Features | Common causes |
+|---|---|---|
+| **Stress** | Leakage on **coughing, sneezing, laughing, lifting** | Weak pelvic floor (after childbirth, menopause) |
+| **Urge (overactive bladder)** | **Sudden strong urge** and leakage before reaching the toilet; frequency, nocturia | Overactive bladder muscle, stroke, Parkinson's disease, infection |
+| **Overflow** | Dribbling, incomplete emptying, weak stream | **Enlarged prostate**, constipation, nerve damage (diabetes), some medicines |
+| **Functional** | Bladder works but the person **cannot reach or use the toilet** in time | Poor mobility, dementia, environment (toilet far away, no help available) |
+| **Mixed** | Combination (often stress and urge) | |
+
+- **Temporary (reversible) causes**: urinary tract infection, constipation, medicines (diuretics, sedatives), delirium, high blood sugar, restricted mobility – remember **DIAPPERS** (Delirium, Infection, Atrophic vaginitis, Pharmaceuticals, Psychological, Excess urine output, Restricted mobility, Stool impaction).
+- **Continence assessment**: history (pattern, triggers, fluids, bowels), **bladder diary** (3 days of times and volumes of drinks and urine, leaks), urine dipstick, check for constipation, post-void residual volume (bladder scan), mobility and cognition, environment.
+- **Continence promotion**:
+  - **Fluids**: about **1.5–2 litres a day** unless restricted; **do not reduce fluids** to prevent leaks (causes concentrated urine, infection and constipation); reduce **caffeine, alcohol and fizzy drinks**; reduce evening fluids if nocturia.
+  - **Pelvic floor muscle training** – for stress and mixed incontinence.
+  - **Bladder training** – gradually increasing the time between voids for urge incontinence.
+  - **Prompted voiding and timed toileting** – regular prompts and help to use the toilet (e.g. every 2–3 hours) for people with dementia or limited mobility.
+  - **Environment** – clear route and signs to the toilet, night lights, commode or urinal near the bed, easy-to-remove clothing, raised toilet seat and grab rails.
+  - **Prevent constipation** – fibre, fluids and activity.
+- **Containment products** – pads, pull-up pants, sheaths (condom catheters) for men – used **after** assessment, not instead of it; change promptly, choose the right size and absorbency.
+- **Indwelling catheters** – a **last resort** because of the risk of **catheter-associated urinary tract infection (CAUTI)**; review daily whether still needed.
+- **Skin care**: clean with **pH-balanced cleanser** or water (not soap that dries skin), pat dry, apply a **barrier cream** to prevent **incontinence-associated dermatitis (IAD)**, change wet pads promptly.
+- **Faecal incontinence**: causes include constipation with overflow, diarrhoea, weak anal sphincter, dementia and immobility; regular toileting after meals (gastrocolic reflex), diet and treatment of constipation help.
+- **Dignity**: provide privacy, use respectful language ("pad" or "continence product", **never "nappy" or "diaper"** for adults), respond quickly to requests, never show disgust.
+
+## 5. Elder abuse
+- **Elder abuse** (WHO): "a single or repeated act, or lack of appropriate action, occurring within any relationship where there is an **expectation of trust**, which causes **harm or distress** to an older person".
+- WHO estimates that around **one in six people aged 60 and over** experienced some form of abuse in community settings in the previous year, and rates are higher in institutions; most cases are **never reported**.
+- **Types and signs**:
+
+| Type | Examples | Possible signs |
+|---|---|---|
+| **Physical** | Hitting, pushing, rough handling, inappropriate restraint, over-medication | Unexplained bruises, burns, fractures, injuries in different stages of healing, fear of a carer |
+| **Psychological/emotional** | Threats, humiliation, shouting, isolation, ignoring | Withdrawal, anxiety, fearfulness, sleep problems, low self-esteem |
+| **Financial/material** | Theft, misuse of pension or property, forcing changes to will, pressuring to sign papers | Unexplained loss of money or valuables, unpaid bills despite income, sudden changes in bank accounts or will |
+| **Sexual** | Any non-consensual sexual contact | Genital injury or infection, distress during personal care |
+| **Neglect** | Failure to provide food, fluids, medicines, hygiene, care, aids | Weight loss, dehydration, pressure injuries, poor hygiene, missing glasses, hearing aids or dentures, untreated illness |
+| **Abandonment** | Deserting an older person in a hospital or public place | Left without care or contact |
+| **Institutional/organisational** | Rigid routines, poor care standards, lack of choice | Everyone woken or put to bed at fixed times, lack of privacy, poor staffing |
+| **Discriminatory (ageism)** | Treating someone worse because of age, disability, religion | Patronising language ("dear", "sweetie"), denial of services |
+
+- **Risk factors**: dependence, dementia, social isolation, a **stressed or overburdened carer**, carer with substance misuse or mental illness, history of family conflict, financial dependence of the carer on the older person.
+- **Responding**:
+  1. **Recognise** – be alert to signs and to what the person says.
+  2. **Respond** – listen, take it seriously, reassure; ensure immediate safety and treat injuries.
+  3. **Record** – facts, what was said in the person's own words, injuries observed (body map), date and time.
+  4. **Report** – to your supervisor or safeguarding lead according to policy; involve police if a crime is suspected.
+  5. **Respect** the person's wishes and capacity – adults with capacity have the right to make decisions, but you must still report safeguarding concerns according to policy and share information when others are at risk.
+- **Prevention**: support for carers (respite, training – see Caregiver Support & Self-Care), safe staffing and supervision in care homes, financial safeguards, raising awareness and challenging ageism.
+
+> In India: the **Maintenance and Welfare of Parents and Senior Citizens Act, 2007** obliges children and relatives to maintain older parents, provides for **Maintenance Tribunals** and makes **abandonment of a senior citizen a punishable offence**. **Elderline 14567** is the national helpline for older people. **HelpAge India** reports show that disrespect, verbal abuse and neglect by family members are the most common forms. **15 June** is **World Elder Abuse Awareness Day**.
+
+## 6. Promoting independence and quality of life
+- **Enablement (reablement)** – do things **with** the person, not **for** them. Encourage people to do as much as they can for themselves, even if it takes longer; doing everything for them leads to **deconditioning** and dependence.
+- **Activities of daily living (ADL)**: bathing, dressing, toileting, transferring, continence and feeding – the **Katz Index** and **Barthel Index** measure independence. **Instrumental ADL** (Lawton scale) include using the telephone, shopping, cooking, housework, managing medicines, transport and money.
+- **Ways to promote independence**:
+  - **Mobility** – encourage walking and exercise every day; avoid unnecessary bed rest (older people can lose significant muscle strength in a few days of bed rest – "**get up, get dressed, get moving**").
+  - **Aids and adaptations** – walking frames, sticks, adapted cutlery and cups, long-handled reachers, raised toilet seats, shower chairs, grab rails, large-button phones, pill organisers.
+  - **Sensory aids** – clean glasses, working hearing aids, good lighting.
+  - **Nutrition and hydration** – screen for malnutrition (e.g. **MNA – Mini Nutritional Assessment**, **MUST**), offer preferred foods, assistance with eating, fortified foods, regular drinks.
+  - **Social participation** – contact with family and friends, community groups, religious activities, hobbies, intergenerational activities; loneliness and isolation are as harmful to health as smoking.
+  - **Meaningful activity** – music, reminiscence, gardening, cooking, prayer, crafts.
+  - **Choice and control** – involve the person in decisions about their daily routine, clothes, food and care; **advance care planning** for future wishes.
+- **Dignity in care**: knock before entering, use the person's preferred name and title, keep them covered during personal care, ask permission, speak to them not about them, respect cultural and religious practices, avoid **elderspeak** (slow, high-pitched, overly familiar speech).
+- **Health promotion**: vaccination (**influenza, pneumococcal**, shingles and COVID-19 as per national policy), screening (BP, diabetes, vision, hearing, cancer as advised), oral health, foot care, mental wellbeing.
+- **WHO ICOPE (Integrated Care for Older People)** – screens six areas of **intrinsic capacity** in the community: **cognition, mobility, nutrition, vision, hearing and depressive symptoms**, and links people to care.
+
+> In India: the **NPHCE** offers geriatric OPDs and wards at district hospitals, the **Rashtriya Vayoshri Yojana** provides free assistive devices (walking sticks, hearing aids, spectacles, wheelchairs, dentures) to senior citizens below the poverty line, **Ayushman Bharat PM-JAY** has been extended to all citizens aged **70 years and above** regardless of income (2024), and **Senior Citizen Welfare** schemes under the **AVYAY** umbrella support day care, old-age homes and mobile care units.
+
+## Summary
+- Ageing brings changes in every system – thinner skin, sarcopenia, postural hypotension, weaker cough, reduced thirst, bladder changes, sensory loss and atypical presentation of illness; confusion, falls and incontinence are not "just old age".
+- Geriatric giants are immobility, instability, incontinence and intellectual impairment; polypharmacy and frailty increase risk.
+- About one in three people over 65 fall each year; assess previous falls, gait (TUG), postural BP, medicines, vision, feet, continence, cognition and environment; prevent with strength and balance exercise, medication review, home and ward safety and good footwear.
+- Dementia is gradual and progressive; use person-centred, calm, simple communication and look for unmet needs behind distressed behaviour. Delirium is sudden, fluctuating and a medical emergency – screen with the 4AT, find causes (PINCH ME) and prevent with orientation, fluids, mobility, sleep and sensory aids.
+- Incontinence (stress, urge, overflow, functional, mixed) needs assessment, a bladder diary, fluids, pelvic floor and bladder training, prompted toileting, good skin care and dignity; catheters are a last resort.
+- Elder abuse (physical, psychological, financial, sexual, neglect, abandonment, institutional, discriminatory) must be recognised, recorded and reported.
+- Promote independence with enablement, aids, sensory support, nutrition, social participation, choice and dignity; WHO ICOPE screens intrinsic capacity.
+
+## Check your understanding
+1. List eight normal changes of ageing and their effect on care.
+2. What is meant by atypical presentation of illness in older people?
+3. Name the geriatric giants.
+4. List six intrinsic and six extrinsic risk factors for falls.
+5. Describe the Timed Up and Go test and its interpretation.
+6. List eight measures to prevent falls in hospital.
+7. What should you do immediately after finding a person on the floor?
+8. Give five differences between delirium and dementia.
+9. What does PINCH ME stand for?
+10. List eight tips for communicating with a person with dementia.
+11. Describe four types of urinary incontinence.
+12. List the types of elder abuse with one sign of each.
+13. What is enablement and how does it promote independence?
+
+## Answers
+1. Any eight with effects: thinner skin (pressure injuries, skin tears), sarcopenia and osteoporosis (falls, fractures), stiffer arteries (postural hypotension), weaker cough (chest infections), reduced thirst (dehydration), slower bowel (constipation), smaller bladder (frequency, nocturia), slower reaction time, presbyopia and hearing loss (communication), weaker immunity (atypical infection), poor temperature control (hypothermia).
+2. Illness shows as non-specific changes – new confusion, falls, reduced mobility, incontinence, not eating – rather than classic symptoms such as fever or pain.
+3. Immobility, instability (falls), incontinence and intellectual impairment (dementia and delirium), often with iatrogenic problems.
+4. Intrinsic – previous falls, weakness, poor balance, poor vision, dementia or delirium, postural hypotension, urgency, risky medicines, foot problems, Parkinson's disease or stroke; extrinsic – poor lighting, wet floors, rugs and clutter, unsuitable footwear, wrong bed or chair height, no grab rails, aids out of reach, call bell out of reach.
+5. The person stands from a chair, walks 3 metres, turns, returns and sits; 12 seconds or more suggests increased falls risk.
+6. Any eight: lowest bed height, brakes on, call bell and items within reach, intentional rounding, walking aids within reach, good lighting, assisted toileting, non-slip footwear, clutter-free floors, medication review, bed or chair alarms, orientation.
+7. Do not lift immediately; call for help; check danger, response, breathing and injuries; do not move if spinal injury or fracture is suspected; keep warm; if uninjured, help up safely with correct technique or a hoist; check vital signs; observe for head injury; report and document.
+8. Delirium is sudden, fluctuates, impairs attention, alters consciousness and is usually reversible; dementia is gradual, slowly progressive, has normal attention and clear consciousness early on, and is usually irreversible.
+9. Pain, Infection, Nutrition, Constipation, Hydration and Hypoxia, Medication, Environment and Electrolytes.
+10. Any eight: approach from the front, introduce yourself, calm and quiet setting, short simple sentences, one instruction at a time, give time, simple choices, gestures and pictures, do not argue, respond to feelings, avoid memory-testing questions, use familiar objects and music.
+11. Stress – leakage on coughing or lifting; urge – sudden strong urge and leakage; overflow – dribbling with incomplete emptying; functional – unable to reach or use the toilet in time; mixed – combination.
+12. Physical – unexplained bruises; psychological – fearfulness and withdrawal; financial – unexplained loss of money; sexual – genital injury; neglect – weight loss, pressure injuries, poor hygiene; abandonment – left without care; institutional – rigid routines and lack of choice; discriminatory – patronising language or denial of services.
+13. Doing things with the person rather than for them, encouraging them to do as much as they can themselves; it prevents deconditioning and maintains skills, confidence and independence.
+
+=== Unit 4 – End-of-Life Care: Study Notes
+## What you will learn in this unit
+- The principles of palliative and end-of-life care
+- The signs that a person is approaching death
+- Comfort measures in the last days and hours of life
+- Supporting the family before and after death
+- Respecting cultural and religious practices around death
+- Care after death (last offices)
+
+> Why this matters to you: everyone dies, and how a person dies stays in the memory of their family for ever. You may be the person sitting with a patient in their last hours. Skilled, gentle and respectful care at this time is one of the most important things a care worker can offer.
+
+## 1. Principles of palliative care
+- **Palliative care** (WHO) is "an approach that **improves the quality of life** of patients (adults and children) and their **families** who are facing problems associated with **life-threatening illness**. It **prevents and relieves suffering** through the early identification, correct assessment and treatment of **pain and other problems, whether physical, psychosocial or spiritual**."
+- **Key principles** – palliative care:
+  - Provides relief from **pain and other distressing symptoms**.
+  - **Affirms life** and regards dying as a **normal process**.
+  - Intends **neither to hasten nor to postpone death**.
+  - Integrates the **psychological and spiritual** aspects of care.
+  - Offers a support system to help patients live **as actively as possible** until death.
+  - Supports the **family** during the illness and in **bereavement**.
+  - Uses a **team approach** (doctors, nurses, care workers, counsellors, social workers, spiritual care, volunteers).
+  - Can be given **early** in the illness, alongside treatments such as chemotherapy or dialysis.
+- **End-of-life care** – care in the **last months, weeks and days** of life; **terminal care** refers to the last days and hours.
+- **Who needs it**: people with cancer, advanced heart, lung, kidney or liver disease, dementia, motor neurone disease, stroke, HIV, frailty, and children with life-limiting conditions. WHO estimates that about **56.8 million people** need palliative care each year, but only about **14 %** receive it.
+- **Total pain** (Dame Cicely Saunders, founder of the modern hospice movement, **St Christopher's Hospice, London, 1967**): suffering has **physical, psychological, social and spiritual** parts – all must be addressed.
+- **Advance care planning** – conversations about the person's **values, wishes and preferences** for future care (where they want to be cared for and die, treatments they would or would not want, who should speak for them); recorded in an **advance directive** where the law allows. Care workers should know whether a **Do Not Attempt Cardiopulmonary Resuscitation (DNACPR)** decision is in place.
+
+> In India: the **National Programme for Palliative Care (NPPC, 2012)** is part of the NCD programme; **Kerala's palliative care policy (2008)** and community model are internationally recognised. The **Supreme Court (Common Cause v. Union of India, 2018; simplified 2023)** recognised the right to die with dignity, allowing **advance medical directives (living wills)** and withdrawal of life support under safeguards. The **NDPS Amendment Act, 2014** simplified access to **oral morphine** for pain relief.
+
+## 2. Signs that death is approaching
+- Each person's dying is different, but common changes occur in the **last weeks**, **last days** and **last hours**. Recognising them helps the team focus on comfort and prepare the family.
+
+| Time | Common signs |
+|---|---|
+| **Weeks before** | Increasing weakness and tiredness, sleeping more, loss of appetite and weight, withdrawal from activities and people, less interest in surroundings |
+| **Days before** | **Bedbound**, minimal food or fluid intake, **difficulty swallowing** (unable to take tablets), drowsy for most of the day, confusion or restlessness, reduced urine output (dark urine) |
+| **Hours before** | **Changes in breathing** – irregular, with long pauses (**Cheyne–Stokes breathing**); noisy breathing from secretions in the throat ("**death rattle**"); **cool, mottled (purple-blue blotchy) skin** starting at the knees, feet and hands; **weak, fast or irregular pulse**; falling BP; unresponsive; eyes partly open; jaw relaxed; mouth breathing |
+
+- **Hearing is thought to be one of the last senses to be lost** – always speak to the person and explain what you are doing, and encourage the family to talk to them.
+- **Terminal agitation or restlessness** may occur – check for reversible causes such as **pain, a full bladder, constipation** or position, and inform the nurse or doctor (medicines may be needed).
+- **Signs of death**: no breathing, no heartbeat or pulse, pupils fixed and dilated, no response; skin pale and waxy, jaw may drop and eyelids may stay slightly open. **Death must be verified** by a doctor or authorised nurse according to policy.
+
+## 3. Comfort measures in the last days
+- The goal is **comfort, dignity and peace** – not routine observations or tests that no longer help. Care plans for the dying person (e.g. after the UK **"One Chance to Get It Right" – five Priorities for Care**, 2014) emphasise **recognising dying, communicating sensitively, involving the person and family, supporting the family and an individual plan of care**.
+
+| Need | Comfort care |
+|---|---|
+| **Pain** | Observe for non-verbal signs (grimacing, moaning, restlessness, guarding); report promptly; medicines are often given by **subcutaneous injection or syringe driver** when swallowing stops; position gently |
+| **Breathlessness** | Sit upright or well supported, open a window or use a **fan** directed at the face, calm presence, oxygen only if it helps; medicines (low-dose opioids) as prescribed |
+| **Noisy secretions** | **Reposition** on the side with the head slightly raised; explain to the family that it is usually **not distressing** for the person; medicines may reduce secretions; avoid deep suctioning |
+| **Mouth care** | **Every 1–2 hours** – moisten the mouth with a soft toothbrush or swab and water, apply lip balm, remove dentures if loose; relieves the **dry mouth** caused by mouth breathing and reduced intake |
+| **Eating and drinking** | Offer **small sips, ice chips or favourite tastes** only if the person wants and can swallow safely; **do not force** food or fluids; reduced appetite is part of dying – explain this gently to the family |
+| **Skin and pressure** | Gentle repositioning for comfort (not on a rigid schedule if it causes distress), pressure-relieving mattress, keep skin clean and dry |
+| **Elimination** | Check for urinary retention and constipation; clean promptly; use pads or, where needed, a catheter for comfort |
+| **Eyes** | Clean and moisten with saline-soaked gauze; keep closed if they stay partly open |
+| **Temperature** | Light covers; cool cloth for fever; warm covers if cold |
+| **Agitation** | Calm, quiet environment, soft light, familiar voices and music, check for pain, bladder and bowels; report to the nurse |
+| **Spiritual and emotional** | Presence, listening, holding a hand, prayers, religious texts or rituals as the person wishes; arrange visits from a faith leader |
+
+- **Stop unnecessary interventions**: routine vital signs, blood tests, weighing and unnecessary medicines are usually stopped after the team agrees; **anticipatory ("just in case") medicines** are prescribed for pain, agitation, nausea, breathlessness and secretions.
+- **Environment**: privacy (single room if possible), quiet, dim light, comfortable chairs for family, flexible visiting, the person's own belongings, photographs and music.
+- **Never leave a dying person alone** if they or their family do not want this; if family cannot be present, sit with the person.
+
+## 4. Supporting the family
+- **Communicate honestly and gently**: explain what is happening and what changes to expect ("Her breathing may change and there may be long pauses"); answer questions within your role and refer others to the nurse or doctor; repeat information – people under stress remember little.
+- **Encourage involvement**: families may wish to help with mouth care, holding hands, talking, reading, singing or praying.
+- **Practical support**: refreshments, a place to rest, information about parking or staying overnight, contact numbers; inform them **how they will be contacted** if the person's condition changes at night.
+- **Recognise grief**: anticipatory grief often begins before death. Reactions include sadness, anger, guilt, numbness, disbelief, relief and exhaustion – all are normal.
+- **At the time of death**: give the family **time** with the person; **say the person's name**; express sincere sympathy ("I am so sorry"); avoid clichés ("she's in a better place", "I know how you feel"); allow them to cry and stay as long as they need; offer to call others.
+- **After death**: explain the next steps (death certificate, collecting belongings, contacting funeral services), give written information, and provide information about **bereavement support** services. Look out for those at risk of **complicated grief** (sudden or traumatic death, death of a child, lack of support, previous mental illness).
+- **Children in the family** should be told the truth in simple words ("Grandpa has died. His body stopped working and he cannot come back") – avoid saying "gone to sleep", which may frighten them.
+
+## 5. Cultural and religious practices
+- Beliefs about **dying, death, the body and mourning** differ between religions, cultures and individuals. **Never assume** – **ask** the person or family what is important to them and record it in the care plan. Common examples:
+
+| Faith | Common practices around death (vary between families) |
+|---|---|
+| **Hinduism** | Family may wish to be present, chant or pray; **Ganga jal** (holy water) or **tulsi** leaf may be placed in the mouth; the person may wish to lie on the floor; family often prefer to wash the body; **cremation**, usually soon after death; non-Hindus may be asked to minimise touching the body |
+| **Islam** | Person may wish to face **Mecca (the Qibla)** and recite the **Shahada**; family may read the Qur'an; after death the body is handled minimally by non-Muslims, ideally with gloves; **washing (ghusl)** by same-sex Muslims; **burial as soon as possible**, usually within 24 hours; post-mortem is generally avoided unless legally required |
+| **Christianity** | May wish for prayers, **anointing of the sick** or **last rites** by a priest (Catholic, Orthodox), Holy Communion; burial or cremation |
+| **Sikhism** | Family may recite prayers (e.g. Sukhmani Sahib, **Japji Sahib**); the **five Ks** (kesh – uncut hair, kara – steel bangle, kanga – comb, kachera – undergarment, kirpan – small sword) **must not be removed**; hair and beard are not cut; family usually washes the body; cremation |
+| **Buddhism** | A calm, peaceful state of mind at death is important; chanting; the body may be left undisturbed for a period after death; cremation is common |
+| **Judaism** | The body should not be left alone; burial **as soon as possible**; ritual washing by the community (**Chevra Kadisha**); post-mortem generally avoided |
+| **Jainism** | Prayers and the **Navkar Mantra**; some may choose **Sallekhana/Santhara** (gradual fasting at the end of life); cremation |
+| **Non-religious** | Personal wishes, music, family and friends present; humanist ceremonies |
+
+- **Your role**: ask about wishes early, record them, contact the faith leader if requested, allow rituals within safety and infection-control rules, and show **respect even if the practice differs from your own**.
+
+## 6. Care after death (last offices)
+- **Last offices** (also called **personal care after death**) is the care given to the body after death. It **shows respect**, preserves **dignity**, prepares the body for viewing and transfer, and meets **legal, cultural and infection-control** requirements.
+- **Before starting**:
+  - Death must be **verified** by an authorised person.
+  - Check whether the death needs to be **referred to the coroner/police (medico-legal case)** – e.g. sudden, unexplained, suspicious, after an accident, injury, or within 24 hours of surgery. In such cases **do not remove** lines, tubes, catheters or drains, and follow specific instructions.
+  - Check for **infection risk** (e.g. COVID-19, TB, hepatitis, HIV) and use appropriate **PPE**.
+  - Check the person's and family's **cultural and religious wishes** – the family may wish to help or carry out the care themselves.
+  - Gather equipment: gloves, apron, bowl of warm water, soap, towels, clean sheet or gown, incontinence pad, **identification labels**, property book, shroud or body bag as per policy, documentation.
+- **Procedure** (adapt to policy, culture and wishes):
+  1. Perform within about **2–4 hours** of death, before rigor mortis sets in – but allow the family time first.
+  2. Ensure **privacy**; speak to the person by name and treat the body with the same respect as in life; ideally **two staff**.
+  3. Lay the person **flat on their back**, with arms by the sides and **one pillow under the head** to support the jaw and keep the mouth closed; this also prevents pooling of blood in the face.
+  4. **Close the eyes** by gently pressing on the lids for about 30 seconds; a damp gauze pad can help.
+  5. **Close the mouth**; support the jaw with a rolled towel under the chin if needed; replace dentures if possible (or send them with the body).
+  6. **Remove equipment** (unless a medico-legal case): switch off and remove infusions and pumps, remove catheters and cannulas according to policy, **cover wounds and puncture sites** with waterproof dressings.
+  7. **Wash** the body if appropriate and wanted (respecting religious requirements), comb hair, shave men if consistent with wishes; clean the mouth.
+  8. Place an **incontinence pad** to absorb leakage.
+  9. Dress in a **clean gown or the person's own clothes**, as the family wishes.
+  10. **Jewellery**: remove and list in the presence of a witness, or leave in place (e.g. wedding ring) and record it, according to policy and the family's wishes; **religious items** (kara, sacred threads) are left in place if requested.
+  11. **Identification** – attach labels as per policy (usually **wrist and ankle**, plus outside the sheet or body bag) with full name, date of birth, hospital number, date and time of death.
+  12. Wrap in a sheet or place in a body bag as per policy; **notification of infection** label if required.
+  13. Arrange transfer to the **mortuary** or release to family/funeral directors, according to policy.
+- **Documentation**: time of death, who verified it, who was informed, care given, items of **property** (listed, signed by two staff), position of jewellery, devices left in place, infection risk.
+- **Care for yourself and colleagues**: death can be distressing, especially if unexpected or of a young person; talk with colleagues, attend a debrief and use support services (see Caregiver Support & Self-Care).
+
+> In India: a **Medical Certificate of Cause of Death (MCCD – Form 4 for institutions, 4A for non-institutional deaths)** must be issued by the attending doctor, and deaths must be **registered** under the **Registration of Births and Deaths Act, 1969** (amended 2023 for digital registration) within **21 days**. Medico-legal deaths are reported to the police for **inquest** and post-mortem. Many families take the body home soon after death and prefer to perform washing and rituals themselves.
+
+## Summary
+- Palliative care improves quality of life for people with life-threatening illness and their families; it relieves pain and other physical, psychosocial and spiritual problems, neither hastens nor postpones death and supports families in bereavement; total pain has four parts.
+- Signs of approaching death include increasing weakness, bedbound state, minimal intake, drowsiness, Cheyne–Stokes breathing, noisy secretions, cool mottled skin and weak pulse; hearing may remain.
+- Comfort care covers pain, breathlessness, secretions, frequent mouth care, no forced feeding, gentle positioning, elimination, eyes, temperature, agitation and spiritual needs; unnecessary interventions stop.
+- Support families with honest, gentle communication, involvement, practical help, time with the person at death and information about bereavement support.
+- Ask about and respect religious and cultural practices – e.g. Hindu Ganga jal, Muslim burial within 24 hours and minimal handling, Sikh five Ks left in place.
+- Last offices: verify death, check medico-legal status and infection risk, respect wishes, position flat with eyes and mouth closed, remove or leave devices as policy requires, wash and dress, identify correctly, document property and transfer respectfully.
+
+## Check your understanding
+1. Define palliative care according to WHO and list five of its principles.
+2. What is "total pain"?
+3. List the signs that a person is in the last hours of life.
+4. Why should you continue to speak to an unresponsive dying person?
+5. Describe comfort measures for dry mouth, breathlessness and noisy secretions.
+6. Why should food and fluids not be forced in the last days of life?
+7. List six ways to support a family at the time of death.
+8. Describe two religious practices around death for three different faiths.
+9. When should tubes and lines not be removed after death?
+10. List the main steps of last offices.
+
+## Answers
+1. An approach that improves the quality of life of patients and families facing life-threatening illness by preventing and relieving suffering through early identification, assessment and treatment of pain and other physical, psychosocial and spiritual problems. Principles: relieves pain and symptoms, affirms life and regards dying as normal, neither hastens nor postpones death, integrates psychological and spiritual care, helps patients live actively, supports family and bereavement, uses a team approach, can start early.
+2. Suffering with physical, psychological, social and spiritual components (Cicely Saunders), all of which must be addressed.
+3. Irregular breathing with pauses (Cheyne–Stokes), noisy secretions, cool mottled skin of knees, feet and hands, weak fast or irregular pulse, falling BP, unresponsiveness, mouth breathing, eyes partly open.
+4. Hearing is thought to be one of the last senses lost; speaking maintains dignity, comforts the person and models this for the family.
+5. Dry mouth – mouth care every 1–2 hours with a moist swab or soft brush and lip balm; breathlessness – upright position, fan, calm presence, prescribed medicines; secretions – reposition on the side with the head raised, reassure the family, medicines as prescribed, avoid deep suction.
+6. The body can no longer use them; forcing may cause choking, aspiration, discomfort, vomiting or fluid overload; small sips or tastes are offered only for comfort.
+7. Any six: give time with the person, use the person's name, offer sincere sympathy, avoid clichés, allow them to stay and cry, offer to contact others, explain next steps, provide written information and bereavement support details, attend to practical needs.
+8. Examples: Hindu – Ganga jal or tulsi in the mouth, family washes the body, cremation; Muslim – facing Mecca, Shahada, minimal handling by non-Muslims, burial within 24 hours; Sikh – five Ks not removed, hair not cut, prayers; Christian – last rites, prayers; Jewish – body not left alone, early burial.
+9. When the death is a medico-legal case (sudden, unexplained, suspicious, accidental, or soon after surgery) or when policy or the coroner/police require it.
+10. Verify death and check medico-legal and infection status; check wishes; ensure privacy; lay flat with one pillow; close eyes and mouth; remove or leave devices per policy and cover sites; wash and dress; handle jewellery and property per policy; attach identification labels; wrap; transfer; document.
+
+=== Unit 5 – Special Situations: Study Notes
+## What you will learn in this unit
+- Isolation and barrier nursing – types of precautions and how to care for a patient in isolation
+- Caring for people with physical disabilities
+- Caring for people with learning (intellectual) disabilities
+- Caring for people with mental illness in general health settings
+- Preparing a patient for surgery
+- Post-operative observation and care
+
+> Why this matters to you: some patients need care that is adapted to their particular situation – an infection that can spread, a disability that changes how they move or communicate, a mental illness, or an operation. Adapting care correctly prevents harm, protects others and respects each person's rights.
+
+## 1. Isolation care
+- **Isolation (barrier nursing)** separates a patient with a known or suspected infection – or one who is especially vulnerable to infection – to **prevent the spread of microorganisms**.
+- **Standard precautions** apply to **every patient, every time**: hand hygiene, PPE based on risk, respiratory hygiene and cough etiquette, safe sharps handling, safe injection practices, environmental cleaning, linen and waste management, patient placement and **aseptic technique**.
+- **Transmission-based precautions** (added to standard precautions):
+
+| Type | Used for (examples) | Key measures |
+|---|---|---|
+| **Contact precautions** | MRSA, *Clostridioides difficile*, multidrug-resistant organisms (e.g. CRE), scabies, infectious diarrhoea, wound infections | **Single room** or cohort; **gloves and apron/gown** for all contact with the patient and environment; dedicated equipment (BP cuff, stethoscope, thermometer); **soap and water** handwashing for *C. difficile* and norovirus (alcohol rub does not kill spores) |
+| **Droplet precautions** | Influenza, mumps, rubella, pertussis, meningococcal infection, diphtheria, many respiratory viruses | Single room or at least **1–2 metres** spatial separation; **surgical mask** within close range; patient wears a mask when moved |
+| **Airborne precautions** | **Tuberculosis** (pulmonary), **measles**, **chickenpox**, disseminated shingles; aerosol-generating procedures for COVID-19 | **Airborne infection isolation room** (negative pressure, at least **12 air changes per hour**) or a well-ventilated single room with door closed; **N95/FFP2 respirator** (fit-tested); limit movement of the patient, who wears a surgical mask during transport |
+| **Protective (reverse) isolation** | Severely immunocompromised patients – after chemotherapy (neutropenia), bone marrow transplant, severe burns | Single room (positive pressure where available); strict hand hygiene; staff and visitors with infections stay away; no fresh flowers or plants; food safety; PPE as policy |
+
+- **Setting up an isolation room**: sign on the door (type of precaution, not the diagnosis – to protect confidentiality), PPE supply outside the room, clinical waste bin and sharps container inside, dedicated equipment, linen bag, hand hygiene facilities, minimum furniture.
+- **Donning PPE (WHO/CDC sequence)**: hand hygiene → **gown/apron** → **mask or respirator** (perform a seal check) → **goggles or face shield** → **gloves** (over the gown cuffs).
+- **Doffing PPE (removing)** – the most risky moment for self-contamination: **gloves** → hand hygiene → **goggles or face shield** → **gown** (roll inside out) → hand hygiene → **mask or respirator** (by the straps, outside the room for respirators) → **hand hygiene**. Follow your facility's sequence exactly.
+- **Psychological needs**: isolation can cause **loneliness, anxiety, boredom, depression and feelings of being "dirty"**; patients in isolation receive fewer visits from staff and have more adverse events. Explain the reasons, **visit regularly** (not only for tasks), keep the call bell within reach, provide a phone, television, reading materials, and allow visitors with correct PPE and education.
+- **Transport of isolated patients**: only when essential; inform the receiving department; patient wears a mask (droplet and airborne); clean the trolley or wheelchair afterwards.
+- **Terminal cleaning** – thorough cleaning and disinfection of the room after the patient is discharged, including curtains, according to the organism (e.g. **chlorine-based** disinfectant for *C. difficile*).
+
+## 2. People with physical disabilities
+- **Disability** (WHO **International Classification of Functioning, Disability and Health – ICF**) results from the interaction between a person's **health condition** (impairment) and **personal and environmental factors** that limit **activities** and **participation**. WHO estimates **1.3 billion people – about 1 in 6** – experience significant disability.
+- **Social model of disability** – people are disabled more by **barriers in society** (steps, attitudes, inaccessible information) than by their impairments; removing barriers is everyone's responsibility.
+- **Rights-based approach**: the **UN Convention on the Rights of Persons with Disabilities (UNCRPD, 2006)** guarantees equal rights, including the right to health care **without discrimination** and with **reasonable accommodation** (adjustments).
+- **Types of physical disability**: **mobility impairments** (spinal cord injury, amputation, cerebral palsy, stroke, muscular dystrophy, polio), **sensory impairments** (visual and hearing), and conditions such as multiple sclerosis or severe arthritis.
+- **Principles of care**:
+  - **Ask the person** – they are the **expert** on their own body, needs and equipment; do not assume what they can or cannot do.
+  - **Speak directly** to the person, not to their companion or interpreter.
+  - **Respect equipment** – a wheelchair, crutches or hearing aid is part of the person's personal space; never move it without permission and keep it within reach.
+  - **Accessible environment** – ramps, lifts, wide doors, accessible toilets, height-adjustable beds and examination tables, hoists.
+  - **Safe moving and handling** using aids; follow individual handling plans.
+  - **Prevent complications**: pressure injuries (especially in people who cannot feel or move – e.g. spinal cord injury), contractures (positioning and range-of-motion exercises), constipation, urinary infections, chest infections, **autonomic dysreflexia** in spinal injury at T6 or above (sudden very high BP, pounding headache, sweating above the injury – often triggered by a full bladder or bowel – **sit the person up, find and remove the cause, call for help urgently**).
+- **Communicating with people with sensory impairments**:
+  - **Visual impairment**: introduce yourself by name, say when you are leaving, describe surroundings, offer your arm for guiding (let the person hold your arm just above the elbow), keep the environment consistent, use large print or audio information, describe food positions using a clock face.
+  - **Hearing impairment**: get the person's attention first, face them in good light, speak clearly at a normal pace (do not shout), do not cover your mouth, check hearing aids, use writing, pictures or a **qualified sign language interpreter** (not a family member for important information), reduce background noise.
+- **Language**: use **person-first** language ("person who uses a wheelchair", not "wheelchair-bound"), unless the person prefers identity-first language.
+
+> In India: the **Rights of Persons with Disabilities (RPwD) Act, 2016** recognises **21 specified disabilities**, requires accessibility and non-discrimination in health care and reserves 4 % of government jobs and 5 % of higher-education seats for persons with benchmark disabilities (40 % or more). The **Unique Disability ID (UDID)** card, **ADIP scheme** for aids and appliances and the **Accessible India Campaign (Sugamya Bharat Abhiyan)** support persons with disabilities.
+
+## 3. People with learning (intellectual) disabilities
+- **Learning disability** (UK term) or **intellectual disability** (international term) – a significantly reduced ability to **understand new or complex information** and learn new skills, with reduced ability to **cope independently**, which **started before adulthood** and has a lasting effect. Causes include genetic conditions (**Down syndrome**, fragile X), brain injury or infection before, during or after birth, and many unknown causes. It is **different from a learning difficulty** such as dyslexia, which does not affect general intellect.
+- **Autism** (autism spectrum condition) – a lifelong difference in **social communication and interaction**, with **restricted, repetitive patterns** of behaviour and interests and often **sensory sensitivities**; it may or may not occur with intellectual disability.
+- **Health inequalities**: people with learning disabilities die on average **many years earlier** than the general population; many deaths are from **avoidable causes** (e.g. aspiration pneumonia, constipation, sepsis, epilepsy, cancers diagnosed late). **"Diagnostic overshadowing"** – wrongly assuming that a symptom or behaviour is due to the disability rather than a new health problem – is a major cause. (UK **LeDeR** programme findings.)
+- **Reasonable adjustments**:
+  - **Longer appointment** times; first or last appointment of the day; a quiet waiting area.
+  - **Easy-read** information (simple words with pictures); demonstrations; social stories.
+  - Use the person's **hospital passport** – a document describing their health, communication, likes and dislikes, how they show pain and how they need support.
+  - **Involve family carers and support staff**, who know the person well, while still speaking to the person directly.
+  - **Desensitisation** – visiting the ward beforehand, practising procedures.
+  - **Reduce sensory overload** for autistic people – dim lights, reduce noise, warn before touching, allow comfort items and routines.
+- **Communication**: use simple words and short sentences; one idea at a time; check understanding (ask the person to tell or show you); use pictures, objects, signs (e.g. **Makaton**), gestures; allow extra time; avoid jargon and abstract ideas.
+- **Pain assessment**: people may not report pain in usual ways – look for **changes in behaviour** (withdrawal, aggression, self-injury, not eating, changes in sleep); use tools such as **DisDAT (Disability Distress Assessment Tool)**; ask carers what is different from usual.
+- **Consent and capacity**: assume capacity unless shown otherwise; give information in an accessible form; if the person lacks capacity for a specific decision, follow the law on **best interests** (e.g. the **UK Mental Capacity Act 2005**), involving family and advocates.
+- **Common associated conditions**: epilepsy, dysphagia (swallowing difficulty – follow speech and language therapy guidance on food textures), constipation, sensory impairments, thyroid disease (Down syndrome), heart defects, mental health problems.
+
+> In India: intellectual disability and autism are among the 21 specified disabilities under the **RPwD Act, 2016**; the **National Trust Act, 1999** provides for legal guardianship and schemes for persons with autism, cerebral palsy, intellectual disability and multiple disabilities; and the **National Institute for the Empowerment of Persons with Intellectual Disabilities (NIEPID, Secunderabad)** provides services and training.
+
+## 4. People with mental illness in general health care
+- About **one in eight people worldwide** live with a mental disorder (WHO, 2019); people with **severe mental illness (SMI)** – schizophrenia, bipolar disorder, severe depression – **die 10–20 years earlier** than average, mostly from preventable physical illness (heart disease, diabetes, respiratory disease), with smoking, side effects of medicines, poverty and poorer access to care contributing.
+- **Stigma and discrimination** prevent many people from seeking help. Health workers must provide **equal, respectful care** and avoid labels ("a schizophrenic") – say "**a person with schizophrenia**".
+- **Common conditions you may meet**:
+
+| Condition | Key features | Care points |
+|---|---|---|
+| **Depression** | Persistent low mood, loss of interest or pleasure, poor sleep and appetite, tiredness, hopelessness, guilt, poor concentration, thoughts of death | Listen, show empathy, encourage activity and eating, **ask directly about suicidal thoughts** if concerned and report |
+| **Anxiety disorders** | Excessive worry, fear, panic attacks (racing heart, breathlessness, fear of dying), avoidance | Calm reassurance, slow breathing, explain procedures, avoid dismissing symptoms (rule out physical causes) |
+| **Schizophrenia and psychosis** | Hallucinations (hearing voices), delusions (fixed false beliefs), disorganised thinking, withdrawal | Calm, clear communication; **do not argue with or agree with delusions**; acknowledge feelings; ensure safety; give prescribed medicines and observe side effects |
+| **Bipolar disorder** | Episodes of **mania** (elevated mood, overactivity, little sleep, risky behaviour) and depression | Low-stimulus environment, consistent limits, monitor sleep, fluids and nutrition; lithium levels and toxicity signs (tremor, vomiting, confusion) |
+| **Substance use disorders** | Dependence on alcohol, tobacco, opioids or other drugs | Non-judgemental approach; watch for **alcohol withdrawal** (tremor, sweating, agitation, hallucinations, seizures – usually 6–72 hours after the last drink; **delirium tremens** is an emergency); offer support to quit |
+
+- **Suicide risk**: warning signs include talking about wanting to die or being a burden, hopelessness, withdrawal, giving away possessions, a previous attempt, sudden calm after depression, self-harm. **Asking directly about suicide does not increase the risk** – it can save a life. Stay with a person at immediate risk, remove means of harm, and **report urgently**.
+- **De-escalation of agitated or aggressive behaviour**:
+  - Stay calm, keep your voice low and slow, give the person **space** (at least an arm's length and a clear exit for both of you).
+  - **Listen** and acknowledge feelings ("I can see you are very upset").
+  - Avoid confrontation, arguing, sudden movements, crowding or threatening posture.
+  - Offer choices and reasonable help; remove other patients and onlookers.
+  - Call for help early; follow your organisation's policy; restraint is a **last resort**, used only by trained staff and recorded.
+- **Physical health care**: monitor weight, BP, blood sugar and lipids (antipsychotic side effects), support smoking cessation, healthy diet and exercise, dental care and screening.
+
+> In India: the **Mental Healthcare Act, 2017** guarantees the **right to access mental health care**, protects against cruel or inhuman treatment, allows **advance directives** and **nominated representatives**, and **decriminalised attempted suicide** (presuming severe stress). **Tele-MANAS (14416 or 1-800-891-4416)** provides free 24-hour mental health support in many languages. The **National Mental Health Survey (2015–16)** found that about **10.6 %** of adults had a mental disorder, with a treatment gap of over 70 %.
+
+## 5. Pre-operative preparation
+- The aim of pre-operative care is to ensure the patient arrives in theatre **physically and psychologically prepared**, with **correct identification and documentation**, to reduce risks.
+- **Pre-operative assessment** (often in a clinic days or weeks before): history, examination, medicines, allergies, previous anaesthetics, tests (blood tests, ECG, chest X-ray as indicated), risk assessments (VTE, pressure, falls, nutrition), and **informed consent** by the surgeon.
+- **Psychological preparation**: explain what will happen before, during and after the operation, how pain will be managed, and when they can eat and walk; answer questions; anxiety reduces with good information.
+- **Fasting (nil by mouth)** – to reduce the risk of **aspiration** during anaesthesia. Common international guidance (e.g. ASA, ESA) for elective surgery in healthy adults:
+  - **Solid food and non-clear fluids (including milk)**: stop **6 hours** before anaesthesia.
+  - **Breast milk** (infants): **4 hours**.
+  - **Clear fluids** (water, clear juice without pulp, black tea or coffee): may continue until **2 hours** before.
+  - Follow the **anaesthetist's specific instructions**; prolonged unnecessary fasting causes dehydration, low blood sugar and discomfort.
+- **Pre-operative checklist (on the day)**:
+
+| Item | Check |
+|---|---|
+| **Identity** | **Two identifiers** (name and date of birth or hospital number) on the wristband match the notes and consent form; allergy band if allergic |
+| **Consent** | Signed, correct procedure and side |
+| **Site marking** | Operation site **marked by the surgeon** with an indelible arrow (for laterality – left/right, levels, digits) |
+| **Fasting** | Time of last food and fluid recorded |
+| **Observations** | Baseline TPR, BP, SpO₂, weight; blood sugar for diabetics |
+| **Investigations** | Results available; blood group and crossmatch if needed |
+| **Medicines** | Which to give and which to withhold (e.g. anticoagulants, some diabetes medicines – as instructed); pre-medication given and recorded |
+| **Hygiene and skin** | Shower or bath (with soap or as policy); **hair removal only if necessary**, using **clippers, not razors** (razors increase surgical site infection), on the day of surgery |
+| **Jewellery and prosthetics** | Jewellery removed or taped (wedding ring) as policy; **dentures, hearing aids, glasses, contact lenses, wigs, prostheses** removed or recorded (hearing aids and glasses may go to the anaesthetic room for communication); nail polish and make-up removed (for SpO₂ and colour monitoring) |
+| **Clothing** | Theatre gown, no underwear (unless policy permits), anti-embolism stockings if prescribed |
+| **Bladder** | Passed urine before going to theatre |
+| **Valuables** | Recorded and stored safely |
+| **Documentation** | Notes, charts, X-rays and checklist accompany the patient |
+
+- **WHO Surgical Safety Checklist (2009)** – used in theatre at three points: **Sign In** (before induction of anaesthesia), **Time Out** (before skin incision) and **Sign Out** (before the patient leaves the operating room). It has been shown to reduce deaths and complications. The ward care worker contributes by completing the pre-operative checklist accurately.
+- **Escort to theatre**: the patient goes with a trained escort; handover to theatre staff with the checklist; the patient's identity is checked again.
+
+## 6. Post-operative observation and care
+- **Immediate post-operative care** happens in the **post-anaesthesia care unit (PACU) or recovery room**; the patient returns to the ward when stable. On return, the ward team receives a **handover** (operation, anaesthetic, blood loss, drains, fluids, analgesia, instructions).
+- **Observations**: commonly **every 15 minutes for the first hour, every 30 minutes for the next 2 hours, then hourly for 4 hours**, and then 4-hourly if stable (follow local policy and early warning score – e.g. **NEWS2**).
+
+| What to observe | Normal / what to report |
+|---|---|
+| **Airway and breathing** | Clear airway, respiratory rate 12–20/min, SpO₂ as prescribed (usually 94–98 %); report noisy breathing, slow or fast breathing, low SpO₂ |
+| **Circulation** | Pulse and BP compared with baseline; report **rising pulse and falling BP** (shock – often from **haemorrhage**), cold clammy skin, pallor |
+| **Consciousness** | Alert or rousable; report increasing drowsiness or confusion (opioids, hypoxia, delirium) |
+| **Temperature** | Mild rise in the first 24–48 hours can be normal; report fever, especially after 48 hours (infection) or low temperature |
+| **Pain** | Score regularly (0–10); give prescribed analgesia; report uncontrolled pain |
+| **Wound and drains** | Dressing dry and intact; report fresh bleeding (mark and time the edges of any stain), swelling; record drain volume and colour |
+| **Fluid balance** | IV fluids, oral intake, **urine output** (at least **0.5 ml/kg/hour**); report no urine for 4–6 hours or a palpable bladder |
+| **Nausea and vomiting** | Report; give antiemetics as prescribed; position to prevent aspiration |
+| **Sensation and circulation of limbs** | After orthopaedic or vascular surgery – check colour, warmth, movement, sensation and pulses of the limb (neurovascular observations) |
+
+- **Common post-operative complications**:
+  - **Haemorrhage** – primary (during surgery), **reactionary (within 24 hours** as BP rises or a ligature slips) and secondary (7–10 days, often from infection).
+  - **Shock** – low BP, fast pulse, cold skin, low urine output.
+  - **Respiratory** – atelectasis and **chest infection** (encourage deep breathing, coughing with wound support and early mobility).
+  - **Venous thromboembolism (DVT/PE)** – prevent with **early mobilisation**, leg exercises, fluids, **anti-embolism stockings** and prescribed **anticoagulants**; report calf pain, swelling or sudden breathlessness.
+  - **Urinary retention** and **urinary infection**.
+  - **Wound infection** (surgical site infection) – redness, heat, swelling, pus, fever, usually after day 3.
+  - **Wound dehiscence** (opening of the wound) – cover with a sterile moist dressing and get help.
+  - **Paralytic ileus** – absent bowel sounds, distension, vomiting.
+  - **Post-operative delirium** – especially in older people (see Unit 3).
+  - **Pressure injuries** – reposition and check skin.
+- **Enhanced Recovery After Surgery (ERAS)** – evidence-based pathways that reduce complications and length of stay: shorter fasting, carbohydrate drinks, minimal drains and tubes, **early eating and drinking**, **early mobilisation (same day or day 1)**, good pain control with fewer opioids, and early removal of catheters.
+- **Discharge advice**: wound care, signs of infection, pain relief, activity and driving, diet, follow-up appointment, removal of stitches or clips, when to seek help.
+
+> In India: the WHO Surgical Safety Checklist has been adapted by many hospitals and is required for **NABH accreditation**; **Kayakalp** and **LaQshya** (labour room and maternity OT quality) programmes promote infection control and safe surgery in public facilities.
+
+## Summary
+- Standard precautions apply to all patients; contact, droplet and airborne precautions add specific PPE, rooms and equipment; protective isolation protects immunocompromised patients; don and doff PPE in the correct sequence and meet patients' psychological needs.
+- Physical disability results from impairment plus barriers; ask the person, speak directly, respect equipment, ensure access and safe handling, prevent complications (including autonomic dysreflexia) and adapt communication for visual and hearing impairment.
+- People with learning disabilities face serious health inequalities and diagnostic overshadowing; make reasonable adjustments – time, easy-read, hospital passports, involving carers, sensory adjustments – and assess pain through behaviour change.
+- People with mental illness deserve equal respectful care; know the features of depression, anxiety, psychosis, bipolar disorder and substance use; ask directly about suicide; de-escalate calmly; look after physical health.
+- Pre-operative care includes assessment, information, correct fasting (6 h food, 2 h clear fluids), a full checklist (identity, consent, site marking, observations, medicines, hair removal with clippers, prostheses, bladder) and the WHO Surgical Safety Checklist.
+- Post-operative care involves regular observations (airway, breathing, circulation, consciousness, pain, wound, drains, fluids, urine output), prevention and early detection of complications, ERAS principles and discharge advice.
+
+## Check your understanding
+1. What are standard precautions? List six components.
+2. Compare contact, droplet and airborne precautions, with examples and PPE.
+3. State the correct sequence for donning and doffing PPE.
+4. List four psychological effects of isolation and how to reduce them.
+5. What is the social model of disability?
+6. What is autonomic dysreflexia and what should you do?
+7. List six reasonable adjustments for a person with a learning disability.
+8. What is diagnostic overshadowing?
+9. How should you respond to a patient who says they are hearing voices telling them to harm themselves?
+10. List six de-escalation techniques.
+11. State the standard fasting times before elective surgery.
+12. List ten items on a pre-operative checklist.
+13. List the observations to be made after surgery and the signs of post-operative haemorrhage.
+
+## Answers
+1. Precautions applied to every patient regardless of diagnosis: hand hygiene, risk-based PPE, respiratory hygiene, safe sharps handling, safe injection practice, environmental cleaning, linen and waste management, patient placement and aseptic technique.
+2. Contact – MRSA, C. difficile, scabies; gloves and apron/gown, single room, dedicated equipment. Droplet – influenza, pertussis, meningococcal infection; surgical mask within close range, single room or 1–2 m separation. Airborne – TB, measles, chickenpox; N95/FFP2 respirator, negative-pressure or well-ventilated single room with door closed.
+3. Donning – hand hygiene, gown or apron, mask or respirator (seal check), goggles or face shield, gloves. Doffing – gloves, hand hygiene, goggles or face shield, gown, hand hygiene, mask or respirator, hand hygiene (following local sequence).
+4. Loneliness, anxiety, boredom, depression or feeling "dirty"; reduce by explaining the reason, visiting regularly, keeping the call bell within reach, providing phone, TV and reading material and enabling safe visits.
+5. People are disabled mainly by barriers in society – physical, attitudinal and information barriers – rather than by their impairment, so removing barriers is everyone's responsibility.
+6. A sudden dangerous rise in BP in people with spinal cord injury at T6 or above, triggered by a stimulus below the injury (often a full bladder or bowel); sit the person up, look for and remove the cause (e.g. blocked catheter), loosen tight clothing and call for urgent help.
+7. Any six: longer appointments, quiet waiting area, easy-read information, hospital passport, involving carers, desensitisation visits, reducing sensory overload, simple communication, extra time, pictures or signs.
+8. Wrongly assuming that a person's symptoms or behaviour are due to their disability (or mental illness) rather than a new physical health problem, which leads to missed diagnoses.
+9. Stay calm and with the person, do not argue about the voices, acknowledge their fear, ask directly about thoughts of self-harm, remove means of harm, keep them safe and report urgently to the nurse or doctor.
+10. Any six: stay calm, low slow voice, give space and keep an exit, listen and acknowledge feelings, avoid arguing and sudden movements, offer choices, remove onlookers, call for help early.
+11. Solid food and milk – 6 hours; breast milk – 4 hours; clear fluids – up to 2 hours before anaesthesia, unless the anaesthetist instructs otherwise.
+12. Any ten: identity band with two identifiers, allergy band, consent, site marking, fasting times, baseline observations and weight, investigations and blood availability, medicines given or withheld, pre-medication, shower, hair removal with clippers, jewellery, dentures and prostheses, nail polish and make-up removed, theatre gown, anti-embolism stockings, bladder emptied, valuables stored, documents with the patient.
+13. Airway, respiratory rate, SpO₂, pulse, BP, consciousness, temperature, pain, wound, drains, fluid balance, urine output, nausea, limb neurovascular checks; haemorrhage – rising pulse, falling BP, pallor, cold clammy skin, restlessness, increasing wound or drain blood loss, reduced urine output.
+
+=== Practical Guide – Care of Special Groups
+## How to use this guide
+Practise these skills in the skills laboratory on models and with classmates, then under supervision in maternity, paediatric, geriatric and general wards. Always obtain consent, protect privacy and dignity, and follow your facility's policies. Your supervisor signs each item when you are competent. Critical items are marked ★.
+
+## 1. Newborn care on a model
+- ★ Demonstrates immediate newborn care on a manikin: drying, assessing breathing, skin-to-skin contact, cap, delayed cord clamping and early breastfeeding.
+- ★ Checks newborn warmth by touch and thermometer and explains the warm chain.
+- Demonstrates dry cord care and eye cleaning (inner to outer corner, separate swab for each eye).
+- Demonstrates a newborn sponge bath and dressing while preventing heat loss.
+- ★ Identifies the IMCI newborn danger signs from case scenarios and explains the referral steps.
+- Demonstrates the KMC position on a manikin, including securing the baby and explaining monitoring to the mother.
+
+## 2. Breastfeeding positioning
+- ★ Observes a breastfeed (or uses a doll in role-play) and assesses the four points of positioning and four signs of attachment.
+- Helps a mother into cradle, cross-cradle, football and side-lying positions.
+- Teaches hand expression of breast milk and cup or paladai feeding.
+- Counsels a mother about exclusive breastfeeding, colostrum and common problems (sore nipples, engorgement) in simple language.
+
+## 3. Growth chart
+- ★ Weighs an infant on a baby scale and measures recumbent length with a length board accurately (two-person technique).
+- Measures head circumference and MUAC correctly.
+- ★ Plots weight-for-age and length/height-for-age on the WHO growth chart, interprets the growth line and explains the result to the parent.
+- Identifies developmental milestones from case descriptions and recognises red flags.
+- Prepares and explains ORS correctly and classifies dehydration from scenarios.
+
+## 4. Falls risk assessment
+- ★ Completes a falls risk assessment for an older person (history of falls, Timed Up and Go test, lying and standing BP, medicines, vision, feet and footwear, continence, cognition and environment) using the facility tool.
+- ★ Writes a multifactorial falls prevention plan and makes the bed area safe (lowest bed height, brakes, call bell and aids within reach, lighting, clutter-free).
+- Demonstrates the correct response to a person found on the floor (assessment, getting help, safe recovery or not moving if injured, reporting).
+- Completes a 3-day bladder diary exercise and a continence care plan.
+
+## 5. Dementia communication role-play
+- ★ Role-plays communicating with a person with dementia using person-centred techniques (approach from the front, introduce self, short sentences, one question at a time, choices, responding to feelings rather than correcting).
+- Completes an ABC behaviour chart for a scenario and identifies the possible unmet need.
+- ★ Screens a simulated patient for delirium with the 4AT and explains why a sudden change must be reported immediately.
+- Recognises signs of elder abuse in a case study and describes the recognise–respond–record–report steps.
+
+## 6. Last offices demonstration
+- ★ Demonstrates personal care after death on a manikin with a colleague: checks verification, medico-legal status and infection risk, respects cultural wishes, positions the body, closes eyes and mouth, manages devices according to policy, washes and dresses, attaches identification labels and records property.
+- Role-plays supporting a family at the time of death using sensitive language.
+- Describes the religious practices of at least three faiths common in the local area.
+- Demonstrates mouth care for a dying patient.
+
+## 7. Isolation procedure
+- ★ Demonstrates hand hygiene (WHO 6-step, 20–30 seconds with alcohol rub, 40–60 seconds with soap and water).
+- ★ Dons and doffs PPE in the correct sequence for contact, droplet and airborne precautions, including a respirator seal check, without self-contamination (checked with fluorescent lotion where available).
+- Sets up an isolation room with correct signage, equipment and waste disposal.
+- ★ Completes a pre-operative checklist for a simulated patient and records post-operative observations, recognising and reporting signs of haemorrhage and shock.
+
+## Self-check: am I ready?
+- I can describe normal pregnancy, ANC, postnatal care and the danger signs for mother and baby, and support breastfeeding and KMC.
+- I can measure and plot children's growth, recognise milestones and red flags, and care for a sick child with fever or dehydration safely.
+- I can recognise and report signs of child and elder abuse.
+- I can assess falls risk, tell delirium from dementia, communicate with a person with dementia and promote continence and independence.
+- I can provide comfort care for a dying person, support the family, respect cultural practices and perform last offices.
+- I can apply isolation precautions, adapt care for people with physical and learning disabilities and mental illness, and prepare and observe patients before and after surgery.

@@ -1,0 +1,963 @@
+SUBJECT: Hospital Finance & Billing
+
+=== Unit 1 – Finance Basics: Study Notes
+## What you will learn in this unit
+- Why finance matters in a hospital and who uses financial information
+- Basic accounting concepts and the double-entry system
+- Income and expenditure – revenue and capital, cash and accrual
+- The main financial statements – income and expenditure account, balance sheet and cash flow
+- Cash and bank management, petty cash and bank reconciliation
+- Awareness of accounting software such as Tally
+
+> Why this matters to you: every test, bed-day, medicine and salary in a hospital has a cost, and every rupee, dollar or pound of income must be recorded correctly. Whether you work at the billing counter, in the accounts office or as a ward administrator, an understanding of basic finance helps the hospital stay financially healthy so that it can continue to care for patients.
+
+## 1. Finance in a hospital
+- **Hospital finance** is the management of money – **raising funds, spending them wisely, recording and reporting** them – so that the hospital can deliver good-quality care **sustainably**.
+- **Sources of hospital income**:
+  - **Patient fees** – out-of-pocket payments for consultations, tests, procedures, rooms and medicines.
+  - **Insurance and third-party payers** – private health insurance, third-party administrators (TPAs), corporate tie-ups, government insurance schemes.
+  - **Government funding** – budgets for public hospitals, grants, reimbursements under national programmes.
+  - **Donations, charity and grants** – especially for trust and not-for-profit hospitals.
+  - **Other income** – pharmacy and canteen, parking, rent, training courses, interest on deposits.
+- **Types of hospitals by ownership** and their financial aims:
+  - **Public (government)** – funded mainly by taxes; aim is service and equity, with budgets controlled by government rules.
+  - **Private for-profit** – aim to earn a return for owners or shareholders while providing care.
+  - **Not-for-profit (trust, charitable, mission)** – surpluses are reinvested in services; often receive tax exemptions.
+- **Users of financial information**: management (planning and decisions), owners and boards, government and regulators, tax authorities, lenders and banks, insurers, auditors, employees and the public.
+- **Financial management functions**: **planning and budgeting**, **raising funds**, **investment decisions** (e.g. buying a new MRI), **working capital management** (cash, receivables, inventory, payables), **cost control**, **pricing**, **financial reporting** and **audit**.
+
+## 2. Basic accounting concepts
+- **Accounting** is the process of **identifying, recording, classifying, summarising, interpreting and communicating** financial information.
+- **Book-keeping** – the day-to-day **recording** of transactions; **accounting** – also includes summarising, analysing and reporting.
+- **Key accounting concepts and principles** (generally accepted worldwide; codified in **IFRS – International Financial Reporting Standards** and national standards such as **Ind AS** and **ICAI Accounting Standards** in India):
+
+| Concept | Meaning | Hospital example |
+|---|---|---|
+| **Business entity** | The hospital is separate from its owners | The owner's personal expenses are not hospital expenses |
+| **Money measurement** | Only transactions measurable in money are recorded | Staff morale is not recorded, salaries are |
+| **Going concern** | The organisation will continue to operate in the foreseeable future | Assets valued at cost less depreciation, not at sale value |
+| **Accounting period** | Results are reported for a fixed period | Financial year (e.g. 1 April – 31 March in India) |
+| **Cost concept** | Assets are recorded at their purchase cost | An X-ray machine bought for 30 lakh is recorded at 30 lakh |
+| **Dual aspect** | Every transaction has two equal effects | Cash received from a patient increases cash and income |
+| **Accrual (matching)** | Income and expenses are recorded when earned or incurred, not when cash moves; expenses are matched with related income | Services given to an insured patient in March are March income even if the insurer pays in May |
+| **Realisation** | Income is recognised when it is earned (service provided) | Advance deposit is not income until services are given |
+| **Consistency** | Same methods used year after year | The same depreciation method each year |
+| **Prudence (conservatism)** | Do not anticipate profits; provide for probable losses | Provision for doubtful debts on old insurance claims |
+| **Materiality** | Significant items must be disclosed separately | A small stationery item need not be shown separately |
+| **Full disclosure** | All important information must be disclosed | Pending legal claims disclosed in notes |
+
+- **The accounting equation**: **Assets = Liabilities + Capital (Owner's equity or Fund)**.
+  - **Assets** – what the hospital **owns or controls**: buildings, equipment, cash, bank balances, receivables (money owed by patients and insurers), inventory (medicines, consumables).
+  - **Liabilities** – what the hospital **owes**: supplier payables, loans, salaries payable, taxes due, patient deposits.
+  - **Capital / equity / fund** – the owners' (or trust's) interest = assets minus liabilities.
+- **Double-entry system** – every transaction is recorded in **at least two accounts**, with **debit = credit**.
+  - **Golden rules** (traditional approach):
+    - **Personal accounts** (people, firms, insurers): **debit the receiver, credit the giver**.
+    - **Real accounts** (assets – cash, equipment): **debit what comes in, credit what goes out**.
+    - **Nominal accounts** (income, expenses, gains, losses): **debit all expenses and losses, credit all incomes and gains**.
+  - **Modern approach**: an increase in assets or expenses is a **debit**; an increase in liabilities, capital or income is a **credit**.
+- **Example entries**:
+
+| Transaction | Debit | Credit |
+|---|---|---|
+| Patient pays 5,000 cash for an OPD procedure | Cash account | Procedure income account |
+| Medicines bought on credit from a distributor for 50,000 | Pharmacy purchases (or inventory) | Distributor (supplier payable) |
+| Salary of 2,00,000 paid by bank transfer | Salary expense | Bank account |
+| Insurance company owes 80,000 for an inpatient bill | Insurer (receivable) | IPD income |
+| Insurer pays 75,000 and disallows 5,000 | Bank 75,000; Disallowance/deductions 5,000 | Insurer 80,000 |
+
+- **Books of accounts**:
+  - **Journal** – the book of **original entry** where transactions are first recorded in date order; specialised **subsidiary books**: cash book, purchase book, sales (billing) book, returns books.
+  - **Ledger** – the book where entries are **posted to individual accounts** (cash, bank, each supplier, each income head).
+  - **Trial balance** – a list of all ledger balances to check that **total debits equal total credits** (does not detect all errors – e.g. a transaction completely omitted).
+- **Chart of accounts** – an organised list of all account heads with codes (e.g. 1000 Assets, 2000 Liabilities, 3000 Fund, 4000 Income – 4100 OPD, 4200 IPD, 4300 Pharmacy, 4400 Laboratory; 5000 Expenses – 5100 Salaries, 5200 Medicines and consumables, 5300 Utilities). A good chart of accounts makes **department-wise reporting** possible.
+
+## 3. Income and expenditure
+- **Revenue (income)** – earnings from the hospital's main activities: OPD consultations, IPD charges, surgery, laboratory, radiology, pharmacy, emergency, health check-up packages.
+- **Expenditure** – money spent to run the hospital.
+- **Revenue vs capital**:
+
+| | Revenue | Capital |
+|---|---|---|
+| **Expenditure** | Day-to-day running costs whose benefit is used up within the year – salaries, medicines, consumables, electricity, repairs, rent, housekeeping, insurance premiums | Spending on **long-term assets** that benefit several years – land, buildings, medical equipment, ambulance, software systems, major renovation |
+| **Receipts** | Regular income from services – patient charges, insurance payments, interest | One-time receipts not from normal operations – loans, capital grants, sale of old equipment, owners' capital |
+| **Accounting treatment** | Shown in the **income and expenditure (profit and loss) account** | Shown in the **balance sheet**; capital assets are **depreciated** over their useful life |
+
+- **Deferred revenue expenditure** – large expenses whose benefit lasts a few years (e.g. a major advertising campaign); written off over several years under some accounting frameworks.
+- **Depreciation** – the systematic allocation of the cost of a fixed asset over its **useful life**, reflecting wear and tear and obsolescence.
+  - **Straight-line method (SLM)**: Annual depreciation = (Cost − Residual value) ÷ Useful life. Example: ultrasound machine cost 20,00,000, residual value 2,00,000, life 9 years → **2,00,000 per year**.
+  - **Written-down value (WDV) / reducing balance method**: a fixed percentage of the reducing book value each year – higher depreciation in early years.
+- **Cash basis vs accrual basis**:
+  - **Cash basis** – income recorded when cash is received and expenses when paid; simple but does not show the true position (used by some small clinics and in government cash accounting).
+  - **Accrual basis** – income when earned, expenses when incurred; **required for most organisations** and gives a true picture (e.g. unbilled inpatient services at the year-end are recorded as **accrued income**).
+- **Receipts and payments account** – a summary of all **cash and bank receipts and payments** during a period (cash basis), commonly prepared by **not-for-profit** organisations alongside the income and expenditure account.
+
+## 4. Financial statements
+- At the end of each accounting period, the hospital prepares **financial statements** (final accounts):
+  1. **Income and expenditure account** (or **statement of profit and loss**).
+  2. **Balance sheet** (statement of financial position).
+  3. **Cash flow statement**.
+  4. **Notes to accounts** and accounting policies.
+
+### Income and expenditure account
+- Shows **revenue income and revenue expenditure** for the period and the resulting **surplus (excess of income over expenditure)** or **deficit**. In a for-profit company this is the **profit and loss account**, showing **net profit or loss**.
+- **Simplified example (one year)**:
+
+| Item | Amount (₹ lakh) |
+|---|---|
+| OPD income | 180 |
+| IPD income (room, procedures, surgery) | 620 |
+| Laboratory and radiology income | 210 |
+| Pharmacy sales | 290 |
+| Other income | 20 |
+| **Total income** | **1,320** |
+| Salaries and wages | 480 |
+| Medicines and consumables | 310 |
+| Professional fees to consultants | 160 |
+| Utilities, housekeeping, maintenance | 120 |
+| Administrative and other expenses | 80 |
+| Depreciation | 70 |
+| Interest on loans | 30 |
+| **Total expenditure** | **1,250** |
+| **Surplus (excess of income over expenditure)** | **70** |
+
+- **Key ratios** from this statement: **operating margin** = operating surplus ÷ total operating income (here, before interest: (1,320 − 1,220) ÷ 1,320 ≈ 7.6 %); **salary cost ratio** = salaries ÷ income (≈ 36 %); **material cost ratio** = medicines and consumables ÷ income (≈ 23 %).
+
+### Balance sheet
+- A **snapshot** of the hospital's financial position **on a particular date** (e.g. 31 March), showing **assets, liabilities and capital/fund**.
+
+| Liabilities and fund | ₹ lakh | Assets | ₹ lakh |
+|---|---|---|---|
+| Capital / corpus fund | 900 | **Non-current (fixed) assets** – land, building, equipment (net of depreciation) | 1,050 |
+| Reserves and surplus | 250 | Capital work in progress | 60 |
+| Long-term loans | 300 | **Current assets** – medicine and consumable inventory | 80 |
+| **Current liabilities** – suppliers (trade payables) | 140 | Receivables from patients and insurers / TPAs | 260 |
+| Salaries and expenses payable | 50 | Cash and bank balances | 120 |
+| Patient advances and deposits | 20 | Advances and deposits paid | 90 |
+| **Total** | **1,660** | **Total** | **1,660** |
+
+- **Current assets** – expected to become cash within one year (cash, bank, receivables, inventory); **current liabilities** – due within one year.
+- **Working capital** = current assets − current liabilities (here 80 + 260 + 120 + 90 − (140 + 50 + 20) = **340 lakh**). Adequate working capital allows the hospital to pay suppliers and salaries on time.
+- **Liquidity ratios**:
+  - **Current ratio** = current assets ÷ current liabilities (here 550 ÷ 210 ≈ **2.6**; about 1.5–2 is generally considered comfortable).
+  - **Quick (acid-test) ratio** = (current assets − inventory) ÷ current liabilities.
+- **Debt–equity ratio** = long-term debt ÷ equity (here 300 ÷ 1,150 ≈ 0.26).
+
+### Cash flow statement
+- Shows **cash coming in and going out** during the period under three headings:
+  - **Operating activities** – cash from patients and insurers, payments to staff and suppliers.
+  - **Investing activities** – purchase or sale of equipment and buildings, investments.
+  - **Financing activities** – loans taken or repaid, capital introduced, interest and dividends paid.
+- A hospital can show a **surplus but still run short of cash** (e.g. if insurance receivables are rising) – which is why **cash flow** is closely monitored.
+
+## 5. Cash and bank management
+- **Cash** is the most liquid and most **vulnerable** asset; strong **internal controls** protect it.
+- **Cash handling at the billing counter**:
+  - Every receipt must be issued from the **system** with a **unique, serially numbered receipt** – no manual receipts except as authorised during system downtime (and entered later).
+  - **Count cash in front of the patient**; check for counterfeit notes; give change and receipt.
+  - Accept **digital payments** (cards, UPI, net banking) and record the transaction reference.
+  - **Do not mix** personal money with hospital cash.
+  - **Shift closing**: cashier prints the **collection report**, counts cash by denomination, reconciles cash + card + digital collections with the system report, explains any difference, and hands over to the chief cashier with signatures.
+  - **Cash deposited in the bank daily**, ideally the same or the next working day; large amounts transported securely.
+  - **Segregation of duties** – the person who collects cash should not be the one who records refunds or reconciles the bank.
+- **Petty cash** – a small fund for minor expenses (courier, small repairs, refreshments).
+  - **Imprest system**: a fixed amount (e.g. ₹10,000) is given to the petty cashier; expenses are paid against **vouchers with bills**; at intervals the amount spent is **reimbursed** to restore the imprest; at any time **cash in hand + vouchers = imprest amount**.
+- **Bank management**: separate accounts for collections, payments and grants where required; authorised signatories with **dual authorisation** for payments above set limits; online banking with **maker–checker** controls; regular review of balances.
+- **Bank reconciliation statement (BRS)** – a statement prepared (usually monthly) to **reconcile the balance as per the cash book with the balance as per the bank statement**. Differences arise from:
+  - **Cheques issued but not yet presented** for payment.
+  - **Cheques or deposits made but not yet credited** by the bank.
+  - **Bank charges or interest** shown in the bank statement but not yet recorded in the cash book.
+  - **Direct credits** (e.g. insurer NEFT payments) not yet recorded in the books.
+  - **Errors** in either record.
+- **Simple BRS example**: Balance as per cash book ₹5,00,000. Add cheques issued but not presented ₹40,000. Less deposits not yet credited ₹60,000. Less bank charges not recorded ₹500. Add NEFT from insurer not recorded ₹25,000. **Balance as per bank statement = 5,00,000 + 40,000 − 60,000 − 500 + 25,000 = ₹5,04,500**.
+
+## 6. Accounting software and Tally awareness
+- Most hospitals use **computerised accounting**, either integrated within the **Hospital Information System (HIS)** or through separate accounting software such as **Tally Prime**, **SAP**, **Oracle**, **Microsoft Dynamics**, **Zoho Books** or **QuickBooks**; open-source options include **ERPNext** and **GnuCash**.
+- **Benefits**: speed and accuracy, automatic ledgers and reports, real-time balances, GST compliance, audit trails, fewer errors, easier integration with billing.
+- **Tally basics (Tally Prime)** – widely used in India and parts of Asia and Africa:
+  - **Company creation** – name, financial year, GST and PAN details.
+  - **Ledgers** – created under predefined **groups** (e.g. Sundry Debtors, Sundry Creditors, Bank Accounts, Direct/Indirect Income and Expenses, Fixed Assets, Duties and Taxes).
+  - **Voucher types**: **Contra** (cash to bank or bank to cash – F4), **Payment** (F5), **Receipt** (F6), **Journal** (F7), **Sales** (F8), **Purchase** (F9), **Debit and Credit Notes**.
+  - **Inventory** – stock groups and items (medicines, consumables), godowns (pharmacy, central store), batches and expiry dates.
+  - **Reports** – Day Book, Trial Balance, Profit and Loss, Balance Sheet, Cash Flow, Ratio Analysis, Outstanding (receivables and payables), **GST returns (GSTR-1, GSTR-3B)**.
+  - **Security** – user roles, **edit log/audit trail** (mandatory under Indian company law since 2023).
+- **Integration** – billing data from the HIS should flow into accounting automatically (daily summary journal entries by department and payment mode) to avoid re-entry errors; reconcile HIS collections with accounting and bank every day.
+
+> In India: hospitals run as companies follow the **Companies Act, 2013** and **Ind AS** or **ICAI Accounting Standards**; trusts and societies follow the relevant state Trust or Societies Registration Acts and **Income Tax Act** provisions (Sections 11–12 for charitable institutions); government hospitals follow **General Financial Rules (GFR)** and state treasury rules. The financial year runs from **1 April to 31 March**. The **ICAI** has issued technical guides for accounting by not-for-profit organisations.
+
+## Summary
+- Hospital finance manages income from patients, insurers, government and donations and controls spending so that care is sustainable; ownership affects financial aims.
+- Accounting concepts include business entity, going concern, accrual, dual aspect, consistency, prudence and materiality; Assets = Liabilities + Capital; double entry keeps debits equal to credits; journal, ledger and trial balance are the core records.
+- Revenue expenditure (salaries, medicines) goes to the income and expenditure account; capital expenditure (equipment, buildings) goes to the balance sheet and is depreciated (SLM or WDV); accrual accounting gives a true picture.
+- Financial statements are the income and expenditure (profit and loss) account, balance sheet and cash flow statement; key measures include operating margin, working capital and the current ratio.
+- Strong cash controls – system receipts, shift reconciliation, daily banking, segregation of duties, imprest petty cash and monthly bank reconciliation – protect hospital money.
+- Accounting software (Tally, ERPNext, SAP and others) speeds recording and reporting; integrate it with the HIS and reconcile daily.
+
+## Check your understanding
+1. List five sources of hospital income.
+2. Explain the going concern, accrual and prudence concepts with hospital examples.
+3. State the accounting equation and explain each part.
+4. What are the golden rules of accounting?
+5. Pass the journal entry: medicines bought on credit from ABC Pharma for ₹40,000.
+6. Distinguish revenue and capital expenditure with three examples each.
+7. Calculate annual depreciation by the straight-line method for a ventilator costing ₹12,00,000 with a residual value of ₹2,00,000 and a useful life of 5 years.
+8. Name the main financial statements and state the purpose of each.
+9. Define working capital and the current ratio.
+10. List five cash-handling controls at a billing counter.
+11. What is the imprest system of petty cash?
+12. Give four reasons for differences between the cash book and the bank statement.
+13. Name the main voucher types in Tally.
+
+## Answers
+1. Any five: patient fees, insurance and TPA payments, government funding and scheme reimbursements, corporate tie-ups, donations and grants, pharmacy and other income, interest.
+2. Going concern – the hospital will continue to operate, so equipment is valued at cost less depreciation; accrual – March services to an insured patient are March income even if paid in May; prudence – provide for doubtful insurance claims and do not anticipate income.
+3. Assets = Liabilities + Capital; assets are what the hospital owns, liabilities what it owes to others, and capital the owners' or trust's interest (assets minus liabilities).
+4. Personal accounts – debit the receiver, credit the giver; real accounts – debit what comes in, credit what goes out; nominal accounts – debit expenses and losses, credit incomes and gains.
+5. Debit Pharmacy Purchases (or Inventory) ₹40,000; Credit ABC Pharma ₹40,000.
+6. Revenue – salaries, medicines, electricity, repairs, housekeeping; capital – land, building, MRI machine, ambulance, HIS software.
+7. (12,00,000 − 2,00,000) ÷ 5 = ₹2,00,000 per year.
+8. Income and expenditure (profit and loss) account – surplus or deficit for the period; balance sheet – financial position on a date; cash flow statement – cash inflows and outflows from operating, investing and financing activities; notes – policies and details.
+9. Working capital = current assets − current liabilities; current ratio = current assets ÷ current liabilities.
+10. Any five: system-generated serial receipts, counting cash in front of the patient, checking notes, recording digital payment references, not mixing personal cash, shift-end reconciliation with signatures, daily bank deposit, segregation of duties.
+11. A fixed petty cash amount is given; expenses are paid against vouchers; the amount spent is reimbursed periodically so that cash in hand plus vouchers always equals the fixed amount.
+12. Any four: cheques issued but not presented, deposits not yet credited, bank charges or interest not recorded, direct credits not recorded, errors.
+13. Contra, Payment, Receipt, Journal, Sales, Purchase, Debit Note and Credit Note.
+
+=== Unit 2 – Billing: Study Notes
+## What you will learn in this unit
+- How hospital tariffs, rate lists and packages are set
+- The OPD billing process
+- The IPD billing process from admission to final bill
+- Billing insured and scheme patients – cashless and reimbursement
+- Discounts, concessions, refunds and credit notes
+- Common billing errors and how to prevent them
+
+> Why this matters to you: the bill is often the last thing a patient remembers about a hospital. A clear, accurate and fair bill builds trust; an unexpected or wrong bill causes complaints, loss of income and damage to the hospital's reputation. Billing staff are the guardians of both the patient's trust and the hospital's revenue.
+
+## 1. Tariffs and packages
+- A **tariff (rate list or charge master)** is the official list of **prices for every service** the hospital provides – registration, consultations, bed charges by room category, nursing, procedures, surgeries, investigations, consumables, medicines, equipment use, ambulance and other services.
+- **Each tariff item** has a unique **service code**, description, department, price (often varying by **room category or payer**), applicable tax and effective date.
+- **Factors in setting tariffs**:
+  - **Cost of the service** (from costing – see Unit 4) plus a reasonable margin.
+  - **Market rates** of comparable hospitals.
+  - **Payer agreements** – insurers, TPAs, corporates and government schemes negotiate their own rates.
+  - **Regulations** – some governments regulate prices (e.g. **price caps on stents and implants**, scheme package rates).
+  - **Hospital mission** – charitable hospitals may offer subsidised rates.
+- **Room-category-based pricing** – many hospitals charge more for procedures and doctor visits in higher room categories (general ward, semi-private, private, deluxe, suite). Patients must be **informed in advance**; insurance policies often have **room rent limits** with **proportionate deductions** if a higher room is chosen.
+- **Packages** – a **fixed, all-inclusive price** for a defined procedure or episode (e.g. normal delivery, caesarean section, cataract surgery, knee replacement, angioplasty, health check-up).
+  - **Package inclusions** – usually room for a set number of days, surgeon and anaesthetist fees, OT charges, standard medicines and consumables, routine tests, nursing and food.
+  - **Exclusions** – typically implants of a higher grade, extra days of stay, ICU stay, treatment of complications or co-existing illness, blood, special investigations, non-medical items.
+  - **Benefits**: price certainty for patients and payers, simpler billing, encourages efficiency. **Risks** for the hospital: losses if the stay is longer or complications occur.
+- **Diagnosis-related groups (DRGs)** – an international system (started in the **USA, 1983**, used by Medicare and in many countries such as Germany, Australia and Thailand) that classifies inpatient cases into groups with similar clinical features and costs; the hospital is paid a **fixed amount per case** according to its DRG, adjusted for severity.
+- **Price transparency**: display key tariffs; give **written estimates** before planned admission and procedures; explain what is included and excluded.
+
+> In India: the **Clinical Establishments (Central Government) Rules, 2012** require registered establishments to **display rates** for each type of service and charge within the range determined by the government (implemented in states that adopted the Act); the **Charter of Patients' Rights** (NHRC, 2019) includes the right to information about rates and an itemised bill. **NPPA** caps the prices of coronary stents and knee implants. **AB PM-JAY** uses its own **Health Benefit Packages (HBP 2022)** with fixed rates for about 1,900+ procedures, and **CGHS** has its own rate list.
+
+## 2. OPD billing
+- **Outpatient department (OPD) billing** covers consultations, OPD procedures, investigations, day-care services and pharmacy for patients who are not admitted.
+- **Typical OPD billing process**:
+  1. **Registration** – patient demographic details are entered in the HIS; a **unique hospital ID (UHID / MRN)** is created or the existing one retrieved; registration fee collected if applicable; ID and phone number verified.
+  2. **Consultation billing** – consultation fee by doctor and visit type (new, follow-up within a validity period, emergency, teleconsultation); payment collected before or after the consultation per policy.
+  3. **Investigation and procedure orders** – the doctor orders tests or procedures in the system (**computerised physician order entry – CPOE**), or the patient brings a prescription; the billing staff **bill according to the order**, collect payment (or verify corporate/insurance eligibility) and issue the receipt; the sample collection or department proceeds after checking the bill.
+  4. **Pharmacy billing** – against the prescription; batch and expiry recorded; GST applied as applicable.
+  5. **Receipt** – itemised, with UHID, patient name, date, services, rates, discount, tax, net amount, payment mode, cashier name; printed or sent by SMS/e-mail.
+- **Credit OPD patients** – employees of corporates with agreements, scheme beneficiaries, staff: bill to the **sponsor** after verifying the **authorisation letter or ID** and eligibility; patient may pay only the co-payment.
+- **Controls**: no service without a bill or authorised credit; daily reconciliation of **orders vs bills** (to find services given but not billed – **revenue leakage**); cancellation of bills only by authorised staff with reason.
+
+## 3. IPD billing
+- **Inpatient department (IPD) billing** covers the entire hospital stay and is more complex because charges accumulate daily from many departments.
+- **IPD billing process**:
+  1. **Admission** – admission advice from the doctor; patient registration; **room category** selection with explanation of tariffs and room rent limits; **estimate** of expected cost given in writing; **advance deposit** collected (for self-paying patients) or **insurance pre-authorisation** initiated; consent and financial consent forms signed.
+  2. **During the stay – charge capture**: charges are posted to the patient's **IPD account** from each department – room and nursing charges (usually per day or per midnight census), doctor visits, procedures and OT charges, laboratory and radiology, medicines and consumables issued from the pharmacy (and returns credited), blood, equipment (ventilator, monitor), physiotherapy, dietary, ambulance.
+  3. **Interim (running) bills** – shared with the patient's family regularly (e.g. every 2–3 days) or when the bill crosses the deposit, with a request for **additional deposit** if needed; insurers may require an **enhancement request** if the cost exceeds the approved amount.
+  4. **Discharge advice** – the doctor writes the discharge order (ideally early in the day); billing is informed; all departments **close pending charges** and pharmacy returns are processed.
+  5. **Final bill preparation** – check all charges against the **clinical record** (doctor visits, procedures, medicines), apply the **package** if relevant, apply discounts and deposits, check **room rent eligibility**, calculate tax; supervisor audits high-value bills.
+  6. **Settlement** – patient or family pays the balance (or receives a refund of excess deposit); for insured patients the **final claim** is sent to the insurer/TPA for approval; the patient pays non-payable items and co-payments.
+  7. **Discharge clearance** – a **gate pass / discharge clearance** is issued after settlement; **discharge summary** and bill copies given to the patient.
+- **Day-of-discharge delays** are a common complaint; good practice includes **discharge planning from admission**, early discharge orders, real-time charge posting, and a **discharge lounge**.
+- **Itemised bill** – lists every service with date, quantity, rate and amount; patients have a right to an itemised bill and to have it **explained**.
+- **Ethics**: a hospital **must not detain a patient or a dead body** for non-payment of bills (stated in patient rights charters and court judgements in many countries, including India – NHRC Charter and several High Court rulings).
+
+## 4. Insurance and scheme billing
+- **Health insurance** – a contract in which the **insurer** pays some or all of the cost of medical treatment in return for a **premium**. Common types: individual and family floater policies, group (employer) policies, government-funded schemes, and **social health insurance** (e.g. Germany, Japan; ESI in India).
+- **Key terms**:
+
+| Term | Meaning |
+|---|---|
+| **Sum insured** | Maximum amount the insurer will pay in a policy year |
+| **Third-party administrator (TPA)** | Company appointed by insurers to process claims and authorisations for hospitals |
+| **Network (empanelled) hospital** | Hospital with an agreement with the insurer/TPA for cashless treatment at agreed rates |
+| **Pre-authorisation** | Approval from the insurer before (planned) or soon after (emergency) admission for cashless treatment |
+| **Co-payment** | Fixed percentage of the bill paid by the patient |
+| **Deductible** | Fixed amount the patient pays before insurance begins |
+| **Room rent limit** | Maximum room charge per day covered; choosing a costlier room can lead to **proportionate deduction** of other charges |
+| **Sub-limits** | Caps on specific treatments (e.g. cataract) |
+| **Exclusions** | Conditions or items not covered (e.g. cosmetic surgery, some consumables) |
+| **Waiting period** | Time before certain conditions are covered (e.g. pre-existing diseases) |
+| **Non-payable items** | Items like gloves, masks, toiletries, admission kits that insurers do not reimburse (standardised list by regulators) |
+| **Disallowance / deduction** | Amount of the claim not paid by the insurer, with reasons |
+
+- **Cashless claim process**:
+  1. Patient presents the **insurance card/policy** and ID; the insurance desk verifies eligibility.
+  2. **Pre-authorisation request** – sent to the TPA/insurer with diagnosis, treatment plan, estimated cost and doctor's notes (within the regulator's time limit; for emergencies, soon after admission).
+  3. **Approval** (initial amount) – or query or denial; queries answered promptly.
+  4. **Enhancement** requests if the costs rise.
+  5. **Discharge** – final bill, discharge summary, investigation reports, prescriptions and invoices of implants sent for **final approval**.
+  6. Patient pays the **non-payable items, co-payment and excess**; signs the claim form.
+  7. Hospital submits the **physical or digital claim file**; insurer settles the amount (less deductions) to the hospital; hospital **reconciles** payments and follows up on short payments.
+- **Reimbursement claims** – patient pays the hospital and later claims from the insurer; the hospital provides **original bills, receipts, discharge summary and reports**.
+- **Government schemes** – the hospital is paid fixed package rates after pre-authorisation through a scheme portal; strict documentation (photos, investigations, discharge summary) is needed.
+- **Billing to corporates and employers** – credit bills against authorisation letters; periodic invoices and follow-up.
+
+> In India: **IRDAI (Insurance Regulatory and Development Authority of India)** regulates health insurance; its **Master Circular on Health Insurance (2024)** requires insurers to decide on **cashless authorisation within 1 hour** and on **final discharge authorisation within 3 hours**, and lists **non-payable items**. The **National Health Claims Exchange (NHCX)** under the Ayushman Bharat Digital Mission digitises claim exchange. **AB PM-JAY** provides cover of **₹5 lakh per family per year** for secondary and tertiary care at empanelled hospitals (with **Ayushman cards**); other schemes include **CGHS**, **ECHS**, **ESIC** and state schemes (e.g. Mahatma Jyotirao Phule Jan Arogya Yojana, Aarogyasri, Swasthya Sathi).
+
+## 5. Discounts, concessions and refunds
+- **Discount** – a reduction in the charge, given according to an **approved policy** (e.g. senior citizen, staff and dependants, package promotions, prompt payment, corporate agreements).
+- **Concession / charity** – reduction or waiver for **financially needy patients**, usually after assessment by the **medical social worker** and approval by an authorised officer; charitable hospitals often have a fixed percentage of beds or income reserved for free and concessional treatment (legal requirement in some states, e.g. Delhi land-allotment conditions, Bombay Public Trusts Act scheme in Maharashtra).
+- **Controls on discounts**:
+  - **Written discount policy** with categories, percentages and approval limits (e.g. billing supervisor up to 5 %, manager up to 10 %, medical superintendent above).
+  - Discounts recorded **in the system with reason and approver**, never as manual changes to rates.
+  - Regular **review of discount reports** to detect misuse.
+- **Refunds** – returned money when:
+  - The **advance deposit exceeds** the final bill.
+  - A service was **paid for but not provided** (test cancelled, procedure postponed).
+  - **Billing errors** (duplicate or wrong charges) are found.
+  - **Insurance settles** a bill the patient had already paid.
+- **Refund process**: refund request with reason and original receipt → verification by billing (service not given / excess) → approval by an authorised person → refund preferably to the **same payment mode** (card reversal, bank transfer to the patient's account; cash refunds limited) → **refund voucher** signed by the patient → recorded in the system.
+- **Credit note** – a document issued to reduce the amount of a previously issued invoice (e.g. return of unused medicines, correction of overcharge); under GST, a credit note must reference the original invoice.
+
+## 6. Billing errors
+- **Common billing errors**:
+
+| Error type | Examples |
+|---|---|
+| **Missed charges (revenue leakage)** | Procedure done but not billed; consumables used in OT not posted; doctor visit not entered |
+| **Duplicate charges** | Same test billed twice; medicine issued and charged twice |
+| **Wrong rate or tariff** | Wrong room category rate; old tariff used; wrong payer rate (insurance vs cash) |
+| **Wrong patient** | Charges posted to another patient with a similar name |
+| **Wrong quantity** | 10 vials instead of 1; days of stay miscalculated |
+| **Package errors** | Items included in the package charged separately; package not applied |
+| **Unreturned items** | Medicines returned to the pharmacy not credited |
+| **Discount errors** | Unauthorised discount; approved discount not applied |
+| **Documentation mismatch** | Billed services not supported by medical records – leads to **insurance disallowances** |
+| **Tax errors** | Wrong GST on taxable items |
+
+- **Consequences**: patient complaints and loss of trust, revenue loss, insurance **denials and deductions**, audit objections, legal action, and – if deliberate – **fraud** (e.g. billing for services not provided, **upcoding** to a more expensive service, **unbundling** a package into separately billed items).
+- **Prevention**:
+  - **Use the HIS** with **order-based billing** (charges generated automatically from orders and administration records).
+  - **Two patient identifiers** on every charge; barcodes on medicines and samples.
+  - **Updated tariff master** controlled by a single department with version history.
+  - **Daily charge reconciliation** – compare census, OT lists, lab and radiology registers and pharmacy issues with billed charges.
+  - **Pre-discharge bill audit** – especially high-value and insurance bills.
+  - **Training** of billing staff and clinical staff on documentation.
+  - **Clear communication** – explain the bill to patients and correct genuine errors promptly with apology.
+
+## Summary
+- Tariffs (charge masters) list prices for every service with codes and payer- or room-based rates; packages give fixed all-inclusive prices with defined inclusions and exclusions; DRGs pay a fixed amount per case; price transparency and written estimates build trust.
+- OPD billing flows from registration (UHID) to consultation, order-based investigation and pharmacy billing and itemised receipts, with controls against unbilled services.
+- IPD billing runs from admission (room choice, estimate, deposit or pre-authorisation) through daily charge capture and interim bills to discharge, final bill audit, settlement and clearance; patients must not be detained for non-payment.
+- Insurance billing uses network agreements, pre-authorisation, enhancements and final approval; key terms include sum insured, TPA, co-payment, room rent limit, non-payable items and disallowance.
+- Discounts and concessions follow a written policy with approval limits; refunds are verified, approved and paid preferably by the original mode; credit notes correct invoices.
+- Billing errors – missed, duplicate, wrong rate, wrong patient, package and documentation errors – cause complaints and losses; prevent them with order-based HIS billing, identifiers, tariff control, daily reconciliation, bill audits and training.
+
+## Check your understanding
+1. What is a hospital tariff and what does each tariff item contain?
+2. List four factors considered when setting tariffs.
+3. What are package inclusions and exclusions? Give three examples of each.
+4. What is a DRG?
+5. Describe the steps of OPD billing.
+6. Describe the IPD billing process from admission to discharge.
+7. Define TPA, pre-authorisation, co-payment and room rent limit.
+8. Describe the cashless insurance claim process.
+9. What controls should apply to discounts?
+10. When are refunds given and what is the refund process?
+11. List eight common billing errors.
+12. What are upcoding and unbundling?
+13. List six ways to prevent billing errors.
+
+## Answers
+1. The official list of prices for every hospital service; each item has a service code, description, department, price (by room category or payer), tax and effective date.
+2. Any four: cost of the service, market rates, payer agreements, regulations and price caps, hospital mission or charity obligations.
+3. Inclusions – room for set days, surgeon and anaesthetist fees, OT charges, standard medicines and consumables, routine tests, nursing and food; exclusions – higher-grade implants, extra days, ICU stay, complications, blood, special investigations, non-medical items.
+4. Diagnosis-related group – a classification of inpatient cases with similar clinical features and costs, used to pay hospitals a fixed amount per case.
+5. Registration and UHID, consultation billing, order-based billing for investigations and procedures with payment or credit verification, pharmacy billing, itemised receipt.
+6. Admission with room selection, estimate and deposit or pre-authorisation; daily charge capture from all departments; interim bills and additional deposits or enhancements; discharge advice and closing of pending charges and returns; final bill preparation and audit; settlement or claim submission; discharge clearance with summary and bill copies.
+7. TPA – company that processes claims on behalf of insurers; pre-authorisation – insurer approval for cashless treatment; co-payment – fixed percentage of the bill paid by the patient; room rent limit – maximum room charge per day covered, with proportionate deductions if exceeded.
+8. Verify policy and eligibility, send pre-authorisation with treatment and cost details, receive approval or answer queries, request enhancements if needed, send final bill and documents at discharge for final approval, collect non-payable items and co-payment from the patient, submit the claim file, receive and reconcile payment, follow up deductions.
+9. Written policy with categories and approval limits, system entry with reason and approver, no manual rate changes, regular review of discount reports.
+10. When deposits exceed the bill, services were paid but not given, billing errors occurred or insurance settled an already-paid bill; request with receipt, verification, approval, refund to the same mode, signed refund voucher, system record.
+11. Any eight: missed charges, duplicate charges, wrong rate, wrong patient, wrong quantity, package errors, unreturned items not credited, discount errors, documentation mismatch, tax errors.
+12. Upcoding – billing for a more expensive service than was provided; unbundling – billing the components of a package or bundled service separately to increase the total.
+13. Any six: order-based HIS billing, two identifiers and barcodes, controlled tariff master, daily charge reconciliation, pre-discharge bill audit, training, clear explanation and prompt correction.
+
+=== Unit 3 – Budgeting: Study Notes
+## What you will learn in this unit
+- What a budget is and why hospitals prepare budgets
+- Types of budgets – operating, capital, cash, fixed, flexible, incremental and zero-based
+- The difference between capital and revenue budgets and how capital proposals are evaluated
+- The budget preparation process and calendar
+- Monitoring budgets and analysing variances
+
+> Why this matters to you: a budget turns a hospital's plans into numbers. It decides how many nurses can be employed, which equipment can be bought and whether a new service can open. Every department head and supervisor is responsible for spending within budget – and for explaining when they do not.
+
+## 1. What is a budget?
+- A **budget** is a **financial plan** expressed in money (and often in activity numbers) for a **future period**, usually one year, showing **expected income and expenditure** and the resources needed to achieve the organisation's objectives.
+- **Budgetary control** – the process of setting budgets, **comparing actual results with the budget**, analysing **variances** and taking **corrective action**.
+- **Purposes of budgeting**:
+  - **Planning** – translates strategy into actions and numbers.
+  - **Coordination** – brings departments together towards common goals.
+  - **Communication** – tells managers what is expected.
+  - **Control** – provides a benchmark to measure performance.
+  - **Motivation** – sets targets (if realistic and agreed).
+  - **Resource allocation** – distributes limited funds among competing needs.
+  - **Accountability** – makes managers responsible for their **cost centres**.
+- **Budget period** – usually the **financial year**, broken into **months or quarters** for monitoring; some hospitals use **rolling budgets** (continuously updated for the next 12 months).
+- **Budget centre / responsibility centre** – a unit for which a manager is responsible: **cost centre** (controls costs – e.g. laundry), **revenue centre** (generates income – e.g. OPD), **profit centre** (costs and income – e.g. pharmacy, laboratory), **investment centre** (costs, income and investments).
+
+## 2. Types of budgets
+
+| Type | Description | Hospital example |
+|---|---|---|
+| **Operating (revenue) budget** | Planned income and day-to-day expenses for the year | Salaries, medicines, utilities, maintenance, OPD and IPD income |
+| **Capital budget** | Planned spending on long-term assets | New CT scanner, building extension, HIS software, ambulances |
+| **Cash budget** | Expected cash receipts and payments by month, to ensure enough cash is available | Monthly cash plan showing insurance collections and supplier payments |
+| **Statistical (activity) budget** | Expected volume of activity | Patient days, admissions, OPD visits, surgeries, tests |
+| **Manpower (staffing) budget** | Number and cost of staff required | Nurses per shift by ward, based on bed occupancy and acuity |
+| **Master budget** | Summary of all budgets, with budgeted income and expenditure statement and balance sheet | Hospital annual plan approved by the board |
+
+- **Approaches to budgeting**:
+  - **Incremental (traditional) budgeting** – take last year's budget and add or subtract a percentage (e.g. +8 % for inflation). **Simple and quick**, but continues past inefficiencies.
+  - **Zero-based budgeting (ZBB)** – every activity must be **justified from zero** each year, as if it were new; **eliminates waste** but is time-consuming. (Developed by **Peter Pyhrr** at Texas Instruments in the 1970s.)
+  - **Fixed (static) budget** – prepared for **one level of activity** and not changed.
+  - **Flexible budget** – **adjusts** for the actual level of activity, distinguishing **fixed costs** (do not change with activity) and **variable costs** (change with activity). Useful in hospitals where patient numbers vary.
+  - **Activity-based budgeting** – based on the activities and their cost drivers (e.g. number of tests, number of admissions).
+  - **Programme (performance) budgeting** – organised around **programmes and outcomes** (e.g. maternal health programme, TB control) rather than departments; common in government.
+  - **Participatory (bottom-up)** vs **top-down** budgeting – involving department heads improves accuracy and ownership; top-down ensures alignment with organisational targets. Most hospitals combine both.
+- **Flexible budget example** – laboratory budget for 10,000 tests: fixed costs ₹6,00,000 (salaries of permanent staff, equipment rental); variable cost ₹150 per test (reagents, consumables).
+  - Budget at 10,000 tests = 6,00,000 + (10,000 × 150) = **₹21,00,000**.
+  - If actual tests were 12,000, the flexible budget = 6,00,000 + (12,000 × 150) = **₹24,00,000** – the fair benchmark for comparison with actual costs.
+
+## 3. Capital vs revenue budgets
+- **Revenue (operating) budget** – covers income and recurring expenses for **one year**; overspending affects the surplus immediately.
+- **Capital budget** – covers **major long-term investments** whose benefits last several years; involves large sums and is difficult to reverse, so proposals need careful evaluation.
+- **Capital budgeting process**:
+  1. **Identify needs** – replacement of old equipment, new services, regulatory requirements (e.g. fire safety), expansion, technology upgrades.
+  2. **Prepare proposals** – description, justification (clinical need, demand, strategic fit), cost (purchase, installation, civil work, training, **annual maintenance contract – AMC**, consumables, staff), expected income or savings, risks.
+  3. **Evaluate** using financial techniques.
+  4. **Prioritise and approve** – committee reviews proposals against available funds and strategy.
+  5. **Procure** following purchase procedures (tendering, comparison of quotations).
+  6. **Post-implementation review** – compare actual results with the proposal.
+- **Capital evaluation techniques**:
+  - **Payback period** – time needed to recover the investment from net cash inflows. Example: dialysis machine cost ₹8,00,000; net annual cash inflow ₹2,00,000 → payback **4 years**. Simple, but ignores time value of money and later cash flows.
+  - **Accounting rate of return (ARR)** = average annual profit ÷ average (or initial) investment × 100.
+  - **Net present value (NPV)** – the present value of future cash inflows (discounted at the required rate) **minus** the initial investment; **accept if NPV is positive**. Takes account of the **time value of money**.
+  - **Internal rate of return (IRR)** – the discount rate at which NPV equals zero; accept if IRR exceeds the cost of capital.
+  - **Non-financial criteria** – clinical need, patient safety, quality, regulatory compliance, community benefit, reputation and staff retention – especially important in public and charitable hospitals.
+- **Lease vs buy** – hospitals may lease or rent expensive equipment (operating lease, reagent-rental agreements for laboratory analysers, pay-per-use) to reduce initial capital needs.
+- **Life-cycle cost (total cost of ownership)** – purchase price **plus** installation, consumables, maintenance and AMC, upgrades, staff, utilities and disposal over the life of the equipment; a cheap machine can be expensive to run.
+
+## 4. Budget preparation
+- **Budget calendar** – a timetable for preparation (e.g. for a year starting 1 April):
+
+| Month | Step |
+|---|---|
+| **October** | Management sets **budget guidelines** – strategic objectives, assumptions (inflation, salary increases, tariff changes, expected occupancy), targets |
+| **November** | Departments prepare **activity forecasts** (patients, tests, surgeries) and draft **operating and capital requests** |
+| **December** | Finance consolidates; budget committee reviews and discusses with department heads; revisions |
+| **January** | Draft **master budget** (income and expenditure, capital, cash flow) presented to management |
+| **February–March** | **Board approval**; budgets communicated to departments with monthly phasing |
+| **April onwards** | Monthly monitoring and variance reports |
+
+- **Steps in preparing an operating budget**:
+  1. **Forecast activity** – based on past trends, seasonal patterns (e.g. dengue season, winter respiratory illness), new services, market changes, bed capacity and occupancy targets.
+  2. **Estimate revenue** = expected volume × tariff (by payer mix – self-pay, insurance, scheme), less expected discounts and insurance deductions.
+  3. **Estimate staff costs** – headcount by category based on **staffing norms** and activity (e.g. nurse–patient ratios), salary scales, allowances, overtime, increments, benefits.
+  4. **Estimate supplies** – medicines and consumables per patient or per procedure × activity; allow for price changes.
+  5. **Estimate overheads** – utilities, maintenance, housekeeping, insurance, administration, depreciation, interest.
+  6. **Prepare the budgeted income and expenditure statement** and **cash budget**.
+  7. **Review** – check against targets and affordability; adjust.
+- **Key assumptions** must be **documented** (e.g. occupancy 80 %, average length of stay 4 days, inflation 6 %, salary increase 8 %).
+- **Cash budget example** (simplified, one month): opening cash ₹50 lakh + expected receipts (patient collections ₹70 lakh, insurance settlements ₹60 lakh) − expected payments (salaries ₹45 lakh, suppliers ₹55 lakh, utilities ₹8 lakh, loan instalment ₹10 lakh, capital purchase ₹20 lakh) = **closing cash ₹42 lakh**. If the closing balance is below the minimum required, management can arrange short-term finance or reschedule payments.
+- **Behavioural aspects**: involve managers, set **realistic** targets, avoid "**budget padding**" (deliberately overestimating costs), and avoid "**use it or lose it**" spending at year-end.
+
+## 5. Monitoring and variance analysis
+- **Monitoring**: every month, the finance department sends each budget holder a **budget vs actual report** showing the month and year-to-date (YTD) figures, the **variance** in amount and percentage, and explanations.
+- **Variance** = **Actual − Budget** (for income) or **Budget − Actual** (for expenses), classified as:
+  - **Favourable (F)** – actual income **higher** than budget, or actual expense **lower** than budget.
+  - **Adverse/unfavourable (A or U)** – actual income **lower** than budget, or actual expense **higher** than budget.
+- **Example – monthly report for a surgical ward**:
+
+| Item | Budget (₹) | Actual (₹) | Variance (₹) | F/A |
+|---|---|---|---|---|
+| IPD income | 40,00,000 | 43,00,000 | 3,00,000 | F |
+| Nursing salaries | 12,00,000 | 13,50,000 | 1,50,000 | A |
+| Medicines and consumables | 8,00,000 | 8,60,000 | 60,000 | A |
+| Linen and laundry | 1,00,000 | 90,000 | 10,000 | F |
+
+- **Interpreting variances**: an adverse variance is not always bad – higher consumables may result from **more patients** (activity variance) rather than waste (efficiency or price variance). This is why **flexible budgets** are used.
+- **Types of cost variance**:
+  - **Volume (activity) variance** – due to a different level of activity than planned.
+  - **Price (rate) variance** – due to paying a different price (e.g. supplier price increase, overtime rates).
+  - **Usage (efficiency) variance** – due to using more or less of the resource per patient than planned.
+- **Management by exception** – focus attention on **significant variances** (e.g. more than 5 % or above a set amount), investigate causes and agree actions.
+- **Corrective actions**: reduce waste, renegotiate prices, adjust staffing to activity, improve scheduling, revise tariffs, increase collections, or **revise the budget** if assumptions have changed substantially (with approval).
+- **Key performance indicators (KPIs)** often monitored with budgets: **bed occupancy rate**, **average length of stay (ALOS)**, **average revenue per occupied bed (ARPOB)**, revenue per OPD patient, salary cost as % of income, material cost as % of income, **debtor days**, **EBITDA margin** (earnings before interest, tax, depreciation and amortisation).
+
+> In India: public hospitals receive budgets through state health departments and the **National Health Mission's annual Programme Implementation Plans (PIPs)**, approved by the Centre; funds are released in instalments and utilisation certificates are required. **Rogi Kalyan Samitis (Patient Welfare Committees)** manage untied funds and user charges at district and sub-district hospitals. Government spending must follow **General Financial Rules (GFR 2017)** and procurement through the **Government e-Marketplace (GeM)** portal.
+
+## Summary
+- A budget is a financial plan for a future period; budgetary control compares actual with budget and acts on variances; budgets support planning, coordination, control, motivation, resource allocation and accountability through cost, revenue, profit and investment centres.
+- Types include operating, capital, cash, statistical, manpower and master budgets; approaches include incremental, zero-based, fixed, flexible, activity-based, programme and participatory budgeting.
+- Capital budgets cover long-term investments evaluated by payback, ARR, NPV and IRR plus non-financial criteria; consider leasing and total cost of ownership.
+- Budget preparation follows a calendar from guidelines to activity forecasts, revenue, staff, supply and overhead estimates, a cash budget, review and board approval, with documented assumptions.
+- Monthly budget vs actual reports show favourable and adverse variances; analyse volume, price and usage variances using flexible budgets, focus on significant exceptions and take corrective action, tracking KPIs such as occupancy, ALOS, ARPOB and debtor days.
+
+## Check your understanding
+1. Define a budget and budgetary control.
+2. List six purposes of budgeting.
+3. Distinguish cost, revenue, profit and investment centres with hospital examples.
+4. Compare incremental and zero-based budgeting.
+5. What is a flexible budget? Calculate the flexible budget for 8,000 tests if fixed costs are ₹5,00,000 and variable cost is ₹120 per test.
+6. Describe the steps of the capital budgeting process.
+7. Calculate the payback period for a machine costing ₹15,00,000 that generates net cash inflows of ₹3,00,000 per year.
+8. What is NPV and when is a project acceptable using NPV?
+9. What is total cost of ownership?
+10. List the steps of preparing an operating budget.
+11. What is a favourable and an adverse variance?
+12. Explain volume, price and usage variances.
+13. List six KPIs that may be monitored alongside a hospital budget.
+
+## Answers
+1. A budget is a financial plan in money for a future period showing expected income, expenditure and resources; budgetary control is setting budgets, comparing actual with budget, analysing variances and taking corrective action.
+2. Planning, coordination, communication, control, motivation, resource allocation, accountability.
+3. Cost centre – controls costs (laundry, CSSD); revenue centre – generates income (OPD registration); profit centre – costs and income (pharmacy, laboratory); investment centre – costs, income and investment decisions (a hospital unit or branch).
+4. Incremental – adjusts last year's budget by a percentage; quick but carries forward inefficiency. Zero-based – justifies every activity from zero each year; removes waste but is time-consuming.
+5. A budget that adjusts for the actual level of activity using fixed and variable costs; 5,00,000 + (8,000 × 120) = ₹14,60,000.
+6. Identify needs, prepare proposals with full costs and benefits, evaluate financially and non-financially, prioritise and approve, procure according to rules, carry out a post-implementation review.
+7. 15,00,000 ÷ 3,00,000 = 5 years.
+8. Net present value is the present value of future cash inflows minus the initial investment; accept the project if NPV is positive.
+9. The full cost of owning equipment over its life – purchase, installation, consumables, maintenance and AMC, upgrades, staff, utilities and disposal.
+10. Forecast activity, estimate revenue, estimate staff costs, estimate supplies, estimate overheads, prepare budgeted income and expenditure and cash budget, review and adjust.
+11. Favourable – actual income above budget or actual expense below budget; adverse – actual income below budget or actual expense above budget.
+12. Volume – due to a different level of activity; price – due to paying a different price per unit; usage – due to using more or less resource per unit of activity than planned.
+13. Any six: bed occupancy, ALOS, ARPOB, revenue per OPD patient, salary cost %, material cost %, debtor days, EBITDA margin.
+
+=== Unit 4 – Costing: Study Notes
+## What you will learn in this unit
+- Why costing matters in hospitals and the basic cost terms
+- Classification of costs – direct and indirect, fixed and variable
+- Cost centres and how overheads are allocated
+- Calculating unit costs – per patient day, per test, per procedure
+- Break-even analysis
+- Methods of cost control in hospitals
+
+> Why this matters to you: you cannot set a fair price, choose between two ways of doing things or know whether a service is sustainable without knowing what it costs. Costing shows where money goes – and where it is wasted – so that resources can be used for more patients.
+
+## 1. Costing in hospitals
+- **Cost** – the amount of resources (money) used to produce a service or achieve an objective.
+- **Costing** – the process of **identifying, measuring and assigning costs** to services, departments, patients or activities.
+- **Uses of costing in hospitals**:
+  - **Pricing** – setting tariffs and negotiating packages with insurers and schemes.
+  - **Decision-making** – make or buy (e.g. own laundry or outsource), start or stop a service, choose equipment.
+  - **Budgeting** – realistic estimates for future budgets.
+  - **Cost control** – identify waste and inefficiency.
+  - **Performance comparison** – between departments, hospitals and over time (**benchmarking**).
+  - **Policy** – governments use hospital cost data to set reimbursement rates (e.g. scheme packages, DRG weights).
+- **Cost unit** – the unit of service for which cost is measured: **patient day** (wards), **test** (laboratory), **procedure** (OT, cath lab), **meal** (kitchen), **kg of linen** (laundry), **visit** (OPD), **scan** (radiology), **dialysis session**, **case** (DRG).
+- **Cost object** – anything for which cost is measured – a department, a service, a patient, a disease group.
+
+## 2. Classification of costs
+- **By traceability**:
+  - **Direct costs** – can be **directly traced** to a specific cost object. Example for a cataract surgery: the intraocular lens, surgeon's fee, drugs and consumables used, OT staff time.
+  - **Indirect costs (overheads)** – shared by many services and **cannot be traced directly**; must be **allocated or apportioned**. Examples: administration, electricity, housekeeping, security, HIS, building depreciation, medical records.
+- **By behaviour (response to changes in activity)**:
+
+| Type | Behaviour | Hospital examples |
+|---|---|---|
+| **Fixed cost** | Stays the **same in total** regardless of activity (within a range and period); **per unit falls** as activity rises | Rent, depreciation, salaries of permanent staff, insurance, AMC, security |
+| **Variable cost** | Changes **in direct proportion** to activity; **per unit stays the same** | Medicines, reagents, consumables, food for inpatients, implants, laundry per kg |
+| **Semi-variable (mixed) cost** | Has a fixed and a variable part | Electricity (fixed demand charge + usage), telephone, maintenance, staff with overtime |
+| **Step (stepped fixed) cost** | Fixed over a range, then jumps to a new level when activity crosses a threshold | Nursing staff – one more nurse needed for every additional 6 beds occupied; a second CT scanner |
+
+- **By function**: **clinical (patient care)** costs, **support/ancillary** costs (laboratory, radiology, pharmacy, CSSD), **general/administrative** costs (finance, HR, administration).
+- **By element**: **materials** (medicines, consumables, implants), **labour** (salaries, wages, benefits, professional fees), **expenses** (utilities, rent, repairs, depreciation).
+- **Other cost concepts**:
+  - **Marginal cost** – the additional cost of producing **one more unit** (usually the variable cost).
+  - **Opportunity cost** – the value of the **best alternative given up** (e.g. using a theatre for minor procedures means it is not available for major surgery).
+  - **Sunk cost** – a past cost that cannot be recovered and should **not affect future decisions** (e.g. money already spent on an old machine).
+  - **Controllable vs uncontrollable costs** – costs a manager can or cannot influence (a ward manager controls consumable use, not building depreciation).
+  - **Average (unit) cost** = total cost ÷ number of units.
+
+## 3. Cost centres and overhead allocation
+- A **cost centre** is a location, department, function or item of equipment for which costs are **accumulated**. Hospitals typically classify cost centres as:
+
+| Type of cost centre | Examples |
+|---|---|
+| **Final (revenue-generating / patient care) cost centres** | Medical, surgical, paediatric, obstetric wards; ICUs; OT; OPD; emergency; dialysis |
+| **Intermediate (ancillary / clinical support) cost centres** | Laboratory, radiology, pharmacy, blood bank, CSSD, physiotherapy |
+| **Overhead (general support) cost centres** | Administration, finance, HR, housekeeping, laundry, kitchen and dietetics, maintenance and engineering, security, medical records, IT, transport |
+
+- **Step-down (allocation) method** of costing – the most widely used method for full hospital costing (also used in **WHO** and many national hospital costing studies):
+  1. **Identify** all cost centres.
+  2. **Collect direct costs** of each centre (salaries, consumables, equipment depreciation).
+  3. **Allocate overhead centre costs** to other centres using a **suitable basis (allocation statistic)**, starting with the overhead centre that serves the most other centres.
+  4. **Allocate intermediate centre costs** to final centres based on the services they used.
+  5. **Calculate the total cost** of each final centre and divide by its output to get the **unit cost**.
+- **Common allocation bases**:
+
+| Overhead cost | Allocation basis |
+|---|---|
+| Building depreciation, rent, housekeeping, security | **Floor area** (square metres) |
+| Administration, HR, finance | **Number of staff** or total direct cost |
+| Laundry | **Kilograms of linen** processed |
+| Kitchen | **Number of meals** or patient days |
+| Electricity | **Metered use**, connected load or floor area |
+| Maintenance | **Work orders** or equipment value |
+| Medical records | **Number of records** handled |
+| Laboratory, radiology | **Number of tests** (or weighted test units) |
+| CSSD | **Number of packs** sterilised |
+| Pharmacy (overhead part) | **Value or number of issues** |
+
+- **Other methods**:
+  - **Direct allocation** – overheads allocated only to final centres (simpler but less accurate).
+  - **Reciprocal (simultaneous equation) method** – recognises services between overhead centres (most accurate, more complex).
+  - **Activity-based costing (ABC)** – assigns costs to **activities** (e.g. admission, sample collection, dressing change) using **cost drivers**, then to services based on the activities they consume; more accurate for complex services.
+  - **Time-driven ABC (TDABC)** – estimates the time each step takes and the cost per minute of each resource (Kaplan and Anderson; used in value-based health care).
+  - **Patient-level costing (PLICS)** – costs each individual patient episode (used in England's NHS and Australia).
+
+## 4. Unit costing
+- **Unit cost** = **Total cost of the cost centre (direct + allocated indirect) ÷ Total units of output**.
+- **Example 1 – cost per patient day (medical ward)**:
+
+| Cost item (annual) | ₹ |
+|---|---|
+| Direct salaries (nurses, care workers, ward clerk) | 90,00,000 |
+| Ward consumables and medicines | 30,00,000 |
+| Equipment depreciation and maintenance | 5,00,000 |
+| Allocated overheads (housekeeping, laundry, kitchen, administration, utilities, building) | 45,00,000 |
+| Allocated intermediate costs (lab, radiology, pharmacy) | 30,00,000 |
+| **Total cost** | **2,00,00,000** |
+
+  - Beds 40, occupancy 80 % → patient days = 40 × 365 × 0.8 = **11,680**.
+  - Cost per patient day = 2,00,00,000 ÷ 11,680 ≈ **₹1,712**.
+  - If average length of stay is 5 days, **cost per admission** ≈ ₹8,560.
+- **Example 2 – cost per laboratory test**:
+  - Annual lab costs: salaries ₹40,00,000; reagents and consumables ₹35,00,000; equipment depreciation and AMC ₹10,00,000; allocated overheads ₹15,00,000; total ₹1,00,00,000.
+  - Tests performed: 2,00,000 → **average cost per test = ₹500**.
+  - Because tests differ greatly, many labs use **weighted units** (e.g. a complete blood count = 1 unit, a culture = 4 units) to calculate a more accurate cost per test type.
+- **Example 3 – cost of a procedure (cataract surgery, per case)**:
+
+| Element | ₹ |
+|---|---|
+| Intraocular lens and consumables | 3,500 |
+| Drugs | 500 |
+| Surgeon and anaesthetist fees | 3,000 |
+| OT staff time (1 hour × cost per hour) | 1,200 |
+| OT overhead (equipment, sterilisation, utilities – per hour) | 1,500 |
+| Pre-op tests | 600 |
+| Day-care bed and nursing | 800 |
+| Share of general overheads | 900 |
+| **Total cost per case** | **12,000** |
+
+- **Uses of unit costs**: compare with **tariffs or package rates** (Is the scheme rate of ₹10,000 below cost? Can efficiency be improved, or does the service need cross-subsidy?), compare with other hospitals, monitor trends, plan budgets.
+- **Accuracy depends on** good data: correct attribution of staff time, accurate activity statistics (census, test counts), consistent allocation bases and complete cost records.
+
+> In India: costing studies such as those by the **Post Graduate Institute of Medical Education and Research (PGIMER), Chandigarh** for the **National Health System Cost Database (NHSCD)**, commissioned by the Department of Health Research, are used by the **National Health Authority** to set **AB PM-JAY package rates** through **Health Technology Assessment in India (HTAIn)**.
+
+## 5. Break-even analysis
+- **Break-even point (BEP)** – the level of activity at which **total income equals total cost** – no surplus, no loss.
+- **Contribution** = Price (revenue per unit) − Variable cost per unit. Contribution first covers fixed costs; after the break-even point it becomes surplus.
+- **Formulas**:
+  - **Break-even units** = Fixed costs ÷ Contribution per unit.
+  - **Break-even revenue** = Fixed costs ÷ Contribution margin ratio (contribution per unit ÷ price).
+  - **Margin of safety** = Actual (or budgeted) activity − Break-even activity (how far activity can fall before a loss).
+  - **Target activity for a desired surplus** = (Fixed costs + Target surplus) ÷ Contribution per unit.
+- **Example – dialysis unit**:
+  - Fixed costs per year: ₹36,00,000 (staff salaries, machine depreciation, AMC, rent share).
+  - Price per dialysis session: ₹2,000; variable cost per session (dialyser, tubing, fluids, drugs, electricity, water treatment consumables): ₹800.
+  - Contribution per session = 2,000 − 800 = **₹1,200**.
+  - **Break-even sessions = 36,00,000 ÷ 1,200 = 3,000 sessions per year** (about 250 per month).
+  - Break-even revenue = 3,000 × 2,000 = **₹60,00,000**.
+  - If the unit performs 3,600 sessions a year: margin of safety = 600 sessions; surplus = 600 × 1,200 = **₹7,20,000**.
+  - For a target surplus of ₹12,00,000: sessions needed = (36,00,000 + 12,00,000) ÷ 1,200 = **4,000**.
+- **Break-even chart** – plots total cost (fixed cost line plus variable costs) and total revenue against activity; the **intersection** is the break-even point.
+- **Uses**: deciding whether to start a new service, pricing, setting activity targets, evaluating the effect of price changes or scheme rates, deciding the number of beds or machines.
+- **Limitations**: assumes costs can be divided neatly into fixed and variable, constant price and variable cost per unit, a single service or constant mix, and linear relationships; step costs and changes in efficiency complicate it.
+
+## 6. Cost control
+- **Cost control** – keeping costs **within planned limits** while maintaining quality; **cost reduction** – achieving a **permanent reduction** in unit cost without lowering quality.
+- **Principle**: reduce **waste** (activities that add cost without benefit to the patient), not **quality**. Poor quality itself is costly – infections, readmissions, errors and complaints all add cost.
+- **Cost control techniques**:
+
+| Area | Measures |
+|---|---|
+| **Materials and supplies (often 25–40 % of costs)** | **ABC analysis** (focus control on the 10–20 % of items that make up about 70 % of value); **VED analysis** (Vital, Essential, Desirable); **FSN** (Fast, Slow, Non-moving); **EOQ** and reorder levels; standard formularies and **generic medicines**; rate contracts and group purchasing; **FIFO/FEFO** (first expiry first out) to avoid expiry; reduce pilferage with barcoding and audits |
+| **Staff (often 35–50 % of costs)** | Staffing linked to workload and acuity; flexible rosters; control overtime and agency staff; reduce absenteeism and turnover through good management; multi-skilling; training |
+| **Equipment** | Preventive maintenance to reduce breakdowns and downtime; maximise utilisation (e.g. extended scanner hours); total cost of ownership in purchase decisions; shared use |
+| **Utilities** | Energy audits, LED lighting, efficient air-conditioning, solar water heating, water recycling, switching off unused equipment |
+| **Clinical processes** | Standard treatment guidelines and **clinical pathways**; avoiding **unnecessary investigations** and duplicate tests; antibiotic stewardship; reducing **length of stay** through discharge planning; day-care surgery where safe; reducing **hospital-acquired infections** and readmissions |
+| **Revenue-side controls** | Prevent revenue leakage (unbilled services), reduce insurance deductions through good documentation (see Unit 5) |
+| **Outsourcing decisions** | Compare in-house cost vs outsourced cost and quality for laundry, kitchen, housekeeping, security, CSSD, laboratory |
+
+- **Lean healthcare** – a management approach (from the **Toyota Production System**) that removes **waste** (the "**8 wastes**" – **DOWNTIME**: Defects, Overproduction, Waiting, Non-utilised talent, Transport, Inventory, Motion, Extra processing) and improves flow, e.g. reducing waiting times for discharge or test results.
+- **Value-based health care** (Michael Porter) – focus on **outcomes that matter to patients relative to the cost** of achieving them over the full cycle of care.
+- **Engaging staff**: share cost information with departments, set cost-saving targets, recognise good ideas, involve clinicians (who make most cost decisions).
+
+## Summary
+- Costing identifies, measures and assigns costs to services and departments for pricing, decisions, budgeting, cost control, benchmarking and policy; cost units include patient days, tests, procedures and meals.
+- Costs are direct or indirect (overheads); fixed, variable, semi-variable or step; marginal, opportunity, sunk and controllable costs guide decisions.
+- Cost centres are final, intermediate and overhead; the step-down method allocates overheads using bases such as floor area, staff numbers, kg of linen and number of tests; ABC, TDABC and patient-level costing give greater detail.
+- Unit cost = total cost ÷ units of output (e.g. cost per patient day, per test, per procedure), compared with tariffs and package rates.
+- Break-even units = fixed costs ÷ contribution per unit; margin of safety and target activity guide decisions, with limitations from simplifying assumptions.
+- Cost control targets waste, not quality – materials (ABC, VED, generics, FEFO), staff, equipment, utilities, clinical pathways, length of stay, infection prevention, revenue leakage, outsourcing decisions, Lean and value-based care.
+
+## Check your understanding
+1. Define cost, costing and cost unit, with three hospital cost units.
+2. Distinguish direct and indirect costs with examples.
+3. Explain fixed, variable, semi-variable and step costs with hospital examples.
+4. What is opportunity cost? Give an example.
+5. Name the three types of hospital cost centres with two examples each.
+6. Describe the step-down method of costing.
+7. State suitable allocation bases for housekeeping, laundry, kitchen and administration.
+8. A 30-bed ward has total annual costs of ₹1,20,00,000 and an occupancy of 75 %. Calculate the cost per patient day.
+9. Define contribution and break-even point.
+10. An X-ray unit has fixed costs of ₹12,00,000 per year, a price of ₹500 per X-ray and a variable cost of ₹200 per X-ray. Calculate the break-even number of X-rays and the number needed for a surplus of ₹3,00,000.
+11. List three limitations of break-even analysis.
+12. What is ABC analysis of inventory?
+13. List eight cost control measures in a hospital.
+
+## Answers
+1. Cost – resources used to produce a service; costing – identifying, measuring and assigning costs; cost unit – the unit of service measured, e.g. patient day, laboratory test, procedure, meal, kg of linen.
+2. Direct costs can be traced to a specific service (e.g. implant, surgeon's fee in a surgery); indirect costs are shared and must be allocated (e.g. administration, electricity, security).
+3. Fixed – same total regardless of activity (rent, depreciation, permanent salaries); variable – rises with activity (medicines, reagents, implants); semi-variable – fixed plus variable parts (electricity, telephone); step – fixed over a range then jumps (extra nurse for more occupied beds).
+4. The value of the best alternative given up – e.g. using an OT for minor procedures means losing its use for major surgery.
+5. Final – wards, ICU, OT, OPD; intermediate – laboratory, radiology, pharmacy, CSSD; overhead – administration, housekeeping, laundry, kitchen, maintenance.
+6. Identify cost centres, collect direct costs, allocate overhead centre costs to other centres using suitable bases starting with the one serving most centres, then allocate intermediate centre costs to final centres, total the cost of each final centre and divide by output for unit cost.
+7. Housekeeping – floor area; laundry – kg of linen; kitchen – meals or patient days; administration – number of staff or total direct cost.
+8. Patient days = 30 × 365 × 0.75 = 8,212.5; cost per patient day = 1,20,00,000 ÷ 8,212.5 ≈ ₹1,461.
+9. Contribution = price − variable cost per unit; break-even point is the activity level at which total income equals total cost.
+10. Contribution = 500 − 200 = ₹300; break-even = 12,00,000 ÷ 300 = 4,000 X-rays; for ₹3,00,000 surplus = (12,00,000 + 3,00,000) ÷ 300 = 5,000 X-rays.
+11. Any three: assumes costs divide neatly into fixed and variable, assumes constant price and variable cost per unit, assumes a single service or constant mix, assumes linear relationships, ignores step costs and efficiency changes.
+12. Classification of inventory items by annual consumption value: A items (about 10–20 % of items, about 70 % of value) get tight control; B items moderate; C items (most items, small value) simple control.
+13. Any eight: ABC/VED analysis, generic medicines and formulary, rate contracts, FEFO to prevent expiry, barcoding and audits, workload-based staffing, overtime control, preventive maintenance, maximising equipment use, energy saving, clinical pathways, avoiding unnecessary tests, antibiotic stewardship, reducing length of stay, infection prevention, preventing revenue leakage, outsourcing analysis, Lean methods.
+
+=== Unit 5 – Revenue Cycle & Audit: Study Notes
+## What you will learn in this unit
+- The hospital revenue cycle from patient access to final payment
+- Managing receivables and collections, including insurance follow-up
+- Internal control and internal audit in hospital finance
+- GST and other taxes in health care
+- Financial reports and key indicators for hospital management
+
+> Why this matters to you: a hospital may provide excellent care and still fail if it does not collect what it is owed. The revenue cycle links every department – registration, clinical staff, billing, insurance and accounts – and audit makes sure that money is handled honestly and correctly.
+
+## 1. The revenue cycle
+- **Revenue cycle management (RCM)** – the process of managing **all administrative and clinical functions that contribute to capturing, managing and collecting revenue** for patient services, from the **first contact** with the patient to the **final payment** of the balance.
+
+| Stage | Key activities | Common problems |
+|---|---|---|
+| **1. Patient access – scheduling and registration** | Appointment, correct demographic details, UHID, payer identification, photo ID, contact details | Wrong patient details, duplicate records |
+| **2. Eligibility and pre-authorisation** | Verify insurance or scheme eligibility and benefits; obtain pre-authorisation; give estimate; collect deposit or co-payment | Expired policies, missing authorisations, unexpected exclusions |
+| **3. Service delivery and clinical documentation** | Care given; orders, procedures, medicines and consumables recorded in the medical record | Incomplete notes, unsigned orders |
+| **4. Charge capture** | Every service converted into a charge in the patient account | Missed charges (revenue leakage), late charges |
+| **5. Coding** | Diagnoses and procedures coded (e.g. **ICD-10/ICD-11** for diagnoses, **ICD-10-PCS**, **CPT** or national procedure codes, scheme package codes) | Wrong or incomplete codes, under- or over-coding |
+| **6. Billing and claim submission** | Final bill, claim file with documents submitted to payer within the time limit | Late submission, missing documents |
+| **7. Payment posting and reconciliation** | Payments recorded against bills; deductions and disallowances recorded with reasons | Unmatched payments, unexplained short payments |
+| **8. Denial management** | Analyse denied or reduced claims, correct and resubmit or appeal | Repeated denials for the same reasons |
+| **9. Collections and follow-up** | Follow up outstanding balances with payers and patients; ageing analysis | High debtor days, bad debts |
+| **10. Reporting and analysis** | KPIs and reports to management; improvement actions | No feedback to front-line departments |
+
+- **Front-end** (stages 1–2), **middle** (3–5) and **back-end** (6–10) of the revenue cycle – most back-end problems are caused by **front-end errors** (e.g. wrong policy number, missing pre-authorisation).
+- **Role of clinical staff** – **complete, timely and legible documentation** supports correct charges and insurance claims ("if it was not documented, it was not done"). Care workers help by recording consumables used and reporting services given.
+- **Digital tools**: HIS integrated with billing and accounts, online insurance portals, **electronic claims** (e.g. **NHCX** in India; electronic data interchange in the USA under **HIPAA** standards), dashboards.
+
+## 2. Collections and receivables management
+- **Accounts receivable (AR / debtors)** – money **owed to the hospital** by patients, insurers/TPAs, corporates and government schemes.
+- **Key measures**:
+  - **Debtor days (days in AR)** = (Accounts receivable ÷ Annual revenue) × 365. Example: receivables ₹2.6 crore, annual revenue ₹13.2 crore → (2.6 ÷ 13.2) × 365 ≈ **72 days**. Lower is better; targets vary by payer mix (often 30–60 days).
+  - **Collection efficiency** = Amount collected ÷ Amount billed (for the period) × 100.
+  - **Claim denial rate** = Claims denied ÷ Claims submitted × 100.
+  - **Disallowance (deduction) rate** = Amount deducted by payers ÷ Amount claimed × 100.
+- **Ageing analysis** – classifies receivables by how long they have been outstanding:
+
+| Payer | 0–30 days | 31–60 days | 61–90 days | 91–180 days | Over 180 days | Total |
+|---|---|---|---|---|---|---|
+| Insurance / TPA | 80 | 45 | 20 | 10 | 5 | 160 |
+| Government schemes | 25 | 20 | 10 | 8 | 7 | 70 |
+| Corporates | 10 | 8 | 4 | 3 | 1 | 26 |
+| Self-pay patients | 1 | 1 | 1 | 0.5 | 0.5 | 4 |
+| **Total (₹ lakh)** | **116** | **74** | **35** | **21.5** | **13.5** | **260** |
+
+  - The **older the debt**, the less likely it is to be collected; amounts over 180 days need special action and may require a **provision for doubtful debts** or write-off (with approval).
+- **Collection practices**:
+  - **Collect at the front end** – deposits, co-payments and non-payable items before or at discharge.
+  - **Submit claims quickly and completely** – a claim checklist for each payer.
+  - **Track every claim** – submission date, query, response, settlement; follow up on each query within the payer's timelines.
+  - **Reconcile payer settlements** – match payments with claims and record each deduction with its reason; **appeal** wrong deductions with supporting documents.
+  - **Analyse denials** by reason (no pre-authorisation, non-payable items, documentation gaps, coding errors, policy exclusions) and fix root causes through training.
+  - **Corporate and scheme accounts** – monthly statements, reconciliation meetings, escalation.
+  - **Self-pay balances** – clear communication, payment plans, reminders; respectful collection practices, never harassment.
+- **Bad debts** – amounts that cannot be collected; written off with approval after all reasonable efforts, according to policy and accounting standards.
+
+## 3. Internal control and internal audit
+- **Internal control** – the **policies, procedures and checks** an organisation uses to safeguard assets, ensure accurate records, promote efficiency and ensure compliance with laws and policies. The **COSO framework** (Committee of Sponsoring Organizations of the Treadway Commission) describes five components: **control environment, risk assessment, control activities, information and communication, and monitoring**.
+- **Key internal controls in hospital finance**:
+  - **Segregation of duties** – no single person handles a whole transaction (e.g. one person raises a purchase order, another receives goods, a third approves payment).
+  - **Authorisation limits** – defined approval levels for purchases, discounts, refunds and write-offs.
+  - **Physical controls** – safes, locked stores, CCTV at cash counters, restricted access.
+  - **System controls** – user IDs and passwords, role-based access, audit trails, no back-dated entries without approval.
+  - **Reconciliations** – daily cash, monthly bank, receivables and payables, inventory.
+  - **Documentation** – serially numbered receipts, vouchers and purchase orders; supporting documents for every payment.
+  - **Rotation of duties** and compulsory leave for staff in sensitive cash and stores roles.
+- **Internal audit** – an **independent, objective assurance and consulting activity** that evaluates and improves risk management, control and governance processes (**Institute of Internal Auditors – IIA** definition). It is carried out by the hospital's own audit team or an external firm reporting to the **audit committee or board**.
+- **Statutory (external) audit** – an annual audit of financial statements by an **independent qualified auditor** (e.g. a **Chartered Accountant** in India), required by law, giving an opinion on whether the statements show a **true and fair view**.
+- **Areas covered by internal audit in hospitals**:
+
+| Area | Examples of checks |
+|---|---|
+| **Billing and revenue** | Sample of bills checked against medical records and tariff; packages applied correctly; discounts approved; unbilled services; cancellations and refunds justified |
+| **Cash and bank** | Surprise cash counts; daily collection reconciliation; bank reconciliation; petty cash vouchers |
+| **Insurance and receivables** | Claim submission time; deductions and appeals; ageing; write-offs approved |
+| **Purchases and stores** | Purchase procedure followed (quotations, approvals); goods received match orders and invoices; stock verification; expiry; pharmacy stock and narcotics register |
+| **Payroll** | Attendance vs payroll; new joiners and leavers; overtime approvals; statutory deductions |
+| **Fixed assets** | Asset register; physical verification; AMC and insurance of equipment |
+| **Compliance** | Tax returns, statutory licences, contract terms |
+
+- **Audit process**: plan (risk-based) → fieldwork (testing samples, observation, interviews) → **audit findings** (with risk rating) → discussion with management → **audit report** with recommendations → **action taken report** and follow-up.
+- **Medical (clinical) audit** – a separate process that reviews clinical care against standards; **billing audits** often draw on medical records, so good documentation supports both.
+- **Fraud risks** in hospital finance: fake refunds, unrecorded cash collections, unauthorised discounts, ghost employees, inflated purchase invoices, kickbacks, insurance fraud (billing for services not provided, upcoding, fake admissions). **Whistle-blower** policies and regular audits help detect and deter fraud.
+
+## 4. GST and taxes in health care
+- **Goods and Services Tax (GST)** – a **destination-based indirect tax** on the supply of goods and services, introduced in **India on 1 July 2017** (similar value-added taxes – **VAT** – exist in most countries, many of which also exempt health care).
+- **Health care services exempt from GST in India**: **health care services by a clinical establishment, an authorised medical practitioner or para-medics** are **exempt** (Notification No. 12/2017 – Central Tax (Rate), entry 74). "Health care services" means services by way of **diagnosis, treatment or care for illness, injury, deformity, abnormality or pregnancy** in any recognised system of medicine, including **transport of patients by ambulance**. **Cosmetic and plastic surgery** (unless to restore or reconstruct anatomy or function after congenital defects, developmental abnormalities, injury or trauma) and **hair transplant** are **not** exempt.
+- **Items that may attract GST in a hospital** (rates are revised from time to time – always check the current notification):
+  - **Pharmacy sales to outpatients** – medicines sold over the counter attract GST at the applicable rate (most medicines at **5 %** following the September 2025 rationalisation; some life-saving drugs nil). **Medicines and consumables supplied to inpatients as part of treatment** are part of the **composite supply of health care** and are **exempt**.
+  - **Room rent** above **₹5,000 per day** (excluding ICU, ICCU, ICU and NICU) charged to inpatients – GST at **5 % without input tax credit** (introduced July 2022).
+  - **Non-medical services** – canteen and cafeteria (food), parking, rent of shops, sale of scrap, training courses (unless exempt), advertising.
+  - **Cosmetic procedures** that are not exempt.
+- **Input tax credit (ITC)** – because most health care services are exempt, hospitals generally **cannot claim ITC** on GST paid on purchases used for exempt services; this GST becomes part of the **cost**.
+- **GST compliance**: GST registration (if taxable turnover exceeds the threshold), correct **HSN/SAC codes** on invoices, GST invoices with GSTIN, monthly or quarterly returns (**GSTR-1** outward supplies; **GSTR-3B** summary return and payment), annual return (GSTR-9), reconciliation with books, credit and debit notes linked to original invoices.
+- **Other taxes and deductions**:
+  - **Income tax** – for-profit hospitals pay corporate tax; charitable trusts may be exempt if registered under **Sections 12AB** and meet conditions; donors can claim deductions under **Section 80G**.
+  - **TDS (tax deducted at source)** – hospitals deduct TDS when paying **professional fees to consultants** (Section 194J), contractors (194C), rent (194I) and salaries (192), and deposit it with the government; insurers deduct TDS on payments to hospitals.
+  - **Professional tax**, **property tax** and local levies as applicable.
+- **International comparison**: in the **UK**, most medical care is **VAT-exempt**; in the **EU**, hospital and medical care is exempt under the VAT Directive (Article 132); in the **USA**, there is no federal VAT, but not-for-profit hospitals must meet **community benefit** requirements (Form 990 Schedule H) to retain tax exemption.
+
+## 5. Financial reports and indicators
+- **Management information system (MIS) reports** turn financial and activity data into information for decisions. They should be **accurate, timely, relevant, simple and comparable** (with budget, previous period and benchmarks).
+- **Common reports**:
+
+| Frequency | Reports |
+|---|---|
+| **Daily** | Collection report by counter and payment mode; census (admissions, discharges, occupancy); OPD footfall; cash and bank position; pending discharges and bills |
+| **Weekly** | Insurance claims submitted, approved and pending; receivables follow-up; purchase and payments; revenue by department |
+| **Monthly** | Income and expenditure vs budget with variances; department-wise revenue and cost; receivables ageing; denial and deduction analysis; KPIs; cash flow |
+| **Quarterly / annual** | Financial statements; capital expenditure review; cost reports; audit reports; tax returns |
+
+- **Key financial and operational indicators**:
+
+| Indicator | Formula / meaning |
+|---|---|
+| **Bed occupancy rate (BOR)** | (Inpatient days ÷ (Available beds × days in period)) × 100 |
+| **Average length of stay (ALOS)** | Inpatient days ÷ Number of discharges |
+| **Bed turnover rate** | Number of discharges ÷ Number of beds |
+| **ARPOB (average revenue per occupied bed per day)** | IPD revenue ÷ Occupied bed days |
+| **Revenue per OPD patient** | OPD revenue ÷ OPD visits |
+| **Operating margin** | Operating surplus ÷ Operating revenue × 100 |
+| **EBITDA margin** | Earnings before interest, tax, depreciation and amortisation ÷ Revenue × 100 |
+| **Salary cost %** | Salaries ÷ Revenue × 100 |
+| **Material cost %** | Medicines and consumables ÷ Revenue × 100 |
+| **Debtor days** | (Receivables ÷ Revenue) × 365 |
+| **Creditor days** | (Payables ÷ Purchases) × 365 |
+| **Current ratio** | Current assets ÷ Current liabilities |
+| **Payer mix** | Percentage of revenue from self-pay, insurance, schemes, corporates |
+
+- **Example**: 100-bed hospital, 30-day month, 2,550 inpatient days, 600 discharges, IPD revenue ₹2.55 crore →
+  - BOR = 2,550 ÷ (100 × 30) × 100 = **85 %**.
+  - ALOS = 2,550 ÷ 600 = **4.25 days**.
+  - ARPOB = 2,55,00,000 ÷ 2,550 = **₹10,000 per occupied bed per day**.
+- **Dashboards** – visual summaries (charts, traffic lights) of KPIs for management, updated from the HIS; they help spot trends and problems early.
+- **Using reports for improvement**: discuss them in regular review meetings with department heads; agree actions (e.g. reduce discharge delays to free beds, cut insurance deductions by improving documentation, control consumable use); track results.
+
+> In India: listed hospital companies publish **quarterly results** under **SEBI** rules and report metrics such as ARPOB, occupancy and ALOS; public hospitals report through the **Health Management Information System (HMIS)**; NABH standards on **Responsibilities of Management (ROM)** and **Information Management System (IMS)** expect financial planning, monitoring and transparent billing.
+
+## Summary
+- Revenue cycle management runs from patient access and eligibility through documentation, charge capture, coding, billing, payment posting, denial management, collections and reporting; most back-end problems start with front-end errors.
+- Receivables are managed with debtor days, collection efficiency, denial and deduction rates and ageing analysis; collect at the front end, submit complete claims quickly, track, reconcile, appeal deductions and fix root causes.
+- Internal controls (COSO) – segregation of duties, authorisation limits, physical and system controls, reconciliations, documentation – protect hospital money; internal audit tests billing, cash, insurance, purchases, payroll, assets and compliance; statutory audit gives a true and fair view.
+- In India, health care services by clinical establishments are GST-exempt, but outpatient pharmacy sales, room rent above ₹5,000 per day (non-ICU), canteen and non-medical services may be taxable; ITC on exempt services is generally not available; TDS applies to consultant fees.
+- MIS reports (daily, weekly, monthly, annual) and KPIs – BOR, ALOS, ARPOB, margins, cost percentages, debtor days, payer mix – support decisions when reviewed and acted on.
+
+## Check your understanding
+1. Define revenue cycle management and list its ten stages.
+2. Why do most back-end revenue problems start at the front end?
+3. Calculate debtor days if receivables are ₹1.8 crore and annual revenue is ₹10.95 crore.
+4. What is ageing analysis and why is it useful?
+5. List six collection practices for insurance receivables.
+6. Name the five components of the COSO internal control framework.
+7. Give five examples of internal controls in hospital finance.
+8. Distinguish internal audit and statutory audit.
+9. List five areas checked by internal audit in hospitals.
+10. Which health care services are exempt from GST in India and which hospital supplies may attract GST?
+11. What is TDS and when does a hospital deduct it?
+12. Calculate BOR, ALOS and ARPOB for a 50-bed hospital in a 30-day month with 1,200 inpatient days, 300 discharges and IPD revenue of ₹96 lakh.
+13. List the characteristics of good MIS reports.
+
+## Answers
+1. Managing all administrative and clinical functions that capture, manage and collect patient service revenue from first contact to final payment; stages – patient access and registration, eligibility and pre-authorisation, service delivery and documentation, charge capture, coding, billing and claim submission, payment posting and reconciliation, denial management, collections and follow-up, reporting and analysis.
+2. Errors in registration, eligibility checks, pre-authorisation and documentation lead to claim denials, deductions and delayed payments later in the cycle.
+3. (1.8 ÷ 10.95) × 365 = 60 days.
+4. Classification of receivables by how long they have been outstanding (0–30, 31–60 days, etc.); it shows which debts are getting old and less likely to be collected, so they can be prioritised.
+5. Any six: collect deposits and co-payments at the front end, submit complete claims quickly with a checklist, track every claim, reply to queries promptly, reconcile settlements and record deductions, appeal wrong deductions, analyse denials and fix root causes, hold reconciliation meetings with payers.
+6. Control environment, risk assessment, control activities, information and communication, monitoring.
+7. Any five: segregation of duties, authorisation limits, physical controls (safes, CCTV), system controls (passwords, role-based access, audit trails), reconciliations, serially numbered documents, rotation of duties.
+8. Internal audit – an ongoing independent assurance activity within the organisation that evaluates risk, control and governance and reports to the audit committee; statutory audit – annual legally required audit of financial statements by an independent qualified auditor giving a true and fair view opinion.
+9. Any five: billing and revenue, cash and bank, insurance and receivables, purchases and stores, payroll, fixed assets, compliance.
+10. Exempt – diagnosis, treatment or care for illness, injury, deformity, abnormality or pregnancy by a clinical establishment, authorised practitioner or para-medics, including ambulance transport; may attract GST – outpatient pharmacy sales, non-ICU room rent above ₹5,000 per day, canteen, parking, rent, non-exempt cosmetic procedures and other non-medical services.
+11. Tax deducted at source – tax deducted by the payer when making certain payments and deposited with the government; hospitals deduct it on consultant professional fees, contractor payments, rent and salaries.
+12. BOR = 1,200 ÷ (50 × 30) × 100 = 80 %; ALOS = 1,200 ÷ 300 = 4 days; ARPOB = 96,00,000 ÷ 1,200 = ₹8,000.
+13. Accurate, timely, relevant, simple and comparable with budget, previous periods and benchmarks.
+
+=== Practical Guide – Hospital Finance & Billing
+## How to use this guide
+Complete these exercises in the computer laboratory, the hospital billing and accounts departments, and the classroom under supervision. Use sample or anonymised data only – never real patient names or identifiers. Your supervisor signs each item when you complete it competently. Critical items are marked ★.
+
+## 1. Preparing an IPD bill
+- ★ Prepares an itemised IPD bill for a case scenario (e.g. a 4-day medical admission or a surgical package with exclusions) using a given tariff: room and nursing charges, doctor visits, procedures, investigations, medicines and consumables, pharmacy returns, deposit, discount and balance.
+- ★ Applies a package correctly, identifying inclusions and billing exclusions separately.
+- Prepares the bill for an insured patient, separating the amount claimable from the insurer and the non-payable items and co-payment payable by the patient; applies a room rent limit with proportionate deduction.
+- Audits a sample bill containing deliberate errors (duplicate test, wrong room rate, missed procedure, unreturned medicine) and lists the corrections.
+- Role-plays explaining a final bill to a patient's family clearly and politely.
+
+## 2. Budget exercise
+- ★ Prepares an annual operating budget for a department (e.g. a 20-bed ward or a laboratory) from given activity forecasts, staffing norms, salary scales, consumption rates and overheads, with documented assumptions.
+- ★ Prepares a monthly cash budget from given receipts and payments and identifies months with a cash shortfall.
+- Prepares a flexible budget for a different activity level and calculates favourable and adverse variances from a budget vs actual report, with likely explanations.
+- Evaluates a capital proposal for a piece of equipment using payback period and total cost of ownership.
+
+## 3. Unit cost calculation
+- ★ Calculates the cost per patient day for a ward from given direct costs, allocated overheads and occupancy, and the cost per admission using ALOS.
+- Allocates overhead costs (housekeeping, laundry, kitchen, administration) to departments using appropriate bases in a step-down exercise.
+- Calculates the cost of a procedure from its elements and compares it with a given package rate, commenting on the result.
+- Classifies a list of hospital costs as direct or indirect and fixed, variable, semi-variable or step.
+
+## 4. Break-even analysis
+- ★ Calculates contribution per unit, break-even units, break-even revenue, margin of safety and target activity for a service (e.g. dialysis, CT scan, physiotherapy) from given data.
+- Draws a break-even chart and marks the break-even point.
+- Explains the effect of a change in price or scheme rate on the break-even point.
+
+## 5. Revenue cycle mapping
+- ★ Draws a flowchart of the revenue cycle for a cashless insured inpatient, from registration to final settlement, showing the department responsible at each stage and common errors.
+- Prepares an ageing analysis from a list of outstanding claims and identifies priority follow-ups.
+- Calculates debtor days, collection efficiency, denial rate, BOR, ALOS and ARPOB from given data and interprets them.
+- Reviews a sample of insurance deductions, classifies them by reason and suggests preventive actions.
+- Demonstrates basic voucher entry (receipt, payment, contra, journal) and generating a trial balance and day book in Tally or an open-source accounting package using practice data.
+- Prepares a simple bank reconciliation statement from a given cash book and bank statement.
+
+## Self-check: am I ready?
+- I understand basic accounting concepts, double entry, revenue and capital items, depreciation and the main financial statements.
+- I can handle cash, petty cash and bank reconciliations with proper controls.
+- I can prepare accurate OPD and IPD bills, apply packages, discounts and refunds correctly and bill insured and scheme patients.
+- I can prepare and monitor a budget and explain variances.
+- I can calculate unit costs and break-even points and suggest cost control measures.
+- I understand the revenue cycle, receivables management, internal controls and audit, GST in health care and key financial indicators.

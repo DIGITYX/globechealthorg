@@ -1,0 +1,962 @@
+SUBJECT: Health Insurance & Claims Processing
+
+=== Unit 1 – Insurance Basics: Study Notes
+## What you will learn in this unit
+- The concept and principles of insurance
+- Types of health insurance and financing systems worldwide
+- Key policy terms – sum insured, premium, waiting period, co-payment, deductible, exclusions
+- The regulation of health insurance
+- The role of third-party administrators and the parties in a claim
+
+> Why this matters to you: in most hospitals a large share of patients are paid for by an insurer or a government scheme rather than from their own pocket. If the insurance desk misunderstands a policy or a scheme, the patient may be refused care, the hospital may not be paid, or both. Understanding insurance basics protects patients and the hospital's finances.
+
+## 1. The concept of insurance
+- **Insurance** – a contract (the **policy**) in which one party (the **insurer**) agrees to compensate another (the **insured**) for specified **losses** in exchange for a payment (the **premium**). It works by **pooling risk**: many people contribute small, predictable amounts so that the few who suffer a large, unpredictable loss can be paid.
+- **Health insurance** – insurance that pays for **medical expenses** (hospitalisation, surgery, sometimes outpatient care, medicines and diagnostics) or pays a **fixed benefit** on diagnosis of an illness.
+- **Why health insurance matters**: illness is unpredictable and treatment can be very expensive. Without financial protection, families face **out-of-pocket expenditure (OOPE)**, may sell assets, borrow or skip treatment – "**catastrophic health expenditure**" pushes millions of people into poverty worldwide each year (WHO/World Bank estimates).
+- **Universal health coverage (UHC)** – **Sustainable Development Goal 3.8**: all people receive the health services they need **without suffering financial hardship**. Health insurance (public or private) is one of the main tools countries use to move towards UHC.
+- **Principles of insurance**:
+
+| Principle | Meaning | Example in health insurance |
+|---|---|---|
+| **Utmost good faith (uberrimae fidei)** | Both parties must disclose all material facts honestly | The proposer must declare pre-existing diseases (diabetes, hypertension); non-disclosure can lead to claim rejection |
+| **Insurable interest** | The insured must suffer a financial loss from the event | A person can insure themselves, spouse, children, dependent parents |
+| **Indemnity** | Compensation restores the insured to their financial position before the loss – **no profit** from a claim | A hospital bill of ₹80,000 is paid up to ₹80,000 (minus deductions), not more |
+| **Contribution** | If more than one policy covers the same loss, insurers share the payment | Two indemnity policies – the claim can be split between insurers |
+| **Subrogation** | After paying, the insurer takes over the insured's rights to recover from a third party | Rare in health; more relevant to accident claims |
+| **Proximate cause** | The nearest, dominant cause of the loss determines whether it is covered | Hospitalisation caused by an excluded condition is not payable |
+| **Loss minimisation** | The insured must take reasonable steps to reduce the loss | Seeking timely treatment |
+
+- **Indemnity vs benefit policies**:
+  - **Indemnity (reimbursement of actual expenses)** – most hospitalisation (mediclaim) policies; pays actual costs up to the sum insured.
+  - **Defined benefit (fixed benefit)** – pays a **lump sum** on a defined event regardless of actual cost: **critical illness** policies (cancer, heart attack, stroke, kidney failure), **hospital cash** (fixed amount per day), **personal accident** benefits.
+
+## 2. Health financing systems worldwide
+- **Main models of health financing** (countries usually mix several):
+
+| Model | How it works | Examples |
+|---|---|---|
+| **Tax-funded national health service (Beveridge model)** | Government funds and often provides care from general taxation; free at the point of use | **UK NHS**, Spain, Scandinavian countries, Sri Lanka |
+| **Social health insurance (Bismarck model)** | Compulsory contributions from employers and employees into sickness funds | **Germany**, France, Japan, Netherlands; India's **ESIC** follows this model |
+| **National health insurance (single payer)** | A single public insurer funded by taxes or premiums pays mostly private providers | **Canada**, Taiwan, South Korea |
+| **Private health insurance** | Voluntary policies bought by individuals or employers | **USA** (major role), supplementary cover in many countries |
+| **Out-of-pocket** | Patients pay providers directly | High in many low- and middle-income countries |
+| **Community-based health insurance** | Small community or cooperative schemes pool contributions | Rwanda (Mutuelles), self-help group schemes in India |
+
+- **USA example** – employer-sponsored private insurance; government programmes **Medicare** (people aged 65+), **Medicaid** (low income), **CHIP** (children); health maintenance organisations (**HMOs**), preferred provider organisations (**PPOs**); billing uses **CPT/HCPCS** procedure codes and **ICD-10-CM** diagnosis codes on **CMS-1500** (professional) and **UB-04** (hospital) claim forms; this complex system gave rise to the profession of **medical billing and revenue cycle management**.
+- **Revenue cycle management (RCM)** – all administrative and clinical functions that capture, manage and collect payment for patient services: **registration and eligibility verification → pre-authorisation → charge capture → coding → claim submission → payment posting → denial management → patient billing and collections → reporting**. Insurance desk staff are key members of the revenue cycle team.
+
+## 3. Types of health insurance
+- **By who is covered**:
+  - **Individual policy** – covers one person with their own sum insured.
+  - **Family floater** – one sum insured **shared** by all family members on the policy.
+  - **Group health insurance** – bought by an **employer** or association for employees/members; usually covers pre-existing diseases from day one and has no or short waiting periods.
+  - **Senior citizen policies** – for people above 60 years, often with co-payment.
+- **By what is covered**:
+  - **Hospitalisation (indemnity/mediclaim)** – in-patient treatment (≥ 24 hours admission), **day-care procedures** (e.g. cataract surgery, chemotherapy, dialysis – needing < 24 hours due to technology), **pre-hospitalisation** (e.g. 30 days) and **post-hospitalisation** (e.g. 60–90 days) expenses, ambulance charges, organ donor expenses, **domiciliary hospitalisation**, **AYUSH treatment**.
+  - **Top-up and super top-up** – additional cover above a **threshold (deductible)**; a **top-up** pays when a **single claim** exceeds the deductible, a **super top-up** when **total claims in the year** exceed it.
+  - **Critical illness** – lump sum on diagnosis of listed illnesses.
+  - **Hospital daily cash** – fixed amount per day of hospitalisation.
+  - **Personal accident** – death, disability and sometimes medical expenses due to accidents.
+  - **Disease-specific** – e.g. cancer, diabetes, vector-borne disease policies.
+  - **Outpatient (OPD) cover** – consultations, diagnostics and pharmacy; increasingly offered.
+  - **Maternity cover** – usually with waiting periods.
+  - **Standardised products** (India): **Arogya Sanjeevani** (standard indemnity policy), **Corona Kavach/Rakshak** (COVID-era), **Saral Suraksha Bima** (standard personal accident).
+- **By provider**:
+  - **Public sector insurers** and **private insurers**; **standalone health insurers** (who sell only health insurance).
+  - **Government-funded schemes** (Unit 2).
+
+## 4. Key policy terms
+- Insurance desk staff must understand and explain these terms clearly to patients:
+
+| Term | Meaning |
+|---|---|
+| **Proposer / policyholder** | The person who buys the policy |
+| **Insured / beneficiary / member** | The person(s) covered |
+| **Premium** | The amount paid (annually or in instalments) for cover |
+| **Sum insured (SI)** | The **maximum amount** the insurer will pay in a policy year (indemnity) |
+| **Sum assured** | Fixed amount payable in benefit policies |
+| **Policy period** | Usually one year; renewal must be on time (grace period usually 30 days) |
+| **Cumulative bonus / no-claim bonus** | Increase in sum insured for each claim-free year |
+| **Restoration (recharge) benefit** | Sum insured restored if exhausted during the year (rules vary) |
+| **Waiting period** | Time after the policy starts during which certain claims are not paid: **initial waiting period** (commonly **30 days** for illness, not accidents); **specific disease waiting period** (e.g. **1–2 years** for cataract, hernia, joint replacement); **pre-existing disease (PED) waiting period** (Indian regulation since 2024 caps it at **3 years**, earlier up to 4) |
+| **Pre-existing disease (PED)** | Any condition diagnosed or treated within a defined period (e.g. 36 months) before the policy |
+| **Moratorium period** | After **5 years** of continuous cover (reduced from 8 by IRDAI in 2024), a claim cannot be contested for non-disclosure except for proven fraud |
+| **Co-payment (co-pay)** | A fixed **percentage** of every admissible claim borne by the insured (e.g. 10–20 %, common for senior citizens) |
+| **Deductible** | A fixed **amount** the insured pays before the insurer pays (used in top-ups and in many countries' policies) |
+| **Coinsurance** (USA usage) | The percentage shared after the deductible is met |
+| **Sub-limits** | Caps on specific expenses – e.g. **room rent** limit (1–2 % of SI per day), ICU limit, caps for cataract or specific diseases |
+| **Proportionate deduction** | If the patient chooses a room above the eligible room rent limit, **associated charges** (doctor fees, nursing, procedures) are reduced in the same proportion (not applied to medicines and consumables in India) |
+| **Exclusions** | Conditions or expenses not covered – e.g. cosmetic surgery, self-inflicted injury, substance abuse treatment (in some policies), experimental treatment, war, non-medical consumables (gloves, masks, admission kits) as per standard list |
+| **Non-payable items** | Standard list of items not paid (e.g. toiletries, attendant charges, registration fees) |
+| **Network hospital** | Hospital with an agreement with the insurer/TPA for **cashless** treatment, often with **agreed tariffs** |
+| **Non-network hospital** | No agreement – patient pays and claims **reimbursement** |
+| **Portability** | Right to move a policy to another insurer **without losing waiting-period credit** |
+| **Free-look period** | Period after purchase (e.g. 15–30 days) during which the policyholder can cancel and get a refund |
+| **Claim settlement ratio / incurred claims ratio** | Indicators of an insurer's claim performance |
+
+- **Worked example – co-pay and room rent**: sum insured ₹5,00,000; room rent limit 1 % of SI (₹5,000/day); co-pay 10 %.
+  - Patient chooses a ₹10,000/day room (double the limit) for 4 days.
+  - Bill: room ₹40,000; doctor and nursing charges ₹60,000; medicines ₹30,000; total ₹1,30,000.
+  - Eligible room rent = ₹20,000; proportion = 5,000 ÷ 10,000 = 50 %; doctor/nursing payable = 50 % × 60,000 = ₹30,000; medicines payable in full = ₹30,000.
+  - Admissible amount = 20,000 + 30,000 + 30,000 = ₹80,000; co-pay 10 % = ₹8,000; **insurer pays ₹72,000**; patient pays ₹58,000.
+  - This shows why the insurance desk must **explain room eligibility at admission**.
+
+## 5. Regulation of health insurance
+- Insurance is a **regulated** activity in every country to protect policyholders and ensure insurers remain solvent.
+- **International examples**: USA – **state insurance departments** and federal law (**Affordable Care Act** 2010 – guaranteed issue, essential health benefits, no lifetime limits; **HIPAA** for portability and privacy; **No Surprises Act** 2022 on surprise billing); UK – **Financial Conduct Authority (FCA)** and **Prudential Regulation Authority** for private medical insurance; EU – **Solvency II** and national regulators; **International Association of Insurance Supervisors (IAIS)** sets global principles.
+- **Typical regulatory protections**: standard definitions and exclusions, limits on waiting periods, **renewability** (insurers cannot refuse renewal because of claims), grievance redress and ombudsman, **claim settlement timelines**, disclosure requirements (policy wording, key information sheet), portability, solvency margins.
+
+> In India:
+> - The **Insurance Regulatory and Development Authority of India (IRDAI)**, created under the **IRDA Act 1999**, regulates insurers, TPAs and intermediaries. Key regulations: **IRDAI (Health Insurance) Regulations, 2016** (with later amendments) and the **Master Circular on Health Insurance Business (May 2024)**, which consolidated rules.
+> - 2024 Master Circular highlights: **cashless authorisation within 1 hour** of request and **final discharge authorisation within 3 hours** of the hospital's request (with the insurer bearing extra charges caused by delay); **PED waiting period maximum 3 years**; **moratorium period 5 years**; no age limit on buying health insurance (since 2024); **customer information sheet (CIS)**; insurers to aim for **100 % cashless** claims; claims not to be rejected without approval of a claims review committee; document requirements minimised – hospitals and insurers to obtain documents from each other rather than from the patient.
+> - **Grievance redress**: insurer's grievance officer → **Bima Bharosa** portal → **Insurance Ombudsman** (under the **Insurance Ombudsman Rules, 2017**) for complaints up to a set limit, free of cost.
+> - Health insurance is also sold through **agents, brokers, bancassurance and web aggregators**, all licensed by IRDAI.
+> - The **National Health Claims Exchange (NHCX)**, launched by the **National Health Authority (NHA)** with IRDAI, is a digital platform for **standardised, interoperable exchange of claims** between hospitals, insurers and TPAs (based on FHIR standards and ABDM).
+
+## 6. Third-party administrators and the parties in a claim
+- **Third-party administrator (TPA)** – a licensed intermediary that **administers health insurance claims on behalf of insurers**: issuing **ID (e-)cards**, **24-hour helpline**, **network hospital management**, **pre-authorisation**, **claim processing**, **settlement recommendations**, MIS reports. TPAs **do not bear the financial risk** – the insurer pays. In India TPAs are licensed by IRDAI (TPA Regulations, 2016). Some insurers settle claims **in-house** without a TPA.
+- **Parties involved in a health insurance claim**:
+
+| Party | Role |
+|---|---|
+| **Patient (insured)** | Provides policy details, ID, consent, pays non-payable items, co-pay and deductibles |
+| **Treating doctor** | Documents diagnosis, treatment plan, justification, estimated stay; signs forms |
+| **Hospital insurance/TPA desk** | Verifies eligibility, sends pre-authorisation and enhancement requests, compiles documents, raises final bill and claim, tracks payments and denials |
+| **Billing and coding staff** | Prepare itemised bills and code diagnoses and procedures (ICD-10/ICD-11, procedure codes, package codes) |
+| **TPA or insurer's in-house claims team** | Medical review, authorisation, adjudication, settlement |
+| **Insurer** | Bears risk, pays claims, sets policy terms |
+| **Employer / group administrator** | Group policies – enrols employees, may resolve escalations |
+| **Government scheme agencies** | NHA/State Health Agencies, ESIC, CGHS (Unit 2) |
+| **Regulator and ombudsman** | Supervise and resolve disputes |
+
+- **Hospital empanelment** – hospitals must be **empanelled** with insurers/TPAs (and government schemes) to provide cashless services, usually after meeting quality criteria (e.g. **NABH accreditation or entry-level certification** in India, Joint Commission in other countries); **tariffs and packages** are negotiated (e.g. **GIPSA PPN** – Preferred Provider Network packages for public sector insurers in India).
+- **Hospital insurance desk – qualities and duties**: good knowledge of policies and schemes, communication and patience with anxious families, attention to detail with documents, knowledge of medical terminology and coding, computer skills (insurer/TPA portals, HIS), integrity (no manipulation of documents), confidentiality of medical information.
+
+## Summary
+- Insurance pools risk so that many small premiums pay for the large losses of a few; health insurance protects against catastrophic out-of-pocket expenditure and supports universal health coverage (SDG 3.8); principles include utmost good faith, insurable interest, indemnity, contribution, subrogation and proximate cause; policies are indemnity or defined-benefit.
+- Countries finance health care through tax-funded services, social and national health insurance, private insurance, community schemes and out-of-pocket payments; revenue cycle management links registration, authorisation, coding, claims, payments and denials.
+- Health insurance types include individual, family floater, group, senior citizen, hospitalisation, top-up and super top-up, critical illness, hospital cash, personal accident, disease-specific, OPD and maternity covers.
+- Key terms include sum insured, premium, waiting periods, PED, moratorium, co-pay, deductible, sub-limits, proportionate deduction, exclusions, network hospitals and portability; room rent limits and co-pay strongly affect what the patient pays.
+- Regulators protect policyholders through standard rules, renewability, timelines and grievance systems; in India IRDAI's 2024 Master Circular sets 1-hour cashless authorisation, 3-hour discharge authorisation, a 3-year PED cap and a 5-year moratorium, with the Ombudsman and NHCX supporting fair and digital claims.
+- TPAs administer claims for insurers without bearing risk; a claim involves the patient, doctor, insurance desk, billing and coding staff, TPA, insurer, employer, government agencies and regulators; hospitals must be empanelled to offer cashless care.
+
+## Check your understanding
+1. Define insurance and explain risk pooling.
+2. Explain the principles of utmost good faith and indemnity with health insurance examples.
+3. Distinguish indemnity and defined-benefit policies.
+4. Compare the Beveridge, Bismarck and private insurance models with examples.
+5. What are the steps of revenue cycle management?
+6. Distinguish an individual policy, a family floater and a group policy.
+7. Distinguish a top-up and a super top-up policy.
+8. Define waiting period, pre-existing disease and moratorium period.
+9. Distinguish co-payment and deductible.
+10. Explain proportionate deduction with an example.
+11. What did the IRDAI 2024 Master Circular require for cashless authorisation and discharge?
+12. What is a TPA and what does it do?
+13. List the parties involved in a health insurance claim.
+14. What qualities should an insurance desk executive have?
+
+## Answers
+1. A contract in which an insurer agrees to compensate the insured for specified losses in return for a premium; many people contribute small predictable amounts so that the few who suffer large unpredictable losses can be paid.
+2. Utmost good faith – both parties disclose all material facts, so a proposer must declare diabetes or hypertension; indemnity – compensation restores the financial position without profit, so only the actual bill (up to the sum insured) is paid.
+3. Indemnity pays actual expenses up to the sum insured; defined-benefit pays a fixed lump sum on a defined event (critical illness, hospital cash, accident) regardless of cost.
+4. Beveridge – tax-funded service free at point of use (UK NHS); Bismarck – compulsory employer and employee contributions to sickness funds (Germany, ESIC); private – voluntary policies from individuals or employers (USA).
+5. Registration and eligibility verification, pre-authorisation, charge capture, coding, claim submission, payment posting, denial management, patient billing and collections, reporting.
+6. Individual – one person with their own sum insured; family floater – one sum insured shared by the family; group – bought by an employer or association for members, usually with fewer waiting periods.
+7. A top-up pays when a single claim exceeds the deductible; a super top-up pays when total claims in the year exceed it.
+8. Waiting period – time after policy start when certain claims are not paid; pre-existing disease – a condition diagnosed or treated within a defined period before the policy; moratorium – after a set period of continuous cover (5 years in India) a claim cannot be contested for non-disclosure except for fraud.
+9. Co-payment is a percentage of each admissible claim paid by the insured; a deductible is a fixed amount paid before the insurer pays.
+10. If a patient chooses a room costing more than the eligible limit, associated charges are reduced in the same ratio – e.g. a room at double the limit means doctor and nursing charges are paid at 50 %.
+11. Cashless authorisation within 1 hour of request and final discharge authorisation within 3 hours, with the insurer bearing extra charges caused by delay.
+12. A licensed intermediary that administers claims for insurers – issuing ID cards, running helplines, managing networks, processing pre-authorisations and claims and providing reports – without bearing financial risk.
+13. Patient, treating doctor, hospital insurance desk, billing and coding staff, TPA or insurer's claims team, insurer, employer or group administrator, government scheme agencies, regulator and ombudsman.
+14. Knowledge of policies and schemes, communication and patience, attention to detail, medical terminology and coding knowledge, computer skills, integrity and confidentiality.
+
+=== Unit 2 – Government Health Schemes: Study Notes
+## What you will learn in this unit
+- Why governments fund health coverage and how schemes work
+- Ayushman Bharat Pradhan Mantri Jan Arogya Yojana (PM-JAY)
+- CGHS and ECHS
+- The Employees' State Insurance scheme (ESIC)
+- State health schemes
+- Package rates and health benefit packages
+- Comparable public programmes internationally
+
+> Why this matters to you: in many hospitals, government scheme patients are the largest group of insured patients. Each scheme has its own eligibility rules, portals, packages and documents. A mistake in identification or package selection can delay treatment or cause the hospital's claim to be rejected.
+
+## 1. Publicly funded health coverage
+- **Purpose**: protect poor and vulnerable populations from catastrophic health costs, increase access to hospital care, and move towards **universal health coverage**.
+- **Common design features** of government-funded health insurance (GFHI) schemes:
+  - **Defined beneficiaries** – based on deprivation data, occupation or employment.
+  - **Defined benefits** – a **health benefit package (HBP)** with listed procedures and **fixed package rates**.
+  - **Empanelled public and private hospitals**.
+  - **Cashless and paperless** care at the point of service using **beneficiary identification** (ID card, biometric or Aadhaar authentication).
+  - **IT platforms** for registration, pre-authorisation, claims and fraud control.
+  - **Implementation models** – **insurance mode** (government pays premiums to an insurer), **trust/assurance mode** (government funds a trust that pays claims directly, often with TPAs/ISAs), or **mixed mode**.
+- **International examples**: **Thailand Universal Coverage Scheme** (2002 – "30-baht scheme", tax-funded, capitation and DRG payments); **Indonesia JKN** (Jaminan Kesehatan Nasional, 2014 – one of the world's largest single-payer schemes); **Philippines PhilHealth** (case rates); **Ghana National Health Insurance Scheme**; **Mexico Seguro Popular** (2004–2019); **USA Medicaid and Medicare**. Lessons: strong IT systems, clear packages, fair provider payment and fraud control are essential.
+
+## 2. Ayushman Bharat – PM-JAY
+- **Ayushman Bharat** (launched **2018**) has two pillars: **Ayushman Arogya Mandirs** (formerly Health and Wellness Centres – comprehensive primary care) and **Pradhan Mantri Jan Arogya Yojana (PM-JAY)** – the **world's largest government-funded health assurance scheme**.
+- **Administration**: the **National Health Authority (NHA)** at the centre and **State Health Agencies (SHAs)** in states; centrally sponsored with cost sharing (generally **60:40** centre:state, **90:10** for north-eastern and Himalayan states, 100 % for UTs without legislature).
+- **Coverage**: up to **₹5 lakh per family per year** for **secondary and tertiary hospitalisation**, on a **family floater** basis, **no cap on family size or age**, **pre-existing diseases covered from day one**.
+- **Eligibility**:
+  - Families identified from the **Socio-Economic Caste Census (SECC) 2011** deprivation and occupational criteria (rural deprivation categories D1–D7 except D6, automatically included groups; urban occupational categories), later expanded by states with **NFSA ration card** data.
+  - **Expansions**: ASHA and Anganwadi workers and helpers and their families (2024); **all senior citizens aged 70 years and above, regardless of income** – the **Ayushman Vay Vandana card** (October 2024) – with an **additional top-up of ₹5 lakh** for the senior if the family is already covered.
+  - Many states have **converged** their own schemes with PM-JAY, extending coverage to more families.
+- **Benefits**:
+  - **Pre-hospitalisation (3 days) and post-hospitalisation (15 days)** expenses including diagnostics and medicines.
+  - Medical examination, treatment and consultation; medicines and consumables; ICU and non-ICU services; diagnostics; implants; accommodation; food; follow-up within packages.
+  - **Health Benefit Package (HBP)** – about **1,900+ procedures across 27 specialties** in **HBP 2022** (versions: HBP 1.0 2018 → 2.0 → 2022 with **differential and graded pricing**).
+- **Process at an empanelled hospital (the "Pradhan Mantri Arogya Mitra – PMAM")**:
+  1. Patient arrives at the **Ayushman/PM-JAY help desk** staffed by a **PMAM (Arogya Mitra)**.
+  2. **Beneficiary identification** – search on the **Beneficiary Identification System (BIS)** using name, ration card, mobile number or **Ayushman card**; **Aadhaar-based e-KYC** (biometric/OTP/face authentication); generation of the **Ayushman card** if not already issued.
+  3. **Registration** on the **Transaction Management System (TMS 2.0)**.
+  4. **Pre-authorisation** – the treating doctor selects the **package**, uploads clinical notes, investigation reports and photographs as required; submitted for approval by the SHA/ISA (**auto-approval** for many packages; manual review by medical officers for others).
+  5. **Treatment** – cashless; the patient must not be charged for covered services.
+  6. **Discharge** – discharge summary, **beneficiary feedback** and photographs/authentication at discharge; **claim submission** with required documents on TMS.
+  7. **Claim adjudication** by the claims processing team and **payment** to the hospital (target timelines – e.g. within **15 days** for intra-state claims and **30 days** for portability claims).
+- **Portability**: beneficiaries can avail treatment at **any empanelled hospital across India**, not only in their home state.
+- **Reserved packages**: certain packages (e.g. some low-complexity surgeries) are **reserved for public hospitals** to protect public sector capacity.
+- **Grievance redress**: toll-free helpline **14555**, district, state and national grievance committees.
+- **Quality and incentives**: hospitals with **NABH accreditation** or entry-level certification and those in aspirational districts receive **incentives** on package rates.
+- **Digital integration**: Ayushman card linked with the **ABHA (Ayushman Bharat Health Account)** number; claims can flow through **NHCX**.
+
+## 3. CGHS and ECHS
+- **Central Government Health Scheme (CGHS)** – started in **1954** in Delhi; comprehensive health care for **central government employees, pensioners and their dependants**, Members of Parliament, former governors and vice-presidents, freedom fighters, journalists (accredited), and others in **80+ cities**.
+  - **Funding** – contributory: monthly subscription based on pay level; government funds the rest.
+  - **Services**: **wellness centres** (dispensaries – OPD, medicines, investigations), specialist consultations, **hospitalisation in government and empanelled private hospitals**, AYUSH care.
+  - **Empanelled private hospitals** provide treatment at **CGHS rates** (a published list of **procedure and investigation rates** by city category and hospital type – NABH-accredited hospitals receive higher rates than non-accredited).
+  - **Cashless** for **pensioners** and certain categories in empanelled hospitals; serving employees often pay and claim **reimbursement** through their department (moving towards cashless for all).
+  - **Referral** – from the CGHS wellness centre (or emergency without referral); **CGHS card** and **beneficiary ID**; the **MyCGHS app** and online portal.
+  - **Emergency** – empanelled hospitals must treat CGHS beneficiaries in emergencies without referral and **cannot refuse admission or demand advance**.
+- **Ex-Servicemen Contributory Health Scheme (ECHS)** – started in **2003** for **ex-servicemen (pensioners) of the armed forces and their dependants**.
+  - **Polyclinics** (military and non-military stations) provide OPD care and referrals.
+  - **Empanelled private hospitals** treat on referral at **CGHS rates**, **cashless**; bills are processed through a **bill processing agency (BPA)** – a TPA-like role.
+  - One-time contribution based on rank; **ECHS card**.
+- **Other similar government employee schemes**: **Railways (UMID card – Unique Medical Identity)** for railway employees and pensioners; state government employee schemes (e.g. state employees' health schemes with cashless cards); defence (serving personnel) through military hospitals.
+
+## 4. Employees' State Insurance (ESIC)
+- **ESI scheme** – a **social security and health insurance scheme** for workers in the **organised sector**, established under the **Employees' State Insurance Act, 1948**, administered by the **Employees' State Insurance Corporation (ESIC)** under the Ministry of Labour and Employment. It follows the **social health insurance (Bismarck)** model.
+- **Coverage**: employees in factories and establishments with **10 or more workers** (in most areas) earning up to **₹21,000 per month** (₹25,000 for persons with disability), and their dependants.
+- **Contributions**: **employer 3.25 %** and **employee 0.75 %** of wages (rates since 2019); employees earning up to a daily wage threshold are exempt from their share.
+- **Benefits**:
+  - **Medical benefit** – full medical care from day one for the insured person and family (no ceiling), through **ESI dispensaries**, **ESIC hospitals and medical colleges**, and **tie-up (empanelled) private hospitals** for super-specialty treatment.
+  - **Sickness benefit** – cash payment (70 % of wages) during certified sickness for up to 91 days a year; **extended sickness benefit** for long-term diseases.
+  - **Maternity benefit** – 26 weeks of paid leave.
+  - **Disablement benefit** – temporary and permanent disablement from employment injury.
+  - **Dependants' benefit** – to dependants of workers dying from employment injury.
+  - **Unemployment allowance** (**Atal Bimit Vyakti Kalyan Yojana**, **Rajiv Gandhi Shramik Kalyan Yojana**), funeral expenses, confinement expenses.
+- **Process for tie-up hospitals**: patient referred from an ESIC hospital/dispensary with a **referral letter** and **e-Pehchan card**/insurance number; hospital verifies eligibility on the ESIC portal; treatment at **CGHS-based package rates**; bills submitted online; cashless for the insured person. **ESIC beneficiaries can also access PM-JAY empanelled hospitals** in convergence arrangements in some areas.
+- **Under the Code on Social Security, 2020** (labour codes in force from **November 2025**), ESIC coverage is being extended – including to **all establishments with 10+ employees nationwide**, hazardous establishments with even one worker, and voluntary coverage options; staff should follow current notifications.
+
+## 5. State health schemes
+- Many states run their own schemes, often **converged with PM-JAY** (shared branding, IT platform and packages) and offering **higher coverage or wider eligibility**. Examples (details change over time – always check the current state guidelines):
+  - **Tamil Nadu** – **Chief Minister's Comprehensive Health Insurance Scheme (CMCHIS)**.
+  - **Maharashtra** – **Mahatma Jyotirao Phule Jan Arogya Yojana (MJPJAY)** integrated with PM-JAY, extended to all families with ₹5 lakh cover.
+  - **Andhra Pradesh** – **Dr YSR Aarogyasri** / successor schemes; **Telangana** – **Aarogyasri**.
+  - **Karnataka** – **Ayushman Bharat–Arogya Karnataka (AB-ArK)**.
+  - **Kerala** – **Karunya Arogya Suraksha Padhathi (KASP)**.
+  - **Rajasthan** – **Mukhyamantri Ayushman Arogya Yojana** (formerly Chiranjeevi), with high cover amounts.
+  - **West Bengal** – **Swasthya Sathi** (family cover in the woman's name, ₹5 lakh).
+  - **Gujarat** – **Mukhyamantri Amrutum (MA)** merged with PM-JAY (**PMJAY-MA**).
+  - **Delhi**, **Punjab**, **Odisha** (**Biju Swasthya Kalyan Yojana**, later integration with PM-JAY), and others have their own variants.
+- **Insurance desk implications**: know which schemes your hospital is empanelled for, the **eligibility documents** (scheme card, ration card, Aadhaar, income/residence certificate), the **portal** and **package list**, and the **state-specific rules** (e.g. reserved packages, mandatory photographs, follow-up packages).
+- **Other national programmes with financial support**: **Rashtriya Arogya Nidhi** (financial assistance to poor patients for life-threatening diseases at government hospitals), **Health Minister's Discretionary Grant**, **Prime Minister's National Relief Fund**, **Janani Shishu Suraksha Karyakram (JSSK)** (free maternal and newborn care in public facilities), **Pradhan Mantri National Dialysis Programme**, **National Programme for Rare Diseases** support, and NGO/CSR funds.
+
+## 6. Package rates and provider payment
+- **Provider payment methods** determine how hospitals are paid:
+
+| Method | How it works | Effects |
+|---|---|---|
+| **Fee-for-service** | Payment for each item and service | Encourages more services (over-treatment risk); detailed bills |
+| **Package (case-based) rate** | A **fixed amount per procedure or episode** covering all services (bed, surgery, medicines, consumables, implants unless separately listed, investigations, food, follow-up) | Predictable costs; encourages efficiency; risk of under-treatment or patient selection |
+| **Diagnosis-related groups (DRGs)** | Payment per hospital stay classified by diagnosis, procedure, age and complications | Used in Medicare (USA), Germany (G-DRG), Thailand, Australia (AR-DRG); requires accurate coding |
+| **Per diem** | Fixed amount per day of stay | Used for medical management packages (e.g. ICU per day in PM-JAY) |
+| **Capitation** | Fixed amount per enrolled person per period | Primary care (UK GP contracts, Thailand) |
+| **Global budget** | Fixed annual budget for a facility | Public hospitals in many countries |
+
+- **Package rates in PM-JAY (HBP 2022)**:
+  - **Surgical packages** – a fixed rate for each procedure (e.g. hernia repair, cholecystectomy, knee replacement), including pre-hospitalisation investigations, the procedure, stay, medicines, consumables and post-discharge care for 15 days; **implants** may be priced separately.
+  - **Medical management packages** – paid **per day** according to the level of care (routine ward, HDU, ICU without/with ventilator).
+  - **Day-care packages** – e.g. chemotherapy cycles, dialysis sessions.
+  - **Differential pricing** – higher rates for **NABH-accredited** hospitals, hospitals in **aspirational districts**, teaching hospitals, and **metro/tier categories** as decided by states.
+  - **Multiple procedures** – when more than one procedure is done in one admission: highest package paid at 100 %, second at **50 %**, third at **25 %** (as per scheme rules).
+  - **Stratification** – some packages have **stratified rates** based on complexity, and **add-on** packages for specific needs.
+  - **Unspecified surgical/medical packages** for procedures not listed, requiring special approval.
+- **CGHS rates** – fixed rates for procedures and investigations, revised periodically (major revision in 2023–2025), differing by city category, hospital accreditation and ward entitlement (general, semi-private, private – based on the beneficiary's pay level).
+- **Private insurer tariffs** – negotiated **PPN packages** for common procedures, agreed **room rent and tariffs** with network hospitals; the IRDAI/NHA push towards **standardised packages** and **standard treatment guidelines**.
+- **Billing implications**: in package schemes, hospitals **must not charge the beneficiary extra** for items included in the package (**balance billing is prohibited**); the hospital must document clearly when a case moves to a different package or needs an enhancement.
+
+## Summary
+- Government-funded schemes protect vulnerable people with defined beneficiaries, benefit packages, fixed package rates, empanelled hospitals, cashless identification and IT platforms, through insurance, trust or mixed modes; international examples include Thailand, Indonesia, the Philippines and Medicaid/Medicare.
+- PM-JAY (2018), run by the NHA and SHAs, covers up to ₹5 lakh per family per year for secondary and tertiary care, with no limit on family size or age, PEDs covered from day one, SECC-based and expanded eligibility (including all citizens aged 70+), about 1,900+ procedures in HBP 2022, Arogya Mitra help desks, BIS e-KYC, TMS pre-authorisation and claims, national portability and helpline 14555.
+- CGHS covers central government employees and pensioners through wellness centres and empanelled hospitals at CGHS rates; ECHS covers ex-servicemen through polyclinics and cashless empanelled hospitals with bill processing agencies.
+- ESIC is a social insurance scheme for organised-sector workers earning up to ₹21,000/month (contributions 3.25 % employer, 0.75 % employee), giving full medical care and cash benefits through ESI dispensaries, hospitals and tie-up hospitals.
+- States run schemes such as CMCHIS, MJPJAY, Aarogyasri, KASP, Swasthya Sathi and others, often converged with PM-JAY; desk staff must know each scheme's eligibility, documents, portal and packages.
+- Providers are paid by fee-for-service, package rates, DRGs, per diem, capitation or global budgets; PM-JAY packages include surgical, per-day medical and day-care packages with differential pricing and 100/50/25 % rules for multiple procedures; balance billing of scheme beneficiaries is prohibited.
+
+## Check your understanding
+1. List five common design features of government-funded health insurance schemes.
+2. Distinguish the insurance mode and trust mode of implementing schemes.
+3. What does PM-JAY cover and who is eligible?
+4. What is the Ayushman Vay Vandana card?
+5. Describe the steps a PM-JAY patient goes through at an empanelled hospital.
+6. Who is covered by CGHS and how are empanelled hospitals paid?
+7. How does ECHS differ from CGHS?
+8. Who is covered by ESIC, and what are the contribution rates?
+9. List five benefits of the ESI scheme.
+10. Name four state health schemes and their states.
+11. Compare fee-for-service, package rates and DRGs.
+12. How are multiple procedures paid in PM-JAY?
+13. What is balance billing and why is it prohibited in package schemes?
+
+## Answers
+1. Any five: defined beneficiaries, defined benefit packages, fixed package rates, empanelled public and private hospitals, cashless care with beneficiary identification, IT platforms for pre-authorisation, claims and fraud control.
+2. In insurance mode the government pays premiums to an insurer who bears the risk; in trust mode the government funds a trust that pays claims directly (often with TPAs or implementation support agencies).
+3. Up to ₹5 lakh per family per year for secondary and tertiary hospitalisation, including 3 days pre- and 15 days post-hospitalisation; eligible families from SECC 2011 deprivation and occupational criteria, state-expanded lists, ASHA and Anganwadi workers, and all citizens aged 70+.
+4. A card issued from October 2024 to all citizens aged 70 years and above regardless of income, giving PM-JAY cover with an extra ₹5 lakh top-up if the family is already covered.
+5. Visit the Arogya Mitra help desk, identification on BIS with Aadhaar e-KYC and Ayushman card, registration on TMS, pre-authorisation with package selection and documents, cashless treatment, discharge with summary, feedback and authentication, claim submission and adjudication with payment to the hospital.
+6. Central government employees, pensioners and dependants, MPs, freedom fighters and others; empanelled hospitals are paid at CGHS rates according to city category, accreditation and ward entitlement.
+7. ECHS covers ex-servicemen and dependants through military polyclinics with cashless referral to empanelled hospitals at CGHS rates and bills processed by a bill processing agency; CGHS covers civilian central government employees and pensioners through wellness centres.
+8. Workers in establishments with 10 or more employees earning up to ₹21,000 per month (₹25,000 with disability) and dependants; employer 3.25 % and employee 0.75 % of wages.
+9. Any five: full medical care, sickness benefit, maternity benefit, disablement benefit, dependants' benefit, unemployment allowance, funeral and confinement expenses.
+10. Any four: CMCHIS (Tamil Nadu), MJPJAY (Maharashtra), Aarogyasri (Telangana/Andhra Pradesh), AB-ArK (Karnataka), KASP (Kerala), Swasthya Sathi (West Bengal), Mukhyamantri Ayushman Arogya Yojana (Rajasthan), PMJAY-MA (Gujarat), Biju Swasthya Kalyan Yojana (Odisha).
+11. Fee-for-service pays for each item; package rates pay a fixed amount per procedure or episode covering all services; DRGs pay per stay based on diagnosis, procedure, age and complications using coded data.
+12. The highest package at 100 %, the second at 50 % and the third at 25 %.
+13. Charging the patient extra for services included in the package; it defeats the scheme's financial protection, so hospitals must not charge beneficiaries for covered items.
+
+=== Unit 3 – The Cashless Process: Study Notes
+## What you will learn in this unit
+- How cashless hospitalisation works from admission to discharge
+- Eligibility verification and pre-authorisation
+- Documents required for pre-authorisation
+- Enhancement requests and handling changes in treatment
+- The discharge process and final bill
+- Day-to-day work of the TPA/insurance desk
+
+> Why this matters to you: a cashless admission is a promise to the patient that they will not have to arrange large sums of money at a stressful time. That promise depends on the insurance desk working quickly and accurately – a missing document or late enhancement can leave a family waiting for hours at discharge.
+
+## 1. Overview of the cashless process
+- **Cashless facility** – the insurer/TPA (or scheme) **pays the network hospital directly** for admissible expenses; the patient pays only **non-payable items, co-pay, deductibles, excess over sum insured, and amounts beyond room eligibility**.
+- **Available only** at **network/empanelled hospitals** and only for **admissible** conditions.
+- **Flow of a planned (elective) cashless admission**:
+  1. Doctor advises admission → patient approaches the **insurance desk** with the **insurance/e-card**, photo ID and policy details.
+  2. **Eligibility verification** – policy active, member covered, sum insured available, waiting periods, exclusions.
+  3. **Pre-authorisation request** submitted to the TPA/insurer (ideally **2–7 days before** planned admission).
+  4. **Initial approval** (authorisation letter) with approved amount – or **query** or **denial**.
+  5. Admission and treatment; **enhancement requests** if costs increase.
+  6. **Discharge** – final bill and documents sent for **final approval**.
+  7. **Final authorisation** – patient pays non-payables, co-pay etc., and is discharged.
+  8. **Claim file submission** (physical or digital) for settlement; **payment** to the hospital; reconciliation.
+- **Emergency cashless admission**: treatment must **not be delayed** for insurance formalities; the pre-authorisation request is sent **within 24 hours of admission** (or as per policy); stabilisation and emergency care come first – a legal and ethical duty.
+
+## 2. Eligibility verification
+- **What to verify** (using the insurer/TPA portal, e-card, scheme portal or phone helpline):
+  - **Patient identity** – photo ID (Aadhaar, PAN, passport, voter ID), matching the name and age on the card; photo of the patient for the file (scheme requirement).
+  - **Policy details** – policy number, insurer, TPA, **policy period** (active on the admission date), **policy type** (individual/floater/group/scheme).
+  - **Member covered** – name in the member list, relationship, age.
+  - **Sum insured and balance available** – previous claims in the policy year reduce the balance; cumulative bonus and restoration.
+  - **Room rent eligibility**, ICU limits, sub-limits, **co-pay**.
+  - **Waiting periods** – initial 30 days, specific disease, PED (e.g. cataract in the first 2 years, joint replacement); **policy inception date** and continuity (portability).
+  - **Exclusions** relevant to the case.
+  - **Network status** of the hospital for that insurer/TPA and any tariff agreement.
+  - For **group policies** – corporate-specific rules (e.g. maternity cover, parents' cover, buffer funds).
+  - For **schemes** – beneficiary status (PM-JAY BIS, CGHS card validity and referral, ESIC eligibility and referral letter).
+- **Counselling the patient at admission** – explain clearly: estimated cost, **expected approved amount**, **room eligibility and proportionate deduction**, **co-pay**, **non-payable items**, possibility of **partial approval** or **denial**, **deposit** policy (many hospitals take a refundable deposit until approval), and that **final approval is needed at discharge**. Record the counselling and obtain the patient's signature on an **insurance declaration/consent form** – this prevents disputes at discharge.
+
+## 3. Pre-authorisation
+- **Pre-authorisation (pre-auth, prior authorisation)** – a request from the hospital to the insurer/TPA for **approval of cashless treatment** before (or soon after, in emergencies) admission, with an **estimate of costs**.
+- **The standard pre-authorisation form** (India: the **IRDAI standard cashless request form**, Part A and Part B; other countries: insurer-specific prior authorisation forms) contains:
+  - **Patient details** – name, age, sex, contact, policy number, member ID, employee ID (group), occupation, other insurance.
+  - **Treating doctor details** – name, qualification, registration number, contact.
+  - **Clinical details**:
+    - **Presenting complaints** with **duration**.
+    - **Relevant clinical findings** and vital signs.
+    - **Provisional diagnosis** with **ICD code**.
+    - **History of present illness**, past history – **pre-existing conditions** (diabetes, hypertension, heart disease, etc.) with **duration** (e.g. "diabetes since 2019").
+    - Whether the condition is due to **alcohol or substance use** (disclosure required in forms).
+    - **Accident/injury** details – date, cause, whether reported to police (**medico-legal case – MLC/FIR** copy if applicable).
+    - For **maternity** – gravida, para, LMP, expected delivery date.
+  - **Proposed line of treatment** – medical management, surgical, intensive care, investigations, non-allopathic; **name of surgery** with **procedure code** (or package code); route of drug administration.
+  - **Expected date of admission**, **expected length of stay** (days in ward and ICU), **room type**.
+  - **Estimated costs** – room rent per day, ICU charges, OT charges, surgeon and anaesthetist fees, consultant fees, investigations, medicines and consumables, implants (with cost and invoice/sticker later), miscellaneous; **total estimate**; **package rate** if applicable.
+  - **Declarations** – signed by the **treating doctor** and the **patient/attendant** (consent to share medical information, truth of information), hospital seal.
+- **Documents to attach (typical)**:
+  - Copy of **insurance/e-card** and **photo ID** of the patient (and proposer if required).
+  - **Doctor's consultation notes/prescription** advising admission with the reason.
+  - **Investigation reports supporting the diagnosis** – e.g. ultrasound for gallstones, angiography for coronary artery disease, biopsy for cancer, X-ray/MRI for fractures, ECG and troponin for MI, lab reports.
+  - **Previous treatment records** (for chronic/recurring conditions, to establish PED status).
+  - **MLC/FIR** copy for accident cases (or a declaration if not reported, as per policy).
+  - **Estimate** on hospital letterhead.
+  - For **schemes** – scheme-specific documents (e.g. PM-JAY: clinical notes, specific investigation reports and photographs mandated for the package; CGHS: referral letter; ESIC: referral letter and e-Pehchan).
+- **Tips for a good pre-authorisation**:
+  - **Complete every field** – incomplete forms cause **queries** and delays.
+  - Write the **diagnosis and line of treatment clearly** and **consistently** across documents.
+  - Mention the **duration of illness accurately** – "since 2 months" vs "since 5 years" affects PED and waiting-period decisions; never alter facts.
+  - **Justify** the admission – why it cannot be done as outpatient (insurers often deny admissions "only for investigation" or for conditions treatable as OPD).
+  - Attach **legible** reports; use the correct **package code**.
+  - Submit **on time** and track the request on the portal; **escalate** if no response within the regulatory timeline.
+- **Possible outcomes**:
+  - **Approved** – initial approval letter with **approved amount** and conditions (e.g. "room eligibility ₹4,000/day, co-pay 10 %").
+  - **Query raised** – additional information or documents required; respond **promptly and completely**.
+  - **Denied (rejected)** – with reason (e.g. waiting period, exclusion, PED non-disclosure, not requiring admission); the patient may still be treated on a **cash basis** and claim **reimbursement** later (denial of cashless is **not** denial of the claim).
+- **Turnaround standards**: India – insurers to decide cashless requests **within 1 hour** (IRDAI 2024); PM-JAY – auto-approval for many packages and defined timelines for manual approval; USA – prior authorisation decisions within set days (with 72-hour expedited decisions under CMS rules from 2026).
+
+## 4. Enhancement requests
+- **Enhancement** – a request to **increase the approved amount** when actual costs exceed the initial approval.
+- **Common reasons**: **longer stay** than expected, **complications** (e.g. infection, need for ICU or ventilator), **change in line of treatment** (medical → surgical), **additional procedures**, more expensive **implants**, additional investigations.
+- **Procedure**:
+  1. Monitor running bills daily against the approved amount (the HIS can alert when the bill reaches, say, 80 % of the approval).
+  2. Obtain an **updated clinical note** from the treating doctor explaining the **reason** (complication, new findings), updated **diagnosis** and **treatment plan**, and **revised estimate**.
+  3. Attach supporting **investigation reports** (e.g. new CT showing complication, culture report).
+  4. Submit the **enhancement request** on the portal/form **well before discharge**.
+  5. Track and respond to queries.
+- **Change of package** (schemes) – if the diagnosis or procedure changes, request **package change** with justification; for unplanned additional procedures, add the relevant package with documentation.
+- **Good practice**: inform the patient/family about the enhancement and any expected shortfall; never wait until the day of discharge to request large enhancements – this is a major cause of **discharge delays**.
+
+## 5. Discharge and the final bill
+- **Discharge process for cashless patients**:
+  1. **Doctor's discharge order** – inform the insurance desk early (ideally **the evening before** or early morning – "**discharge before noon**" initiatives).
+  2. **Prepare the final bill** – itemised, with **all services, medicines, consumables, implants** (with **invoices and stickers/barcodes**), investigations, professional fees; separate **payable and non-payable items**.
+  3. **Prepare the discharge summary** (signed by the treating doctor) – diagnosis with ICD code, history, findings, investigations, **procedure details**, course in hospital, condition at discharge, **advice** and follow-up.
+  4. **Compile documents for final approval**: final bill (and breakup), discharge summary, **investigation reports**, **operation notes** (for surgery), **implant invoices and stickers**, **pharmacy bills**, **pre-authorisation and enhancement approval letters**, **claim form** signed by the patient and hospital, ID and card copies, any query replies, **MLC/FIR** if applicable.
+  5. **Send the final approval request** to the TPA/insurer (India: insurer must decide within **3 hours**).
+  6. **Receive the final approval** – approved amount; deductions listed (non-payables, co-pay, proportionate deduction, excess over SI).
+  7. **Explain deductions** to the patient courteously; collect the **patient's share**; obtain the patient's signature on the **final bill and approval** (patient acknowledgement).
+  8. **Discharge the patient** with discharge summary, reports and medicines; **gate pass**.
+  9. **Dispatch the claim file** (originals or digital upload) to the TPA/insurer within the agreed time (e.g. **7–15 days**) for settlement.
+- **Final bill best practices**:
+  - **Bill must match the clinical record** – every charge should be supported by documentation (orders, nursing records, OT notes, pharmacy issue records).
+  - Use the **agreed tariff** for that insurer/scheme.
+  - **No double billing** (e.g. charging separately for items included in a package or room rent).
+  - **Non-payable items** listed separately as per the standard list (e.g. admission kit, toiletries, attendant food, some consumables).
+  - **Implants** – manufacturer invoice, sticker with batch number, MRP and price compliance (e.g. price caps on **coronary stents and knee implants** set by the **National Pharmaceutical Pricing Authority (NPPA)** in India).
+  - **Medicines** – billed at **MRP or below**; NPPA price controls apply to scheduled drugs.
+- **Common causes of discharge delay**: late discharge summary, late final bill, missing implant stickers or invoices, pending enhancement approval, queries from insurer, deductions dispute, pharmacy returns not processed.
+
+## 6. TPA/insurance desk work
+- **Typical daily tasks of the insurance desk**:
+  - **Admission counselling** and eligibility verification for new insured admissions.
+  - **Pre-authorisation submissions** and follow-up; replying to **queries**.
+  - **Daily census** of insured in-patients – track **approved amount vs running bill**, **pending approvals**, expected discharges.
+  - **Enhancement requests**.
+  - **Discharge processing** – final bills, documents, final approvals, explaining deductions.
+  - **Claim file dispatch/upload** and maintaining a **claim register** (Unit 4).
+  - **Payment follow-up** and **reconciliation** – matching payments received (often in bulk **NEFT** transfers with settlement letters) against claims; recording **TDS** deductions; identifying short payments.
+  - **Denial management** – analysing rejections and deductions, preparing appeals (Unit 5).
+  - **Coordination** with doctors, nursing, billing, pharmacy, medical records and finance.
+  - **Empanelment documentation** – maintaining agreements, tariffs, renewals, accreditation certificates.
+  - **Reporting** – daily/weekly MIS: admissions by payer, pending pre-auths, discharges, outstanding claims and **ageing** (days since submission), denial rates.
+- **Tools**: insurer and TPA web portals, scheme portals (PM-JAY TMS, CGHS, ECHS, ESIC), **NHCX** integration through the HIS, email, phone helplines, document scanners; checklists for each insurer and scheme.
+- **Communication and ethics**:
+  - Treat patients with empathy – they may be worried about money as well as health.
+  - **Never promise** approval before it is received.
+  - **Never alter, back-date or fabricate** clinical or billing documents, or change diagnosis to obtain approval – this is **fraud** (Unit 5).
+  - Protect **confidentiality** – share medical information only with the insurer/TPA as authorised by the patient's consent.
+  - Keep a **professional relationship** with TPA staff – no gifts or inducements.
+
+> In India: the **IRDAI Master Circular (2024)** requires insurers to aim for **100 % cashless** settlement, decide cashless requests within **1 hour** and final discharge within **3 hours**, and prohibits asking patients for documents the hospital can provide directly to the insurer; the **"Cashless Everywhere"** initiative (General Insurance Council, 2024) allows policyholders to seek cashless treatment even at **non-network hospitals** (with 48-hour advance intimation for planned admissions and within 48 hours for emergencies), subject to the hospital's acceptance; **NHCX** is gradually digitising pre-authorisation and claim exchange between hospitals and insurers.
+
+## Summary
+- Cashless treatment means the insurer pays the network hospital directly for admissible expenses; the flow runs from eligibility verification and pre-authorisation, through admission, enhancements and discharge approval, to claim file submission and payment; emergency care is never delayed for insurance formalities.
+- Eligibility verification checks identity, policy period, member, sum insured balance, room eligibility, sub-limits, co-pay, waiting periods, exclusions and network status; counselling with a signed declaration prevents disputes.
+- Pre-authorisation forms require patient, doctor, clinical (complaints, findings, diagnosis with ICD code, PED with duration, alcohol and accident details), treatment, stay and cost details, with supporting documents; complete, consistent, justified and timely requests avoid queries; outcomes are approval, query or denial (denial of cashless is not denial of the claim).
+- Enhancements are requested early with updated clinical notes, reasons, estimates and reports when stays lengthen, complications occur or treatment changes.
+- Discharge requires early discharge orders, itemised final bills matching the clinical record and tariffs, discharge summaries, implant invoices and stickers, a compiled file for final approval, explanation of deductions and timely claim dispatch.
+- The insurance desk counsels, verifies, submits and tracks approvals, manages enhancements, discharges, claim registers, payments, reconciliation, denials, empanelment and reports – with empathy, honesty and confidentiality.
+
+## Check your understanding
+1. What is a cashless facility and what does the patient still pay?
+2. List the steps of a planned cashless admission.
+3. How is an emergency cashless admission handled?
+4. List ten items to verify when checking eligibility.
+5. Why is counselling at admission important and what should it include?
+6. List the clinical details required on a pre-authorisation form.
+7. Name six documents typically attached to a pre-authorisation request.
+8. Give five tips for a good pre-authorisation.
+9. What are the possible outcomes of a pre-authorisation request?
+10. What is an enhancement, and when is it needed?
+11. List the documents compiled for final discharge approval.
+12. Give five best practices for preparing the final bill.
+13. List six common causes of discharge delay.
+14. List eight daily tasks of the insurance desk.
+
+## Answers
+1. The insurer or TPA pays the network hospital directly for admissible expenses; the patient pays non-payable items, co-pay, deductibles, excess over sum insured and amounts beyond room eligibility.
+2. Approach the insurance desk with card and ID, eligibility verification, pre-authorisation request, initial approval (or query or denial), admission and treatment with enhancements, discharge with final bill and documents, final approval and payment of patient share, claim file submission and settlement.
+3. Treatment is started without delay and the pre-authorisation request is sent within 24 hours (or per policy) after admission.
+4. Any ten: patient identity, policy number, insurer and TPA, policy period, policy type, member covered, sum insured balance, room eligibility, ICU and sub-limits, co-pay, waiting periods, inception date and portability, exclusions, network status, group rules, scheme eligibility and referrals.
+5. It prevents disputes at discharge; it includes estimated cost, expected approval, room eligibility and proportionate deduction, co-pay, non-payable items, possible partial approval or denial, deposit policy and the need for final approval, with a signed declaration.
+6. Presenting complaints and duration, clinical findings, provisional diagnosis with ICD code, history including pre-existing conditions and their duration, alcohol or substance relation, accident details and MLC/FIR, maternity details, proposed treatment, expected stay and room, cost estimate.
+7. Any six: insurance or e-card copy, photo ID, doctor's notes advising admission, supporting investigation reports, previous treatment records, MLC/FIR, cost estimate, scheme-specific documents such as referral letters.
+8. Any five: complete every field, keep diagnosis and treatment clear and consistent, state the duration of illness accurately, justify admission, attach legible reports, use the correct package code, submit on time and track and escalate.
+9. Approval with an approved amount and conditions, a query requesting more information, or denial of cashless (the patient may then pay and claim reimbursement).
+10. A request to increase the approved amount when actual costs exceed it, for example with a longer stay, complications, ICU need, change in treatment, extra procedures or costlier implants.
+11. Final itemised bill, discharge summary, investigation reports, operation notes, implant invoices and stickers, pharmacy bills, pre-authorisation and enhancement approvals, signed claim form, ID and card copies, query replies, MLC/FIR if applicable.
+12. Any five: match every charge to the clinical record, use the agreed tariff, avoid double billing, list non-payables separately, include implant invoices and stickers with price compliance, bill medicines at or below MRP.
+13. Any six: late discharge summary, late final bill, missing implant stickers or invoices, pending enhancement, insurer queries, deduction disputes, unprocessed pharmacy returns.
+14. Any eight: admission counselling and verification, pre-authorisation submission and query replies, daily census of insured patients, enhancements, discharge processing, claim dispatch and register, payment follow-up and reconciliation, denial management, coordination with departments, empanelment documents, MIS reporting.
+
+=== Unit 4 – Reimbursement & Claims: Study Notes
+## What you will learn in this unit
+- How reimbursement claims work
+- Claim forms and the documents required
+- Coding and billing for claims – ICD, procedure and package codes
+- Submitting claims – physical, portal and electronic exchange
+- Claim adjudication and settlement timelines
+- Maintaining a claim register and tracking payments
+
+> Why this matters to you: a claim is the hospital's invoice to the payer, and for the patient it is the way to recover money already spent. Every claim must tell a complete, consistent and truthful story – who was treated, for what, why, and at what cost. Accurate claims are paid faster; poor ones are delayed, reduced or rejected.
+
+## 1. Reimbursement claims
+- **Reimbursement claim** – the **patient pays the hospital** and later **claims the money back** from the insurer by submitting bills and documents.
+- **When reimbursement is used**:
+  - Treatment at a **non-network** hospital.
+  - **Cashless denied** or not requested (e.g. emergency admission where the patient chose to pay).
+  - **Pre- and post-hospitalisation** expenses (consultations, investigations, medicines before and after admission – e.g. 30 and 60 days).
+  - **Day-care or domiciliary** treatment not covered under cashless.
+  - **Government employees** in some schemes (serving CGHS beneficiaries, state government staff) who claim through their department.
+  - Partial cashless approvals where the balance is claimed later (if admissible).
+- **Steps for the patient (the hospital helps with documents)**:
+  1. **Intimate the insurer/TPA** about hospitalisation – usually **within 24–48 hours** of emergency admission or **before** planned admission (late intimation may still be accepted with valid reasons).
+  2. Pay the hospital and collect **original bills, receipts and documents**.
+  3. Fill the **claim form** (Part A by the insured; Part B by the hospital).
+  4. **Submit within the deadline** – commonly **within 30 days of discharge** for the hospitalisation claim, and within a set period after completion of post-hospitalisation treatment (insurers must condone delays with valid reasons).
+  5. Respond to **queries**.
+  6. Receive **settlement** by bank transfer, with a settlement letter showing deductions.
+- **The hospital's role in reimbursement**: providing **complete, legible, signed and stamped** documents promptly; filling **Part B** of the claim form; issuing **duplicate/attested copies** when needed; answering insurer verification calls. Hospitals that make this easy earn patient goodwill.
+
+## 2. Claim forms and documents
+- **Claim form (India – IRDAI standard claim form)**:
+  - **Part A – to be filled by the insured**: policy and insured details, details of the insured person hospitalised, other insurance, hospitalisation details (hospital name, room category, dates, cause – illness/injury/maternity), **claim details** (amounts for pre-, post- and hospitalisation expenses, lump sums, hospital cash), list of bills enclosed, **bank details** (cancelled cheque/NEFT), declaration and signature.
+  - **Part B – to be filled by the hospital**: hospital details (registration, ROHINI ID), patient details, **diagnosis with ICD-10 codes** (primary and additional), **procedure details with procedure codes**, date and time of admission and discharge, type of admission (emergency/planned/day care/maternity), **status at discharge** (discharged home, transferred, LAMA – left against medical advice, death), **claim documents checklist**, declaration signed by the hospital authority with seal.
+- **Other countries**: USA – **CMS-1500** (professional services) and **UB-04 / CMS-1450** (institutional/hospital claims), submitted electronically as **ANSI X12 837P/837I** transactions; UK private medical insurance – insurer claim forms and pre-authorisation numbers; Australia – Medicare and private health fund claims (with Medicare item numbers).
+- **Documents for a hospitalisation claim (typical checklist)**:
+
+| Document | Purpose / notes |
+|---|---|
+| **Claim form** (Parts A and B) | Signed by insured and hospital |
+| **Photo ID and policy/e-card copy** | Identity and coverage |
+| **Discharge summary** (original/certified) | Diagnosis, history, treatment, condition at discharge – the **most important clinical document** |
+| **Final bill with detailed breakup** | Itemised charges with dates |
+| **Payment receipts** | Proof of payment (reimbursement) |
+| **Pharmacy bills with prescriptions** | Medicines purchased; must match prescriptions |
+| **Investigation reports** | Support diagnosis (lab, imaging, ECG, histopathology) |
+| **Operation theatre notes / procedure notes** | For surgical claims |
+| **Implant invoice and sticker** | Implant type, batch, cost |
+| **Consultation papers** before admission | Pre-hospitalisation and justification |
+| **Indoor case papers (in-patient records)** | Sometimes requested for verification – doctor and nursing notes, treatment chart, vitals |
+| **MLC/FIR copy** | Accident or injury cases |
+| **Death summary and death certificate** | If the patient died |
+| **Cancelled cheque/bank details**; **KYC** (for large claims – PAN, Aadhaar) | Payment |
+| **Pre-authorisation/denial letters** | If cashless was requested |
+| **Pre- and post-hospitalisation bills** | With prescriptions and reports |
+
+- **Document quality checklist**: patient name, age and **dates consistent** across all documents; **doctor's signature and registration number**; **hospital seal**; legible copies; bills **numbered and dated**; discharge summary includes **diagnosis, duration of complaints, past history**, and procedures performed.
+
+## 3. Coding and billing for claims
+- **Clinical coding** – translating diagnoses and procedures from medical records into **standard alphanumeric codes**. Codes allow payers to understand the case quickly, apply policy rules, detect fraud, compare costs and produce statistics.
+- **Code sets used in claims**:
+
+| Code set | Used for | Examples |
+|---|---|---|
+| **ICD-10** (WHO) / **ICD-10-CM** (USA) | **Diagnoses** (reason for admission and conditions) | K80.20 (gallstones without cholecystitis – ICD-10-CM); I21.9 (acute MI, unspecified); E11.9 (type 2 diabetes without complications) |
+| **ICD-11** (WHO, in effect since 2022) | Newer diagnosis classification, being adopted gradually | Uses a new alphanumeric structure (e.g. 5A11 for type 2 diabetes) |
+| **ICD-10-PCS** (USA, in-patient procedures) | Hospital in-patient procedures | 7-character codes |
+| **CPT / HCPCS** (USA) | Physician and outpatient procedures, supplies | CPT 47562 laparoscopic cholecystectomy |
+| **ICHI** (WHO International Classification of Health Interventions) | International procedure classification | Under adoption |
+| **Package / procedure codes** of schemes | **PM-JAY HBP codes**, CGHS rate codes, PPN codes | Specialty-wise package codes in HBP 2022 |
+| **SNOMED CT** | Clinical terminology in EHRs (mapped to ICD) | Detailed clinical concepts |
+| **LOINC** | Laboratory tests | Lab orders and results |
+| **DRG codes** | Grouping of stays for payment | MS-DRG (USA), AR-DRG (Australia) |
+
+- **Coding principles for claims**:
+  - Code from **documented** information in the medical record – **never code what is not documented**; query the doctor for unclear or conflicting entries.
+  - The **principal diagnosis** – the condition established after study to be **chiefly responsible for the admission**; then **secondary diagnoses** (comorbidities and complications that affect care – e.g. diabetes, hypertension, chronic kidney disease).
+  - Code to the **highest level of specificity** (laterality, type, complications).
+  - **Procedure codes** must match the **operation notes** and the billed **package**.
+  - **Avoid upcoding** (assigning a more severe or higher-paying code than documented) and **unbundling** (billing components separately when a single package or code covers them) – both are **fraud/abuse**.
+  - Follow **official coding guidelines** (WHO ICD rules, national coding standards).
+- **Billing for claims**:
+  - **Itemised bill** grouped by category – room and nursing, ICU, OT and anaesthesia, professional fees, investigations, medicines, consumables, implants, procedures, miscellaneous.
+  - **Package bills** – show the **package code and rate**; list **inclusions**; bill **exclusions** (items outside the package as per agreement) separately with justification.
+  - **Tariff compliance** – rates as per the **agreed tariff** for the payer; **non-payable items** shown separately (and collected from the patient).
+  - **Price compliance** – MRP and NPPA ceilings on medicines and implants.
+  - **GST** – healthcare services by clinical establishments are largely **GST-exempt** in India, but some items (e.g. room rent above a threshold for non-ICU rooms – 5 % without ITC from 2022, cosmetic procedures) attract GST; follow current notifications.
+- **The role of medical records**: the insurer judges the claim from the documents; incomplete records lead to **queries and deductions**. Good documentation by doctors and nurses (indications, findings, daily progress notes, consent forms, OT notes) is the foundation of good claims.
+
+## 4. Claim submission
+- **Methods of submission**:
+  - **Physical file** – originals or attested copies couriered to the TPA/insurer with a **covering letter** and **dispatch register** entry (POD – proof of delivery retained).
+  - **Portal upload** – scanned documents uploaded on the insurer/TPA/scheme portal (PM-JAY TMS, CGHS/ECHS portals, insurer provider portals).
+  - **Electronic data interchange** – standardised electronic claims: **USA** – HIPAA X12 837 claims through **clearinghouses**; **India** – the **National Health Claims Exchange (NHCX)** using **FHIR-based claim bundles** linked with ABDM; **Gulf countries** – e.g. **DHA eClaimLink** (Dubai) and **DOH Shafafiya** (Abu Dhabi) with mandatory electronic claims.
+- **Timelines for hospital claim submission** (cashless): as per agreement – commonly **within 7–15 days** of discharge (PM-JAY claims submitted on TMS after discharge within the scheme's deadline; late submission can lead to rejection).
+- **Claim submission checklist** (before sending):
+  1. **All documents present** as per the payer checklist.
+  2. **Consistency** – names, dates, diagnosis and procedure across all documents.
+  3. **Signatures and seals** on claim form, bills, discharge summary.
+  4. **Bill = approved amount** or differences explained (patient-paid items, deductions).
+  5. **Codes** correct and matching documentation.
+  6. **Implant stickers** attached.
+  7. **Copy retained** (scanned) and entry in the **claim register**.
+- **Clean claim** – a claim with **no errors or missing information** that can be processed **without additional queries**. The **clean claim rate** (% of claims accepted on first submission) is a key revenue cycle indicator – best-practice targets are often **95 % or higher**.
+
+## 5. Claim adjudication and settlement timelines
+- **Adjudication** – the payer's process of reviewing a claim and deciding whether, and how much, to pay:
+  1. **Registration** and **document check** (completeness).
+  2. **Eligibility and policy check** – coverage, waiting periods, exclusions, sum insured.
+  3. **Medical scrutiny** – diagnosis and treatment justified, length of stay reasonable, consistent with **standard treatment guidelines**.
+  4. **Billing scrutiny** – tariffs, packages, non-payables, proportionate deductions, co-pay.
+  5. **Investigation** (if triggers are found) – field verification, hospital visit, patient interview.
+  6. **Decision** – **approve** (full/partial), **query**, or **reject**; **settlement letter** with amount paid and **deduction reasons**.
+  7. **Payment** – electronic transfer to the hospital (cashless) or the insured (reimbursement); **TDS** deducted on hospital payments (as per income tax rules).
+- **Settlement timelines (examples)**:
+  - **India (IRDAI)** – claims to be settled or rejected **within 30 days** of receipt of the last necessary document; if investigation is required, investigation to be completed within 30 days and settlement within **45 days**; **interest** at **2 % above the bank rate** payable for delays; cashless final discharge within **3 hours**.
+  - **PM-JAY** – claim payment targets of about **15 days** for intra-state and **30 days** for portability claims, with interest/penalty provisions for delays by insurers/SHAs in some states.
+  - **USA** – **prompt pay laws** in states (often 30–45 days for clean claims); Medicare pays clean electronic claims after a 14-day payment floor and within about 30 days.
+  - **UAE, Saudi Arabia** – regulator-defined timelines for e-claims and resubmissions.
+- **Settlement letter (explanation of benefits – EOB/remittance advice)** shows: claimed amount, approved amount, **deductions with reasons** (non-payable, co-pay, tariff difference, proportionate deduction, excluded items, excess over limit), TDS, net paid, payment reference (UTR number). The hospital uses it for **payment posting** and **reconciliation**.
+
+## 6. Claim register and payment tracking
+- **Claim register** – a record (in the HIS/RCM software or spreadsheet) of every claim, used to track its status and money owed. Typical columns:
+
+| Field | Example |
+|---|---|
+| **Claim/serial number** | HOSP/2026/1234 |
+| **Patient name, UHID, IP number** | — |
+| **Payer** – insurer, TPA, scheme | Insurer X / TPA Y / PM-JAY |
+| **Policy/beneficiary number, pre-auth number** | — |
+| **Admission and discharge dates** | — |
+| **Diagnosis and procedure/package code** | — |
+| **Bill amount, approved amount** | — |
+| **Date of claim submission**, mode, courier/POD or portal reference | — |
+| **Status** – submitted, query, re-submitted, approved, paid, short-paid, rejected, appealed | — |
+| **Amount received, date, UTR, TDS** | — |
+| **Deduction amount and reason** | — |
+| **Outstanding amount and ageing (days)** | — |
+| **Remarks/follow-up actions** | — |
+
+- **Payment posting and reconciliation**:
+  - Match each **payment** (often a bulk transfer for many claims) with the **settlement letters** and the claim register.
+  - Record **TDS** and **deductions**; identify **short payments** and **unpaid claims**.
+  - Transfer recoverable deductions to the **denial management** list (Unit 5); write off irrecoverable deductions with management approval.
+  - Reconcile insurer/TPA **statements of account** periodically.
+- **Accounts receivable (AR) ageing** – outstanding claims grouped by age: **0–30, 31–60, 61–90, 91–180, > 180 days**; older claims are harder to recover. Key indicators:
+  - **Days in AR** (average time to collect) – lower is better.
+  - **% of AR older than 90 days**.
+  - **Claim rejection/denial rate** and **deduction rate** (% of billed amount deducted).
+  - **Clean claim rate**, **first-pass resolution rate**.
+  - **Collection efficiency** (amount collected ÷ amount due).
+- **Follow-up**: weekly review of pending claims, escalation to TPA/insurer managers, payer review meetings, **grievance portals** for scheme payments, and periodic **reconciliation meetings** with major payers.
+
+> In India: hospitals register on the **ROHINI (Registry of Hospitals in Network of Insurance)** database maintained by the **Insurance Information Bureau of India (IIB)**, and each hospital has a **ROHINI ID** used on claim forms; IRDAI's standard claim form, standard non-payable items list and **standard definitions** make claims more uniform; NHA's **NHCX** and the **ABDM** consent framework are building **paperless claims** in which hospitals send FHIR claim bundles directly to insurers.
+
+## Summary
+- Reimbursement claims are used for non-network hospitals, denied cashless, pre- and post-hospitalisation expenses and some government employees; patients intimate, pay, complete the claim form and submit within deadlines, and hospitals provide complete documents and Part B.
+- Claim forms have insured (Part A) and hospital (Part B) sections; documents include the discharge summary, itemised bill, receipts, pharmacy bills with prescriptions, reports, OT notes, implant invoices and stickers, MLC/FIR, death documents and bank details – all consistent, signed and legible.
+- Claims use ICD-10/ICD-11 diagnosis codes, procedure and package codes (CPT, ICD-10-PCS, PM-JAY HBP, CGHS); code only documented information, principal then secondary diagnoses, to full specificity, avoiding upcoding and unbundling; bills follow tariffs, packages, price controls and tax rules.
+- Claims are submitted as physical files, portal uploads or electronic transactions (X12 837, NHCX FHIR bundles, DHA eClaimLink) within agreed timelines; clean claims (target ≥ 95 %) are paid without queries.
+- Payers adjudicate claims through document, eligibility, medical and billing scrutiny and investigation, then approve, query or reject with a settlement letter; IRDAI requires settlement within 30 days (45 with investigation) with interest for delays.
+- A claim register tracks each claim's status, payments, deductions and ageing; payment posting and reconciliation identify short payments; indicators include days in AR, ageing, denial and deduction rates, clean claim rate and collection efficiency.
+
+## Check your understanding
+1. When is a reimbursement claim used?
+2. Describe the steps a patient follows for a reimbursement claim.
+3. What information is filled in Part A and Part B of the claim form?
+4. List ten documents needed for a hospitalisation claim.
+5. Why is clinical coding important for claims? Name four code sets.
+6. What is the principal diagnosis? Give an example with secondary diagnoses.
+7. Define upcoding and unbundling.
+8. Describe three methods of claim submission.
+9. What is a clean claim and why does the clean claim rate matter?
+10. Describe the steps of claim adjudication.
+11. State the IRDAI timelines for claim settlement and the penalty for delay.
+12. What information does a settlement letter contain?
+13. List ten fields in a claim register.
+14. What is AR ageing? List four revenue cycle indicators.
+
+## Answers
+1. For treatment at non-network hospitals, when cashless is denied or not requested, for pre- and post-hospitalisation expenses, day-care or domiciliary treatment not covered as cashless, some government employee schemes, and balances after partial cashless approval.
+2. Intimate the insurer within the required time, pay and collect original documents, fill the claim form with Part B from the hospital, submit within the deadline, answer queries and receive settlement by bank transfer.
+3. Part A – policy and insured details, other insurance, hospitalisation details, claim amounts, bills enclosed, bank details, declaration; Part B – hospital details and ROHINI ID, patient details, diagnosis with ICD codes, procedures with codes, admission and discharge dates, admission type, discharge status, document checklist, hospital declaration and seal.
+4. Any ten: claim form, ID and policy copy, discharge summary, itemised final bill, payment receipts, pharmacy bills with prescriptions, investigation reports, OT notes, implant invoice and sticker, pre-admission consultation papers, indoor case papers, MLC/FIR, death summary and certificate, bank details and KYC, pre-authorisation letters, pre- and post-hospitalisation bills.
+5. Codes let payers understand the case quickly, apply policy rules, detect fraud, compare costs and produce statistics; ICD-10/ICD-10-CM, ICD-11, CPT/HCPCS, ICD-10-PCS, package codes, SNOMED CT, LOINC, DRGs.
+6. The condition chiefly responsible for the admission after study, e.g. acute calculous cholecystitis admitted for cholecystectomy, with secondary diagnoses type 2 diabetes and hypertension.
+7. Upcoding – assigning a more severe or higher-paying code than documented; unbundling – billing components separately when a single package or code covers them.
+8. Physical files with covering letter and proof of delivery, portal uploads of scanned documents, and electronic data interchange (X12 837 in the USA, NHCX FHIR bundles in India, eClaimLink in Dubai).
+9. A claim with no errors or missing information processed without queries; a high rate means faster payment and lower administrative cost.
+10. Registration and document check, eligibility and policy check, medical scrutiny, billing scrutiny, investigation if needed, decision (approve, query, reject) with settlement letter, payment with TDS.
+11. Settlement or rejection within 30 days of the last document, within 45 days if investigation is needed, with interest at 2 % above the bank rate for delays.
+12. Claimed amount, approved amount, deductions with reasons, TDS, net paid and payment reference (UTR).
+13. Any ten: claim number, patient name and UHID/IP number, payer, policy and pre-auth numbers, admission and discharge dates, diagnosis and package code, bill and approved amounts, submission date and mode, status, amount received and date, UTR and TDS, deductions and reasons, outstanding amount and ageing, remarks.
+14. Grouping outstanding claims by age (0–30, 31–60, 61–90, 91–180, >180 days); indicators – days in AR, % AR over 90 days, denial rate, deduction rate, clean claim rate, first-pass resolution, collection efficiency.
+
+=== Unit 5 – Denials, Appeals & Fraud: Study Notes
+## What you will learn in this unit
+- Common reasons for claim denials and deductions
+- Handling queries correctly
+- Appeals and grievance redress
+- Health insurance fraud, waste and abuse
+- Audit, reporting and denial prevention
+
+> Why this matters to you: every denied or reduced claim is money the hospital has already spent on caring for a patient. Many denials are preventable, and many unfair denials can be overturned with a good appeal. At the same time, fraud raises premiums for everyone and can end careers – honest documentation protects patients, the hospital and you.
+
+## 1. Denials and deductions
+- **Denial (rejection)** – the payer refuses to pay the claim (or cashless request) in full. **Deduction (short payment, partial denial)** – the payer pays less than claimed.
+- **Hard denial** – cannot be corrected and resubmitted (e.g. policy excluded condition) – may be appealed. **Soft denial** – can be fixed by providing information or correcting errors (e.g. missing document).
+- **Common reasons for denial**:
+
+| Category | Examples |
+|---|---|
+| **Eligibility and policy** | Policy lapsed or not active on admission date; patient not a covered member; sum insured exhausted; hospital not in network |
+| **Waiting periods** | Illness within initial 30-day waiting period; specific disease (cataract, hernia, joint replacement) within its waiting period; PED within PED waiting period |
+| **Exclusions** | Cosmetic surgery, obesity treatment (unless criteria met), infertility (in many policies), self-inflicted injury, injuries under influence of alcohol/drugs (in many policies), experimental treatment, war and nuclear risks, dental treatment (unless due to accident) |
+| **Non-disclosure / misrepresentation** | Pre-existing disease not declared in the proposal form (within the moratorium period) |
+| **Medical necessity** | Admission "only for investigation/evaluation"; treatment could be done as OPD; length of stay not justified; treatment not consistent with diagnosis |
+| **Documentation** | Missing discharge summary, reports, implant invoices, OT notes; inconsistent dates or diagnosis; illegible documents; unsigned forms |
+| **Coding and billing** | Wrong ICD or package code, unbundling, billing above tariff, duplicate claim, non-payable items billed |
+| **Timeliness** | Late intimation or late claim submission (without valid reason) |
+| **Fraud suspicion** | Fabricated documents, phantom admissions, inflated bills (Section 4) |
+| **Scheme-specific** | PM-JAY: wrong beneficiary authentication, missing mandatory photographs or investigations, package reserved for public hospitals, treatment outside approved package |
+
+- **Common reasons for deductions**: **non-payable items** (standard list), **co-payment**, **room rent proportionate deduction**, **tariff difference** (charges above agreed rates), **sub-limits** (cataract, specific diseases), **excess over sum insured**, **pharmacy items not prescribed** or not used, **consumables included in room/package**, **investigations not related** to the diagnosis, **excess length of stay**.
+- **Impact**: denials and deductions delay cash flow, increase administrative costs (rework), and may lead to patient disputes. Industry estimates in many countries suggest **5–15 % of claims are initially denied**, and a large proportion of these are **preventable**.
+
+## 2. Query handling
+- **Query** – a request from the payer for **additional information or clarification** before deciding a pre-authorisation or claim. Queries are opportunities – a good reply converts a potential denial into payment.
+- **Common query types**:
+  - Missing documents (reports, implant invoice, indoor papers, past records).
+  - **Clarification of history** – duration of disease, PED status ("Please provide first consultation papers for diabetes").
+  - **Justification of admission/stay** – "Why was admission needed? Why ICU?"
+  - **Alcohol/accident details** – MLC/FIR, alcohol blood test, doctor's certificate.
+  - **Bill clarification** – breakup of package, high-cost items, pharmacy.
+  - **Discrepancies** – mismatched dates, names, diagnosis between documents.
+- **How to reply to a query**:
+  1. **Read carefully** – understand exactly what is asked; note the **deadline** (unanswered queries lead to **closure or rejection** – IRDAI requires insurers to send reminders before closure).
+  2. **Gather information** from the medical records, treating doctor, billing, pharmacy or the patient.
+  3. **Reply point by point**, clearly, on **hospital letterhead** where appropriate, **signed by the treating doctor** for clinical clarifications (with registration number and seal).
+  4. **Attach documents** that directly answer the query; label them.
+  5. **Keep facts truthful** – never change the clinical history or produce back-dated certificates to "fit" policy rules.
+  6. **Submit within the deadline** through the correct channel; record in the claim register.
+  7. **Follow up** to confirm receipt and decision.
+- **Example of a good clinical justification**: "The patient presented with severe right upper abdominal pain, fever 38.9 °C, vomiting and leucocytosis (WBC 16,800/µL). Ultrasound showed acute calculous cholecystitis with a distended gall bladder and pericholecystic fluid. In-patient care was required for IV antibiotics, IV fluids and analgesia, followed by laparoscopic cholecystectomy on day 2. Outpatient management was not possible due to sepsis and inability to tolerate oral intake."
+
+## 3. Appeals and grievance redress
+- **Appeal (reconsideration request)** – a formal request to the payer to **review a denial or deduction**.
+- **When to appeal**: the denial/deduction appears **incorrect** under the policy terms, tariff agreement or scheme guidelines; new or overlooked information supports the claim; deductions were applied wrongly (e.g. proportionate deduction applied to medicines; standard non-payable list misapplied).
+- **Preparing an effective appeal**:
+  1. **Analyse** the denial reason and the **policy wording**/tariff agreement/scheme guideline clause.
+  2. **Collect evidence** – medical records, doctor's detailed justification, literature or **standard treatment guidelines** supporting the treatment, policy clauses, previous approvals.
+  3. **Write a clear appeal letter**: claim and policy details, denial reason quoted, **point-by-point response** with references to the policy clause and documents, the amount requested, and contact details.
+  4. **Submit within the time limit** (as specified by the payer/scheme).
+  5. **Track** and escalate if needed.
+- **Escalation pathway (India)**:
+  - **Insurer's grievance redressal officer (GRO)** – insurers must acknowledge complaints and resolve within **14 days** (as per IRDAI rules).
+  - **IRDAI Bima Bharosa** portal (Integrated Grievance Management System) / IRDAI grievance call centre (toll-free **155255**).
+  - **Insurance Ombudsman** – for policyholders (individual complaints) after the insurer's response or 30 days without response, within one year, for claims up to **₹50 lakh**; free; award binding on the insurer.
+  - **Consumer Commissions** (Consumer Protection Act, 2019) and courts.
+  - **Schemes**: PM-JAY – grievance redressal committees at district (DGRC), state (SGRC) and national levels; CGHS/ECHS – departmental grievance channels.
+  - Hospitals (as providers) resolve disputes through **contractual mechanisms**, payer review meetings, the **General Insurance Council/hospital associations**, and arbitration as per agreements.
+- **International**: USA – internal appeals then **external review** by an independent review organisation (ACA), Medicare's five-level appeals process; UK – insurer complaints then the **Financial Ombudsman Service**; Australia – **Private Health Insurance Ombudsman**.
+- **Patient support**: the insurance desk should help patients understand rejections and their **right to appeal**, and provide the documents they need.
+
+## 4. Fraud, waste and abuse
+- **Health insurance fraud** – an **intentional deception or misrepresentation** made by a person or entity **knowing** it could result in an unauthorised benefit. **Abuse** – practices inconsistent with sound medical or business practice that result in unnecessary costs (without clear intent to deceive). **Waste** – overuse or inefficient use of resources.
+- **Scale**: estimates (e.g. the US National Health Care Anti-Fraud Association) suggest **3–10 % of health spending** is lost to fraud; in India, schemes and insurers have reported thousands of fraudulent claims and de-empanelled hospitals.
+- **Types of fraud by different parties**:
+
+| Party | Examples |
+|---|---|
+| **Policyholder/patient** | Hiding pre-existing disease at purchase; **impersonation** (using another person's card); fake bills or prescriptions for reimbursement; staged accidents; inflating claims |
+| **Provider (hospital, doctor, lab, pharmacy)** | **Phantom billing** (services not provided); **phantom admissions** (admitting patients who were not ill, or never admitted); **upcoding**; **unbundling**; **unnecessary procedures** (e.g. unwarranted hysterectomies, cataract surgeries, stents); **inflating length of stay**; **billing for more expensive implants** than used; **altering dates** to avoid waiting periods; **converting OPD to IPD**; **charging scheme beneficiaries extra (balance billing)**; **kickbacks** for referrals; **duplicate claims** |
+| **Agents/intermediaries** | Selling fake policies, misrepresenting terms, premium diversion |
+| **Insider (insurer/TPA staff)** | Approving false claims for bribes, leaking data |
+| **Organised rackets** | Fake hospitals, identity theft, collusion networks |
+
+- **Red flags (triggers) used by payers**:
+  - Admissions on **weekends** or just before/after policy dates; **claims soon after policy inception**.
+  - **High volume of a particular procedure** compared with peers; unusual spikes.
+  - **Same patient, multiple claims** or **multiple family members** admitted at once.
+  - **Mismatch** between diagnosis and treatment, age/sex and procedure (e.g. hysterectomy in a young woman without indication; prostate surgery in a female – coding errors or fraud).
+  - Discharge summaries that look **identical** (copy-paste), **over-written** dates, missing original reports.
+  - Patients unaware of their own admission; **beneficiary not found at the address**.
+  - Bills far above average for the package or diagnosis.
+- **Fraud control methods**:
+  - **Pre-authorisation** with clinical evidence; **beneficiary biometric/face authentication** at admission and discharge (PM-JAY).
+  - **Data analytics and AI** – rules and machine-learning models flag suspicious claims (NHA's **National Anti-Fraud Unit (NAFU)** and **State Anti-Fraud Units (SAFUs)** use analytics on TMS data).
+  - **Field investigations** and **medical audits**; **beneficiary verification calls**.
+  - **Hospital empanelment and de-empanelment** rules; **penalties**, blacklisting, recovery of amounts, police complaints.
+  - **Industry databases** – e.g. IIB fraud repository and hospital registries; insurers' **special investigation units (SIUs)**.
+  - **Legal provisions**: India – **Bharatiya Nyaya Sanhita, 2023** provisions on cheating and forgery (replacing IPC 420, 467, 468, 471), **Insurance Act** penalties, **IRDAI Insurance Fraud Monitoring Framework guidelines** requiring insurers to have anti-fraud policies and units; USA – **False Claims Act**, **Anti-Kickback Statute**, **Stark Law**.
+- **Your responsibilities**:
+  - **Document honestly** – never alter dates, diagnoses or bills; never create documents for services not provided.
+  - **Verify identity** carefully at admission.
+  - **Report suspected fraud** through the hospital's compliance or vigilance mechanism (whistle-blower policies protect honest reporters).
+  - Refuse inducements and pressure to manipulate claims – **staff who participate in fraud can face dismissal, prosecution and imprisonment**.
+
+## 5. Audit, reporting and denial prevention
+- **Claims audit** – systematic review of claims to check accuracy, compliance and documentation.
+  - **Internal pre-submission audit** – checking files before sending (clean claim review).
+  - **Internal retrospective audit** – sample of paid and denied claims reviewed for patterns, coding accuracy and documentation quality.
+  - **Payer audit** – insurers and schemes audit hospitals (medical audits, **post-payment audits**, field visits); PM-JAY conducts **medical audits** and **beneficiary audits**; insurers may recover overpayments.
+  - **Coding audit** – sample of records re-coded by an independent coder; target accuracy commonly **≥ 95 %**.
+- **Denial management process**:
+  1. **Capture** every denial and deduction (from settlement letters, portals) in the denial log.
+  2. **Categorise** by reason (eligibility, documentation, coding, medical necessity, tariff, timeliness), payer, department and doctor.
+  3. **Act** – resubmit corrected claims, reply to queries, appeal where justified, write off where not recoverable (with approval).
+  4. **Analyse root causes** – e.g. Pareto analysis shows that 80 % of denials come from a few causes.
+  5. **Prevent** – training, checklists, process changes, HIS rules and edits.
+  6. **Monitor** – track denial rates monthly.
+- **Denial prevention strategies**:
+  - **Front-end accuracy** – correct registration, eligibility verification and **pre-authorisation** for every insured admission.
+  - **Admission counselling** and documented patient consent on non-payables and room eligibility.
+  - **Doctor education** on documentation – clear diagnosis, duration of illness, justification of admission and ICU, operative notes; **clinical documentation improvement (CDI)** programmes.
+  - **Payer-specific checklists** and **document templates** (discharge summary format with all required fields).
+  - **Coding training** and audits.
+  - **Tariff master** updated in the HIS for each payer; **automated billing edits** (prevent non-payables being billed to insurer, flag package exclusions).
+  - **Timely enhancement** and discharge processing.
+  - **Regular payer meetings** to resolve recurring issues.
+- **Reports and MIS for management** (monthly):
+  - Insured admissions and revenue by **payer** (insurers, TPAs, schemes, corporate).
+  - **Pre-authorisation turnaround** and approval rates.
+  - **Claims submitted, paid, pending**; **AR ageing**; **days in AR**.
+  - **Denial rate** and **deduction rate** by payer and reason; **appeal success rate**.
+  - **Clean claim rate**; **discharge TAT** for insured patients.
+  - Top denial reasons and actions taken.
+- **Key performance indicators – examples of targets** (vary by hospital): clean claim rate **≥ 95 %**; denial rate **< 5 %**; deduction rate **< 5–8 %** of billed amount; days in AR **< 45–60 days**; insured discharge TAT **< 3 hours** after the discharge order.
+
+## Summary
+- Denials refuse payment and deductions reduce it; hard denials cannot be corrected while soft denials can; common causes are eligibility, waiting periods, exclusions, non-disclosure, medical necessity, documentation, coding and billing errors, late submission, fraud suspicion and scheme rule breaches; deductions arise from non-payables, co-pay, proportionate deduction, tariff differences, sub-limits and unjustified items.
+- Queries should be read carefully, answered point by point with truthful, signed clinical justifications and relevant documents, within the deadline, and tracked.
+- Appeals analyse the denial against policy clauses, tariffs and guidelines, provide evidence and a clear letter, and are submitted on time; Indian escalation runs from insurer GROs (14 days) to Bima Bharosa, the Insurance Ombudsman (claims up to ₹50 lakh), consumer commissions and scheme grievance committees.
+- Fraud is intentional deception (by patients, providers, agents, insiders or rackets) such as impersonation, phantom billing and admissions, upcoding, unbundling, unnecessary procedures, altered dates and balance billing; payers use pre-authorisation, biometric authentication, analytics, anti-fraud units, investigations, de-empanelment and legal action; staff must document honestly and report suspicions.
+- Claims audits (pre-submission, retrospective, payer and coding) and a denial management cycle of capture, categorise, act, analyse, prevent and monitor reduce losses; prevention relies on front-end accuracy, counselling, documentation improvement, checklists, coding training, tariff masters and billing edits, measured by clean claim, denial, deduction and AR indicators.
+
+## Check your understanding
+1. Distinguish a denial, a deduction, a hard denial and a soft denial.
+2. List eight common reasons for claim denial.
+3. List six common reasons for deductions.
+4. Describe how to reply to an insurer's query.
+5. Write a short clinical justification for admitting a patient with dengue and thrombocytopenia.
+6. When should a hospital or patient appeal a denial, and what makes an appeal effective?
+7. Describe the grievance escalation pathway for a policyholder in India.
+8. Define fraud, abuse and waste.
+9. Give four examples each of patient fraud and provider fraud.
+10. List six red flags that payers use to detect fraud.
+11. Describe four fraud control methods.
+12. Describe the steps of denial management.
+13. List six denial prevention strategies.
+14. List five indicators reported in a monthly claims MIS with typical targets.
+
+## Answers
+1. A denial refuses payment; a deduction is partial payment; a hard denial cannot be corrected and resubmitted (it may be appealed); a soft denial can be fixed by supplying information or correcting errors.
+2. Any eight: inactive policy or uncovered member, exhausted sum insured, non-network hospital, waiting period, exclusion, non-disclosure of PED, lack of medical necessity, missing or inconsistent documents, coding or billing errors, late intimation or submission, fraud suspicion, scheme rule breaches.
+3. Any six: non-payable items, co-payment, room rent proportionate deduction, tariff difference, sub-limits, excess over sum insured, unprescribed or unused pharmacy items, consumables included in packages, unrelated investigations, excess length of stay.
+4. Read the query and deadline, gather information from records and the doctor, reply point by point on letterhead with the doctor's signature for clinical points, attach relevant labelled documents, keep facts truthful, submit on time through the correct channel, record and follow up.
+5. Example: "The patient had fever for 4 days with myalgia, vomiting and abdominal pain, NS1 positive, platelet count 38,000/µL falling from 72,000/µL, haematocrit rising by 22 % and mild ascites on ultrasound. Admission was required for IV fluids, close monitoring of haematocrit and platelets for warning signs, and observation for bleeding; outpatient management was unsafe."
+6. When the denial or deduction appears incorrect under the policy, tariff or guidelines, or new evidence supports the claim; effective appeals analyse the reason and clause, provide medical records, doctor's justification and guidelines, include a clear point-by-point letter and are submitted on time and tracked.
+7. Insurer's grievance redressal officer (resolution within 14 days), IRDAI Bima Bharosa portal or call centre 155255, Insurance Ombudsman (claims up to ₹50 lakh, free), then consumer commissions and courts.
+8. Fraud – intentional deception for an unauthorised benefit; abuse – practices inconsistent with sound practice causing unnecessary cost without clear intent; waste – overuse or inefficient use of resources.
+9. Patient – hiding PED, impersonation, fake bills or prescriptions, staged accidents; provider – phantom billing or admissions, upcoding, unbundling, unnecessary procedures, inflated stay, false implant billing, altered dates, OPD converted to IPD, balance billing, duplicate claims.
+10. Any six: admissions soon after policy start or on weekends, unusually high procedure volumes, multiple claims for the same patient or family, diagnosis–treatment or age/sex mismatch, identical or overwritten documents, patients unaware of admission, bills far above average.
+11. Any four: pre-authorisation with evidence, biometric or face authentication, data analytics and AI by anti-fraud units, field investigations and medical audits, beneficiary verification calls, de-empanelment and penalties, industry fraud databases, legal action.
+12. Capture all denials and deductions, categorise by reason, payer and department, act (resubmit, reply, appeal or write off), analyse root causes, prevent through training and process changes, monitor rates monthly.
+13. Any six: accurate registration and eligibility checks, pre-authorisation for all insured admissions, admission counselling and consent, doctor documentation education and CDI, payer checklists and templates, coding training and audits, updated tariff masters, automated billing edits, timely enhancements and discharges, regular payer meetings.
+14. Any five: clean claim rate (≥ 95 %), denial rate (< 5 %), deduction rate (< 5–8 %), days in AR (< 45–60), AR over 90 days, pre-authorisation turnaround, appeal success rate, insured discharge TAT (< 3 hours).
+
+=== Practical Guide – Health Insurance & Claims Processing
+## How to use this guide
+Each activity below can be practised with sample (dummy) patient files, blank forms and a demo portal or spreadsheet. ★ marks steps that are critical for compliance, patient safety or payment – missing a ★ step is an automatic fail in assessment. Never use real patient data for practice without authorisation and anonymisation.
+
+## Activity 1 – Filling a pre-authorisation form
+**You need:** dummy case file (patient with acute appendicitis), blank standard cashless request form, dummy e-card and ID, investigation reports, hospital estimate template.
+1. ★ Verify eligibility: policy active, member listed, sum insured balance, room eligibility, co-pay, waiting periods.
+2. Fill patient and policy details exactly as on the e-card and ID.
+3. With the treating doctor, record presenting complaints with duration, clinical findings and vitals.
+4. Enter the provisional diagnosis with the ICD-10 code (e.g. K35.8 – acute appendicitis, other and unspecified).
+5. ★ Record past history and pre-existing conditions with accurate durations; record "not related to alcohol" or details as applicable.
+6. Enter the proposed treatment (laparoscopic appendicectomy) with procedure/package code, expected stay (e.g. 3 days ward) and room type.
+7. Prepare the cost estimate by category and total.
+8. Attach the ultrasound report, CBC, consultation note advising surgery, e-card and ID copies.
+9. ★ Obtain signatures of the treating doctor (with registration number) and the patient/attendant; apply the hospital seal.
+10. Submit on the portal; record the pre-auth reference and time in the register; set a follow-up reminder.
+
+**Common mistakes:** missing duration of illness, diagnosis written differently on the form and the reports, no doctor registration number, estimate without breakup.
+
+## Activity 2 – PM-JAY transaction demonstration
+**You need:** demo/training TMS environment or printed screenshots, dummy beneficiary details, package list (HBP 2022 extract).
+1. Receive the patient at the Arogya Mitra desk; explain the scheme and cashless entitlement.
+2. ★ Search the beneficiary on BIS (ration card/mobile/name) and complete Aadhaar-based e-KYC; generate the Ayushman card if needed.
+3. Register the patient on TMS and capture the photograph.
+4. Select the specialty and package with the treating doctor; check whether it is a reserved package.
+5. ★ Upload mandatory documents for the package (clinical notes, investigation reports, photographs) and submit pre-authorisation.
+6. Track approval; reply to queries within the timeline.
+7. At discharge: upload discharge summary, mandatory post-procedure documents and photographs; complete beneficiary authentication and feedback.
+8. ★ Confirm no money is collected from the beneficiary for covered services.
+9. Submit the claim on TMS; note the claim ID in the register.
+
+**Common mistakes:** wrong package selection, missing mandatory photographs, skipping discharge authentication, collecting money from the beneficiary.
+
+## Activity 3 – Preparing a claim file for final approval and submission
+**You need:** dummy in-patient file (laparoscopic cholecystectomy), itemised bill, discharge summary, OT notes, reports, implant/consumable invoices, claim form, checklist.
+1. Check that the discharge summary has diagnosis with ICD code, history with durations, findings, procedure, course and advice, signed by the doctor.
+2. ★ Reconcile the bill with the clinical record – every charge supported; tariff applied; non-payable items separated.
+3. Attach OT notes, anaesthesia notes, histopathology report (if available), investigation reports, pharmacy bills with prescriptions.
+4. Attach the pre-authorisation and enhancement approvals.
+5. Complete Part B of the claim form; obtain signatures and seal.
+6. ★ Check consistency of name, age, dates, diagnosis and procedure across all documents.
+7. Arrange documents in the payer's order using the checklist; scan a complete copy.
+8. Send for final approval; record the approved amount and deductions; explain deductions to the patient and collect their share with signed acknowledgement.
+9. ★ Dispatch or upload the claim within the agreed time and record it in the claim register with the reference/POD.
+
+**Common mistakes:** dates differing between bill and discharge summary, missing implant sticker, pharmacy items without prescriptions, file sent without a retained copy.
+
+## Activity 4 – Denial analysis
+**You need:** a list of 20 dummy settlement letters with deductions and rejections, spreadsheet, policy wordings and tariff sheets.
+1. Enter each denial/deduction in a denial log: claim number, payer, amount claimed, amount paid, deduction, reason, department, doctor.
+2. Categorise reasons (eligibility, waiting period/exclusion, documentation, coding/billing, tariff, medical necessity, timeliness).
+3. For each item decide: correct and resubmit, reply/appeal, or accept/write off – with the policy clause or tariff reference.
+4. Draft one appeal letter for a wrongly applied deduction (e.g. proportionate deduction applied to medicines).
+5. ★ Prepare a Pareto chart of denial reasons and identify the top three causes.
+6. Propose three preventive actions (e.g. discharge summary template with "duration of illness" field, implant sticker checklist, tariff master update).
+7. Present the findings in a one-page summary for the manager.
+
+**Common mistakes:** appealing without checking the policy clause, treating all deductions as recoverable, not identifying root causes.
+
+## Activity 5 – Maintaining a claim register and reconciliation
+**You need:** spreadsheet or HIS demo, 15 dummy claims, a dummy bank statement with bulk payments and settlement letters.
+1. Create register columns: claim number, patient, UHID/IP, payer, pre-auth number, admission and discharge dates, diagnosis/package, bill amount, approved amount, submission date and reference, status, amount received, payment date, UTR, TDS, deduction and reason, outstanding, ageing, remarks.
+2. Enter the 15 claims.
+3. ★ Post payments from the bank statement by matching UTR numbers and settlement letters to claims.
+4. Record TDS and deductions; mark short-paid claims for follow-up.
+5. Calculate ageing buckets (0–30, 31–60, 61–90, > 90 days) for outstanding claims.
+6. Calculate the denial rate, deduction rate and days in AR for the sample.
+7. List follow-up actions for claims over 60 days.
+
+**Common mistakes:** posting bulk payments without matching individual claims, ignoring TDS, not updating status after queries.
+
+## Self-check: am I ready?
+- [ ] I can explain insurance principles, types of policies and key terms such as sum insured, waiting period, PED, co-pay, deductible and proportionate deduction.
+- [ ] I can explain IRDAI's main protections, the role of TPAs and the parties in a claim.
+- [ ] I can describe PM-JAY, CGHS, ECHS, ESIC and my state's scheme, including eligibility and package rates.
+- [ ] ★ I can verify eligibility and counsel a patient at admission about expected costs and deductions.
+- [ ] ★ I can complete a pre-authorisation form accurately with the required documents.
+- [ ] I can request enhancements on time and process a cashless discharge.
+- [ ] I can prepare a complete, consistent claim file with correct codes.
+- [ ] I can explain claim submission methods, adjudication steps and settlement timelines.
+- [ ] ★ I can maintain a claim register, post payments and calculate AR ageing.
+- [ ] I can reply to queries, analyse denials and write an appeal.
+- [ ] ★ I can recognise fraud red flags and I will always document honestly.
+- [ ] I can prepare a monthly claims MIS with key indicators.
+
+## References and further reading
+- IRDAI. Health Insurance Regulations, 2016 and Master Circular on Health Insurance Business, 2024; Insurance Ombudsman Rules, 2017.
+- National Health Authority. PM-JAY Guidelines, Health Benefit Package 2022 manual, Anti-Fraud Guidelines; NHCX documentation.
+- Ministry of Health and Family Welfare. CGHS guidelines and rates; ECHS guidelines; ESIC (Employees' State Insurance Corporation) benefits manual.
+- Insurance Institute of India. Health Insurance (IC-27) study material.
+- WHO. World Health Report 2010 – Health systems financing; Tracking Universal Health Coverage reports.
+- AAPC / AHIMA. Revenue cycle management, medical billing and coding fundamentals.
+- National Health Care Anti-Fraud Association (NHCAA) resources.
+
+**Alignment:** International revenue-cycle and claims-management practice (AAPC, AHIMA, HFMA concepts); WHO health financing and UHC frameworks; IRDAI, NHA and Insurance Institute of India requirements for Indian practice.

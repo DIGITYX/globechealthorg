@@ -1,0 +1,1012 @@
+SUBJECT: Psychosocial & Spiritual Care
+
+=== Unit 1 – Psychological Needs in Serious Illness: Study Notes
+## What you will learn in this unit
+- The whole-person (holistic) model of care and "total pain"
+- Fear, anxiety and depression in serious illness
+- Coping mechanisms and adjustment to illness
+- Body-image changes
+- Loss of role, independence and dignity
+- Screening for psychological distress – HADS, the Distress Thermometer and other tools
+
+> Why this matters to you: a serious illness affects the whole person – not only the body, but also the mind, the family, finances and a person's sense of meaning. Many patients say that fear, loneliness and loss of dignity hurt as much as physical pain. You can recognise this suffering early and make sure it is addressed.
+
+## 1. Whole-person care and "total pain"
+- **Palliative care** (WHO definition, 2002, updated) – an approach that **improves the quality of life of patients and their families** facing problems associated with **life-threatening illness**, through the **prevention and relief of suffering** by early identification, assessment and treatment of **pain and other problems – physical, psychosocial and spiritual**.
+- **Psychosocial care** – care concerned with the **psychological and emotional well-being** of the patient and family/carers, including self-esteem, insight into and adaptation to illness, communication, social functioning and relationships (UK NICE definition, adapted).
+- **Spiritual care** – care that recognises and responds to the needs of the human spirit when faced with illness, including the need for **meaning, purpose, connection, hope, peace**, and, for many people, **religious practice** (Unit 3).
+- **"Total pain"** – a concept introduced by **Dame Cicely Saunders** (founder of the modern hospice movement, **St Christopher's Hospice, London, 1967**): suffering has **four interacting dimensions**:
+
+| Dimension | Examples |
+|---|---|
+| **Physical** | Pain, breathlessness, nausea, fatigue, insomnia, other symptoms |
+| **Psychological** | Fear, anxiety, depression, anger, loss of control, uncertainty, body-image changes |
+| **Social** | Financial worries, family roles, loss of job, isolation, concern for children, stigma |
+| **Spiritual** | Search for meaning, guilt, "Why me?", fear of death, loss of faith or hope, unresolved conflicts |
+
+- The dimensions **affect each other** – e.g. untreated pain worsens anxiety and depression; fear and loneliness make pain feel worse; financial worry can prevent a patient from accepting treatment.
+- **Biopsychosocial-spiritual model** – care that considers all four dimensions together, delivered by an **interdisciplinary team** (doctors, nurses, social workers, counsellors/psychologists, chaplains/spiritual care providers, physiotherapists, dietitians, volunteers, community health workers).
+- **Who needs psychosocial and spiritual care?** Patients and families facing **cancer, advanced heart, lung, kidney and liver disease, HIV, stroke, dementia, neurological diseases (e.g. motor neurone disease), serious injuries, frailty**, and **children with life-limiting conditions** – from diagnosis, through treatment, at the end of life, and into **bereavement**.
+- **Scale**: WHO estimates that about **56.8 million people** need palliative care each year worldwide, most in low- and middle-income countries, and only about **14 %** receive it (WHO, 2020 data).
+
+## 2. Fear, anxiety and depression
+- **Normal emotional responses** to serious illness include **shock, disbelief, fear, sadness, anger, guilt, uncertainty** – these are expected and usually lessen as people adjust. Not every sad patient is "depressed".
+- **Anxiety** – a feeling of worry, nervousness or unease about something with an uncertain outcome.
+  - **Common fears**: fear of **pain and suffering**, of **dying** and the dying process, of being a **burden**, of **losing control or dignity**, of **treatment** (surgery, chemotherapy), of **recurrence**, of the **unknown**, of what will happen to **family and children**, financial ruin.
+  - **Symptoms**: restlessness, irritability, poor concentration, sleep disturbance; **physical signs** – palpitations, breathlessness, sweating, tremor, nausea, dizziness, muscle tension; **panic attacks**; avoidance (missing appointments).
+  - **Causes in illness**: the illness itself and uncertainty, poorly controlled symptoms (especially **breathlessness and pain**), medications (**steroids**, bronchodilators, withdrawal from alcohol/benzodiazepines/opioids), metabolic problems (hypoxia, hypoglycaemia, thyrotoxicosis), previous anxiety disorders, lack of information.
+- **Depression** – a persistent low mood and/or loss of interest or pleasure, lasting **at least two weeks**, with other symptoms, that affects functioning.
+  - **Prevalence**: major depression affects about **15–20 %** of patients with advanced cancer and similar proportions in other serious illnesses – often **under-recognised and under-treated**.
+  - **Core symptoms** (ICD-11/DSM-5): **persistent low mood**, **anhedonia** (loss of interest or pleasure); other symptoms – feelings of **worthlessness or excessive guilt**, **hopelessness**, **thoughts of death or suicide**, poor concentration, sleep and appetite changes, fatigue, psychomotor changes.
+  - **Diagnostic challenge**: physical symptoms of illness (fatigue, poor appetite, weight loss, sleep problems) overlap with depression – so **psychological symptoms** (**hopelessness, worthlessness, guilt, anhedonia, wish to die**) are more reliable indicators in seriously ill patients.
+  - **Normal sadness/grief vs depression**: in grief, sadness comes in waves and the person can still feel pleasure and hope at times, and self-esteem is preserved; in depression, low mood is **pervasive**, with **hopelessness, worthlessness and loss of pleasure** in almost everything.
+- **Suicide risk** – patients with serious illness have a **higher risk of suicide** than the general population (especially soon after diagnosis, with uncontrolled pain, depression, hopelessness, social isolation, previous attempts, substance use, older men). **Asking about suicidal thoughts does not increase risk** – it shows care and allows help.
+  - Ask directly and gently: "Sometimes when people feel this low, they have thoughts of ending their life. Have you had thoughts like that?"
+  - If yes – ask about **plans, means and intent**; **do not leave the person alone if risk is high**; inform the doctor/team immediately; remove means; arrange urgent mental health assessment; follow local protocols and helplines (e.g. India's **Tele-MANAS 14416**).
+- **Delirium** – an **acute confusional state** (fluctuating attention and awareness, disorientation, hallucinations, agitation or drowsiness) caused by physical illness, infection, medicines, dehydration, metabolic disorders – **common near the end of life** (up to 85 % in the last days); it is a **medical emergency** and must not be mistaken for anxiety or depression.
+- **Management principles** (team-based):
+  - **Recognise and explore** – listen, ask open questions, allow emotions.
+  - **Treat causes** – control pain, breathlessness and other symptoms; review medicines.
+  - **Information** – honest, gradual, understandable information reduces uncertainty.
+  - **Psychological support** – supportive listening (Unit 4), counselling, **cognitive behavioural therapy (CBT)**, problem-solving therapy, **relaxation techniques** (breathing exercises, progressive muscle relaxation, guided imagery), **mindfulness**, **dignity therapy**, **meaning-centred psychotherapy**.
+  - **Medicines** prescribed by doctors when needed – e.g. **SSRIs** (sertraline, escitalopram) or **mirtazapine** for depression, short-term anxiolytics in severe anxiety.
+  - **Referral** to psychologists/psychiatrists for severe, persistent or complex problems.
+
+## 3. Coping mechanisms
+- **Coping** – the thoughts and behaviours people use to **manage stressful situations** (Lazarus and Folkman's **transactional model of stress and coping**, 1984): a person **appraises** the situation (primary appraisal – "Is this a threat?"; secondary appraisal – "Can I deal with it?") and then uses coping strategies.
+- **Types of coping**:
+
+| Type | Description | Examples |
+|---|---|---|
+| **Problem-focused coping** | Acting to change the situation | Seeking information, making treatment decisions, arranging finances, making a will |
+| **Emotion-focused coping** | Managing the emotions caused by the situation | Talking with friends, crying, prayer, relaxation, humour, distraction |
+| **Meaning-focused coping** | Finding meaning and positive aspects | Reprioritising goals, finding purpose, gratitude, spiritual reflection |
+| **Avoidant coping** | Avoiding the problem | Denial, not attending appointments, substance use |
+| **Social support seeking** | Drawing on others | Family, friends, support groups, faith communities |
+
+- **Adaptive coping** – helps the person function and feel better (seeking information when ready, using support, problem-solving, acceptance, finding meaning, faith).
+- **Maladaptive coping** – may give short-term relief but causes harm (excessive alcohol or drug use, complete withdrawal, prolonged denial preventing necessary decisions, aggression).
+- **Denial** – common and often **protective** in the early stages; it gives time to absorb bad news. Respect denial unless it causes harm (e.g. refusing urgent treatment, not making necessary plans for children); gently explore ("What do you understand about your illness?").
+- **Emotional responses to loss and dying** – **Elisabeth Kübler-Ross** (*On Death and Dying*, 1969) described **denial, anger, bargaining, depression and acceptance**. These are **not fixed stages** in order – people move back and forth, may experience several at once, or not all. Later models (e.g. **Dual Process Model** of grief) are discussed in grief and bereavement studies.
+- **Factors influencing coping**: personality and previous coping, **social support**, information and understanding, symptom control, **financial security**, **spiritual/religious beliefs**, culture, previous experience of illness and death, concurrent stresses, communication with health professionals.
+- **Resilience** – the ability to adapt well in the face of adversity; it can be strengthened by support, hope, a sense of control and meaning.
+- **Hope** – hope changes with illness: from hope for cure, to hope for **more time**, **comfort**, **meaningful moments**, **reconciliation**, a **peaceful death**, or hope for the family's future. Professionals should **support realistic hope** without false reassurance ("Hope for the best, prepare for the rest").
+
+## 4. Body-image changes
+- **Body image** – a person's **perceptions, thoughts and feelings about their own body** and how others see it.
+- **Causes of body-image change in illness**:
+  - **Surgery** – **mastectomy**, amputation, **stoma** (colostomy, ileostomy, urostomy), head and neck surgery, scars.
+  - **Treatment effects** – **hair loss (alopecia)** from chemotherapy, weight gain from steroids ("moon face"), weight loss and **cachexia**, skin changes from radiotherapy, lymphoedema.
+  - **Disease effects** – visible tumours, fungating wounds, jaundice, wasting, paralysis, tremors, facial changes after stroke, burns.
+  - **Devices** – feeding tubes, tracheostomy, catheters, oxygen tubing, wheelchairs.
+  - **Loss of function** – incontinence, sexual dysfunction, loss of speech.
+- **Psychological impact**: shame, embarrassment, loss of self-esteem and femininity/masculinity, **social withdrawal**, avoiding mirrors, relationship and **sexual difficulties**, anxiety and depression.
+- **Supporting patients with body-image changes**:
+  - **Prepare** patients before surgery or treatment (what to expect, options like reconstruction or wigs).
+  - Allow the patient to **express feelings**; acknowledge the loss ("Many people find this change very hard").
+  - **Look at and care for the changed body area without showing distress or disgust** – your reaction matters.
+  - Encourage gradual adjustment – looking at a wound or stoma when ready; involving the partner if the patient wishes.
+  - **Practical solutions**: **wigs, scarves and head coverings**, prosthetics (breast prosthesis, limb prostheses), **stoma care education** and appliances, odour control for wounds (charcoal dressings, metronidazole), make-up and camouflage, adaptive clothing.
+  - **Address sexuality** sensitively – patients rarely raise it themselves; models like **PLISSIT** (Permission, Limited Information, Specific Suggestions, Intensive Therapy) guide conversations.
+  - **Peer support** – meeting others who have adjusted (e.g. ostomy associations, breast cancer support groups).
+  - **Referral** – psychologist, stoma nurse, plastic surgery, occupational therapy, prosthetist.
+  - **Programmes** such as **"Look Good Feel Better"** (international) help cancer patients manage appearance changes.
+
+## 5. Loss of role and independence
+- Serious illness often causes **multiple losses**:
+  - **Loss of independence** – needing help with **activities of daily living** (bathing, toileting, dressing, eating), mobility, driving.
+  - **Loss of roles** – as **breadwinner**, parent, spouse/partner, homemaker, caregiver to others, community or religious leader, professional.
+  - **Loss of control** over body, time, decisions and the future.
+  - **Loss of privacy and dignity** – exposure of the body, dependence for intimate care.
+  - **Loss of social life** and relationships.
+  - **Loss of future plans** – career, marriage of children, travel.
+- **Effects**: frustration, anger, feeling useless or a **burden** ("I'm just a burden to my family"), guilt, depression, loss of will to live, conflict within the family.
+- **Dignity in care** – **Harvey Chochinov's Dignity Model** (Canada) identifies factors that affect a patient's sense of dignity: **illness-related concerns** (symptom distress, level of independence), **dignity-conserving repertoire** (continuity of self, role preservation, maintaining pride, hopefulness, autonomy, acceptance, resilience), and **social dignity inventory** (privacy, social support, care tenor – the attitude of carers, being a burden to others, aftermath concerns).
+  - **The "ABCD of dignity-conserving care"**: **A**ttitude (examine your assumptions), **B**ehaviour (respect and kindness), **C**ompassion (deep awareness of suffering with a desire to relieve it), **D**ialogue (acknowledge the person beyond the illness – "What should I know about you as a person to help me take the best care of you?" – the **Patient Dignity Question**).
+  - **Dignity therapy** – a brief psychotherapy in which patients near the end of life talk about their life, values and messages for loved ones; a **written "generativity document"** is created and given to the family.
+- **Supporting independence and roles**:
+  - **Maximise function** – physiotherapy, occupational therapy, aids (walkers, commodes, grab bars), energy conservation, rehabilitative palliative care.
+  - **Involve patients in decisions** – offer choices (timing of care, food, clothes).
+  - **Preserve roles** in modified forms – a parent who cannot work can still guide children's education; a grandparent can tell family stories; a professional can mentor others.
+  - **Protect privacy and dignity** during personal care – close curtains, cover the body, knock before entering, address by preferred name, ask permission.
+  - **Address the "burden" feeling** – explore it; involve the family in reassurance; emphasise the person's continuing value.
+  - **Advance care planning** – helps patients keep control over future decisions (preferences for treatment, place of care and death, appointing a decision-maker).
+
+## 6. Screening and assessment tools
+- **Screening** – a brief, systematic way of **identifying patients who may have significant distress** and need further assessment or referral. Routine screening improves detection, as distress is often missed in busy clinics.
+- **Common tools**:
+
+| Tool | What it measures | Key features |
+|---|---|---|
+| **Hospital Anxiety and Depression Scale (HADS)** | Anxiety and depression in medically ill patients | **14 items** – 7 anxiety (HADS-A), 7 depression (HADS-D), each scored 0–3 (total 0–21 per subscale); **avoids physical symptoms** (e.g. fatigue) that overlap with illness; scores **0–7 normal, 8–10 borderline/mild, 11–21 abnormal/probable case**; self-report, about 2–5 minutes; validated in many languages including Indian languages |
+| **NCCN Distress Thermometer (DT) and Problem List** | Overall distress | Single-item **0–10 scale** ("How much distress have you experienced in the past week including today?"); a score of **≥ 4** suggests clinically significant distress needing further assessment; with a **problem list** (practical, family, emotional, spiritual, physical) |
+| **PHQ-9 (Patient Health Questionnaire-9)** | Depression | 9 items, 0–27; **≥ 10 suggests moderate depression**; item 9 asks about thoughts of self-harm; **PHQ-2** (first two items) is a quick screen |
+| **GAD-7** | Generalised anxiety | 7 items, 0–21; ≥ 10 suggests moderate anxiety |
+| **Edmonton Symptom Assessment System – revised (ESAS-r)** | Common symptoms including anxiety, depression, wellbeing | 0–10 ratings |
+| **IPOS (Integrated Palliative care Outcome Scale)** | Physical, psychological, practical and spiritual concerns | Patient- and staff-reported; widely used in palliative care |
+| **Two-question screen for depression** | Depression | "During the past month, have you often been bothered by feeling down, depressed or hopeless?" and "...little interest or pleasure in doing things?" – a "yes" to either needs further assessment |
+| **CAM (Confusion Assessment Method)** / **4AT** | Delirium | Quick bedside screening |
+
+- **Using HADS – example**: a patient scores HADS-A 12 and HADS-D 9 → **probable anxiety disorder** and **borderline depression** → discuss with the team; further assessment; offer support and treatment; rescreen later.
+- **Important points about screening**:
+  - Screening tools **do not diagnose** – a positive screen leads to **clinical assessment** by a trained professional.
+  - Use validated **translations** and explain items in simple language; consider literacy, culture and hearing/vision.
+  - Screen **at key points** – diagnosis, start of treatment, recurrence, transition to palliative care, and when concerns arise.
+  - Always **act on results** – screening without a referral pathway is unethical.
+  - **Respect privacy** and explain why you are asking ("We ask all patients these questions because emotional well-being is part of good care").
+- **Psychosocial assessment interview** – a broader conversation covering: understanding of illness, mood and emotions, coping, previous mental health, support systems, family relationships, practical concerns (finance, work, housing, transport), spiritual concerns, cultural factors, information needs and preferences, risk (suicide, abuse, neglect). Frameworks: **"SPIKES"** for breaking bad news; **psychosocial assessment templates** used by palliative care teams.
+
+> In India: the **National Programme for Palliative Care (NPPC, 2012)**, now integrated within the **National Programme for Prevention and Control of Non-Communicable Diseases (NP-NCD)**, aims to provide palliative care, including psychosocial support, at district hospitals and through community health workers; **Kerala's community-based palliative care model** (Neighbourhood Network in Palliative Care, and the state Pain and Palliative Care Policy, 2008) is internationally recognised; **Pallium India**, a WHO Collaborating Centre, trains professionals and volunteers. The **Mental Healthcare Act, 2017** guarantees the right to access mental health care and **decriminalised suicide attempts** (presuming severe stress), and **Tele-MANAS (14416)** provides free 24×7 mental health support in many languages.
+
+## Summary
+- Whole-person care addresses Cicely Saunders' "total pain" – physical, psychological, social and spiritual suffering that interact – through interdisciplinary palliative and supportive care for patients and families from diagnosis to bereavement.
+- Fear and anxiety are common and caused by uncertainty, symptoms, medicines and metabolic problems; depression (in about 15–20 % of advanced illness) is recognised by hopelessness, worthlessness, guilt, anhedonia and wish to die rather than physical symptoms; suicide risk must be asked about directly; delirium is a medical emergency; management combines symptom control, information, psychological therapies, medicines and referral.
+- Coping can be problem-focused, emotion-focused, meaning-focused, avoidant or support-seeking; adaptive coping is supported, denial is respected unless harmful, Kübler-Ross reactions are not fixed stages, and realistic hope is encouraged.
+- Body-image changes from surgery, treatment, disease and devices cause shame and withdrawal; support includes preparation, acknowledging feelings, accepting reactions, practical aids, sensitive discussion of sexuality (PLISSIT), peer support and referral.
+- Loss of independence, roles, control, privacy and future causes feelings of being a burden; Chochinov's dignity model, the ABCD of dignity-conserving care, the Patient Dignity Question and dignity therapy guide care, along with rehabilitation, choice, role preservation, privacy and advance care planning.
+- Screening tools (HADS with 0–7 normal, 8–10 borderline, 11+ abnormal; Distress Thermometer ≥ 4; PHQ-9; GAD-7; ESAS; IPOS; two-question screen; CAM/4AT for delirium) identify distress but do not diagnose; results must lead to assessment and action.
+
+## Check your understanding
+1. Define palliative care according to WHO.
+2. Explain "total pain" with an example of how the dimensions interact.
+3. List eight common fears of seriously ill patients.
+4. How can depression be distinguished from normal sadness in serious illness?
+5. How would you ask about suicidal thoughts and what should you do if the answer is yes?
+6. Why is delirium important to recognise?
+7. Distinguish problem-focused, emotion-focused and meaning-focused coping with examples.
+8. When is denial helpful and when should it be gently explored?
+9. List six causes of body-image change and six ways to support patients.
+10. What is the PLISSIT model?
+11. Explain the ABCD of dignity-conserving care and the Patient Dignity Question.
+12. Describe HADS and interpret a HADS-D score of 13.
+13. What does a Distress Thermometer score of 6 indicate?
+14. List five important principles for using screening tools.
+
+## Answers
+1. An approach that improves the quality of life of patients and families facing life-threatening illness through prevention and relief of suffering by early identification, assessment and treatment of pain and other physical, psychosocial and spiritual problems.
+2. Suffering with physical, psychological, social and spiritual dimensions; e.g. uncontrolled pain increases anxiety and sleeplessness, while fear about children's future makes the pain feel worse.
+3. Any eight: pain and suffering, dying, being a burden, losing control or dignity, treatment, recurrence, the unknown, family and children's future, financial ruin, being alone.
+4. Depression is pervasive low mood with hopelessness, worthlessness, guilt, loss of pleasure in almost everything and thoughts of death; normal sadness comes in waves with preserved self-esteem and moments of pleasure and hope; physical symptoms are less reliable because they overlap with illness.
+5. Ask directly and gently whether they have had thoughts of ending their life; if yes, ask about plans, means and intent, do not leave a high-risk person alone, inform the doctor immediately, remove means, arrange urgent assessment and use local protocols and helplines.
+6. It is an acute, often reversible confusional state caused by physical problems such as infection, medicines or dehydration; it is a medical emergency and can be mistaken for anxiety or depression.
+7. Problem-focused – changing the situation (seeking information, arranging finances); emotion-focused – managing emotions (talking, prayer, relaxation); meaning-focused – finding meaning (reprioritising goals, gratitude).
+8. Helpful early as protection while absorbing bad news; explore gently when it causes harm such as refusing urgent treatment or preventing necessary plans for dependants.
+9. Causes – mastectomy, amputation, stoma, hair loss, weight changes, wounds, devices, paralysis, incontinence (any six); support – preparation, allowing expression of feelings, caring without showing distress, gradual adjustment, wigs and prostheses, stoma education, odour control, discussing sexuality, peer support, referral (any six).
+10. A framework for discussing sexuality: Permission, Limited Information, Specific Suggestions, Intensive Therapy.
+11. Attitude (examine assumptions), Behaviour (respect and kindness), Compassion (awareness of suffering with desire to relieve it), Dialogue (acknowledge the person beyond the illness); the question is "What should I know about you as a person to help me take the best care of you?"
+12. A 14-item self-report scale with 7 anxiety and 7 depression items scored 0–3, avoiding physical symptoms; a HADS-D of 13 is in the abnormal range (11–21), indicating probable depression needing clinical assessment.
+13. Clinically significant distress (≥ 4) requiring further assessment using the problem list and appropriate referral.
+14. Tools do not diagnose; use validated translations and simple language; screen at key points; always act on results with referral pathways; respect privacy and explain the purpose.
+
+=== Unit 2 – Social Needs: Study Notes
+## What you will learn in this unit
+- The financial burden of serious illness
+- Family roles and the impact of caregiving
+- Supporting children when a family member is seriously ill
+- Effects of illness on work and education
+- Stigma and discrimination
+- Social assessment and the role of social workers
+
+> Why this matters to you: illness happens inside a family and a community. A patient may refuse treatment because of cost, worry most about who will look after the children, or hide a diagnosis because of stigma. Understanding social needs lets you connect people to help that can change their whole situation.
+
+## 1. The financial burden of illness
+- **Financial toxicity** – the **financial hardship** experienced by patients and families as a result of illness and its treatment, including **direct costs** (treatment, medicines, tests, travel, food, accommodation near hospitals) and **indirect costs** (loss of income of the patient and caregivers, job loss), with effects on **well-being, treatment decisions and outcomes**.
+- **Scale**: worldwide, about **2 billion people** face financial hardship due to health spending and over **1 billion** spend more than 10 % of household budget on health (WHO/World Bank UHC monitoring, 2023). In India, **out-of-pocket expenditure** is still a large share of health spending (about **40 %** in recent National Health Accounts estimates, down from over 60 % a decade earlier), and cancer and other chronic illnesses are a major cause of **catastrophic health expenditure** and **distress financing** (borrowing, selling assets).
+- **Consequences**: **borrowing** at high interest, selling land, jewellery or livestock, **children withdrawn from school**, reduced food intake, **delaying or abandoning treatment**, debt passed on to the family after death, stress and family conflict, guilt in patients ("My treatment is ruining my family").
+- **Recognising financial distress**: missed appointments, not filling prescriptions, requests for early discharge, asking about costs repeatedly, visible anxiety about bills; ask directly but sensitively: "Many families find the costs of treatment difficult. Is money a worry for you?"
+- **Support options** (Unit 5 covers resources in detail):
+  - Government **health insurance and assurance schemes** (e.g. PM-JAY, state schemes), **free treatment** programmes, **free medicines and diagnostics** in public facilities.
+  - **Financial assistance funds** – government (e.g. Rashtriya Arogya Nidhi, Chief Minister's relief funds), hospital **poor patient funds**, charitable trusts, NGOs, **crowdfunding** platforms (with caution and verification).
+  - **Disability pensions**, old-age and widow pensions, food security schemes.
+  - **Cost-saving measures** – generic medicines (e.g. **Jan Aushadhi** stores), **home-based palliative care** to reduce travel and admissions, rationalising unnecessary tests, transport and accommodation support (dharamshalas near cancer centres).
+  - **Financial counselling** – helping families understand costs, plan, and avoid exploitative loans.
+- **Ethical point** – discussing cost openly is part of **shared decision-making**; patients have a right to know the costs of treatment options.
+
+## 2. Family roles and caregiving
+- **The family as the unit of care** – palliative care considers the **family (as defined by the patient)** together with the patient; families provide most of the care, especially in countries like India where joint and extended families and community ties are strong.
+- **Changes in family roles**:
+  - A **breadwinner** becomes dependent; a spouse may need to start working or take over finances.
+  - **Children** (including teenagers) may become **young carers**.
+  - Elderly parents may care for adult children.
+  - **Decision-making** may move to others (often the eldest son or male relatives in patriarchal families – which may conflict with the patient's own wishes).
+  - **Gender roles** – women provide most unpaid care worldwide; female caregivers often bear the heaviest burden.
+- **Caregiver burden** – the physical, emotional, social and financial strain on family caregivers:
+  - **Physical** – fatigue, sleep loss, back injuries from lifting, neglect of own health.
+  - **Emotional** – anxiety, depression, guilt, anger, anticipatory grief.
+  - **Social** – isolation, loss of leisure, strained relationships.
+  - **Financial** – lost income, costs of care.
+  - Measured by tools such as the **Zarit Burden Interview**.
+- **Family dynamics and conflict** – illness can bring families closer or expose old conflicts: disagreements over treatment, collusion (hiding the diagnosis from the patient – "Please don't tell her she has cancer"), disputes over money, property and caregiving responsibilities, distant relatives arriving late with demands ("the daughter from California syndrome").
+- **Collusion (protective non-disclosure)** – very common in South Asian, Middle Eastern and some Southern European cultures; families ask professionals to hide the diagnosis to protect the patient. Approach:
+  - **Acknowledge the family's love and good intentions**.
+  - **Explore their fears** ("What do you worry will happen if she knows?").
+  - Explain that patients often **already sense** something is wrong and that secrecy can isolate them.
+  - Explain the patient's **right to information** – but also the right **not** to know if they choose.
+  - **Ask the patient** what and how much they want to know ("Some people like to know all the details; others prefer their family to handle the information. What would you prefer?").
+  - Never lie to the patient if directly asked; respect cultural norms while protecting autonomy.
+- **Supporting caregivers**:
+  - **Assess caregivers' needs** – the **Carer Support Needs Assessment Tool (CSNAT)** is one validated approach.
+  - **Information and skills training** – how to give medicines, turn and position, prevent pressure sores, feed, manage symptoms, recognise emergencies, what to expect as death approaches.
+  - **Respite care** – short breaks through day care, volunteers or short admissions.
+  - **Emotional support** – listening, counselling, support groups.
+  - **Practical help** – equipment, home visits, financial and legal advice.
+  - **Encourage self-care** – rest, food, health check-ups, asking for help.
+  - **Bereavement support** after the death.
+
+## 3. Children in the family
+- When a **parent, grandparent or sibling** is seriously ill, **children are affected** even if they are not told – they notice changes, overhear conversations, and may imagine things worse than the truth.
+- **Children's understanding by age (approximate)**:
+
+| Age | Understanding of illness and death | Common reactions |
+|---|---|---|
+| **Under 2 years** | No concept of death; sense separation and stress | Clinginess, sleep and feeding changes |
+| **2–5 years** | Death seen as temporary and reversible; **magical thinking** ("I caused it because I was naughty") | Regression (bed-wetting, thumb-sucking), repeated questions, play about illness |
+| **6–9 years** | Begin to understand death is permanent; may personify death; curious about details | Fear of others dying, school difficulties, guilt, somatic complaints (stomach aches) |
+| **10–12 years** | Understand death as permanent, universal and inevitable | Anxiety, anger, wanting facts, worry about practical changes |
+| **Adolescents** | Adult-like understanding; think about meaning and future | Withdrawal or acting out, taking on adult roles, risk-taking, depression, peer reliance |
+
+- **Principles for supporting children**:
+  - **Honest, age-appropriate information** – use simple, concrete words ("Mummy has an illness called cancer. The doctors are giving her medicine."), **avoid euphemisms** like "gone to sleep" or "lost" (which can frighten or confuse young children).
+  - **Reassure** that they did not cause the illness, it is not contagious (if true), and they will be **cared for**.
+  - **Keep routines** (school, play) as normal as possible.
+  - **Involve** children as they wish – visiting, helping in small ways, making cards; prepare them for what they will see (tubes, changes in appearance).
+  - **Allow emotions** – sadness, anger, questions; answer honestly ("I don't know" is acceptable).
+  - **Inform the school** (with consent) so teachers can support the child.
+  - **Memory-making** – memory boxes, letters, photographs, recorded messages from the ill parent.
+  - Watch for **young carers** taking on too much responsibility – provide support.
+  - **Refer** children with persistent distress to counsellors, child psychologists or children's bereavement services.
+- **Children who are themselves seriously ill** – paediatric palliative care involves the child (according to their developmental level), parents and siblings; play therapy, schooling in hospital, child life specialists; siblings often feel neglected and need attention.
+
+## 4. Work and education
+- **Effects of illness on work**:
+  - **Patients** – reduced working capacity, sick leave, job loss, **discrimination**, early retirement, loss of employer-linked health insurance, loss of identity and social contact.
+  - **Caregivers** – reduced hours, leaving jobs, lost promotions, especially women.
+- **Return to work** – many patients (e.g. cancer survivors) can and want to return; support includes **phased return**, flexible hours, workplace adjustments, occupational health assessment, and legal protections.
+- **Legal protections (examples)**:
+  - **International** – **ILO Convention 159** (vocational rehabilitation and employment of disabled persons); UK **Equality Act 2010** treats cancer, HIV and multiple sclerosis as disabilities from diagnosis, requiring **reasonable adjustments**; USA **Americans with Disabilities Act** and **Family and Medical Leave Act** (unpaid job-protected leave for serious health conditions or caregiving).
+  - **India** – **Rights of Persons with Disabilities Act, 2016** (21 specified disabilities including chronic neurological conditions, blood disorders, locomotor disability; protection from discrimination; government employees acquiring disability cannot be dismissed or reduced in rank and must be shifted to suitable posts – **Section 20**); **HIV and AIDS (Prevention and Control) Act, 2017** prohibits discrimination in employment; government **special casual leave** and other provisions for certain conditions (e.g. cancer, organ donation, dialysis, as per notifications); **ESIC** sickness and extended sickness benefits for insured workers.
+- **Effects on education**:
+  - **Children with serious illness** – missed school, learning difficulties after treatment (e.g. after cranial radiotherapy), isolation from peers.
+  - **Children of ill parents** – reduced concentration, absenteeism, dropping out to work or care.
+  - **Young adults** – interrupted college studies and career plans.
+- **Supporting education**: **hospital schools** and education programmes in children's cancer units, home tuition, **online learning**, liaison with schools about absences and exams (special arrangements), scholarships and fee waivers, counselling for adolescents.
+
+## 5. Stigma and discrimination
+- **Stigma** – a mark of disgrace associated with a particular circumstance, quality or person; it leads to **discrimination** (unfair treatment). **Erving Goffman** (1963) described stigma as a "spoiled identity".
+- **Types**:
+  - **Enacted stigma** – actual discrimination (refused jobs, housing, marriage proposals, being avoided).
+  - **Felt (perceived) stigma** – fear of discrimination and shame.
+  - **Self-stigma (internalised)** – accepting negative beliefs about oneself.
+  - **Courtesy (associative) stigma** – stigma affecting family members and carers.
+  - **Structural stigma** – laws, policies and institutional practices that disadvantage people.
+- **Illnesses commonly associated with stigma**: **HIV/AIDS**, **tuberculosis**, **leprosy** (Hansen's disease), **mental illness**, **cancer** (beliefs that it is contagious, a punishment or always fatal – especially breast and cervical cancer in some communities), **epilepsy**, **disfiguring conditions** (burns, vitiligo, facial tumours), **substance use disorders**, **sexually transmitted infections**, infertility, disability, and, during epidemics, **COVID-19** (health workers and patients were ostracised in some places).
+- **Effects of stigma**: **delayed diagnosis and treatment** (people avoid testing), **non-adherence**, hiding illness from family and employers, social isolation, **loss of employment and marriage prospects**, depression, reduced quality of care if health workers stigmatise.
+- **Health workers can stigmatise unknowingly** – e.g. double gloving only for HIV patients, labelling patients ("the AIDS case in bed 5"), judgemental comments about lifestyle, breaching confidentiality, delays in care.
+- **Reducing stigma**:
+  - **Standard precautions for everyone** – no special treatment that reveals diagnosis.
+  - **Confidentiality** – share diagnosis only with consent and on a need-to-know basis.
+  - **Person-first, respectful language** – "a person living with HIV", "a person with schizophrenia", "a person with tuberculosis" – not "HIV patient", "schizophrenic", "TB case"; avoid words like "victim", "suffering from", "committed suicide" (use "died by suicide").
+  - **Education** of patients, families, communities and staff – correcting myths (e.g. cancer is not contagious; leprosy is curable and not easily transmitted after treatment begins; HIV is not spread by touching or sharing food).
+  - **Contact-based interventions** – people with lived experience sharing their stories reduce stigma effectively.
+  - **Peer support** and patient advocacy groups.
+  - **Legal protections** and reporting discrimination.
+- **International commitments**: **UNAIDS** "zero discrimination" goals and the **Global Partnership for Action to Eliminate All Forms of HIV-related Stigma and Discrimination**; WHO **Mental Health Action Plan**; the **Global Leprosy Strategy** "towards zero leprosy" including zero discrimination.
+
+> In India: the **HIV and AIDS (Prevention and Control) Act, 2017** prohibits discrimination in health care, employment, education and housing and requires establishments with 100 or more employees (20 in health care) to appoint a **complaints officer**; the **Mental Healthcare Act, 2017** protects the rights and dignity of people with mental illness; laws discriminating against people with **leprosy** (e.g. as grounds for divorce) have been progressively repealed (the **Personal Laws (Amendment) Act, 2019** removed leprosy as a ground for divorce); the **Ni-kshay Poshan Yojana** and **TB Mukt Bharat** campaigns include community support (**Ni-kshay Mitra**) to reduce TB-related hardship and stigma.
+
+## 6. Social assessment and the social worker's role
+- **Social assessment** – gathering information about the patient's **social situation** to identify needs and plan support. Key areas:
+  - **Household and family** – who lives with the patient, family tree (**genogram**), key relationships, decision-makers, caregivers and their health.
+  - **Children and dependants** – ages, schooling, who will care for them.
+  - **Housing** – type, ownership/rent, accessibility (stairs, toilets), water, electricity, space for care.
+  - **Income and finances** – employment, income sources, savings, debts, insurance, scheme eligibility, cost of treatment.
+  - **Work and education** – job status, leave, employer support, schooling.
+  - **Social support** – friends, neighbours, community, religious groups, volunteers.
+  - **Cultural and religious background**, language, literacy.
+  - **Legal issues** – will, property, guardianship of children, documents (identity, disability certificates).
+  - **Risks** – domestic violence, elder abuse, neglect, substance use, homelessness, safeguarding concerns for children.
+  - **Practical needs** – transport, food, equipment, home care.
+- **Genogram** – a diagram of family members and relationships over three generations, using symbols (square = male, circle = female, X inside = deceased, lines for marriages, separation and children); helps identify caregivers, conflicts, previous losses and support.
+- **Ecomap** – a diagram showing the family and its connections with outside systems (hospital, school, workplace, NGOs, religious groups), with lines showing strong, weak or stressful relationships.
+- **Medical social worker (MSW)** – a professional trained in social work who:
+  - Conducts **psychosocial and social assessments**.
+  - Provides **counselling** to patients and families.
+  - Helps access **financial assistance**, schemes, pensions and documents.
+  - Coordinates **discharge planning**, home care, transport and community services.
+  - Supports families in **conflict**, collusion and decision-making.
+  - Addresses **safeguarding** concerns (abuse, neglect).
+  - Links with **NGOs, volunteers and community resources**.
+  - Supports **bereavement** and children.
+  - Advocates for patients' rights.
+- **Community health workers and volunteers** – in community-based palliative care (e.g. Kerala), trained volunteers identify needy patients, visit homes, provide emotional support and connect them to services – an effective model of social care in resource-limited settings.
+
+## Summary
+- Financial toxicity from direct and indirect costs causes borrowing, asset sales, school dropout and abandoned treatment; ask about money sensitively and connect families to schemes, assistance funds, pensions, generic medicines, home care and financial counselling.
+- Illness changes family roles; caregiver burden is physical, emotional, social and financial; family conflict and collusion are common – acknowledge love, explore fears, ask the patient what they want to know and never lie; support caregivers with assessment, training, respite, emotional and practical help and bereavement care.
+- Children understand illness and death differently with age; give honest, age-appropriate information, reassure, keep routines, involve them, inform schools, make memories, support young carers and refer when distressed.
+- Illness affects work and education for patients and caregivers; legal protections (Equality Act, ADA, FMLA, RPwD Act 2016, HIV Act 2017) and supports such as phased return, hospital schools and online learning help.
+- Stigma (enacted, felt, self, courtesy, structural) surrounds HIV, TB, leprosy, mental illness, cancer and other conditions, delaying care; reduce it through standard precautions, confidentiality, person-first language, education, contact with lived experience, peer support and laws.
+- Social assessment covers household, dependants, housing, finances, work, support, culture, legal issues, risks and practical needs, using genograms and ecomaps; medical social workers, community health workers and volunteers deliver much of the social support.
+
+## Check your understanding
+1. Define financial toxicity and list five consequences.
+2. How would you recognise and ask about financial distress?
+3. Describe four changes in family roles during serious illness.
+4. What is caregiver burden and how can caregivers be supported?
+5. What is collusion and how should you respond to a family who asks you to hide a diagnosis?
+6. Describe how children of different ages understand death.
+7. List six principles for supporting children when a parent is seriously ill.
+8. How can illness affect work and education, and what legal protections exist?
+9. Distinguish enacted, felt, self- and courtesy stigma.
+10. Give five examples of how health workers can stigmatise patients unknowingly.
+11. List six ways to reduce stigma.
+12. List eight areas covered in a social assessment.
+13. What is a genogram and how is it useful?
+14. List six roles of a medical social worker.
+
+## Answers
+1. Financial hardship from the direct and indirect costs of illness affecting well-being and decisions; consequences – borrowing, selling assets, children leaving school, reduced food, delayed or abandoned treatment, debt and family stress.
+2. Signs include missed appointments, unfilled prescriptions, requests for early discharge and repeated cost questions; ask sensitively, e.g. "Many families find the costs of treatment difficult. Is money a worry for you?"
+3. Any four: breadwinner becomes dependent, spouse takes over work or finances, children become young carers, elderly parents care for adult children, decision-making shifts to others, women take on most caregiving.
+4. The physical, emotional, social and financial strain of caring; support through needs assessment, information and skills training, respite, emotional support and groups, practical help, encouraging self-care and bereavement support.
+5. Protective non-disclosure where families hide the diagnosis; acknowledge their love, explore their fears, explain that patients often sense the truth and secrecy isolates them, explain the patient's right to know or not know, ask the patient their preferences and never lie if asked directly.
+6. Under 2 – no concept, sense separation; 2–5 – reversible, magical thinking; 6–9 – beginning to see permanence, may personify death; 10–12 – permanent, universal, inevitable; adolescents – adult-like understanding with concern for meaning and future.
+7. Any six: honest age-appropriate information without euphemisms, reassurance they did not cause it and will be cared for, keep routines, involve them as they wish, allow emotions and questions, inform the school, memory-making, watch for young carers, refer if persistently distressed.
+8. Patients and carers may lose work, income and insurance or face discrimination; children and young adults miss education; protections include the Equality Act, ADA and FMLA internationally and the RPwD Act 2016, HIV Act 2017, special leave and ESIC benefits in India.
+9. Enacted – actual discrimination; felt – fear of discrimination and shame; self – internalised negative beliefs; courtesy – stigma affecting family and carers.
+10. Any five: extra precautions only for certain diagnoses, labelling patients by disease, judgemental comments, breaching confidentiality, delaying care, avoiding touch.
+11. Any six: standard precautions for all, confidentiality, person-first language, education to correct myths, contact with people with lived experience, peer support and advocacy, legal protections and reporting.
+12. Any eight: household and family, children and dependants, housing, income and finances, work and education, social support, culture and religion, legal issues, risks of abuse or neglect, practical needs.
+13. A diagram of family members and relationships over three generations; it identifies caregivers, decision-makers, conflicts, previous losses and sources of support.
+14. Any six: psychosocial assessment, counselling, access to finance and schemes, discharge planning and coordination, family conflict and collusion support, safeguarding, linking with NGOs and volunteers, bereavement and children's support, advocacy.
+
+=== Unit 3 – Spiritual Care: Study Notes
+## What you will learn in this unit
+- What spirituality means and how it differs from religion
+- Spiritual needs and spiritual distress
+- Religious practices and rituals around illness and death in major faiths
+- Taking a spiritual history using the FICA tool and other tools
+- Respecting beliefs – cultural humility and professional boundaries
+
+> Why this matters to you: when people face serious illness, they often ask "Why me?", "What will happen after I die?" or "Was my life worthwhile?". These are spiritual questions. You do not need to be a religious expert to help – listening, respecting beliefs and making sure needs are met is part of good care for every patient.
+
+## 1. Spirituality and religion
+- **Spirituality** – the international consensus definition (Puchalski et al., 2014): "**Spirituality is a dynamic and intrinsic aspect of humanity through which persons seek ultimate meaning, purpose and transcendence, and experience relationship to self, family, others, community, society, nature and the significant or sacred.** Spirituality is expressed through beliefs, values, traditions and practices."
+- The **European Association for Palliative Care (EAPC)** describes three dimensions of spirituality:
+  1. **Existential challenges** – questions about identity, meaning, suffering and death, guilt and shame, reconciliation and forgiveness, freedom, hope and despair, love.
+  2. **Value-based considerations** – what is most important to the person: relationships, nature, art, work, beliefs.
+  3. **Religious considerations and foundations** – faith, beliefs and practices, relationship with God or the ultimate.
+- **Religion** – an **organised system** of beliefs, practices, rituals and community, often related to God or the sacred. Religion is **one way** people express spirituality; **everyone has a spiritual dimension**, including people who are not religious (atheists and agnostics also seek meaning, connection and peace).
+- **Why spiritual care matters**:
+  - Spiritual well-being is associated with **better quality of life**, **coping**, **lower depression and hopelessness**, and less **desire for hastened death** in seriously ill patients.
+  - Unmet spiritual needs are associated with **lower quality of life**, **more aggressive end-of-life treatment** and **higher costs** (e.g. studies by Balboni and colleagues in the USA).
+  - Religion often shapes **medical decisions** – acceptance of treatments (e.g. blood transfusion for Jehovah's Witnesses), end-of-life choices, dietary needs, modesty, care after death.
+  - Spiritual care is part of **WHO's definition of palliative care** and is included in **accreditation standards** (e.g. **The Joint Commission** requires assessment of spiritual needs).
+- **Spiritual care is a team responsibility** – all staff provide **generalist spiritual care** (recognition, listening, respect, basic support, referral); **specialist spiritual care** is provided by trained **chaplains/spiritual care providers** and faith leaders.
+
+## 2. Spiritual needs and spiritual distress
+- **Common spiritual needs** in serious illness:
+  - **Meaning and purpose** – making sense of illness and life ("Why is this happening?").
+  - **Hope** – for healing, comfort, time, a good death, life after death.
+  - **Love and connection** – with family, friends, community, God.
+  - **Forgiveness and reconciliation** – giving and receiving forgiveness, mending relationships.
+  - **Peace** – acceptance, calm, freedom from fear.
+  - **Self-worth and dignity** – feeling valued despite dependence.
+  - **Legacy** – being remembered, passing on values and stories.
+  - **Religious practices** – prayer, scripture, rituals, sacraments, visits by faith leaders, pilgrimage, fasting (or exemption).
+  - **Preparation for death** – rituals, saying goodbye, settling affairs.
+- **Spiritual distress (spiritual pain)** – a disruption in a person's beliefs or value system causing suffering; "**a state of suffering related to the impaired ability to experience meaning in life through connections with self, others, the world or a superior being**" (NANDA-I definition, adapted).
+- **Signs and expressions of spiritual distress**:
+  - **Questions of meaning**: "Why me?", "What have I done to deserve this?", "What is the point of living like this?"
+  - **Guilt and shame** – belief that illness is a **punishment** for sins or past actions (**karma**, divine punishment).
+  - **Anger at God** or feeling abandoned by God ("I prayed all my life and this is what I get").
+  - **Loss of faith**, doubt, or conflict between beliefs and the illness experience.
+  - **Hopelessness**, despair, wanting to die.
+  - **Fear of death** or of what comes after.
+  - **Unresolved conflicts** or estrangement from family.
+  - **Feeling worthless** or a burden.
+  - **Inability to practise** religious rituals (e.g. bedbound and unable to pray in the usual way, unable to fast or visit a place of worship).
+  - **Physical and behavioural signs** – intractable "total pain", sleeplessness, agitation, withdrawal, refusal of care.
+- **Responding to spiritual distress** (all staff):
+  - **Be present** – sit down, give time, listen without rushing to fix.
+  - **Invite** the person to talk ("You mentioned God has abandoned you. Would you like to tell me more about that?").
+  - **Do not argue, judge or impose** your own beliefs; avoid clichés ("Everything happens for a reason", "God never gives us more than we can handle").
+  - **Acknowledge** the questions – they may not have answers; being with the person in their questions helps.
+  - **Explore sources of strength** ("What has helped you through hard times before?").
+  - **Support practices** – arrange prayer space, scriptures, music, rituals, visits from faith leaders.
+  - **Refer** to a chaplain/spiritual care provider or faith leader **with the patient's consent** for complex distress.
+  - **Document** spiritual needs and actions in the care plan.
+
+## 3. Religious practices and rituals
+- **Important note**: there is great **diversity within every religion** (different denominations, sects, regional traditions and personal beliefs). **Never assume** – always **ask** the patient and family what is important to them. The summaries below are general guides only.
+
+| Faith | Illness and dying | After death |
+|---|---|---|
+| **Hinduism** | Belief in **karma** and **rebirth**; illness may be seen as karma; prayers, **mantras** (e.g. Gayatri), chanting the name of God, **reading the Bhagavad Gita**; family may want to place **Ganga jal (holy water)** and **tulsi** leaf in the mouth of the dying; dying person may be placed on the floor (close to mother earth) in some traditions; dying at home is often preferred; lamps (diyas) and sacred threads should not be removed without permission | Family usually wish to **wash and prepare the body** themselves; body treated with respect; **cremation** is usual, preferably **within 24 hours**; eldest son often performs rites; post-mortem may be disliked; children under a certain age and saints may be buried in some traditions; mourning period (e.g. 13 days) with rituals (shraddha) |
+| **Islam** | Illness is a test from **Allah** and may purify sins; prayer **five times daily** (with **wudu** – ritual washing) – help with ablution and **orientation towards Mecca (Qibla)**; **Ramadan** fasting – the sick are exempt; dying person may be turned to face Qibla; family recite the **Shahada** ("There is no god but Allah, and Muhammad is His messenger") and verses from the **Qur'an** (e.g. Surah Yasin) | Close the eyes and mouth, straighten the limbs, cover the body; **non-Muslims should avoid touching the body unnecessarily** (wear gloves); body washed (**ghusl**) by Muslims of the same sex and wrapped in plain white cloth (**kafan**); **burial as soon as possible**, ideally within 24 hours; **cremation not permitted**; post-mortem generally avoided unless legally required |
+| **Christianity** | Prayer, scripture (Bible), hymns; **sacraments** – Holy Communion, **Anointing of the Sick** and confession (Catholic and Orthodox), visits from **priests or pastors**; some may request baptism of a dying baby | Prayers at the bedside; **burial or cremation** (cremation accepted by most denominations); funeral service in church |
+| **Sikhism** | Prayers from the **Guru Granth Sahib**, recitation of **Japji Sahib**, **Sukhmani Sahib**; the **five Ks** (kesh – uncut hair, kangha – comb, kara – steel bracelet, kirpan – small sword, kachera – undergarment) are sacred and **should not be removed** without consent; turban to be respected; family may recite "**Waheguru**" | Family usually wash and dress the body; the five Ks remain with the body; **cremation** as soon as possible; **Kirtan Sohila** and **Ardas** prayers |
+| **Buddhism** | Belief in **impermanence**, karma and rebirth; a **calm, peaceful state of mind at death** is important – some may decline strong sedation to remain mentally clear; chanting by monks or family; meditation | Body may be left undisturbed for a period (some traditions – several hours) to allow consciousness to depart; **cremation** common; rituals vary by tradition (Theravada, Mahayana, Tibetan) |
+| **Jainism** | **Ahimsa** (non-violence), strict vegetarianism (no root vegetables for many); some elderly or terminally ill Jains may choose **Sallekhana/Santhara** – a religious practice of gradually giving up food and water (legal status in India has been debated; it remains a recognised religious practice); prayers – **Namokar Mantra** | **Cremation**, usually soon after death |
+| **Judaism** | Prayer, **Sabbath** observance (Friday evening to Saturday evening), **kosher** food; preservation of life is a high value; rabbi visits; **Shema** prayer recited near death | Body should not be left alone; washed by the **Chevra Kadisha** (burial society); **burial as soon as possible**; cremation and post-mortem generally discouraged (Orthodox); mourning period (**shiva**, 7 days) |
+| **Baha'i, Zoroastrian, tribal and indigenous traditions** | Varied practices – e.g. Zoroastrians (Parsis) traditionally use **Towers of Silence (dakhma)**; tribal communities may have specific rituals for death and burial | Ask the family |
+| **Non-religious (atheist, agnostic, humanist)** | Meaning through relationships, values, nature, legacy; may want **no religious rituals** – respect this | Secular or humanist ceremonies |
+
+- **General practical points for staff**:
+  - **Diet** – vegetarian (many Hindus, Jains, Sikhs, Buddhists), **halal** (Muslims), **kosher** (Jews), no beef (Hindus), no pork (Muslims, Jews), no alcohol in medicines or food where possible (check alternatives for medicines containing alcohol or gelatin).
+  - **Modesty and gender** – many patients prefer **same-gender caregivers** for intimate care (especially Muslim, Sikh, Orthodox Jewish and many Hindu women) – accommodate when possible.
+  - **Religious items** – do not remove amulets, sacred threads, rosaries, kara or other items without permission; if removal is necessary (e.g. for surgery or MRI), explain, ask the patient, and keep items safely or tape them.
+  - **Prayer times and space** – provide privacy, a clean space, help with washing before prayer.
+  - **Fasting** – discuss medical safety (e.g. diabetes, kidney disease during Ramadan); religious exemptions for the sick exist in most faiths.
+  - **Visiting** – allow faith leaders and community members; flexible visiting at the end of life.
+  - **Care after death** – ask the family about **rituals, who should wash the body, timing of release**, and coordinate quickly with the mortuary and legal formalities (death certificate) to allow timely funerals.
+  - **Organ donation and post-mortem** – views differ; discuss sensitively; most major religions **permit organ donation** as an act of charity.
+
+## 4. Taking a spiritual history – the FICA tool
+- **Spiritual history** – a brief, structured conversation that **invites patients to share** their spiritual and religious beliefs, values and needs, so that the team can **respect and support** them in care planning. It is **patient-centred** and **not an attempt to convert** or impose beliefs.
+- **The FICA Spiritual History Tool** – developed by **Dr Christina Puchalski** (George Washington University Institute for Spirituality and Health, 1996); widely used and validated.
+
+| Letter | Domain | Example questions |
+|---|---|---|
+| **F – Faith, Belief, Meaning** | Does the person have spiritual or religious beliefs that help them cope? What gives meaning to life? | "Do you consider yourself spiritual or religious?" "Do you have spiritual beliefs that help you cope with stress or difficult times?" If no: "What gives your life meaning?" |
+| **I – Importance and Influence** | How important are these beliefs, and how do they influence health decisions? | "What importance does your faith or belief have in your life?" "Have your beliefs influenced how you take care of yourself in this illness?" "Are there any beliefs that might affect your medical decisions?" |
+| **C – Community** | Is the person part of a spiritual or religious community that supports them? | "Are you part of a spiritual or religious community?" "Is this a source of support to you, and how?" "Is there a group of people you really love or who are important to you?" |
+| **A – Address/Action in care** | How would the patient like the team to address these issues in care? | "How would you like me, your healthcare provider, to address these issues in your care?" "Would you like to see a chaplain or a faith leader?" |
+
+- **When to take a spiritual history**: at **admission** or **first palliative care assessment**, at **significant changes** (new diagnosis, recurrence, transition to end-of-life care), and when spiritual distress is noticed.
+- **How to take it**:
+  - Choose a **calm, private moment**; sit at eye level.
+  - **Introduce** the topic naturally ("Many people find that their beliefs are important when they are unwell. May I ask you a few questions about this?").
+  - Use **open questions**; follow the patient's lead; accept "no" without pressure.
+  - **Listen** more than you speak; note words, emotions and silences.
+  - **Respond** with acknowledgement and offers of support, not advice.
+  - **Document** in the care plan (e.g. "Hindu; daily prayer important; requests Gita reading and visits from family priest; wishes to die at home") and share with the team.
+- **Other spiritual assessment tools**:
+  - **HOPE** (Anandarajah and Hight, 2001) – **H**: sources of hope, meaning, comfort, strength, peace, love and connection; **O**: organised religion; **P**: personal spirituality and practices; **E**: effects on medical care and end-of-life issues.
+  - **SPIRIT** (Maugans) and **FACT** (Faith, Active/Available/Accessible/Applicable, Coping/Comfort, Treatment plan).
+  - **Screening questions**: "Are you at peace?" (a single-item screen associated with emotional and spiritual well-being; Steinhauser et al.); "Is religion or spirituality important to you as you cope with your illness?"
+  - **Measurement scales**: **FACIT-Sp** (Functional Assessment of Chronic Illness Therapy – Spiritual Well-being), used in research.
+- **Spiritual care plan** – based on the history: e.g. arrange prayer space and times, scripture reading, music, visits by faith leaders, chaplain referral, family rituals, legacy work, meditation, nature (garden visits), reconciliation meetings, end-of-life rituals.
+
+## 5. Respecting beliefs
+- **Principles of respectful spiritual care**:
+  - **Patient-centred** – follow the patient's beliefs and wishes, not yours.
+  - **Non-judgemental** – accept beliefs different from yours, including non-belief.
+  - **No proselytising** – never try to convert or persuade a patient to adopt or abandon beliefs; this is unethical and an abuse of a vulnerable position.
+  - **Cultural humility** – a lifelong process of **self-reflection**, recognising your own biases, learning from patients, and addressing **power imbalances** (Tervalon and Murray-García, 1998) – preferred over "cultural competence", which can suggest you can fully "know" another culture.
+  - **Avoid stereotypes** – not all members of a religion share the same practices; ask each person.
+  - **Professional boundaries** – you may **pray with a patient** if the patient **requests** it and you are comfortable, but never initiate religious practice for your own reasons; it is fine to say you will arrange someone else (e.g. a chaplain).
+  - **Confidentiality** of spiritual and religious information.
+- **When beliefs affect medical decisions**:
+  - **Respect autonomy** – competent adults may refuse treatment for religious reasons (e.g. **Jehovah's Witnesses** refusing blood transfusion; patients choosing prayer or traditional healing alongside or instead of treatment).
+  - **Ensure informed decisions** – explain risks, benefits and alternatives (e.g. bloodless surgery techniques, erythropoietin, cell salvage for Jehovah's Witnesses); check for coercion; document carefully.
+  - **Children** – when parents refuse life-saving treatment for a child on religious grounds, the **child's best interests** prevail, and courts may intervene.
+  - **Hope for a miracle** – families may say "We are waiting for a miracle" and request continued aggressive treatment; respond with respect ("We hope for a miracle too, and we will keep caring for him. Can we also talk about what we would do if the miracle doesn't come?") – involve chaplains and faith leaders, who can help families reconcile faith with medical realities.
+  - **Traditional and complementary medicine** – many patients use **Ayurveda, Unani, Siddha, homoeopathy, yoga**, traditional healers or religious healing; ask without judgement, check for **interactions and harm**, and integrate safely where appropriate (India's **AYUSH** systems are officially recognised).
+- **Staff spirituality and self-care** – caring for dying patients can raise spiritual questions for staff; reflection, peer support, rituals of remembrance (e.g. memorial services), and access to chaplains help prevent burnout and **compassion fatigue**.
+
+## Summary
+- Spirituality is the dynamic search for meaning, purpose and transcendence and connection with self, others, nature and the sacred; religion is an organised way of expressing it; everyone has a spiritual dimension; spiritual well-being improves quality of life and coping, and spiritual care is part of WHO palliative care and accreditation standards, provided by all staff with specialist chaplains.
+- Spiritual needs include meaning, hope, love, forgiveness, peace, dignity, legacy, religious practice and preparing for death; spiritual distress shows as "Why me?", guilt, anger at God, loss of faith, hopelessness, fear of death and unresolved conflict; respond with presence, invitation, non-judgemental listening, exploring strengths, supporting practices and consented referral.
+- Hindu, Muslim, Christian, Sikh, Buddhist, Jain, Jewish and other traditions have distinct practices around prayer, diet, modesty, dying, care of the body and funerals; always ask, respect religious items, support prayer and fasting safely, and coordinate after-death rituals.
+- The FICA tool (Faith, Importance, Community, Address in care) guides a brief, patient-centred spiritual history at admission and key transitions; other tools include HOPE, SPIRIT, FACT, "Are you at peace?" and FACIT-Sp; findings go into a spiritual care plan.
+- Respectful spiritual care is patient-centred, non-judgemental and free of proselytising, practises cultural humility and professional boundaries, respects autonomy in religious treatment decisions while ensuring informed choice (with children's best interests protected), responds sensitively to hopes for miracles and traditional medicine, and supports staff spirituality.
+
+## Check your understanding
+1. Define spirituality and explain how it differs from religion.
+2. Name the three dimensions of spirituality described by the EAPC.
+3. Why is spiritual care important in serious illness?
+4. List eight spiritual needs of seriously ill patients.
+5. List six signs of spiritual distress.
+6. How should you respond when a patient says, "God has abandoned me"?
+7. Describe three practices important to Muslim patients near death and after death.
+8. What should staff know about the five Ks in Sikhism?
+9. What does FICA stand for? Give one example question for each letter.
+10. When should a spiritual history be taken?
+11. What is cultural humility and how does it differ from cultural competence?
+12. Is it appropriate for a health worker to pray with a patient? Explain.
+13. How would you respond to a family who says, "We are waiting for a miracle"?
+14. How should a Jehovah's Witness's refusal of blood be managed?
+
+## Answers
+1. A dynamic aspect of humanity through which people seek meaning, purpose and transcendence and experience connection with self, others, nature and the sacred; religion is an organised system of beliefs, practices and community that is one way of expressing spirituality.
+2. Existential challenges, value-based considerations, and religious considerations and foundations.
+3. Spiritual well-being improves quality of life and coping and reduces depression and hopelessness; unmet needs lead to poorer quality of life and more aggressive end-of-life care; religion affects medical decisions; it is part of WHO palliative care and accreditation standards.
+4. Any eight: meaning and purpose, hope, love and connection, forgiveness and reconciliation, peace, self-worth and dignity, legacy, religious practices, preparation for death.
+5. Any six: "Why me?" questions, guilt and belief in punishment, anger at God, loss of faith, hopelessness, fear of death, unresolved conflicts, feeling worthless, inability to practise rituals, agitation or refusal of care.
+6. Sit and listen, invite them to say more, acknowledge the feeling without arguing or offering clichés, explore what has helped before, offer support with practices and, with consent, refer to a chaplain or faith leader, and document.
+7. Any three: help with ablution and prayer facing Qibla, recitation of the Shahada and Qur'an, turning the dying person towards Mecca, closing eyes and mouth and covering the body, non-Muslims avoiding unnecessary touching, washing by Muslims of the same sex, burial as soon as possible without cremation.
+8. Kesh, kangha, kara, kirpan and kachera are sacred and should not be removed without consent; if removal is essential, explain and keep them safely; they remain with the body after death.
+9. Faith/Belief/Meaning ("Do you have spiritual beliefs that help you cope?"), Importance/Influence ("How do your beliefs influence your health decisions?"), Community ("Are you part of a spiritual community that supports you?"), Address in care ("How would you like us to address these issues in your care?").
+10. At admission or first palliative assessment, at significant changes such as diagnosis, recurrence or transition to end-of-life care, and when distress is noticed.
+11. A lifelong process of self-reflection, recognising one's own biases, learning from patients and addressing power imbalances; unlike competence, it does not assume one can fully know another culture.
+12. Yes, if the patient requests it and the worker is comfortable, but the worker should never initiate religious practice for their own reasons; they can instead arrange a chaplain or faith leader.
+13. Acknowledge and share the hope, reassure them of continued care, and gently ask to also discuss what would happen if the miracle does not come, involving chaplains or faith leaders.
+14. Respect a competent adult's decision, ensure it is informed by explaining risks and alternatives such as bloodless techniques, check for coercion, document carefully, and for children act in the child's best interests, involving courts if needed.
+
+=== Unit 4 – Support Interventions: Study Notes
+## What you will learn in this unit
+- Supportive listening and therapeutic communication
+- Basic counselling approaches for patients and families
+- Breaking bad news and responding to emotions
+- Planning and running family meetings
+- Support groups
+- Volunteers and community support
+
+> Why this matters to you: you will not always be able to cure, but you can always help. Listening well, staying with someone's distress, helping a family talk together and connecting people to others who understand are powerful interventions. They are skills that can be learned and practised.
+
+## 1. Supportive listening
+- **Supportive (active) listening** – giving **full attention** to the person, trying to understand their **words, feelings and meanings**, and showing that you have understood – without rushing to advise, judge or fix.
+- **Why it helps**: people feel **heard and less alone**; expressing feelings reduces distress; listening reveals **hidden concerns** (often more important than the stated complaint); it builds **trust**, which improves adherence and decision-making.
+- **Non-verbal skills – SOLER** (Egan):
+  - **S** – **Sit squarely** (face the person, at the same level).
+  - **O** – **Open posture** (no crossed arms).
+  - **L** – **Lean** slightly towards the person.
+  - **E** – **Eye contact** (culturally appropriate – comfortable, not staring).
+  - **R** – **Relaxed** manner.
+  - Also: a quiet, private setting; switch off or silence your phone; appropriate touch if acceptable to the person; allow **silence**.
+- **Verbal skills**:
+
+| Skill | Purpose | Example |
+|---|---|---|
+| **Open questions** | Invite the person to talk freely | "How have things been for you since the diagnosis?" |
+| **Minimal encouragers** | Show you are listening | "Mm-hmm", "Go on", nodding |
+| **Paraphrasing** | Reflect the content in your own words | "So since the treatment stopped, you've been worried about what comes next." |
+| **Reflecting feelings** | Name the emotion you sense | "It sounds like you're feeling frightened." |
+| **Summarising** | Pull together key points | "You've told me about the pain at night, your worries about the children, and the money. Shall we start with the pain?" |
+| **Clarifying** | Check understanding | "When you say you're 'finished', what do you mean?" |
+| **Using silence** | Give time to think and feel | Pause after a difficult question |
+| **Empathic statements** | Show understanding of feelings | "This must be very hard for you." |
+| **Cue-based responses** | Pick up on hints | Patient: "I won't be around for my daughter's wedding anyway." – "You said you won't be around for the wedding… can you tell me more?" |
+
+- **Barriers to good listening**: rushing, interrupting, **premature reassurance** ("Don't worry, everything will be fine"), changing the subject when emotions arise, giving advice too early, judging, **distancing** behaviours (focusing on tasks or the monitor), medical jargon, noise and lack of privacy, your own discomfort with death or strong emotion.
+- **Empathy vs sympathy**:
+  - **Empathy** – understanding and sharing another's feelings **from their perspective** ("I can see how frightening this is for you").
+  - **Sympathy** – feeling **sorry for** someone from your own perspective ("Poor you") – can feel distancing or pitying.
+  - **Compassion** – empathy plus the **desire to act** to relieve suffering.
+- **The NURSE mnemonic for responding to emotions** (Back, Arnold and Tulsky):
+  - **N – Name** the emotion: "You seem worried."
+  - **U – Understand**: "I can understand why you'd feel that way."
+  - **R – Respect**: "You have been so strong through all of this."
+  - **S – Support**: "We will be here to help you."
+  - **E – Explore**: "Tell me more about what's worrying you."
+
+## 2. Basic counselling
+- **Counselling** – a **professional, confidential relationship** in which a trained person helps someone **explore problems, understand feelings, consider options and make their own decisions**. It is **not** giving advice or telling people what to do.
+- **Levels of psychological support** (e.g. the UK **NICE four-level model** for supportive and palliative care):
+
+| Level | Who provides | Interventions |
+|---|---|---|
+| **1** | All health and social care professionals | Effective information-giving, compassionate communication, general psychological support |
+| **2** | Professionals with additional training (e.g. trained nurses, social workers) | Psychological techniques such as problem-solving, basic counselling |
+| **3** | Trained and accredited counsellors and specialist practitioners | Counselling and specific psychological interventions (e.g. anxiety management, solution-focused therapy) |
+| **4** | Mental health specialists (psychologists, psychiatrists) | Specialist psychological and psychiatric interventions (e.g. CBT for complex problems, medication) |
+
+- **Core conditions of counselling (Carl Rogers – person-centred approach)**:
+  1. **Empathy** – understanding the person's world as they see it.
+  2. **Unconditional positive regard** – accepting the person without judgement.
+  3. **Congruence (genuineness)** – being honest and authentic.
+- **Stages of a basic counselling session (e.g. Egan's skilled helper model, simplified)**:
+  1. **Exploring** – building rapport, listening to the story, clarifying the main concerns ("What is the current situation?").
+  2. **Understanding** – helping the person see new perspectives, identifying what matters most ("What do you want/need?").
+  3. **Action** – exploring options, choosing realistic goals, planning steps, identifying support ("How might you get there?").
+- **Useful approaches in supportive care**:
+  - **Problem-solving therapy** – define the problem, brainstorm solutions, choose one, plan, act, review – useful for practical worries.
+  - **Cognitive behavioural approaches** – identifying unhelpful thoughts ("I'm useless now") and testing them; scheduling pleasant activities (**behavioural activation**) for low mood.
+  - **Relaxation and breathing techniques** – slow breathing (e.g. breathing in for 4 counts, out for 6), progressive muscle relaxation, guided imagery – especially for anxiety and breathlessness.
+  - **Mindfulness-based approaches** – non-judgemental attention to the present moment.
+  - **Narrative and life review** – telling one's life story, reflecting on achievements and meaning; reminiscence therapy for older adults.
+  - **Meaning-centred psychotherapy** (Breitbart) and **dignity therapy** (Chochinov).
+  - **Motivational interviewing** – for behaviour change (e.g. adherence, smoking).
+- **Counselling ethics**:
+  - **Confidentiality** – with limits: **risk of harm** to self or others, child protection, legal requirements – explain these limits at the start.
+  - **Informed consent** to counselling.
+  - **Respect autonomy** – the person makes their own decisions.
+  - **Boundaries** – no personal or financial relationships, no gifts beyond policy, no sharing of personal problems.
+  - **Competence** – work within your training; **refer** when problems are beyond your level (severe depression, suicide risk, psychosis, trauma, abuse).
+  - **Supervision** – counsellors and helpers should have regular supervision to support their practice and wellbeing.
+- **Breaking bad news – the SPIKES protocol** (Baile, Buckman et al., 2000) – used by doctors, and helpful for all team members to understand and support:
+  - **S – Setting** – private room, sit down, involve family if the patient wishes, tissues, no interruptions, enough time.
+  - **P – Perception** – find out what the patient knows ("What have you been told about the scan?").
+  - **I – Invitation** – ask how much they want to know ("Would you like me to explain the results in detail?").
+  - **K – Knowledge** – give information in small chunks, simple language, with a **warning shot** ("I'm afraid the results are not what we hoped for…"); check understanding.
+  - **E – Emotions and Empathy** – respond to emotions (NURSE), allow silence.
+  - **S – Strategy and Summary** – summarise, discuss next steps and plans, ensure support, arrange follow-up.
+
+## 3. Family meetings
+- **Family meeting (family conference)** – a **planned meeting** between the healthcare team, the patient (if able and willing) and family members to **share information, clarify goals of care, make decisions and plan support**.
+- **When to hold one**: at **diagnosis of serious or life-limiting illness**, **major changes** in condition, **decisions about treatment** (e.g. ICU care, ventilation, dialysis, feeding tubes, CPR status), **discharge planning** (home care, hospice), **family conflict or disagreement**, **collusion**, and to address **caregiver distress**.
+- **Benefits**: shared understanding, fewer conflicts, better decisions aligned with the patient's values, reduced family anxiety and depression (studies in ICU show structured family conferences reduce bereavement distress), better planning.
+- **Steps for a family meeting**:
+  1. **Preparation**:
+     - Clarify **purpose and goals** of the meeting.
+     - **Pre-meeting of the team** – agree on medical facts, prognosis, options and recommendations; decide who will **lead** and who will attend (doctor, nurse, social worker, counsellor, chaplain as appropriate); ensure **consistent messages**.
+     - Ask the **patient** (if capable) who should attend and what may be discussed; identify the **legal decision-maker** if the patient lacks capacity (e.g. nominated representative).
+     - Arrange a **private room** with enough chairs, tissues, an interpreter if needed, and enough time (45–60 minutes); avoid interruptions.
+  2. **Opening**:
+     - **Introductions** of everyone and their role or relationship.
+     - State the **purpose** and agenda; set ground rules if needed (one person speaks at a time).
+  3. **Finding out what the family knows**: "Could you tell us what you understand about your mother's illness so far?"
+  4. **Giving information**: clear, honest updates using simple language, small chunks, checking understanding; avoid jargon; give a warning shot for bad news.
+  5. **Responding to emotions**: allow silence; acknowledge feelings (NURSE).
+  6. **Exploring the patient's values and wishes**: "What would your father say if he could join us? What was most important to him?" – focus on **what the patient would want** (substituted judgement), not on asking families to "decide" to stop treatment (which can cause guilt).
+  7. **Discussing options and recommendations**: present realistic options; the team may make a **recommendation** based on the patient's values; reach **shared decisions**.
+  8. **Addressing practical issues**: care plans, home care, equipment, finances, caregiving roles, support services.
+  9. **Summarising and closing**: summarise decisions and next steps, check for questions, agree on how communication will continue (a single family spokesperson may help), arrange follow-up.
+  10. **Documentation**: record attendees, information given, family understanding, decisions, plan and disagreements; communicate to the wider team.
+- **Handling conflict in family meetings**: stay calm and neutral; acknowledge each person's concerns; find common ground ("Everyone here loves your mother and wants what is best for her"); focus on the patient's wishes; avoid taking sides; separate facts from emotions; consider further meetings, involving a senior clinician, ethics committee or chaplain; never let the meeting become an argument about blame.
+- **Cultural considerations**: in many Indian families, decisions are made collectively and elders or sons may be spokespersons; respect family structures while ensuring the **patient's voice** is heard; address gender dynamics sensitively; use interpreters (not children) for language barriers.
+
+## 4. Support groups
+- **Support group** – a group of people with a **shared experience** (e.g. the same illness, caregiving, bereavement) who meet regularly to **share experiences, information and emotional support**.
+- **Types**:
+  - **Peer-led (self-help) groups** – led by people with lived experience (e.g. cancer survivors, ostomy associations, Alcoholics Anonymous).
+  - **Professionally facilitated groups** – led by counsellors, nurses, social workers or psychologists; may include education.
+  - **Psycho-educational groups** – combine information (e.g. managing fatigue, nutrition) with support.
+  - **Online support groups and forums** – accessible for people who are housebound or in remote areas; risks include misinformation and privacy issues.
+  - **Caregiver support groups**, **bereavement groups**, **groups for children and adolescents**, **disease-specific groups** (breast cancer, head and neck cancer, dementia caregivers, HIV, kidney disease, Parkinson's, ALS/MND).
+- **Benefits**: reduced isolation ("I'm not the only one"), **hope** from seeing others cope, practical tips, emotional support, improved coping and quality of life, advocacy and awareness, **helper therapy principle** (helping others helps oneself).
+- **Limitations and risks**: not everyone likes groups; stories of others' deterioration may cause distress; dominant members; misinformation; confidentiality breaches.
+- **Running a support group (key points)**:
+  - Clear **purpose** and target members.
+  - **Facilitator** skills – group dynamics, encouraging participation, managing conflict and distress.
+  - **Ground rules** – **confidentiality** ("What is said here stays here"), respect, one person speaks at a time, no pressure to speak, no medical advice between members (refer to professionals).
+  - Regular, accessible **time and venue** (or online platform); duration about 60–90 minutes.
+  - **Structure** – check-in, topic or open sharing, information segment if relevant, closing.
+  - **Referral pathway** for members needing individual help.
+  - **Evaluation** – feedback from members.
+- **Examples of organisations**: international – **Macmillan Cancer Support** (UK), **American Cancer Society**, **Alzheimer's Disease International**; India – **CanSupport**, **Indian Cancer Society**, **Pallium India**, **Alzheimer's and Related Disorders Society of India (ARDSI)**, **Ostomy Association of India**, **Positive People networks** for people living with HIV, **V Care Foundation**, patient associations for thalassaemia, haemophilia and kidney disease.
+
+## 5. Volunteers and community support
+- **Volunteers** – people who freely give their time and skills without payment to support patients, families and services.
+- **Roles of volunteers in palliative and supportive care**:
+  - **Befriending and companionship** – visiting patients at home or in hospital, listening, reading, playing games, accompanying to appointments.
+  - **Practical help** – shopping, transport, collecting medicines, paperwork.
+  - **Respite** for caregivers – sitting with the patient while the carer rests.
+  - **Support at the end of life** – "**No One Dies Alone**" (NODA) programmes in which volunteers sit with dying patients who have no family present.
+  - **Bereavement support** – follow-up visits or calls.
+  - **Fundraising, awareness and advocacy**.
+  - **Identifying needy patients** in the community and linking them with services.
+  - **Administrative and day-centre support**.
+- **Volunteer management**: recruitment and **screening** (interviews, references, police verification where required), **training** (communication, confidentiality, boundaries, infection control, recognising when to seek professional help, self-care), **supervision and support**, clear **role descriptions**, recognition, record of activities.
+- **Boundaries for volunteers**: no clinical care beyond their training; no giving medical advice; no accepting money or gifts; no sharing personal contact details beyond policy; confidentiality; reporting concerns (e.g. abuse, uncontrolled symptoms, suicide risk) to the team.
+- **Community-based support**:
+  - **Compassionate Communities** – a public health approach (Allan Kellehear; e.g. **Frome, UK**, where a community programme was associated with fewer emergency admissions) – communities take responsibility for caring for people who are dying, caregiving or bereaved, through networks of neighbours, schools, workplaces and faith groups.
+  - **Kerala's Neighbourhood Network in Palliative Care (NNPC)** – trained community volunteers identify patients, provide home visits and support, raise funds locally and work with doctors and nurses; part of the state's community-owned palliative care system and widely cited by WHO.
+  - **Faith communities** – temples, mosques, churches and gurudwaras often provide food (langar), visits, prayer, funds and funeral support.
+  - **Self-help groups (SHGs)**, **panchayats** and **urban local bodies** – can mobilise resources for needy families.
+  - **ASHAs and community health workers** – link families with primary health care, schemes and palliative care services.
+- **Integrating community and services**: maintain a **resource directory** (Unit 5), formal partnerships with NGOs, regular volunteer–team meetings, and shared care plans.
+
+## Summary
+- Supportive listening uses SOLER non-verbal skills and verbal skills (open questions, encouragers, paraphrasing, reflecting feelings, summarising, clarifying, silence, empathic and cue-based responses) while avoiding rushing, premature reassurance and jargon; empathy differs from sympathy, and NURSE (name, understand, respect, support, explore) helps respond to emotions.
+- Counselling is a confidential helping relationship based on empathy, unconditional positive regard and congruence, delivered at four levels from all staff to specialists, using exploring–understanding–action stages and approaches such as problem-solving, CBT techniques, relaxation, mindfulness, life review, meaning-centred and dignity therapy, within ethical limits and with referral and supervision; SPIKES guides breaking bad news.
+- Family meetings are prepared with a team pre-meeting, clear purpose, right attendees, privacy and interpreters; they proceed through introductions, establishing understanding, information, responding to emotion, exploring the patient's values, options and recommendations, practical planning, summary and documentation, with conflict handled neutrally and cultural structures respected.
+- Support groups (peer-led, professional, psycho-educational, online, caregiver, bereavement, disease-specific) reduce isolation and build hope and coping; they need clear purpose, skilled facilitation, ground rules, structure, referral pathways and evaluation.
+- Volunteers provide companionship, practical help, respite, end-of-life presence, bereavement support, fundraising and case finding, with screening, training, supervision and boundaries; community models such as Compassionate Communities and Kerala's NNPC, faith communities, SHGs and ASHAs extend care into homes.
+
+## Check your understanding
+1. Explain the SOLER framework.
+2. Give an example of each: open question, paraphrase, reflecting feelings and summary.
+3. List five barriers to good listening.
+4. Distinguish empathy, sympathy and compassion.
+5. Explain the NURSE mnemonic with examples.
+6. What are Carl Rogers' three core conditions?
+7. Describe the four levels of psychological support.
+8. What are the limits of confidentiality in counselling?
+9. Explain the six steps of SPIKES.
+10. When should a family meeting be held?
+11. Describe the steps of a family meeting.
+12. How would you handle conflict between family members during a meeting?
+13. List five benefits and three risks of support groups.
+14. List six roles of volunteers and four boundaries they must observe.
+15. What is the Neighbourhood Network in Palliative Care?
+
+## Answers
+1. Sit squarely facing the person, Open posture, Lean slightly forward, appropriate Eye contact, Relaxed manner.
+2. Open question – "How have things been since you went home?"; paraphrase – "So the nights have been the hardest"; reflecting feelings – "You sound frustrated"; summary – "You've told me about the pain, your sleep and your worries about work."
+3. Any five: rushing, interrupting, premature reassurance, changing the subject, advising too early, judging, distancing with tasks, jargon, noise and lack of privacy, personal discomfort with emotion.
+4. Empathy – understanding feelings from the other's perspective; sympathy – feeling sorry for someone from one's own perspective; compassion – empathy with a desire to act to relieve suffering.
+5. Name ("You seem worried"), Understand ("I can see why you'd feel that"), Respect ("You've been very strong"), Support ("We'll be here to help"), Explore ("Tell me more about what worries you").
+6. Empathy, unconditional positive regard and congruence (genuineness).
+7. Level 1 – all staff giving information and compassionate communication; level 2 – trained professionals using techniques such as problem-solving; level 3 – trained counsellors providing counselling and specific interventions; level 4 – mental health specialists providing specialist therapy and medication.
+8. Risk of harm to self or others, child protection concerns and legal requirements.
+9. Setting (private, prepared), Perception (what they know), Invitation (how much they want to know), Knowledge (information in small chunks with a warning shot), Emotions (respond with empathy), Strategy and Summary (plans and follow-up).
+10. At diagnosis of serious illness, major changes, treatment decisions such as ICU care or CPR status, discharge planning, family conflict or collusion, and caregiver distress.
+11. Prepare (purpose, team pre-meeting, attendees, room, interpreter), introductions and agenda, find out what the family knows, give information, respond to emotions, explore the patient's values, discuss options and recommendations, address practical issues, summarise and close, document.
+12. Stay calm and neutral, acknowledge each person's concerns, find common ground in caring for the patient, focus on the patient's wishes, avoid taking sides, separate facts from emotions, and consider further meetings or senior, ethics or chaplain involvement.
+13. Benefits – reduced isolation, hope, practical tips, emotional support, better coping, advocacy, helping others (any five); risks – distress from others' deterioration, dominant members, misinformation, confidentiality breaches (any three).
+14. Roles – befriending, practical help, respite, end-of-life presence, bereavement support, fundraising and advocacy, case finding (any six); boundaries – no clinical care beyond training, no medical advice, no money or gifts, confidentiality, limited personal contact, report concerns (any four).
+15. Kerala's community-based palliative care network in which trained local volunteers identify patients, visit homes, provide support and raise funds, working with doctors and nurses; it is internationally recognised by WHO.
+
+=== Unit 5 – Resources & Rights: Study Notes
+## What you will learn in this unit
+- Government social security schemes and pensions
+- Disability certification and benefits
+- NGO and charitable support
+- Legal aid, wills, advance directives and patients' rights
+- Documentation needed to access benefits
+- Preparing and using a resource directory
+
+> Why this matters to you: many families do not know about the help they are entitled to, or cannot manage the paperwork. A single form, certificate or phone call can bring a pension, free treatment, a wheelchair or legal protection. Knowing the resources – and how to reach them – turns compassion into practical help.
+
+## 1. Government schemes and pensions
+- **Social protection** – policies and programmes that protect people against poverty and vulnerability across the life course (ILO **Social Protection Floors Recommendation No. 202, 2012**: basic income security for children, working-age people unable to earn, and older persons, plus essential health care). **SDG 1.3** calls for nationally appropriate social protection systems for all.
+- **International examples**: UK – **Personal Independence Payment (PIP)**, **Attendance Allowance**, **Carer's Allowance**, special rules for terminal illness (fast-tracked benefits for people expected to live 12 months or less); USA – **Social Security Disability Insurance (SSDI)**, **Supplemental Security Income (SSI)**, Medicare hospice benefit; Australia – **Disability Support Pension**, **Carer Payment**.
+
+> In India, commonly used schemes include (eligibility, amounts and names change – always verify the current state and central guidelines):
+>
+> **Health coverage and treatment support**
+> - **Ayushman Bharat PM-JAY** and state health schemes – cashless hospital treatment (₹5 lakh per family per year; all citizens 70+ through the Ayushman Vay Vandana card).
+> - **Rashtriya Arogya Nidhi (RAN)** and the **Health Minister's Discretionary Grant (HMDG)** – financial assistance for poor patients with life-threatening diseases treated in government hospitals; the **Umbrella Scheme of RAN** includes the **Health Minister's Cancer Patient Fund**.
+> - **Prime Minister's National Relief Fund (PMNRF)** and **Chief Minister's relief funds** – assistance for major treatments (applied through official channels).
+> - **National Programme for Rare Diseases** support (financial assistance for treatment at Centres of Excellence).
+> - **Pradhan Mantri National Dialysis Programme** – free dialysis in district hospitals.
+> - **Free Drugs and Free Diagnostics Service Initiatives** under the National Health Mission; **Jan Aushadhi** stores for low-cost generic medicines.
+> - **Ni-kshay Poshan Yojana** – nutritional support for people with TB (increased to ₹1,000 per month from 2024), with Ni-kshay Mitra community support.
+>
+> **Pensions and income support – National Social Assistance Programme (NSAP)**
+> - **Indira Gandhi National Old Age Pension Scheme (IGNOAPS)** – for BPL persons aged 60+ (central share ₹200/month for 60–79 years, ₹500/month for 80+, topped up by states).
+> - **Indira Gandhi National Widow Pension Scheme (IGNWPS)** – BPL widows aged 40–79.
+> - **Indira Gandhi National Disability Pension Scheme (IGNDPS)** – BPL persons aged 18–79 with **severe (80 %+) or multiple disabilities**.
+> - **National Family Benefit Scheme (NFBS)** – a lump sum (₹20,000) to a BPL household on the death of the **primary breadwinner** aged 18–59.
+> - **State pension schemes** – many states give higher pensions and cover more groups (e.g. pensions for people with cancer, kidney failure, HIV or leprosy, and for single women).
+>
+> **Food and livelihood security**
+> - **National Food Security Act** ration (free food grains under **PM Garib Kalyan Anna Yojana**), **Antyodaya Anna Yojana** cards for the poorest households (often including terminally ill and destitute people).
+> - **MGNREGA** wage employment; housing schemes (**PMAY**).
+>
+> **Insurance and social security**
+> - **Pradhan Mantri Jeevan Jyoti Bima Yojana (PMJJBY)** – life cover of ₹2 lakh for a low annual premium (₹436).
+> - **Pradhan Mantri Suraksha Bima Yojana (PMSBY)** – accident death and disability cover of ₹2 lakh (premium ₹20/year).
+> - **Atal Pension Yojana**; **PM Shram Yogi Maan-dhan** for unorganised workers; **e-Shram** registration for unorganised and gig workers.
+> - **ESIC benefits** for insured workers (sickness, disablement, dependants' benefits).
+>
+> **Women, children and families**
+> - **PM Matru Vandana Yojana** (maternity cash benefit), **Integrated Child Development Services (Anganwadi)**, **Sponsorship scheme under Mission Vatsalya** (support for vulnerable children, including those whose parents have died or are seriously ill), **PM CARES for Children** (for children orphaned during COVID-19), scholarships.
+
+- **Helping families access schemes**:
+  - Check **eligibility** with the family (age, income/BPL status, disability, residence).
+  - Identify the **office or portal** – e.g. block/taluk social welfare office, municipal office, **Common Service Centres (CSCs)**, state portals, **UMANG** app.
+  - Help collect **documents** (Section 5).
+  - Provide **letters or medical certificates** as required (signed by the treating doctor).
+  - **Follow up** – applications can be delayed; social workers and volunteers can help escalate.
+
+## 2. Disability benefits
+- **Disability** – according to the **UN Convention on the Rights of Persons with Disabilities (UNCRPD, 2006)**, "persons with disabilities include those who have long-term physical, mental, intellectual or sensory impairments which in interaction with various barriers may hinder their full and effective participation in society on an equal basis with others" – a **social model** that recognises barriers in society, not just the impairment.
+- **Serious illnesses can lead to disability** – e.g. paralysis after stroke or spinal cord injury, amputation, blindness, chronic neurological conditions (Parkinson's disease, multiple sclerosis), mental illness, haemophilia, thalassaemia, sickle cell disease, cancer-related impairments, dementia.
+
+> In India:
+> - The **Rights of Persons with Disabilities (RPwD) Act, 2016** recognises **21 disabilities** (e.g. locomotor disability, blindness, low vision, hearing impairment, speech and language disability, intellectual disability, specific learning disabilities, autism spectrum disorder, mental illness, cerebral palsy, muscular dystrophy, chronic neurological conditions, multiple sclerosis, Parkinson's disease, haemophilia, thalassaemia, sickle cell disease, dwarfism, acid attack victims, leprosy-cured persons, deaf-blindness, multiple disabilities).
+> - **Benchmark disability** – **40 % or more** of a specified disability, certified by a medical authority; required for many benefits (reservation in jobs and education, many schemes).
+> - **Disability certificate and UDID card** – the **Unique Disability ID (UDID)** project creates a national database and issues a **UDID card**; applications are made **online on the UDID portal (swavlambancard.gov.in)** with photo, ID, address proof and medical records; assessment by a **medical board** at a designated hospital; certificate issued with the percentage of disability (temporary or permanent).
+> - **Benefits** (central and state – examples): **disability pension** (IGNDPS and state pensions), **4 % reservation** in government jobs and **5 % in higher education** for persons with benchmark disabilities, **ADIP scheme** for free or subsidised **assistive devices** (wheelchairs, tricycles, hearing aids, prostheses) through **ALIMCO** camps, **railway and bus concessions**, income tax deductions (**Section 80U** for persons with disability and **80DD** for dependants), scholarships, **Accessible India Campaign (Sugamya Bharat Abhiyan)**, guardianship for persons with certain disabilities under the **National Trust Act, 1999** (autism, cerebral palsy, intellectual disability, multiple disabilities), **Niramaya** health insurance for National Trust beneficiaries.
+> - **Chief Commissioner and State Commissioners for Persons with Disabilities** handle grievances about discrimination and denial of rights.
+
+- **Assistive devices and home adaptations** – wheelchairs, walkers, commodes, air mattresses (pressure ulcer prevention), hospital beds, hearing aids, communication aids; many NGOs and palliative care programmes run **equipment loan banks**.
+
+## 3. NGO and charitable support
+- **Non-governmental organisations (NGOs)** – non-profit organisations that provide services, advocacy and support independently of government; they often fill gaps where public services are limited.
+- **Types of NGO support relevant to patients and families**:
+  - **Palliative and home care services** (free or low-cost home visits, medicines including oral morphine, equipment).
+  - **Financial aid** for treatment, medicines, travel, food and children's education.
+  - **Accommodation** near major hospitals (**dharamshalas**, patient guest houses – e.g. near Tata Memorial Hospital, AIIMS).
+  - **Nutrition support** – food kits, community kitchens.
+  - **Counselling and support groups**.
+  - **Children's support** – education, play therapy, bereavement programmes.
+  - **Legal aid and advocacy**.
+  - **Blood and organ donation drives**, patient navigation.
+  - **Equipment loan banks**.
+- **Examples (international)**: **Médecins Sans Frontières**, **Macmillan Cancer Support**, **Marie Curie**, **Hospice UK**, **Worldwide Hospice Palliative Care Alliance (WHPCA)**, **International Association for Hospice and Palliative Care (IAHPC)**, **Red Cross/Red Crescent societies**.
+- **Examples (India)**: **Pallium India** (Thiruvananthapuram; WHO Collaborating Centre), **CanSupport** (Delhi – home-based palliative care), **Cipla Palliative Care and Training Centre** (Pune), **Indian Association of Palliative Care (IAPC)**, **Indian Cancer Society**, **Cancer Patients Aid Association (CPAA)**, **V Care Foundation**, **Karunashraya** (Bengaluru hospice), **Shanti Avedna Sadan** (hospices in Mumbai, Delhi, Goa), **Indian Red Cross Society**, faith-based charities and gurudwara/temple/mosque/church trusts, corporate **CSR** programmes (Companies Act 2013, Section 135 requires CSR spending – health and sanitation is an eligible area).
+- **Working with NGOs – good practice**:
+  - **Verify** the organisation – registration, reputation, transparency (beware of fraudulent "charities" and loan sharks targeting desperate families).
+  - Maintain **formal referral pathways** and contact persons.
+  - **Respect consent and confidentiality** – share patient information only with consent.
+  - **Avoid conflicts of interest** – no commissions or personal benefit for referrals.
+  - **Crowdfunding** – platforms can raise funds quickly, but families need help with honest campaigns, platform fees, privacy (publishing medical details and photos) and managing expectations.
+
+## 4. Legal aid and rights
+- **Patients' rights** – internationally recognised rights include the right to **health care without discrimination**, **information**, **informed consent and refusal**, **privacy and confidentiality**, **dignity**, **second opinion**, **access to medical records**, **pain relief and palliative care** (recognised as part of the right to health by the UN Committee on Economic, Social and Cultural Rights; access to palliative care is described as a human right by WHO and human rights bodies), **complaint and redress**.
+
+> In India:
+> - The **Charter of Patients' Rights and Responsibilities** (approved by the **National Human Rights Commission** and circulated by the **Ministry of Health, 2019**) lists **17 rights**, including the right to **information**, **records and reports**, **emergency care**, **informed consent**, **confidentiality, human dignity and privacy**, **second opinion**, **transparency in rates**, **non-discrimination**, **safety and quality care**, **choose alternative treatment options**, **choose source for obtaining medicines or tests**, **proper referral and transfer**, **protection in clinical trials**, **protection in biomedical and health research**, **taking discharge of patient or receiving body of deceased from hospital** (hospitals cannot detain a patient or body for non-payment), **patient education**, and to **be heard and seek redressal**.
+> - **Supreme Court judgment in Common Cause v. Union of India (2018)** recognised the **right to die with dignity** as part of **Article 21** (right to life) – permitting **passive euthanasia** (withdrawing or withholding life-sustaining treatment) and recognising **advance directives (living wills)**; the procedure was **simplified in January 2023** (living will signed before two witnesses and **attested by a notary or gazetted officer**, with decisions reviewed by **primary and secondary medical boards** in the hospital, and no longer requiring a magistrate's approval). **Active euthanasia** (giving a substance to cause death) remains **illegal** in India.
+> - **MoHFW draft guidelines (2024)** on **withdrawal of life support in terminally ill patients** further describe processes in ICUs.
+> - **Mental Healthcare Act, 2017** – right to access mental health care, **advance directives for mental health treatment**, **nominated representatives**.
+> - **Free legal aid** – under the **Legal Services Authorities Act, 1987**, **National, State and District Legal Services Authorities (NALSA, SLSA, DLSA)** provide **free legal services** to eligible persons, including women, children, persons with disabilities, members of SC/ST communities, victims of disasters, industrial workmen, persons in custody, and people with low income; **Lok Adalats** settle disputes; toll-free **NALSA helpline 15100**.
+> - **Consumer Protection Act, 2019** – patients can file complaints about deficiency in medical services with consumer commissions.
+> - **NDPS Act amendment, 2014** created **Essential Narcotic Drugs** (including **morphine**, fentanyl, methadone) with simplified rules so that **recognised medical institutions (RMIs)** can stock and dispense them – improving access to **oral morphine** for pain relief.
+
+- **Legal matters patients and families often need help with**:
+  - **Wills** – a will states how a person's property should be distributed after death; in India, a will must be in writing, **signed by the testator** and **attested by two witnesses**; registration is optional but advisable; a doctor's certificate of **sound mind** may help prevent later disputes. Encourage patients to make wills early to protect dependants (especially women and children) from property disputes.
+  - **Nomination** in bank accounts, insurance, provident fund and investments.
+  - **Guardianship** of minor children – naming a guardian in the will.
+  - **Power of attorney** – authorising someone to manage financial or property matters (ends at death; does not cover medical decisions unless specified under applicable law).
+  - **Advance directives / living wills** – documenting treatment preferences and appointing a decision-maker if the person loses capacity (see above).
+  - **Succession and inheritance** – succession certificates, legal heir certificates for claiming dues after death.
+  - **Death registration** – under the **Registration of Births and Deaths Act, 1969** (amended 2023 – digital registration), deaths must be registered within **21 days**; the **Medical Certificate of Cause of Death (MCCD)** is issued by the attending doctor for institutional deaths. Death certificates are needed for insurance, pensions, property transfer and family benefits.
+  - **Employment rights** – leave, protection from dismissal, compassionate appointment (government jobs) for dependants.
+  - **Domestic violence and elder abuse** – the **Protection of Women from Domestic Violence Act, 2005**; **Maintenance and Welfare of Parents and Senior Citizens Act, 2007** (tribunals for maintenance of elderly parents).
+- **Role of health workers**: inform patients about their rights; help them **access legal aid**; document capacity and wishes accurately; never witness legal documents in ways that conflict with institutional policy; refer to social workers and legal aid services.
+
+## 5. Documentation for benefits
+- **Common documents needed** for schemes, pensions, disability benefits and legal processes (India):
+
+| Document | Uses |
+|---|---|
+| **Aadhaar card** | Identity, e-KYC, linking to schemes and bank accounts (DBT) |
+| **Ration card** (NFSA/AAY/BPL) | Proof of economic status, food security, PM-JAY eligibility |
+| **Voter ID, PAN card, passport, driving licence** | Identity and address proof |
+| **Income certificate** | Eligibility for pensions, financial aid (issued by tehsildar/revenue office) |
+| **Domicile/residence certificate** | State scheme eligibility |
+| **Caste certificate** (SC/ST/OBC) | Specific schemes and reservations |
+| **Age proof** (birth certificate, school certificate) | Old-age pension, senior citizen benefits |
+| **Bank account details (passbook) linked to Aadhaar** | Direct Benefit Transfer (DBT) of pensions and allowances |
+| **Disability certificate/UDID card** | Disability pension, concessions, devices, reservations |
+| **Medical certificates and reports** | Diagnosis, treatment estimates (for financial aid), fitness or incapacity |
+| **Treatment cost estimate** on hospital letterhead | RAN, CM relief fund, NGO aid applications |
+| **Death certificate** | Family benefit, insurance, pensions, property |
+| **Legal heir/succession certificate** | Claiming dues and property after death |
+| **Widow certificate / husband's death certificate** | Widow pension |
+| **Photographs** | Applications and ID cards |
+| **e-Shram card, ESIC e-Pehchan, PM-JAY (Ayushman) card** | Worker and health scheme benefits |
+
+- **Practical tips for helping families with documents**:
+  - Make a **checklist** for each scheme (Unit 5 resource directory).
+  - Help families keep a **document folder** (originals and photocopies) and **digital copies** (e.g. **DigiLocker**).
+  - Ensure **names and dates of birth match** across documents (spelling differences cause rejections); help with corrections.
+  - Medical certificates should include **diagnosis, prognosis/disability, treatment required and cost estimate**, signed and stamped by the doctor with registration number.
+  - **Attestation** (self-attested or gazetted officer) as required.
+  - Keep **acknowledgement receipts** of applications and follow up.
+  - Respect **privacy** – collect only what is needed, store securely, return originals promptly.
+
+## 6. Preparing a resource directory
+- **Resource directory** – an up-to-date list of **services, schemes and organisations** that patients and families can use, organised for quick reference by staff and families.
+- **Contents**:
+  - **Medical services** – palliative care units, home care teams, hospices, pain clinics, mental health services, rehabilitation centres, dialysis units, ambulance services (108/102), blood banks, pharmacies with oral morphine availability.
+  - **Social services** – social welfare offices, disability boards, pension offices, CSCs.
+  - **Financial assistance** – government funds, hospital poor patient funds, NGOs and trusts, CSR programmes.
+  - **NGOs and support groups** – disease-specific groups, caregiver groups, bereavement services, children's services.
+  - **Equipment loans** – wheelchairs, beds, air mattresses, oxygen concentrators.
+  - **Accommodation and transport** – dharamshalas, patient guest houses, transport assistance.
+  - **Legal aid** – DLSA, NALSA helpline 15100, lawyers offering pro bono services.
+  - **Helplines** – emergency **112**, ambulance **108/102**, **Tele-MANAS 14416**, PM-JAY **14555**, women's helpline **181**, child helpline **1098**, senior citizens' helpline **Elderline 14567**, NALSA **15100**.
+  - **Faith and community resources** – chaplains and faith leaders willing to visit, community kitchens.
+- **Entry format for each resource**: **name**, **type of service**, **eligibility criteria**, **services provided**, **cost**, **how to access/referral process**, **documents required**, **address and map**, **contact person, phone, email, website**, **hours**, **languages**, **date last verified**.
+- **Maintaining the directory**:
+  - Verify entries **at least every 6–12 months** (phone numbers and schemes change).
+  - Assign a responsible person (often the social worker).
+  - Make it **accessible** – printed copies at nursing stations and help desks, digital version on the hospital intranet, simple leaflets for families in local languages.
+  - Collect **feedback** from families about the usefulness of services.
+  - Note **outcomes of referrals** to identify reliable partners.
+
+## Summary
+- Social protection (ILO R202, SDG 1.3) supports people through illness; in India, families can use PM-JAY and state schemes, RAN and HMDG, relief funds, rare disease and dialysis programmes, free drugs and diagnostics, Jan Aushadhi, Ni-kshay Poshan Yojana, NSAP pensions (old-age, widow, disability, family benefit), state pensions, food security, PMJJBY and PMSBY, e-Shram, ESIC and child and women's schemes; help with eligibility, offices, documents, certificates and follow-up.
+- The UNCRPD's social model defines disability; India's RPwD Act 2016 recognises 21 disabilities with benchmark disability at 40 %; UDID cards are applied for online and certified by medical boards; benefits include pensions, reservations, assistive devices (ADIP/ALIMCO), concessions, tax deductions and National Trust guardianship.
+- NGOs provide palliative care, financial aid, accommodation, nutrition, counselling, children's support, legal aid and equipment; verify organisations, use formal referrals with consent, avoid conflicts of interest and guide crowdfunding carefully.
+- Patients' rights include information, consent, privacy, dignity, second opinion, records, pain relief and redress; India's 17-right Charter, the 2018 Common Cause judgment (passive euthanasia and living wills, simplified in 2023), the Mental Healthcare Act, free legal aid (NALSA 15100), consumer protection and the NDPS 2014 amendment support patients; families may need wills, nominations, guardianship, powers of attorney, advance directives, succession documents and death registration within 21 days.
+- Benefits require documents such as Aadhaar, ration card, ID, income, domicile, caste and age certificates, linked bank accounts, disability certificates, medical certificates and estimates, death and legal heir certificates; keep folders and DigiLocker copies, ensure consistent details and follow up.
+- A resource directory lists medical, social, financial, NGO, equipment, accommodation, legal, helpline and faith resources with eligibility, access, documents, contacts and verification dates, kept updated and accessible in local languages.
+
+## Check your understanding
+1. What is a social protection floor?
+2. Name four NSAP pension or benefit schemes and their target groups.
+3. List four government schemes that help with treatment costs in India.
+4. Define disability according to the UNCRPD and explain the social model.
+5. What is a benchmark disability and how is a UDID card obtained?
+6. List six benefits available to persons with disabilities in India.
+7. List six types of NGO support and three precautions when working with NGOs.
+8. List eight rights in India's Charter of Patients' Rights.
+9. What did the Supreme Court decide in Common Cause v. Union of India (2018), and how was the procedure simplified in 2023?
+10. Who is eligible for free legal aid and how can it be accessed?
+11. What are the requirements for a valid will in India and why should patients make one?
+12. List ten documents commonly needed to access benefits.
+13. What information should each entry in a resource directory contain?
+14. List eight helplines that should be in a resource directory.
+
+## Answers
+1. A nationally defined set of basic social security guarantees (ILO R202) ensuring basic income security across the life course and access to essential health care.
+2. Any four: Indira Gandhi National Old Age Pension (BPL 60+), Widow Pension (BPL widows 40–79), Disability Pension (BPL 18–79 with 80 %+ disability), National Family Benefit Scheme (BPL family on death of breadwinner aged 18–59).
+3. Any four: PM-JAY and state schemes, Rashtriya Arogya Nidhi and HMDG, PM and CM relief funds, National Programme for Rare Diseases, PM National Dialysis Programme, Free Drugs and Diagnostics, Jan Aushadhi.
+4. Long-term physical, mental, intellectual or sensory impairments which, interacting with barriers, hinder full and equal participation; the social model recognises that society's barriers, not only the impairment, cause disability.
+5. 40 % or more of a specified disability certified by a medical authority; apply online on the UDID portal with photo, ID, address proof and medical records, followed by medical board assessment and issue of the certificate and card.
+6. Any six: disability pension, 4 % job and 5 % higher education reservation, ADIP assistive devices, railway and bus concessions, income tax deductions (80U, 80DD), scholarships, accessibility measures, National Trust guardianship and Niramaya insurance.
+7. Support – palliative home care, financial aid, accommodation, nutrition, counselling and groups, children's support, legal aid, equipment loans (any six); precautions – verify the organisation, use formal referral with consent and confidentiality, avoid conflicts of interest, guide crowdfunding carefully.
+8. Any eight: information, records and reports, emergency care, informed consent, confidentiality and dignity, second opinion, transparency in rates, non-discrimination, safety and quality, alternative treatment options, choice of source for medicines and tests, proper referral and transfer, protection in clinical trials and research, discharge or receiving the body without detention, patient education, being heard and seeking redress.
+9. It recognised the right to die with dignity under Article 21, permitting passive euthanasia and living wills; in 2023 living wills needed only two witnesses and attestation by a notary or gazetted officer, with hospital primary and secondary medical boards, without a magistrate's approval.
+10. Women, children, persons with disabilities, SC/ST members, disaster victims, industrial workmen, persons in custody and low-income people; through NALSA, State and District Legal Services Authorities, Lok Adalats and the NALSA helpline 15100.
+11. Written, signed by the testator and attested by two witnesses (registration optional); it protects dependants from property disputes and allows naming guardians for children.
+12. Any ten: Aadhaar, ration card, voter ID or PAN, income certificate, domicile certificate, caste certificate, age proof, Aadhaar-linked bank account, disability certificate or UDID, medical certificates and reports, cost estimates, death certificate, legal heir certificate, widow certificate, photographs, e-Shram, ESIC or Ayushman cards.
+13. Name, type of service, eligibility, services, cost, access and referral process, documents required, address, contact person and details, hours, languages, date last verified.
+14. Any eight: 112 emergency, 108/102 ambulance, Tele-MANAS 14416, PM-JAY 14555, women's helpline 181, child helpline 1098, Elderline 14567, NALSA 15100.
+
+=== Practical Guide – Psychosocial & Spiritual Care
+## How to use this guide
+Practise these activities in pairs or small groups using role-play scenarios, then under supervision with real patients when your supervisor agrees. ★ marks steps that are essential for safety, respect and ethics – missing a ★ step is an automatic fail in assessment. Always obtain consent, maintain confidentiality and debrief after emotionally difficult role-plays.
+
+## Activity 1 – Psychosocial assessment interview
+**Scenario:** Mrs Lakshmi, 52, has advanced ovarian cancer and was admitted with bowel obstruction. She is quiet and tearful. Her husband is a daily-wage worker; they have a 15-year-old son.
+**You need:** private space, psychosocial assessment template, HADS and Distress Thermometer forms, tissues.
+1. ★ Introduce yourself, explain the purpose and ask permission; ensure privacy.
+2. Begin with open questions: "How have things been for you?" "What do you understand about your illness?"
+3. Assess mood and coping – use HADS or the Distress Thermometer and problem list; listen for hopelessness, guilt and wish to die.
+4. ★ If there are signs of severe depression or hopelessness, ask directly and sensitively about suicidal thoughts and act on the answer.
+5. Explore social needs – family, caregiving, son's schooling, income, debts, scheme eligibility, housing.
+6. Explore spiritual needs using FICA (Activity 3).
+7. Ask about information preferences and who should be involved in decisions.
+8. Summarise what you heard and agree priorities with her.
+9. ★ Document findings, scores and actions; refer to the doctor, social worker, counsellor or chaplain as needed, with consent.
+
+**Common mistakes:** asking only closed questions, giving false reassurance, skipping the suicide question when indicated, not acting on screening results.
+
+## Activity 2 – Family meeting role-play
+**Scenario:** Mr Arjun, 78, has end-stage heart failure with repeated ICU admissions; he previously said he wants to die at home. His son wants "everything done"; his daughter wants him home.
+**Roles:** team lead (doctor), nurse, social worker, son, daughter, wife, observer.
+1. Hold a team pre-meeting: agree on medical facts, prognosis, options and who leads.
+2. ★ Check who the patient wants involved and confirm the legal decision-maker if he lacks capacity.
+3. Arrange a private room, chairs, tissues and an interpreter if needed.
+4. Introduce everyone and state the purpose.
+5. Ask the family what they understand.
+6. Give information clearly with a warning shot; pause for emotions; respond using NURSE.
+7. ★ Explore what Mr Arjun valued and said he wanted – focus on his wishes, not on asking the family to "decide".
+8. Discuss options (ICU readmission vs comfort-focused care at home with palliative support) and make a recommendation.
+9. Address practical needs – home care, equipment, medicines, caregiver support, finances.
+10. Summarise decisions and next steps; agree on a family spokesperson and follow-up.
+11. ★ Document attendees, discussion, decisions and disagreements.
+12. Observer gives feedback using a checklist.
+
+**Common mistakes:** no team pre-meeting, jargon, taking sides, letting one family member dominate, no summary or documentation.
+
+## Activity 3 – Spiritual history using FICA
+**Scenario:** Mr Farhan, 64, with motor neurone disease, says, "Allah is testing me, but I can't pray properly anymore."
+1. ★ Ask permission to discuss beliefs and choose a quiet moment.
+2. **F** – "Do you have faith or beliefs that help you through difficult times?"
+3. **I** – "How important is your faith to you now? Does it affect any decisions about your care?"
+4. **C** – "Are you part of a community – a mosque or group – that supports you?"
+5. **A** – "How would you like us to support your faith while you are here?"
+6. Listen for distress (inability to pray, guilt) and respond with presence and acknowledgement.
+7. Plan practical support – help with ablution (wudu) or dry ablution (tayammum) as he wishes, positioning towards Qibla, prayer timing, an imam's visit, Qur'an recitation audio.
+8. ★ Respect his beliefs without imposing your own; arrange referral only with his consent.
+9. Document the spiritual history and care plan.
+
+**Common mistakes:** skipping the topic because of personal discomfort, assuming practices without asking, offering clichés, proselytising.
+
+## Activity 4 – Preparing a resource directory
+**You need:** template, internet access and phone, list of local services.
+1. Choose categories: medical, palliative and home care, social welfare offices, financial assistance, NGOs and support groups, equipment loans, accommodation and transport, legal aid, helplines, faith resources.
+2. For each category, identify at least two local resources.
+3. ★ Verify each entry by phone or official website: eligibility, services, cost, access, documents, contacts, hours and languages.
+4. Record the date verified.
+5. Prepare a one-page family leaflet in the local language with key helplines and contacts.
+6. Present the directory to the team and agree who will update it every 6–12 months.
+
+**Common mistakes:** copying outdated lists without checking, missing eligibility or document details, no update plan.
+
+## Self-check: am I ready?
+- [ ] I can explain total pain and the whole-person approach to care.
+- [ ] ★ I can recognise anxiety, depression, delirium and suicide risk and know when and how to refer.
+- [ ] I can use HADS, the Distress Thermometer and other screening tools appropriately.
+- [ ] I can support patients with body-image changes and loss of role with dignity-conserving care.
+- [ ] I can assess financial, family, children's, work and stigma-related social needs.
+- [ ] I can respond to collusion respectfully while protecting the patient's autonomy.
+- [ ] ★ I can take a spiritual history using FICA and respect diverse religious practices.
+- [ ] I can listen actively and respond to emotions using NURSE.
+- [ ] I understand basic counselling principles, SPIKES and the limits of my role.
+- [ ] ★ I can participate in and help organise a family meeting.
+- [ ] I can describe support groups and volunteer roles and boundaries.
+- [ ] I can guide families to government schemes, disability benefits, NGOs and legal aid, and help prepare documents.
+- [ ] I can prepare and maintain a resource directory.
+
+## References and further reading
+- Cherny N, Fallon M, Kaasa S, Portenoy R, Currow D (eds). *Oxford Textbook of Palliative Medicine*. Oxford University Press.
+- Pallium India. Psychosocial care and community palliative care training modules.
+- WHO. *Integrating palliative care and symptom relief into primary health care* (2018); *Planning and implementing palliative care services* (2016); WHO definition of palliative care.
+- Puchalski C, Vitillo R, Hull S, Reller N. Improving the spiritual dimension of whole person care: reaching national and international consensus. *Journal of Palliative Medicine* 2014.
+- EAPC Task Force on Spiritual Care in Palliative Care – definitions and competencies.
+- Chochinov HM. *Dignity Therapy: Final Words for Final Days*. Oxford University Press.
+- Zigmond AS, Snaith RP. The Hospital Anxiety and Depression Scale. *Acta Psychiatrica Scandinavica* 1983.
+- Baile WF et al. SPIKES – a six-step protocol for delivering bad news. *The Oncologist* 2000.
+- Government of India. RPwD Act 2016; Mental Healthcare Act 2017; Charter of Patients' Rights (2019); NSAP guidelines; National Programme for Palliative Care.
+
+**Alignment:** EAPC core competencies in psychosocial and spiritual care; WHO palliative care framework; NICE supportive and palliative care guidance; Indian NPPC and Kerala community palliative care models.

@@ -1,0 +1,1058 @@
+SUBJECT: Disaster Management, Triage & Mass Casualty
+
+=== Unit 1 – Disaster Basics: Study Notes
+## What you will learn in this unit
+- Key terms – hazard, vulnerability, capacity, risk, emergency and disaster
+- Types and classification of disasters
+- India's hazard profile – natural and human-made hazards
+- The disaster management cycle – mitigation, preparedness, response and recovery
+- The Disaster Management Act, 2005 and the NDMA, SDMA and DDMA
+- The Sendai Framework for Disaster Risk Reduction 2015–2030
+
+> Why this matters to you: disasters can strike any community without warning – floods, cyclones, earthquakes, fires, building collapses, chemical leaks, epidemics. Health workers are always among the first responders. Understanding how disasters happen and how they are managed helps you prepare, protect yourself and save the maximum number of lives.
+
+## 1. Key terms
+- **Hazard** – a process, phenomenon or human activity that **may cause loss of life, injury or other health impacts, property damage, social and economic disruption or environmental degradation** (UNDRR, 2017). Examples: earthquake, cyclone, flood, industrial chemical release.
+- **Exposure** – the situation of people, infrastructure, housing and assets located in **hazard-prone areas**.
+- **Vulnerability** – the conditions (physical, social, economic and environmental) that **increase the susceptibility** of a community to the impact of hazards – e.g. poor-quality housing, poverty, lack of awareness, older age, disability, weak health systems.
+- **Capacity** – the **strengths, attributes and resources** available within a community or organisation to manage and reduce disaster risks and strengthen resilience – e.g. trained responders, early warning systems, cyclone shelters, insurance, social networks.
+- **Disaster risk** – the potential loss of life, injury or destroyed or damaged assets which could occur in a given period. Commonly expressed as:
+  - **Risk = Hazard × Exposure × Vulnerability ÷ Capacity** (a conceptual formula).
+  - A strong earthquake in an empty desert causes little loss (low exposure); a moderate earthquake in a crowded city with weak buildings can cause huge loss (high exposure and vulnerability).
+- **Emergency** – a situation that threatens life, property or the environment and requires **urgent action**, usually manageable with **local resources** (e.g. a road traffic accident with a few casualties).
+- **Disaster** – "a **serious disruption of the functioning of a community or society** at any scale due to hazardous events interacting with conditions of exposure, vulnerability and capacity, leading to **human, material, economic and environmental losses and impacts**" (UNDRR) – typically **exceeding the ability of the affected community to cope using its own resources**, requiring external assistance.
+  - **Disaster Management Act, 2005 (India)** definition: "a **catastrophe, mishap, calamity or grave occurrence** in any area, arising from **natural or man-made causes**, or by accident or negligence, which results in **substantial loss of life or human suffering or damage to, and destruction of, property, or damage to, or degradation of, environment**, and is of such a nature or magnitude as to be **beyond the coping capacity of the community** of the affected area".
+- **Mass casualty incident (MCI)** – an event that produces **more casualties than the available local resources can manage using routine procedures** – the number depends on local capacity (e.g. 10 casualties may overwhelm a rural health centre, while a large city hospital may manage 50).
+- **Resilience** – the ability of a system, community or society exposed to hazards to **resist, absorb, accommodate, adapt to, transform and recover** from the effects of a hazard in a timely and efficient manner.
+- **Disaster risk reduction (DRR)** – preventing new and reducing existing disaster risk and managing residual risk, contributing to resilience and sustainable development.
+- **Disaster management** – the organisation, planning and application of measures for **preparing for, responding to and recovering from** disasters.
+
+## 2. Types of disasters
+- **Classification by origin**:
+
+| Group | Sub-type | Examples |
+|---|---|---|
+| **Natural – geophysical** | Earthquakes, volcanoes, landslides (dry), tsunamis | **Bhuj earthquake 2001**, **Indian Ocean tsunami 2004**, **Türkiye–Syria earthquake 2023** |
+| **Natural – hydrological** | **Floods** (riverine, flash, urban), landslides (wet), avalanches | **Kerala floods 2018**, **Uttarakhand (Kedarnath) flash floods 2013**, **Pakistan floods 2022**, **Wayanad landslides 2024** |
+| **Natural – meteorological** | **Cyclones (hurricanes, typhoons)**, storms, cold waves, **heat waves**, lightning | **Odisha super cyclone 1999**, **Cyclone Phailin 2013**, **Cyclone Amphan 2020**, heat waves of 2024 |
+| **Natural – climatological** | **Droughts**, wildfires, glacial lake outburst floods (GLOF) | Droughts in Maharashtra, Australian bushfires 2019–20, **Sikkim GLOF 2023** |
+| **Natural – biological** | **Epidemics and pandemics**, insect infestations | **COVID-19 pandemic (2020–2023)**, plague (Surat 1994), Nipah outbreaks, locust swarms 2020 |
+| **Human-made (anthropogenic) – technological/industrial** | **Chemical leaks**, explosions, nuclear and radiation accidents, **building and bridge collapses**, dam failures | **Bhopal gas tragedy 1984**, **Chernobyl 1986**, **Fukushima 2011**, **Visakhapatnam styrene gas leak 2020**, **Morbi bridge collapse 2022** |
+| **Human-made – transport** | Rail, road, air, maritime accidents | **Balasore (Odisha) train collision 2023** |
+| **Human-made – fires** | Urban, industrial, hospital fires, forest fires | Hospital fires during COVID-19; Rajkot gaming zone fire 2024 |
+| **Human-made – conflict and intentional** | **Terrorism**, bomb blasts, armed conflict, **stampedes and crowd disasters** | **Mumbai attacks 2008**, stampedes at religious gatherings |
+| **Complex emergencies** | Combination of conflict, displacement, food insecurity and disease | Refugee crises |
+
+- **Classification by onset**:
+  - **Sudden-onset** (rapid) – earthquakes, flash floods, explosions, cyclones (with some warning).
+  - **Slow-onset (creeping)** – droughts, famine, desertification, epidemics developing over time.
+- **Classification by scale (India's L0–L3 concept in NDMA guidelines)**:
+  - **L0** – normal times, preparedness and capacity building.
+  - **L1** – disasters manageable at the **district level** (with state and centre on standby).
+  - **L2** – disasters requiring **state-level** resources and assistance.
+  - **L3** – **severe disasters** requiring **national/central government** assistance (e.g. a "disaster of severe nature").
+- **Health impacts of disasters**:
+  - **Direct** – deaths, injuries (crush injuries, fractures, burns, drowning, trauma), poisoning.
+  - **Indirect** – **communicable diseases** (diarrhoea, cholera, typhoid, hepatitis A and E, leptospirosis after floods, measles in crowded camps, respiratory infections, vector-borne diseases like malaria and dengue), **malnutrition**, interruption of care for **chronic diseases** (diabetes, dialysis, HIV, TB), maternal and newborn complications, **mental health** problems (acute stress, PTSD, depression, grief), damage to health facilities and loss of health workers.
+  - **Myths**: dead bodies **do not** cause epidemics after natural disasters (they should be managed with dignity, not hurriedly in mass graves); epidemics are not inevitable – they depend on water, sanitation, crowding and vaccination coverage.
+
+## 3. India's hazard profile
+- India is one of the **most disaster-prone countries** in the world due to its geography, climate and population density:
+  - About **59 %** of the land mass is prone to **earthquakes** of moderate to very high intensity (**Seismic Zones II to V**; **Zone V** – highest risk – includes the **Northeast, Jammu and Kashmir, Himachal Pradesh, Uttarakhand, Kutch (Gujarat), parts of Bihar and the Andaman and Nicobar Islands**). The **Bureau of Indian Standards (BIS) 2025 seismic map** introduced a new highest-risk Zone VI covering the entire Himalayan arc – follow the current BIS map.
+  - About **12 %** (over **40 million hectares**) is **flood-prone** – Ganga and Brahmaputra basins (Assam, Bihar, Uttar Pradesh, West Bengal), coastal deltas, urban flooding (Mumbai, Chennai, Bengaluru, Delhi).
+  - About **5,700 km of the 7,500 km coastline** is prone to **cyclones and tsunamis** – the **east coast (Odisha, Andhra Pradesh, West Bengal, Tamil Nadu)** has more frequent and severe cyclones (Bay of Bengal); the west coast (Gujarat, Maharashtra) is also affected.
+  - About **68 %** of the cultivable area is vulnerable to **drought**.
+  - **Hilly areas** – landslides and avalanches (Himalayas, Western Ghats, Northeast).
+  - **Heat waves** – increasingly frequent and severe in north, central and eastern India.
+  - **Lightning** – a leading cause of disaster deaths in India.
+  - **Industrial and chemical hazards** – thousands of **Major Accident Hazard (MAH) units**, chemical industry clusters, oil and gas installations.
+  - **Biological** – epidemics (dengue, cholera, Nipah, avian influenza), the COVID-19 pandemic.
+  - **Crowd disasters** – stampedes at religious and public gatherings.
+  - **Climate change** is increasing the frequency and intensity of floods, cyclones, heat waves and droughts.
+- **Agencies providing early warnings in India**:
+  - **India Meteorological Department (IMD)** – cyclones, heavy rainfall, heat and cold waves, lightning; **colour-coded warnings** (green – no warning; **yellow – be updated/watch**; **orange – be prepared/alert**; **red – take action/warning**).
+  - **Central Water Commission (CWC)** – flood forecasting.
+  - **Indian National Centre for Ocean Information Services (INCOIS)** – tsunami early warning (Indian Tsunami Early Warning Centre, Hyderabad) and ocean state forecasts.
+  - **National Centre for Seismology (NCS)** – earthquake monitoring.
+  - **Geological Survey of India (GSI)** – landslides.
+  - **Snow and Avalanche Study Establishment / Defence Geoinformatics Research Establishment** – avalanches.
+  - **Integrated Disease Surveillance Programme (IDSP/IHIP)** – disease outbreaks.
+  - **Common Alerting Protocol (CAP)-based Integrated Alert System ("SACHET")** – NDMA's system that sends **location-based SMS and cell broadcast alerts** to mobile phones.
+
+## 4. The disaster management cycle
+- **Disaster management cycle** – a continuous process of activities before, during and after disasters:
+
+| Phase | When | Aim | Examples of activities |
+|---|---|---|---|
+| **Mitigation (prevention)** | Before – long-term | **Reduce or eliminate** the impact of hazards | **Building codes** and earthquake-resistant construction, retrofitting hospitals and schools, flood embankments and drainage, land-use planning (no building in flood plains), mangrove and forest protection, cyclone shelters, **structural** (engineering) and **non-structural** (laws, policies, awareness, insurance) measures |
+| **Preparedness** | Before – near term | **Be ready to respond** effectively | **Disaster plans** (hospital, district, community), **early warning systems**, **training and mock drills**, stockpiling supplies, emergency communication systems, **evacuation plans**, community awareness, **resource inventories** (India Disaster Resource Network – IDRN) |
+| **Response** | During and immediately after | **Save lives**, reduce suffering, meet basic needs | **Search and rescue**, **triage and emergency medical care**, evacuation, relief camps, food, water, sanitation, shelter, **disease surveillance**, communication, **management of the dead**, psychosocial first aid |
+| **Recovery** (rehabilitation and reconstruction) | After – weeks to years | **Restore and improve** | Restoring services and livelihoods, rebuilding houses and infrastructure, **"Build Back Better"** (making communities safer than before), long-term health and mental health care, lessons learned |
+
+- **Additional terms**: **relief** (immediate assistance), **rehabilitation** (restoring basic services), **reconstruction** (permanent rebuilding), **development** (long-term progress that should integrate DRR).
+- **Shift in approach**: worldwide and in India, the focus has moved from **relief-centric, reactive** response to **proactive, prevention- and preparedness-centred disaster risk reduction** – because investment in DRR saves lives and money (estimates suggest every **$1 invested** in risk reduction saves **$4–$15** in avoided losses).
+- **Success example**: **Odisha cyclone management** – the 1999 super cyclone killed about **10,000 people**; with better early warning, cyclone shelters, community volunteers and evacuation of over a million people, **Cyclone Phailin (2013)** and **Cyclone Fani (2019)** caused far fewer deaths (**around 44 and 64** respectively) – recognised by the UN as a model.
+
+## 5. The Disaster Management Act, 2005 and institutions
+- **Disaster Management Act, 2005** – enacted after the **2004 Indian Ocean tsunami**; provides the **legal and institutional framework** for disaster management in India; **amended in 2025** (Disaster Management (Amendment) Act, 2025) to strengthen the NDMA and SDMAs, create national and state **disaster databases**, and provide for **Urban Disaster Management Authorities** in state capitals and large cities.
+- **Institutional structure**:
+
+| Level | Body | Chair | Main functions |
+|---|---|---|---|
+| **National** | **National Disaster Management Authority (NDMA)** | **Prime Minister** (Vice-Chairperson and members appointed) | Lays down **policies, plans and guidelines**; approves the **National Disaster Management Plan (NDMP)**; coordinates enforcement |
+| **National** | **National Executive Committee (NEC)** | **Union Home Secretary** | Assists NDMA; prepares the national plan; coordinates response |
+| **National** | **National Crisis Management Committee (NCMC)** | **Cabinet Secretary** | Coordinates response to major crises |
+| **National** | **Ministry of Home Affairs (MHA)** | — | **Nodal ministry** for disaster management (except drought – Ministry of Agriculture; epidemics – Ministry of Health and Family Welfare; other specific nodal ministries for specific disasters, e.g. chemical – Environment; nuclear – Department of Atomic Energy) |
+| **National** | **National Disaster Response Force (NDRF)** | Director General | **Specialised response force** (raised in 2006) – **16 battalions** (from BSF, CRPF, CISF, ITBP, SSB, Assam Rifles) trained for search and rescue, collapsed structure search and rescue (CSSR), flood rescue, CBRN emergencies, medical first response; also deployed internationally (Nepal 2015, Türkiye 2023) |
+| **National** | **National Institute of Disaster Management (NIDM)** | — | Training, research, documentation, capacity building |
+| **State** | **State Disaster Management Authority (SDMA)** | **Chief Minister** | State policy and **State Disaster Management Plan** |
+| **State** | **State Executive Committee (SEC)** | **Chief Secretary** | Implements state plan |
+| **State** | **State Disaster Response Force (SDRF)** | — | State-level response force |
+| **District** | **District Disaster Management Authority (DDMA)** | **District Collector/District Magistrate/Deputy Commissioner** (co-chair – elected representative of the local authority; in tribal areas the Chief Executive Member of the district council) | **District Disaster Management Plan**, coordination of response, **District Emergency Operations Centre (DEOC)**, resource inventory, early warning dissemination, community training |
+| **Local** | Panchayats and urban local bodies | — | Community-level preparedness, relief distribution, local plans |
+
+- **Funding**: **National Disaster Response Fund (NDRF – fund)** and **State Disaster Response Fund (SDRF – fund)** for immediate relief; **National and State Disaster Mitigation Funds (NDMF/SDMF)** for mitigation (following the **15th Finance Commission**); norms for assistance (e.g. ex gratia to families of the deceased).
+- **Key policy documents**: **National Policy on Disaster Management (2009)**; **National Disaster Management Plan (NDMP, 2016, revised 2019)** – the first national plan aligned with the **Sendai Framework**; NDMA **guidelines** on specific hazards and on **Hospital Safety (2016)**, **Medical Preparedness and Mass Casualty Management (2007)**, **Psychosocial Support and Mental Health Services in Disasters (2009)**, **Management of Biological Disasters (2008)**, **Chemical Disasters (2007)**, **Nuclear and Radiological Emergencies (2009)**, **Heat Waves (2016, updated 2019)**, **Incident Response System (2010)** (Unit 3).
+- **Prime Minister's Ten-Point Agenda on DRR (2016)** – includes ensuring all development sectors imbibe DRR principles, risk coverage for all, women's leadership in DRR, global risk mapping, harnessing technology, a network of universities, social media and mobile technologies, building local capacity, learning from every disaster, and cohesive international response.
+- **Coalition for Disaster Resilient Infrastructure (CDRI)** – launched by India in **2019** – an international partnership promoting resilient infrastructure.
+- **Health sector roles**: the **Ministry of Health and Family Welfare** – **Emergency Medical Relief (EMR) Division** coordinates health response; state health departments, district health officers; the **Integrated Disease Surveillance Programme** for outbreaks; the **National Centre for Disease Control (NCDC)**; hospitals must have disaster plans (NABH standards).
+
+## 6. The Sendai Framework for Disaster Risk Reduction 2015–2030
+- Adopted at the **Third UN World Conference on Disaster Risk Reduction** in **Sendai, Japan, in March 2015**, endorsed by the UN General Assembly; it succeeded the **Hyogo Framework for Action (2005–2015)**.
+- **Expected outcome**: "The **substantial reduction of disaster risk and losses** in lives, livelihoods and health and in the economic, physical, social, cultural and environmental assets of persons, businesses, communities and countries."
+- **Four priorities for action**:
+  1. **Understanding disaster risk** – risk assessment, data, mapping, research, awareness.
+  2. **Strengthening disaster risk governance** to manage disaster risk – laws, institutions, plans, coordination.
+  3. **Investing in disaster risk reduction for resilience** – structural and non-structural measures, resilient health facilities, schools, social protection.
+  4. **Enhancing disaster preparedness for effective response and to "Build Back Better"** in recovery, rehabilitation and reconstruction.
+- **Seven global targets** (by 2030, compared with 2005–2015):
+  - **(a)** Substantially **reduce global disaster mortality**.
+  - **(b)** Substantially **reduce the number of affected people**.
+  - **(c)** **Reduce direct economic loss** in relation to GDP.
+  - **(d)** Substantially **reduce damage to critical infrastructure and disruption of basic services**, including **health and educational facilities**.
+  - **(e)** Substantially **increase the number of countries with national and local DRR strategies** (by 2020).
+  - **(f)** Substantially **enhance international cooperation** to developing countries.
+  - **(g)** Substantially **increase the availability of and access to multi-hazard early warning systems** and disaster risk information.
+- **Health in the Sendai Framework** – strong emphasis on **health resilience**: safe hospitals, health workforce training, integrating DRR into health care, protecting people with chronic diseases and disabilities. The **Bangkok Principles (2016)** guide implementation of the health aspects of the Sendai Framework. WHO's **Health Emergency and Disaster Risk Management (Health EDRM) Framework (2019)** applies these principles to the health sector.
+- **Related global frameworks**: **Sustainable Development Goals (2015)** (targets on disaster resilience in SDGs 1, 11 and 13), the **Paris Agreement on climate change (2015)**, the **International Health Regulations (2005)** for public health emergencies, and the **UN "Early Warnings for All" initiative (2022)** aiming for every person to be protected by early warning systems by **2027**.
+- **Guiding principles** of the Sendai Framework include **primary responsibility of states**, **all-of-society engagement**, protection of persons and their assets, **inclusive participation** (women, children, persons with disabilities, older persons, indigenous peoples), **multi-hazard approach**, coherence with development and climate policies, and **"Build Back Better"**.
+
+## Summary
+- Hazards become disasters through exposure and vulnerability, reduced by capacity (Risk = Hazard × Exposure × Vulnerability ÷ Capacity); disasters are serious disruptions beyond a community's coping capacity; mass casualty incidents overwhelm local medical resources; resilience and DRR reduce risk.
+- Disasters are natural (geophysical, hydrological, meteorological, climatological, biological) or human-made (industrial, transport, fires, conflict, stampedes, complex emergencies), sudden or slow-onset, and classified L0–L3 by scale in India; health impacts include injuries, communicable diseases, malnutrition, interrupted chronic care and mental health problems; dead bodies do not cause epidemics.
+- India is highly disaster-prone: about 59 % earthquake-prone, 12 % flood-prone, 5,700 km of coastline cyclone- and tsunami-prone, 68 % of cultivable area drought-prone, plus landslides, heat waves, lightning, industrial hazards, epidemics and crowd disasters; IMD, CWC, INCOIS, NCS, GSI, IDSP and SACHET provide warnings.
+- The disaster management cycle comprises mitigation, preparedness, response and recovery ("Build Back Better"), with a shift from relief to risk reduction, as shown by Odisha's cyclone success.
+- The Disaster Management Act 2005 (amended 2025) created the NDMA (Prime Minister), NEC, SDMAs (Chief Ministers), DDMAs (District Collectors), NDRF, SDRF, NIDM and response and mitigation funds, with the MHA as nodal ministry and the NDMP and hazard-specific guidelines.
+- The Sendai Framework 2015–2030 has four priorities (understanding risk, governance, investment, preparedness and Build Back Better) and seven targets (mortality, affected people, economic loss, infrastructure and services, strategies, cooperation, early warning), with strong health resilience elements supported by the Bangkok Principles and WHO Health EDRM.
+
+## Check your understanding
+1. Define hazard, vulnerability, capacity and disaster risk.
+2. Distinguish an emergency, a disaster and a mass casualty incident.
+3. Classify disasters by origin with two examples of each type.
+4. What are the L0–L3 levels in Indian disaster management?
+5. List six health impacts of disasters and correct one common myth.
+6. Describe India's hazard profile with approximate percentages.
+7. Name five early warning agencies in India and the IMD colour codes.
+8. Describe the four phases of the disaster management cycle with two activities each.
+9. Explain "Build Back Better".
+10. Why was Odisha's cyclone response successful?
+11. Describe the institutional structure under the Disaster Management Act, 2005.
+12. What is the NDRF and what does it do?
+13. List the four priorities and seven targets of the Sendai Framework.
+14. How does the Sendai Framework address health?
+
+## Answers
+1. Hazard – a process or activity that may cause loss of life, injury, damage or disruption; vulnerability – conditions that increase susceptibility to hazards; capacity – strengths and resources to manage risk; disaster risk – potential losses in a given period, conceptually hazard × exposure × vulnerability ÷ capacity.
+2. An emergency needs urgent action but is manageable with local resources; a disaster seriously disrupts a community beyond its coping capacity; a mass casualty incident produces more casualties than local medical resources can manage routinely.
+3. Geophysical (earthquake, tsunami), hydrological (flood, landslide), meteorological (cyclone, heat wave), climatological (drought, GLOF), biological (pandemic, plague), technological (Bhopal gas leak, building collapse), transport (train collision), conflict (terror attacks, stampedes).
+4. L0 – normal times and preparedness; L1 – manageable at district level; L2 – requiring state resources; L3 – severe disasters requiring national assistance.
+5. Any six: deaths and injuries, communicable diseases, malnutrition, interrupted chronic disease care, maternal and newborn complications, mental health problems, damage to health facilities; myth – dead bodies after natural disasters do not cause epidemics.
+6. About 59 % of land earthquake-prone, 12 % flood-prone, 5,700 of 7,500 km of coastline cyclone- and tsunami-prone, 68 % of cultivable land drought-prone, plus landslides, heat waves, lightning, industrial hazards, epidemics and stampedes.
+7. Any five: IMD, CWC, INCOIS, NCS, GSI, IDSP, SACHET; IMD colours – green no warning, yellow watch, orange be prepared, red take action.
+8. Mitigation (building codes, embankments), preparedness (plans, drills), response (search and rescue, triage), recovery (rebuilding, livelihoods and long-term care).
+9. Using recovery and reconstruction to make communities safer and more resilient than before the disaster.
+10. Strong early warning, cyclone shelters, trained community volunteers and the timely evacuation of over a million people reduced deaths from about 10,000 in 1999 to dozens in Phailin and Fani.
+11. NDMA chaired by the Prime Minister with the NEC (Home Secretary), NCMC (Cabinet Secretary), MHA as nodal ministry, NDRF and NIDM; SDMAs chaired by Chief Ministers with SECs and SDRFs; DDMAs chaired by District Collectors; panchayats and urban local bodies.
+12. The National Disaster Response Force – specialised battalions trained in search and rescue, collapsed structure rescue, flood rescue, CBRN response and medical first response, deployed nationally and internationally.
+13. Priorities – understanding risk, strengthening governance, investing in DRR, enhancing preparedness and Build Back Better; targets – reduce mortality, affected people, economic loss and damage to infrastructure and services, increase DRR strategies, international cooperation and early warning access.
+14. It emphasises resilient health facilities, health workforce training, integration of DRR into health care and protection of people with chronic diseases and disabilities, supported by the Bangkok Principles and WHO Health EDRM.
+
+=== Unit 2 – Triage: Study Notes
+## What you will learn in this unit
+- Principles and ethics of triage
+- The START triage system for adults
+- JumpSTART triage for children
+- Triage categories, colours and tags
+- Secondary triage and other triage systems
+- The casualty clearing station
+
+> Why this matters to you: when there are more injured people than rescuers, you cannot treat everyone at once. Triage lets you find the patients whose lives can be saved by quick action – in seconds. It is one of the most important – and emotionally difficult – skills in disaster care, and it must be practised until it becomes automatic.
+
+## 1. Principles of triage
+- **Triage** – from the French *trier*, "to sort" – the **rapid process of sorting casualties** according to the **urgency of their need for treatment** and the **likelihood of benefit**, when resources are limited.
+- **History**: **Baron Dominique-Jean Larrey**, Napoleon's chief surgeon, introduced systematic sorting of the wounded on the battlefield (early 1800s) – treating the most seriously injured first regardless of rank, and developing "flying ambulances".
+- **Day-to-day triage vs disaster triage**:
+
+| Feature | Everyday (emergency department) triage | Disaster/mass casualty triage |
+|---|---|---|
+| **Goal** | Do the **best for each individual** patient | Do the **greatest good for the greatest number** |
+| **Priority** | Most critically ill patients treated first, including those with low survival chances (full resuscitation) | Patients who will **benefit most from immediate, limited resources**; those with **unsurvivable** injuries may be given comfort care only (expectant) |
+| **Resources** | Adequate | Overwhelmed |
+| **Tools** | Emergency department triage scales – e.g. **Manchester Triage System**, **Emergency Severity Index (ESI)**, **Canadian Triage and Acuity Scale (CTAS)**, **South African Triage Scale**, India – **MoHFW/AIIMS Emergency Triage** guidelines | **START, JumpSTART, SALT, Triage Sieve and Sort, MPTT** |
+
+- **Key principles of mass casualty triage**:
+  - **Rapid** – **30–60 seconds per casualty** in primary triage (START aims for under 60 seconds).
+  - **Simple and reproducible** – uses easily assessed signs (walking, breathing, respiratory rate, perfusion, mental status) without equipment.
+  - **Dynamic and repeated** – patients' conditions change; **re-triage** at every stage (scene, casualty clearing station, transport, hospital).
+  - **Life-saving interventions only during primary triage** – e.g. **open the airway**, **control massive bleeding** (direct pressure, **tourniquet**), **position unconscious breathing patients** – nothing that takes long.
+  - **Triage officer** – an experienced person who does **not** stop to give definitive treatment.
+  - **Over-triage** (assigning a higher priority than needed) wastes resources; **under-triage** (assigning lower priority) can cause preventable deaths; some over-triage is accepted, but under-triage is more dangerous.
+  - **Safety first** – the scene must be safe for responders (fire, collapse, chemicals, violence).
+- **Ethics of disaster triage**: fair, transparent and consistent criteria; non-discrimination (age, gender, caste, religion, social status, nationality, VIP status must not influence triage); compassion and **palliative care** for expectant patients (they are not abandoned); documentation; psychological support for triage officers who face moral distress.
+
+## 2. START triage (adults)
+- **START (Simple Triage and Rapid Treatment)** – developed in **1983** by **Hoag Hospital and Newport Beach Fire Department, California, USA**; the most widely used primary triage system worldwide (used by many Indian EMS and disaster training programmes).
+- **START uses four assessments**: **ability to walk**, **respiration (RPM – Respirations, Perfusion, Mental status)**.
+- **START algorithm (step by step)**:
+  1. **Can the patient walk?** – Call out: "**Everyone who can walk, come to me/go to that area.**" All who can walk → **GREEN (Minor/Delayed – "walking wounded")**. (They will be re-assessed later.)
+  2. For each non-walking patient, assess **breathing**:
+     - **Not breathing** → **open the airway** (head-tilt chin-lift or jaw thrust); reposition.
+       - Still **not breathing** → **BLACK (Deceased/Expectant)**.
+       - **Starts breathing** after airway opening → **RED (Immediate)**.
+     - **Breathing** → count the **respiratory rate**:
+       - **More than 30 breaths per minute** → **RED (Immediate)**.
+       - **30 or fewer** → assess **perfusion**.
+  3. **Perfusion** – check **radial pulse** (or **capillary refill time**):
+     - **Radial pulse absent** (or **capillary refill > 2 seconds**) → **RED (Immediate)**; **control bleeding**.
+     - **Radial pulse present** (or CRT ≤ 2 seconds) → assess **mental status**.
+  4. **Mental status** – ask the patient to follow a **simple command** ("**Squeeze my hand**", "Open your eyes", "Close your eyes"):
+     - **Cannot follow simple commands** (unconscious or confused) → **RED (Immediate)**.
+     - **Can follow simple commands** → **YELLOW (Delayed/Urgent)**.
+- **Memory aid – "30–2–Can do"**: respiratory rate **30**, capillary refill **2** seconds, **can do** (follow commands) – any abnormal finding = **RED**.
+- **Life-saving interventions permitted during START**: **open the airway**, **insert simple adjunct** (if time permits), **control major external bleeding** (direct pressure, pressure dressing or **tourniquet**), **position** (recovery position for unconscious breathing patients – or ask a walking wounded to hold pressure); **no CPR** in primary triage of a mass casualty incident.
+- **Limitations**: designed for adults; the respiratory rate cut-off is not suitable for children; some patients with serious injuries (e.g. internal bleeding) may initially be classified as yellow – hence re-triage is essential.
+
+## 3. JumpSTART triage (children)
+- **JumpSTART** – developed by **Dr Lou Romig** (Miami, **1995**) for children aged **about 1–8 years** (or until puberty – roughly under 8 years or appearing to be a child); for infants who cannot walk, the same steps are used with additional checks. Children have **different physiology** – higher normal respiratory rates, and **respiratory failure** is the commonest cause of cardiac arrest, so apnoeic children may still be saved with a few breaths.
+- **JumpSTART algorithm**:
+  1. **Able to walk?** → **GREEN** (infants and children who cannot walk because of developmental age are assessed using the steps below – if they are otherwise well, they may be classified GREEN after secondary checks).
+  2. **Breathing?**
+     - **Not breathing** → **position the upper airway** (open it).
+       - **Breathing starts** → **RED**.
+       - **Still not breathing** → **check for a palpable peripheral pulse**:
+         - **No pulse** → **BLACK**.
+         - **Pulse present** → give **5 rescue breaths** (mouth-to-mask, about 15 seconds):
+           - **Breathing resumes** → **RED**.
+           - **No spontaneous breathing** → **BLACK**.
+  3. **Respiratory rate**:
+     - **Less than 15 or more than 45 breaths per minute**, or **irregular** → **RED**.
+     - **15–45 per minute** → assess perfusion.
+  4. **Perfusion – palpable peripheral pulse?**
+     - **No palpable pulse** → **RED**.
+     - **Pulse present** → assess mental status.
+  5. **Mental status – AVPU**:
+     - **"P" inappropriately** (inappropriate response to pain – e.g. unlocalised, posturing) or **"U" (unresponsive)** → **RED**.
+     - **"A", "V" or appropriate "P"** (localises pain or withdraws) → **YELLOW**.
+- **Key differences from START**: **respiratory rate range 15–45** (instead of > 30); **pulse check and 5 rescue breaths for apnoeic children with a pulse**; **AVPU** for mental status (young children cannot follow commands); peripheral pulse instead of capillary refill.
+- **When in doubt about age**: if the patient **appears to be a child**, use JumpSTART; if they appear to be a young adult, use START.
+
+## 4. Triage categories and tags
+- **Triage categories (colour codes)** – widely used internationally (NATO and civilian):
+
+| Colour | Category | Priority | Meaning | Examples |
+|---|---|---|---|---|
+| **RED** | **Immediate (Priority 1, T1)** | First | **Life-threatening** injuries that can be **saved with immediate intervention** | Airway obstruction, respiratory distress (tension pneumothorax), severe external bleeding, shock, unconscious but breathing, severe burns (20–60 % BSA in some guidelines) without airway compromise |
+| **YELLOW** | **Delayed/Urgent (Priority 2, T2)** | Second | **Serious** but **stable** injuries – treatment can be delayed for a few hours without risk to life | Stable abdominal injuries, open fractures without shock, moderate burns, spinal injuries with stable vitals, head injury with normal mental status |
+| **GREEN** | **Minor (Priority 3, T3) – "walking wounded"** | Third | **Minor injuries**; can wait longer or receive self-care/first aid | Minor cuts, bruises, sprains, minor burns, closed simple fractures of small bones, emotional distress |
+| **BLACK** (some systems: blue or grey for expectant) | **Dead or Expectant (Priority 4)** | Last (comfort care) | **Dead**, or **injuries incompatible with survival** given the resources available | No breathing after airway opening; massive head injury with brain matter exposed; very extensive full-thickness burns in an overwhelmed system |
+
+- **Expectant category** – some systems (e.g. **SALT**, UK **Major Incident Triage**) separate **"Expectant" (grey/blue)** – alive but unlikely to survive with available resources – from **"Dead" (black)**. Expectant patients receive **comfort care and pain relief** and are **re-triaged** as resources become available.
+- **Triage tags (cards)** – attached to each casualty to show **category, identification and treatment**:
+  - Common designs: **METTAG** (Medical Emergency Triage Tag), **SMART tags**, **tear-off tags** with colour strips that can be torn to show the current category, **triage ribbons/tapes** (coloured ribbons tied to a limb – quick in large incidents), **electronic tags** (barcode/RFID) in some systems.
+  - **Information on tags**: **unique number**, triage category, time of triage, location found, name (if known), age/sex, **injuries** (body diagram), **vital signs**, **treatment given** (e.g. tourniquet with time applied, medications), **decontamination status** (if CBRN), transport destination.
+  - **Attach to the patient** (wrist or ankle or neck – not clothing that may be removed).
+  - **Changing categories** – **upgrade or downgrade** as conditions change; record time.
+- **Tag management** – triage tag numbers are used for **patient tracking** and **family reunification**; the incident's **casualty register** links tag numbers to patient details and destinations.
+
+## 5. Secondary triage and other triage systems
+- **Primary triage** – the first, rapid sort at the scene (START/JumpSTART/SALT/Triage Sieve).
+- **Secondary triage** – a **more detailed assessment** at the **casualty clearing station (CCS)** or treatment area, to **refine priorities** for treatment and **transport** to hospital; uses **physiological scores** and **anatomical injury** assessment.
+- **Triage Sort (UK)** uses the **Revised Trauma Score (RTS)** – based on **GCS, systolic BP and respiratory rate**:
+
+| Parameter | Value | Score |
+|---|---|---|
+| **Glasgow Coma Scale** | 13–15 / 9–12 / 6–8 / 4–5 / 3 | 4 / 3 / 2 / 1 / 0 |
+| **Systolic BP (mmHg)** | > 89 / 76–89 / 50–75 / 1–49 / 0 | 4 / 3 / 2 / 1 / 0 |
+| **Respiratory rate (per min)** | 10–29 / > 29 / 6–9 / 1–5 / 0 | 4 / 3 / 2 / 1 / 0 |
+
+  - **Triage RTS total (0–12)**: **1–10 → Priority 1 (Immediate)**; **11 → Priority 2 (Urgent)**; **12 → Priority 3 (Delayed)**; **0 → Dead**.
+  - **Example**: GCS 10 (3), SBP 80 (3), RR 32 (3) → RTS = **9** → **Priority 1**.
+- **Other triage systems**:
+  - **SALT (Sort, Assess, Lifesaving interventions, Treatment/Transport)** – developed in the USA (2008) as a **national all-hazards guideline** (adopted as the **Model Uniform Core Criteria (MUCC)** basis):
+    1. **Sort** – global sorting: "**Walk**" → assess last; "**Wave/purposeful movement**" → assess second; **still/obvious life threat** → assess first.
+    2. **Assess** individually – **lifesaving interventions** (control major haemorrhage, open airway – for children consider 2 rescue breaths, chest decompression, auto-injector antidotes).
+    3. **Categorise** – **Immediate (red)**, **Delayed (yellow)**, **Minimal (green)**, **Expectant (grey)**, **Dead (black)** – using questions: obeys commands or makes purposeful movements? peripheral pulse? not in respiratory distress? major haemorrhage controlled? If all yes and minor injuries → minimal; if all yes but more than minor → delayed; if any no → immediate or expectant (likely to survive with current resources?).
+  - **Triage Sieve (UK/Europe – Major Incident Medical Management and Support, MIMMS)** – similar to START with respiratory rate thresholds (**< 10 or ≥ 30** → immediate) and pulse rate/CRT; the **2020s UK Ten Second Triage (TST)** adds catastrophic haemorrhage and injury mechanism-based questions.
+  - **Modified Physiological Triage Tool (MPTT)** – UK, evidence-based thresholds (respiratory rate < 10 or > 22, heart rate > 100, GCS < 14).
+  - **CESIRA** (Italy), **Careflight** (Australia), **Sacco Triage Method** (survivability-based, resource-matched).
+  - **Paediatric Triage Tape (PTT)** – length-based tape with age-adjusted physiology for children.
+- **Reverse triage** – in hospitals preparing for mass casualties, **discharging or transferring stable in-patients** to create beds for incoming casualties.
+- **Triage in CBRN incidents** – combined with **decontamination**; contaminated casualties are triaged in the **warm zone** before decontamination, and life-saving interventions (airway, antidotes such as **atropine** for nerve agents) given by responders in PPE.
+
+## 6. The casualty clearing station
+- **Casualty clearing station (CCS)** (also called **casualty collection point** or **field treatment area**) – a **temporary area near the incident site (in the safe/cold zone)** where casualties are **collected, re-triaged, stabilised and prepared for transport** to hospitals.
+- **Purpose**:
+  - **Secondary triage** and repeated assessment.
+  - **Stabilisation** – airway management, oxygen, haemorrhage control, splinting, IV access and fluids, analgesia, burn dressings, spinal motion restriction.
+  - **Documentation and tracking** of all casualties.
+  - **Prioritising and organising transport** to appropriate hospitals (matching injuries to hospital capabilities – e.g. trauma centre, burns unit, paediatric hospital) and **distributing casualties** to avoid overloading the nearest hospital.
+- **Location and set-up**:
+  - **Safe** (upwind, uphill, away from hazards – fire, collapse, chemical plume), **close to the incident** but outside the danger zone.
+  - **Accessible** for ambulances with a **one-way traffic flow** (separate entry and exit), and close to an **ambulance loading point** and staging area.
+  - **Sheltered** (tents, buildings), with lighting, water and power where possible.
+  - **Clearly marked** with **colour-coded treatment areas**: **red (immediate)**, **yellow (delayed)**, **green (minor – may be a separate area further away)**, and a **temporary mortuary/body holding area (black)** away from public view.
+  - **Single entry point** where every casualty is re-triaged and registered.
+- **Staffing (example)**: **CCS medical officer/team leader**, **triage officer**, **treatment teams** for each area (doctors, nurses, paramedics/EMTs), **transport/loading officer**, **records/registration officer**, logistics and supply, security, **communication link** with the incident command post and hospitals (Unit 3).
+- **Flow of casualties**: rescue → **casualty collection point** (if needed) → **CCS entry triage** → **treatment area by colour** → **transport triage** (who goes first and where) → **ambulance loading point** → hospital.
+- **Transport priorities**: generally **RED first**, then YELLOW; GREEN casualties may be transported by buses or other vehicles to designated facilities; **expectant** patients receive palliative care and are transported when resources allow.
+- **Hospital notification** – the transport officer informs receiving hospitals of the number and categories of casualties being sent (e.g. via the District Emergency Operations Centre or a control room).
+
+> In India: NDMA's **Medical Preparedness and Mass Casualty Management Guidelines (2007)** recommend START-type triage, triage tags, casualty clearing stations, and **medical first responder** training; the **NDRF** trains medical first responders; **108 ambulance services** and **Emergency Response Support System (ERSS 112)** support transport and coordination; AIIMS and other trauma centres conduct disaster triage training; the **National Programme for Prevention and Management of Trauma and Burn Injuries** supports trauma care networks.
+
+## Summary
+- Triage sorts casualties by urgency and benefit; disaster triage seeks the greatest good for the greatest number, is rapid (under 60 seconds), simple, dynamic and repeated, allows only quick life-saving interventions, balances over- and under-triage, puts safety first and must be ethical, fair and compassionate (Larrey founded battlefield triage).
+- START sends walking patients to GREEN, opens the airway of non-breathing patients (still apnoeic = BLACK, breathing = RED), and makes patients RED if respiratory rate > 30, radial pulse absent or CRT > 2 seconds, or unable to follow commands ("30–2–Can do"); others are YELLOW.
+- JumpSTART for children uses airway opening, pulse check and 5 rescue breaths for apnoeic children with a pulse, respiratory rate 15–45, peripheral pulse and AVPU (inappropriate P or U = RED).
+- Categories are RED immediate, YELLOW delayed, GREEN minor and BLACK dead/expectant (grey/blue expectant in some systems with comfort care); triage tags record number, category, time, injuries, vitals, treatment and decontamination and are used for tracking.
+- Secondary triage at the CCS uses tools such as the Triage Revised Trauma Score (GCS, SBP, RR; 1–10 immediate, 11 urgent, 12 delayed); other systems include SALT, Triage Sieve, Ten Second Triage, MPTT and paediatric tapes; reverse triage frees hospital beds and CBRN triage is combined with decontamination.
+- The casualty clearing station, in a safe, accessible, marked area with colour-coded zones and a one-way flow, provides re-triage, stabilisation, documentation and organised transport to appropriate hospitals with notification.
+
+## Check your understanding
+1. Define triage and explain how disaster triage differs from everyday emergency triage.
+2. List six principles of mass casualty triage.
+3. What life-saving interventions are allowed during primary START triage?
+4. Describe the START algorithm step by step.
+5. What does "30–2–Can do" mean?
+6. Triage using START: an adult not walking, breathing at 24/min, radial pulse present, cannot squeeze your hand.
+7. How does JumpSTART differ from START?
+8. Triage using JumpSTART: a 4-year-old not breathing, airway opened – still not breathing, pulse present, after 5 rescue breaths starts breathing.
+9. Describe the four triage colour categories with examples.
+10. What information should be recorded on a triage tag?
+11. Calculate the triage RTS and priority for GCS 14, SBP 70 mmHg, RR 8/min.
+12. Explain the SALT sorting step.
+13. What is reverse triage?
+14. Describe the location, layout and functions of a casualty clearing station.
+
+## Answers
+1. The rapid sorting of casualties by urgency and likelihood of benefit when resources are limited; everyday triage does the best for each individual with full resources, while disaster triage does the greatest good for the greatest number, giving priority to those who will benefit most.
+2. Any six: rapid (under 60 seconds), simple and reproducible, dynamic and repeated, only quick life-saving interventions, an experienced triage officer who does not stop to treat, minimise under-triage, safety first, fair and ethical.
+3. Opening the airway (with simple adjunct if time permits), controlling major external bleeding with pressure or tourniquet, positioning unconscious breathing patients; no CPR.
+4. Walking patients – GREEN; non-breathing – open airway, still not breathing – BLACK, starts breathing – RED; respiratory rate > 30 – RED; radial pulse absent or CRT > 2 s – RED; cannot follow simple commands – RED; otherwise YELLOW.
+5. Respiratory rate over 30, capillary refill over 2 seconds or inability to follow commands – any of these makes the patient RED.
+6. RED (immediate) because of inability to follow simple commands.
+7. Respiratory rate range 15–45, pulse check and 5 rescue breaths for apnoeic children with a pulse, peripheral pulse instead of capillary refill, AVPU instead of following commands.
+8. RED (immediate).
+9. RED immediate – life-threatening but salvageable (airway obstruction, shock); YELLOW delayed – serious but stable (open fracture without shock); GREEN minor – walking wounded (minor cuts, sprains); BLACK dead or expectant (no breathing after airway opening, unsurvivable injuries).
+10. Unique number, category, triage time, location found, name, age and sex, injuries on a body diagram, vital signs, treatments with times (e.g. tourniquet), decontamination status, transport destination.
+11. GCS 14 = 4, SBP 70 = 2, RR 8 = 2; RTS = 8 → Priority 1 (immediate).
+12. Global sorting by asking casualties to walk (assessed last), then wave or move purposefully (assessed second); those who are still or have obvious life threats are assessed first.
+13. Discharging or transferring stable in-patients to create beds and capacity for incoming disaster casualties.
+14. Located safely upwind and uphill near the incident, accessible with one-way ambulance flow and a loading point, sheltered and marked with red, yellow, green and black areas and a single entry; it provides re-triage, stabilisation, documentation, tracking and organised transport to suitable hospitals with notification.
+
+=== Unit 3 – Incident Command: Study Notes
+## What you will learn in this unit
+- Why disasters need a structured command system
+- The Incident Command System (ICS) – principles and roles
+- India's Incident Response System (IRS)
+- Command post, communication and coordination
+- Resource management
+- Media management and public information
+
+> Why this matters to you: in a disaster, many agencies arrive at once – police, fire services, ambulances, hospitals, NDRF, volunteers. Without a clear structure, there is confusion, duplication and gaps. A standard command system means everyone knows who is in charge, what their role is, and how to communicate – even if they have never worked together before.
+
+## 1. Why a command system?
+- **Common problems in disaster response without a system**: **unclear leadership** (too many or no leaders), **poor communication** (different radio frequencies, jargon), **lack of coordination** between agencies, **duplication** of effort and **gaps** in services, **inaccurate information**, **unsafe practices**, **resource wastage** (self-deployed responders and unrequested supplies – "**convergence**"), **poor accountability**.
+- **Incident Command System (ICS)** – a **standardised, on-scene, all-hazards incident management system** that allows responders from different agencies to work together under a **common structure**. It was developed in **California, USA, in the 1970s** (**FIRESCOPE** programme) after communication and coordination failures during large wildfires, and is now part of the US **National Incident Management System (NIMS)**; adapted by many countries, including India (IRS).
+- **Hospital Incident Command System (HICS)** – an adaptation of ICS for hospitals (USA – California Emergency Medical Services Authority); many hospitals worldwide use similar structures in their disaster plans.
+
+## 2. ICS principles and roles
+- **Key principles of ICS**:
+  - **Common terminology** – plain language, standard titles for positions, facilities and resources (no codes or agency jargon).
+  - **Modular organisation** – the structure **expands or contracts** according to the size and complexity of the incident; only necessary positions are activated.
+  - **Management by objectives** – clear, measurable incident objectives set by the commander.
+  - **Incident Action Plan (IAP)** – a written or verbal plan stating objectives, strategies, assignments and resources for each **operational period** (e.g. 12 or 24 hours).
+  - **Manageable span of control** – each supervisor manages **3 to 7 people/units** (optimum **5**).
+  - **Unity of command** – each person reports to **only one supervisor**.
+  - **Unified command** – when several agencies have jurisdiction, their leaders work together as a **single command team** with shared objectives.
+  - **Chain of command** – an orderly line of authority.
+  - **Designated incident facilities** – **Incident Command Post (ICP)**, **staging areas**, **base**, **camps**, **helibase**, **casualty clearing station**, **relief camps**.
+  - **Comprehensive resource management** – tracking all resources (people, equipment, supplies).
+  - **Integrated communications** – common communication plans and frequencies.
+  - **Accountability** – check-in/check-out of all responders, assignment tracking.
+  - **Information and intelligence management**.
+  - **Transfer of command** – formal briefing when command changes.
+- **ICS organisational structure** – the **Command Staff** and **General Staff**:
+
+| Position | Responsibilities |
+|---|---|
+| **Incident Commander (IC)** | **Overall responsibility** for managing the incident – sets objectives, approves the IAP, orders resources, ensures safety; the only position always filled |
+| **Command Staff** – **Public Information Officer (PIO)** | Media and public information (Section 6) |
+| **Command Staff** – **Safety Officer** | Monitors safety hazards; can stop unsafe operations |
+| **Command Staff** – **Liaison Officer** | Contact point for cooperating and assisting agencies (NGOs, other departments, international teams) |
+| **General Staff** – **Operations Section Chief** | Directs all **tactical operations** – search and rescue, **medical care**, fire fighting, evacuation, relief distribution; organised into **branches, divisions (geographical), groups (functional), task forces, strike teams and single resources** |
+| **General Staff** – **Planning Section Chief** | Collects and evaluates **information**, maintains **situation status** and **resource status**, prepares the **IAP**, documentation, demobilisation plan |
+| **General Staff** – **Logistics Section Chief** | Provides **resources and services** – facilities, transport, supplies, food, water, communications, medical support for responders |
+| **General Staff** – **Finance/Administration Section Chief** | Tracks **costs**, procurement, time records, compensation and claims |
+| **(Optional) Intelligence/Investigations** | For terrorism or criminal incidents |
+
+- **Mnemonic for the sections – "C-FLOP"**: **C**ommand, **F**inance/Admin, **L**ogistics, **O**perations, **P**lanning.
+- **Medical branch within Operations (example)**: **Medical Branch Director** → **Triage Unit Leader**, **Treatment Unit Leader** (red, yellow, green treatment managers), **Transport Unit Leader** (ambulance coordinator, medical communications coordinator), **Morgue Manager** – coordinated with the CCS (Unit 2).
+- **Hospital Incident Command System (HICS) – example positions**: **Hospital Incident Commander** (often the Medical Director or Administrator), **PIO**, **Safety Officer**, **Liaison Officer**, **Medical-Technical Specialists**, and **Operations** (medical care branch – in-patient, outpatient, casualty care, mental health, clinical support services; infrastructure; security; HAZMAT), **Planning**, **Logistics** and **Finance/Administration** sections. **Job action sheets** describe each role's immediate, intermediate and extended actions.
+
+## 3. India's Incident Response System (IRS)
+- **Incident Response System (IRS)** – India's adaptation of ICS, prescribed by the **NDMA Guidelines on Incident Response System (2010)**, to standardise disaster response across all levels of administration.
+- **Key features**:
+  - **Responsible Officers (ROs)** – at **state and district levels**, the **Chief Secretary** (state) and **District Magistrate/Collector** (district) are designated as **Responsible Officers**, accountable for the overall management of the response in their jurisdiction.
+  - **Incident Response Teams (IRTs)** – pre-designated teams at the **state, district, sub-division, tehsil/block** levels, with **trained officers** for each position, ready to be activated.
+  - The RO appoints an **Incident Commander (IC)** for an incident (or may be the IC); the IRT is organised into the **Command Staff** and **General Staff** sections similar to ICS:
+    - **Command Staff**: **Incident Commander**, **Deputy IC**, **Information and Media Officer (IMO)**, **Liaison Officer (LO)**, **Safety Officer (SO)**.
+    - **General Staff**: **Operations Section (OS)**, **Planning Section (PS)** and **Logistics Section (LS)** – in India's IRS, **finance is a branch within the Logistics Section** (Finance Branch).
+  - **Operations Section** – **Response Branch** (divisions and groups for search and rescue, medical, relief), **Transportation Branch** (road, rail, water, air operations), and **Staging Area** management.
+  - **Planning Section** – Resource Unit, Situation Unit, Documentation Unit, Demobilisation Unit.
+  - **Logistics Section** – Service Branch (communication, medical, food units), Support Branch (resource provisioning, facilities, ground support), **Finance Branch** (time, procurement, compensation/claims, cost units).
+  - **Emergency Operations Centres (EOCs)** – **National EOC** (MHA), **State EOCs** and **District EOCs (DEOCs)** – 24×7 control rooms that **monitor, coordinate and support** field operations, maintain communication and resource databases, and disseminate warnings. The **ESF (Emergency Support Functions)** approach assigns departments to functions (e.g. health, transport, communication).
+  - **Unified Command** – when multiple agencies or jurisdictions are involved.
+  - **Area Command** – when multiple incidents occur in an area.
+  - **Integration with the health system** – district health officials (CMO/CMHO/DHO) lead the **medical** component; hospitals activate their own incident response plans.
+- **Training** – NIDM and state Administrative Training Institutes conduct IRS training for officers.
+
+## 4. Command post and communication
+- **Incident Command Post (ICP)** – the **location from which the Incident Commander directs on-scene operations**; there is **only one ICP per incident** (even under unified command).
+  - **Location**: **safe** (outside the hazard zone, upwind), **close enough** to the incident to monitor it, easily identifiable (flag, banner, green flashing light, sign "COMMAND POST"), with access for vehicles and space for staff and communications equipment.
+  - **Functions**: command and control, planning meetings, coordination, information management, communication hub.
+- **Other incident facilities**: **staging area** (where resources wait for assignment – usually within 5 minutes of travel), **base** (logistics and administration), **camps**, **helibase/helispots**, **CCS**, **relief camps**, **temporary mortuary**.
+- **Scene zones (especially in hazardous incidents)**:
+  - **Hot zone (exclusion/red zone)** – immediate hazard area; entry only by trained responders with appropriate PPE (rescue, CBRN).
+  - **Warm zone (contamination reduction/yellow zone)** – decontamination, primary triage of contaminated casualties.
+  - **Cold zone (support/green zone)** – safe area for the ICP, CCS, staging, media area.
+  - **Cordons** – **inner cordon** (around the hazard area) and **outer cordon** (restricting public access) maintained by police.
+- **Communication in disasters**:
+  - **Communication failures** are among the most common problems (networks overloaded or damaged, different systems between agencies).
+  - **Means**: **VHF/UHF radios** (with assigned channels for command, operations, medical, logistics), **satellite phones**, **mobile phones** (often overloaded), **HAM (amateur) radio** volunteers (valuable when networks fail – e.g. during the Odisha cyclone and Uttarakhand floods), **police wireless**, **internet and messaging apps**, **runners/messengers**, public address systems.
+  - **Communication plan** – who talks to whom, on which channels, call signs, reporting schedules; backup methods.
+  - **Clear communication principles**: **plain language**, concise messages, **closed-loop communication** (repeat back), standard formats for situation reports (**SITREPs**), avoid unverified information.
+  - **METHANE** (UK JESIP) – standard format for **initial incident reports**:
+    - **M** – **Major incident** declared (or standby).
+    - **E** – **Exact location** (grid reference, landmarks).
+    - **T** – **Type of incident** (train crash, building collapse, chemical release).
+    - **H** – **Hazards** present and potential.
+    - **A** – **Access** routes and **rendezvous point**.
+    - **N** – **Number, type and severity of casualties**.
+    - **E** – **Emergency services** present and required.
+  - **SBAR** (Situation, Background, Assessment, Recommendation) – useful for structured handovers between teams and hospitals.
+- **Hospital communication** – hospital control room linked to the DEOC and ambulance control (108/112), **internal communication** (code announcements – e.g. "**Code Orange**" for external disaster in many Indian and international hospitals; check local codes), **staff call-in (cascade/fan-out) lists**, **information for families** (help desk).
+
+## 5. Resource management
+- **Resources** in disasters – **personnel** (doctors, nurses, paramedics, rescuers, volunteers), **equipment** (ambulances, rescue tools, generators, ventilators), **supplies** (medicines, blood, IV fluids, dressings, PPE, food, water, tents, body bags), **facilities** (hospitals, shelters), and **services** (transport, communication).
+- **Resource management cycle**: **identify requirements** → **order and acquire** → **mobilise** (dispatch with check-in at staging) → **track and report** → **recover/demobilise** (return, restock, reimburse).
+- **Key practices**:
+  - **Resource inventory** before disasters – India's **India Disaster Resource Network (IDRN)** – an online database of equipment and skilled human resources across districts; hospital inventories (beds, ventilators, blood stocks, drugs).
+  - **Resource typing** – categorising resources by capability (e.g. Type 1 ambulance with ALS, Type 2 BLS) so that orders are clear.
+  - **Check-in** – all arriving resources report to a designated check-in point (staging area or ICP) – prevents **self-deployment** chaos.
+  - **Status tracking** – **assigned**, **available**, **out of service**.
+  - **Request through the chain of command** – avoid uncoordinated requests.
+  - **Donation management** – unsolicited donations (old clothes, expired medicines, unsuitable food) can become a "**second disaster**"; specify needs clearly; WHO guidance on **medicine donations** – donate only needed, in-date, quality-assured medicines labelled in an understood language.
+  - **Volunteers** – register, verify skills, brief, assign under supervision, ensure safety and welfare.
+  - **Cold chain** for vaccines and blood; **blood supply coordination** (avoid over-collection of blood beyond needs – blood has a limited shelf life).
+  - **Logistics** – warehouses, transport routes, fuel, security of supplies, distribution points, records.
+- **Health supply kits**: WHO **Interagency Emergency Health Kit (IEHK)** – contains medicines and medical devices for **10,000 people for about 3 months** (basic units and supplementary units); **trauma and emergency surgery kits (TESK)**; diarrhoeal disease kits; India – state buffer stocks and **Emergency Medical Relief** stocks.
+- **Emergency Medical Teams (EMTs)** – WHO **Emergency Medical Teams initiative** classifies teams: **Type 1** (outpatient emergency care – mobile or fixed), **Type 2** (in-patient acute care and surgery – field hospitals), **Type 3** (referral-level in-patient care with intensive care), and **specialised cells** (e.g. burns, dialysis, rehabilitation); teams are **classified and verified** by WHO to ensure quality; India has developed **"Aarogya Maitri" BHISHM cubes** (portable disaster hospitals) and national EMT capacity.
+
+## 6. Media and public information
+- **Importance**: the public needs **accurate, timely information** to protect themselves (warnings, evacuation, where to get help), find family members, and avoid panic; the media can help spread life-saving messages but can also spread **rumours and misinformation**, especially on **social media**.
+- **Public Information Officer (PIO)/Information and Media Officer (IMO)** – the single, authorised source of information:
+  - Collects and **verifies** information with the IC.
+  - Prepares **press releases**, holds **regular briefings** at scheduled times.
+  - Monitors media and **social media**; **corrects rumours** quickly.
+  - Coordinates messages among agencies (**Joint Information Centre** for multi-agency incidents) – "**one voice**".
+  - Manages a **designated media area** away from operations and casualties, escorted media visits (respecting privacy and safety).
+  - Supports **helplines** and information centres for families (casualty lists after verification and next-of-kin notification).
+- **Risk communication principles (WHO/CDC Crisis and Emergency Risk Communication – CERC)**: **"Be first, be right, be credible"**; **express empathy**; **promote action** (tell people what to do); **show respect**; acknowledge uncertainty ("This is what we know, this is what we don't know yet, this is what we are doing"); use **simple language**, local languages, multiple channels (radio, TV, SMS, social media, loudspeakers, community leaders), and accessible formats for persons with disabilities.
+- **Infodemic management** – during the COVID-19 pandemic, WHO highlighted the **infodemic** (overabundance of information including misinformation); strategies include rapid fact-checking, partnering with platforms, and building trust.
+- **Patient privacy and dignity** – do not release names or images of casualties without consent and verification; no photographs of the dead or severely injured for media; families informed before names are published; health workers must **not post** patient photos or confidential information on social media.
+- **Staff communication with media** – only authorised spokespersons speak; staff refer media enquiries to the PIO.
+
+## Summary
+- Without a command system, disasters suffer unclear leadership, poor communication, duplication, gaps and resource chaos; the Incident Command System (FIRESCOPE, 1970s; NIMS) provides a standard on-scene all-hazards structure, adapted for hospitals as HICS.
+- ICS principles include common terminology, modular organisation, management by objectives, Incident Action Plans, span of control of 3–7 (ideally 5), unity and unified command, designated facilities, resource management, integrated communications and accountability; the Incident Commander leads Command Staff (PIO, Safety, Liaison) and General Staff (Operations, Planning, Logistics, Finance/Administration – C-FLOP), with a medical branch for triage, treatment, transport and morgue.
+- India's IRS (NDMA, 2010) designates Responsible Officers (Chief Secretary, District Magistrate), pre-trained Incident Response Teams, Command Staff (IC, Deputy, IMO, LO, SO) and Operations, Planning and Logistics sections (finance within logistics), supported by national, state and district EOCs, unified and area command.
+- A single Incident Command Post is placed safely and visibly; hot, warm and cold zones and cordons control the scene; communication uses radios, satellite phones, HAM radio and runners with communication plans, plain language, closed-loop messages, SITREPs, METHANE reports and SBAR handovers.
+- Resource management identifies, orders, mobilises, tracks and demobilises personnel, equipment, supplies and facilities, using inventories (IDRN), typing, check-in, status tracking, chain-of-command requests, donation and volunteer management, cold chain, logistics, IEHK kits and WHO-classified Emergency Medical Teams (Types 1–3).
+- The PIO provides verified, timely, single-voice information, briefings, rumour control and family information, following CERC principles (be first, right, credible; empathy; action), managing infodemics and protecting casualties' privacy.
+
+## Check your understanding
+1. List six problems that occur in disaster response without a command system.
+2. Where and why was ICS developed?
+3. Explain five key principles of ICS.
+4. What is the recommended span of control?
+5. Describe the roles of the Incident Commander and the Command Staff.
+6. Describe the four General Staff sections (C-FLOP).
+7. How does India's IRS differ from the standard ICS?
+8. Who are the Responsible Officers in the IRS?
+9. What is an Emergency Operations Centre?
+10. Describe the hot, warm and cold zones.
+11. What does METHANE stand for?
+12. List six methods of communication in disasters and five principles of clear communication.
+13. Why can unsolicited donations become a "second disaster"?
+14. Describe the WHO Emergency Medical Team types.
+15. List five principles of crisis and emergency risk communication.
+
+## Answers
+1. Any six: unclear leadership, poor communication, poor coordination, duplication and gaps, inaccurate information, unsafe practices, resource wastage from self-deployment, poor accountability.
+2. In California in the 1970s (FIRESCOPE) after communication and coordination failures during large wildfires.
+3. Any five: common terminology, modular organisation, management by objectives, Incident Action Plan, manageable span of control, unity of command, unified command, designated facilities, resource management, integrated communications, accountability.
+4. 3 to 7 people or units per supervisor, ideally 5.
+5. The Incident Commander has overall responsibility, sets objectives, approves the IAP, orders resources and ensures safety; the PIO handles media and public information, the Safety Officer monitors hazards and can stop unsafe operations, the Liaison Officer coordinates with other agencies.
+6. Operations directs tactical work (rescue, medical care); Planning manages information, status and the IAP; Logistics provides resources and services; Finance/Administration tracks costs, procurement and claims.
+7. It designates Responsible Officers and pre-trained Incident Response Teams at state to block level, uses an Information and Media Officer, and places finance as a branch within the Logistics Section.
+8. The Chief Secretary at state level and the District Magistrate/Collector at district level.
+9. A 24×7 control room at national, state or district level that monitors, coordinates and supports field operations, maintains communication and resource databases and disseminates warnings.
+10. Hot – immediate hazard area for trained responders with PPE; warm – decontamination and triage of contaminated casualties; cold – safe area for the command post, CCS, staging and media.
+11. Major incident declared, Exact location, Type of incident, Hazards, Access, Number and severity of casualties, Emergency services present and required.
+12. Methods – VHF/UHF radios, satellite phones, mobile phones, HAM radio, police wireless, internet and apps, runners, public address (any six); principles – plain language, concise messages, closed-loop communication, standard formats such as SITREPs, communication plans and backups, avoiding unverified information (any five).
+13. Unrequested items such as old clothes, expired medicines and unsuitable food clog logistics, need storage and disposal, and divert resources from real needs.
+14. Type 1 – outpatient emergency care (mobile or fixed); Type 2 – in-patient acute care and surgery; Type 3 – referral-level in-patient care with intensive care; plus specialised cells such as burns or dialysis.
+15. Be first, be right, be credible, express empathy, promote action, show respect, acknowledge uncertainty, use simple language and multiple accessible channels.
+
+
+=== Unit 4 – Hospital Preparedness: Study Notes
+## What you will learn in this unit
+- The hospital disaster (emergency) plan and its components
+- Surge capacity – staff, stuff, structure and systems
+- Mass casualty drills and exercises
+- Setting up a hospital decontamination area
+- The WHO Hospital Safety Index and the "safe hospitals" approach
+
+> Why this matters to you: when a disaster strikes, hospitals must keep working – often at several times their normal load, sometimes while they themselves are damaged. A hospital that has planned, trained and practised will save many more lives than one that improvises. Every staff member, from the gate to the operating theatre, has a role in the plan.
+
+## 1. The hospital disaster plan
+- **Hospital disaster (emergency) plan** – a **written, all-hazards plan** that describes how the hospital will **respond to internal and external emergencies** and **continue essential services**, approved by management, known to all staff, **tested by drills and updated regularly** (at least annually and after every real incident or drill).
+- **Internal vs external disasters**:
+  - **Internal** – events inside the hospital: **fire**, power or oxygen failure, water failure, structural damage, flooding of the building, **hazardous material spill**, IT system failure (cyber-attack), violence or bomb threat, infection outbreak among staff.
+  - **External** – events outside causing **influx of casualties**: road and rail accidents, building collapse, industrial accidents, terror attacks, floods, epidemics.
+  - Some events are **both** (e.g. an earthquake damages the hospital and also produces many casualties).
+- **Hazard vulnerability analysis (HVA)** – the first step: identify the **hazards likely to affect the hospital** (e.g. flood-prone location, nearby chemical factory, highway, seismic zone), estimate **probability and impact**, and assess **current preparedness** – plans then focus on the **highest risks**.
+- **Components of a hospital disaster plan** (based on WHO, NDMA and accreditation standards):
+
+| Component | What it includes |
+|---|---|
+| **Disaster management committee** | Chaired by the Medical Superintendent/Director; members from clinical departments, nursing, administration, engineering, security, pharmacy, laboratory, blood bank, communication; meets regularly; owns the plan |
+| **Activation and alert** | Who can **activate** the plan (e.g. casualty medical officer, administrator on call), **alert levels** (standby, partial, full activation), **code announcement** (e.g. "Code Orange"), **staff call-in (fan-out) list** with updated phone numbers |
+| **Command structure** | **Hospital Incident Command System** – incident commander, command staff, section chiefs, **job action sheets** for each role; **Hospital Command Centre/control room** with communication equipment |
+| **Triage and patient flow** | **Triage area at the entrance**, colour-coded treatment areas (red, yellow, green, black), **one-way patient flow**, separate entry and exit, security control |
+| **Surge capacity** | Expanding beds, staff and supplies (Section 2), **reverse triage**, cancelling elective surgery and outpatient clinics |
+| **Role of each department** | Emergency, surgery and OT, ICU, radiology, laboratory, **blood bank**, pharmacy and stores, CSSD, kitchen, laundry, housekeeping, engineering, biomedical, IT, security, mortuary |
+| **Communication** | Internal (PA system, radios, phones), external (DEOC, ambulance control 108/112, police, other hospitals), **backup systems**; **media and family information desk** |
+| **Logistics** | **Disaster stock** (pre-packed **trolleys/kits** for trauma, burns, airway), medicines, IV fluids, blood, oxygen, linen, stretchers, wheelchairs, **triage tags**, PPE; vendor agreements for emergency supply |
+| **Security** | **Crowd control** (relatives, media, VIP visitors), traffic management, controlled access points, protection of staff |
+| **Patient identification and tracking** | **Disaster registration** with pre-numbered **identification bands** and records (unknown patients registered as e.g. "Unknown Male 001"), casualty board, link to triage tag numbers |
+| **Mortuary and management of the dead** | Body holding area, identification (photographs, personal effects, DNA where needed), dignified handling, police procedures, family viewing |
+| **Special plans** | **Fire and evacuation plan**, CBRN and decontamination, **pandemic and infectious disease** plan, **utility failure** (power – generator, oxygen, water), **cyber-attack/IT downtime** (paper records), **heat-wave** plan |
+| **Staff welfare** | Food, rest areas, rotation and shift limits, **psychosocial support**, child care, transport, accommodation |
+| **Recovery and debriefing** | **Stand-down** procedure, restocking, **after-action review** (what went well, what needs improvement), plan update |
+| **Training and drills** | Orientation for new staff, annual refresher, drills (Section 3) |
+
+- **Business continuity** – the plan should keep **essential services** running (dialysis, maternity, ICU, oncology, emergency) and protect **critical records and IT systems**, with backup power (generators with fuel for at least 72 hours is a common target), water storage, oxygen reserves and alternative suppliers.
+- **"Code" systems** – many hospitals use colour codes (e.g. **Code Red – fire**, **Code Blue – cardiac/medical emergency**, **Code Pink – infant/child abduction**, **Code Orange – external disaster or hazardous material**, **Code Black – bomb threat**). Codes **vary between countries and hospitals** – every staff member must know their **own hospital's codes**; there is a trend towards **plain-language alerts** (e.g. "Fire alarm, Ward 3B") to avoid confusion.
+- **Emergency department role on activation** – rapidly **clear the ED** (admit, discharge or transfer existing patients), set up triage and treatment areas, call in trauma teams, alert OT, ICU, blood bank and radiology.
+
+## 2. Surge capacity
+- **Surge capacity** – the ability of a health facility to **rapidly expand** beyond normal services to meet a **sudden increased demand**; **surge capability** – the ability to provide **specialised care** (e.g. burns, paediatric, toxicology) for unusual needs.
+- **The "4 S" framework**:
+  - **Staff** – call-in lists, extending shifts carefully, **cross-training**, reassigning staff (e.g. outpatient nurses to wards), **students and retired staff** under supervision, **volunteer** registers with verified credentials, **mutual-aid agreements** with other hospitals, emergency credentialing.
+  - **Stuff (supplies and equipment)** – **stockpiles** and disaster kits, rapid procurement, vendor contracts, **oxygen** (cylinders, concentrators, plant capacity – a key lesson from COVID-19), ventilators, blood products, **medicines for 72 hours or more**, PPE.
+  - **Structure (space)** – converting areas: **recovery rooms, day-care units, corridors, outpatient areas, auditoriums, tents** into treatment areas; **cancelling elective admissions and surgery**; **early discharge** (reverse triage) of stable patients; field hospitals.
+  - **Systems** – **command structure**, patient tracking, communication, **crisis standards of care** policies, regional coordination and patient distribution, transport.
+- **Reverse triage** – identifying in-patients who can be **safely discharged early or transferred** – studies show that **10–20 % or more of beds** can often be freed quickly.
+- **Targets (examples from international guidance)** – many plans aim to **increase bed capacity by about 20 %** within hours of an incident; the **US hospital preparedness programme** uses benchmarks of making **at least 20 % of staffed beds available within 4 hours**; NDMA guidelines encourage hospitals to plan for expanded capacity and specialised surge (burns, trauma). Each hospital sets realistic targets based on its HVA.
+- **Crisis standards of care** – when resources are so overwhelmed that **normal standards cannot be maintained**, hospitals move along a continuum:
+  - **Conventional** – usual care with usual resources.
+  - **Contingency** – care is functionally equivalent though using adapted spaces, staff and supplies (e.g. using recovery rooms as ICU beds).
+  - **Crisis** – care is **adapted significantly** (e.g. ventilator allocation using triage criteria), guided by **ethical, transparent and legally supported** protocols and **triage committees** – not by individual bedside decisions.
+- **Blood supply in surge** – coordinate with the regional blood transfusion services; group O (especially O negative for women of child-bearing age when the group is unknown) for emergency use; **massive transfusion protocols**; appeal for donors only when needed (blood shelf life limits).
+- **Regional coordination** – distributing casualties among hospitals (to avoid the nearest hospital being overwhelmed while others are empty), **real-time bed availability** information, inter-hospital transfer agreements, district-level **hospital networks**.
+
+## 3. Mass casualty drills and exercises
+- **Purpose** – **test the plan**, train staff in their roles, **identify gaps** (communication, supplies, bottlenecks), build teamwork and confidence, meet **regulatory and accreditation requirements**.
+- **Types of exercises** (based on the US **HSEEP** model and WHO exercise guidance):
+
+| Type | Description | Example |
+|---|---|---|
+| **Orientation/seminar** | Introduces the plan and roles | New staff briefing on the disaster plan |
+| **Drill** | Tests **one specific function** or skill | **Fire evacuation drill**, call-in (fan-out) test, triage tag drill, decontamination set-up drill |
+| **Table-top exercise (TTX)** | **Discussion-based**; key staff talk through their actions in response to a **scenario** presented in stages ("injects") | Managers discuss how the hospital would respond to a bus crash with 40 casualties |
+| **Functional exercise** | Tests **command and coordination** functions in real time **without moving real patients or resources** | Command centre staff manage a simulated incident with messages and requests |
+| **Full-scale exercise (mock drill)** | **Real-time, realistic** simulation with **moulaged volunteer casualties**, actual deployment of staff, ambulances, equipment and multiple agencies | Joint district mock drill of a building collapse with NDRF, fire, police, 108 ambulances and hospitals |
+
+- **Exercise cycle**: **plan** (objectives, scenario, participants, safety rules, evaluators) → **conduct** (start/stop signals, "**exercise – exercise – exercise**" in all messages to avoid public confusion, **real emergencies take priority**, safety officer present) → **evaluate** (**hot debrief** immediately after, evaluators' observations) → **after-action report and improvement plan** (who will fix what, by when) → **update the plan** → next exercise.
+- **Moulage** – realistic simulation of injuries on volunteers using make-up and props; volunteers carry **scenario cards** with vital signs and instructions.
+- **Evaluation measures** – time to activate the plan, time to set up triage, **triage accuracy** (over- and under-triage), time to treatment for red patients, documentation completeness, communication quality, patient tracking accuracy, safety issues.
+- **Frequency** – hospital accreditation standards (e.g. **NABH, JCI**) require **regular** disaster and fire drills (commonly at least once or twice a year for each type, including evening/night shifts) – follow the current edition of the applicable standard and state rules.
+
+> In India: NDMA conducts **national and state-level mock exercises** with NDRF, state agencies and hospitals (e.g. multi-state earthquake and industrial disaster mock drills); NABH standards require a **hospital disaster management plan** and drills; many states mandate **fire safety audits** and drills for hospitals following hospital fires; MoHFW issued guidelines on **fire safety in hospitals** and oxygen safety after COVID-19-era incidents.
+
+## 4. Decontamination area
+- **Decontamination (decon)** – the **removal or neutralisation of hazardous substances** (chemical, biological or radioactive) from people, equipment and the environment, to **protect the casualty** (stop ongoing absorption) and **prevent secondary contamination** of staff and the hospital.
+- **Why hospitals need it** – in many chemical incidents (e.g. the **1995 Tokyo sarin attack**), **most casualties self-present** to the nearest hospital **without** field decontamination, and **hospital staff became contaminated** (many staff developed symptoms from secondary exposure). Hospitals must be ready to **decontaminate before entry**.
+- **Location and set-up**:
+  - **Outside the emergency department**, **before the entrance** – so no contaminated person enters the building.
+  - **Downwind and downhill** of the hospital air intakes and entrance; away from clean areas.
+  - **Hot (dirty) zone** – arrival and undressing; **warm zone** – washing; **cold (clean) zone** – after decon, re-triage and entry into the ED.
+  - **Separate lanes** for **ambulatory** (walking) and **non-ambulatory** (stretcher) casualties; privacy screens (separate for men and women where possible); **family groups** kept together where safe.
+  - Water supply (warm water to avoid hypothermia), showers or tents, **run-off containment** where possible (but **life-saving decontamination must not be delayed** to contain water).
+  - Supplies: **disrobe bags** (labelled with tag numbers), towels, **clean gowns/clothes**, blankets, soap, sponges, buckets, stretchers or roller systems, triage tags, **PPE** for staff, radiation detectors (for radiological events).
+- **Decontamination steps**:
+  1. **Triage** (life-saving interventions first – airway, haemorrhage control, **antidotes** such as atropine for nerve agents – by staff in PPE).
+  2. **Disrobing** – removing clothing removes an estimated **80–90 % of contamination** – the single most important step; cut off clothing rather than pulling it over the head; place in labelled bags; secure valuables.
+  3. **Dry decontamination** – blotting exposed skin with absorbent material, especially for **liquid chemicals** or when water is not available or harmful (e.g. **reactive metals**).
+  4. **Wet decontamination** – **"rinse–wipe–rinse"**: rinse with **lukewarm water**, **gently wash with mild soap** (no harsh scrubbing that damages skin), rinse again – head to toe; **eyes** irrigated with water/saline; **wounds** irrigated first (cover after cleaning).
+  5. **Drying and re-dressing**; re-triage; register and track; enter the ED through the clean entrance.
+- **Staff PPE** – hospital "first receivers" typically use **Level C PPE** (chemical-resistant suit, gloves and boots, with a **powered air-purifying respirator – PAPR** or air-purifying respirator) – **Level A or B** (self-contained breathing apparatus) is used by specialised hazmat teams in the hot zone at the scene. Staff need **training, fit-testing**, buddy checks, time limits (heat stress), and **doffing and decontamination of staff** afterwards.
+- **Special points**:
+  - **Radiological contamination** is **rarely an immediate danger to staff**; **life-saving treatment comes first**; removing clothing and washing removes most contamination; use detectors to survey patients before and after decon.
+  - **Biological agents** – most do not need mass decontamination (except visible powder exposure); **infection control** (isolation, PPE) is the main measure.
+  - **Children, older people and persons with disabilities** need assistance; keep children with caregivers; warm water and blankets to prevent hypothermia.
+  - **Mass decontamination** at the scene is done by **fire services and NDRF/hazmat teams**; hospitals must still be ready for self-presenters.
+
+## 5. The WHO Hospital Safety Index and safe hospitals
+- **Safe hospitals** – "**health facilities whose services remain accessible and functioning at maximum capacity, and within the same infrastructure, during and immediately after the impact of emergencies and disasters**" (WHO/PAHO).
+  - **Why**: hospitals are often **damaged or destroyed** in disasters precisely when they are most needed – e.g. many health facilities damaged in the **2005 Kashmir (Pakistan) earthquake**, the **2015 Nepal earthquake** and the **2023 Türkiye–Syria earthquake**; non-structural failures (falling equipment, broken pipes, power loss) often put hospitals out of service even when buildings stand.
+  - **Global campaign** – "**Hospitals Safe from Disasters**" (UN **World Disaster Reduction Campaign 2008–2009**, WHO/UNISDR/World Bank); safe hospitals are part of **Sendai Framework target (d)**; WHO's **Comprehensive Safe Hospital Framework (2015)**.
+- **WHO Hospital Safety Index (HSI)** – a **rapid, low-cost diagnostic tool** to assess the **probability that a hospital will remain functional** in emergencies and disasters (first developed by **PAHO**, global WHO version 2008; **second edition 2015**).
+  - **Checklist of 151 items** in **four modules**:
+    1. **Hazards affecting the safety of the hospital and the role of the hospital in emergencies** – the hazards at the site (geological, hydro-meteorological, biological, societal) and the hospital's role in the health network.
+    2. **Structural safety** – the building's **design, construction, materials, previous damage** and vulnerability to the hazards (foundations, columns, walls, seismic design, building codes).
+    3. **Non-structural safety** – **architectural elements** (doors, windows, ceilings), **critical systems** (electrical, telecommunications, **water**, **medical gases** including oxygen, heating, ventilation and air conditioning, **fire protection**, waste management, fuel storage), **medical and laboratory equipment** (anchoring of equipment, shelves, cylinders) and **supplies**.
+    4. **Emergency and disaster management** – **organisation** (committee, coordination), **operational plans** (response plan, contingency plans for specific hazards), **communication and information**, **human resources**, **logistics and finances**, **patient care and support services**, **evacuation, decontamination and security**.
+  - **Each item rated low, average or high safety**; weighted scores give a **Safety Index** from **0 to 1**:
+
+| Category | Safety Index | Meaning | Action |
+|---|---|---|---|
+| **A** | **0.66 – 1** | The hospital is **likely to function** in disasters | Continue measures to improve response and maintain safety |
+| **B** | **0.36 – 0.65** | The hospital's ability to function is **potentially at risk** | Intervention measures needed in the **short term** |
+| **C** | **0 – 0.35** | The hospital is **unlikely to function** – lives of patients and staff are at risk | **Urgent intervention** needed |
+
+  - **Assessed by a multidisciplinary team** (engineers, architects, health managers, clinicians), with the results used to **prioritise investments** – many **non-structural measures are low-cost** (anchoring cylinders and shelves, securing equipment, backup water tanks, generator maintenance).
+- **Smart hospitals** – PAHO's **"Smart Hospitals Toolkit"** combines **safety** with **green** (climate-friendly, energy-efficient) measures – relevant as climate change increases heat waves and floods.
+
+> In India: the **NDMA Guidelines on Hospital Safety (2016)** recommend structural and non-structural safety assessments (adapting the WHO Hospital Safety Index), hospital disaster management plans, a hospital disaster management committee, fire safety, regular drills and training; new hospitals in seismic zones must follow **BIS earthquake-resistant building codes**; the **National Building Code of India (2016)** sets fire and life-safety norms; NABH standards include facility management and safety, and the **Indian Public Health Standards (IPHS)** include disaster preparedness for public hospitals.
+
+## Summary
+- A hospital disaster plan is an all-hazards written plan for internal and external events, based on hazard vulnerability analysis and owned by a disaster committee, covering activation and alert levels, command structure with job action sheets, triage and patient flow, surge capacity, departmental roles, communication, logistics, security, patient tracking, mortuary, special plans, staff welfare, recovery and training, with business continuity and known emergency codes.
+- Surge capacity rests on the 4 S's – staff, stuff, structure and systems – using call-in lists, stockpiles, converted spaces, cancelled elective work, reverse triage (often freeing 10–20 % of beds), benchmarks such as about 20 % more beds within hours, crisis standards of care (conventional, contingency, crisis), blood coordination and regional patient distribution.
+- Exercises range from orientation, drills and table-top exercises to functional and full-scale mock drills with moulaged casualties; the exercise cycle plans, conducts safely, evaluates with hot debriefs and after-action reports and updates the plan regularly as accreditation standards require.
+- The hospital decontamination area sits outside the ED entrance, downwind and downhill, with hot, warm and cold zones and ambulatory and non-ambulatory lanes; steps are triage and life-saving care, disrobing (removing 80–90 % of contamination), dry and wet rinse–wipe–rinse decontamination, re-dressing and re-triage, with staff in Level C PPE and special care for radiological, biological and vulnerable casualties.
+- Safe hospitals stay functional during disasters; the WHO Hospital Safety Index (2nd edition 2015) uses 151 items in four modules (hazards, structural, non-structural, emergency management) to give a 0–1 index with categories A (0.66–1), B (0.36–0.65) and C (0–0.35) that guide investments, many of which are low-cost.
+
+## Check your understanding
+1. Distinguish internal and external hospital disasters with two examples each.
+2. What is a hazard vulnerability analysis?
+3. List ten components of a hospital disaster plan.
+4. Why must staff know their own hospital's emergency codes?
+5. Explain the "4 S" framework of surge capacity.
+6. What is reverse triage and how many beds can it free?
+7. Describe the three levels of the crisis standards of care continuum.
+8. Compare a table-top exercise, a functional exercise and a full-scale exercise.
+9. Describe the exercise cycle.
+10. Why must hospitals be ready to decontaminate casualties?
+11. Where should the hospital decontamination area be located?
+12. List the steps of decontamination and explain why disrobing is important.
+13. What are the four modules of the WHO Hospital Safety Index?
+14. Interpret a Hospital Safety Index of 0.42.
+
+## Answers
+1. Internal – fire, power or oxygen failure, structural damage, hazardous spills, IT failure; external – road or rail accidents, building collapse, industrial accidents, floods causing casualty influx.
+2. A process to identify the hazards likely to affect the hospital, estimate their probability and impact and assess preparedness so that planning focuses on the highest risks.
+3. Any ten: disaster committee, activation and alert levels, command structure and job action sheets, triage and patient flow, surge capacity, departmental roles, communication, logistics and stocks, security, patient identification and tracking, mortuary, special plans, staff welfare, recovery and debriefing, training and drills.
+4. Codes differ between countries and hospitals, so staff must respond correctly to their own system; confusion over codes delays response.
+5. Staff (call-in, cross-training, volunteers), stuff (supplies, oxygen, equipment), structure (converted spaces, cancelled elective work, early discharge) and systems (command, tracking, communication, crisis standards, coordination).
+6. Safely discharging or transferring stable in-patients early to create capacity; often 10–20 % or more of beds.
+7. Conventional – usual care and resources; contingency – functionally equivalent care with adapted spaces, staff and supplies; crisis – significantly adapted care using ethical, transparent triage protocols and committees.
+8. A table-top exercise is a discussion of a staged scenario; a functional exercise tests command and coordination in real time without moving real patients; a full-scale exercise is a realistic real-time simulation with moulaged casualties and real deployment of staff and agencies.
+9. Plan objectives and scenario, conduct safely with "exercise" messages, evaluate with hot debriefs and observers, prepare an after-action report and improvement plan, update the plan and repeat.
+10. Many casualties self-present without field decontamination, and contaminated patients can harm themselves further and contaminate staff and the hospital, as in the Tokyo sarin attack.
+11. Outside the emergency department before the entrance, downwind and downhill of air intakes, with hot, warm and cold zones and separate ambulatory and non-ambulatory lanes.
+12. Triage and life-saving care, disrobing, dry decontamination, wet rinse–wipe–rinse with lukewarm water and mild soap, drying, re-dressing, re-triage and registration; disrobing removes about 80–90 % of contamination.
+13. Hazards and the hospital's role, structural safety, non-structural safety, and emergency and disaster management.
+14. Category B – the hospital's ability to function during disasters is potentially at risk and short-term intervention measures are needed.
+
+=== Unit 5 – Specific Incidents: Study Notes
+## What you will learn in this unit
+- Fire incidents and burns – including hospital fires
+- Floods and cyclones – health risks and response
+- Earthquakes and building collapse – crush injuries
+- CBRN awareness – chemical, biological, radiological and nuclear incidents
+- Pandemic preparedness
+- Psychological first aid
+
+> Why this matters to you: each type of disaster produces its own pattern of injuries, illnesses and risks for responders. Knowing what to expect – crush syndrome after an earthquake, leptospirosis after floods, nerve-agent signs after a chemical attack – helps you prepare the right supplies, protect yourself and recognise problems early.
+
+## 1. Fire incidents and burns
+- **Fire triangle** – fire needs **heat, fuel and oxygen**; removing any one extinguishes the fire (the **fire tetrahedron** adds the **chemical chain reaction**).
+- **Classes of fire and extinguishers** (classification used in India under **IS 15683** and internationally, with some regional differences):
+
+| Class | Fuel | Suitable extinguishers |
+|---|---|---|
+| **A** | **Ordinary combustible solids** – paper, wood, cloth, plastics | **Water**, foam, ABC dry powder |
+| **B** | **Flammable liquids** – petrol, oils, alcohol-based solutions, solvents | **Foam**, **CO₂**, dry powder (not water jets) |
+| **C** | **Flammable gases** – LPG, methane | **Dry powder**; **shut off the gas supply** first |
+| **D** | **Combustible metals** – magnesium, sodium | **Special dry powder** |
+| **Electrical** (some systems "E") | Live electrical equipment | **CO₂** or dry powder – **never water**; isolate power |
+| **K/F** | **Cooking oils and fats** | **Wet chemical** extinguisher, fire blanket |
+
+- **RACE** (response to fire in a health facility):
+  - **R – Rescue** – remove people in immediate danger.
+  - **A – Alarm** – raise the alarm (break-glass, call the fire control number – **101** in India, or **112**) and announce the code.
+  - **C – Contain/Confine** – **close doors and windows** to contain smoke and fire; **shut off oxygen** to the affected zone (only by authorised staff, after making sure patients on oxygen are supported).
+  - **E – Extinguish (if small and safe) or Evacuate**.
+- **PASS** (using an extinguisher): **P – Pull** the pin; **A – Aim** at the **base** of the fire; **S – Squeeze** the handle; **S – Sweep** from side to side. Keep your **back to an exit**; do not fight a fire that is spreading or blocking your exit.
+- **Hospital fires – special risks**: **oxygen-enriched environments** (ICUs, operating theatres – oxygen makes materials burn fiercely), **electrical overload** (ventilators, air conditioners), **immobile and critically ill patients**, flammable materials (alcohol hand rubs, anaesthetic agents), poor compartmentation and blocked exits. Several **ICU fires during the COVID-19 pandemic** in India and abroad killed patients – leading to **fire safety audits, electrical audits and oxygen-safety guidelines**.
+- **Hospital evacuation**:
+  - **Horizontal evacuation** first – moving patients **to the adjacent fire compartment on the same floor** (behind fire doors) – safer and quicker than going downstairs.
+  - **Vertical evacuation** (down stairs) if horizontal is not enough; **lifts are not used** during fire (except specially designated fire lifts by the fire service).
+  - **Order of evacuation** (common approach): patients **in immediate danger** first, then **ambulatory**, then **wheelchair**, then **bed-bound/critically ill** patients (who need most staff) – local plans may differ; **ICU evacuation** needs portable ventilators, oxygen cylinders and manual ventilation (bag-valve).
+  - **Evacuation aids** – **evacuation sheets/mattress sleds**, carry chairs; staff trained in **blanket drag** and **carrying techniques**.
+  - **Assembly points** and **head counts** of patients and staff.
+- **Burns – disaster considerations**:
+  - Assess **airway** (singed nasal hair, soot in mouth, hoarse voice, stridor – **inhalation injury** may need early intubation), **breathing** (circumferential chest burns), **carbon monoxide and cyanide poisoning** from smoke (high-flow oxygen; hydroxocobalamin for cyanide if available).
+  - **Estimate burn size** – **Rule of Nines** for adults (head 9 %, each arm 9 %, front of trunk 18 %, back 18 %, each leg 18 %, perineum 1 %); **Lund and Browder chart** for children; **palm of the patient's hand (including fingers) ≈ 1 %**.
+  - **Fluid resuscitation** – e.g. **Parkland formula: 4 mL × body weight (kg) × % TBSA** of **Ringer's lactate** over 24 hours, **half in the first 8 hours from the time of the burn**, the rest over 16 hours (titrate to urine output 0.5 mL/kg/h in adults, 1 mL/kg/h in children); some guidelines now start at 2–4 mL/kg/%TBSA.
+  - **Cool the burn** with cool running water for **20 minutes** (within 3 hours of injury), cover with **cling film** or clean dressings, **prevent hypothermia**, analgesia, tetanus prophylaxis.
+  - **Mass burn incidents** overwhelm burns units quickly – **regional burns networks**, **burns triage** (age and % TBSA predict survival; the very extensive full-thickness burns may be classified expectant in an overwhelmed system), transfers to specialised centres.
+
+## 2. Floods and cyclones
+- **Floods** – the **most frequent** natural disaster worldwide and in India; **cyclones** bring **strong winds, storm surge** (the main killer in coastal areas), **heavy rain and flooding**.
+- **Health effects**:
+  - **Immediate** – **drowning** (the main cause of flood deaths), injuries (debris, falling trees, collapsed structures), **electrocution**, **hypothermia**, **snakebites** (snakes displaced by water), animal bites, carbon monoxide poisoning (from generators used indoors).
+  - **Short to medium term** – **water-borne diseases** (**acute diarrhoea, cholera, typhoid, hepatitis A and E**), **leptospirosis** (contact with water contaminated by rodent urine – fever, myalgia, **conjunctival suffusion**, jaundice, renal failure), **vector-borne diseases** (**malaria, dengue** – increasing breeding sites after water recedes), **skin infections**, **respiratory infections**, **measles** in crowded camps, **malnutrition**.
+  - **Long term** – mental health problems, disruption of chronic disease care, loss of livelihoods and food security.
+- **Response measures (aligned with the Sphere Handbook 2018 and WHO)**:
+  - **Early warning and evacuation** – the most important life-saving measure (IMD cyclone warnings, CWC flood forecasts, SACHET alerts, sirens, community volunteers); **cyclone and flood shelters**.
+  - **Search and rescue** (NDRF/SDRF boats); first aid and triage; **drowning resuscitation** (**rescue breaths first** – drowning causes hypoxic cardiac arrest).
+  - **Safe water**: **Sphere minimum – at least 15 litres per person per day** for drinking, cooking and hygiene; **chlorination** of water sources and household water (**free residual chlorine of at least 0.5 mg/L** after 30 minutes contact time at the point of delivery in emergencies), boiling, **chlorine tablets**, disinfection of wells (**bleaching powder**).
+  - **Sanitation**: **latrines** (Sphere – **maximum 20 people per toilet** in the short term), **hand-washing** with soap, solid waste disposal, **vector control** (drainage, larviciding, bed nets).
+  - **Disease prevention** – **ORS and zinc** for diarrhoea, **disease surveillance** (early warning alert and response – syndromic reporting from camps through **IDSP/IHIP**), outbreak investigation, **measles vaccination** (with **vitamin A**) for children in camps (Sphere: 6 months to 15 years), **leptospirosis chemoprophylaxis** for high-exposure groups (e.g. **doxycycline 200 mg once weekly** as used in some Indian state programmes, following medical advice).
+  - **Food safety and nutrition** – safe food distribution, protection of infant feeding (**support breastfeeding**; avoid uncontrolled distribution of infant formula), screening children for acute malnutrition (**MUAC**).
+  - **Continuity of care** – pregnant women (safe delivery kits, referral), chronic disease medicines (insulin, antihypertensives, TB and HIV drugs), dialysis patients.
+  - **Health facilities** – protect equipment and records (move to upper floors), backup power, **flood-proofing** of hospitals, evacuating patients if necessary.
+- **Health worker safety** – avoid walking through flood water (open manholes, electrocution, leptospirosis), wear **boots and gloves**, tetanus immunisation, safe drinking water.
+
+## 3. Earthquakes and building collapse
+- **Earthquakes** – sudden, **no warning** (except seconds via some early warning systems), causing **building collapse**, landslides, fires, tsunamis, dam failure; **"Earthquakes don't kill people – buildings do"**.
+- **Injury patterns** – **head and spinal injuries**, **fractures** (especially limbs), **chest and abdominal injuries**, **crush injuries and crush syndrome**, **compartment syndrome**, **lacerations and wound infections**, dust inhalation and **asphyxia**, **hypothermia or dehydration** among trapped victims; later – **tetanus**, wound infections, acute kidney injury.
+- **Search and rescue**:
+  - **Golden 72 hours** – most live rescues happen within the **first 24–72 hours** (survival falls sharply after that, although people have been rescued after much longer).
+  - **Most survivors are rescued by neighbours and community members** in the first hours – hence community training.
+  - **Collapsed Structure Search and Rescue (CSSR)** – by **NDRF/SDRF** and **INSARAG-classified Urban Search and Rescue (USAR) teams** (UN INSARAG guidelines) using sniffer dogs, cameras, listening devices.
+  - **Responder safety** – do not enter unstable structures; **aftershocks**; gas leaks; dust (masks).
+- **Crush injury and crush syndrome**:
+  - **Crush injury** – direct injury from **compression of muscle** (e.g. limbs trapped under rubble).
+  - **Crush syndrome (traumatic rhabdomyolysis)** – **systemic effects** after release of compression (often after **4–6 hours** of entrapment, sometimes less): damaged muscle releases **potassium, myoglobin, phosphate, acids** into the circulation → **hyperkalaemia** (cardiac arrhythmias and sudden cardiac arrest on release – "**smiling death**"), **hypovolaemia** (fluid shifts into damaged muscle), **metabolic acidosis**, **myoglobinuric acute kidney injury** (dark "cola-coloured" urine).
+  - **Management**:
+    - **Start IV fluids before release** if possible – **isotonic saline about 1–1.5 L/hour** (adult) during extrication (guidance such as the International Society of Nephrology recommendations), then adjust to aim for **urine output about 200–300 mL/hour** in the first days while monitoring for fluid overload.
+    - **Cardiac monitoring** and treatment of **hyperkalaemia** (calcium gluconate, insulin–glucose, salbutamol, sodium bicarbonate if acidotic).
+    - Some field protocols consider a **tourniquet before release** only when IV access is not possible and the limb is non-viable – follow local protocols.
+    - Monitor **urine output**, potassium, creatinine, CK; **dialysis** for AKI – large earthquakes produce many dialysis needs (**renal disaster relief** teams were important in Marmara 1999 and Türkiye 2023).
+    - **Compartment syndrome** – pain out of proportion, pain on passive stretch, tense compartments – fasciotomy decisions are complex in crush syndrome (infection risk) – specialist decision.
+- **Wound care in disasters** – **delayed primary closure** for contaminated wounds (do not close dirty wounds primarily), debridement, **tetanus prophylaxis** (vaccine and immunoglobulin as indicated), antibiotics when indicated; **amputations** may be needed but decisions should follow good surgical practice with documentation and consent where possible (WHO EMT guidance warns against unnecessary amputations).
+- **Public safety advice** – "**Drop, Cover and Hold On**" during shaking; stay away from windows and heavy furniture; after shaking, exit carefully, avoid damaged buildings, beware of aftershocks; family emergency kits and plans.
+- **Health facilities** – rapid structural assessment before re-occupying buildings; outdoor treatment areas or field hospitals if buildings are unsafe.
+
+## 4. CBRN awareness
+- **CBRN (or CBRNE)** – **Chemical, Biological, Radiological, Nuclear (and Explosive)** incidents – may be **accidental** (industrial accidents, transport spills, laboratory or reactor accidents) or **intentional** (terrorism).
+- **General principles for all CBRN incidents**:
+  - **Suspect CBRN** when there are **multiple casualties with similar unexplained symptoms**, unusual odours, dead animals or birds, unexplained clouds or powders, or a warning/threat.
+  - **Safety first – "Step 1-2-3 Plus"** (UK approach for unknown incidents): **1 casualty** – approach normally; **2 casualties** – approach with caution; **3 or more** – **do not approach**, report and call specialist help; "**Plus**" – **Remove, Remove, Remove** (move away from the hazard, remove outer clothing, remove contamination by blotting/washing).
+  - **Isolate the area** (approach **upwind and uphill**), **establish zones** (hot, warm, cold), **call specialist teams** (fire/hazmat, NDRF CBRN teams), use **appropriate PPE**.
+  - **Decontamination before transport** to hospital where possible (Unit 4).
+  - **Life-saving interventions and antidotes** given early.
+  - Use the **Emergency Response Guidebook (ERG)** or **UN numbers/hazard placards** on vehicles to identify chemicals; consult **poison information centres**.
+- **Chemical agents (examples)**:
+
+| Agent group | Examples | Key features | Treatment |
+|---|---|---|---|
+| **Nerve agents and organophosphates** | **Sarin**, VX, **organophosphate pesticides** | Cholinergic crisis: **SLUDGE/DUMBELS** (salivation, lacrimation, urination, defecation, GI upset, emesis; diarrhoea, urination, **miosis** (pinpoint pupils), **bronchorrhoea, bronchospasm**, bradycardia, emesis, lacrimation, salivation), muscle fasciculations, seizures, respiratory failure | **Decontamination**, airway and ventilation, **atropine** (repeated, titrated to **dry chest secretions**), **pralidoxime** (oxime), **benzodiazepines** for seizures |
+| **Asphyxiants (blood agents)** | **Cyanide** (fires, industry), carbon monoxide, hydrogen sulphide | Headache, confusion, rapid collapse, seizures, metabolic acidosis | **Oxygen**, **hydroxocobalamin** (cyanide antidote), sodium nitrite and thiosulphate; **hyperbaric/high-flow oxygen** for CO |
+| **Pulmonary (choking) agents** | **Chlorine**, phosgene, **ammonia** | Eye and airway irritation, cough, chest tightness, **delayed pulmonary oedema** (phosgene – hours later) | Remove from exposure, **oxygen**, bronchodilators, observation, supportive ventilation |
+| **Vesicants (blister agents)** | Sulphur mustard, lewisite | Delayed skin blistering, eye injury, respiratory damage | Decontamination, supportive burn-type care |
+| **Industrial chemicals** | **Methyl isocyanate (Bhopal 1984)**, styrene vapour (Visakhapatnam 2020) | Eye and lung injury, deaths, long-term health effects | Evacuation, decontamination, supportive care |
+
+- **Biological agents and incidents**:
+  - **Examples** – **anthrax** (spores; the US 2001 letter attacks), **plague**, **smallpox** (eradicated – any case is an emergency), **botulinum toxin**, viral haemorrhagic fevers (Ebola), tularaemia; naturally occurring **outbreaks** (Nipah, avian influenza) are managed with the same principles.
+  - **Features** – often **delayed recognition** (incubation period) – detected through **disease surveillance** (unusual clusters, syndromic surveillance), alert clinicians and laboratories.
+  - **Response** – **infection prevention and control** (standard, contact, droplet, airborne precautions as appropriate), **isolation and quarantine**, **contact tracing**, **post-exposure prophylaxis** (antibiotics, vaccines), **laboratory confirmation** (biosafety-level laboratories – in India, **ICMR-NIV Pune** and the **VRDL network**), risk communication.
+- **Radiological and nuclear incidents**:
+  - **Types** – reactor accidents (Chernobyl 1986, **Fukushima 2011**), **radiological dispersal devices ("dirty bombs")**, lost or stolen sources (e.g. **Mayapuri, Delhi 2010** – a laboratory cobalt-60 source sold as scrap caused radiation injuries and a death), nuclear detonation.
+  - **Protection principles** – **Time** (minimise time near the source), **Distance** (increase distance), **Shielding** (concrete, lead, buildings) – and **shelter-in-place** (go inside, close windows, stay tuned) in many public advisories.
+  - **External contamination** – remove clothing and wash; **internal contamination** – via inhalation, ingestion or wounds – specific agents (e.g. **potassium iodide (KI)** to block thyroid uptake of **radioactive iodine**, taken **only on official advice**; **Prussian blue** for caesium).
+  - **Acute radiation syndrome (ARS)** – after high whole-body doses – **nausea and vomiting** (time of onset indicates dose – earlier vomiting suggests a higher dose), followed by **haematopoietic, gastrointestinal and neurovascular** syndromes; **lymphocyte counts** help estimate dose.
+  - **Key message for health workers** – **contaminated patients are rarely a danger to staff** using standard precautions; **treat life-threatening injuries first**, then decontaminate; monitor with dosimeters and survey meters.
+- **Explosions and blast injuries** – **primary** (blast wave – **lungs ("blast lung"), ears (ruptured eardrums), bowel**), **secondary** (flying fragments – penetrating injuries), **tertiary** (body thrown against objects), **quaternary** (burns, crush, inhalation, psychological); **secondary devices** may target responders – stay alert.
+
+> In India: NDMA has guidelines on **chemical disasters (industrial – 2007; terrorism – 2009)**, **biological disasters (2008)** and **nuclear and radiological emergencies (2009)**; the **NDRF** has specialised **CBRN** teams; the **Atomic Energy Regulatory Board (AERB)** and the **Department of Atomic Energy's Crisis Management Group** handle radiological emergencies; **Major Accident Hazard units** must have **on-site and off-site emergency plans** under the **Manufacture, Storage and Import of Hazardous Chemical Rules, 1989** and the **Chemical Accidents (Emergency Planning, Preparedness and Response) Rules, 1996**; the **National Poisons Information Centre (AIIMS, New Delhi)** provides advice.
+
+## 5. Pandemic preparedness
+- **Epidemic** – occurrence of cases **clearly in excess of normal expectancy** in a community or region; **pandemic** – an epidemic **spreading across countries or continents**, affecting a large number of people (e.g. **1918 influenza**, **2009 H1N1 influenza**, **COVID-19**).
+- **International Health Regulations (IHR, 2005)** – a **legally binding** agreement among WHO Member States to **prevent, detect and respond** to the international spread of disease; countries must develop **core capacities** (surveillance, laboratories, points of entry, response) and **notify WHO** of events that may constitute a **Public Health Emergency of International Concern (PHEIC)** – declared by the WHO Director-General (e.g. **COVID-19 – January 2020**, **mpox – 2022 and 2024**). **Amendments adopted in 2024** introduced a "**pandemic emergency**" alert level.
+- **WHO Pandemic Agreement** – adopted by the **World Health Assembly in May 2025** to strengthen pandemic **prevention, preparedness and response** (including equitable access to vaccines, medicines and diagnostics; an annex on pathogen access and benefit-sharing was still being negotiated).
+- **Pandemic preparedness for health facilities**:
+  - **Surveillance and early detection** – case definitions, **fever/ILI-SARI** surveillance, laboratory testing, reporting.
+  - **Screening and triage** at entry points; **separate fever clinics** and **isolation areas**; **cohorting**.
+  - **Infection prevention and control (IPC)** – hand hygiene, **PPE** (masks/respirators, gloves, gowns, eye protection) with training in donning and doffing, **ventilation**, environmental cleaning, **staff vaccination**.
+  - **Surge capacity** – ICU beds, **oxygen supply** (plants, cylinders, concentrators), ventilators, staff, **reverse triage**, **dedicated facilities** (e.g. COVID care centres and dedicated hospitals in India's three-tier system).
+  - **Supply chain** – stockpiles of PPE, medicines, test kits; avoiding shortages.
+  - **Continuity of essential health services** – immunisation, maternal and child health, TB, HIV, NCD care, mental health – disrupted during COVID-19 with lasting effects.
+  - **Staff protection and welfare** – occupational safety, rotation, mental health support, protection from violence and stigma.
+  - **Risk communication and community engagement** – clear guidance, countering misinformation (infodemic).
+  - **Public health and social measures** – testing, contact tracing, isolation, quarantine, masks, physical distancing, travel measures – used proportionately.
+  - **Vaccination programmes** – rapid, equitable deployment (India's **CoWIN** platform during COVID-19).
+- **Lessons from COVID-19** – the importance of **oxygen** and critical care capacity, **health workforce protection**, **data systems**, **trust and communication**, protecting **vulnerable groups**, maintaining essential services, and **One Health** approaches (human, animal and environmental health) for preventing zoonotic spill-over.
+
+> In India: the **Epidemic Diseases Act, 1897** (amended in **2020** to protect health workers from violence) and the **Disaster Management Act, 2005** were both used during COVID-19; the **Integrated Disease Surveillance Programme** (now on the **Integrated Health Information Platform – IHIP**) and **NCDC** lead surveillance; the **Pradhan Mantri Ayushman Bharat Health Infrastructure Mission (PM-ABHIM)** strengthens public health laboratories, critical care blocks and surveillance; NDMA's **Guidelines on Management of Biological Disasters (2008)** cover epidemics and pandemics.
+
+## 6. Psychological first aid
+- **Psychological reactions to disasters** – most people show **normal reactions to an abnormal event**: fear, shock, sadness, anger, guilt, sleep problems, poor concentration, physical complaints – these usually **lessen over days to weeks** with support. A minority develop **acute stress disorder, PTSD, depression, anxiety, complicated grief or substance misuse**, needing professional care. **Risk factors** – loss of loved ones, injury, previous trauma or mental illness, lack of social support, children, older people, displaced people, and **responders and health workers**.
+- **Psychological first aid (PFA)** – "**a humane, supportive response to a fellow human being who is suffering and who may need support**" (**WHO, War Trauma Foundation and World Vision International – Psychological First Aid: Guide for Field Workers, 2011**). PFA **is not** professional counselling or "debriefing"; it can be given by **any trained helper**.
+- **PFA involves**:
+  - Providing **practical care and support** that does not intrude.
+  - **Assessing needs and concerns**.
+  - Helping people **address basic needs** (food, water, shelter, information).
+  - **Listening** to people, **but not pressuring them to talk**.
+  - **Comforting** people and helping them feel **calm**.
+  - Helping people **connect to information, services and social supports**.
+  - **Protecting people from further harm**.
+- **The three action principles – "Look, Listen, Link"**:
+
+| Principle | Actions |
+|---|---|
+| **Prepare** (before going) | Learn about the crisis event, available services and supports, and **safety and security** concerns |
+| **LOOK** | Check for **safety**; check for people with **obvious urgent basic needs**; check for people with **serious distress reactions** (e.g. very upset, confused, unable to care for themselves) |
+| **LISTEN** | **Approach** people who may need support; **ask about needs and concerns**; **listen** to people and **help them feel calm** |
+| **LINK** | Help people **address basic needs and access services**; help them **cope with problems**; **give information**; **connect** people with **loved ones and social support** |
+
+- **Good communication in PFA – do's and don'ts**:
+  - **Do**: introduce yourself, find a **quiet and safe place**, be **calm and respectful**, respect privacy and **confidentiality**, stay near the person, **listen actively**, acknowledge losses and feelings, be honest about what you know and do not know, give information in simple words, respect **cultural and religious** practices, **respect people's right to make their own decisions**.
+  - **Don't**: pressure people to tell their story, interrupt or rush, judge what they did or feel, make **false promises or give false reassurance** ("everything will be fine"), use technical jargon, tell other people's stories, **exploit your position** as a helper (never ask for money or favours), talk about your own troubles.
+- **People who need more than PFA** – those with **serious, life-threatening injuries** (medical care first), people **so upset they cannot care for themselves or their children**, people who **may hurt themselves or others** – **refer urgently** to specialised care.
+- **Special groups** – **children** (keep them with caregivers, protect from separation, use simple language, play and routine), **older people and persons with disabilities** (accessibility, medicines, assistive devices), **people at risk of discrimination or violence** (women and girls – protection from gender-based violence; minority groups).
+- **What is not recommended**: **single-session psychological debriefing** (forcing people to recount events soon after trauma) – evidence shows it **does not prevent PTSD and may cause harm**; routine **benzodiazepines** for acute stress are discouraged (WHO mhGAP guidance).
+- **The IASC pyramid of MHPSS (Inter-Agency Standing Committee Guidelines on Mental Health and Psychosocial Support in Emergency Settings, 2007)**:
+  1. **Basic services and security** (base – everyone).
+  2. **Community and family supports**.
+  3. **Focused, non-specialised supports** (PFA, basic mental health care by trained primary health workers).
+  4. **Specialised services** (psychiatrists, psychologists) for the smallest group with severe problems.
+- **Care for the carers** – responders face **traumatic scenes, long hours, moral distress** (e.g. triage decisions) and **burnout**; **self-care** (rest, food, limiting work hours, talking with colleagues, buddy system), **team leaders monitor staff**, rotation, **peer support**, access to professional help.
+
+> In India: NDMA's **Guidelines on Psychosocial Support and Mental Health Services in Disasters (2009)**; **NIMHANS, Bengaluru** trains responders in psychosocial care; the **Tele-MANAS** national tele-mental health helpline **14416** (or **1-800-891-4416**) offers free support in multiple languages; the **District Mental Health Programme** supports follow-up care.
+
+## Summary
+- Fires need heat, fuel and oxygen; extinguishers are matched to fire classes; RACE and PASS guide hospital response; hospital fires are worsened by oxygen-enriched areas and immobile patients, so horizontal evacuation comes first; burns care includes airway assessment, Rule of Nines, Parkland fluid resuscitation, 20 minutes of cooling and burns networks.
+- Floods and cyclones cause drowning, injuries, electrocution, snakebites, water-borne and vector-borne diseases, leptospirosis and malnutrition; early warning and evacuation save most lives, and response follows Sphere standards (15 L water per person per day, 0.5 mg/L residual chlorine, one toilet per 20 people), surveillance, ORS, measles vaccination, leptospirosis prophylaxis, infant feeding protection and continuity of care.
+- Earthquakes cause head, spinal, limb and crush injuries; most survivors are rescued within 72 hours, often by neighbours; crush syndrome causes hyperkalaemia, hypovolaemia, acidosis and myoglobinuric kidney injury, managed by IV fluids before release, cardiac monitoring, hyperkalaemia treatment and dialysis, with delayed closure of contaminated wounds and tetanus prophylaxis.
+- CBRN awareness means suspecting incidents, keeping safe (Step 1-2-3 Plus, upwind and uphill, zones), decontaminating and giving antidotes – atropine and pralidoxime for nerve agents, hydroxocobalamin for cyanide, oxygen for choking agents; biological incidents rely on surveillance and infection control; radiological protection uses time, distance and shielding, and contaminated patients rarely endanger staff; blast injuries have four categories.
+- Pandemic preparedness rests on the IHR (2005, amended 2024), PHEIC declarations and the 2025 WHO Pandemic Agreement, with surveillance, triage, IPC, surge capacity including oxygen, supply chains, continuity of essential services, staff protection, risk communication, public health measures and vaccination, and the lessons of COVID-19.
+- Most disaster reactions are normal and settle with support; psychological first aid (WHO 2011) offers humane, practical, non-intrusive support through Prepare, Look, Listen and Link, with clear do's and don'ts, referral for those needing more, attention to special groups, avoidance of single-session debriefing, the IASC MHPSS pyramid and care for carers.
+
+## Check your understanding
+1. Describe the fire triangle and the classes of fire with suitable extinguishers.
+2. What do RACE and PASS stand for?
+3. Why are hospital fires especially dangerous and why is horizontal evacuation preferred?
+4. Calculate the Parkland fluid requirement for a 60 kg adult with 30 % TBSA burns and state how it is given.
+5. List eight health risks after floods.
+6. State the Sphere standards for water quantity, residual chlorine and toilets.
+7. Explain the pathophysiology of crush syndrome.
+8. How is crush syndrome managed?
+9. Why should contaminated disaster wounds not be closed primarily?
+10. What is the "Step 1-2-3 Plus" approach?
+11. Describe the signs of nerve agent poisoning and its treatment.
+12. What are the three principles of radiation protection?
+13. What is a PHEIC and what legal instrument governs it?
+14. List eight components of hospital pandemic preparedness.
+15. What are the action principles of psychological first aid?
+16. Why is single-session psychological debriefing not recommended?
+
+## Answers
+1. Fire needs heat, fuel and oxygen; Class A solids – water, foam or ABC powder; Class B flammable liquids – foam, CO₂ or powder; Class C gases – dry powder after shutting off the gas; Class D metals – special powder; electrical – CO₂ or powder, never water; cooking oils – wet chemical or fire blanket.
+2. RACE – Rescue, Alarm, Contain, Extinguish or Evacuate; PASS – Pull the pin, Aim at the base, Squeeze the handle, Sweep side to side.
+3. Oxygen-enriched areas, electrical loads, flammable materials and immobile critically ill patients; moving patients behind fire doors on the same floor is quicker and safer than moving them down stairs.
+4. 4 × 60 × 30 = 7,200 mL of Ringer's lactate in 24 hours: 3,600 mL in the first 8 hours from the time of the burn and 3,600 mL over the next 16 hours, adjusted to urine output.
+5. Any eight: drowning, injuries, electrocution, hypothermia, snakebites, diarrhoea and cholera, typhoid, hepatitis A and E, leptospirosis, malaria and dengue, skin and respiratory infections, measles, malnutrition, mental health problems.
+6. At least 15 litres per person per day, free residual chlorine of at least 0.5 mg/L after 30 minutes contact time at the point of delivery, and no more than 20 people per toilet in the short term.
+7. Prolonged compression damages muscle; on release, potassium, myoglobin, phosphate and acids enter the circulation and fluid shifts into the muscle, causing hyperkalaemia and arrhythmias, hypovolaemia, metabolic acidosis and myoglobinuric acute kidney injury.
+8. IV isotonic saline (about 1–1.5 L/hour in adults) started before release, high urine output targets with monitoring, cardiac monitoring and hyperkalaemia treatment, monitoring of electrolytes and kidney function, and dialysis for kidney injury.
+9. They are heavily contaminated and closing them traps bacteria, causing serious infection; they need debridement and delayed primary closure with tetanus prophylaxis.
+10. One casualty – approach normally; two – approach with caution; three or more with unexplained similar symptoms – do not approach, report and call specialists; Plus – remove people from the hazard, remove outer clothing, remove contamination.
+11. Miosis, excess secretions (salivation, lacrimation, bronchorrhoea), bronchospasm, bradycardia, vomiting, diarrhoea, urination, fasciculations, seizures and respiratory failure; treated by decontamination, airway support, repeated atropine titrated to dry secretions, pralidoxime and benzodiazepines.
+12. Time (reduce exposure time), distance (increase distance from the source) and shielding (place barriers between you and the source).
+13. A Public Health Emergency of International Concern, declared by the WHO Director-General under the International Health Regulations (2005).
+14. Any eight: surveillance and detection, screening and triage, isolation areas, infection prevention and control with PPE, surge capacity and oxygen, supply chain and stockpiles, continuity of essential services, staff protection and welfare, risk communication, public health measures, vaccination.
+15. Prepare, then Look (safety, urgent needs, serious distress), Listen (approach, ask about needs, listen and help people calm) and Link (basic needs, coping, information, loved ones and social support).
+16. Evidence shows that forcing people to recount trauma soon after the event does not prevent PTSD and may cause harm.
+
+=== Practical Guide – Disaster Management, Triage & Mass Casualty
+## About this practical guide
+This guide turns the five units into **skills you can practise** in the classroom, skills lab and during supervised hospital and community exercises. Work through each activity with your trainer. Items marked ★ are **critical** – you must perform them correctly every time.
+
+> Safety first in every activity: in real incidents, **never enter an unsafe scene**; in exercises, follow the safety officer's instructions, use the agreed stop word (e.g. "**No duff**" or "**Real emergency**") for any real injury or emergency, and never use real hazardous substances.
+
+## Activity 1 – START (and JumpSTART) triage drill
+- **Aim**: to triage casualties accurately in **under 60 seconds each** using START for adults and JumpSTART for children.
+- **Equipment**: triage tags or coloured ribbons (red, yellow, green, black), marker pens, watch with second hand, gloves, casualty cards (with walking ability, breathing status, respiratory rate, pulse/CRT and response to commands/AVPU), mannequins or volunteers.
+- **Steps**:
+  1. ★ **Check scene safety** and put on gloves; state "Scene safe".
+  2. ★ Give the command: "**If you can walk, come to the green flag**" – tag all walking casualties **GREEN** (to be re-triaged later).
+  3. Approach the nearest non-walking casualty – do not skip casualties.
+  4. ★ **Breathing?** If not – **open the airway** (head-tilt chin-lift or jaw thrust). Still not breathing → **BLACK** (adult). Starts breathing → **RED**, place in recovery position.
+     - For a **child** (JumpSTART): if still not breathing, **check pulse** → pulse present → give **5 rescue breaths** → breathing → RED; not breathing → BLACK.
+  5. ★ **Respiratory rate**: adult > 30 → **RED**; child < 15 or > 45 → **RED**.
+  6. ★ **Perfusion**: radial pulse absent or CRT > 2 s (adult) → **RED** – **control major bleeding** (direct pressure, tourniquet with time written on the tag); child without palpable peripheral pulse → **RED**.
+  7. ★ **Mental status**: adult cannot follow simple commands → **RED**; child "P" inappropriate or "U" → **RED**. Otherwise **YELLOW**.
+  8. **Attach the tag** to the wrist or ankle, record **time and findings**, move on.
+  9. After primary triage, **re-triage** the GREEN group – some may have hidden serious injuries.
+- **Practice set (example)**:
+
+| Casualty | Findings | Correct category |
+|---|---|---|
+| Adult 1 | Walking, laceration on forearm | GREEN |
+| Adult 2 | Not breathing; breathes after airway opened | RED |
+| Adult 3 | RR 24, radial pulse present, follows commands, open leg fracture | YELLOW |
+| Adult 4 | RR 34, radial pulse present, confused | RED |
+| Adult 5 | Not breathing after airway opened | BLACK |
+| Adult 6 | RR 20, no radial pulse, pale and sweaty | RED |
+| Child (5 years) 7 | RR 50, pulse present, alert | RED |
+| Child (3 years) 8 | RR 30, pulse present, responds to voice | YELLOW |
+| Child (6 years) 9 | Apnoeic, pulse present, no breathing after 5 rescue breaths | BLACK |
+
+- **Performance standard**: **≥ 90 % accuracy**, average **< 60 seconds per casualty**, all tags completed with time.
+
+## Activity 2 – Table-top exercise (TTX)
+- **Aim**: to practise decision-making, command structure and coordination for a mass casualty incident.
+- **Scenario (example)**: "At 10:30 on a weekday, a private bus carrying 52 passengers collides with a truck on the highway 8 km from your district hospital. Fuel is leaking. The police report many injured, some trapped."
+- **Participants and roles**: facilitator, hospital incident commander, ED in-charge, nursing superintendent, OT/ICU in-charge, blood bank, pharmacy/stores, security, PIO, evaluators; invite ambulance (108) and DEOC representatives where possible.
+- **Conduct**:
+  1. Facilitator explains **objectives, ground rules** ("no-fault learning environment") and the scenario.
+  2. **Inject 1 (10:35)** – call from ambulance control: estimated 30 injured, 10 serious, arrival in 20 minutes. *Discuss: who activates the plan? which alert level? who is called in?*
+  3. **Inject 2 (10:55)** – first 8 casualties arrive (3 red, 3 yellow, 2 green); 40 relatives gather at the gate; a TV crew arrives. *Discuss: triage area, security, media, family desk.*
+  4. **Inject 3 (11:20)** – blood bank reports O-negative stock low; two red patients need surgery, only one theatre free. *Discuss: surge, blood appeal, transfers.*
+  5. **Inject 4 (12:30)** – the casualty flow stops; 2 deaths; families asking for information. *Discuss: stand-down, mortuary, death notification, staff welfare.*
+  6. ★ **Hot debrief** – what went well, what was difficult, gaps found.
+  7. ★ **After-action report** with **improvement actions, responsible persons and deadlines**.
+- **Discussion questions**: Is everyone clear on their role? Are the call-in lists current? How will patients be tracked? How will the hospital communicate with the DEOC and other hospitals?
+
+## Activity 3 – Mock MCI drill (full-scale, hospital-based)
+- **Aim**: to test the hospital disaster plan in real time with simulated casualties.
+- **Planning checklist**:
+  - Objectives (e.g. activate plan within 10 minutes; triage all casualties within 15 minutes of arrival; track 100 % of patients).
+  - Scenario, **number of casualties (e.g. 20–30)** with **moulage** and casualty cards.
+  - **Approvals** (hospital management, police, local authority), notification to the public and to ongoing patients ("**This is an exercise**"), safety officer, evaluators with checklists, **stop word**.
+  - Ensure **real patient care continues safely** during the drill.
+- **Conduct – key actions to observe**:
+  1. ★ **Alert and activation** – code announced, command centre opened, staff called in, **job action sheets** handed out.
+  2. ★ **ED clearance** and set-up of **triage point** and **red/yellow/green/black areas** with signage.
+  3. ★ **Triage and tagging** of every casualty at the entry point; **disaster registration** with numbered wristbands.
+  4. **Treatment** in each area; requests to OT, ICU, radiology, blood bank.
+  5. **Security** – controlled access, **relatives' area** and **information desk**, media area.
+  6. **Communication** – updates to command centre, DEOC/ambulance control; **SITREPs** every 30 minutes.
+  7. **Patient tracking board** updated (tag number, name/unknown ID, category, location, disposition).
+  8. **Stand-down**, restocking, hot debrief, staff check.
+- **Evaluation measures**: time to activation, time to triage, triage accuracy, time to treatment for red patients, documentation completeness, communication quality, security, safety incidents.
+- **Follow-up**: ★ **after-action report** and **improvement plan**; update the disaster plan; repeat drills on different shifts (including **night shifts**).
+
+## Activity 4 – Hospital disaster preparedness checklist
+Use this checklist to audit your hospital or training facility (mark Yes/No/Partial and note actions):
+
+| Area | Item | Status |
+|---|---|---|
+| **Plan** | ★ Written, approved all-hazards disaster plan reviewed in the last 12 months | |
+| | Hazard vulnerability analysis done | |
+| | Disaster management committee meets regularly | |
+| **Command** | Hospital incident command structure with job action sheets | |
+| | Command centre location with phones, radios, plans and contact lists | |
+| **Staff** | ★ Updated staff call-in list tested in the last 6 months | |
+| | All staff oriented to the plan and their roles; drills conducted in the last year | |
+| **Triage and space** | Pre-identified triage area and colour-coded treatment areas with signage | |
+| | Surge plan – areas for expansion, reverse triage criteria, elective cancellation procedure | |
+| **Supplies** | ★ Disaster trolleys/kits checked, in-date and sealed | |
+| | Triage tags, disaster wristbands, registration forms in stock | |
+| | 72-hour stock of essential medicines, IV fluids, oxygen, PPE | |
+| **Utilities** | Generator tested, fuel for at least 72 hours, oxygen reserve, water storage | |
+| **Fire and safety** | ★ Fire extinguishers serviced, exits clear, fire drills done, fire NOC valid | |
+| | Evacuation plan and aids (evacuation sheets, carry chairs) available | |
+| | Non-structural safety – cylinders chained, heavy equipment and shelves anchored | |
+| **Decontamination** | Decon area identified outside ED, PPE and supplies available, trained staff | |
+| **Communication** | Backup communication (radios, satellite phone/HAM link); DEOC and ambulance contacts | |
+| | PIO identified; media area and family information desk planned | |
+| **Patient tracking and mortuary** | Tracking board/system, unknown-patient naming system, body holding area | |
+| **Staff welfare** | Rest area, food, rotation plan, psychosocial support | |
+| **Assessment** | WHO Hospital Safety Index (or NDMA hospital safety assessment) completed and actions tracked | |
+
+## Activity 5 – Psychological first aid role-play
+- **Aim**: to practise **Look, Listen, Link** with a distressed survivor.
+- **Set-up**: groups of three – **helper**, **survivor** (with a role card) and **observer** (with a checklist); 10 minutes per round; rotate roles.
+- **Role cards (examples)**:
+  1. A 45-year-old woman whose house was destroyed in a flood; she cannot find her teenage son and keeps asking for news.
+  2. An older man injured in a building collapse who sits silently and refuses food.
+  3. A young nurse who triaged a child as expectant during an MCI and now cannot sleep and feels guilty.
+- **Helper steps**:
+  1. ★ **Look** – check safety and urgent needs (injury, water, food, warmth); notice signs of severe distress.
+  2. ★ Introduce yourself by name and role; **ask permission** to sit and talk; find a quiet place.
+  3. ★ **Listen** – ask about needs and concerns ("Is there anything you need right now?"), **do not pressure** them to describe what happened, acknowledge feelings ("It sounds like you are very worried about your son"), stay calm.
+  4. **Avoid false promises** ("I'm sure he's fine"); give **honest information** about what you know.
+  5. ★ **Link** – connect to the **family tracing/missing persons desk**, food and shelter services, medical care, **mental health services** (e.g. Tele-MANAS 14416), and their own **support network**.
+  6. Close the conversation respectfully and agree on a follow-up if possible.
+- **Observer checklist**: introduced self; respected privacy; listened more than talked; did not force the story; acknowledged feelings; gave practical help; no false promises; correct referral when needed (e.g. suicidal thoughts → urgent referral).
+- **Debrief**: How did the survivor feel? What helped? What would you do differently? Discuss **self-care** for helpers.
+
+## Self-check – can you do these?
+- ☐ Define hazard, vulnerability, capacity, disaster and mass casualty incident.
+- ☐ Describe India's hazard profile and the disaster management cycle.
+- ☐ Explain the roles of NDMA, SDMA, DDMA and NDRF under the Disaster Management Act, 2005.
+- ☐ List the four priorities and seven targets of the Sendai Framework.
+- ☐ ★ Perform START triage accurately in under 60 seconds per casualty.
+- ☐ ★ Perform JumpSTART triage for children.
+- ☐ Complete a triage tag correctly and explain re-triage.
+- ☐ Set up and describe a casualty clearing station.
+- ☐ Draw the ICS/IRS structure and describe the main roles.
+- ☐ Give a METHANE report.
+- ☐ Describe the components of a hospital disaster plan and the 4 S's of surge capacity.
+- ☐ Participate in a table-top exercise and a mock drill and contribute to an after-action report.
+- ☐ Describe how to set up a hospital decontamination area and the steps of decontamination.
+- ☐ Explain the WHO Hospital Safety Index categories.
+- ☐ ★ Apply RACE and PASS and describe horizontal evacuation.
+- ☐ Describe the health risks after floods and earthquakes, including crush syndrome.
+- ☐ Recognise CBRN warning signs and apply Step 1-2-3 Plus.
+- ☐ Describe pandemic preparedness measures for health facilities.
+- ☐ ★ Provide psychological first aid using Look, Listen and Link.
+
+## References and further reading
+- United Nations Office for Disaster Risk Reduction (UNDRR). *Sendai Framework for Disaster Risk Reduction 2015–2030*. Geneva: UNDRR; 2015.
+- UNDRR. *Terminology on Disaster Risk Reduction* (2017 update).
+- World Health Organization. *Mass Casualty Management Systems: Strategies and Guidelines for Building Health Sector Capacity*. Geneva: WHO; 2007.
+- World Health Organization. *Hospital Safety Index: Guide for Evaluators*, 2nd edition. Geneva: WHO/PAHO; 2015.
+- World Health Organization. *Health Emergency and Disaster Risk Management Framework*. Geneva: WHO; 2019.
+- World Health Organization. *Classification and Minimum Standards for Emergency Medical Teams*. Geneva: WHO; 2021.
+- World Health Organization, War Trauma Foundation and World Vision International. *Psychological First Aid: Guide for Field Workers*. Geneva: WHO; 2011.
+- Inter-Agency Standing Committee. *IASC Guidelines on Mental Health and Psychosocial Support in Emergency Settings*. Geneva: IASC; 2007.
+- World Health Organization. *International Health Regulations (2005)*, 3rd edition, and 2024 amendments.
+- Sphere Association. *The Sphere Handbook: Humanitarian Charter and Minimum Standards in Humanitarian Response*, 4th edition. Geneva; 2018.
+- INSARAG. *International Search and Rescue Advisory Group Guidelines*. UN OCHA; 2020.
+- Advanced Life Support Group. *Major Incident Medical Management and Support (MIMMS): The Practical Approach at the Scene*. Wiley-Blackwell.
+- Government of India. *The Disaster Management Act, 2005* (as amended in 2025).
+- National Disaster Management Authority. *National Disaster Management Plan* (2016, revised 2019).
+- National Disaster Management Authority. *Guidelines on Medical Preparedness and Mass Casualty Management* (2007).
+- National Disaster Management Authority. *Guidelines on Hospital Safety* (2016).
+- National Disaster Management Authority. *Guidelines on Incident Response System* (2010).
+- National Disaster Management Authority. *Guidelines on Psychosocial Support and Mental Health Services in Disasters* (2009).
+- National Disaster Management Authority. *Guidelines on Management of Biological Disasters* (2008); *Chemical Disasters* (2007); *Nuclear and Radiological Emergencies* (2009).
+
+**Alignment**: This subject is aligned with the **WHO** Mass Casualty Management Systems guidance, Hospital Safety Index, Health EDRM Framework, Emergency Medical Teams standards and Psychological First Aid guide; the **Sendai Framework for Disaster Risk Reduction 2015–2030**; the **Sphere** minimum standards; and India's **Disaster Management Act, 2005**, **NDMA** guidelines (medical preparedness and mass casualty management, hospital safety, incident response system, psychosocial support, CBRN) and the **National Disaster Management Plan**.

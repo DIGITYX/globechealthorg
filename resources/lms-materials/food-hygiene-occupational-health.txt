@@ -1,0 +1,1029 @@
+SUBJECT: Food Hygiene & Occupational Health
+
+=== Unit 1 – Food Hygiene: Study Notes
+## What you will learn in this unit
+- Food-borne diseases and food poisoning – causes, features and investigation of outbreaks
+- Personal hygiene of food handlers
+- Hygiene of kitchens and food premises
+- Safe food storage temperatures and the temperature danger zone
+- The WHO Five Keys to Safer Food
+- HACCP – Hazard Analysis and Critical Control Point basics
+
+> Why this matters to you: unsafe food makes about 600 million people ill and kills about 420,000 people every year worldwide – children under five carry 40 % of this burden. Most food-borne illness is preventable with simple, consistent hygiene practices. Health inspectors, sanitary workers and community health staff are the front line of food safety.
+
+## 1. Food-borne diseases
+- **Food hygiene** – all conditions and measures necessary to ensure the **safety and suitability of food at all stages of the food chain** (Codex Alimentarius definition). **Food safety** – assurance that food will **not cause harm** to the consumer when prepared and eaten according to its intended use.
+- **Food-borne disease (FBD)** – any disease of an infectious or toxic nature caused by consumption of **contaminated food or water**.
+- **Global burden** (WHO Foodborne Disease Burden Epidemiology Reference Group, 2015): about **600 million cases** and **420,000 deaths** each year; **33 million healthy life years (DALYs)** lost; diarrhoeal diseases cause more than half of the burden; the **WHO South-East Asian and African regions** have the highest burden. **World Food Safety Day** is observed on **7 June**.
+- **Types of food hazards**:
+
+| Hazard | Examples |
+|---|---|
+| **Biological** | **Bacteria** (*Salmonella*, *Staphylococcus aureus*, *Clostridium perfringens*, *C. botulinum*, *Bacillus cereus*, *E. coli* O157:H7 and other STEC, *Vibrio cholerae*, *V. parahaemolyticus*, *Campylobacter*, *Listeria monocytogenes*, *Shigella*); **viruses** (**norovirus**, hepatitis A and E, rotavirus); **parasites** (*Entamoeba histolytica*, *Giardia*, *Taenia solium*/*saginata*, *Trichinella*, *Toxoplasma*, *Cryptosporidium*, Ascaris); **prions** (variant CJD – BSE-contaminated beef) |
+| **Chemical** | Naturally occurring toxins (**aflatoxins** from moulds on groundnuts and maize, mushroom toxins, ciguatera and scombroid fish poisoning, cyanogenic glycosides in cassava, **lathyrism** from *Lathyrus sativus* (khesari dal), **epidemic dropsy** from argemone oil); **pesticide residues**; **heavy metals** (lead, mercury, arsenic, cadmium); **adulterants** (Unit 4); food additives above permitted levels; cleaning chemicals; veterinary drug and antibiotic residues; **acrylamide**; packaging migrants |
+| **Physical** | Glass, metal, stones, hair, insects, plastic, bone fragments, jewellery |
+| **Allergens** | Peanuts, tree nuts, milk, eggs, wheat (gluten), soy, fish, shellfish, sesame, mustard – can cause **anaphylaxis** in sensitive people |
+
+- **Food poisoning** – illness of **sudden onset**, usually with **vomiting, diarrhoea and abdominal pain**, in people who have eaten a **common food**, typically occurring in **clusters/outbreaks**. Two main mechanisms:
+  - **Toxin-mediated (intoxication)** – toxin **pre-formed in food** before eating → **short incubation** (hours), vomiting predominant, usually **no fever** (e.g. *S. aureus*, *B. cereus* emetic type, botulism).
+  - **Infection** – organisms multiply in the gut (some produce toxins in the gut) → **longer incubation** (12–72 hours), diarrhoea and often **fever** (e.g. *Salmonella*, *Campylobacter*, *C. perfringens*, STEC, norovirus).
+- **Important bacterial food poisoning**:
+
+| Organism | Incubation | Typical foods | Main features |
+|---|---|---|---|
+| ***Staphylococcus aureus*** | **1–6 hours** | Foods handled after cooking – **milk products, sweets (khoa, cream), custards, cooked meat, salads** | Heat-stable **enterotoxin**; sudden **severe vomiting**, abdominal cramps, diarrhoea, no fever; recovery in 24 hours; source – **food handlers' skin lesions, nose** |
+| ***Bacillus cereus*** (emetic) | **1–6 hours** | **Cooked rice (fried rice)** kept warm | Vomiting; heat-stable toxin; spores survive cooking |
+| ***B. cereus*** (diarrhoeal) | 8–16 hours | Meat, vegetables, sauces | Diarrhoea, cramps |
+| ***Clostridium perfringens*** | **8–24 hours** | **Large batches of meat, poultry, gravies** cooled slowly | Abdominal cramps and diarrhoea, rarely vomiting; spores germinate during slow cooling |
+| ***Salmonella*** (non-typhoidal) | **12–72 hours** | **Eggs, poultry, meat, unpasteurised milk** | Fever, diarrhoea, vomiting, abdominal pain; lasts 4–7 days |
+| ***Clostridium botulinum*** | **12–36 hours** (up to 10 days) | **Home-canned/bottled foods, preserved fish and meat**, honey (infant botulism) | **Neurotoxin** – descending **paralysis**: double vision, ptosis, dysphagia, dysarthria, respiratory failure; **no fever**; fatality high without antitoxin and ventilation |
+| ***E. coli* O157:H7 (STEC)** | 1–10 days (typically 3–4) | Undercooked minced beef, raw milk, contaminated vegetables | Bloody diarrhoea, **haemolytic uraemic syndrome** in children |
+| ***Vibrio parahaemolyticus*** | 12–24 hours | Raw or undercooked **seafood** | Diarrhoea, cramps |
+| ***Listeria monocytogenes*** | Days to weeks | Soft cheeses, deli meats, raw milk; **grows at refrigerator temperature** | Dangerous in **pregnancy** (miscarriage, stillbirth), newborns, elderly, immunocompromised |
+| ***Campylobacter*** | 2–5 days | Undercooked poultry, raw milk | Diarrhoea (often bloody), fever; Guillain–Barré syndrome association |
+
+- **Other important food- and water-borne diseases**: **typhoid and paratyphoid**, **cholera**, **hepatitis A and E**, **amoebiasis**, **giardiasis**, **shigellosis**, **norovirus gastroenteritis** (cruise ships, hospitals), **brucellosis** (raw milk), **taeniasis/cysticercosis** (undercooked pork; contaminated vegetables), **trichinosis**.
+- **Investigation of a food poisoning outbreak** (steps, aligned with WHO guidance):
+  1. **Verify the diagnosis and confirm the outbreak** – more cases than expected linked to a common source.
+  2. **Case definition** and **case finding** – who is ill (time, place, person).
+  3. **Collect samples** promptly – **remaining food**, vomit and stool of cases, **swabs from food handlers** (hands, nose, skin lesions), water samples; preserve under cold chain; send to the laboratory.
+  4. **Descriptive epidemiology** – line list of cases, **epidemic curve** (point-source outbreaks show a sharp peak), incubation periods, symptoms.
+  5. **Food history** – what each person (ill and well) ate; calculate **food-specific attack rates** to identify the suspected food.
+  6. **Inspect the premises** – food preparation, storage, temperature control, hygiene of handlers, water supply.
+  7. **Hypothesis testing** – cohort or case–control analysis (relative risk/odds ratio).
+  8. **Control measures** – remove the implicated food, close or suspend unsafe premises (under food law), exclude ill food handlers, health education, treat cases.
+  9. **Report** – to the District Surveillance Unit (India – **IDSP/IHIP**), food safety authorities, and write an outbreak report with recommendations.
+- **Attack rate** = (number of people who ate the food and became ill ÷ total number who ate the food) × 100.
+  - **Example**: at a wedding feast, of 120 people who ate chicken biryani, 72 became ill (attack rate **60 %**); of 40 who did not eat it, 4 became ill (**10 %**) → the **biryani is strongly implicated** (relative risk = 60 ÷ 10 = **6**).
+
+## 2. Personal hygiene of food handlers
+- **Food handlers** – anyone who directly handles packaged or unpackaged food, food equipment and utensils, or food-contact surfaces. They are a major source of contamination – especially of **S. aureus** (nose, skin, infected cuts), **norovirus**, **hepatitis A**, **Salmonella Typhi** (carriers), *Shigella* and parasites.
+- **Typhoid Mary** (Mary Mallon, USA, early 1900s) – an asymptomatic carrier cook who infected dozens of people – illustrates why food handler health and hygiene matter.
+- **Personal hygiene rules**:
+  - **Hand washing** with soap and running water for **at least 20 seconds** (WHO technique): **before** starting work, handling food, and wearing gloves; **after** using the toilet, handling raw food (meat, poultry, eggs, vegetables with soil), touching hair, face, nose, or body, coughing, sneezing, smoking, eating, handling waste, cleaning, handling money, touching animals.
+  - **Nails** short and clean; **no nail polish or artificial nails**.
+  - **No jewellery** (except a plain band in some codes) and **no watches** – they trap dirt and can fall into food.
+  - **Clean protective clothing** – apron, **head covering (cap/hairnet)**, beard cover where needed, **clean footwear** worn only in the kitchen.
+  - **Cover cuts and wounds** with **waterproof, brightly coloured (blue) dressings** and gloves.
+  - **No smoking, chewing tobacco or gutka, spitting, eating, or chewing gum** in food areas.
+  - **Avoid touching** face, hair and nose; **cough or sneeze away** from food into a tissue or elbow, then wash hands.
+  - **Gloves** – single-use, changed between tasks and when torn; **gloves are not a substitute for hand washing**.
+  - **Tasting food** with a clean spoon, used once.
+- **Health of food handlers**:
+  - **Medical examination** before employment and periodically (e.g. **annually** under FSSAI Schedule 4) – including assessment for **communicable diseases**, **skin infections**, and **vaccination against enteric fever (typhoid)** where required.
+  - **Exclusion from work** – food handlers must **report** and be **excluded** from food handling if they have **diarrhoea, vomiting, fever with sore throat, jaundice**, infected skin lesions, discharges from the eyes, ears or nose, until fit (commonly **48 hours after symptoms stop** for gastrointestinal illness; specific clearance for typhoid and hepatitis A).
+  - **Carrier detection** – stool examination for typhoid carriers in some settings.
+- **Training** – all food handlers must receive **food safety training** (India – **FoSTaC**, Food Safety Training and Certification by FSSAI; at least **one trained and certified Food Safety Supervisor** for every 25 food handlers per premises).
+
+## 3. Kitchen and premises hygiene
+- **Location and design of food premises**:
+  - Away from **sources of contamination** – garbage dumps, open drains, stagnant water, industrial pollution, animal sheds.
+  - **Adequate space** with a **one-way flow** from **raw material receipt → storage → preparation → cooking → serving** to avoid cross-contamination; **separate areas** for raw and cooked food.
+  - **Floors** – impervious, non-slippery, washable, sloping to **drains**; **walls** – smooth, washable, light-coloured (tiles to a height); **ceilings** – easy to clean, no flaking.
+  - **Windows and openings** with **fly-proof screens**; doors self-closing.
+  - **Adequate lighting** (natural and artificial) and **ventilation** (exhaust hoods over cooking areas).
+  - **Potable water supply** – tested regularly (IS 10500 standards in India), with storage tanks cleaned periodically.
+  - **Hand-washing basins** with soap, running water and hygienic hand-drying, separate from food preparation sinks.
+  - **Toilets** for staff – adequate, clean, **not opening directly** into food areas.
+  - **Changing rooms** and lockers for staff clothing.
+  - **Drainage** – covered, with traps to prevent pests and odours; **grease traps**.
+- **Cleaning and sanitation**:
+  - **Cleaning** removes dirt, food residues and grease (detergent and water); **sanitising/disinfection** reduces microorganisms to safe levels (heat – hot water at about **77–82 °C**, or chemicals – e.g. **chlorine 50–200 ppm**, quaternary ammonium compounds).
+  - **Steps**: pre-clean (scrape) → wash with detergent → rinse → sanitise → air-dry.
+  - **Cleaning schedule** – what, how, how often, who, with what chemicals; **records** checked by supervisors (e.g. daily cleaning of surfaces and floors, weekly deep cleaning).
+  - **Colour-coded equipment** – separate **chopping boards and knives** for raw meat (red), poultry (yellow), fish (blue), vegetables (green), cooked food (brown), dairy and bakery (white) – common international system; prevents **cross-contamination**.
+  - **Cleaning chemicals** – stored separately from food, labelled, used per instructions.
+- **Pest control**: **rodents, cockroaches, flies, ants, birds** contaminate food and spread disease.
+  - **Prevention** – seal gaps and holes, fly screens, **air curtains**, store food in closed containers off the floor (e.g. **15 cm** above floor and away from walls), clean spills promptly, manage waste.
+  - **Control** – professional pest control contracts, **insect electrocutor traps (fly killers)** placed away from food preparation areas, rodent bait stations outside, records of pest control visits; **no pesticides near food**.
+- **Waste management**: covered, foot-operated bins lined with bags; waste removed **at least daily**; segregation (wet, dry, recyclable) as per **Solid Waste Management Rules, 2016**; used cooking oil sent for recycling (India – **RUCO – Repurpose Used Cooking Oil** initiative; FSSAI limits **total polar compounds** in cooking oil to **25 %** – oil must be discarded beyond this).
+- **Equipment** – food-grade materials (stainless steel), easy to clean, in good repair; thermometers calibrated; refrigerators and freezers with temperature displays.
+
+## 4. Food storage temperatures
+- **Bacterial growth** – most pathogenic bacteria multiply rapidly between **5 °C and 60 °C** – the **temperature danger zone** (some codes use 5–63 °C; US FDA uses **41–135 °F**, i.e. 5–57 °C). Under ideal conditions, some bacteria **double every 10–20 minutes**.
+- **Key temperatures**:
+
+| Purpose | Temperature |
+|---|---|
+| **Refrigerated (chilled) storage** | **At or below 5 °C** (ideally 1–4 °C; UK legal limit 8 °C, recommended below 5 °C) |
+| **Frozen storage** | **At or below −18 °C** |
+| **Cooking – core temperature** | At least **75 °C** (Codex/WHO recommendation for safe cooking: **70 °C** for at least 2 minutes, or 75 °C instantaneous; US FDA – poultry 74 °C/165 °F, minced meat 71 °C/160 °F) |
+| **Hot holding** | **At or above 60–63 °C** |
+| **Reheating** | Rapidly to **75 °C** (core) or above; **reheat only once** |
+| **Cooling of cooked food** | From 60 °C to **below 21 °C within 2 hours** and to **5 °C or below within the next 4 hours** (FDA 2-stage cooling) or **within 90 minutes** (some UK codes); use shallow containers, ice baths, blast chillers |
+| **Thawing** | In the **refrigerator**, under cold running water, or in a microwave immediately before cooking – **never at room temperature** for long periods |
+
+- **Two-hour/four-hour rule** (for ready-to-eat food out of temperature control): **< 2 hours** – use or refrigerate; **2–4 hours** – use immediately; **> 4 hours** – **discard**.
+- **Storage practices**:
+  - **FIFO/FEFO** – first in first out / first expired first out; check **use-by** and **best-before** dates.
+  - **Raw food below cooked food** in refrigerators (raw meat on the bottom shelf) to prevent drips onto ready-to-eat food.
+  - **Cover and label** all stored food with name and date.
+  - **Do not overload** refrigerators – air must circulate.
+  - **Dry stores** – cool, dry, well-ventilated, pest-proof, food stored **off the floor** in sealed containers.
+  - **Separate storage** of chemicals and food.
+  - **Monitor and record temperatures** of refrigerators, freezers and hot-holding units at least **twice daily**; act if out of range.
+- **Using a probe thermometer**: clean and sanitise the probe; insert into the **thickest part** of the food (centre); wait until the reading stabilises; check calibration regularly (ice water **0 °C**, boiling water **100 °C** at sea level).
+
+## 5. WHO Five Keys to Safer Food
+- WHO's simple health education message (2006), used worldwide in schools, homes and food businesses:
+  1. **Keep clean** – wash hands before handling food and often during preparation; wash hands after going to the toilet; wash and sanitise all surfaces and equipment; protect kitchen areas and food from insects, pests and animals.
+  2. **Separate raw and cooked** – separate raw meat, poultry and seafood from other foods; use separate equipment and utensils (knives, cutting boards); store food in containers to avoid contact.
+  3. **Cook thoroughly** – especially meat, poultry, eggs and seafood; bring soups and stews to boiling (above 70 °C); for meat and poultry, juices should be clear, not pink; reheat cooked food thoroughly.
+  4. **Keep food at safe temperatures** – do not leave cooked food at room temperature for more than **2 hours**; refrigerate cooked and perishable food promptly (**below 5 °C**); keep cooked food piping hot (**more than 60 °C**) before serving; do not store food too long even in the refrigerator; do not thaw frozen food at room temperature.
+  5. **Use safe water and raw materials** – use safe water or treat it; select fresh and wholesome foods; choose processed foods such as **pasteurised milk**; wash fruits and vegetables, especially if eaten raw; do not use food beyond its expiry date.
+- **Related WHO guidance**: **Five Keys to Growing Safer Fruits and Vegetables** (for farmers), **Five Keys to Safer Aquaculture Products**.
+
+## 6. HACCP basics
+- **HACCP (Hazard Analysis and Critical Control Point)** – a **science-based, systematic, preventive** approach that **identifies, evaluates and controls hazards** significant for food safety (Codex Alimentarius General Principles of Food Hygiene, CXC 1-1969, revised **2020**). Developed in the **1960s by Pillsbury with NASA** to make safe food for astronauts.
+- **Why HACCP**: shifts food safety from **end-product testing** (which can miss problems) to **prevention** by controlling key points in the process; required by law for many food businesses internationally (EU, USA seafood and juice, meat and poultry) and part of **ISO 22000** and **FSSC 22000** food safety management systems.
+- **Prerequisite programmes (PRPs) / Good Hygiene Practices (GHPs)** – the foundation that must be in place before HACCP: premises design, cleaning and sanitation, pest control, water quality, personal hygiene, training, supplier control, waste management, maintenance and calibration.
+- **The 12 steps of HACCP (5 preliminary steps + 7 principles)**:
+  - **Preliminary steps**:
+    1. Assemble the **HACCP team** (multidisciplinary).
+    2. **Describe the product** (ingredients, processing, packaging, storage, shelf life).
+    3. Identify **intended use and consumers** (e.g. vulnerable groups – infants, patients, elderly).
+    4. Construct a **flow diagram** of all process steps.
+    5. **Confirm the flow diagram on site**.
+  - **The seven HACCP principles**:
+    1. **Conduct a hazard analysis** – list biological, chemical, physical (and allergen) hazards at each step and identify control measures.
+    2. **Determine critical control points (CCPs)** – steps where control is **essential** to prevent, eliminate or reduce a hazard to an acceptable level (often using a **decision tree**).
+    3. **Establish critical limits** for each CCP – measurable values that separate acceptable from unacceptable (e.g. **core cooking temperature ≥ 75 °C**, refrigerator ≤ 5 °C, cooling to < 5 °C within 6 hours, pH, water activity, metal detector sensitivity).
+    4. **Establish monitoring procedures** – what, how, when and who (e.g. probe each batch, record on a log).
+    5. **Establish corrective actions** when monitoring shows a CCP is out of control (e.g. continue cooking until 75 °C is reached; discard food held in the danger zone for more than 4 hours; repair refrigerator and assess food).
+    6. **Establish verification procedures** – confirm that the HACCP system works (review records, calibrate thermometers, microbiological testing, internal audits).
+    7. **Establish documentation and record keeping** – HACCP plan, monitoring logs, corrective action records, verification records.
+- **Example – HACCP for a hospital kitchen preparing chicken curry**:
+
+| Step | Hazard | CCP? | Critical limit | Monitoring | Corrective action |
+|---|---|---|---|---|---|
+| **Receiving raw chicken** | Pathogen growth if warm; spoilage | Yes (or PRP) | Delivered at ≤ 5 °C; supplier approved | Probe temperature on delivery; check appearance and date | Reject delivery |
+| **Cold storage** | Pathogen growth | Yes | ≤ 5 °C | Record fridge temperature twice daily | Move food, adjust or repair; assess and discard if above limit > 2 h |
+| **Cooking** | Survival of *Salmonella*, *Campylobacter* | **Yes** | Core ≥ 75 °C | Probe each batch, record | Continue cooking until limit reached |
+| **Hot holding** | Growth of *C. perfringens*, *B. cereus* | Yes | ≥ 63 °C | Check every 2 hours | Reheat to 75 °C once, or discard after 2 hours below 63 °C |
+| **Cooling (if stored)** | Spore germination | Yes | < 5 °C within the set time | Record time and temperature | Discard if not achieved |
+| **Serving to patients** | Contamination by handlers | PRP | Hygiene rules | Supervisor checks | Retrain, exclude ill handlers |
+
+- **Hospital food safety** is particularly important because **patients are vulnerable** (immunocompromised, elderly, children, pregnant women): avoid high-risk foods for vulnerable patients (raw eggs, soft cheeses, unpasteurised products, raw sprouts), maintain strict temperature control in food trolleys, and follow therapeutic diet requirements.
+
+> In India: the **Food Safety and Standards Authority of India (FSSAI)** promotes **Eat Right India**, the **Eat Right Campus** certification (including hospitals, offices and educational institutions), **Hygiene Rating** for restaurants, **Clean Street Food Hub** and **Eat Right Station** certifications; FSSAI requires a **Food Safety Management System (FSMS)** plan based on HACCP principles for licensed businesses, and food safety **training (FoSTaC)** for supervisors; food poisoning outbreaks are reported through the **Integrated Disease Surveillance Programme (IDSP/IHIP)**.
+
+## Summary
+- Unsafe food causes about 600 million illnesses and 420,000 deaths a year; hazards are biological (bacteria, viruses, parasites, prions), chemical (natural toxins, pesticides, heavy metals, adulterants), physical and allergenic; food poisoning may be toxin-mediated (short incubation, vomiting – S. aureus, B. cereus, botulism) or infective (longer incubation, diarrhoea and fever – Salmonella, C. perfringens, STEC, Campylobacter, Listeria).
+- Outbreak investigation confirms the outbreak, defines and finds cases, collects food and clinical samples, builds an epidemic curve, takes food histories, calculates food-specific attack rates, inspects premises, tests hypotheses, applies controls and reports.
+- Food handlers must wash hands properly, keep nails short, avoid jewellery, wear clean protective clothing and head covering, cover wounds, avoid smoking and spitting, use gloves correctly, undergo medical examination and training, and report and stay away from work when ill.
+- Food premises need suitable location, one-way flow, washable surfaces, screens, lighting, ventilation, potable water, hand basins, toilets, drainage, cleaning and sanitising schedules, colour-coded equipment, pest control and waste management (including used cooking oil limits).
+- The danger zone is 5–60/63 °C; chill at ≤ 5 °C, freeze at ≤ −18 °C, cook to ≥ 75 °C core, hot-hold at ≥ 63 °C, reheat once to 75 °C, cool rapidly and thaw safely; follow the 2-hour/4-hour rule, FIFO/FEFO, raw below cooked, labelling and twice-daily temperature records with calibrated probes.
+- The WHO Five Keys are keep clean, separate raw and cooked, cook thoroughly, keep food at safe temperatures, and use safe water and raw materials.
+- HACCP builds on prerequisite programmes and has five preliminary steps and seven principles: hazard analysis, CCPs, critical limits, monitoring, corrective actions, verification and documentation – essential for vulnerable patients in hospital kitchens.
+
+## Check your understanding
+1. Define food hygiene and food safety.
+2. Give two examples each of biological, chemical and physical food hazards.
+3. Distinguish toxin-mediated and infective food poisoning with examples.
+4. A group develops sudden vomiting 3 hours after eating custard. Which organism is most likely and why?
+5. Describe the clinical features of botulism.
+6. List the steps in investigating a food poisoning outbreak.
+7. Calculate the attack rate: 45 of 90 people who ate potato salad became ill.
+8. List ten personal hygiene rules for food handlers.
+9. When should a food handler be excluded from work?
+10. Describe the requirements for food premises design.
+11. What is the temperature danger zone? State correct temperatures for chilling, freezing, cooking, hot holding and reheating.
+12. Explain the 2-hour/4-hour rule.
+13. List the WHO Five Keys to Safer Food.
+14. List the seven principles of HACCP and give an example of a critical limit.
+
+## Answers
+1. Food hygiene – conditions and measures ensuring the safety and suitability of food at all stages of the food chain; food safety – assurance that food will not cause harm when prepared and eaten as intended.
+2. Biological – Salmonella, norovirus; chemical – aflatoxins, pesticide residues; physical – glass, stones.
+3. Toxin-mediated – pre-formed toxin, short incubation (1–6 hours), vomiting, no fever (S. aureus, B. cereus emetic); infective – organisms multiply in the gut, 12–72 hours, diarrhoea and fever (Salmonella, Campylobacter).
+4. Staphylococcus aureus – short incubation (1–6 hours), severe vomiting and a milk-based food handled after cooking, with heat-stable enterotoxin.
+5. Descending paralysis with double vision, ptosis, difficulty swallowing and speaking, progressing to respiratory failure, without fever, 12–36 hours after eating home-preserved foods.
+6. Verify diagnosis and outbreak, case definition and finding, collect samples, descriptive epidemiology and epidemic curve, food histories and attack rates, inspect premises, test hypotheses, control measures, report.
+7. 45 ÷ 90 × 100 = 50 %.
+8. Any ten: wash hands correctly at the right times, short clean nails without polish, no jewellery or watches, clean protective clothing, head covering, cover wounds with blue waterproof dressings, no smoking, tobacco, spitting or eating in food areas, avoid touching face and hair, sneeze away from food and wash hands, use and change gloves correctly, taste with a clean spoon once.
+9. When they have diarrhoea, vomiting, fever with sore throat, jaundice, infected skin lesions or discharges from eyes, ears or nose – until fit, commonly 48 hours after gastrointestinal symptoms stop, with specific clearance for typhoid and hepatitis A.
+10. Away from contamination sources, adequate space with one-way flow and separate raw and cooked areas, washable impervious floors with drainage, smooth walls, cleanable ceilings, fly screens, lighting and ventilation, potable water, hand basins, toilets not opening into food areas, changing rooms, covered drainage with traps.
+11. 5–60/63 °C; chill ≤ 5 °C, freeze ≤ −18 °C, cook to ≥ 75 °C core, hot-hold ≥ 63 °C, reheat once to ≥ 75 °C.
+12. Ready-to-eat food out of temperature control for less than 2 hours can be used or refrigerated, 2–4 hours must be used immediately, more than 4 hours must be discarded.
+13. Keep clean; separate raw and cooked; cook thoroughly; keep food at safe temperatures; use safe water and raw materials.
+14. Hazard analysis, critical control points, critical limits, monitoring, corrective actions, verification, documentation; e.g. core cooking temperature at least 75 °C.
+
+=== Unit 2 – Food Safety Law: Study Notes
+## What you will learn in this unit
+- International food standards – Codex Alimentarius, WHO and the WTO
+- The Food Safety and Standards Act, 2006
+- FSSAI licensing and registration
+- Schedule 4 – hygiene and sanitary requirements
+- Food sampling and analysis
+- The role and powers of the Food Safety Officer
+
+> Why this matters to you: food laws set the rules that keep the public safe – who may sell food, what standards it must meet, and what happens when rules are broken. Health inspectors and food safety staff must know these rules and apply them fairly, consistently and lawfully.
+
+## 1. International food standards
+- **Codex Alimentarius ("Food Code")** – the international food standards body established in **1963** by the **FAO and WHO**; develops **food standards, guidelines and codes of practice** (e.g. **General Principles of Food Hygiene CXC 1-1969**, standards for food additives, contaminants, pesticide residues (maximum residue limits – MRLs), labelling, specific foods). About **189 Codex members** (188 countries and the EU).
+- **World Trade Organization (WTO)** – the **Agreement on the Application of Sanitary and Phytosanitary Measures (SPS Agreement, 1995)** recognises **Codex standards** as the international reference for food safety in trade disputes; countries may set stricter standards only with scientific justification.
+- **WHO Global Strategy for Food Safety 2022–2030** – strengthening national food control systems, evidence-based standards, surveillance, risk communication and the **One Health** approach.
+- **INFOSAN (International Food Safety Authorities Network)** – a WHO/FAO network for rapid exchange of information during **international food safety emergencies** (e.g. recalls of contaminated infant formula).
+- **National food control systems (examples)**: **USA** – FDA (**Food Safety Modernization Act, 2011** – preventive controls), USDA-FSIS (meat, poultry); **EU** – **General Food Law Regulation (EC) 178/2002**, **European Food Safety Authority (EFSA)**, hygiene package Regulation 852/2004 (HACCP required for food business operators), **RASFF** rapid alert system; **UK** – Food Standards Agency, **Food Hygiene Rating Scheme (0–5)**; **Australia/New Zealand** – FSANZ.
+- **Elements of a food control system** (FAO/WHO): **food law and regulations**, **food control management**, **inspection services**, **laboratory services**, **information, education, communication and training**.
+
+## 2. The Food Safety and Standards Act, 2006
+- **Food Safety and Standards Act, 2006 (FSS Act)** – India's comprehensive food law, which **consolidated eight earlier laws**, including the **Prevention of Food Adulteration Act, 1954 (PFA)**, the Fruit Products Order 1955, Meat Food Products Order 1973, Vegetable Oil Products (Control) Order 1947, Edible Oils Packaging Order 1998, Solvent Extracted Oil Order 1967, Milk and Milk Products Order 1992 and related orders.
+- **Came into force** with the **Food Safety and Standards Rules and Regulations** in **August 2011**.
+- **Objectives**: to lay down **science-based standards** for articles of food and to regulate their **manufacture, storage, distribution, sale and import**, to ensure **availability of safe and wholesome food** for human consumption.
+- **Key definitions (simplified)**:
+  - **Food** – any substance, processed, partially processed or unprocessed, intended for human consumption (including drinking water used in food, chewing gum, infant food, alcoholic drinks); excludes animal feed, live animals (until slaughtered), plants before harvest, drugs and cosmetics.
+  - **Food business operator (FBO)** – a person who carries on a food business (for profit or not), including catering, hospital canteens, hawkers and manufacturers.
+  - **Unsafe food** – food whose nature, substance or quality is affected so as to render it **injurious to health** (e.g. containing harmful substances, pathogens, toxins, prohibited additives, or being from a diseased animal).
+  - **Sub-standard food** – food that **does not meet the specified standards** but is not unsafe.
+  - **Misbranded food** – food with **false or misleading labels** or claims, not properly labelled, or sold under the name of another food.
+  - **Adulterant** – any material employed for making food unsafe, sub-standard, misbranded or containing extraneous matter.
+  - **Contaminant** – any substance not intentionally added to food but present as a result of production, processing, packaging, transport or environmental contamination.
+- **Authorities under the Act**:
+
+| Authority | Role |
+|---|---|
+| **Food Safety and Standards Authority of India (FSSAI)** | Apex body (under the **Ministry of Health and Family Welfare**), headquarters New Delhi; sets standards, licensing framework, laboratory accreditation, surveillance, training, awareness; headed by a **Chairperson**, with a **CEO** |
+| **Central Advisory Committee, Scientific Committee and Scientific Panels** | Scientific advice on standards (additives, contaminants, labelling, etc.) |
+| **Commissioner of Food Safety** (each state/UT) | Implements the Act in the state; can **prohibit** the manufacture or sale of food in the public interest (e.g. ban on gutka and pan masala containing tobacco or nicotine in many states, issued under FSS regulations) |
+| **Designated Officer (DO)** (each district) | Issues and cancels **licences**, takes action on FSO reports, initiates prosecutions (with Commissioner's sanction) |
+| **Food Safety Officer (FSO)** | Inspection, sampling, enforcement (Section 6) |
+| **Food Analyst** and **notified laboratories (NABL-accredited)** | Analyse samples |
+| **Referral laboratories** | Appeals against analysis |
+| **Adjudicating Officer** (not below Additional District Magistrate) | Hears cases with **penalties** (civil fines) |
+| **Food Safety Appellate Tribunal** and **Special Courts** | Appeals and serious offences |
+
+- **Offences and penalties (FSS Act – examples)**:
+
+| Offence | Penalty (maximum, examples) |
+|---|---|
+| **Sale of food not of the nature, substance or quality demanded** | Fine up to **₹5 lakh** (₹25,000 for small/petty manufacturers) |
+| **Sub-standard food** | Fine up to **₹5 lakh** |
+| **Misbranded food** | Fine up to **₹3 lakh** |
+| **Misleading advertisement** | Fine up to **₹10 lakh** |
+| **Food with extraneous matter** | Fine up to **₹1 lakh** |
+| **Failure to comply with FSO directions** | Fine up to **₹2 lakh** |
+| **Unhygienic or unsanitary processing or manufacture** | Fine up to **₹1 lakh** |
+| **Adulterant not injurious to health** | Fine up to **₹2 lakh**; **injurious to health** – up to **₹10 lakh** |
+| **Carrying on business without a licence** | Imprisonment up to **6 months** and fine up to **₹5 lakh** |
+| **Unsafe food** | If no injury – imprisonment up to **6 months** and fine up to ₹1 lakh; non-grievous injury – up to **1 year** and ₹3 lakh; grievous injury – up to **6 years** and ₹5 lakh; **death** – **imprisonment not less than 7 years, which may extend to life**, and fine not less than **₹10 lakh** |
+| **Repeat offences** | Twice the punishment, daily fines, and cancellation of licence |
+
+- **Compensation** to victims of unsafe food – the court may order the offender to pay compensation (e.g. not less than **₹5 lakh** in case of death).
+- **Improvement notices**, **prohibition orders**, **recall of unsafe food** (FBOs must recall unsafe food – **Food Safety and Standards (Food Recall Procedure) Regulations, 2017**), and **emergency prohibition** are enforcement tools.
+- **Key FSS regulations**: **Licensing and Registration of Food Businesses (2011)**; **Food Products Standards and Food Additives (2011)**; **Contaminants, Toxins and Residues (2011)**; **Packaging (2018)**; **Labelling and Display (2020)**; **Advertising and Claims (2018)**; **Fortification of Foods (2018)** (**+F** logo – fortified rice, wheat flour, milk, edible oil, salt); **Safe and Wholesome Food for School Children (2020)** (restricts sale of HFSS – high fat, sugar and salt – foods within **50 metres** of school campuses); **trans fat limit – not more than 2 % of total fat in oils and fats** (from January 2022).
+
+## 3. FSSAI licensing and registration
+- **Every food business operator** must be **registered or licensed** under the FSS (Licensing and Registration of Food Businesses) Regulations, 2011, according to **size and type** of business. Applications are made online through **FoSCoS (Food Safety Compliance System)**.
+
+| Category | Who | Authority | Example criteria (annual turnover) |
+|---|---|---|---|
+| **Basic registration** | **Petty food business operators** – small manufacturers, hawkers, itinerant vendors, temporary stalls, small retailers, small eateries, cottage industries | **Registering authority** (Designated Officer/ Food Safety Officer or panchayat/municipal official) | Turnover up to **₹12 lakh** |
+| **State licence** | Medium-sized FBOs – manufacturers, processors, storage, transporters, retailers, restaurants, **hotels (up to 4-star)**, caterers, **hospital canteens and kitchens** above the registration threshold | **State Food Safety Commissioner / Designated Officer** | Turnover above **₹12 lakh** up to **₹20 crore** (with capacity criteria) |
+| **Central licence** | Large FBOs – large manufacturers, **importers and exporters**, **5-star hotels**, operators in **multiple states** (head office), central government agencies' food services (railways, airports, seaports, defence), e-commerce FBOs | **FSSAI (Central Licensing Authority)** | Turnover above **₹20 crore** and other criteria |
+
+- **FSSAI licence/registration number** – a **14-digit number** that must be **displayed** on food packages (with the **FSSAI logo**), and on display boards, bills and menu cards of food service establishments; the **Food Safety Display Board** must be prominently displayed at premises.
+- **Validity**: **1 to 5 years** as chosen at application; renewal before expiry (late renewal attracts fees; expired licences mean business must stop).
+- **Conditions of licence**: compliance with **Schedule 4** hygiene requirements; **medical fitness** of food handlers; trained **Food Safety Supervisor (FoSTaC)**; **annual returns** (for manufacturers/importers); water testing; **Food Safety Management System (FSMS)** plan for licensed businesses; **third-party food safety audits** for high-risk categories; **recall plan**; records of raw materials, production and sales.
+- **Suspension and cancellation**: the licensing authority can issue an **improvement notice**; if not complied with, **suspend** the licence and, after giving an opportunity to be heard, **cancel** it.
+- **Other FSSAI compliance programmes**: **Hygiene Rating Scheme** (food service establishments rated on a smiley scale), **Eat Right Campus**, **Clean and Fresh Fruit and Vegetable Market**, **BHOG** (Blissful Hygienic Offering to God – places of worship), **Clean Street Food Hub**, **Eat Right Station**.
+
+## 4. Schedule 4 – hygiene and sanitary requirements
+- **Schedule 4** of the **Licensing and Registration Regulations** lays down **General Hygienic and Sanitary Practices** that every FBO must follow. It has **five parts**:
+  - **Part I** – requirements for **registered petty food businesses** (basic hygiene).
+  - **Part II** – requirements for **licensed manufacturing, processing, packaging, storage and distribution** businesses.
+  - **Part III** – specific requirements for **milk and milk products**.
+  - **Part IV** – specific requirements for **slaughterhouses and meat processing**.
+  - **Part V** – requirements for **catering/food service establishments** (restaurants, canteens, hospital kitchens, hotels).
+- **Key requirements (summary)**:
+
+| Area | Requirements |
+|---|---|
+| **Location and premises** | Clean surroundings; away from polluted areas; adequate size; impervious floors and walls; drainage; no direct opening to toilets; pest-proofing; adequate lighting and ventilation |
+| **Water** | **Potable water** (meeting **IS 10500**), tested at least **semi-annually** (or as specified) by a recognised lab; separate supply for non-potable uses, clearly marked |
+| **Equipment and containers** | Food-grade, non-toxic, easy to clean, in good repair; separate equipment for raw and cooked foods |
+| **Storage** | Raw materials and finished products stored hygienically, off the floor, protected from contamination; cold storage at correct temperatures; FIFO/FEFO |
+| **Personal hygiene** | Clean clothing, head covers, aprons; hand washing; no smoking, spitting, chewing or eating in food areas; cover cuts |
+| **Health of food handlers** | **Annual medical examination** by a registered medical practitioner (records maintained; **format given in Annexure**); **vaccination against enteric group of diseases** as per schedule; anyone with infectious or contagious disease **excluded** from food handling |
+| **Cleaning and sanitation** | Cleaning schedules; detergents and disinfectants; waste disposal; pest control (by trained personnel) |
+| **Training** | Food handlers and supervisors trained in food hygiene; records |
+| **Transport** | Clean vehicles, temperature control for perishables |
+| **Documentation** | Records of production, raw materials, cleaning, pest control, water testing, medical examinations, complaints and recalls – kept for at least 1 year or the shelf life of the product |
+| **Product information and labelling** | As per labelling regulations |
+
+- **Checklists for inspection** – FSSAI provides **inspection checklists** (e.g. scoring hygiene items) used by FSOs and third-party auditors; the **Hygiene Rating** for restaurants is based on similar criteria.
+
+## 5. Sampling and food analysis
+- **Food sampling** – collecting representative portions of food for **laboratory analysis** to check compliance with standards. Sampling may be **legal (enforcement)** – following the statutory procedure so the result can be used in court – or **surveillance (survey)** sampling to monitor food quality trends.
+- **Statutory sampling procedure (FSS Act Section 47 and Rules – summary)**:
+  1. The **FSO** gives **notice in writing (Form VA)** to the person from whom the sample is taken, stating the intention to have it analysed.
+  2. The FSO **pays the price** of the sample (as a purchase).
+  3. The sample is **divided into four parts** (in the presence of witnesses), each **marked, sealed and fastened** – **one part is sent to the Food Analyst** and **two parts go to the Designated Officer** for safe custody (for analysis by a referral laboratory on appeal and for production in court); the remaining part is dealt with **as prescribed in the FSS Rules** – always follow the current rules exactly.
+  4. **Witnesses** – the FSO calls **one or more persons present** to witness the sampling (signatures obtained).
+  5. Containers: **clean, dry, glass or suitable containers**, sealed with the FSO's seal; **preservatives** added where prescribed (e.g. formalin for milk samples as per rules).
+  6. **Labelling** with code numbers, date, place, name of FSO, details of food.
+  7. The sample part is sent to the **Food Analyst** (notified, NABL-accredited laboratory) **within the prescribed time** (e.g. 24 hours or as practicable), with a memorandum and specimen impression of the seal.
+- **Analysis and report**:
+  - The **Food Analyst** analyses the sample and sends the **report within 14 days** to the Designated Officer.
+  - If the food is **unsafe, sub-standard or misbranded**, the DO decides on **prosecution** (for unsafe food – criminal case in court with Commissioner's sanction) or **adjudication** (penalty for sub-standard or misbranded food).
+  - **Appeal** – the FBO may, within **30 days**, apply for analysis of the second sample at a **referral food laboratory** (at their cost); the referral lab's report is final (subject to court).
+- **Sampling tips**: sample **sufficient quantity** (as per FSS Rules for each food – e.g. milk 500 ml, oils 375 ml, spices 200 g, packaged foods in original sealed packets); maintain **cold chain** for perishables; avoid contamination; complete all forms legibly; keep a **sampling register**.
+- **Food testing laboratories**: **State Food Testing Laboratories**, **FSSAI referral labs**, NABL-accredited private labs notified by FSSAI; **Food Safety on Wheels (FSW)** – **mobile food testing laboratories** provided to states for testing in remote areas and awareness; **InFoLNet** (Indian Food Laboratories Network) manages lab data.
+
+## 6. The Food Safety Officer
+- **Food Safety Officer (FSO)** – appointed by the **Commissioner of Food Safety** for an area (e.g. a block or municipal ward); usually a **graduate in food technology, dairy technology, biotechnology, chemistry, medicine, veterinary science, agricultural science, or a related discipline** (as specified), with prescribed training.
+- **Powers and duties (Section 38 and related provisions)**:
+  - **Inspect** food business premises, vehicles and records; **check licences/registration**.
+  - **Take samples** of food (and anything used in food) for analysis.
+  - **Seize** food that appears **unsafe** or **sub-standard** or that is likely to be used for adulteration, and any adulterant – keeping it in safe custody, with a written record; and seize **books and documents** as evidence.
+  - **Enter and search** premises (with procedures similar to the **Code of Criminal Procedure / BNSS 2023**) in the presence of witnesses.
+  - **Issue improvement notices** (through the Designated Officer) and initiate enforcement actions.
+  - **Investigate complaints** from consumers and outbreaks of food-borne illness.
+  - **Maintain records** of inspections, samples and actions; submit reports.
+  - **Educate** FBOs and consumers on food safety; support **FoSTaC** training and **Eat Right** initiatives.
+  - Work with **health, police, municipal and veterinary** authorities (e.g. in festival seasons, enforcement drives against adulterated milk, sweets and spices).
+- **Code of conduct for FSOs**: integrity, impartiality, **no conflict of interest** (an FSO must not have any business interest in food trade), courtesy, confidentiality of trade information, adherence to procedures (so actions withstand legal scrutiny), and protecting public health first. Obstructing an FSO is an offence; an FSO acting **vexatiously** (without reasonable grounds) can also be penalised under the Act.
+- **Inspection approach (risk-based)** – prioritise **high-risk businesses** (e.g. dairy, meat, street food hubs, catering for large events, hospital and school kitchens), businesses with past violations and complaints; use standard **checklists**; give clear **written findings** and timelines for improvement; follow up.
+
+## Summary
+- Codex Alimentarius (FAO/WHO, 1963) sets international food standards recognised by the WTO SPS Agreement; WHO's 2022–2030 strategy and INFOSAN support food safety; national systems (FDA/FSMA, EU General Food Law and EFSA, UK FSA, FSANZ) share elements of law, management, inspection, laboratories and education.
+- India's FSS Act 2006 (in force with rules in 2011) replaced the PFA Act and other orders; it defines food, FBOs, unsafe, sub-standard and misbranded food, adulterants and contaminants; FSSAI, Commissioners, Designated Officers, Food Safety Officers, Food Analysts, Adjudicating Officers, Tribunals and Special Courts enforce it, with penalties up to life imprisonment and ₹10 lakh fines for unsafe food causing death, plus recalls and key regulations on additives, labelling, fortification, school food and trans fats.
+- FBOs need basic registration (turnover up to ₹12 lakh), a state licence (up to ₹20 crore) or a central licence (larger, importers, multi-state), obtained via FoSCoS, displaying the 14-digit number, valid 1–5 years, with Schedule 4 compliance, medical fitness, trained supervisors, FSMS plans and audits.
+- Schedule 4 sets hygiene requirements in five parts (petty businesses, manufacturing, milk, meat, catering) covering premises, potable water, equipment, storage, personal hygiene, annual medical examination and vaccination, cleaning, training, transport and records.
+- Statutory sampling requires written notice, payment, division into sealed parts in the presence of witnesses, correct containers and preservatives, labelling and dispatch; analysts report within 14 days, with appeal to a referral laboratory within 30 days.
+- Food Safety Officers inspect, sample, seize, search, recommend improvement notices, investigate complaints and outbreaks, maintain records and educate, acting with integrity, impartiality and correct procedure using a risk-based approach.
+
+## Check your understanding
+1. What is the Codex Alimentarius and how is it linked to the WTO?
+2. List the five elements of a national food control system.
+3. Which law did the FSS Act 2006 replace, and when did it come into force?
+4. Define unsafe, sub-standard and misbranded food.
+5. List the authorities under the FSS Act and one role of each.
+6. What is the penalty for unsafe food that causes death?
+7. Compare basic registration, state licence and central licence.
+8. What must be displayed by a licensed food service establishment?
+9. Name the five parts of Schedule 4.
+10. List eight hygiene requirements of Schedule 4.
+11. Describe the statutory procedure for taking a food sample.
+12. What are the timelines for the analyst's report and appeal to a referral laboratory?
+13. List eight powers and duties of a Food Safety Officer.
+14. Why must an FSO follow procedures carefully?
+
+## Answers
+1. The FAO/WHO international food standards body (1963) that develops standards, guidelines and codes of practice; the WTO SPS Agreement recognises Codex standards as the international reference in trade disputes.
+2. Food law and regulations, food control management, inspection services, laboratory services, and information, education, communication and training.
+3. The Prevention of Food Adulteration Act 1954 and several food orders; it came into force with its rules and regulations in August 2011.
+4. Unsafe – food injurious to health; sub-standard – food not meeting specified standards but not unsafe; misbranded – food with false or misleading labels or claims or improper labelling.
+5. FSSAI – sets standards; Commissioner of Food Safety – implements in the state and can prohibit foods; Designated Officer – licensing and prosecution; FSO – inspection and sampling; Food Analyst – analysis; Adjudicating Officer – penalties; Tribunal and Special Courts – appeals and serious offences.
+6. Imprisonment of not less than 7 years extending to life and a fine of not less than ₹10 lakh.
+7. Basic registration – petty FBOs up to ₹12 lakh turnover, by a registering authority; state licence – medium FBOs up to ₹20 crore, by state authorities; central licence – large FBOs, importers, exporters, multi-state operators and central agencies, by FSSAI.
+8. The FSSAI licence or registration number and logo on display boards, bills and menus, and the Food Safety Display Board.
+9. Part I petty businesses, Part II manufacturing, processing, packaging, storage and distribution, Part III milk and milk products, Part IV slaughterhouses and meat, Part V catering and food service.
+10. Any eight: suitable premises, potable water tested regularly, food-grade equipment, hygienic storage, personal hygiene, annual medical examination, vaccination against enteric diseases, exclusion of infected handlers, cleaning schedules, pest control, training, clean transport, records.
+11. Give written notice, pay for the sample, divide it into parts in the presence of witnesses, mark, seal and fasten each part in clean containers with prescribed preservatives, label with details, and send one part to the Food Analyst with a memorandum while the others are kept or given as prescribed.
+12. The analyst reports within 14 days; the FBO may appeal within 30 days for analysis at a referral laboratory.
+13. Any eight: inspect premises and records, check licences, take samples, seize unsafe food and adulterants, seize documents, enter and search with witnesses, recommend improvement notices, investigate complaints and outbreaks, maintain records, educate FBOs and consumers, coordinate with other authorities.
+14. So that enforcement actions are lawful, fair and can withstand legal scrutiny in court, and to avoid vexatious action, which is itself an offence.
+
+=== Unit 3 – Milk, Meat & Market Hygiene: Study Notes
+## What you will learn in this unit
+- Milk-borne diseases and milk hygiene from farm to consumer
+- Pasteurisation and other heat treatments; tests for milk quality
+- Meat inspection – ante-mortem and post-mortem
+- Slaughterhouse sanitation
+- Hygiene of fish, vegetable and fruit markets
+- Street food safety
+- Egg and poultry hygiene
+
+> Why this matters to you: milk, meat, fish, eggs and street foods are eaten daily by millions of people, yet they are among the most perishable and high-risk foods. Many serious infections – tuberculosis, brucellosis, typhoid, cholera, tapeworms – can be spread this way. Good hygiene at farms, markets and stalls protects whole communities.
+
+## 1. Milk hygiene
+- **Milk** is a nearly complete food (proteins, fat, lactose, calcium, vitamins) – and an **excellent medium for bacterial growth**. India is the **world's largest milk producer** (about **239 million tonnes** in 2023–24).
+- **Milk-borne diseases**:
+
+| Source | Diseases |
+|---|---|
+| **Infected animal (zoonotic)** | **Bovine tuberculosis** (*Mycobacterium bovis*), **brucellosis** (undulant fever), **Q fever** (*Coxiella burnetii*), *Salmonella*, **Listeria**, *Campylobacter*, STEC, staphylococcal and streptococcal mastitis, anthrax, foot-and-mouth disease (rarely), tick-borne encephalitis |
+| **Human handlers or environment** | **Typhoid and paratyphoid**, **cholera**, **shigellosis**, **hepatitis A**, **streptococcal sore throat and scarlet fever**, diphtheria, staphylococcal food poisoning, **TB** (human strains) |
+| **Chemical** | Antibiotic residues (from treating mastitis), pesticide residues, **aflatoxin M1** (from contaminated cattle feed), adulterants (Unit 4), detergents |
+
+- **Sources of contamination**: **diseased animals** (mastitis), **dirty udders and teats**, **unclean hands of milkers**, **unclean vessels** washed with contaminated water, **dust, flies**, **water added** to milk, warm storage, long transport without cooling.
+- **Clean milk production (farm level)**:
+  - **Healthy animals** – regular veterinary checks, testing for TB and brucellosis, **vaccination** (e.g. brucellosis S19 vaccine for female calves – India's **National Animal Disease Control Programme (NADCP)** covers brucellosis and FMD), treating mastitis and observing **withdrawal periods** for antibiotics.
+  - **Clean animal housing** – dry floors, drainage, clean bedding, fly control.
+  - **Clean udder** – wash and **dry** udder and teats before milking; **discard the first few streams (fore-stripping)**; check for mastitis (strip cup test, **California Mastitis Test**); post-milking **teat dip**.
+  - **Healthy, clean milkers** – washed hands, short nails, clean clothes, free from infections.
+  - **Clean utensils** – stainless steel or aluminium (seamless, narrow-mouthed), washed with detergent and hot water, sanitised, dried.
+  - **Machine milking** – clean and sanitised equipment.
+  - **Rapid cooling** – to **4 °C within 2–3 hours** of milking (**bulk milk coolers** at village collection centres).
+- **Collection and transport** – village dairy cooperatives (India – **Anand model/Amul**, **Operation Flood** 1970–1996 led by Dr Verghese Kurien), **automatic milk collection units** testing fat and SNF, insulated or refrigerated tankers, rapid delivery to processing plants.
+
+## 2. Pasteurisation and milk testing
+- **Pasteurisation** – **heating milk to a specific temperature for a specific time** to **destroy pathogenic organisms** (and reduce spoilage bacteria) **without significantly altering** its nutritional value and taste. Named after **Louis Pasteur**. The **index organism** historically used to set pasteurisation standards was ***Coxiella burnetii*** (the most heat-resistant non-spore-forming pathogen in milk), and earlier *M. tuberculosis*.
+- **Methods of heat treatment**:
+
+| Method | Temperature and time | Notes |
+|---|---|---|
+| **Holder (vat/batch) method – LTLT (low temperature long time)** | **63–66 °C for 30 minutes**, then rapid cooling to below **5 °C** | Small scale |
+| **HTST (high temperature short time) – flash method** | **72 °C for 15 seconds**, then rapid cooling to **4 °C** or below | **Most widely used**; continuous flow through plate heat exchangers |
+| **UHT (ultra-high temperature)** | **135–150 °C for 1–4 seconds**, aseptically packed in sterile multi-layered cartons (Tetra Pak) | **Shelf life of months** at room temperature unopened |
+| **Sterilisation** | About **110–120 °C for 20–30 minutes** in sealed bottles | Longer shelf life, some flavour change |
+| **Boiling (domestic)** | Bringing to a full boil | Effective at home for raw milk; destroys most pathogens |
+
+- **Pasteurised milk** must be **cooled immediately**, packed hygienically, and kept refrigerated (**≤ 5 °C**); shelf life typically **2–3 days** (longer with extended shelf life processes).
+- **Tests of pasteurisation efficiency and milk quality**:
+  - **Phosphatase test** – **alkaline phosphatase**, an enzyme naturally present in raw milk, is **destroyed by proper pasteurisation**; a **positive phosphatase test** indicates **inadequate pasteurisation or contamination with raw milk**.
+  - **Methylene blue reduction test (MBRT)** – measures **bacterial load**: methylene blue dye is decolourised faster when more bacteria are present; **longer decolourisation time = better quality** (e.g. **> 5 hours – very good; 3–4 hours – good; 1–2 hours – fair; < 30 minutes – very poor**).
+  - **Resazurin test** – similar dye reduction test, quicker.
+  - **Standard plate count / total bacterial count** – laboratory test of bacterial numbers per ml.
+  - **Coliform count** – indicates **post-pasteurisation contamination** or poor hygiene (should be absent or very low in pasteurised milk).
+  - **Turbidity test** – for **sterilised milk** (proteins precipitated on adequate heating).
+  - **Clot-on-boiling (COB) test** – milk that clots on boiling is **high in acidity** (sour) and unsuitable for processing.
+  - **Alcohol test** – checks heat stability.
+  - **Fat and SNF (solids-not-fat)** – by **Gerber method**, lactometer readings (specific gravity), or electronic milk analysers – detect watering and determine payment to farmers.
+  - **Antibiotic residue tests**, **aflatoxin M1** tests.
+- **FSSAI standards** prescribe minimum fat and SNF for different types of milk (e.g. **buffalo milk**, **cow milk**, **toned milk – 3.0 % fat, 8.5 % SNF**, **double-toned – 1.5 % fat, 9.0 % SNF**, **standardised milk – 4.5 % fat, 8.5 % SNF**, **full cream milk – 6.0 % fat, 9.0 % SNF**, **skimmed milk – not more than 0.5 % fat** with SNF 8.7 %) – values vary slightly by state for raw milk.
+
+## 3. Meat inspection
+- **Meat-borne diseases and hazards**: **tapeworms** (*Taenia saginata* – beef; *T. solium* – pork, causing **cysticercosis** and **neurocysticercosis** – a leading cause of epilepsy in India), **trichinosis** (*Trichinella* – pork), **toxoplasmosis**, **anthrax**, **bovine TB**, **brucellosis**, **salmonellosis**, **STEC**, *Campylobacter*, **Clostridium perfringens**, **Listeria**, **BSE (mad cow disease) – variant CJD**, **hydatid disease** (Echinococcus – via dogs fed infected offal), sarcocystosis; chemical – antibiotic and hormone residues, pesticides.
+- **Meat inspection** – the examination of **food animals before and after slaughter** by a **qualified veterinarian (veterinary officer/meat inspector)** to ensure that meat is **safe and wholesome** and to detect diseases (including **zoonoses** and **notifiable animal diseases**).
+- **Ante-mortem inspection** (before slaughter, ideally within 24 hours of slaughter and after a rest period of about **12–24 hours** in **lairage** with water):
+  - Animals examined **at rest and in motion** for general behaviour, gait, posture, nutritional status, abnormal discharges, swellings, skin lesions, temperature (if suspicious), signs of **rabies, anthrax, tetanus, fever, emaciation**.
+  - **Pregnant animals** (advanced pregnancy), **diseased, injured, exhausted or very young animals** are not slaughtered (as per rules).
+  - **Outcomes**: **passed for slaughter**; **suspect – slaughtered separately** with careful post-mortem; **condemned** (e.g. **anthrax – must not be opened**; carcass destroyed by incineration or deep burial with lime); **notifiable disease reported** to animal husbandry authorities.
+- **Post-mortem inspection** (immediately after slaughter, with carcass and organs identified together):
+  - **Visual examination** of the carcass, organs and lymph nodes; **palpation**; **incision** of specific lymph nodes and organs (e.g. masseter muscles and heart for **cysticerci**, liver for **flukes** and **hydatid cysts**, lungs and lymph nodes for **tuberculosis**).
+  - **Judgement**: **fit for human consumption**; **partially condemned** (affected parts removed); **conditionally passed** (e.g. after freezing to kill cysticerci in lightly infected carcasses – per regulations); **totally condemned** (generalised TB, septicaemia, generalised cysticercosis, jaundice, extensive tumours).
+  - **Marking/stamping** – passed carcasses **stamped** with food-grade ink (inspection mark).
+- **Characteristics of good meat**: **firm and elastic** to touch (finger impression disappears quickly), **bright red** (beef) or pinkish (mutton, pork) colour, **marbled** with fat, **slightly moist** but not sticky, **pleasant odour**, **no discolouration or slime**; spoiled meat is soft, slimy, greenish or grey, with an offensive smell.
+- **Safe meat handling**: **cold chain** (chilled carcasses at **0–4 °C**), separate raw and cooked, **cook thoroughly** (pork to at least **71–75 °C** core), freezing kills *Trichinella* and cysticerci under specific conditions, avoiding raw or undercooked meat dishes.
+
+## 4. Slaughterhouse sanitation
+- **Slaughterhouse (abattoir)** – a licensed facility where animals are slaughtered for food under hygienic and humane conditions.
+- **Requirements of a good slaughterhouse**:
+  - **Location** – away from residential areas (as per local rules), with good access roads and **adequate potable water**.
+  - **Lairage** – resting pens with water, shade and ventilation for animals before slaughter.
+  - **Separate areas** – lairage, **stunning and bleeding**, **dressing (skinning, evisceration)**, **offal handling**, **chilling rooms**, **condemned material room**, **inedible by-products**, **hide/skin store**, and **dispatch** – with a **one-way flow from dirty to clean**.
+  - **Floors** – impervious, non-slippery, sloping to drains; **walls** – tiled or washable to a height; **rails/hooks** – carcasses hung (**not dressed on the floor**).
+  - **Adequate water** (hot and cold) and drainage; **effluent treatment plant (ETP)** for blood and wastewater (blood collected separately for by-product use, not drained into sewers).
+  - **Fly-proofing**, **pest control**, **lighting** for inspection.
+  - **Veterinary inspection** facilities and records.
+  - **Hand-washing and knife sterilisers** (water at **82 °C**) at work stations.
+  - **Staff hygiene** – protective clothing, boots, medical examination, vaccination (e.g. tetanus), training.
+  - **Waste management** – inedible offal, bones, horns, condemned carcasses sent for **rendering** or **incineration**; dung composting or biogas; never dumped openly.
+- **Humane slaughter** – **stunning** before slaughter where required by law (electrical, captive bolt), minimal stress; religious slaughter (halal, jhatka, kosher) is permitted under specific rules.
+- **Common problems in unregulated slaughter**: slaughter on roadsides and in open areas, no inspection, dirty water, blood and offal in drains (attracting dogs, causing pollution and spreading disease – including **hydatid disease** and **rabies** risk from stray dogs).
+
+> In India: slaughterhouses must be licensed under the **FSS Act** (Schedule 4, Part IV) and comply with the **Prevention of Cruelty to Animals (Slaughter House) Rules, 2001** (slaughter only in recognised or licensed slaughterhouses, veterinary examination, no slaughter of pregnant animals or animals under three months, stunning where specified); environmental clearances from **Pollution Control Boards** apply; municipal corporations often operate modern abattoirs; state laws regulate cattle slaughter.
+
+## 5. Fish, vegetable and fruit markets; street food safety
+- **Fish hygiene**:
+  - **Hazards**: rapid spoilage; **histamine (scombroid) poisoning** from improperly chilled tuna, mackerel, sardines (flushing, headache, rash within minutes to hours); *Vibrio* spp.; parasites (*Anisakis*, fish tapeworm *Diphyllobothrium*, liver flukes in raw fish); heavy metals (**mercury** in large predatory fish); **formalin** illegally used to preserve fish (detectable with rapid test kits); ciguatera toxin.
+  - **Fresh fish signs**: **bright, clear, bulging eyes**; **bright red gills**; **firm, elastic flesh**; **shiny skin with intact scales**; **mild sea smell**. Stale fish – sunken cloudy eyes, brown or grey gills, soft flesh, strong ammonia smell.
+  - **Market requirements**: **ice** in adequate quantity (fish kept at about **0 °C**, ratio of ice to fish about **1:1** in tropical conditions), clean stainless-steel or tiled display surfaces, **potable water** for washing, drainage, waste disposal, fly control, insulated boxes for transport.
+- **Vegetable and fruit markets**:
+  - **Hazards**: contamination with **sewage irrigation** water (parasite eggs, *Salmonella*, *E. coli*, hepatitis A, cholera), **pesticide residues**, **artificial ripening agents** (**calcium carbide** – **banned** under FSS regulations because it releases acetylene gas and may contain arsenic and phosphorus; **ethylene gas** ripening is permitted under controlled conditions), **coating with wax or colours** (non-permitted dyes such as malachite green on vegetables).
+  - **Market hygiene**: covered market areas, raised platforms (not on the ground), clean water for washing produce (not drain water), waste removal daily (composting), drainage, toilets and hand-washing for vendors, pest control.
+  - **Consumer advice**: **wash fruits and vegetables** thoroughly under running water (salt or vinegar soaks may reduce surface residues); peel where appropriate; avoid cut fruits sold in the open.
+- **Street food** – ready-to-eat foods and beverages prepared and/or sold by vendors in streets and public places. It provides **affordable food and livelihoods for millions** (India has an estimated **1 crore street vendors**; the **Street Vendors (Protection of Livelihood and Regulation of Street Vending) Act, 2014** protects their rights).
+  - **Hazards**: unsafe **water** (for drinking, pani puri, ice and washing), **lack of hand washing** facilities, food kept for long hours at **ambient temperatures**, **reused cooking oil**, **non-permitted colours**, exposure to **dust, flies and vehicle exhaust**, cross-contamination, handling money and food with the same hands, poor waste disposal.
+  - **Improving street food safety**: **vendor training** (FSSAI's **Project Clean Street Food**, FoSTaC basic training), **registration** of vendors, provision of **potable water, hand-washing stations, waste bins** and **shared infrastructure** in **street food hubs**, use of **covered display cases**, **aprons and head covers**, **single-use or properly washed plates**, **separate person for handling money**, **fresh oil** and RUCO collection, **regular inspection and support** (an educational rather than punitive approach); certification as **Clean Street Food Hubs**.
+  - **WHO guidance**: *Essential safety requirements for street-vended foods* (1996) – a classic reference.
+
+## 6. Egg and poultry hygiene
+- **Hazards**:
+  - ***Salmonella Enteritidis*** – can infect the inside of eggs (transovarian) and contaminate shells; major cause of food poisoning from **raw or undercooked eggs** (mayonnaise, mousse, egg nog, half-boiled eggs).
+  - ***Campylobacter*** – very common on raw poultry; causes diarrhoea.
+  - **Avian influenza (bird flu, e.g. H5N1)** – risk mainly to people in direct contact with infected birds; properly cooked poultry and eggs are safe.
+  - **Antibiotic residues** and **antimicrobial resistance** from routine use of antibiotics in poultry (India banned **colistin** as a growth promoter in animal feed in **2019**).
+- **Egg hygiene**:
+  - **Buy clean, uncracked eggs** from reliable sources; do not wash eggs before storage (removes the protective cuticle) unless done commercially with sanitising procedures.
+  - **Store eggs refrigerated** (**≤ 5 °C**), away from ready-to-eat foods; use within the date.
+  - **Cook eggs thoroughly** until the white and yolk are firm (**71 °C**); use **pasteurised eggs** for dishes that are not cooked (and for vulnerable groups such as hospital patients, pregnant women, infants, elderly).
+  - **Wash hands** after handling raw eggs.
+  - **Candling** – holding eggs against light to check for cracks, blood spots and freshness (used in grading).
+  - **Freshness test** – fresh eggs **sink** in water; stale eggs float (air cell enlarges).
+- **Poultry hygiene**:
+  - **Farm level** – biosecurity (restricting access, disinfection, all-in all-out systems), vaccination, avoiding routine antibiotic use, clean water and feed.
+  - **Processing** – licensed poultry slaughter/dressing units, **chilling** carcasses quickly, separate areas, hygienic evisceration (avoid gut contents spilling onto meat).
+  - **Retail (chicken shops)** – often a high-risk setting: live birds slaughtered on site, blood and feathers, waste disposal problems; FSSAI and municipal rules require **registration/licence**, cleanliness, waste handling, potable water.
+  - **Consumer** – **do not wash raw chicken** (spreads bacteria by splashing – advice from food safety agencies such as the UK FSA and USDA); cook to **74–75 °C** core; separate raw chicken from other foods; clean surfaces and hands.
+
+## Summary
+- Milk spreads zoonoses (bovine TB, brucellosis, Q fever, Listeria, Salmonella) and human-source infections (typhoid, cholera, hepatitis A, streptococcal infections) and carries chemical hazards; clean milk production needs healthy vaccinated animals, clean housing and udders, fore-stripping, mastitis checks, healthy milkers, clean utensils and rapid cooling to 4 °C.
+- Pasteurisation by holder (63–66 °C for 30 minutes) or HTST (72 °C for 15 seconds), UHT (135–150 °C for 1–4 seconds), sterilisation or boiling destroys pathogens; quality tests include phosphatase (inadequate pasteurisation), MBRT and resazurin (bacterial load), plate and coliform counts, turbidity, COB, alcohol, fat and SNF, and residue tests, with FSSAI fat and SNF standards for milk types.
+- Meat inspection by veterinarians includes ante-mortem examination after lairage rest (pass, suspect, condemn, report notifiable disease; anthrax carcasses never opened) and post-mortem examination of carcass, organs and lymph nodes (fit, partly or conditionally passed, or condemned) with stamping; good meat is firm, elastic, well-coloured and odourless.
+- Slaughterhouses need suitable location, lairage, separated one-way areas, washable surfaces, hanging rails, hot water and knife sterilisers, effluent treatment, pest control, inspection, staff hygiene, waste rendering and humane slaughter under licensing and cruelty-prevention rules.
+- Fish must be kept on ice and checked for freshness (bright eyes, red gills, firm flesh); vegetable markets face sewage contamination, pesticides, banned calcium carbide and illegal colours; street food safety improves through vendor training, registration, water, hand-washing, waste facilities, covered displays, fresh oil and certified hubs.
+- Eggs and poultry carry Salmonella and Campylobacter; refrigerate and cook eggs thoroughly, use pasteurised eggs for vulnerable groups, keep raw chicken separate, do not wash it, cook to 74–75 °C, and support farm biosecurity and prudent antibiotic use.
+
+## Check your understanding
+1. List five diseases transmitted through milk from infected animals and three from human handlers.
+2. Describe six measures for clean milk production at the farm.
+3. Compare the holder, HTST and UHT methods of milk heat treatment.
+4. What does a positive phosphatase test indicate?
+5. Interpret an MBRT decolourisation time of 45 minutes.
+6. State the FSSAI fat and SNF standards for toned and double-toned milk.
+7. Describe ante-mortem inspection and its possible outcomes.
+8. Why must an anthrax carcass not be opened?
+9. List the features of good meat.
+10. List eight requirements of a hygienic slaughterhouse.
+11. How do you recognise fresh fish?
+12. Why is calcium carbide banned for fruit ripening?
+13. List six measures to improve street food safety.
+14. Give five consumer rules for safe handling of eggs and poultry.
+
+## Answers
+1. From animals – bovine TB, brucellosis, Q fever, salmonellosis, listeriosis, campylobacteriosis, STEC (any five); from handlers – typhoid, cholera, shigellosis, hepatitis A, streptococcal sore throat, diphtheria (any three).
+2. Any six: healthy animals tested and vaccinated, antibiotic withdrawal periods, clean housing, washing and drying udders, fore-stripping and mastitis tests, healthy clean milkers, clean sanitised utensils, rapid cooling to 4 °C within 2–3 hours.
+3. Holder – 63–66 °C for 30 minutes, small batches; HTST – 72 °C for 15 seconds, continuous and most common; UHT – 135–150 °C for 1–4 seconds with aseptic packing, giving months of shelf life.
+4. Inadequate pasteurisation or contamination with raw milk.
+5. Very poor quality milk with a high bacterial load.
+6. Toned milk – 3.0 % fat and 8.5 % SNF; double-toned – 1.5 % fat and 9.0 % SNF.
+7. Examination of animals at rest and in motion after lairage rest for behaviour, gait, nutrition, discharges, lesions and signs of disease; outcomes – passed, suspect (slaughtered separately), condemned, and notifiable diseases reported.
+8. Opening releases Bacillus anthracis, which forms resistant spores in air, contaminating the environment and endangering people and animals; the carcass is destroyed by incineration or deep burial with lime.
+9. Firm and elastic, bright red or pink colour, marbled with fat, slightly moist but not sticky, pleasant odour, no discolouration or slime.
+10. Any eight: suitable location with potable water, lairage, separated one-way areas, impervious floors and washable walls, hanging rails, hot and cold water and drainage, effluent treatment, fly-proofing and pest control, lighting and veterinary inspection, knife sterilisers and hand-washing, staff hygiene, proper waste rendering, humane slaughter.
+11. Bright, clear, bulging eyes, bright red gills, firm elastic flesh, shiny skin with intact scales and a mild sea smell.
+12. It releases acetylene gas and may contain arsenic and phosphorus residues that are harmful to health.
+13. Any six: vendor training, registration, potable water, hand-washing stations, waste bins, covered displays, aprons and head covers, clean plates, separate handling of money, fresh oil and RUCO, supportive inspection, certified street food hubs.
+14. Any five: buy clean uncracked eggs, refrigerate eggs, cook eggs until firm, use pasteurised eggs for vulnerable groups, wash hands after handling raw eggs or chicken, keep raw chicken separate, do not wash raw chicken, cook poultry to 74–75 °C, clean surfaces.
+
+=== Unit 4 – Food Adulteration: Study Notes
+## What you will learn in this unit
+- What food adulteration is and why it happens
+- Common adulterants in everyday foods
+- Simple detection tests for common adulterants
+- Health effects of adulteration
+- Reporting adulteration and consumer action
+- Checking packaged food labels
+
+> Why this matters to you: adulteration cheats consumers and can cause serious illness – from epidemic dropsy and lathyrism to cancer and poisoning. Many adulterants can be detected with simple tests using household materials. Health workers can teach communities these tests and know how to report suspected adulteration.
+
+## 1. What is food adulteration?
+- **Adulteration** – the act of **intentionally or unintentionally** reducing the quality of food by **adding inferior or harmful substances**, **removing valuable components**, **substituting** cheaper ingredients, or processing/storing it improperly so that it becomes **unsafe, sub-standard or misbranded**.
+- **Types**:
+  - **Intentional (economic) adulteration** – deliberate, for profit: **adding water to milk**, **mixing cheaper oils** into costly oils, **brick powder in chilli powder**, **starch in milk products**, **artificial colours** to make food look fresh, **papaya seeds in black pepper**.
+  - **Incidental adulteration** – unintentional, through ignorance or negligence: **pesticide residues**, **insect fragments**, **droppings of rodents**, larvae, **stones in grains**.
+  - **Metallic contamination** – **lead** from water pipes and some vessels, **arsenic** from pesticides, **mercury** in fish, **tin** from cans.
+  - **Packaging hazards** – chemicals leaching from packaging (e.g. bisphenol A, plasticisers), newspaper ink on fried foods (FSSAI advises **not to use newspapers** for wrapping or serving food).
+- **Reasons for adulteration**: **greed for profit**, demand exceeding supply (festivals), lack of awareness, weak enforcement, long supply chains, consumer preference for appearance (bright colours, shiny vegetables) and low price.
+- **Economically motivated adulteration (EMA)/food fraud** is also an international problem – e.g. the **2008 China melamine milk scandal** (melamine added to raise apparent protein content; about **300,000 infants** affected and at least six deaths from kidney stones), **horsemeat scandal in Europe (2013)**, adulterated olive oil and honey.
+
+## 2. Common adulterants
+| Food | Common adulterants |
+|---|---|
+| **Milk** | **Water**; **starch**; **detergent**; **urea**; **synthetic milk** (urea, caustic soda, detergent, oil); **formalin** and **hydrogen peroxide** (as preservatives); **skimmed milk powder**; **sugar or glucose**; **neutralisers** (sodium carbonate/bicarbonate) |
+| **Khoa, paneer, ghee, butter** | **Starch** (khoa, paneer); **vanaspati**, **mashed potatoes**, animal fat in ghee and butter; mineral oil |
+| **Edible oils** | **Argemone oil** (in mustard oil) – **epidemic dropsy**; **mineral oil**; cheaper oils (palm, cottonseed) mixed into costlier oils; **castor oil**; **tricresyl phosphate (TOCP)** – paralysis |
+| **Pulses (dal)** | **Khesari dal** (*Lathyrus sativus*) – **lathyrism**; **metanil yellow** (non-permitted colour) on arhar/toor dal; stones, clay |
+| **Cereals and flours** | Sand, stones, dirt, **ergot**-infected grains, husk, excess bran in flour, **chalk powder**, insect damage |
+| **Spices** | **Chilli powder** – **brick powder**, sawdust, **Sudan dyes** and other artificial colours; **turmeric** – **metanil yellow**, **lead chromate**, chalk powder; **black pepper** – **dried papaya seeds**, light berries; **coriander powder** – dung powder, sawdust; **cumin** – grass seeds coloured with charcoal dust; **saffron** – coloured dried maize silk/coconut fibres; **asafoetida (hing)** – soapstone, resin, starch; **cloves** – exhausted (oil-extracted) cloves |
+| **Sugar and jaggery** | Chalk powder, **washing soda**, metanil yellow (jaggery) |
+| **Honey** | **Sugar syrup**, invert sugar, jaggery |
+| **Tea and coffee** | **Used tea leaves** re-coloured with **coal tar dyes**, iron filings; coffee with **chicory** (permitted only if declared), **tamarind or date seed powder** |
+| **Sweets and snacks** | **Non-permitted colours** (metanil yellow, Rhodamine B, Sudan dyes, malachite green), **aluminium foil** instead of **silver leaf (vark)**, starch in khoa |
+| **Fruits and vegetables** | **Calcium carbide** ripening; **malachite green** on green vegetables (e.g. bitter gourd, peas, chillies); **wax** coating on apples; **oxytocin** injections (illegal) |
+| **Fish and meat** | **Formalin**; ammonia; non-permitted colours; meat of other animals substituted |
+| **Ice cream** | Washing powder, starch, vegetable fat sold as ice cream without declaration (should be labelled "frozen dessert"); non-permitted colours |
+| **Common salt** | White powdered stone, chalk |
+| **Drinking water / soft drinks** | Non-potable water; non-permitted colours; excess preservatives |
+
+- **Permitted vs non-permitted colours (India)** – FSSAI permits only certain **natural colours** (e.g. carotenoids, chlorophyll, curcumin, riboflavin, caramel, annatto, saffron) and limited **synthetic colours** (**Ponceau 4R, Carmoisine, Erythrosine** – red; **Tartrazine, Sunset Yellow FCF** – yellow; **Indigo Carmine, Brilliant Blue FCF** – blue; **Fast Green FCF** – green) up to **100 ppm** in specified foods; **non-permitted colours** such as **metanil yellow, Rhodamine B, Sudan dyes, orange II, malachite green, auramine** are **banned** because of toxicity.
+
+## 3. Simple detection tests
+- **FSSAI's "DART" book** (**Detect Adulteration with Rapid Test**) and the **"Food Safety on Wheels"** programme promote simple household tests. These tests are **screening tests** – positive results should be confirmed by a **food laboratory**.
+
+| Food and adulterant | Simple test | Positive result |
+|---|---|---|
+| **Water in milk** | Put a drop of milk on a **polished slanting surface** | Pure milk flows slowly leaving a **white trail**; watered milk flows quickly **without a trail** |
+| **Starch in milk, khoa, paneer** | Boil a small quantity with water, cool, add **2–3 drops of iodine tincture** | **Blue colour** indicates starch |
+| **Detergent in milk** | Shake **5–10 ml milk with an equal amount of water** | **Dense, persistent lather** indicates detergent (pure milk gives thin foam) |
+| **Urea in milk** | Mix 5 ml milk with **soybean/arhar powder** (half a teaspoon), wait 5 minutes, dip **red litmus paper** | Red litmus turns **blue** (urease releases ammonia) |
+| **Formalin in milk** | Add a few drops of **concentrated sulphuric acid** with **ferric chloride** (laboratory test) along the sides of a test tube containing milk | **Violet/blue ring** at the junction (laboratory or kit test) |
+| **Vanaspati in ghee/butter** | Add **concentrated HCl** and a pinch of **sugar** to melted ghee, shake (Baudouin test) | **Crimson/red colour** indicates sesame-oil-containing vanaspati |
+| **Mashed potato/starch in ghee** | Iodine test on melted ghee | Blue colour |
+| **Argemone oil in mustard oil** | Mix oil with **concentrated nitric acid**, shake (laboratory test) | **Red to reddish-brown colour** in the acid layer |
+| **Metanil yellow in dal, turmeric, sweets** | Add a small amount of sample to water, add a few drops of **concentrated hydrochloric acid** | **Pink/magenta colour** indicates metanil yellow |
+| **Khesari dal in arhar dal** | Visual examination | Khesari dal seeds are **wedge-shaped/square** with a flat side (arhar is round) |
+| **Brick powder in chilli powder** | Sprinkle the powder on the surface of **water in a glass** | Pure chilli powder floats and colours water slowly; **brick powder sinks quickly** and feels gritty when rubbed at the bottom |
+| **Artificial colour in chilli powder** | Sprinkle on water | **Coloured streaks** spread quickly from water-soluble artificial colours |
+| **Chalk powder in turmeric/sugar/salt** | Dissolve in water; add a few drops of **HCl** (or lemon juice) | **Effervescence (fizzing)** indicates chalk (calcium carbonate) |
+| **Papaya seeds in black pepper** | Put the pepper in **alcohol (spirit)** or water | **Papaya seeds float**; pepper sinks; papaya seeds are shrivelled, oval and greenish-brown |
+| **Saffron adulteration** | Place a strand in water | Pure saffron **slowly releases colour** and the strand stays intact; adulterated threads release colour quickly and break up |
+| **Used tea leaves with colour** | Spread tea leaves on wet white filter/blotting paper | **Coloured spots** (yellow, red, orange) indicate added colour |
+| **Iron filings in tea** | Move a **magnet** through the tea | Iron filings stick to the magnet |
+| **Chicory in coffee** | Sprinkle coffee on water | Coffee floats; **chicory sinks** within seconds leaving coloured streaks |
+| **Sugar syrup in honey** | Put a drop of honey in a glass of water | Pure honey **stays as a lump** and does not dissolve immediately; adulterated honey **disperses** quickly (not a definitive test) |
+| **Malachite green on green vegetables** | Rub a cotton ball soaked in **liquid paraffin** on the surface | Cotton turning **green** suggests malachite green |
+| **Wax on apples** | Scrape the surface with a knife | **Waxy scrapings** indicate coating |
+| **Aluminium foil instead of silver vark** | Burn a small piece | Pure silver burns into a **small glistening ball**; aluminium leaves **grey ash/residue** |
+| **Sawdust or bran in flour** | Sprinkle on water | Bran and sawdust **float** |
+| **Common salt with chalk** | Stir in water | Solution turns **white/cloudy** and chalk settles |
+| **Formalin in fish** | Rapid **formalin test kits** (strip/colour change) | Colour change indicates formalin |
+
+- **Precautions when doing tests**: wear gloves and eye protection when using acids; use small samples; work in ventilated areas; label results; do not taste suspicious samples; dispose of chemicals safely; remember that **negative screening tests do not prove safety**.
+
+## 4. Health effects of adulteration
+| Adulterant | Health effects |
+|---|---|
+| **Argemone oil** (in mustard oil) | **Epidemic dropsy** – sanguinarine toxin causes **bilateral pitting oedema of the legs**, diarrhoea, erythema, **glaucoma**, heart failure, death (major outbreaks in India – e.g. **Delhi, 1998**, with over 2,500 cases and 60+ deaths) |
+| **Khesari dal** (*Lathyrus sativus*) | **Neurolathyrism** – **spastic paraplegia** of the lower limbs from the neurotoxin **β-ODAP (BOAA)** with prolonged high consumption; seen in drought-affected areas |
+| **Metanil yellow** | Neurotoxicity, damage to the **liver, kidneys and testes**, possible carcinogen |
+| **Lead chromate** (turmeric) | **Lead poisoning** – anaemia, **neurodevelopmental damage in children**, abdominal pain, kidney damage |
+| **Rhodamine B, Sudan dyes** | **Carcinogenic**, liver toxicity |
+| **Malachite green** | Carcinogenic, mutagenic |
+| **Urea, detergent, caustic soda in milk** | Gastrointestinal upset, kidney damage, especially in children |
+| **Formalin** | Irritation of gut, vomiting, kidney and liver damage; **carcinogen** |
+| **Calcium carbide** | Headache, dizziness, mood disturbances, numbness, possible carcinogenicity from arsenic and phosphorus impurities; burns |
+| **Mineral oil** | Diarrhoea, carcinogenic potential, reduces absorption of fat-soluble vitamins |
+| **Tricresyl phosphate (TOCP)** | **Delayed neuropathy and paralysis** |
+| **Brick powder, sand, chalk** | Dental and gastrointestinal damage, stones |
+| **Melamine** | **Kidney stones and kidney failure** (infants) |
+| **Aflatoxins** | **Liver cancer**, acute aflatoxicosis (jaundice, liver failure) |
+| **Ergot** (in grains) | **Ergotism** – gangrene of limbs and convulsions |
+| **Pesticide residues** | Acute poisoning, chronic neurotoxicity, endocrine disruption, possible cancer |
+| **Water in milk** | Reduced nutrition; infection if contaminated water used |
+
+- **Vulnerable groups** – children, pregnant women, the elderly and people with chronic diseases are most at risk.
+- **Indirect harm** – loss of nutritional value, economic loss, loss of trust in food systems.
+
+## 5. Reporting adulteration
+- **Consumer rights** – under the **Consumer Protection Act, 2019**, consumers have the right to **safety**, **information**, **choice**, **to be heard**, **redressal** and **consumer education**.
+- **How to report suspected adulteration in India**:
+  - **FSSAI Food Safety Connect** – mobile app, portal (**foscos.fssai.gov.in / Food Safety Connect**), toll-free helpline **1800-112-100**, WhatsApp and social media channels.
+  - **Local Food Safety Officer / Designated Officer** of the district.
+  - **State Commissioner of Food Safety** offices.
+  - **National Consumer Helpline (NCH)** – **1915** (and the **INGRAM** portal) for consumer grievances.
+  - **Consumer Commissions** – District, State and National Consumer Disputes Redressal Commissions (claims by value).
+  - **Police** – in cases of large-scale adulteration rackets or poisoning.
+- **Information to provide in a complaint**: name and address of the shop or business, **product name, brand, batch number, date of manufacture and expiry**, **FSSAI licence number** (from the label or display board), **date and place of purchase**, **bill/receipt**, description of the problem, **photographs**, and **retained sample** (keep the remaining product sealed, labelled and refrigerated if perishable).
+- **Consumer's right to get food analysed** – under **Section 40 of the FSS Act**, a **purchaser** can have food **analysed by a Food Analyst** on payment of the prescribed fee, after informing the seller; if the food is found to be non-conforming, the fee is refunded and action follows.
+- **Role of health workers**: educate communities about adulteration and simple tests, encourage buying from **licensed sellers** with **FSSAI-marked** packaged products, investigate clusters of illness (e.g. oedema of the legs suggesting epidemic dropsy), notify the **District Surveillance Unit** and **food safety officials**, help collect samples properly.
+
+## 6. Packaged food labelling checks
+- **Food labelling** informs consumers about **what the food is, its ingredients, nutrition, safety and shelf life**. International guidance: **Codex General Standard for the Labelling of Prepackaged Foods (CXS 1-1985, revised)** and **Codex Guidelines on Nutrition Labelling**.
+
+> In India, the **FSS (Labelling and Display) Regulations, 2020** require on pre-packaged food (key items):
+> - **Name of the food** (true nature).
+> - **List of ingredients** in **descending order** of weight/volume; **compound ingredients**; **added water** above 5 %.
+> - **Nutritional information** per 100 g or 100 ml and per serve – **energy (kcal), protein, carbohydrate (with total sugars and added sugars), total fat, saturated fat, trans fat, cholesterol, sodium**, and other nutrients for which claims are made; **% contribution to RDA** per serve for energy, fat, sugar, salt (as required).
+> - **Declaration regarding food additives** – class name and **INS number** (e.g. "Preservative (INS 211)"); declaration of **added colours** ("Contains permitted natural/synthetic food colour(s)").
+> - **Veg or non-veg logo** – **green dot in a green square** for vegetarian, **brown triangle in a brown square** for non-vegetarian (changed from red circle in 2021).
+> - **Name and complete address of the manufacturer** (and marketer/importer).
+> - **FSSAI logo and licence number** (14 digits).
+> - **Net quantity** (by weight or volume) – also under the **Legal Metrology (Packaged Commodities) Rules, 2011**.
+> - **Lot/code/batch number**.
+> - **Date of manufacture or packing**; **"Expiry/use by"** date (mandatory); **"best before"** optional in addition.
+> - **Country of origin** for imported foods.
+> - **Instructions for use** where necessary.
+> - **Allergen declaration** – cereals containing gluten, crustaceans, milk, eggs, fish, peanuts, tree nuts, soybeans, sulphites (≥ 10 mg/kg).
+> - **MRP** (Legal Metrology).
+> - **Special labels**: **"Fortified" (+F logo)**, **organic** (**Jaivik Bharat** logo), **"Contains caffeine – not recommended for children, pregnant or lactating women"**, **"Contains trans fat"** limits, **non-nutritive sweeteners** warnings, **"Not for infants"** for some foods, **"For iodised salt"** logo, **"Edible oil – blended"** declarations.
+> - Proposals for **front-of-pack nutrition labelling** (e.g. "Indian Nutrition Rating" stars) have been under discussion; FSSAI in 2024–25 also directed bold display of **sugar, salt and saturated fat** values on labels.
+
+- **How to check a label (consumer and inspector checklist)**:
+  1. **Name and nature of the product** – is it what it claims? (e.g. "fruit drink" vs "fruit juice"; "dairy whitener" vs "milk powder"; "frozen dessert" made with vegetable oil vs "ice cream" made with milk fat).
+  2. **FSSAI logo and licence number** – present and valid (can be verified on the **FoSCoS** portal).
+  3. **Veg/non-veg symbol**.
+  4. **Ingredients** – order, additives with INS numbers, permitted colours, allergens.
+  5. **Nutrition information** – sugar, salt, fat, trans fat per 100 g and per serving.
+  6. **Dates** – manufacture and **expiry/use by**; do not buy expired or near-expiry products for storage.
+  7. **Net quantity**, **MRP**, **batch number**.
+  8. **Manufacturer details** and **customer care** contacts.
+  9. **Packaging condition** – no swelling (cans), leaks, tampering, rust, broken seals.
+  10. **Claims** – "natural", "fresh", "pure", "sugar-free", "high protein", "immunity booster" – must comply with the **FSS (Advertising and Claims) Regulations, 2018**; misleading claims are an offence.
+- **Common labelling violations**: no FSSAI number or fake number, missing expiry date, misleading claims, missing allergen information, mislabelled vegetarian status, unlabelled non-permitted colours, labels only in languages consumers cannot read (labels must be in **English or Hindi (Devanagari)**; other languages may be added).
+
+## Summary
+- Adulteration reduces food quality by adding inferior or harmful substances, removing valuable components or substituting cheaper ones, and may be intentional (economic), incidental, metallic or from packaging; it is driven by profit, demand, ignorance and weak enforcement, and food fraud such as the melamine milk scandal occurs worldwide.
+- Common adulterants include water, starch, detergent, urea and formalin in milk; vanaspati and potato in ghee; argemone and mineral oils in edible oils; khesari dal and metanil yellow in pulses; brick powder, dyes, papaya seeds, lead chromate and chalk in spices; sugar syrup in honey; used tea leaves and chicory in beverages; non-permitted colours and aluminium foil in sweets; carbide and malachite green on produce; formalin in fish; only listed colours up to 100 ppm are permitted.
+- Simple screening tests (DART) include the slope test, iodine test for starch, shaking for detergent, litmus for urea, HCl for metanil yellow and chalk, water tests for brick powder, chicory and papaya seeds, magnets for iron filings and paraffin cotton for malachite green – positive results need laboratory confirmation, with safety precautions.
+- Health effects include epidemic dropsy (argemone), lathyrism (khesari dal), lead poisoning, cancers (dyes, aflatoxins, formalin), kidney damage (melamine, urea), neuropathy (TOCP), ergotism and pesticide toxicity, especially in vulnerable groups.
+- Report adulteration through FSSAI Food Safety Connect (1800-112-100), Food Safety Officers, the National Consumer Helpline 1915, consumer commissions or police, with product details, receipts, photos and retained samples; purchasers can have food analysed under Section 40 of the FSS Act.
+- Labels under the FSS Labelling and Display Regulations 2020 must show the name, ingredients, nutrition, additives, veg/non-veg logo, manufacturer, FSSAI logo and number, net quantity, batch, dates, origin, allergens, MRP and special logos; inspectors and consumers should check these and watch for misleading claims and violations.
+
+## Check your understanding
+1. Define adulteration and distinguish intentional and incidental adulteration.
+2. List four common adulterants each for milk and spices.
+3. Name four non-permitted colours and three permitted synthetic colours.
+4. How do you test milk for water, starch, detergent and urea?
+5. How do you detect metanil yellow and chalk powder?
+6. Describe tests for brick powder in chilli powder and papaya seeds in black pepper.
+7. What is epidemic dropsy and what causes it?
+8. What is lathyrism and what causes it?
+9. List six health effects of adulterants with their causes.
+10. How can a consumer report suspected adulteration in India?
+11. What information should be included in an adulteration complaint?
+12. What does Section 40 of the FSS Act allow?
+13. List twelve items that must appear on a packaged food label in India.
+14. What should a consumer check on a food label?
+
+## Answers
+1. The intentional or unintentional reduction of food quality by adding inferior or harmful substances, removing valuable components, substituting cheaper ingredients or improper processing; intentional adulteration is deliberate for profit, incidental results from ignorance or negligence (pesticide residues, insect fragments).
+2. Milk – water, starch, detergent, urea, formalin, synthetic milk (any four); spices – brick powder, artificial dyes, papaya seeds, lead chromate, chalk, sawdust (any four).
+3. Non-permitted – metanil yellow, Rhodamine B, Sudan dyes, malachite green, auramine, orange II (any four); permitted – Ponceau 4R, Carmoisine, Erythrosine, Tartrazine, Sunset Yellow FCF, Indigo Carmine, Brilliant Blue FCF, Fast Green FCF (any three).
+4. Water – drop on a polished slope (watered milk runs without a white trail); starch – iodine turns blue; detergent – shaking with water gives dense lather; urea – soybean powder and red litmus turning blue.
+5. Metanil yellow – adding concentrated HCl gives a pink or magenta colour; chalk – HCl or lemon juice causes fizzing.
+6. Brick powder sinks quickly in water and feels gritty while pure chilli floats; papaya seeds float in alcohol or water while pepper sinks.
+7. Bilateral pitting leg oedema, diarrhoea, erythema, glaucoma and heart failure caused by sanguinarine from argemone oil mixed into mustard oil.
+8. Spastic paraplegia of the lower limbs caused by the neurotoxin β-ODAP from prolonged high consumption of khesari dal.
+9. Any six: epidemic dropsy (argemone), lathyrism (khesari dal), lead poisoning (lead chromate), cancer (Sudan dyes, malachite green, aflatoxins, formalin), kidney failure (melamine), neuropathy (TOCP), ergotism (ergot), liver and kidney damage (metanil yellow).
+10. Through FSSAI Food Safety Connect app, portal or helpline 1800-112-100, the local Food Safety Officer or Designated Officer, the state Commissioner of Food Safety, the National Consumer Helpline 1915, consumer commissions or police.
+11. Business name and address, product name, brand, batch, manufacture and expiry dates, FSSAI number, date and place of purchase, bill, description, photographs and a retained sample.
+12. A purchaser may have food analysed by a Food Analyst on payment of a fee after informing the seller, with the fee refunded if the food is non-conforming.
+13. Any twelve: name, ingredients in descending order, nutrition information, additives with INS numbers, colour declaration, veg/non-veg logo, manufacturer name and address, FSSAI logo and licence number, net quantity, batch number, manufacture date, expiry/use-by date, country of origin for imports, instructions for use, allergen declaration, MRP, special logos.
+14. Product name and nature, FSSAI logo and number, veg/non-veg symbol, ingredients and additives, allergens, nutrition information, expiry date, net quantity and MRP, manufacturer details, packaging condition and claims.
+
+=== Unit 5 – Occupational Health: Study Notes
+## What you will learn in this unit
+- Occupational health – definitions, principles and the work–health relationship
+- Occupational hazards – physical, chemical, biological, ergonomic and psychosocial
+- Major occupational diseases – pneumoconioses, lead poisoning, occupational dermatitis, noise-induced hearing loss and others
+- Prevention and control – the hierarchy of controls and workplace hazard assessment
+- Legal protection – the Factories Act, the OSH Code, ESI and employees' compensation
+- Personal protective equipment
+
+> Why this matters to you: about 2.9 million people die each year from work-related causes worldwide, and hundreds of millions are injured or made ill. India's large informal workforce – in mines, quarries, construction, agriculture, factories and small workshops – faces serious hazards with little protection. Health workers can recognise occupational diseases, advise on prevention and help workers access their legal rights.
+
+## 1. Occupational health basics
+- **Occupational health** – joint **ILO/WHO definition (1950, revised 1995)**: "the **promotion and maintenance of the highest degree of physical, mental and social well-being of workers in all occupations**; the **prevention** among workers of departures from health caused by their working conditions; the **protection** of workers in their employment from risks resulting from factors adverse to health; the **placing and maintenance** of the worker in an occupational environment adapted to their physiological and psychological capabilities; and, to summarise, **the adaptation of work to man and of each man to his job**."
+- **Global burden**: ILO estimates (2023) about **2.93 million work-related deaths** per year (about 2.6 million from **work-related diseases** – especially circulatory diseases, cancers and respiratory diseases – and about 330,000 from **occupational injuries**) and about **395 million non-fatal occupational injuries**. Long working hours (≥ 55 hours/week) alone are linked to about 745,000 deaths per year from stroke and heart disease (WHO/ILO 2021).
+- **Relationship between work and health**:
+  - **Occupational diseases** – caused **specifically** by exposure at work (e.g. silicosis, lead poisoning, noise-induced hearing loss).
+  - **Work-related diseases** – multifactorial diseases where work is **one of several factors** (e.g. hypertension, back pain, mental health problems).
+  - **Diseases affecting working populations** – general diseases that may be **aggravated** by work (e.g. asthma).
+- **History**: **Bernardino Ramazzini** (Italy, 1700) – "**father of occupational medicine**" – wrote *De Morbis Artificum Diatriba* (Diseases of Workers) and advised doctors to ask patients "**What is your occupation?**"; **Percivall Pott** (1775) linked **scrotal cancer in chimney sweeps** to soot – the first occupational cancer described.
+- **Occupational history** – every clinician should ask: current and past jobs, tasks, exposures (dust, chemicals, noise, radiation, biological agents), use of PPE, whether co-workers have similar symptoms, temporal relationship (symptoms better on weekends or holidays – e.g. occupational asthma), hobbies and home exposures.
+- **Levels of prevention in occupational health**:
+  - **Primordial and primary** – eliminating hazards, engineering controls, health promotion, immunisation, PPE, **pre-placement examination**.
+  - **Secondary** – **periodic medical examinations**, **biological monitoring** (e.g. blood lead levels), screening (audiometry, spirometry, chest X-ray) to detect disease early.
+  - **Tertiary** – treatment, rehabilitation, **job modification** and return-to-work.
+
+## 2. Occupational hazards
+| Hazard type | Examples | Occupations at risk |
+|---|---|---|
+| **Physical** | **Heat** (heat exhaustion, heat stroke, heat cramps), **cold**, **noise**, **vibration** (hand-arm vibration syndrome – "**white fingers**", whole-body vibration – back pain), **ionising radiation** (X-rays, radioactive materials – cancers, cataract), **non-ionising radiation** (UV – skin cancer, cataract; infrared – "glass-blower's cataract"; lasers), **light** (glare, poor lighting), **pressure changes** (**caisson disease/decompression sickness** in divers and tunnel workers), electricity, mechanical hazards (machinery – injuries, amputations) | Foundry, glass, steel, mining, construction, agriculture, healthcare (radiation), divers, welders |
+| **Chemical** | **Dusts** (silica, coal, asbestos, cotton, grain), **fumes** (metal fumes in welding), **gases and vapours** (carbon monoxide, hydrogen sulphide, chlorine, ammonia, solvents such as benzene), **metals** (lead, mercury, cadmium, chromium, arsenic, manganese), **pesticides**, **acids and alkalis**, **carcinogens** (benzene, asbestos, vinyl chloride, aromatic amines, chromium VI) | Mining, quarrying, stone crushing, construction, textile, chemical and pharmaceutical industries, battery recycling, painting, agriculture, healthcare (disinfectants, cytotoxic drugs) |
+| **Biological** | Bacteria (TB, anthrax, brucellosis, leptospirosis, tetanus), viruses (HBV, HCV, HIV, rabies, influenza), fungi (histoplasmosis, farmer's lung from mouldy hay), parasites (hookworm in farm workers), **zoonoses** | Health workers, laboratory staff, farmers, veterinarians, butchers, tannery and wool workers, sewer and sanitation workers |
+| **Ergonomic (mechanical)** | Heavy lifting, repetitive movements, awkward postures, prolonged standing or sitting, poor workstation design → **musculoskeletal disorders** (low back pain, carpal tunnel syndrome, tendinitis, neck and shoulder pain) | Construction and manual labour, nursing, IT workers, assembly lines, tailoring, drivers |
+| **Psychosocial** | **Work stress**, long hours, shift work, low control, job insecurity, **violence and harassment**, bullying, monotony, isolation → anxiety, depression, burnout, hypertension, heart disease, substance use | Health workers, police, call centres, drivers, migrant workers, all sectors |
+| **Accidents and safety** | Falls from height, machinery, vehicles, fires, explosions, electrocution, confined spaces | Construction, mining, factories, manual scavenging |
+
+- **Heat stress** – a growing problem with **climate change**; outdoor workers (construction, agriculture, street vendors, traffic police) are at risk; prevention – **water, rest, shade** (e.g. "**water-rest-shade**" approach), acclimatisation, scheduling heavy work in cooler hours, early recognition of **heat exhaustion and heat stroke** (India's **National Action Plan on Heat-Related Illnesses** under NPCCHH and state **Heat Action Plans**, e.g. **Ahmedabad Heat Action Plan, 2013**).
+- **Confined spaces and sewer work** – toxic gases (**hydrogen sulphide, methane, carbon monoxide**), oxygen deficiency – many sanitation workers die each year in **sewers and septic tanks**; India's **Prohibition of Employment as Manual Scavengers and their Rehabilitation Act, 2013** bans manual scavenging and hazardous cleaning without protective gear; the **NAMASTE scheme** (2023) supports mechanised sanitation and safety of sanitation workers.
+
+## 3. Occupational diseases
+- **Pneumoconioses** – **lung diseases caused by inhalation and deposition of mineral dusts** (particles of **0.5–5 µm** reach the alveoli – "respirable dust") with tissue reaction, mainly **fibrosis**.
+
+| Disease | Dust | Occupations | Key features |
+|---|---|---|---|
+| **Silicosis** | **Free crystalline silica (SiO₂)** | **Mining, quarrying, stone cutting and crushing, sandblasting, slate pencil and agate industries, glass and ceramics, foundries, construction, engineered stone countertops** | Most common and serious pneumoconiosis in India; **progressive nodular fibrosis** of upper lobes; **"eggshell calcification"** of hilar lymph nodes on X-ray; breathlessness, cough; **greatly increased risk of TB (silico-tuberculosis)**, lung cancer, COPD, kidney and autoimmune disease; **irreversible** – can progress after exposure stops; acute silicosis after heavy exposure; no cure – prevention essential |
+| **Coal workers' pneumoconiosis (anthracosis)** | Coal dust | Coal miners | "Black lung"; simple CWP to **progressive massive fibrosis**; **Caplan's syndrome** (with rheumatoid arthritis) |
+| **Asbestosis** | **Asbestos fibres** | Asbestos mining and milling, asbestos-cement sheets and pipes, brake linings, insulation, ship-breaking, demolition | **Lower lobe fibrosis**, **pleural plaques**, **lung cancer** (risk multiplied in smokers), **mesothelioma** (pleural/peritoneal cancer with latency of 20–40 years); asbestos is banned in **over 65 countries**; India bans asbestos mining but still allows chrysotile asbestos products |
+| **Byssinosis** | **Cotton, flax, hemp dust** | Textile mills (carding, spinning) | "**Monday fever/Monday chest tightness**" – symptoms worst on the first day back at work; chronic bronchitis and obstruction |
+| **Bagassosis** | **Sugarcane fibre (bagasse)** with thermophilic fungi | Paper and board industry using bagasse | Hypersensitivity pneumonitis |
+| **Farmer's lung** | Mouldy hay, grain (thermophilic actinomycetes) | Farmers | Hypersensitivity pneumonitis |
+| **Siderosis** | Iron oxide | Welders, iron ore miners | Benign, no significant fibrosis |
+| **Berylliosis** | Beryllium | Aerospace, electronics | Granulomatous disease |
+
+- **Diagnosis and surveillance of pneumoconiosis**: occupational history, **chest X-ray classified using the ILO International Classification of Radiographs of Pneumoconioses**, **spirometry**, HRCT; **pre-placement and periodic medical examinations** for dust-exposed workers.
+- **Prevention of silicosis and dust diseases**: **substitution** (e.g. non-silica abrasives instead of sand for blasting), **wet methods** (water spray during drilling, cutting and crushing), **enclosure and local exhaust ventilation**, dust monitoring against **permissible exposure limits**, **respirators (N95/P2 or higher)** as a last resort, worker education, **TB screening and treatment** in silica-exposed workers, smoking cessation, rotation to reduce exposure. In India, states such as **Rajasthan (Pneumoconiosis Policy, 2019)** and **Haryana** provide compensation and rehabilitation for silicosis victims; **NHRC** has issued guidelines on silicosis.
+- **Lead poisoning (plumbism)**:
+  - **Sources**: **lead-acid battery manufacturing and recycling** (especially informal recycling), smelting, painting (lead-based paints), printing, plumbing, ceramic glazes, **cosmetics (surma/kohl)**, contaminated spices (**turmeric with lead chromate**), ayurvedic preparations containing heavy metals, leaded fuel (banned in India in 2000).
+  - **Routes**: **inhalation** of fumes and dust (main occupational route), **ingestion** (eating with contaminated hands, children's hand-to-mouth behaviour – "take-home" exposure from workers' clothes).
+  - **Clinical features**: **abdominal colic**, constipation, **anaemia** (microcytic, with **basophilic stippling** of red cells), **Burton's line** (blue-black line on the gums), **peripheral neuropathy – wrist drop and foot drop** (motor), **encephalopathy** (especially in children – irritability, seizures, coma), **nephropathy**, hypertension, infertility, **cognitive impairment and lower IQ in children** (no safe blood lead level in children).
+  - **Diagnosis**: **blood lead level (BLL)** – the most reliable indicator of recent exposure; **zinc protoporphyrin (ZPP)**, urinary δ-ALA and coproporphyrin; X-ray of long bones in children (lead lines).
+  - **Reference values**: CDC blood lead reference value for children **3.5 µg/dL** (2021); occupational action levels vary (e.g. removal from exposure at 30–60 µg/dL in various standards, with newer recommendations to keep worker BLLs below **10 µg/dL**).
+  - **Management**: **remove from exposure**, **chelation therapy** for high levels or symptoms (e.g. **calcium disodium EDTA, dimercaprol (BAL), DMSA (succimer)**, penicillamine), nutritional support (iron, calcium), treat complications.
+  - **Prevention**: substitution, enclosure and **local exhaust ventilation**, wet cleaning, **no eating, drinking or smoking at work**, **hand washing and showers**, **separate work clothes** that are not taken home, PPE (respirators), **periodic blood lead monitoring**, education; regulation of informal battery recycling (**Battery Waste Management Rules, 2022**).
+- **Occupational dermatitis (contact dermatitis)** – the **most common occupational skin disease** (accounting for a large share of occupational diseases in many countries).
+  - **Irritant contact dermatitis (about 80 %)** – direct damage by **wet work**, detergents, solvents, cutting oils, cement, acids and alkalis; affects anyone with sufficient exposure; dryness, redness, fissures on hands.
+  - **Allergic contact dermatitis** – **delayed (type IV) hypersensitivity** to sensitisers: **chromates (cement – "cement eczema"/"cement burns")**, **nickel**, **rubber chemicals and latex**, epoxy resins, **hair dyes (PPD)**, fragrances, preservatives, plants (**Parthenium dermatitis** – "congress grass" – a major problem in rural India); diagnosed by **patch testing**.
+  - **Other occupational skin problems**: **contact urticaria** (latex), **oil acne/folliculitis**, **chloracne** (dioxins), skin cancers (UV, arsenic, coal tar, mineral oils), **vitiligo-like depigmentation** (some chemicals), infections (fungal in wet work, anthrax in wool sorters, orf).
+  - **Prevention**: eliminate or substitute irritants and sensitisers (e.g. adding **ferrous sulphate to cement** to reduce chromate – EU law), **automation**, **gloves** of suitable material (with cotton liners for long use), **barrier creams** (limited value), **regular moisturising**, hand washing with mild cleansers, avoiding wet work where possible, skin surveillance, early treatment and job modification.
+- **Noise-induced hearing loss (NIHL)**:
+  - **Noise** – unwanted sound; measured in **decibels (dB)**, using the **A-weighted scale (dB(A))** to mimic the human ear. The scale is **logarithmic** – an increase of **3 dB doubles the sound energy**.
+  - **Sources**: textile mills, **foundries, steel plants**, machinery, **construction (drills, compressors)**, mining, **stone crushers**, printing, **airports**, disc jockeys and musicians, firecracker manufacturing.
+  - **Mechanism and features**: prolonged exposure above about **85 dB(A)** damages **outer hair cells of the cochlea**; initially a **temporary threshold shift**, then **permanent threshold shift**; **bilateral, symmetrical sensorineural hearing loss**, characteristically with a **"notch" at 4 kHz (4,000 Hz)** on the **audiogram** (often 3–6 kHz), progressing to involve speech frequencies; **tinnitus**; irreversible.
+  - **Non-auditory effects**: stress, sleep disturbance, hypertension, reduced concentration, accidents (warning signals not heard), communication problems.
+  - **Exposure limits**: commonly **85 dB(A) for 8 hours** as an action level (NIOSH recommended exposure limit); many standards use the **3 dB exchange rate** (each 3 dB increase halves the permitted time – 88 dB for 4 hours, 91 dB for 2 hours); **India – Factories Act (Second Schedule)** sets **90 dB(A) for 8 hours** with a **5 dB exchange rate** (95 dB for 4 hours, 100 dB for 2 hours…) and **no exposure above 115 dB(A)** (and impulse noise limits of 140 dB).
+  - **Hearing conservation programme**: **noise surveys** (sound level meters, dosimeters), **engineering controls** (quieter machines, enclosures, mufflers, vibration damping, maintenance), **administrative controls** (rotation, limiting exposure time, warning signs in noise zones), **hearing protection devices** (**ear plugs** – about 10–30 dB reduction; **ear muffs** – similar or more; both for very high noise), **pre-placement and periodic audiometry**, training, record keeping.
+- **Other occupational diseases (brief)**:
+  - **Occupational cancers** – lung (asbestos, silica, chromium, arsenic, diesel exhaust), **mesothelioma** (asbestos), **bladder cancer** (aromatic amines – dye and rubber industries), **leukaemia** (benzene, ionising radiation), **skin cancer** (UV, coal tar, arsenic), **nasal cancer** (wood dust), **liver angiosarcoma** (vinyl chloride).
+  - **Occupational asthma** – sensitisers (isocyanates in paints, flour – baker's asthma, latex, wood dust, enzymes).
+  - **Pesticide poisoning** – **organophosphates** (cholinergic crisis – miosis, salivation, bronchorrhoea, bradycardia; treated with **atropine and pralidoxime**), carbamates, paraquat; farmers and sprayers at risk – PPE, safe storage, training.
+  - **Mercury poisoning** – tremor, erethism (psychological changes), gingivitis (thermometer and chlor-alkali industries, gold mining).
+  - **Carbon monoxide poisoning** – headache, confusion, cherry-red skin (late), unconsciousness; generators, furnaces, garages.
+  - **Musculoskeletal disorders** – back pain in nurses and labourers, **carpal tunnel syndrome** in typists and assembly workers, "tennis elbow".
+  - **Occupational infections** – needle-stick infections in health workers, **leptospirosis** in farmers and sewer workers, **anthrax** ("wool sorters' disease"), brucellosis in veterinarians and butchers, TB in silica-exposed and health workers.
+  - **Occupational mental health problems** – stress, burnout, PTSD (police, emergency workers).
+- **Notifiable occupational diseases (India)** – the **Factories Act (Third Schedule)** and the **OSH Code** list diseases that must be **notified** by the employer and doctors to the **Chief Inspector of Factories** (e.g. lead, phosphorus, mercury, manganese, arsenic, carbon bisulphide and benzene poisoning, chrome ulceration, anthrax, silicosis, asbestosis, byssinosis, pneumoconioses, noise-induced hearing loss, occupational dermatitis, occupational cancers, pesticide poisoning).
+
+## 4. Prevention, control and workplace hazard assessment
+- **Hierarchy of controls** (most effective to least effective – NIOSH/ILO):
+
+| Level | Measure | Examples |
+|---|---|---|
+| **1. Elimination** | Physically remove the hazard | Stop using asbestos; automate a dangerous process |
+| **2. Substitution** | Replace with something less hazardous | Water-based paints instead of solvent paints; non-silica abrasives; mercury-free thermometers |
+| **3. Engineering controls** | Isolate people from the hazard | **Enclosure**, **local exhaust ventilation (LEV)**, **wet methods** for dust, machine guards, noise enclosures, fume hoods, safety-engineered sharps |
+| **4. Administrative controls** | Change the way people work | **Job rotation**, limiting exposure time, safe work procedures, permits to work, training, signage, maintenance schedules, medical surveillance, good housekeeping |
+| **5. Personal protective equipment (PPE)** | Protect the worker with wearable equipment | Respirators, ear plugs, gloves, goggles, helmets, safety shoes – **last line of defence** |
+
+- **Medical examinations**:
+  - **Pre-placement (pre-employment) examination** – baseline health (including chest X-ray, spirometry, audiometry, blood tests as relevant), fitness for the specific job, identifying susceptible workers.
+  - **Periodic examination** – at intervals based on risk (e.g. **annually** for dusty, noisy or toxic exposures; more often for lead), with **biological monitoring** (blood lead, urinary metals, cholinesterase for pesticide workers).
+  - **Return-to-work and exit examinations**.
+- **Environmental monitoring** – measuring hazards at the workplace: dust sampling (respirable dust), noise surveys, air sampling for gases and vapours, heat (WBGT – wet bulb globe temperature index), compared with **permissible exposure limits** (e.g. India's **Second Schedule** of the Factories Act; ACGIH **TLVs** – threshold limit values; OSHA **PELs**).
+- **Workplace hazard assessment (risk assessment) – five steps** (UK HSE model, widely used):
+  1. **Identify the hazards** – walk-through survey of the workplace, review processes and materials (safety data sheets), talk to workers, review accident and illness records.
+  2. **Decide who might be harmed and how** – workers, contractors, visitors, pregnant workers, young workers, people with disabilities.
+  3. **Evaluate the risks and decide on precautions** – **risk = likelihood × severity** (e.g. using a **5 × 5 risk matrix**); apply the hierarchy of controls.
+  4. **Record significant findings** – hazards, people at risk, controls in place, further actions, responsible persons, deadlines.
+  5. **Review and update** – regularly and after changes or incidents.
+- **Example – risk matrix scoring**: likelihood 4 (likely) × severity 4 (major injury) = **16 → high risk** (e.g. silica dust in a stone-crushing unit without water spray) → urgent action (wet methods, enclosure, LEV, respirators, medical surveillance).
+- **Workplace health promotion** – healthy canteen food, tobacco-free workplaces, physical activity, mental health support, health screening (hypertension, diabetes), vaccination (tetanus, hepatitis B for at-risk workers), **Total Worker Health** approach (NIOSH).
+- **Occupational health services** – ILO **Convention 161 (Occupational Health Services, 1985)** – workplace-based services with preventive functions; in India – **factory medical officers**, **ESIC** dispensaries, the **National Institute of Occupational Health (NIOH, ICMR, Ahmedabad)**, **Regional Labour Institutes**, the **Directorate General Factory Advice Service and Labour Institutes (DGFASLI)**.
+
+## 5. Legal protection of workers
+- **International**: **ILO Convention 155 (Occupational Safety and Health, 1981)** and **Convention 187 (Promotional Framework for OSH, 2006)** – recognised as **fundamental conventions since 2022**; C161 (OHS), C170 (Chemicals), C174 (Major Industrial Accidents), C176 (Safety and Health in Mines), C184 (Safety and Health in Agriculture), **C190 (Violence and Harassment)**; national examples – **UK Health and Safety at Work Act 1974** (HSE), **US Occupational Safety and Health Act 1970** (OSHA, NIOSH).
+
+> In India:
+> - **The Factories Act, 1948** (now consolidated into the **OSH Code, 2020**, in force from November 2025, with state rules being notified – the principles remain) applied to premises with **10 or more workers with power** or **20 or more without power**. Key **health provisions (Chapter III, Sections 11–20)**:
+>   - **Cleanliness** (Section 11) – daily cleaning, washing of floors, painting and whitewashing periodically.
+>   - **Disposal of wastes and effluents** (Section 12).
+>   - **Ventilation and temperature** (Section 13).
+>   - **Dust and fume** control (Section 14) – exhaust appliances near the point of origin.
+>   - **Artificial humidification** (Section 15) – standards in textile mills.
+>   - **Overcrowding** (Section 16) – at least **14.2 m³ (500 cubic feet) of space per worker** (for factories built after the Act).
+>   - **Lighting** (Section 17).
+>   - **Drinking water** (Section 18) – wholesome water at convenient points, marked "drinking water", **cool drinking water** for factories with 250 or more workers.
+>   - **Latrines and urinals** (Section 19) – separate for men and women, adequately lit, ventilated and clean.
+>   - **Spittoons** (Section 20).
+> - **Safety provisions** (Chapter IV) – fencing of machinery, work on or near machinery in motion, employment of young persons on dangerous machines (prohibited), hoists and lifts, pressure plant, floors, stairs, **protection of eyes**, precautions against dangerous fumes and gases (confined spaces), fire precautions, **safety officers** (for 1,000+ workers).
+> - **Provisions for hazardous processes (Chapter IVA)** – site appraisal, compulsory disclosure of information, **medical examination of workers**, **permissible limits of exposure** (Second Schedule), **workers' participation in safety management** (safety committees), emergency plans; enacted after the **Bhopal gas tragedy (2–3 December 1984)** – methyl isocyanate leak from the Union Carbide plant, thousands of deaths – one of the world's worst industrial disasters.
+> - **Welfare provisions** (Chapter V) – washing facilities, facilities for storing and drying clothing, sitting arrangements, **first-aid boxes** (one per 150 workers) and **ambulance room** (500+ workers), **canteens** (250+ workers), **shelters, rest rooms and lunch rooms** (150+ workers), **crèches** (where 30 or more women workers – now **50 employees** under the OSH Code and Maternity Benefit amendment), **welfare officers** (500+ workers).
+> - **Working hours** – adult workers **not more than 48 hours per week** and **9 hours per day** (OSH Code allows states to permit longer daily hours within the weekly limit), **weekly holiday**, intervals for rest (at least half an hour after five hours), **overtime at twice the ordinary rate**, annual leave with wages (one day for every 20 days worked); **restrictions on employment of women at night** relaxed with consent and safeguards; **prohibition of child labour** (no children below 14 in factories; adolescents with fitness certificates and restrictions).
+> - **Notification of accidents and occupational diseases** (Sections 88 and 89) – employers and **medical practitioners** must notify the Chief Inspector of Factories about cases of notifiable diseases.
+> - **Employees' State Insurance Act, 1948** (now within the **Code on Social Security, 2020**) – social insurance for workers (covered establishments of 10+ employees, wages up to ₹21,000/month): **medical benefit**, **sickness benefit** (70 % of wages for up to 91 days), **maternity benefit** (26 weeks), **disablement benefit** (temporary – **90 % of wages** while disabled due to employment injury; permanent – based on loss of earning capacity), **dependants' benefit** on death from employment injury (**90 % of wages** shared among dependants), funeral expenses, unemployment allowance, **occupational disease** benefits (listed diseases treated as employment injury).
+> - **Employees' Compensation Act, 1923** (now in the Code on Social Security) – compensation for workers **not covered by ESI** for **death or disablement** from **employment injury** or **occupational disease** (Schedule III lists occupational diseases).
+> - **Other relevant laws**: **Mines Act, 1952**; **Dock Workers Act**; **Building and Other Construction Workers Act, 1996** (welfare boards – now in the labour codes); **Insecticides Act, 1968** (safe handling of pesticides); **Atomic Energy (Radiation Protection) Rules, 2004** (AERB); **Manual Scavengers Act, 2013**; **Child and Adolescent Labour (Prohibition and Regulation) Act, 1986** (amended 2016).
+> - **National Policy on Safety, Health and Environment at Workplace (2009)**; **NIOH** research and surveillance; **ICMR** silicosis and pneumoconiosis programmes; state boards for silicosis.
+
+## 6. Personal protective equipment
+- **PPE** – equipment worn to **reduce exposure** to hazards when other controls cannot eliminate the risk. It is the **last line of defence** because it relies on correct selection, fit, use and maintenance, and protects only the wearer.
+
+| Body part | PPE | Protects against |
+|---|---|---|
+| **Head** | **Safety helmets (hard hats)** – IS 2925 | Falling objects, bumps (construction, mines) |
+| **Eyes and face** | **Safety goggles**, safety spectacles with side shields, **face shields**, **welding helmets** with appropriate shade lenses | Flying particles, chemical splashes, UV and infrared radiation (welding – "arc eye") |
+| **Ears** | **Ear plugs** (disposable foam, reusable), **ear muffs** | Noise above 85 dB(A) |
+| **Respiratory system** | **Dust masks** (limited), **filtering facepiece respirators (N95, FFP2/FFP3)**, **half- and full-face respirators** with cartridges (dust, gas/vapour – colour-coded), **powered air-purifying respirators (PAPR)**, **self-contained breathing apparatus (SCBA)** and air-line respirators for oxygen-deficient or very toxic atmospheres (e.g. confined spaces, sewers) | Dusts, fumes, gases, vapours, infectious aerosols |
+| **Hands** | **Gloves** – nitrile (chemicals, healthcare), neoprene, butyl, PVC (chemicals), **leather** (mechanical, welding), **cut-resistant** (Kevlar, steel mesh – butchers), **heat-resistant**, **electrical insulating gloves** | Chemicals, cuts, heat, electricity, infection |
+| **Body** | **Aprons**, coveralls, chemical-resistant suits, **high-visibility vests** (road workers), flame-resistant clothing, **lead aprons** (radiation) | Splashes, dust, heat, radiation, being seen |
+| **Feet** | **Safety shoes/boots** with steel or composite toe caps, anti-slip and puncture-resistant soles; **gumboots** (wet work, sewers, farms) | Falling objects, punctures, slips, chemicals, water, snakebite |
+| **Fall protection** | **Full-body harness**, lanyards, lifelines, anchorage points, safety nets | Falls from height (construction, telecom towers) |
+
+- **Respirator use – key points**:
+  - **Select** the right type for the hazard (particulate vs gas/vapour; protection factor).
+  - **Fit testing** (qualitative or quantitative) for tight-fitting respirators, and a **user seal check** every time it is worn.
+  - Facial hair prevents a good seal.
+  - Replace filters/cartridges as scheduled or when breathing becomes difficult/odour is detected.
+  - **N95** filters at least **95 %** of airborne particles (0.3 µm); **FFP2 ≥ 94 %**, **FFP3 ≥ 99 %**.
+  - **Surgical masks are not respirators**.
+- **PPE programme elements**: **hazard assessment** to select PPE; PPE meeting **standards** (BIS/IS, EN, ANSI, NIOSH certification); **correct sizing and fit** (including for women workers); **training** on use, limitations, donning/doffing, cleaning and storage; **provided free** by the employer (legal requirement in most countries); **supervision** and enforcement of use; **maintenance and replacement**; involving workers in selection (comfort improves use).
+- **Problems with PPE**: discomfort in heat, poor fit, reduced communication or vision, cost, lack of training, false sense of security – which is why **higher-level controls must come first**.
+
+## Summary
+- Occupational health (ILO/WHO) promotes the highest well-being of workers and adapts work to people; about 2.9 million work-related deaths occur each year; Ramazzini founded occupational medicine; diseases may be occupational, work-related or aggravated by work; take an occupational history and apply primary, secondary and tertiary prevention.
+- Hazards are physical (heat, noise, vibration, radiation, pressure), chemical (dusts, fumes, gases, metals, pesticides, carcinogens), biological, ergonomic and psychosocial, plus safety hazards; heat stress and confined-space sewer deaths are major concerns in India.
+- Pneumoconioses include silicosis (most important in India – nodular fibrosis, eggshell calcification, silico-tuberculosis), coal workers' pneumoconiosis, asbestosis (with lung cancer and mesothelioma), byssinosis (Monday chest tightness), bagassosis and farmer's lung; lead poisoning causes colic, anaemia with basophilic stippling, Burton's line, wrist drop, encephalopathy and low IQ in children, diagnosed by blood lead and treated by removal and chelation; occupational dermatitis is mostly irritant, with allergic forms from chromates, nickel, rubber and Parthenium; noise-induced hearing loss shows a 4 kHz notch and is prevented by hearing conservation programmes; other diseases include cancers, asthma, pesticide, mercury and CO poisoning, MSDs and infections.
+- Prevention follows the hierarchy of controls (elimination, substitution, engineering, administrative, PPE), with pre-placement and periodic examinations, biological and environmental monitoring against exposure limits, five-step risk assessment with risk matrices, health promotion and occupational health services.
+- ILO conventions (C155 and C187 fundamental since 2022) and national laws protect workers; India's Factories Act (now OSH Code) health, safety, hazardous process (post-Bhopal) and welfare provisions, working-hour limits and notification duties, plus ESI and employees' compensation, provide prevention and compensation.
+- PPE for head, eyes, ears, lungs, hands, body, feet and falls must be selected for the hazard, standard-certified, fitted (including respirator fit testing), provided free, trained for, enforced and maintained – as the last line of defence.
+
+## Check your understanding
+1. Give the ILO/WHO definition of occupational health in your own words.
+2. Distinguish occupational diseases, work-related diseases and diseases aggravated by work.
+3. Why is Ramazzini important and what question did he advise doctors to ask?
+4. Give two examples each of physical, chemical, biological, ergonomic and psychosocial hazards.
+5. Describe silicosis – causes, occupations, features and prevention.
+6. What are the health effects of asbestos?
+7. What is byssinosis and why is it called "Monday fever"?
+8. List six clinical features of lead poisoning and the main diagnostic test.
+9. Distinguish irritant and allergic contact dermatitis with examples.
+10. Describe the audiogram finding in noise-induced hearing loss and the components of a hearing conservation programme.
+11. State India's Factories Act noise limit and explain the exchange rate.
+12. List the five levels of the hierarchy of controls with an example of each.
+13. Describe the five steps of workplace risk assessment.
+14. List six health provisions of the Factories Act.
+15. What ESI benefits are available for employment injury?
+16. List the key points of respirator use.
+
+## Answers
+1. Promoting and maintaining the highest physical, mental and social well-being of workers, preventing ill health caused by working conditions, protecting workers from risks, and placing them in work suited to their capabilities – adapting work to people and people to their jobs.
+2. Occupational diseases are caused specifically by work exposure (silicosis); work-related diseases have work as one of several causes (hypertension, back pain); some general diseases are aggravated by work (asthma).
+3. He is the father of occupational medicine who wrote the first systematic book on workers' diseases (1700) and advised doctors to ask "What is your occupation?"
+4. Physical – noise, heat; chemical – silica dust, lead; biological – hepatitis B, leptospirosis; ergonomic – heavy lifting, repetitive work; psychosocial – long hours, violence.
+5. Caused by inhaling free crystalline silica in mining, quarrying, stone crushing and cutting, sandblasting, foundries and glass work; progressive nodular upper-lobe fibrosis with eggshell calcification, breathlessness, high TB and lung cancer risk, irreversible; prevented by substitution, wet methods, enclosure and exhaust ventilation, monitoring, respirators, TB screening and medical surveillance.
+6. Asbestosis (lower lobe fibrosis), pleural plaques, lung cancer (multiplied by smoking) and mesothelioma after 20–40 years.
+7. A lung disease of textile workers caused by cotton, flax or hemp dust; symptoms of chest tightness are worst on the first day back at work after a break.
+8. Any six: abdominal colic, constipation, anaemia with basophilic stippling, Burton's gum line, wrist and foot drop, encephalopathy, nephropathy, hypertension, cognitive impairment in children; blood lead level.
+9. Irritant – direct damage from wet work, detergents, solvents, cement (about 80 %); allergic – delayed hypersensitivity to sensitisers such as chromates in cement, nickel, rubber chemicals and Parthenium, diagnosed by patch testing.
+10. Bilateral symmetrical sensorineural loss with a notch at about 4 kHz; programme – noise surveys, engineering controls, administrative controls, hearing protection, audiometry, training and records.
+11. 90 dB(A) for 8 hours with a 5 dB exchange rate – each 5 dB increase halves the permitted time (95 dB for 4 hours, 100 dB for 2 hours), with no exposure above 115 dB(A).
+12. Elimination (stop using asbestos), substitution (water-based paints), engineering (local exhaust ventilation, wet methods), administrative (job rotation, training), PPE (respirators, ear plugs).
+13. Identify hazards, decide who may be harmed and how, evaluate risks and decide precautions, record findings, review and update.
+14. Any six: cleanliness, waste disposal, ventilation and temperature, dust and fume control, humidification standards, prevention of overcrowding, lighting, drinking water, latrines and urinals, spittoons.
+15. Medical care, temporary disablement benefit (90 % of wages), permanent disablement benefit based on loss of earning capacity, dependants' benefit on death (90 % of wages shared), funeral expenses; listed occupational diseases are treated as employment injury.
+16. Select the right type, fit test and seal check each time, no facial hair under the seal, replace filters as scheduled, know filter efficiencies (N95 ≥ 95 %), remember surgical masks are not respirators.
+
+=== Practical Guide – Food Hygiene & Occupational Health
+## How to use this guide
+These practical activities are carried out under the supervision of a trained public health officer, food safety officer or occupational health professional. ★ marks critical steps for safety, legality and accuracy – missing a ★ step is an automatic fail in assessment. Wear appropriate PPE when handling chemicals and visiting workplaces.
+
+## Activity 1 – Food establishment inspection with a checklist
+**You need:** FSSAI-style inspection checklist (Schedule 4), probe thermometer (calibrated), torch, gloves, head cover, camera (with permission), clipboard, sanitiser wipes.
+1. ★ Introduce yourself, show identification, explain the purpose and ask for the FSSAI licence/registration – check validity and display of the number and Food Safety Display Board.
+2. Inspect the surroundings – drainage, waste, pests, contamination sources.
+3. Inspect premises – floors, walls, ceilings, ventilation, lighting, fly-proofing, hand-wash basins with soap, toilets.
+4. Check water supply and the latest water test report.
+5. Observe food handlers – clothing, head covers, hand washing, jewellery, cuts covered, smoking or spitting.
+6. ★ Check medical fitness certificates and training (FoSTaC) records.
+7. Check storage – raw below cooked, covered and labelled food, off the floor, FIFO, separate chemicals.
+8. ★ Measure refrigerator, freezer and hot-holding temperatures and the core temperature of cooked food; record readings.
+9. Check cleaning schedules, pest control records and waste disposal.
+10. Score each checklist item; note critical non-compliances (e.g. food in the danger zone, no potable water, active pest infestation).
+11. ★ Explain findings to the owner, give written observations with timelines, and report as per procedure; educate rather than only penalise.
+
+**Common mistakes:** inspecting without identification, no temperature readings, vague observations, not checking records, no follow-up date.
+
+## Activity 2 – Adulteration tests
+**You need:** samples of milk, ghee, chilli powder, turmeric, black pepper, tea leaves, coffee, honey, arhar dal, green vegetables; iodine tincture, concentrated HCl, red litmus paper, soybean powder, liquid paraffin, magnet, glass tumblers, test tubes, droppers, filter paper, gloves and goggles.
+1. ★ Wear gloves and goggles; work in a ventilated area; label all samples.
+2. Milk – slope test for water, iodine test for starch, shake test for detergent, soybean–litmus test for urea.
+3. Ghee – iodine test for starch/mashed potato.
+4. Chilli powder – water test for brick powder and artificial colours.
+5. Turmeric and dal – HCl test for metanil yellow; HCl fizz test for chalk.
+6. Black pepper – water/alcohol float test for papaya seeds.
+7. Tea – wet filter paper test for colour, magnet for iron filings.
+8. Coffee – water test for chicory.
+9. Honey – water drop test.
+10. Green vegetables – liquid paraffin cotton test for malachite green.
+11. ★ Record results in a table and state clearly that positive screening results require laboratory confirmation.
+12. Dispose of acids and samples safely; clean up.
+
+**Common mistakes:** no PPE with acids, unlabelled samples, treating screening results as final, tasting samples.
+
+## Activity 3 – Food sampling procedure (mock)
+**You need:** sampling kit – clean dry glass bottles/containers, labels, paper slips, sealing wax and seal (or tamper-proof seals), string, Form VA (notice) and memorandum templates, preservative (if prescribed), ice box, witness, sampling register.
+1. ★ Give written notice to the FBO stating intention to have the food analysed.
+2. Pay for the sample and obtain a receipt.
+3. Take the required quantity of the food using clean, dry instruments.
+4. ★ Divide into the prescribed number of parts in the presence of a witness; place in clean containers; add preservative if prescribed.
+5. Label each part with the code number, date, place and description; seal and fasten each part; obtain signatures of the FBO and witness.
+6. ★ Maintain the cold chain for perishables and dispatch the analyst's part with the memorandum and seal impression within the prescribed time.
+7. Hand over the remaining parts as per rules and record everything in the sampling register.
+
+**Common mistakes:** insufficient quantity, unsigned labels, broken seals, no witness, delayed dispatch without cold chain.
+
+## Activity 4 – Workplace hazard assessment
+**You need:** permission to visit a workplace (e.g. a small printing press, stone-crushing unit, hospital laundry or garage), hazard assessment form, 5 × 5 risk matrix, sound level meter app or meter (if available), PPE for the visit.
+1. ★ Obtain permission and follow site safety rules; wear the required PPE.
+2. Walk through the workplace and map processes from start to finish.
+3. Identify hazards in each category – physical, chemical, biological, ergonomic, psychosocial and safety.
+4. Talk to workers about tasks, symptoms, injuries, PPE availability and training (with confidentiality).
+5. Identify who may be harmed and how (including women, young and pregnant workers).
+6. ★ Score each hazard using likelihood × severity and rank risks.
+7. Note existing controls and recommend further controls following the hierarchy (elimination → PPE).
+8. Check welfare facilities (drinking water, toilets, first aid, rest areas) and records (medical examinations, accident register).
+9. ★ Prepare a written report with priorities, responsibilities and timelines; share findings respectfully with the employer and workers.
+
+**Common mistakes:** listing PPE as the only control, ignoring psychosocial and ergonomic hazards, not consulting workers, no risk ranking.
+
+## Self-check: am I ready?
+- [ ] I can describe food-borne hazards and differentiate types of food poisoning by incubation period and features.
+- [ ] I can investigate a food poisoning outbreak and calculate attack rates.
+- [ ] ★ I can inspect a food establishment using a Schedule 4 checklist, including temperature checks.
+- [ ] I can explain safe food temperatures, the Five Keys and HACCP principles.
+- [ ] I can explain the FSS Act, FSSAI licensing and the duties and powers of a Food Safety Officer.
+- [ ] ★ I can follow the statutory food sampling procedure.
+- [ ] I can explain milk pasteurisation, milk tests, meat inspection, slaughterhouse sanitation and market and street food hygiene.
+- [ ] ★ I can perform simple adulteration tests safely and know how to report adulteration.
+- [ ] I can read and check a packaged food label.
+- [ ] I can identify occupational hazards and recognise pneumoconioses, lead poisoning, dermatitis and noise-induced hearing loss.
+- [ ] ★ I can carry out a workplace hazard assessment using the hierarchy of controls.
+- [ ] I can explain the health, safety and welfare provisions of the Factories Act/OSH Code and ESI benefits.
+- [ ] I can select appropriate PPE and explain respirator fit and use.
+
+## References and further reading
+- FSSAI. Food Safety and Standards Act, 2006; Food Safety and Standards Regulations (Licensing and Registration, Labelling and Display, Contaminants); DART book – Detect Adulteration with Rapid Test; FoSTaC training manuals.
+- Park K. *Park's Textbook of Preventive and Social Medicine*. Banarsidas Bhanot.
+- Codex Alimentarius. General Principles of Food Hygiene (CXC 1-1969, rev. 2020); General Standard for the Labelling of Prepackaged Foods.
+- WHO. *Five Keys to Safer Food Manual* (2006); *Foodborne Disease Outbreaks: Guidelines for Investigation and Control* (2008); WHO Global Strategy for Food Safety 2022–2030.
+- ILO. *Encyclopaedia of Occupational Health and Safety*; Conventions C155, C161, C187.
+- Government of India. Factories Act, 1948; Occupational Safety, Health and Working Conditions Code, 2020; Code on Social Security, 2020.
+- National Institute of Occupational Health (ICMR) publications on silicosis and occupational diseases.
+
+**Alignment:** Codex Alimentarius food hygiene and HACCP principles; WHO food safety and occupational health guidance; FSSAI regulations; ILO occupational safety and health standards.

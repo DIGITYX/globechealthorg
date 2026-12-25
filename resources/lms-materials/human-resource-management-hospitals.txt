@@ -1,0 +1,983 @@
+SUBJECT: Human Resource Management in Hospitals
+
+=== Unit 1 – HR Planning: Study Notes
+## What you will learn in this unit
+- What human resource management means in a hospital
+- Manpower (workforce) planning and estimating staff requirements
+- Staffing norms and nurse–patient ratios
+- Job analysis, job descriptions and person specifications
+- Recruitment and selection
+- Induction and orientation of new staff
+
+> Why this matters to you: a hospital is only as good as its people. Doctors, nurses, technicians, housekeeping and administrative staff together decide whether care is safe, kind and efficient. Having the right number of the right people, in the right place, at the right time is the first job of hospital HR.
+
+## 1. Human resource management in healthcare
+- **Human resource management (HRM)** – the strategic and coherent approach to managing an organisation's **people** – planning, acquiring, developing, rewarding, retaining and caring for employees so that they contribute to the organisation's goals.
+- **Why HR is special in hospitals**:
+  - **Labour-intensive** – salaries are often the **largest single expense** (commonly **40–60 %** of hospital operating costs).
+  - **24 × 7 operation** – shifts, nights, weekends and holidays require careful rostering.
+  - **Highly diverse workforce** – medical, nursing, allied health, technical, administrative, support and contract staff with very different qualifications.
+  - **Licensing and regulation** – many professionals require **registration** with councils (medical, nursing, pharmacy, allied health) that must be verified and renewed.
+  - **Patient safety depends on staffing** – research (e.g. **Aiken et al., Lancet 2014**) showed that each additional patient per nurse is associated with about a **7 % increase in patient mortality** after surgery; staffing shortages increase errors, infections and burnout.
+  - **High-stress work** – exposure to infection, violence, emotional strain, long hours.
+- **Global workforce context**: WHO's **Global Strategy on Human Resources for Health: Workforce 2030** projects a **shortfall of about 10–11 million health workers by 2030**, mostly in low- and lower-middle-income countries; the **WHO Global Code of Practice on the International Recruitment of Health Personnel (2010)** promotes ethical recruitment. **SDG 3.c** calls for substantially increasing health financing and the recruitment, development, training and retention of the health workforce.
+- **Functions of hospital HR**:
+
+| Function | Activities |
+|---|---|
+| **Planning** | Workforce planning, staffing norms, organisation structure, job design |
+| **Acquisition** | Recruitment, selection, credential verification, onboarding |
+| **Development** | Induction, training, CME, competency assessment, career development |
+| **Performance** | Appraisal, goal-setting, feedback, performance improvement |
+| **Compensation and benefits** | Pay structure, allowances, incentives, statutory benefits |
+| **Employee relations** | Communication, grievance handling, discipline, unions, legal compliance |
+| **Welfare and safety** | Occupational health, vaccination, wellbeing, violence prevention |
+| **Administration** | Personnel records, attendance, leave, payroll inputs, HRMS |
+| **Separation** | Resignation, retirement, termination, exit interviews, full and final settlement |
+
+- **HR department structure** (large hospital): HR head/director → HR managers (recruitment, training and development, employee relations, compensation and payroll, HR operations/HRIS) → HR executives and assistants; in smaller hospitals the administrator or a single HR officer covers all functions. HR works closely with **medical, nursing and allied health heads**, who are responsible for clinical competence.
+
+## 2. Manpower planning
+- **Human resource (manpower/workforce) planning** – the process of **forecasting** the organisation's future staffing needs and planning how to meet them – ensuring the **right number and mix of people with the right skills at the right time and cost**.
+- **Steps in workforce planning**:
+  1. **Analyse organisational objectives** – beds, services, new departments, expansion plans, accreditation requirements.
+  2. **Assess current workforce (supply)** – numbers by category, qualifications, age profile, turnover, retirements, vacancies.
+  3. **Forecast demand** – staff needed for planned services and workloads.
+  4. **Identify gaps** – shortages or surpluses by category and skill.
+  5. **Develop action plans** – recruitment, training, redeployment, outsourcing, retention measures.
+  6. **Implement and monitor** – review regularly (at least annually and when services change).
+- **Methods of estimating staff requirements**:
+  - **Ratio method (staffing norms)** – staff per bed or per patient (e.g. nurse–patient ratios, Section 3).
+  - **Workload method** – based on **workload indicators** (patient days, procedures, tests, OPD visits) and the **time each activity takes**.
+  - **WHO Workload Indicators of Staffing Need (WISN)** – a tool that calculates staff needed from actual workload and **available working time**, giving the **WISN ratio** (current staff ÷ required staff; < 1 means shortage).
+  - **Patient classification/acuity systems** – staff according to how dependent patients are (e.g. ICU patients need more nursing hours than ward patients).
+  - **Benchmarking** – comparison with similar hospitals.
+  - **Professional judgement** and regulatory minimums.
+- **Calculating nursing staff by workload – worked example**:
+  - Ward with **30 beds**, **average occupancy 80 %** → 24 patients per day.
+  - Average **nursing care hours per patient day (NHPPD)** for a general ward = **4 hours** (example).
+  - Daily nursing hours = 24 × 4 = **96 hours**; per year = 96 × 365 = **35,040 hours**.
+  - **Available working hours per nurse per year** = (365 − weekly offs 52 − public holidays 10 − annual leave 30 − casual/sick leave 12 − training 5) days ≈ 256 days × 8 hours ≈ **2,048 hours**.
+  - Nurses needed = 35,040 ÷ 2,048 ≈ **17.1** → **18 nurses** (plus supervisory staff such as the ward in-charge).
+  - The **leave reserve** (also called **relief factor**) – extra staff to cover days off and leave – is built in by using available working time; a common rule of thumb adds **about 30–45 %** to the number of posts needed on duty at any time.
+- **Factors affecting staffing needs**: bed strength and occupancy, **patient acuity**, type of services (ICU, emergency, OT, dialysis), hospital layout, technology (e.g. electronic records, automated dispensing), teaching status, skill mix, working hours and leave policies, legal and accreditation requirements, outsourcing of services.
+- **Skill mix** – the combination of different categories and grades of staff (e.g. registered nurses vs nursing assistants); the right mix keeps care safe and affordable – tasks should be delegated appropriately (task-sharing/task-shifting, as recommended by WHO for primary care).
+
+## 3. Staffing norms
+- **Staffing norms** – standards specifying the minimum staff required for a facility or service. They come from **regulators, professional bodies, accreditation standards and government programmes**.
+- **Nurse–patient ratio examples (international)**:
+  - **Intensive care** – **1:1** for ventilated/critically ill patients, 1:2 for less critical ICU patients (e.g. UK Intensive Care Society/GPICS, Australian standards).
+  - **California, USA (AB 394, mandated since 2004)** – medical-surgical wards **1:5**, ICU 1:2, emergency 1:4, labour and delivery 1:2, paediatrics 1:4.
+  - **Victoria and Queensland (Australia)** – legislated ratios such as **1:4** on day shifts in medical-surgical wards.
+  - **Wales (UK)** – **Nurse Staffing Levels (Wales) Act 2016** requires health boards to calculate and maintain safe nurse staffing in adult medical and surgical wards (later extended to paediatric wards).
+  - **ICN (International Council of Nurses)** advocates safe staffing based on evidence and patient needs.
+- **Other categories** – norms exist for doctors per bed, operating theatre teams (surgeon, anaesthetist, scrub nurse, circulating nurse, OT technician), laboratory and radiology staff by workload, pharmacists per bed and dispensing volume, physiotherapists, dietitians, housekeeping staff per area, security per shift.
+
+> In India:
+> - The **Indian Nursing Council (INC)** recommends nurse–patient ratios for teaching hospitals: general wards **1:6** (per shift), ICU **1:1**, emergency **1:3** (with additional supervisory staff and a **30 % leave reserve**).
+> - **Indian Public Health Standards (IPHS, revised 2022)** specify sanctioned staff for **sub-health centres/Ayushman Arogya Mandirs, PHCs, CHCs, sub-district and district hospitals** by bed strength (e.g. staff nurses, doctors, pharmacists, lab technicians).
+> - **NABH** standards (6th edition, 2025 – Human Resource Management chapter) require hospitals to have a **documented staffing plan** based on the scope of services and patient needs, and to monitor it.
+> - The **National Medical Commission (NMC)** prescribes faculty and staff for medical colleges; the **NCAHP Act 2021** covers allied and healthcare professions.
+
+## 4. Job analysis and job descriptions
+- **Job analysis** – the systematic process of collecting information about a job – its **tasks, responsibilities, working conditions and required qualifications and skills** – through observation, interviews, questionnaires and work logs.
+- **Outputs of job analysis**:
+  - **Job description (JD)** – describes **the job**: title, purpose, duties, responsibilities, reporting relationships, working conditions.
+  - **Job (person) specification** – describes **the person** needed: qualifications, registration/licence, experience, knowledge, skills, abilities and personal attributes (essential and desirable).
+- **Contents of a hospital job description**:
+  1. **Job title** and **job code**; department; grade/level.
+  2. **Reports to** (supervisor) and **supervises** (subordinates).
+  3. **Job purpose (summary)** – one or two sentences.
+  4. **Key duties and responsibilities** – clinical/technical, administrative, quality and safety, teaching, documentation.
+  5. **Working hours and conditions** – shifts, on-call, exposure to hazards.
+  6. **Key performance indicators** – how performance is measured.
+  7. **Qualifications and registration** (often in the person specification).
+  8. **Competencies** – clinical and behavioural.
+  9. **Date, version, approval** and signature of the employee (acknowledgement).
+- **Example – job description: Medical Laboratory Technologist (summary)**:
+  - **Purpose**: perform accurate and timely laboratory tests in clinical biochemistry and haematology in accordance with SOPs and quality standards.
+  - **Reports to**: Laboratory Manager; **clinical responsibility** to the Pathologist.
+  - **Duties**: receive and process samples; operate and maintain analysers; perform internal QC and document results; validate results within authorisation; report critical values; maintain records; follow biosafety and waste rules; participate in EQAS, audits and training.
+  - **Qualifications**: B.Sc. MLT (or equivalent) with registration as required; 2 years' experience preferred.
+  - **KPIs**: TAT compliance, QC compliance, error rate, safety incidents, training hours.
+- **Uses of job descriptions**: recruitment advertising and selection, **induction**, **performance appraisal**, **training needs analysis**, **job evaluation and pay grading**, **clarifying responsibility** (avoids gaps and overlaps), legal and accreditation compliance (NABH and JCI require JDs for all staff).
+- **Clinical privileges** – for doctors and some advanced practitioners, the JD is supplemented by **delineation of clinical privileges** (Unit 3).
+
+## 5. Recruitment and selection
+- **Recruitment** – the process of **attracting a pool of suitable candidates** for vacancies. **Selection** – choosing the **most suitable candidate** from that pool.
+- **Recruitment process**:
+  1. **Vacancy identification** and approval (manpower requisition form – position, reason: new post/replacement, budget).
+  2. **Review JD and person specification**.
+  3. **Choose sources**:
+     - **Internal** – promotion, transfer, **internal job posting**, employee referrals (fast, motivates staff, known performance; limits new ideas).
+     - **External** – advertisements (newspapers, websites, professional journals), **job portals**, social media (LinkedIn), **campus recruitment** (nursing and allied health colleges), **walk-in interviews**, recruitment agencies, government employment exchanges, international recruitment (following the WHO Global Code).
+  4. **Advertise** – job title, key duties, qualifications, experience, pay range (where policy permits), how and by when to apply; **equal opportunity statement**.
+  5. **Screen applications (shortlisting)** against essential criteria.
+- **Selection methods**:
+  - **Written/skills tests** – e.g. nursing knowledge tests, medication calculations, typing tests for data entry.
+  - **Practical/clinical skill assessments** – e.g. IV cannulation on a manikin, BLS demonstration, lab procedure.
+  - **Interviews** – structured interviews with standard questions and scoring are more reliable and fair; **competency-based (behavioural) questions** ("Tell me about a time when you handled an angry relative…"); panel interviews including the department head and HR.
+  - **Reference checks** – previous employers.
+  - **Credential verification (primary source verification)** – **check original certificates and registration directly with the issuing council or university** – essential in healthcare to prevent fake qualifications.
+  - **Pre-employment medical examination** – fitness for duty, **immunisation status** (hepatitis B, etc.), TB screening as per policy.
+  - **Background/police verification** – especially for staff working with children, vulnerable adults or controlled drugs.
+- **Selection decision and offer**: offer letter stating **position, grade, salary and benefits, joining date, probation period, conditions** (verification, medical fitness); **appointment letter** on joining; employment contract with terms and conditions, confidentiality and code-of-conduct clauses.
+- **Fair and ethical recruitment**: decisions based on **merit and job-related criteria**; no discrimination on grounds of gender, religion, caste, disability, age (beyond legal limits), marital status, HIV status etc.; reasonable accommodation for persons with disabilities (India – **Rights of Persons with Disabilities Act, 2016** reserves posts in government establishments); confidentiality of applicant data; transparency; no **bribery or favouritism**.
+- **Recruitment metrics**: **time to fill** (days from approval to joining), **cost per hire**, **offer acceptance rate**, **quality of hire** (performance after 6–12 months), **early turnover** (leaving within the first year).
+
+## 6. Induction and orientation
+- **Induction (onboarding, orientation)** – the planned process of **welcoming new employees** and helping them **understand the organisation, their role and how to work safely**. Good induction reduces anxiety, mistakes and early resignations.
+- **Components of hospital induction**:
+  - **General (hospital) orientation** – usually 1–3 days for all new staff:
+    - Mission, vision, values; organisation structure; key people.
+    - **HR policies** – attendance, leave, code of conduct, dress code, ID cards, grievance procedure, **POSH policy**.
+    - **Patient safety** – patient identification, incident reporting, **international patient safety goals**.
+    - **Infection prevention and control** – hand hygiene, PPE, biomedical waste segregation, needle-stick injury management.
+    - **Fire and emergency safety** – codes (e.g. **Code Red** fire, **Code Blue** cardiac arrest, **Code Pink** infant abduction), evacuation routes, fire extinguisher use (RACE/PASS).
+    - **Patient rights and responsibilities**, confidentiality and data privacy.
+    - **Basic life support** (for clinical staff).
+    - Quality and accreditation standards.
+    - Hospital information system access and passwords.
+  - **Departmental orientation** – introduction to the team, department layout, equipment, SOPs, workflows, documentation, specific risks.
+  - **Job-specific orientation and competency assessment** – supervised practice with a **preceptor/mentor/buddy**, a **competency checklist** signed off before independent work (e.g. 2–4 weeks for nurses in specialised areas).
+- **Induction checklist and records** – topics covered, dates, trainers, employee signature; stored in the personnel file (NABH and JCI auditors check these).
+- **Probation period** – usually **3–6 months**, during which performance and suitability are assessed; confirmation in writing.
+
+## Summary
+- Hospital HRM plans, acquires, develops, rewards, retains and cares for a diverse, regulated, 24 × 7 workforce; staffing levels directly affect patient safety, and WHO projects a global shortfall of about 10–11 million health workers by 2030.
+- Workforce planning analyses objectives, current supply and future demand, identifies gaps and plans action; requirements are estimated by ratios, workload methods (WISN), acuity systems, benchmarking and judgement, with leave reserve and skill mix.
+- Staffing norms include ICU 1:1–1:2 and legislated ward ratios in California, Australia and Wales; in India the INC recommends 1:6 in general wards, 1:1 in ICU and 1:3 in emergency with a 30 % leave reserve, IPHS sets public facility norms and NABH requires a staffing plan.
+- Job analysis produces job descriptions (title, reporting, purpose, duties, conditions, KPIs) and person specifications (qualifications, registration, experience, skills); JDs support recruitment, induction, appraisal, training and accountability.
+- Recruitment uses internal and external sources and clear advertisements; selection uses tests, skill assessments, structured competency-based interviews, references, primary source verification of credentials, medical examination and background checks, with fair, merit-based and non-discriminatory decisions.
+- Induction includes general orientation (policies, safety, infection control, emergency codes, patient rights, BLS), departmental and job-specific orientation with competency sign-off, documented records and a probation period.
+
+## Check your understanding
+1. Why is HR management particularly important in hospitals?
+2. List the main functions of hospital HR.
+3. Describe the steps of workforce planning.
+4. What is WISN and what does a WISN ratio below 1 mean?
+5. Calculate the nurses needed for a 20-bed ward at 90 % occupancy, 5 nursing hours per patient day and 2,000 available hours per nurse per year.
+6. What is skill mix and why does it matter?
+7. State the INC recommended nurse–patient ratios for general wards, ICU and emergency.
+8. Distinguish a job description and a person specification and list the contents of a JD.
+9. List five uses of job descriptions.
+10. Compare internal and external recruitment sources.
+11. Why is primary source verification essential in healthcare?
+12. List six topics in general hospital induction.
+13. What are three recruitment metrics?
+
+## Answers
+1. Salaries are the largest expense; hospitals run 24 × 7; the workforce is diverse and regulated; staffing levels directly affect patient safety and mortality; the work is high-stress with infection and violence risks.
+2. Planning, acquisition, development, performance management, compensation and benefits, employee relations, welfare and safety, administration and records, separation.
+3. Analyse organisational objectives, assess current workforce, forecast demand, identify gaps, develop action plans, implement and monitor.
+4. WHO's Workload Indicators of Staffing Need – calculates staff needed from workload and available working time; a ratio below 1 means current staff are fewer than required (shortage).
+5. 20 × 0.9 = 18 patients; 18 × 5 = 90 hours per day; × 365 = 32,850 hours; ÷ 2,000 ≈ 16.4, so 17 nurses (plus supervisory staff).
+6. The combination of categories and grades of staff; the right mix keeps care safe and affordable by matching tasks to skills.
+7. General wards 1:6 per shift, ICU 1:1, emergency 1:3, with a 30 % leave reserve.
+8. A JD describes the job; a person specification describes the person needed; JD contents – title and code, department and grade, reporting lines, purpose, duties and responsibilities, working hours and conditions, KPIs, competencies, version and acknowledgement.
+9. Any five: recruitment and selection, induction, performance appraisal, training needs analysis, job evaluation and pay grading, clarifying responsibilities, accreditation compliance.
+10. Internal (promotion, transfer, job posting, referrals) is fast, motivating and uses known performance but limits new ideas; external (advertisements, portals, campus, walk-ins, agencies) brings new skills and a larger pool but costs more and takes longer.
+11. Fake or lapsed qualifications and registrations endanger patients; checking directly with the issuing council or university confirms authenticity.
+12. Any six: mission and values, HR policies and code of conduct, POSH policy, patient safety and incident reporting, infection control and waste, fire and emergency codes, patient rights and confidentiality, BLS, quality standards, HIS access.
+13. Any three: time to fill, cost per hire, offer acceptance rate, quality of hire, early turnover.
+
+=== Unit 2 – Rostering & Records: Study Notes
+## What you will learn in this unit
+- Principles of preparing duty rosters for 24-hour services
+- Types of shift patterns and their effects on staff
+- Leave management
+- Attendance systems and controls
+- Personnel files and their contents
+- Human resource management systems (HRMS)
+
+> Why this matters to you: a good roster puts enough skilled staff on every shift while giving people fair, predictable time to rest. Accurate attendance, leave and personnel records protect both staff and the hospital – they decide pay, prove competence to inspectors and support fair decisions.
+
+## 1. Duty rosters
+- **Duty roster (rota, schedule)** – a plan showing **who works when** (shift, area, role) over a period (usually **weekly, fortnightly or monthly**), published in advance.
+- **Objectives**: safe staffing on every shift with the **right skill mix**; **continuity of care**; **fairness** in distribution of nights, weekends and holidays; compliance with **labour laws and policies** (working hours, rest periods, weekly off); staff **wellbeing**; cost control (avoid unnecessary overtime and agency staff).
+- **Principles of good rostering**:
+  1. **Start from the staffing plan** – minimum staff and skill mix required per shift for each unit (e.g. 1 in-charge + 4 staff nurses + 2 assistants on morning shift).
+  2. **Publish early** – at least **2–4 weeks** in advance (many international guidelines recommend 4–6 weeks for e-rosters) so staff can plan their lives.
+  3. **Fair rotation** of nights, weekends and public holidays.
+  4. **Adequate rest** – at least **11 hours between shifts** (EU Working Time Directive standard) and a **weekly rest day**; avoid **"quick returns"** (e.g. evening shift followed by morning shift).
+  5. **Limit consecutive night shifts** (e.g. maximum 3–4) and allow recovery days after a night block.
+  6. **Senior cover on every shift** – an experienced nurse/technician in charge.
+  7. **Balance experience** – do not roster all new staff together.
+  8. **Consider requests** (education, family needs) fairly through a transparent request system.
+  9. **Plan leave** – annual leave spread across the year; limit the number on leave at the same time.
+  10. **Approve and display** – roster signed by the unit head, displayed and shared electronically; **changes** only through an approved swap/change process and recorded.
+- **Common shift patterns**:
+
+| Pattern | Typical timing | Advantages | Disadvantages |
+|---|---|---|---|
+| **Three 8-hour shifts** | Morning 7 am–2 pm/8 am–2 pm, evening 2–8 pm/2–9 pm, night 8 pm–8 am or 9 pm–7 am (variations) | Shorter shifts reduce fatigue; common in Indian hospitals | More handovers; more days at work |
+| **Two 12-hour shifts** | Day 8 am–8 pm, night 8 pm–8 am | Fewer handovers, more days off, common internationally | Fatigue in long shifts; evidence links 12-hour+ shifts to more errors and burnout |
+| **General/day duty** | 9 am–5 pm | For administrative and OPD staff | Not suitable for 24-hour units alone |
+| **On-call** | Available by phone and attends when called | Efficient for low-frequency needs (specialists, OT teams, technicians at night) | Disturbed rest; needs compensatory rest rules |
+| **Split shifts** | Two parts with a long break | Covers peak periods | Disruptive for staff |
+| **Flexible/self-rostering** | Staff choose shifts within rules | Improves satisfaction and retention | Requires mature teams and good systems |
+
+- **Handover** – every shift change requires a structured handover (e.g. **SBAR** or **I-PASS**) with time built into the roster (overlap of 15–30 minutes).
+- **Roster preparation steps**:
+  1. List staff with grades, skills, contracted hours, approved leave, training days, requests.
+  2. Enter fixed commitments first (approved leave, courses, weekly offs).
+  3. Allocate **night shifts** fairly; then weekends and holidays; then day shifts.
+  4. Check each shift meets **minimum numbers and skill mix**; check rest rules and maximum hours.
+  5. Identify gaps and fill through **internal pool/float staff**, overtime by volunteers or agency/contract staff as per policy.
+  6. Approve, publish and communicate.
+  7. Monitor daily: absences, patient acuity changes – adjust using the **float pool** and **escalation plan**.
+- **Fatigue risk management** – long hours and night work increase errors, needle-stick injuries and road accidents after shifts; policies on **maximum consecutive hours** (e.g. not more than 12–13 hours per shift, and limits on resident doctors' duty hours – e.g. **ACGME 80-hour weekly limit** in the USA; **EU 48-hour average** for doctors), **naps** during night shifts where safe, and education on sleep hygiene.
+- **E-rostering** software (part of HRMS) helps apply rules, track hours, manage swaps, and link with attendance and payroll.
+
+## 2. Leave management
+- **Leave** – authorised absence from work. Leave policies must comply with **labour laws** and be **written, communicated and applied fairly**.
+- **Common types of leave**:
+
+| Leave type | Purpose / typical entitlement (varies by law and organisation) |
+|---|---|
+| **Weekly off / rest day** | At least one day per week |
+| **Earned leave (EL) / privilege leave / annual leave** | Paid holiday, accumulates with service (e.g. 1 day per 20 days worked under Indian factory/labour law; 15–30 days per year in many organisations); can often be encashed or carried forward up to a limit |
+| **Casual leave (CL)** | Short, unplanned personal needs (e.g. 7–12 days per year) |
+| **Sick leave (SL)** | Illness, with medical certificate beyond a set number of days |
+| **Maternity leave** | India – **26 weeks** paid (for first two children; 12 weeks for third child; 12 weeks for adopting/commissioning mothers) under the **Maternity Benefit Act 1961** (amended 2017), now part of the **Code on Social Security 2020**; WHO/ILO Convention 183 – at least 14 weeks |
+| **Paternity leave** | Government employees in India – 15 days; varies in private sector; longer in many European countries |
+| **Compensatory off (comp-off)** | For working on holidays or weekly offs |
+| **Public/national and festival holidays** | As per state lists (India – national holidays and festival holidays under state laws) |
+| **Study/education leave** | For approved courses, exams |
+| **Special leave** | Bereavement, quarantine, disability-related, child care leave (e.g. Indian central government women employees – 730 days in service) |
+| **Leave without pay (LWP)** | When other leave is exhausted, with approval |
+
+- **Leave process**:
+  1. Staff apply in advance (except emergencies) through the leave form/HRMS.
+  2. The supervisor checks **roster impact** and balance, then **approves or declines** with reasons.
+  3. Approved leave is entered in the roster and leave records; HR updates balances.
+  4. Unplanned absence (sick) is reported to the in-charge **before shift start** so cover can be arranged; medical certificates as per policy.
+- **Planning leave** – an **annual leave plan** spreads holidays to avoid shortages at peak times (e.g. festival seasons, monsoon disease peaks); limit the percentage of staff on leave at once.
+- **Monitoring** – **absenteeism rate** = (days absent ÷ total scheduled working days) × 100; patterns (Mondays, after holidays) may indicate problems such as burnout or dissatisfaction – handle supportively and fairly.
+
+## 3. Attendance
+- **Attendance systems** record when staff arrive and leave:
+  - **Biometric attendance** (fingerprint, face recognition) – widely used; prevents proxy attendance; integrated with HRMS and payroll. (India – **Aadhaar-enabled biometric attendance system (AEBAS)** in government offices and hospitals; NMC requires **face-based Aadhaar attendance** for medical college faculty.)
+  - **RFID/smart ID cards**, **mobile app with geo-fencing**.
+  - **Manual registers** – in small facilities; signed with times and verified by supervisors.
+- **Attendance rules**: shift start and end times, **grace period**, late coming and early leaving policy, **overtime** approval, missed punch regularisation (with supervisor approval), **on-duty** marking (e.g. training, outreach camps).
+- **Uses of attendance data**: payroll (salary, overtime, deductions), compliance with working-hour laws, **absenteeism analysis**, disciplinary action for repeated unauthorised absence, workforce analytics.
+- **Overtime** – work beyond normal hours; should be **pre-approved**, recorded and paid as per law (in India, overtime under labour law is generally paid at **twice the ordinary wage rate** for covered workers); excessive overtime indicates **understaffing** and causes fatigue.
+
+## 4. Personnel files
+- **Personnel file (employee record, service book)** – the **official record** of each employee's employment history, kept **confidentially** by HR, physically and/or electronically.
+- **Typical contents**:
+  - **Application/CV**, interview assessment, **offer and appointment letters**, employment contract.
+  - **Personal details** – name, date of birth, address, contact, emergency contact, nominations (PF/gratuity), bank details.
+  - **Identity and statutory documents** – ID proof, PAN, Aadhaar (stored securely with limited access), PF (UAN) and ESI numbers.
+  - **Qualification certificates** and **registration certificates** (with **primary source verification records** and **renewal dates**).
+  - **Experience certificates**, **reference checks**, **police verification**.
+  - **Pre-employment medical fitness** and **immunisation records** (hepatitis B, others) – often kept in a separate **occupational health file** for confidentiality.
+  - **Job description** signed by the employee; **induction checklist**; **competency assessments**; **clinical privileges** (doctors).
+  - **Training records** – BLS/ACLS certificates, CME credits, in-service training.
+  - **Performance appraisals** and confirmation letters.
+  - **Promotions, transfers, increments**, salary revisions.
+  - **Awards, commendations**; **disciplinary records** (warnings, inquiries).
+  - **Leave records** (summary).
+  - **Separation documents** – resignation, relieving letter, exit interview, full and final settlement.
+- **Record-keeping principles**:
+  - **Confidentiality** – access limited to authorised HR staff and the employee's line manager as needed; locked cabinets or secure electronic access with audit trails.
+  - **Accuracy and currency** – update promptly; track **registration and certificate expiry** (e.g. alerts 60 days before expiry of nursing registration or BLS certificate).
+  - **Employee access** – employees can request to see their own records as per policy and law.
+  - **Retention** – keep records for the legally required period after separation (varies – e.g. several years for statutory registers; longer for service records of government staff).
+  - **Data protection** – personnel data is personal data; India's **Digital Personal Data Protection Act, 2023** (with **DPDP Rules, 2025**) and international laws (e.g. **GDPR** in the EU) require lawful processing, purpose limitation, security and breach reporting.
+- **Statutory registers** (India) – e.g. registers of wages, attendance, overtime, leave, accidents and maternity benefit as required under labour laws (being simplified into **electronic registers** under the labour codes).
+
+## 5. Human resource management systems (HRMS)
+- **HRMS (HRIS – human resource information system)** – software that automates HR processes and stores employee data in one place.
+- **Common HRMS modules**:
+
+| Module | Functions |
+|---|---|
+| **Core HR / employee master** | Employee profiles, organisation structure, documents |
+| **Recruitment (applicant tracking system)** | Requisitions, job postings, applications, interview scheduling, offers |
+| **Onboarding** | Document collection, induction checklists, IT and ID card requests |
+| **Time and attendance** | Biometric integration, shifts, overtime, regularisation |
+| **Rostering (e-rostering)** | Shift planning with rules, swaps, staffing levels |
+| **Leave management** | Applications, approvals, balances, holiday calendars |
+| **Payroll** | Salary calculation, statutory deductions (PF, ESI, professional tax, income tax/TDS), payslips, bank transfers |
+| **Learning management** | Training calendar, e-learning, attendance, certificates, CME credits |
+| **Performance management** | Goals, appraisal forms, 360° feedback, ratings |
+| **Credentialing and licence tracking** | Registration and certificate expiry alerts, privileges |
+| **Employee self-service (ESS)** | Staff view payslips, apply for leave, update details on mobile apps |
+| **Analytics and reports** | Headcount, turnover, absenteeism, overtime, vacancies, training hours |
+| **Exit management** | Resignation workflow, clearance, settlement |
+
+- **Benefits**: less paperwork, fewer errors, faster processes, real-time data for decision-making, better compliance (audit trails, statutory reports), improved staff experience through self-service.
+- **Implementation considerations**: integration with **HIS** (e.g. user accounts, doctor schedules), biometric devices and accounting; **data migration** and cleansing; role-based access and **security**; training of HR and managers; vendor support; cost; data hosting (cloud vs on-premises) and compliance with data protection law.
+- **HR metrics produced by HRMS**:
+  - **Headcount** and **vacancy rate** (vacant posts ÷ sanctioned posts × 100).
+  - **Staff turnover rate** = (number of leavers in the period ÷ average number of staff) × 100.
+  - **Absenteeism rate**, **overtime hours**, **agency staff use**.
+  - **Training hours per employee**.
+  - **Time to fill** vacancies.
+  - **Nurse–patient ratio achieved** per shift.
+
+## Summary
+- Duty rosters schedule staff to meet minimum numbers and skill mix on every shift fairly and lawfully: publish early, rotate nights, weekends and holidays fairly, protect rest (11 hours between shifts, weekly off), limit consecutive nights, ensure senior cover, handle requests transparently and approve changes formally; shift patterns include 8-hour, 12-hour, day duty, on-call, split and flexible shifts, with structured handovers and fatigue risk management.
+- Leave types include weekly off, earned, casual, sick, maternity (26 weeks in India), paternity, comp-off, holidays, study, special and unpaid leave; leave is applied for, checked against the roster, approved, recorded and planned annually; absenteeism is monitored supportively.
+- Attendance is recorded by biometric, RFID, app-based or manual systems with rules for lateness, overtime and regularisation; data feeds payroll, compliance and analysis; excessive overtime signals understaffing.
+- Personnel files contain recruitment, personal, statutory, qualification and registration, verification, health, JD, induction, competency, training, appraisal, career, disciplinary, leave and separation records; they must be confidential, accurate, current (with expiry alerts), accessible to the employee, retained lawfully and protected under data protection laws.
+- HRMS modules cover core HR, recruitment, onboarding, attendance, rostering, leave, payroll, learning, performance, credentialing, self-service, analytics and exit, providing efficiency, compliance and metrics such as vacancy, turnover, absenteeism, overtime and training rates.
+
+## Check your understanding
+1. List eight principles of good rostering.
+2. Compare 8-hour and 12-hour shift patterns.
+3. Describe the steps in preparing a monthly roster.
+4. What is fatigue risk management? Give three measures.
+5. List eight types of leave with their purposes.
+6. Describe the leave application and approval process.
+7. How is the absenteeism rate calculated? Calculate it if staff were absent for 45 days out of 1,500 scheduled days.
+8. Name three attendance systems and four uses of attendance data.
+9. List twelve contents of a personnel file.
+10. Why must registration expiry dates be tracked?
+11. What principles apply to keeping personnel records?
+12. List eight HRMS modules and three benefits of HRMS.
+13. Calculate the turnover rate if 18 staff left in a year with an average of 240 staff.
+
+## Answers
+1. Any eight: start from the staffing plan, publish early, rotate nights and weekends fairly, ensure rest between shifts and weekly off, limit consecutive nights, ensure senior cover, balance experience, consider requests fairly, plan leave, approve and display with a formal change process.
+2. 8-hour shifts reduce fatigue per shift but need more handovers and days at work; 12-hour shifts mean fewer handovers and more days off but increase fatigue, errors and burnout risk.
+3. List staff, skills, hours, leave and requests; enter fixed commitments; allocate nights, then weekends and holidays, then days; check minimum numbers, skill mix and rest rules; fill gaps with float, overtime or agency staff; approve and publish; monitor and adjust daily.
+4. Managing the risks from long hours and night work; measures – maximum consecutive hours, limits on consecutive nights and weekly hours, rest periods, naps on night shift where safe, sleep hygiene education.
+5. Weekly off (rest), earned leave (annual holiday), casual leave (short personal needs), sick leave (illness), maternity leave (childbirth), paternity leave (new fathers), comp-off (working on holidays), public holidays, study leave, special leave (bereavement, child care), leave without pay.
+6. Staff apply in advance through form or HRMS, the supervisor checks roster impact and balance and approves or declines, approved leave is entered in the roster and records, unplanned sickness is reported before shift with certificates as required.
+7. (Days absent ÷ scheduled days) × 100 = 45 ÷ 1,500 × 100 = 3 %.
+8. Biometric, RFID or smart cards, mobile geo-fenced apps, manual registers; uses – payroll, working-hour compliance, absenteeism analysis, discipline, workforce analytics.
+9. Any twelve: application, interview assessment, offer and appointment letters, contract, personal and emergency details, nominations, bank and statutory numbers, ID documents, qualification and registration certificates with verification, experience and references, police verification, medical fitness and immunisation, signed JD, induction checklist, competency assessments, privileges, training records, appraisals, promotions and increments, awards and disciplinary records, leave summary, separation documents.
+10. Staff must not practise with lapsed registration or certificates; tracking with alerts ensures renewal before expiry and legal and accreditation compliance.
+11. Confidentiality with restricted access, accuracy and timely updates, expiry tracking, employee access to own records, lawful retention, data protection and security.
+12. Modules – core HR, recruitment, onboarding, attendance, rostering, leave, payroll, learning, performance, credentialing, self-service, analytics, exit (any eight); benefits – less paperwork and errors, faster processes, real-time data, better compliance, improved staff experience.
+13. 18 ÷ 240 × 100 = 7.5 %.
+
+=== Unit 3 – Training & Appraisal: Study Notes
+## What you will learn in this unit
+- Identifying training needs
+- Continuing medical education and in-service education
+- Methods of training adults in healthcare
+- Performance appraisal – purposes, methods and errors
+- Credentialing and privileging of doctors and other professionals
+- Career development and succession planning
+
+> Why this matters to you: medicine, technology and standards change constantly. Staff who are trained, assessed fairly and given a clear path to grow give safer care and stay longer. HR's role is to make learning and fair assessment part of everyday hospital life.
+
+## 1. Training needs analysis
+- **Training** – a planned process to improve **knowledge, skills and attitudes** so that staff can perform their current jobs effectively. **Development** – broader growth preparing staff for future roles.
+- **Training needs analysis (TNA)** – identifying the **gap** between the **required** and **current** competencies of staff, at three levels:
+  - **Organisational** – new services or equipment, accreditation requirements, quality and safety data (incidents, infections, complaints), legal requirements, strategic plans.
+  - **Task/job** – competencies required by the job description and professional standards.
+  - **Individual** – appraisal results, competency assessments, self-assessment, supervisor observation, career goals.
+- **Sources of information for TNA**: performance appraisals, competency checklists, **incident and near-miss reports**, audit findings (e.g. hand hygiene compliance), patient complaints and feedback, new technology or procedures, regulatory changes (e.g. new biomedical waste rules), staff surveys, exit interviews.
+- **Mandatory (statutory) training** – required for all or specific staff by law, accreditation or policy, often with **renewal periods**:
+  - **Basic Life Support (BLS)** – all clinical staff, renewed every **2 years**; **ACLS/PALS/NRP** for critical care and emergency staff.
+  - **Fire safety and evacuation** – annually.
+  - **Infection prevention and control**, hand hygiene, biomedical waste management – annually.
+  - **Patient safety**, incident reporting.
+  - **Radiation safety** (radiology staff – as per AERB in India).
+  - **POSH awareness** (prevention of sexual harassment).
+  - **Data privacy and information security**.
+  - **Manual handling**, workplace violence prevention.
+- **Annual training calendar** – based on the TNA, listing programmes, target groups, dates, trainers, venues and budgets; communicated in advance and monitored for completion.
+
+## 2. CME and in-service education
+- **Continuing medical education (CME)** / **continuing professional development (CPD)** – ongoing learning that keeps health professionals' knowledge and skills current after formal qualification.
+  - Many regulators link **re-registration/licence renewal** to CPD credits – e.g. **UK GMC revalidation** (every 5 years), **NMC (UK) revalidation for nurses every 3 years** (35 hours of CPD including 20 hours participatory), **US state medical boards** (CME hours), **Australia AHPRA** CPD standards.
+  - India – several **state medical councils** require CME credit hours for renewal of registration (e.g. **Maharashtra, Tamil Nadu, Karnataka** – often 30 credit hours over 5 years); the **NMC** has proposed national CPD/registration renewal; state nursing councils have introduced CNE requirements in some states.
+- **In-service education** – training provided **within the hospital** for employees during service – e.g. new equipment demonstrations, policy updates, clinical skills refreshers, case discussions, journal clubs.
+- **Types of continuing education activities**: conferences and workshops; hospital CMEs and grand rounds; **mortality and morbidity (M&M) meetings**; **journal clubs**; **skills labs and simulation**; **online courses and e-learning modules**; **bedside teaching and clinical supervision**; **certification courses** (BLS, ACLS, infection control certification); quality improvement projects; postgraduate and fellowship programmes.
+- **Nursing education unit** – many hospitals have a dedicated **nursing education/staff development department** with **clinical instructors/nurse educators** who run induction, competency validation and in-service training.
+
+## 3. Methods of training adults
+- **Adult learning principles (Malcolm Knowles – andragogy)**: adults are **self-directed**, bring **experience**, are motivated by **relevance to their work**, prefer **problem-centred learning**, and want to **apply learning immediately**.
+- **Training methods**:
+
+| Method | Best for | Notes |
+|---|---|---|
+| **Lecture/presentation** | Knowledge, large groups | Keep short and interactive |
+| **Demonstration and return demonstration** | Procedural skills (e.g. IV cannulation, defibrillator use) | Trainee practises under observation |
+| **Simulation** (manikins, high-fidelity simulators, standardised patients) | Emergencies, teamwork, rare events | Safe practice without risk to patients; **debriefing** is essential |
+| **Case studies and case discussions** | Clinical reasoning, ethics | Uses real (anonymised) scenarios |
+| **Role play** | Communication, breaking bad news, handling complaints | Practise difficult conversations |
+| **On-the-job training, preceptorship and mentoring** | Integrating new staff | Pairing with experienced staff |
+| **E-learning and mobile learning** | Flexible knowledge updates, mandatory training | Self-paced; track completion in LMS |
+| **Blended learning** | Combining online theory and practical sessions | Efficient and effective |
+| **Skills drills** (mock codes, fire drills) | Emergency readiness | Regular and unannounced drills |
+| **Job rotation** | Broad experience, multi-skilling | Plan carefully to maintain safety |
+
+- **Evaluating training – Kirkpatrick's four levels**:
+  1. **Reaction** – did participants find it useful? (feedback forms)
+  2. **Learning** – did knowledge or skills improve? (pre- and post-tests, skill checks)
+  3. **Behaviour** – are they applying it at work? (observation, audits)
+  4. **Results** – did outcomes improve? (fewer errors, infections, complaints; better compliance)
+- **Training records** – attendance sheets, content, trainer, duration, assessment results, certificates; stored in personnel files and the LMS; **training hours per employee** reported as an HR indicator (NABH expects documented training for all staff categories).
+
+## 4. Performance appraisal
+- **Performance appraisal (performance review)** – a **systematic evaluation** of an employee's job performance and potential, usually **annually** (often with a mid-year review), as part of **performance management** – an ongoing cycle of **planning, monitoring, reviewing and rewarding** performance.
+- **Purposes**: give **feedback**; recognise good work; identify **training and development needs**; support decisions on **increments, promotions, confirmation and rewards**; set **goals** aligned with organisational objectives; identify poor performance early and provide support; document performance fairly.
+- **The performance management cycle**:
+  1. **Planning** – agree **objectives (SMART** – specific, measurable, achievable, relevant, time-bound) and competencies at the start of the year.
+  2. **Monitoring and coaching** – regular feedback throughout the year (not only at the annual review).
+  3. **Reviewing** – formal appraisal with self-assessment and supervisor assessment.
+  4. **Rewarding and developing** – increments, recognition, training plans, career discussions.
+- **Methods of appraisal**:
+  - **Graphic rating scales** – rating traits/competencies (e.g. 1–5 scale for clinical skills, communication, teamwork, punctuality).
+  - **Behaviourally anchored rating scales (BARS)** – ratings anchored with descriptions of specific behaviours.
+  - **Management by objectives (MBO)** / goal-based appraisal – comparing achievement against agreed objectives and KPIs.
+  - **360-degree feedback (multi-source feedback)** – input from supervisors, peers, subordinates, other departments and sometimes patients – widely used for doctors (e.g. GMC revalidation uses colleague and patient feedback).
+  - **Critical incident method** – records of notable good or poor performance during the period.
+  - **Self-appraisal** – employee's own assessment; encourages reflection.
+  - **Competency-based appraisal** – assessment of specific clinical competencies using checklists and direct observation.
+  - **Ranking and forced distribution** – comparing employees with each other (rarely appropriate in healthcare teams; can harm teamwork).
+- **Example of a nurse's appraisal areas**: clinical competence and patient care; documentation; medication safety; infection control compliance; communication with patients and team; professionalism and ethics; attendance and punctuality; training completion; contribution to quality projects; patient feedback.
+- **Conducting an appraisal interview**:
+  1. **Prepare** – review JD, objectives, evidence (KPIs, incidents, feedback), and the self-appraisal; book a private, uninterrupted time.
+  2. **Open** positively; explain the purpose.
+  3. **Discuss achievements** first, then areas for improvement with **specific examples** – focus on behaviour and results, not personality.
+  4. **Listen** to the employee's views and challenges.
+  5. **Agree** on ratings (or explain them), **development needs**, and **new objectives**.
+  6. **Document** and both sign; employee can add comments.
+  7. **Follow up** during the year.
+- **Common appraisal errors**:
+
+| Error | Description |
+|---|---|
+| **Halo effect** | One positive trait influences all ratings |
+| **Horn effect** | One negative trait lowers all ratings |
+| **Central tendency** | Rating everyone as average |
+| **Leniency/strictness** | Rating everyone too high or too low |
+| **Recency effect** | Judging only on recent events |
+| **Similarity (like-me) bias** | Favouring people similar to the rater |
+| **Personal bias/prejudice** | Discrimination based on gender, caste, religion, age, etc. |
+
+- **Reducing errors**: clear criteria and **behavioural anchors**, evidence collected through the year, **training for appraisers**, multiple raters, **calibration** meetings, an **appeal** mechanism.
+- **Managing poor performance**: identify the cause (skills, knowledge, motivation, health, personal problems, system issues), provide **support and training**, set a **performance improvement plan (PIP)** with clear targets and timelines, review regularly; follow the **disciplinary process** only when support fails or misconduct occurs; refer to the **employee assistance programme** or occupational health when needed.
+
+## 5. Credentialing and privileging
+- **Credentialing** – the process of **obtaining, verifying and assessing the qualifications** of a health professional – education, training, registration/licence, experience, competence, health status, and professional history (malpractice, disciplinary actions).
+- **Privileging** – the process of **granting permission to perform specific clinical procedures and services** in the hospital (e.g. "laparoscopic cholecystectomy", "coronary angioplasty", "moderate sedation", "ultrasound-guided nerve blocks"), based on credentials, demonstrated competence and the hospital's capability.
+- **Why it matters**: protects patients from **unqualified or incompetent practitioners**, ensures doctors work within their competence, meets accreditation requirements (**JCI**, **NABH**, **The Joint Commission**), and protects the hospital legally.
+- **Credentialing and privileging process**:
+  1. **Application** – the practitioner submits qualifications, registration, experience, training certificates, logbooks (procedures performed), references, and requested privileges.
+  2. **Primary source verification (PSV)** – verify qualifications and registration **directly with the issuing university and council** (or through verification services); check for disciplinary actions.
+  3. **Review by the Credentialing and Privileging Committee** (department heads, medical director).
+  4. **Recommendation** of privileges – **core privileges** (routine for the specialty) and **special/additional privileges** (advanced procedures requiring specific training).
+  5. **Approval** by the medical director/governing body.
+  6. **Communication** – privilege lists provided to the practitioner and relevant departments (e.g. OT scheduling, cath lab) so that procedures are only booked for privileged doctors.
+  7. **Focused professional practice evaluation (FPPE)** – proctoring or close monitoring for new practitioners or new privileges.
+  8. **Ongoing professional practice evaluation (OPPE)** – continuous monitoring of outcomes (complication rates, mortality, infection rates, complaints, documentation audits).
+  9. **Re-credentialing** – typically every **2–3 years**, or when new privileges are requested; privileges can be restricted or withdrawn after concerns.
+- **Temporary and emergency privileges** – for visiting consultants or in disasters, with limited verification and time limits.
+- **Credentialing of nurses and allied health professionals** – verification of registration and competencies; **scope of practice** defined for specialised roles (e.g. nurse practitioners, perfusionists, dialysis technicians, radiographers performing contrast injections).
+
+## 6. Career development and succession planning
+- **Career development** – planned activities that help employees **grow in skills and responsibilities** and progress in their careers.
+- **Career development tools**:
+  - **Career ladders/pathways** – defined steps for progression (e.g. **staff nurse → senior staff nurse → nurse in-charge/ward sister → nursing supervisor → assistant nursing superintendent → nursing superintendent → chief nursing officer**; for technicians: technician → senior technician → technical supervisor → laboratory manager/quality manager).
+  - **Clinical ladders** – progression based on clinical expertise without moving into management (e.g. **Benner's Novice to Expert** model in nursing – novice, advanced beginner, competent, proficient, expert).
+  - **Specialisation** – post-basic diplomas and certifications (critical care nursing, oncology nursing, dialysis technology, infection control nursing, quality management).
+  - **Sponsorship** for higher education, study leave, fellowships.
+  - **Job rotation and enrichment**.
+  - **Mentoring and coaching**.
+  - **Leadership development programmes** for potential managers.
+- **Succession planning** – identifying and developing **internal staff to fill key leadership and critical roles** when they become vacant (e.g. head of nursing, lab manager, ICU in-charge), ensuring **continuity**.
+- **Benefits**: improved **motivation and retention**, better skills, internal talent pipeline, reduced recruitment costs, stronger organisational culture.
+- **Magnet Recognition Program® (ANCC, USA)** – recognises hospitals with **excellent nursing environments**, including professional development, shared governance and nurse autonomy – associated with better patient outcomes and nurse retention; a model for nursing career development internationally.
+
+## Summary
+- Training needs analysis compares required and current competencies at organisational, task and individual levels using appraisals, competency checks, incidents, audits, complaints and changes; mandatory training (BLS every 2 years, fire, infection control, patient safety, POSH, data privacy) is scheduled in an annual calendar.
+- CME/CPD keeps professionals current and is linked to licence renewal in many countries; in-service education, M&M meetings, journal clubs, simulation and e-learning support ongoing learning, often led by nursing education units.
+- Adult learning is self-directed, experience-based and practical; methods include lectures, demonstration, simulation, case studies, role play, preceptorship, e-learning, blended learning, drills and rotation; Kirkpatrick's four levels evaluate reaction, learning, behaviour and results.
+- Performance management plans SMART objectives, monitors and coaches, reviews and rewards; methods include rating scales, BARS, MBO, 360-degree feedback, critical incidents, self-appraisal and competency-based appraisal; interviews should be prepared, specific, two-way and documented; errors such as halo, horn, central tendency, leniency and recency are reduced by clear criteria, training and calibration; poor performance is managed supportively with PIPs before discipline.
+- Credentialing verifies qualifications (with primary source verification) and privileging grants specific procedures; a committee reviews and recommends core and special privileges, FPPE and OPPE monitor performance, and re-credentialing occurs every 2–3 years.
+- Career ladders, clinical ladders, specialisation, sponsorship, rotation, mentoring and leadership programmes support career development, while succession planning prepares internal staff for key roles, improving retention and continuity.
+
+## Check your understanding
+1. What is a training needs analysis and what are its three levels?
+2. List six sources of information for identifying training needs.
+3. List six mandatory training topics in hospitals.
+4. Distinguish CME/CPD and in-service education and give four examples of CPD activities.
+5. State four principles of adult learning.
+6. Match training methods to: teaching defibrillator use, practising breaking bad news, and annual infection control updates for 500 staff.
+7. Describe Kirkpatrick's four levels of training evaluation.
+8. What are the purposes of performance appraisal?
+9. Describe four appraisal methods.
+10. List the steps in conducting an appraisal interview.
+11. Name and explain five common appraisal errors.
+12. Distinguish credentialing and privileging and describe the process.
+13. What are FPPE and OPPE?
+14. Describe a nursing career ladder and explain succession planning.
+
+## Answers
+1. Identifying the gap between required and current competencies; organisational, task/job and individual levels.
+2. Any six: appraisals, competency checklists, incident reports, audit findings, patient complaints, new technology or procedures, regulatory changes, staff surveys, exit interviews.
+3. Any six: BLS (and ACLS/PALS/NRP), fire safety, infection prevention and biomedical waste, patient safety and incident reporting, radiation safety, POSH awareness, data privacy, manual handling, workplace violence prevention.
+4. CME/CPD is ongoing professional learning after qualification, often linked to licence renewal; in-service education is training provided within the hospital during service; examples – conferences, CMEs and grand rounds, M&M meetings, journal clubs, simulation, e-learning, certification courses.
+5. Any four: self-directed, draw on experience, motivated by relevance, problem-centred, want immediate application.
+6. Defibrillator – demonstration and return demonstration or simulation; breaking bad news – role play; infection control for 500 staff – e-learning or blended learning.
+7. Reaction (satisfaction), learning (knowledge and skill gain), behaviour (application at work), results (improved outcomes).
+8. Feedback, recognition, identifying training needs, decisions on increments, promotion and confirmation, goal-setting, early identification and support of poor performance, fair documentation.
+9. Any four: graphic rating scales, BARS, MBO, 360-degree feedback, critical incident method, self-appraisal, competency-based appraisal, ranking.
+10. Prepare with JD, objectives and evidence; open positively; discuss achievements then improvements with examples; listen; agree ratings, development needs and objectives; document and sign; follow up.
+11. Any five: halo (one positive trait inflates all), horn (one negative trait lowers all), central tendency (everyone average), leniency or strictness (all too high or low), recency (only recent events), similarity bias, personal prejudice.
+12. Credentialing verifies qualifications, training, registration, experience and history; privileging grants permission for specific procedures; process – application, primary source verification, committee review, recommendation of core and special privileges, approval, communication, FPPE, OPPE, re-credentialing every 2–3 years.
+13. FPPE – focused professional practice evaluation, close monitoring or proctoring of new practitioners or privileges; OPPE – ongoing professional practice evaluation, continuous monitoring of outcomes and conduct.
+14. Staff nurse, senior staff nurse, nurse in-charge, nursing supervisor, assistant nursing superintendent, nursing superintendent, chief nursing officer; succession planning identifies and develops internal staff to fill key roles when they become vacant.
+
+=== Unit 4 – Labour Laws & Employee Relations: Study Notes
+## What you will learn in this unit
+- International labour standards and why labour law matters in hospitals
+- India's four labour codes
+- Wages, working hours and benefits
+- Provident fund, ESI and gratuity
+- The POSH Act 2013 and prevention of sexual harassment
+- Grievance handling and the disciplinary process
+
+> Why this matters to you: labour laws protect workers' pay, hours, safety and dignity, and they protect employers from disputes and penalties. HR staff must apply them correctly every month – in payroll, rosters, leave, complaints and discipline. Fair, lawful treatment builds trust and keeps good staff.
+
+## 1. International labour standards
+- The **International Labour Organization (ILO)**, a UN agency founded in **1919**, sets international labour standards through **conventions** (binding when ratified) and **recommendations**.
+- **ILO Declaration on Fundamental Principles and Rights at Work (1998, amended 2022)** – all member states must respect:
+  1. **Freedom of association** and the right to **collective bargaining**.
+  2. Elimination of **forced or compulsory labour**.
+  3. Abolition of **child labour**.
+  4. Elimination of **discrimination** in employment and occupation.
+  5. A **safe and healthy working environment** (added in 2022).
+- **Conventions relevant to health workers**: **C149 Nursing Personnel Convention (1977)** – adequate staffing, pay, working conditions and education for nurses; **C155 Occupational Safety and Health**; **C183 Maternity Protection** (14 weeks minimum); **C190 Violence and Harassment Convention (2019)** – the first international treaty recognising the right to a world of work free from violence and harassment; **C100 Equal Remuneration**; **C111 Discrimination**.
+- **WHO–ILO** joint guidance on **occupational health and safety for health workers** (2022) and the **HealthWISE** toolkit help hospitals improve working conditions.
+- **Common themes in labour law worldwide**: contracts of employment, minimum wages, working hours and overtime, rest and leave, social security (pensions, health insurance, injury compensation), equal pay and non-discrimination, protection from unfair dismissal, health and safety, trade unions and dispute resolution, protection from harassment.
+
+## 2. India's labour codes
+- India consolidated **29 central labour laws** into **four labour codes**, passed in **2019–2020** and **brought into force from 21 November 2025** (with central and state rules being notified; some provisions and state rules continue to be implemented in stages – HR must follow the latest notifications):
+
+| Labour code | Main subjects | Laws it replaced (examples) |
+|---|---|---|
+| **Code on Wages, 2019** | Minimum wages, payment of wages, bonus, equal remuneration; uniform definition of "wages"; **national floor wage** | Minimum Wages Act 1948, Payment of Wages Act 1936, Payment of Bonus Act 1965, Equal Remuneration Act 1976 |
+| **Industrial Relations Code, 2020** | Trade unions, standing orders, grievance redressal committees, strikes and lock-outs, lay-off, retrenchment, closure, dispute resolution | Industrial Disputes Act 1947, Trade Unions Act 1926, Industrial Employment (Standing Orders) Act 1946 |
+| **Code on Social Security, 2020** | Provident fund, ESI, gratuity, maternity benefit, employees' compensation, social security for **gig, platform and unorganised workers** | EPF Act 1952, ESI Act 1948, Payment of Gratuity Act 1972, Maternity Benefit Act 1961, Employees' Compensation Act 1923 and others |
+| **Occupational Safety, Health and Working Conditions (OSH) Code, 2020** | Health, safety and working conditions; working hours; welfare facilities; women's employment (including night work with consent and safeguards); contract labour; inter-state migrant workers | Factories Act 1948, Contract Labour Act 1970, Inter-State Migrant Workmen Act 1979 and others |
+
+- **Key changes affecting hospitals (summary)**:
+  - **Appointment letters** mandatory for all employees.
+  - **Wages** definition: basic pay + dearness allowance + retaining allowance must be at least **50 % of total remuneration** (excluded allowances above 50 % are added back) – this affects PF and gratuity calculations.
+  - **Gratuity for fixed-term employees** after **one year** of service (instead of five years for permanent staff).
+  - **Women** may work **night shifts** with consent and safety measures (transport, security).
+  - **Annual free health check-ups** for workers above a certain age in specified establishments.
+  - **Social security** extended to gig and platform workers through schemes; ESIC coverage expanded.
+  - **Grievance redressal committees** in establishments with **20 or more workers**.
+  - **Standing orders** (service rules) for establishments with **300 or more workers**.
+  - Digital registers, single registration and licensing, and inspector-cum-facilitators.
+- **Other relevant Indian laws for hospital HR**:
+  - **Shops and Establishments Acts** (state laws) – hours, holidays, leave for hospitals and clinics registered as establishments.
+  - **Rights of Persons with Disabilities Act, 2016** – non-discrimination, reasonable accommodation, equal opportunity policy.
+  - **Transgender Persons (Protection of Rights) Act, 2019** – non-discrimination in employment.
+  - **HIV and AIDS (Prevention and Control) Act, 2017** – no discrimination in employment on the basis of HIV status; no mandatory HIV testing as a condition of employment.
+  - **Apprentices Act, 1961** – apprenticeship training (including nursing and paramedical trades).
+  - **State laws on violence against medical professionals** (Section 5 of Unit 5).
+  - **Clinical Establishments Act / state rules** – minimum staff qualifications.
+  - **Digital Personal Data Protection Act, 2023** – employee data.
+
+## 3. Wages and benefits
+- **Compensation** – everything an employee receives for work: **fixed pay** (basic, allowances), **variable pay** (incentives, bonuses), **benefits** (insurance, retirement benefits, leave) and **non-monetary rewards** (recognition, development).
+- **Typical salary structure (India example)**:
+
+| Component | Notes |
+|---|---|
+| **Basic pay** | Foundation for PF, gratuity, increments |
+| **Dearness allowance (DA)** | Compensates for inflation (common in government and some private hospitals) |
+| **House rent allowance (HRA)** | Partly tax-exempt under income tax rules |
+| **Special/other allowances** | Conveyance, uniform, washing, medical |
+| **Shift/night duty allowance** | For night and shift work |
+| **Specialty or risk allowances** | ICU, emergency, OT, infectious disease units, radiation (government schemes) |
+| **Overtime pay** | As per law/policy |
+| **Incentives and bonuses** | Statutory bonus (Code on Wages – 8.33 % to 20 % for eligible employees), performance incentives |
+| **Statutory deductions** | Employee PF (12 % of wages), employee ESI (0.75 % where applicable), **professional tax** (state), **income tax (TDS)** |
+| **Employer contributions** | PF (12 %), ESI (3.25 %), gratuity provision, group insurance premiums |
+
+- **Cost to company (CTC)** – total cost to the employer = gross salary + employer contributions + benefits; **take-home pay** = gross salary − deductions.
+- **Principles of fair pay**:
+  - **Minimum wages** – never below the notified minimum wage for the category and state (under the Code on Wages, no wage below the national floor wage).
+  - **Equal pay for equal work** – no gender discrimination in pay or recruitment.
+  - **Timely payment** – wages paid by the **7th day** after the wage period for monthly wages (Code on Wages timelines), through bank transfer.
+  - **Internal equity** (fair pay relative to other jobs in the hospital – through **job evaluation and grading**) and **external competitiveness** (salary surveys/benchmarking).
+  - **Transparency** – clear pay scales and increment policies.
+- **Government pay scales** – public hospitals follow pay commissions (India – **7th Central Pay Commission** pay matrix; **8th Pay Commission** constituted in 2025) and state pay commissions.
+- **Benefits**: group health insurance (and for families), group term life and personal accident insurance, **employee health care** (free or concessional treatment at the hospital), **accommodation** (hostels), **meals**, **transport** (especially for night shifts), **crèche facilities**, education support, retirement benefits (PF, gratuity, pension/NPS), leave encashment, uniforms.
+
+## 4. Provident fund, ESI and gratuity
+- **Employees' Provident Fund (EPF)** – a **retirement savings scheme** administered by the **Employees' Provident Fund Organisation (EPFO)**, now under the Code on Social Security.
+  - **Applicability**: establishments with **20 or more employees**; mandatory for employees earning up to **₹15,000/month** (wages as defined), voluntary above with consent.
+  - **Contributions**: **employee 12 %** of wages; **employer 12 %** – of which **8.33 % goes to the Employees' Pension Scheme (EPS)** (on wages up to ₹15,000) and the balance to EPF; employer also pays **EDLI** (Employees' Deposit Linked Insurance – life cover) and administrative charges.
+  - **Universal Account Number (UAN)** – portable across jobs; employees can view balances and transfer/withdraw online.
+  - **Interest** declared annually (e.g. **8.25 %** for 2023–24 and 2024–25).
+  - **Withdrawals** – on retirement, after unemployment, and partial withdrawals for specific needs (housing, education, illness).
+  - **Employer duties**: register, deduct and **deposit contributions by the 15th of the following month** through the **electronic challan-cum-return (ECR)**, maintain records; delays attract **interest and damages**.
+- **Employees' State Insurance (ESI)** (see also Health Insurance & Claims Processing):
+  - For employees earning up to **₹21,000/month** in covered establishments (10+ employees).
+  - **Employer 3.25 %**, **employee 0.75 %** of wages; deposit by the **15th** of the following month.
+  - Provides **medical care**, sickness, maternity, disablement and dependants' benefits.
+  - Hospitals as employers must register eligible staff (often housekeeping, security, ward assistants, junior staff) and provide **e-Pehchan cards**.
+- **Gratuity** – a **lump-sum payment** made by the employer on separation as recognition of long service.
+  - **Eligibility**: after **5 years of continuous service** (on resignation, retirement, death or disablement – the 5-year condition does not apply on death or disablement); **fixed-term employees** after **1 year** under the Code on Social Security.
+  - **Calculation** (for establishments covered by the Act): **Gratuity = (last drawn wages × 15 × completed years of service) ÷ 26**; maximum **₹20 lakh** (tax-exempt limit for private employees; central government limit raised to ₹25 lakh in 2024).
+  - **Example**: last drawn wages (basic + DA) ₹40,000; 10 years' service → 40,000 × 15 × 10 ÷ 26 = **₹2,30,769**.
+  - Paid within **30 days** of becoming payable; employers often fund it through a **group gratuity scheme** with an insurer.
+- **Employees' compensation** – compensation for **work-related injury, occupational disease or death** (e.g. needle-stick-acquired hepatitis B, injuries from patient violence), under the Code on Social Security (formerly the Employees' Compensation Act 1923) for employees not covered by ESI.
+- **Maternity benefit** – **26 weeks paid leave** (for the first two children), **work-from-home** option after leave where the work allows, **nursing breaks**, and **crèche facility** for establishments with **50 or more employees** (within a prescribed distance); protection from dismissal during maternity leave.
+
+## 5. Prevention of sexual harassment – POSH Act 2013
+- **The Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013 (POSH Act)** – based on the Supreme Court's **Vishaka guidelines (1997)** – protects **women** from sexual harassment at the workplace (many organisations extend their policies to all genders as good practice).
+- **Workplace** includes hospitals, clinics, nursing homes, any place visited during employment (including transport provided by the employer, patients' homes during home care).
+- **Sexual harassment** includes **unwelcome** acts or behaviour (directly or by implication): **physical contact and advances**, **demand or request for sexual favours**, **sexually coloured remarks**, **showing pornography**, any other unwelcome physical, verbal or non-verbal conduct of a sexual nature; also implied or explicit **promise of preferential treatment**, **threat of detrimental treatment**, interference with work, creating an **intimidating, offensive or hostile work environment**, and humiliating treatment likely to affect health or safety.
+- **Employer duties**:
+  - Constitute an **Internal Committee (IC)** (formerly Internal Complaints Committee) in every workplace with **10 or more employees**: **Presiding Officer – a senior woman employee**; at least **two employee members** committed to women's causes or with legal/social work experience; **one external member** from an NGO or association familiar with sexual harassment issues; **at least half the members must be women**; term up to **3 years**.
+  - **Local Committee** at district level for workplaces with fewer than 10 employees or where the complaint is against the employer.
+  - Formulate and **display the POSH policy**, the IC members' names and contact details, and the consequences of harassment.
+  - Conduct **awareness programmes and IC member training** regularly.
+  - Provide **assistance** to the complainant (including in filing police complaints if she wishes).
+  - Submit an **annual report** to the District Officer (number of complaints received and disposed of); disclose in the annual report (companies).
+  - Penalty for non-compliance – fines (up to **₹50,000**, higher for repeat offences) and possible cancellation of licence/registration.
+- **Complaint process**:
+  1. **Written complaint** by the aggrieved woman to the IC **within 3 months** of the incident (extendable by 3 months for valid reasons); IC helps in writing if needed.
+  2. **Conciliation** – if the complainant requests (no monetary settlement).
+  3. **Inquiry** – following principles of **natural justice**: both parties heard, evidence and witnesses examined; completed **within 90 days**.
+  4. **Interim relief** during inquiry – transfer of either party, leave for the complainant (up to 3 months), restraint on the respondent.
+  5. **Report** within **10 days** of completion to the employer with findings and recommendations.
+  6. **Action** by the employer **within 60 days** – disciplinary action as per service rules (warning, written apology, withholding promotion or increments, termination, counselling, community service), deduction from salary for **compensation** to the complainant.
+  7. **Appeal** within **90 days** to the appellate authority/court.
+- **Confidentiality** – the identity of the complainant, respondent and witnesses, the inquiry proceedings and action taken must **not be published or disclosed** (penalty for breach).
+- **False or malicious complaints** – action can be taken only if proven malicious; **inability to prove** a complaint is **not** malicious complaint.
+- **Healthcare-specific issues**: harassment by **patients and relatives** (also covered – the employer must take action, including police complaints), by senior doctors over junior staff (power differences), during night shifts and in isolated areas; safety measures – adequate lighting, CCTV in public areas, panic buttons, safe transport, escort for night staff.
+- **International**: **ILO C190 (2019)**; UK – **Equality Act 2010** (harassment) and the **Worker Protection Act 2023** (from October 2024 – employers have a **preventive duty** to take reasonable steps to prevent sexual harassment); USA – **Title VII of the Civil Rights Act** and EEOC guidance.
+
+## 6. Grievance handling and discipline
+- **Grievance** – any **dissatisfaction or feeling of injustice** expressed by an employee about their employment – pay, working conditions, roster, leave, promotion, treatment by supervisors or colleagues, discrimination.
+- **Why grievance handling matters**: unresolved grievances lower morale, increase absenteeism and turnover, damage teamwork and patient care, and may lead to disputes, unions' action or legal cases.
+- **Grievance handling procedure (stepwise)**:
+  1. **Informal resolution** – employee raises the issue with the **immediate supervisor**, who listens and tries to resolve it quickly (e.g. within **3–7 days**).
+  2. **Formal written grievance** to the **department head/HR** if not resolved; acknowledgement and meeting; decision in writing within a set time.
+  3. **Grievance Redressal Committee** (mandatory under the Industrial Relations Code for establishments with **20+ workers** – equal representation of employer and workers, women members proportionate to the workforce) – decides within **30 days**.
+  4. **Appeal** to senior management/CEO; then **conciliation officer** and labour authorities under law.
+- **Principles**: accessible, simple and **time-bound** procedures; **fairness and natural justice** (both sides heard); **confidentiality**; **no victimisation** for raising grievances; documentation; looking for **root causes** (e.g. many roster grievances suggest a staffing problem).
+- **Skills for handling a grievance meeting**: listen actively without interrupting; acknowledge feelings; ask open questions to get facts; avoid making promises you cannot keep; investigate before deciding; explain decisions and reasons; follow up.
+- **Whistle-blower policy** – confidential channels for reporting **unethical or illegal practices** (fraud, patient safety concerns, harassment) with protection from retaliation (international good practice – e.g. UK "**Freedom to Speak Up**" guardians in NHS trusts).
+- **Discipline** – correcting misconduct or unacceptable behaviour fairly and consistently, according to **service rules/standing orders**.
+  - **Misconduct examples**: absence without leave, habitual lateness, insubordination, negligence affecting patient care, theft, fraud, falsifying records, harassment, violence, intoxication on duty, breach of confidentiality, sleeping on duty in critical areas.
+  - **Progressive discipline**: counselling → **verbal warning** → **written warning** → **final warning** → suspension/other penalties → **termination** (for serious misconduct, immediate suspension pending inquiry may be justified).
+  - **Domestic inquiry (disciplinary inquiry) and natural justice** – the principles **audi alteram partem** ("hear the other side") and **nemo judex in causa sua** ("no one should be a judge in their own cause"):
+    1. **Preliminary investigation** of facts.
+    2. **Charge sheet (show cause notice)** – specific allegations, evidence, time to reply.
+    3. **Reply** by the employee.
+    4. **Inquiry** by an impartial inquiry officer – employee may be accompanied by a co-worker/representative, can cross-examine witnesses and present evidence.
+    5. **Inquiry report** with findings.
+    6. **Decision** by the disciplinary authority – penalty proportionate to the misconduct and considering past record; **second show cause notice** for major penalties in many service rules.
+    7. **Appeal** to a higher authority.
+  - **"Just culture"** – in patient safety, distinguish **human error** (console and improve systems), **at-risk behaviour** (coach) and **reckless behaviour** (discipline). Discipline should not be used for honest mistakes reported in good faith – this keeps incident reporting alive.
+- **Trade unions and employee associations** – recognised under law; HR maintains constructive relations through regular dialogue, **collective bargaining**, works committees and joint consultation; strikes in essential services may be restricted under state **Essential Services Maintenance Acts (ESMA)** and the Industrial Relations Code (notice requirements for strikes, especially in public utility services).
+
+## Summary
+- ILO conventions and the 1998/2022 Declaration set fundamental rights at work (freedom of association, no forced or child labour, non-discrimination, safe work); C149 (nursing personnel), C155, C183 and C190 (violence and harassment) are especially relevant to health workers.
+- India's four labour codes (Wages; Industrial Relations; Social Security; Occupational Safety, Health and Working Conditions), in force from 21 November 2025, replaced 29 laws – introducing mandatory appointment letters, a 50 % wage rule, gratuity for fixed-term staff after one year, night work for women with safeguards, grievance committees and wider social security – alongside disability, transgender, HIV, data protection and shops and establishments laws.
+- Compensation includes basic pay, allowances, shift and specialty allowances, overtime, bonuses and benefits; pay must meet minimum wages, equal pay, timely payment, internal equity and external competitiveness.
+- EPF (12 % + 12 %, with 8.33 % to EPS, deposit by the 15th), ESI (3.25 % + 0.75 % for wages up to ₹21,000), gratuity ((wages × 15 × years) ÷ 26 after 5 years, 1 year for fixed-term, cap ₹20 lakh), employees' compensation and maternity benefit (26 weeks, crèche for 50+ employees) form social security.
+- The POSH Act 2013 defines sexual harassment broadly, requires an Internal Committee (10+ employees, senior woman presiding, external member, half women), a displayed policy, training and annual reports; complaints within 3 months, inquiry within 90 days, report within 10 days, action within 60 days, with confidentiality.
+- Grievances are handled through informal, formal, committee and appeal stages fairly, quickly and confidentially without victimisation; discipline follows service rules, progressive steps and natural justice through charge sheets and domestic inquiries, while a just culture separates honest errors from reckless conduct.
+
+## Check your understanding
+1. List the five fundamental principles and rights at work of the ILO.
+2. Name three ILO conventions relevant to health workers.
+3. Name India's four labour codes and two laws each replaced.
+4. List five changes under the labour codes that affect hospitals.
+5. What are the components of a typical salary structure?
+6. State the EPF and ESI contribution rates and deposit deadlines.
+7. Calculate the gratuity for an employee with last drawn wages of ₹30,000 and 12 years of service.
+8. Define sexual harassment under the POSH Act.
+9. Describe the composition of an Internal Committee.
+10. Outline the timelines in the POSH complaint process.
+11. Describe the stages of a grievance procedure and four principles of grievance handling.
+12. Describe progressive discipline and the steps of a domestic inquiry.
+13. What is a just culture?
+
+## Answers
+1. Freedom of association and collective bargaining, elimination of forced labour, abolition of child labour, elimination of discrimination, a safe and healthy working environment.
+2. Any three: C149 Nursing Personnel, C155 Occupational Safety and Health, C183 Maternity Protection, C190 Violence and Harassment, C100 Equal Remuneration, C111 Discrimination.
+3. Code on Wages (Minimum Wages Act, Payment of Wages Act, Bonus Act, Equal Remuneration Act); Industrial Relations Code (Industrial Disputes Act, Trade Unions Act, Standing Orders Act); Code on Social Security (EPF Act, ESI Act, Gratuity Act, Maternity Benefit Act); OSH Code (Factories Act, Contract Labour Act, Inter-State Migrant Workmen Act).
+4. Any five: mandatory appointment letters, 50 % wage definition rule, gratuity for fixed-term staff after one year, women's night work with consent and safeguards, annual health check-ups, grievance committees for 20+ workers, standing orders for 300+ workers, wider social security, digital registers.
+5. Basic pay, dearness allowance, HRA, special allowances, shift and specialty allowances, overtime, incentives and bonuses, with statutory deductions and employer contributions.
+6. EPF – 12 % employee and 12 % employer (8.33 % to EPS), deposited by the 15th of the following month; ESI – 3.25 % employer and 0.75 % employee, deposited by the 15th.
+7. 30,000 × 15 × 12 ÷ 26 = ₹2,07,692 (approximately).
+8. Unwelcome physical contact and advances, demands for sexual favours, sexually coloured remarks, showing pornography, or other unwelcome sexual conduct, including implied promises or threats, interference with work or creating a hostile environment.
+9. A senior woman employee as Presiding Officer, at least two employee members with commitment to women's causes or legal or social work experience, one external member from an NGO or association, at least half women, term up to 3 years.
+10. Complaint within 3 months (extendable by 3), inquiry within 90 days, report within 10 days of completion, employer action within 60 days, appeal within 90 days.
+11. Informal resolution with the supervisor, formal written grievance to department head or HR, grievance redressal committee, appeal to senior management and labour authorities; principles – accessible and time-bound, fair with both sides heard, confidential, no victimisation, documented, root-cause focused.
+12. Counselling, verbal warning, written warning, final warning, suspension or other penalty, termination; inquiry steps – preliminary investigation, charge sheet, reply, inquiry by an impartial officer with right to representation and cross-examination, report, proportionate decision (with second show cause for major penalties), appeal.
+13. A culture that treats honest human errors by improving systems, coaches at-risk behaviour and disciplines only reckless behaviour, encouraging reporting of incidents.
+
+=== Unit 5 – Staff Welfare & Safety: Study Notes
+## What you will learn in this unit
+- Occupational health services for hospital staff
+- Staff immunisation and post-exposure management
+- Preventing violence against health workers
+- Burnout, stress and mental wellbeing
+- Motivation and retention of staff
+- Employee engagement and measuring it
+
+> Why this matters to you: health workers face infections, injuries, violence, night work and emotional strain every day. A hospital that looks after its staff has fewer errors, less absenteeism and lower turnover – and patients notice the difference. Staff welfare is not a luxury; it is part of patient safety.
+
+## 1. Occupational health in hospitals
+- **Occupational health** – the promotion and maintenance of the **highest degree of physical, mental and social well-being of workers** in all occupations (ILO/WHO definition, 1950/1995).
+- **Hazards to hospital staff**:
+
+| Hazard type | Examples in hospitals |
+|---|---|
+| **Biological** | Blood-borne viruses (HBV, HCV, HIV) via **needle-stick and sharps injuries**; TB, COVID-19, influenza, measles, varicella; multidrug-resistant organisms |
+| **Chemical** | Disinfectants (glutaraldehyde, chlorine), **formaldehyde**, **cytotoxic drugs**, anaesthetic gases, latex allergy, mercury, laboratory reagents |
+| **Physical** | **Ionising radiation** (X-ray, CT, cath lab, nuclear medicine), lasers, noise, heat, electrical hazards, slips, trips and falls |
+| **Ergonomic** | **Patient handling** (lifting, transfers) causing back injuries, prolonged standing, awkward postures in OT, computer work |
+| **Psychosocial** | **Workload, shift work, emotional strain, violence, harassment, bullying, moral distress**, burnout |
+
+- **Occupational health service (OHS) for staff** – functions:
+  - **Pre-employment health assessment** – fitness for the role, baseline health, immunity status, TB screening, vision and hearing where relevant.
+  - **Immunisation** programme (Section 2).
+  - **Periodic medical examinations** – for staff exposed to specific hazards (e.g. **radiation workers** – dosimetry and health checks; staff handling cytotoxic drugs).
+  - **Post-exposure management** – needle-stick injuries, splashes, TB and other infectious exposures.
+  - **Sickness absence management and return-to-work** assessments, workplace adjustments.
+  - **Health promotion** – screening for NCDs, smoking cessation, nutrition, physical activity, mental wellbeing.
+  - **Ergonomic assessment** and **safe patient handling** programmes (hoists, slide sheets, training).
+  - **Record keeping** – confidential occupational health records separate from personnel files.
+  - **Surveillance and reporting** of occupational injuries and diseases.
+- **Hospital Safety/Occupational Health and Safety (OHS) Committee** – multidisciplinary committee (administration, HR, nursing, infection control, engineering, staff representatives) that reviews hazards, incidents, training and improvements.
+- **Radiation protection** – the **ALARA** principle (as low as reasonably achievable): **time, distance, shielding**; lead aprons, thyroid shields, dosimeters (**TLD badges**); dose limits for occupational workers (**ICRP**: **20 mSv per year averaged over 5 years**, not exceeding 50 mSv in any one year). In India the **Atomic Energy Regulatory Board (AERB)** regulates radiation facilities and personnel monitoring.
+- **Safe patient handling** – avoid manual lifting where possible; use **mechanical aids**; train staff in techniques; risk assessment of patient mobility; enough staff for transfers.
+- **Sharps injury prevention** – **safety-engineered devices** (retractable needles, safety cannulas), **no recapping**, sharps containers at the point of use, filling only to three-quarters, training, reporting.
+
+## 2. Staff vaccination and post-exposure management
+- **Why vaccinate health workers**: protect **staff** from occupational infections; protect **patients** (especially vulnerable ones) from infections carried by staff; maintain the **workforce** during outbreaks.
+- **Recommended vaccines for health workers** (WHO, CDC/ACIP, national guidelines – varies by country and role):
+
+| Vaccine | Recommendation |
+|---|---|
+| **Hepatitis B** | **All health workers** with potential exposure to blood – 3 doses (0, 1, 6 months), with **anti-HBs testing 1–2 months after** the series (≥ 10 mIU/mL = protected); non-responders repeat the series |
+| **Influenza** | **Annually** for all health workers (strongly recommended by WHO/CDC) |
+| **Measles, mumps, rubella (MMR)** | If no evidence of immunity (2 doses) |
+| **Varicella** | If no evidence of immunity (2 doses) |
+| **Tetanus, diphtheria, pertussis (Tdap/Td)** | Tdap once, then Td boosters as per schedule; pertussis protection important for staff working with infants |
+| **COVID-19** | As per current national guidance |
+| **Meningococcal** | Microbiology laboratory staff exposed to *N. meningitidis* |
+| **Typhoid** | Microbiology laboratory staff handling *S.* Typhi; per local policy |
+| **BCG / TB screening** | Policies vary; **TB screening** (symptom screening, IGRA/TST) at joining and periodically in high-risk areas |
+| **Rabies (pre-exposure)** | Staff handling rabies patients or animal bite clinics as per policy |
+
+- **Vaccination programme management**: record each employee's immunisation status in the **occupational health record**; offer vaccines **free** at the employer's cost; track due doses and boosters; respect informed consent (document declination and counsel); restrict non-immune staff from certain exposures during outbreaks (e.g. measles, varicella).
+- **Post-exposure management (summary)** – e.g. needle-stick injury: **first aid** (wash with soap and water, let bleed, no scrubbing/squeezing; flush mucous membranes), **report immediately**, risk assessment of the source and exposure, **HIV PEP** as early as possible (ideally within **2 hours**, up to **72 hours**) for **28 days**, **hepatitis B** prophylaxis (vaccine ± HBIG depending on immunity), HCV follow-up testing, counselling and confidentiality; follow-up at 6 weeks, 3 months and 6 months. Exposure registers are reviewed to prevent future injuries.
+- **Work restrictions** – staff with certain infections (e.g. active TB, varicella, acute gastroenteritis, influenza) may need temporary restriction from patient contact, with **paid sick leave** so that staff do not feel pressured to work while infectious.
+
+## 3. Workplace violence prevention
+- **Workplace violence in healthcare** – incidents where staff are **abused, threatened or assaulted** in circumstances related to their work – physical assault, verbal abuse, threats, harassment, damage to property.
+- **Scale**: WHO and ILO estimate that **between 8 % and 38 % of health workers suffer physical violence** at some point in their careers, and many more are threatened or verbally abused; a large Indian survey (Indian Medical Association, 2017) reported that about **75 % of doctors** had faced some form of violence. Emergency departments, ICUs, psychiatric units and areas where deaths occur are high-risk.
+- **Causes and triggers**: long waiting times, overcrowding, poor communication, unexpected death or deterioration, **high costs and billing disputes**, unrealistic expectations, alcohol or drugs, mental illness, inadequate security, mistrust of the health system, social media rumours.
+- **Prevention strategies (hierarchy)**:
+  - **Policy** – **zero-tolerance policy** against violence, clearly displayed; commitment from leadership.
+  - **Environmental design** – controlled access, **CCTV** in public areas, **panic/alarm buttons**, good lighting, safe room layouts (clear exits), limiting the number of attendants, secure waiting areas.
+  - **Security** – trained security staff, especially in emergency and at night; **police outposts** in large hospitals; quick response teams (**Code Grey/Code Purple** systems for violent incidents).
+  - **Administrative** – efficient triage and queue management, information displays about waiting times, **regular communication** with families about patient condition, **transparent billing** and cost estimates, **grief support** and a private room for breaking bad news, staff not working alone in high-risk settings.
+  - **Training** – **de-escalation and communication skills**, recognising warning signs (raised voice, clenched fists, pacing, threats), breaking bad news (e.g. **SPIKES** protocol), conflict resolution, self-protection.
+  - **Post-incident support** – immediate medical care, **reporting** (internal incident report and **police complaint/FIR**), legal support from the hospital, **psychological support** (counselling, peer support, debriefing), time off if needed, **no blame** on the victim, analysis and preventive action.
+- **De-escalation basics**: stay calm; maintain a safe distance and open posture; speak slowly and respectfully; listen and acknowledge feelings ("I can see you are very worried about your father"); avoid arguing or blaming; offer realistic choices; involve senior staff; never put yourself at risk – leave and call security if violence seems likely.
+
+> In India: many states have laws protecting medical professionals and institutions – the **Medicare Service Persons and Medicare Service Institutions (Prevention of Violence and Damage to Property) Acts** (e.g. in Andhra Pradesh, Maharashtra, Karnataka, Kerala, West Bengal and others), making violence a cognisable, non-bailable offence with compensation for damage; the central **Epidemic Diseases (Amendment) Act, 2020** protects health workers during epidemics (imprisonment up to 7 years for grievous hurt). After the **2024 Kolkata incident**, the **Supreme Court's National Task Force** and **MoHFW advisories** directed hospitals to strengthen security – CCTV, controlled entry, safe duty rooms and rest areas for women staff, institutional FIRs within 6 hours of violence, and Hospital Security Committees.
+
+## 4. Stress, burnout and mental wellbeing
+- **Occupational stress** – the harmful physical and emotional responses when job demands exceed the worker's capabilities, resources or needs.
+- **Burnout** – defined in **ICD-11 (QD85)** as an **occupational phenomenon** resulting from **chronic workplace stress that has not been successfully managed**, with three dimensions: **exhaustion** (energy depletion), **depersonalisation/cynicism** (mental distance from the job), and **reduced professional efficacy**. It is measured by tools such as the **Maslach Burnout Inventory (MBI)** and the **Copenhagen Burnout Inventory**.
+- **Scale**: surveys in many countries (e.g. post-COVID) report **burnout symptoms in 40–60 % of doctors and nurses**; burnout is associated with **medical errors**, lower patient satisfaction, absenteeism, turnover, depression, substance use and suicide risk.
+- **Causes in healthcare**: heavy workload and understaffing, long hours and night shifts, lack of control over work, administrative burden (documentation), emotional demands (death, suffering), conflict and violence, lack of recognition, poor leadership, moral distress (unable to do what is right due to constraints), work–life imbalance.
+- **Signs**: fatigue, irritability, cynicism, reduced concentration, frequent illness, absenteeism, withdrawal, errors, loss of empathy, sleep problems.
+- **Organisational strategies** (most effective – address causes):
+  - **Safe staffing** and fair rosters; limits on consecutive shifts.
+  - **Reduce administrative burden** (efficient EHRs, scribes, support staff).
+  - **Supportive leadership**, recognition, participation in decisions (**shared governance**).
+  - **Psychological safety** – staff can speak up without fear.
+  - **Rest facilities** – break rooms, safe duty rooms, meals at night.
+  - **Peer support programmes**, **Schwartz Rounds** (structured forums to discuss the emotional side of care, used in the UK and USA), debriefing after critical incidents.
+  - **Employee assistance programme (EAP)** – confidential counselling.
+  - **Flexible working** where possible.
+- **Individual strategies**: adequate sleep, regular exercise, healthy diet, mindfulness and relaxation, social support, boundaries between work and home, seeking help early (no stigma).
+- **Mental health first aid** and **suicide prevention** awareness for managers; confidential access to psychiatric care for staff.
+
+## 5. Motivation and retention
+- **Motivation** – the internal drive that directs and sustains behaviour. Motivated staff give better care, learn more and stay longer.
+- **Motivation theories**:
+  - **Maslow's hierarchy of needs** – physiological → safety → love/belonging → esteem → **self-actualisation**; organisations meet lower needs (fair pay, safety, job security) before higher ones (recognition, growth) motivate.
+  - **Herzberg's two-factor theory** – **hygiene factors** (pay, working conditions, policies, supervision, job security, relationships) **prevent dissatisfaction** but do not motivate; **motivators** (achievement, recognition, the work itself, responsibility, advancement, growth) **create satisfaction**. Hospitals must fix hygiene factors **and** provide motivators.
+  - **McClelland's needs theory** – need for **achievement, affiliation and power**.
+  - **Self-determination theory** – **autonomy, competence and relatedness** drive intrinsic motivation.
+  - **Expectancy theory (Vroom)** – effort is motivated when people believe effort → performance → valued reward.
+- **Retention** – keeping valued employees. **Turnover** of nurses and other staff is costly: replacing a nurse can cost the equivalent of **many months' salary** (recruitment, orientation, lost productivity), and high turnover harms continuity and quality.
+- **Why staff leave (common reasons)**: low pay compared with other hospitals or abroad, heavy workload and understaffing, poor management and lack of respect, lack of career growth, unfair rosters, night-shift burden, violence, lack of recognition, family reasons, migration for better opportunities.
+- **Retention strategies**:
+  - **Competitive pay and benefits**, timely increments, allowances for difficult shifts.
+  - **Safe staffing** and fair, predictable rosters; flexible working.
+  - **Good leadership** – trained supervisors who listen and support; **respect**.
+  - **Career development** – ladders, sponsorship, specialisation (Unit 3).
+  - **Recognition** – "employee of the month", thank-you notes, celebrating achievements (e.g. Nurses' Day, Lab Week), patient compliments shared.
+  - **Supportive environment** – safety, wellbeing services, crèche, accommodation, transport.
+  - **Involvement** – shared governance councils, suggestion schemes.
+  - **Stay interviews** – asking current staff what keeps them and what might make them leave.
+  - **Exit interviews** – understanding why people leave and acting on patterns.
+- **Retention metrics**: **turnover rate**, **voluntary turnover**, **first-year turnover**, **stability index** (% of staff with more than one year of service), **vacancy rate**.
+
+## 6. Employee engagement
+- **Employee engagement** – the **emotional commitment** employees have to their organisation and its goals – engaged staff are **enthusiastic, involved and willing to go the extra mile**.
+- **Benefits of engagement in healthcare**: **better patient outcomes and experience** (e.g. the UK NHS Staff Survey shows links between engagement and lower patient mortality and higher patient satisfaction), lower absenteeism and turnover, fewer errors, more innovation.
+- **Drivers of engagement**: meaningful work, **trust in leadership**, good line management, **voice** (being listened to), recognition, development opportunities, fair treatment, teamwork, wellbeing, clear communication of goals.
+- **Engagement activities**:
+  - **Regular communication** – town halls, newsletters, departmental huddles, leadership rounds ("**Gemba walks**").
+  - **Staff surveys** – annual engagement surveys (e.g. **Gallup Q12**, **UK NHS Staff Survey** model) with **action planning** on results and feedback to staff ("You said, we did").
+  - **Recognition programmes** and awards.
+  - **Involvement in quality improvement** projects and decision-making.
+  - **Team-building** and social events, celebrations, sports and cultural activities.
+  - **Wellbeing initiatives** – yoga, health camps, counselling.
+  - **Corporate social responsibility** and community outreach involvement.
+- **Measuring engagement and climate**: survey indices (engagement score, **eNPS – employee Net Promoter Score**: "How likely are you to recommend this hospital as a place to work?" scored 0–10; eNPS = % promoters (9–10) − % detractors (0–6)), absenteeism, turnover, participation in activities, grievances.
+- **Worked example – eNPS**: 200 respondents: 80 promoters (40 %), 70 passives (35 %), 50 detractors (25 %) → **eNPS = 40 − 25 = +15**.
+
+## Summary
+- Hospital staff face biological, chemical, physical, ergonomic and psychosocial hazards; occupational health services provide pre-employment and periodic assessments, immunisation, post-exposure care, return-to-work support, health promotion, ergonomics and confidential records, guided by a safety committee; radiation protection follows ALARA and ICRP limits, and sharps injuries are prevented with safety devices and no recapping.
+- Health workers should receive hepatitis B (with anti-HBs testing), annual influenza, MMR, varicella, Tdap, COVID-19 and role-specific vaccines free of charge with records and documented declinations; needle-stick exposures get first aid, reporting, risk assessment, PEP within 72 hours (ideally 2 hours) and follow-up; infectious staff get paid sick leave.
+- Workplace violence is common, especially in emergency and critical areas; prevention uses zero-tolerance policies, environmental design, security, efficient processes and communication, de-escalation training and post-incident support; Indian state laws, the Epidemic Diseases (Amendment) Act 2020 and 2024 directives strengthen protection.
+- Burnout (ICD-11 QD85) – exhaustion, cynicism and reduced efficacy – affects many health workers and causes errors and turnover; organisational measures (safe staffing, less admin burden, supportive leadership, psychological safety, rest facilities, peer support, Schwartz Rounds, EAP) matter most, supported by individual self-care.
+- Motivation theories (Maslow, Herzberg, McClelland, self-determination, expectancy) guide retention strategies: fair pay, safe staffing, good leadership, career development, recognition, supportive environment, involvement, stay and exit interviews, measured by turnover, stability and vacancy rates.
+- Engagement – emotional commitment – improves outcomes and is built through communication, surveys with action, recognition, involvement, team-building and wellbeing, measured by engagement scores and eNPS.
+
+## Check your understanding
+1. Give two examples of each of the five types of occupational hazard in hospitals.
+2. List six functions of an occupational health service for hospital staff.
+3. State the ICRP occupational dose limit and the three principles of radiation protection.
+4. List six vaccines recommended for health workers and explain anti-HBs testing.
+5. Describe the immediate management of a needle-stick injury.
+6. List five triggers of violence against health workers and six prevention measures.
+7. Describe five de-escalation techniques.
+8. Define burnout according to ICD-11 and list its three dimensions.
+9. List six organisational strategies to reduce burnout.
+10. Explain Herzberg's two-factor theory with hospital examples.
+11. List six reasons why staff leave and six retention strategies.
+12. What is employee engagement and how can it be measured?
+13. Calculate the eNPS if 120 of 300 respondents are promoters and 90 are detractors.
+
+## Answers
+1. Biological – needle-stick blood-borne viruses, TB; chemical – formaldehyde, cytotoxic drugs; physical – ionising radiation, slips and falls; ergonomic – patient lifting, prolonged standing; psychosocial – workload and shift work, violence and harassment.
+2. Any six: pre-employment assessment, immunisation, periodic examinations for exposed staff, post-exposure management, sickness absence and return-to-work, health promotion, ergonomic assessment and safe handling, confidential records, surveillance and reporting.
+3. 20 mSv per year averaged over 5 years, not more than 50 mSv in any one year; time, distance and shielding (ALARA).
+4. Any six: hepatitis B, influenza, MMR, varicella, Tdap/Td, COVID-19, meningococcal, typhoid, rabies (with TB screening); anti-HBs is tested 1–2 months after the hepatitis B series, and ≥ 10 mIU/mL indicates protection while non-responders repeat the series.
+5. Wash with soap and running water and let it bleed without scrubbing or squeezing (flush mucous membranes), report immediately, assess source and exposure, start HIV PEP as early as possible within 72 hours (ideally 2 hours) for 28 days, give hepatitis B prophylaxis as needed, counsel and follow up at 6 weeks, 3 and 6 months.
+6. Triggers – long waits, overcrowding, poor communication, unexpected death, billing disputes, alcohol or drugs (any five); prevention – zero-tolerance policy, controlled access and CCTV, panic buttons, trained security, efficient triage and communication, transparent billing, de-escalation training, post-incident support (any six).
+7. Any five: stay calm, keep a safe distance and open posture, speak slowly and respectfully, listen and acknowledge feelings, avoid arguing or blaming, offer realistic choices, involve senior staff, leave and call security if violence is likely.
+8. An occupational phenomenon resulting from chronic workplace stress that has not been successfully managed; exhaustion, depersonalisation or cynicism, and reduced professional efficacy.
+9. Any six: safe staffing and fair rosters, reduced administrative burden, supportive leadership and recognition, shared governance, psychological safety, rest facilities, peer support and Schwartz Rounds, debriefing, employee assistance programmes, flexible working.
+10. Hygiene factors such as pay, working conditions, policies and supervision prevent dissatisfaction (e.g. fair salaries, clean rest rooms, fair rosters); motivators such as achievement, recognition, responsibility and growth create satisfaction (e.g. employee awards, leading a quality project, sponsorship for specialisation).
+11. Reasons – low pay, heavy workload, poor management, no career growth, unfair rosters, night-shift burden, violence, lack of recognition, migration (any six); strategies – competitive pay, safe staffing and fair rosters, good leadership, career development, recognition, supportive environment, involvement, stay and exit interviews (any six).
+12. The emotional commitment of employees to the organisation and its goals; measured by engagement surveys (e.g. Gallup Q12), eNPS, absenteeism, turnover, participation and grievances.
+13. Promoters 40 %, detractors 30 %; eNPS = 40 − 30 = +10.
+
+=== Practical Guide – Human Resource Management in Hospitals
+## How to use this guide
+Each exercise uses dummy data and templates. ★ marks steps that are critical for legal compliance, fairness or patient safety – missing a ★ step is an automatic fail in assessment. Keep all real employee information confidential; never use real personal data in practice exercises.
+
+## Exercise 1 – Preparing a duty roster
+**You need:** staff list for a 30-bed medical ward (1 ward in-charge, 14 staff nurses of mixed experience, 6 nursing assistants), approved leave list, staff requests, minimum staffing per shift (morning 1 in-charge + 4 nurses + 2 assistants; evening 3 nurses + 2 assistants; night 3 nurses + 1 assistant), roster template or spreadsheet.
+1. Enter approved leave, training days and weekly offs first.
+2. ★ Allocate night shifts fairly (no more than 3–4 consecutive nights, recovery day after a block).
+3. Allocate weekends and public holidays in rotation.
+4. Fill morning and evening shifts.
+5. ★ Check every shift meets the minimum numbers and has at least one senior nurse.
+6. ★ Check rest rules – at least 11 hours between shifts, one weekly off, no evening-to-morning quick returns.
+7. Balance new and experienced staff on each shift.
+8. Count each person's nights, weekends and total hours; adjust for fairness.
+9. Identify gaps and propose cover (float pool, voluntary overtime with approval).
+10. Get the roster approved and publish it at least 2 weeks in advance; record the change procedure.
+
+**Common mistakes:** all new nurses on the same night, unfair weekend distribution, quick returns, publishing late.
+
+## Exercise 2 – Writing a job description
+**You need:** JD template, information from an interview with a staff member (e.g. dialysis technician), NABH/regulatory requirements.
+1. Write the job title, department, grade, reporting line and positions supervised.
+2. Write a one- or two-sentence job purpose.
+3. List 8–12 key duties grouped as clinical/technical, safety and quality, documentation, communication and teaching.
+4. ★ Include patient safety and infection control responsibilities.
+5. Describe working hours, shifts and hazards.
+6. List KPIs (e.g. dialysis sessions per shift, adherence to water quality checks, incident reports).
+7. Write the person specification: essential and desirable qualifications, ★ registration/licence requirements, experience, skills and attributes.
+8. Add version, date, approval signature and employee acknowledgement line.
+
+**Common mistakes:** vague duties ("other work"), no reporting line, missing registration requirement, mixing job duties with person qualities.
+
+## Exercise 3 – Performance appraisal role-play
+**You need:** a completed appraisal form for a dummy staff nurse (objectives, KPIs, incident and feedback data), self-appraisal form, observer checklist.
+1. As appraiser, review the JD, objectives, evidence and self-appraisal before the meeting.
+2. Open positively and explain the purpose.
+3. Discuss achievements with specific examples.
+4. ★ Discuss areas for improvement with evidence – focus on behaviour, not personality.
+5. Listen to the nurse's views and challenges.
+6. Agree development needs (e.g. IV therapy course) and three SMART objectives for next year.
+7. ★ Document the discussion; both sign; record the employee's comments.
+8. Observers note any appraisal errors (halo, recency, central tendency).
+
+**Common mistakes:** one-way talking, vague feedback, surprises (issues never raised before), no development plan.
+
+## Exercise 4 – Annual training calendar
+**You need:** training needs data (incident reports, audit results, accreditation requirements, appraisal needs), calendar template, budget.
+1. List mandatory training with renewal periods (BLS – 2 years; fire safety, infection control, POSH, data privacy – annually).
+2. Add needs-based topics from audits and incidents (e.g. medication safety after medication errors; hand hygiene after low compliance).
+3. Assign target groups, methods (classroom, simulation, e-learning), trainers and durations.
+4. Spread sessions across the year, avoiding peak workload periods; repeat sessions so night staff can attend.
+5. ★ Plan how attendance and assessment will be recorded and how completion will be tracked.
+6. Plan evaluation using Kirkpatrick levels for at least two programmes.
+7. Present the calendar and estimated cost.
+
+**Common mistakes:** only daytime sessions, no tracking of completion, training not linked to identified needs.
+
+## Exercise 5 – Grievance handling role-play
+**You need:** scenario cards (e.g. a nursing assistant complains that she has been given more night duties than others for three months; a technician complains about unpaid overtime), grievance form, observer checklist.
+1. Welcome the employee and ensure privacy.
+2. ★ Listen actively without interrupting; acknowledge feelings.
+3. Ask open questions to establish the facts (dates, examples, previous attempts to resolve).
+4. Summarise the grievance and confirm understanding.
+5. ★ Avoid promising an outcome; explain the next steps and timeline.
+6. Investigate (e.g. review rosters or attendance and overtime records).
+7. Give a written decision with reasons; offer the right to appeal.
+8. ★ Ensure no victimisation; record the grievance and outcome; identify any system issue (e.g. roster rules).
+
+**Common mistakes:** becoming defensive, deciding without checking records, breaching confidentiality, failing to follow up.
+
+## Self-check: am I ready?
+- [ ] I can explain the functions of hospital HR and why staffing affects patient safety.
+- [ ] I can calculate staff requirements using a workload method and apply INC/IPHS norms.
+- [ ] ★ I can write a job description and person specification.
+- [ ] I can describe fair recruitment and selection, including primary source verification.
+- [ ] I can plan an induction programme with competency sign-off.
+- [ ] ★ I can prepare a fair, safe and lawful duty roster.
+- [ ] I can manage leave, attendance and personnel records confidentially and accurately.
+- [ ] I can describe HRMS modules and calculate turnover, vacancy and absenteeism rates.
+- [ ] I can identify training needs and plan and evaluate training.
+- [ ] ★ I can conduct a fair performance appraisal and avoid common errors.
+- [ ] I can explain credentialing and privileging.
+- [ ] I can explain the labour codes, PF, ESI, gratuity and maternity benefits.
+- [ ] ★ I can explain the POSH Act process and Internal Committee requirements.
+- [ ] I can handle a grievance and describe a fair disciplinary process.
+- [ ] I can describe occupational health, staff vaccination, violence prevention, burnout prevention, retention and engagement strategies.
+
+## References and further reading
+- Goel S.L. *Hospital Administration and Management* (Vol. on Human Resource Management). Deep & Deep Publications.
+- Aswathappa K. *Human Resource Management: Text and Cases*. McGraw Hill.
+- Armstrong M, Taylor S. *Armstrong's Handbook of Human Resource Management Practice*. Kogan Page.
+- NABH. Accreditation Standards for Hospitals (6th edition) – Human Resource Management chapter.
+- WHO. *Global Strategy on Human Resources for Health: Workforce 2030*; *Workload Indicators of Staffing Need (WISN) user manual*; *Caring for those who care* – occupational health for health workers (WHO/ILO 2022).
+- ILO. Nursing Personnel Convention (C149), Violence and Harassment Convention (C190); HealthWISE toolkit.
+- Government of India. Code on Wages 2019; Industrial Relations Code 2020; Code on Social Security 2020; OSH Code 2020; POSH Act 2013 and Rules; Indian Nursing Council staffing norms; IPHS 2022.
+
+**Alignment:** International healthcare HR practice (WHO, ILO, CIPD and SHRM principles); NABH and JCI human resource standards; Indian labour codes and healthcare workforce norms.

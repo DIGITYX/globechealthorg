@@ -1,0 +1,1494 @@
+SUBJECT: Applied Physiology, Monitoring & Resuscitation
+
+=== Unit 1 – Applied Physiology
+
+**What you will learn**
+
+By the end of this unit you will be able to:
+- Calculate and interpret ★ **oxygen delivery (DO₂)** and ★ **oxygen consumption (VO₂)**, and explain why a normal saturation does not mean adequate oxygen delivery
+- Describe the four determinants of ★ **cardiac output** and manipulate each one deliberately
+- Apply ★ **respiratory mechanics** — compliance, resistance, driving pressure, work of breathing — at the bedside
+- Interpret ★ **acid–base physiology** by a reproducible method, including the anion gap and the delta ratio
+- Describe the ★ **fluid compartments** and predict where an infused fluid will actually go
+- Explain how the ★ **kidney and liver** behave in critical illness, and why that changes your drug doses
+
+> **Why this matters to you** — Critical care is applied physiology and almost nothing else. Every intervention in the ICU — a litre of fluid, a vasopressor, a change in PEEP, a transfusion — is an attempt to move one physiological variable. ★ **If you do not know which variable you are moving, or what it is coupled to, you are guessing with a very sick patient.** The commonest serious errors in intensive care are not errors of knowledge about disease; they are errors of physiology — giving fluid to a patient who cannot use it, chasing a number that does not measure what the clinician thinks it measures, or ventilating a lung in a way that damages it. This unit is the foundation everything else in this subject rests on.
+
+---
+
+**1.1 Oxygen delivery and consumption**
+
+★ **The entire purpose of the cardiorespiratory system is to deliver oxygen to mitochondria and clear carbon dioxide. Shock is the failure of that purpose, not a blood pressure reading.**
+
+**Oxygen content of arterial blood**
+
+★ **CaO₂ = (1.34 × Hb × SaO₂) + (0.003 × PaO₂)**
+
+where Hb is in g/dL, SaO₂ is a fraction, and PaO₂ is in mmHg. The result is mL of O₂ per 100 mL of blood.
+
+★ **Look at the two terms.** With Hb 15 g/dL and SaO₂ 1.0, the bound term gives about **20.1 mL/dL**. With PaO₂ 100 mmHg, the dissolved term gives **0.3 mL/dL** — ★ **about 1.5 % of the total.** ★ **Oxygen in blood is carried by haemoglobin, not by plasma.** This single fact explains why:
+
+- ★ A patient with Hb 6 g/dL and SaO₂ 100 % has **less** arterial oxygen content than a patient with Hb 15 g/dL and SaO₂ 80 %
+- ★ Raising FiO₂ in a profoundly anaemic patient achieves very little
+- ★ **Pulse oximetry tells you about saturation, never about content or delivery**
+
+**Oxygen delivery**
+
+★ **DO₂ = CO × CaO₂ × 10**
+
+(the ×10 converts mL/dL to mL/L). ★ **Normal DO₂ is roughly 900–1,100 mL/min**, or about **500–600 mL/min/m²** indexed.
+
+★ **DO₂ has exactly three modifiable components: cardiac output, haemoglobin, and saturation.** Every treatment for impaired oxygen delivery acts on one of them — ★ **fluids, inotropes and vasopressors on CO; transfusion on Hb; oxygen and ventilation on SaO₂.** Knowing this converts a chaotic bedside into three questions.
+
+**Oxygen consumption**
+
+★ **VO₂ = CO × (CaO₂ − CvO₂) × 10** (the Fick principle, reversed)
+
+★ **Normal VO₂ is about 200–250 mL/min**, or **120–160 mL/min/m²**.
+
+**Oxygen extraction ratio**
+
+★ **O₂ER = VO₂ / DO₂** — normally ★ **about 0.25 (25 %)**, meaning the body consumes a quarter of the oxygen it is offered and returns three-quarters.
+
+★ **This 75 % reserve is why a patient can look well until they suddenly do not.** As DO₂ falls, extraction rises to compensate and VO₂ is maintained — ★ **this is "supply-independent" oxygen consumption.** When extraction reaches its maximum (★ roughly 60–70 %), any further fall in delivery causes VO₂ to fall with it: ★ **"supply-dependent" consumption, anaerobic metabolism, and rising lactate.** ★ **The point at which this happens is the critical DO₂, and crossing it is the physiological definition of shock.**
+
+**Mixed and central venous oxygen saturation**
+
+| Measure | Sampled from | ★ Normal |
+|---|---|---|
+| ★ **SvO₂** (mixed venous) | Pulmonary artery | ★ **65–75 %** |
+| ★ **ScvO₂** (central venous) | SVC via a central line | ★ **70–80 %** (runs ~5 % higher than SvO₂ in shock) |
+
+★ **A low ScvO₂ (< 70 %) means extraction has risen — delivery is inadequate for demand.** Work through the four causes in order: ★ **low cardiac output, low haemoglobin, low saturation, or high consumption** (fever, shivering, agitation, work of breathing, seizures).
+
+★ **A high or normal ScvO₂ does not mean the patient is fine.** In septic shock, cytopathic and microcirculatory failure means oxygen is delivered but cannot be used — ★ **the saturation is high because the tissue cannot extract, not because it does not need to.** ★ Interpret ScvO₂ alongside lactate, never alone.
+
+★ **The oxyhaemoglobin dissociation curve** — sigmoid, with the steep part below about 60 mmHg. ★ **Right shift (more unloading at tissue): acidosis, hypercapnia, fever, raised 2,3-DPG.** ★ **Left shift (tighter binding, less unloading): alkalosis, hypocapnia, hypothermia, stored blood, carbon monoxide, methaemoglobin.** ★ Remember the anchor points: ★ **PaO₂ 60 ≈ SaO₂ 90 %; PaO₂ 40 ≈ 75 % (the normal venous point); PaO₂ 27 ≈ 50 % (the P50).**
+
+★ **Pulse oximetry fails you in specific, predictable ways:** carbon monoxide poisoning (★ **reads falsely normal — carboxyhaemoglobin absorbs like oxyhaemoglobin**), methaemoglobinaemia (★ **drifts towards 85 % regardless of the true value**), severe anaemia, poor perfusion and vasoconstriction, motion, nail polish, and ★ **dark skin pigmentation, which produces clinically important occult hypoxaemia — the oximeter reads higher than the true arterial saturation.** ★ **When the oximeter and the patient disagree, believe the patient and take a blood gas.**
+
+---
+
+**1.2 Determinants of cardiac output**
+
+★ **CO = Heart Rate × Stroke Volume.** ★ **Cardiac index (CI) = CO / BSA; normal 2.5–4.0 L/min/m².** ★ Always index in a patient whose size is not average.
+
+★ **Stroke volume has exactly three determinants: preload, afterload and contractility.** With heart rate, these are ★ **the four levers you have.** Every haemodynamic drug and every fluid bolus pulls one of them.
+
+**Preload**
+
+★ **True preload is end-diastolic myocardial fibre length — in practice, end-diastolic volume.** ★ **It is not CVP, and it is not fluid balance.**
+
+★ **The Frank–Starling relationship:** within limits, a greater end-diastolic volume produces a greater stroke volume. ★ **The clinically vital point is that the curve flattens.** On the steep part, fluid increases stroke volume ("fluid responsive"). ★ **On the flat part, fluid produces no increase in stroke volume and goes entirely into oedema — lung, gut, kidney and brain.**
+
+★ **Roughly half of haemodynamically unstable ICU patients are NOT fluid responsive.** ★ **Giving fluid to the other half is one of the most common harms in intensive care.** This is why dynamic assessment (1.2 below and Unit 2) replaced static pressures.
+
+Preload is reduced by: hypovolaemia (haemorrhage, dehydration, third-spacing, polyuria), venodilation (sepsis, anaesthesia, nitrates), ★ **raised intrathoracic pressure (PEEP, auto-PEEP, tension pneumothorax)**, ★ **tamponade**, and ★ **raised intra-abdominal pressure**.
+
+**Afterload**
+
+★ **Afterload is the wall stress the ventricle must overcome to eject** — approximated clinically by ★ **systemic vascular resistance (SVR)** for the left ventricle and ★ **pulmonary vascular resistance (PVR)** for the right.
+
+★ **SVR = [(MAP − CVP) × 80] / CO.** ★ **Normal 800–1,200 dyn·s·cm⁻⁵.**
+★ **PVR = [(mPAP − PAOP) × 80] / CO.** ★ **Normal 50–250 dyn·s·cm⁻⁵.**
+
+★ By Laplace's law, wall stress rises with chamber radius and falls with wall thickness — ★ **which is why a dilated ventricle is mechanically disadvantaged and why afterload reduction helps it so much.**
+
+★ **The failing ventricle is afterload-sensitive and the normal ventricle is not.** A hypertensive crisis in a normal heart raises blood pressure; the same afterload in a failing heart collapses stroke volume. ★ **This is why afterload reduction is a treatment for acute pulmonary oedema and why an unnecessary vasopressor can harm a failing heart.**
+
+**Contractility (inotropy)**
+
+★ **The intrinsic force of contraction at a given preload and afterload.** It cannot be measured directly at the bedside; it is inferred from ejection fraction on echo, from the response to inotropes, and from indices such as dP/dt.
+
+Reduced by: ★ **ischaemia and infarction, hypoxia, acidosis (pH < 7.2 markedly blunts catecholamine response), hypocalcaemia, hypophosphataemia, hypothermia, sepsis (cytokine-mediated myocardial depression), beta blockade and calcium-channel blockade, and myocarditis.**
+
+★ **Correct acidosis, calcium, phosphate, magnesium, oxygenation and temperature before concluding that a heart needs more inotrope.** ★ **An inotrope given into an acidotic, hypocalcaemic, hypoxic patient mostly buys tachycardia and ischaemia.**
+
+**Heart rate and rhythm**
+
+★ **CO rises with rate only up to a point.** Beyond roughly 150/min in an adult, ★ **diastolic filling time shortens enough that stroke volume and coronary perfusion both fall** — and coronary filling is diastolic. ★ **Tachycardia in a patient with coronary disease is itself an ischaemic insult.**
+
+★ **Atrial contraction ("atrial kick") contributes 20–30 % of ventricular filling** — more in a stiff, hypertrophied or poorly compliant ventricle. ★ **New atrial fibrillation in a patient with diastolic dysfunction can halve cardiac output.** ★ Bradycardia is dangerous when stroke volume is fixed (severe aortic stenosis, a paced or restricted ventricle).
+
+**Ventricular interdependence and the right ventricle**
+
+★ **The right ventricle is a thin-walled volume pump, exquisitely sensitive to afterload and poorly tolerant of pressure loading.** In acute pulmonary embolism, ARDS, high PEEP, hypoxic pulmonary vasoconstriction or acidosis, ★ **the RV dilates, the septum shifts leftward, LV filling falls, cardiac output falls, coronary perfusion of the RV falls, and the RV ischaemia worsens the dilatation — a spiral.**
+
+★ **Managing RV failure is the opposite of managing LV failure:** ★ **avoid fluid overload (it worsens septal shift), reduce PVR (treat hypoxia, hypercapnia and acidosis; consider inhaled pulmonary vasodilators), maintain systemic pressure to perfuse the RV (noradrenaline), and avoid high airway pressures.** ★ **Reflexively giving fluid to a hypotensive patient with RV failure can be fatal.**
+
+---
+
+**1.3 Respiratory mechanics**
+
+★ **Mechanics is what the ventilator is actually telling you, and most of it is available from two bedside measurements.**
+
+**Compliance**
+
+★ **Static compliance (Cstat) = Tidal volume / (Plateau pressure − PEEP).** ★ **Normal in a ventilated patient: 50–100 mL/cmH₂O.**
+
+★ **Measure plateau pressure with an end-inspiratory hold of 0.5–2 seconds in a passive patient.** ★ **Peak pressure includes resistive load; plateau reflects alveolar distending pressure.**
+
+★ **Dynamic compliance = Vt / (Peak pressure − PEEP)** — contaminated by resistance, so useful mainly in comparison with static.
+
+★ **The gap between peak and plateau is the resistive pressure.**
+
+| Pattern | ★ Interpretation |
+|---|---|
+| ★ **Peak ↑, plateau ↑, gap normal** | A compliance problem: ARDS, pulmonary oedema, pneumothorax, atelectasis, consolidation, abdominal distension, chest-wall restriction, ★ **or simply too large a tidal volume** |
+| ★ **Peak ↑, plateau normal, gap widened** | A resistance problem: bronchospasm, secretions, a kinked or biting-obstructed tube, water in the circuit, ★ **a blocked or malpositioned ETT** |
+
+★ **This single comparison distinguishes the two emergencies that look identical on the monitor.**
+
+**Resistance**
+
+★ **Raw = (Peak − Plateau) / Inspiratory flow.** ★ **Normal in an intubated patient: < 10 cmH₂O/L/s** (the tube itself contributes most of it; a narrow tube contributes a great deal).
+
+**Driving pressure**
+
+★ **ΔP = Plateau − PEEP = Vt / Cstat.** ★ **Keep driving pressure ≤ 15 cmH₂O.**
+
+★ **Driving pressure is the single ventilator variable most strongly associated with mortality in ARDS** — more than tidal volume or plateau pressure alone, because it normalises the tidal volume to the size of the ventilatable lung actually available ("baby lung"). ★ **A 6 mL/kg tidal volume is still too big if the driving pressure is 22.**
+
+**Transpulmonary pressure and the chest wall**
+
+★ **Transpulmonary pressure = alveolar pressure − pleural pressure**, and it is the pressure that actually distends lung tissue. ★ **In obesity, ascites, abdominal compartment syndrome, chest-wall oedema and after abdominal surgery, a high plateau pressure may reflect a stiff chest wall rather than a stressed lung** — ★ **oesophageal balloon manometry separates the two, and without it a high plateau in these patients may be wrongly treated by cutting tidal volume further.**
+
+**Work of breathing and intrinsic PEEP**
+
+★ **Clinical signs that work of breathing is unsustainable: respiratory rate rising, accessory muscle use, tracheal tug, nasal flaring, paradoxical abdominal movement, inability to speak, diaphoresis, and a rising PaCO₂ in a previously tachypnoeic patient** — ★ **the last is the sign of imminent arrest, not of improvement.**
+
+★ **Intrinsic PEEP (auto-PEEP, breath stacking)** occurs when expiration is incomplete before the next breath — severe asthma, COPD, high respiratory rate, short expiratory time. ★ **Detect it on the flow–time curve: expiratory flow does not return to zero before the next breath.** ★ **Measure with an end-expiratory hold.**
+
+★ **Consequences: dynamic hyperinflation, raised intrathoracic pressure, reduced venous return and hypotension, ineffective triggering (the patient cannot generate enough pressure to trigger), and barotrauma.**
+
+★ **The hypotensive, hyperinflated asthmatic: disconnect the circuit and allow full exhalation, then reduce respiratory rate and tidal volume, lengthen expiratory time, and accept permissive hypercapnia.** ★ **In a ventilated asthmatic who suddenly becomes hypotensive, think auto-PEEP and tension pneumothorax before anything else.**
+
+---
+
+**1.4 Acid–base physiology**
+
+★ **Use the same stepwise method every time. Pattern-recognition fails on mixed disorders, and mixed disorders are the rule in critical illness.**
+
+| ★ Step | What you do |
+|---|---|
+| ★ **1. pH** | Acidaemia (< 7.35) or alkalaemia (> 7.45)? ★ A normal pH does **not** exclude a severe mixed disorder. |
+| ★ **2. Primary disorder** | PaCO₂ moving **with** the pH disturbance → respiratory. HCO₃⁻ moving with it → metabolic. |
+| ★ **3. Compensation** | Calculate the **expected** compensation and compare. ★ Compensation never fully corrects the pH and never overshoots — if it appears to, there is a second disorder. |
+| ★ **4. Anion gap** | In any metabolic acidosis. |
+| ★ **5. Delta ratio** | If the anion gap is raised. |
+| ★ **6. Correct for albumin** | ★ Always, in critical illness. |
+
+**Expected compensation**
+
+| Primary disorder | ★ Expected compensation |
+|---|---|
+| ★ **Metabolic acidosis** | ★ **Winter's formula: expected PaCO₂ = (1.5 × HCO₃⁻) + 8 ± 2** |
+| Metabolic alkalosis | PaCO₂ rises ~0.7 mmHg per 1 mmol/L rise in HCO₃⁻ |
+| Acute respiratory acidosis | HCO₃⁻ rises 1 mmol/L per 10 mmHg rise in PaCO₂ |
+| ★ **Chronic respiratory acidosis** | ★ HCO₃⁻ rises **4** mmol/L per 10 mmHg rise in PaCO₂ |
+| Acute respiratory alkalosis | HCO₃⁻ falls 2 mmol/L per 10 mmHg fall in PaCO₂ |
+| Chronic respiratory alkalosis | HCO₃⁻ falls 4–5 mmol/L per 10 mmHg fall in PaCO₂ |
+
+★ **If the measured PaCO₂ is higher than Winter's prediction, there is an additional respiratory acidosis — often a tiring patient about to need intubation.** ★ **This calculation has prevented more late intubations than any monitor.**
+
+**Anion gap**
+
+★ **AG = Na⁺ − (Cl⁻ + HCO₃⁻).** ★ **Normal 8–12 mmol/L** (lower, 3–11, where potassium is excluded and with modern ion-selective analysers).
+
+★ **Correct for albumin, always: add 2.5 mmol/L to the gap for every 10 g/L the albumin is below 40 g/L.** ★ **A critically ill patient with albumin 20 g/L and a "normal" gap of 12 actually has a gap of about 17 — a significant unmeasured-anion acidosis hidden by hypoalbuminaemia.** This is among the most frequently missed findings in ICU biochemistry.
+
+★ **Raised anion gap acidosis — GOLDMARK:** ★ **G**lycols (ethylene, propylene — ★ propylene glycol accumulates from prolonged lorazepam infusions), ★ **O**xoproline (pyroglutamic acid, from chronic paracetamol with malnutrition), ★ **L**-lactate, ★ **D**-lactate (short bowel), ★ **M**ethanol, ★ **A**spirin (salicylate), ★ **R**enal failure, ★ **K**etoacidosis.
+
+★ **Normal anion gap (hyperchloraemic) acidosis — USED CARP:** ureteroenterostomy, small-bowel fistula, extra chloride (★ **large-volume 0.9 % saline — an iatrogenic and extremely common cause in ICU**), diarrhoea, carbonic anhydrase inhibitors, adrenal insufficiency, renal tubular acidosis, pancreatic fistula.
+
+**Delta ratio**
+
+★ **Δ ratio = (measured AG − normal AG) / (normal HCO₃⁻ − measured HCO₃⁻)** = rise in gap ÷ fall in bicarbonate.
+
+| ★ Δ ratio | Interpretation |
+|---|---|
+| ★ **< 0.4** | Pure normal-anion-gap (hyperchloraemic) acidosis |
+| **0.4–0.8** | Mixed high-gap and normal-gap acidosis |
+| ★ **1–2** | Pure high-anion-gap acidosis |
+| ★ **> 2** | High-gap acidosis **plus** a metabolic alkalosis, or a pre-existing compensated respiratory acidosis |
+
+**Lactate**
+
+★ Normal < 1.0 mmol/L; ★ **> 2 mmol/L is abnormal and > 4 mmol/L marks severe illness and carries high mortality.**
+
+★ **Type A — hypoperfusion and anaerobic metabolism:** shock of any cause, severe hypoxaemia, severe anaemia, ischaemic bowel, limb ischaemia, seizures, extreme exertion or shivering.
+★ **Type B — not primarily hypoperfusion:** ★ **adrenaline and salbutamol (β₂-driven glycolysis — a very common and often misread cause)**, metformin, linezolid, antiretrovirals, thiamine deficiency, liver failure (reduced clearance), malignancy, mitochondrial disease, propofol infusion syndrome, alkalosis.
+
+★ **The trend matters more than the single value.** ★ **Lactate clearance of ≥ 10–20 % over 2 hours of resuscitation is a meaningful target; a static or rising lactate despite treatment demands that you re-examine the diagnosis — think missed source, ischaemic gut, tamponade or occult bleeding.**
+
+★ **Bicarbonate therapy** — ★ **does not treat the cause, shifts the dissociation curve leftward, generates CO₂ that worsens intracellular acidosis if ventilation is fixed, and lowers ionised calcium.** ★ Reserve it for ★ **severe acidaemia (pH < 7.1) with haemodynamic compromise, hyperkalaemia, tricyclic overdose with a wide QRS, and severe normal-gap acidosis.** ★ **Not for lactic acidosis or DKA as such.**
+
+> **In India:** The acid–base disorders a critical-care unit in India sees most often carry a local flavour. ★ **Organophosphate and carbamate poisoning** is among the commonest ICU admissions in rural and semi-urban India and produces respiratory failure with a mixed acidosis. ★ **Severe falciparum malaria** causes a profound lactic acidosis with hypoglycaemia. ★ **Diarrhoeal disease** (cholera and severe gastroenteritis) produces a normal-anion-gap acidosis with massive volume loss. ★ **DKA presenting late**, often as the first presentation of type 1 diabetes, and ★ **euglycaemic DKA on SGLT2 inhibitors**, are both increasing. ★ **Snakebite** (haemotoxic with AKI, neurotoxic with respiratory failure) and ★ **methanol poisoning from hooch tragedies** appear in clusters. ★ Be alert too for ★ **thiamine deficiency**, which is common in chronic alcohol use and in prolonged illness without supplementation, and causes a lactic acidosis that resolves only with thiamine.
+
+---
+
+**1.5 Fluid compartments**
+
+★ **Where a fluid goes is determined by physiology, not by the label on the bag.**
+
+★ **Total body water ≈ 60 % of body weight** in an adult male (50 % female, 70–75 % neonate, less in the obese and the elderly). ★ **Of that: two-thirds intracellular (ICF ≈ 40 % of body weight), one-third extracellular (ECF ≈ 20 %).** ★ **Of the ECF: three-quarters interstitial (≈ 15 %), one-quarter plasma (≈ 5 %).**
+
+★ **For a 70 kg adult: TBW 42 L; ICF 28 L; ECF 14 L; interstitium 10.5 L; plasma 3.5 L.**
+
+★ **Follow a litre of each fluid:**
+
+| Fluid | ★ Distribution | ★ Plasma volume gained per litre |
+|---|---|---|
+| ★ **5 % dextrose** | Across **total body water** (the glucose is metabolised, leaving free water) | ★ **~70–80 mL** |
+| ★ **0.9 % saline / balanced crystalloid** | Across the **extracellular** compartment | ★ **~200–250 mL** |
+| ★ **Colloid / albumin** | Mainly intravascular initially | ★ **~400–700 mL**, ★ **but far less, and transiently, where the glycocalyx is damaged** |
+| **Packed red cells** | Intravascular | ~300 mL plus oxygen-carrying capacity |
+
+★ **Three conclusions that change practice:** ★ **5 % dextrose is not a resuscitation fluid — it is free water and most of it ends up inside cells, which is exactly wrong in cerebral oedema.** ★ **About three-quarters of any crystalloid bolus leaves the circulation within an hour even in health.** ★ **In sepsis, where the endothelial glycocalyx is shed and permeability is high, colloids do not stay where the textbook says, which is why they have not delivered the survival benefit once expected of them.**
+
+**Choosing a crystalloid**
+
+| | ★ 0.9 % saline | ★ Balanced (Ringer's lactate / Plasma-Lyte) |
+|---|---|---|
+| Sodium | 154 | 130–140 |
+| ★ **Chloride** | ★ **154 (plasma is 98–106)** | 98–109 |
+| Buffer | None | Lactate / acetate / gluconate |
+| ★ Effect in volume | ★ **Hyperchloraemic metabolic acidosis; renal vasoconstriction; associated with more AKI** | More physiological; ★ **preferred for most resuscitation** |
+| ★ Where saline is still preferred | ★ **Hypochloraemic metabolic alkalosis, hyponatraemia requiring sodium, traumatic brain injury (avoiding hypotonic fluid), hyperkalaemia where the small potassium content of a balanced solution is a concern** | — |
+
+★ **Ringer's lactate is 273 mOsm/L and therefore slightly hypotonic — avoid large volumes in traumatic brain injury, where any fall in plasma osmolality worsens cerebral oedema.**
+
+**Starling forces, revised**
+
+★ Classical Starling predicted filtration at the arteriolar end and reabsorption at the venular end. ★ **The revised model is that there is little or no reabsorption in most tissues: fluid filters out and returns by lymphatics, and the barrier that matters is the endothelial glycocalyx with the subglycocalyx protein concentration, not the interstitial protein.**
+
+★ **Clinical consequences:** the glycocalyx is shed by ★ **sepsis, ischaemia-reperfusion, major surgery, hyperglycaemia, hypervolaemia and natriuretic peptide release from atrial stretch** — ★ **meaning that aggressive fluid loading itself damages the barrier that keeps fluid in the vessel.** ★ **Fluid begets oedema begets more fluid.**
+
+★ **The harms of a positive fluid balance are specific and dose-related: pulmonary oedema and prolonged ventilation; gut oedema with ileus and intra-abdominal hypertension; ★ renal interstitial oedema in an encapsulated organ causing venous congestion and worsening AKI; impaired wound healing; cerebral oedema; and raised mortality.** ★ **In ICU, a cumulative positive balance is an independent predictor of death.**
+
+★ **The four phases of fluid therapy (ROSE): Resuscitation** (minutes–hours, rapid boluses for life-threatening shock), ★ **Optimisation** (hours, titrated to dynamic indices), ★ **Stabilisation** (days, neutral balance, maintenance only), ★ **Evacuation / de-escalation** (days, ★ **active negative balance with diuretics or ultrafiltration**). ★ **Most ICU fluid harm comes from continuing to practise phase 1 during phases 3 and 4.**
+
+---
+
+**1.6 Renal and hepatic physiology in critical illness**
+
+**The kidney**
+
+★ Normal renal blood flow is about ★ **20–25 % of cardiac output** for roughly 0.5 % of body mass — ★ **the organ is perfusion-dependent by design.** GFR is ~125 mL/min; ★ **autoregulation holds GFR constant across a mean arterial pressure of roughly 80–180 mmHg**, and ★ **this range is shifted rightward in chronic hypertension — a "normal" MAP of 65 may be frankly ischaemic for a long-standing hypertensive kidney.**
+
+★ **Autoregulation depends on afferent arteriolar dilatation (prostaglandins) and efferent constriction (angiotensin II).** ★ **NSAIDs block the afferent mechanism and ACE inhibitors/ARBs block the efferent one — the combination with hypovolaemia is the classic "triple whammy" that precipitates AKI**, and all three are common in ward prescriptions.
+
+★ **Oliguria is a physiological response to hypovolaemia before it is a sign of renal injury.** ★ But also remember that ★ **AKI in critical illness is frequently non-oliguric, so a normal urine output does not exclude it.**
+
+★ **Venous congestion is as important as arterial perfusion.** ★ **The kidney sits in a capsule; a high central venous pressure raises renal venous pressure, reduces the transrenal perfusion gradient and causes congestive AKI.** ★ **In right-heart failure and in fluid overload, diuresis improves renal function — a fact that contradicts the reflex to give fluid for a rising creatinine.**
+
+★ **Creatinine is a late and misleading marker in critical illness:** it lags injury by 24–48 hours; ★ **it falls with muscle wasting, sepsis-reduced production and dilution by fluid, so a "normal" creatinine in a wasted, fluid-loaded patient can conceal a substantial fall in GFR.** ★ **Urine output is the earlier signal, and oliguria of < 0.5 mL/kg/h for 6 hours already meets the AKI definition.**
+
+★ **Dose adjustment is routine, but watch for ★ "augmented renal clearance" — young trauma, burns, neurosurgical and post-partum patients can run a creatinine clearance above 130 mL/min/1.73 m² and under-dose on standard antibiotics**, with treatment failure that looks like resistance.
+
+**The liver**
+
+★ Dual supply — ★ **about 75 % of flow from the portal vein (but only ~50 % of oxygen) and 25 % from the hepatic artery (~50 % of oxygen).** ★ **The hepatic arterial buffer response compensates for falls in portal flow, but it is abolished in sepsis**, leaving the liver vulnerable.
+
+★ **Hypoxic hepatitis ("shock liver")** — transaminases in the thousands within 24–48 hours of a hypotensive or hypoxic insult, peaking early and falling fast once perfusion is restored. ★ **It is a marker of the severity of the shock, not a primary liver disease.** ★ **Cholestasis of sepsis** gives a conjugated hyperbilirubinaemia out of proportion to the transaminases.
+
+★ **Consequences for prescribing and management:**
+- ★ **Reduced albumin raises the free fraction of highly protein-bound drugs** (phenytoin, warfarin, diazepam, ceftriaxone) — ★ **a "therapeutic" total phenytoin level in hypoalbuminaemia can represent a toxic free level.**
+- ★ **Reduced hepatic blood flow prolongs the effect of high-extraction drugs** — morphine, lignocaine, propranolol, midazolam.
+- ★ **Impaired synthesis** reduces clotting factors (★ **but a raised INR in liver disease does not mean the patient is auto-anticoagulated — anticoagulant factors fall too, and these patients clot as well as bleed; ★ do not correct an INR for its own sake**).
+- ★ **Reduced ureagenesis causes hyperammonaemia and encephalopathy**; ★ **reduced gluconeogenesis and glycogen stores cause hypoglycaemia — check glucose in any encephalopathic patient with liver disease.**
+- ★ **Reduced lactate clearance** means a lactate in liver failure reflects both production and failed clearance.
+
+---
+
+**Summary**
+
+- ★ **CaO₂ = (1.34 × Hb × SaO₂) + (0.003 × PaO₂)** — ★ **haemoglobin carries the oxygen; dissolved O₂ is ~1.5 %.** ★ **DO₂ = CO × CaO₂ × 10**, normal ~1,000 mL/min, with ★ **only three levers: CO, Hb, SaO₂.**
+- ★ **Normal extraction is 25 %, giving a 75 % reserve** — consumption stays supply-independent until the ★ **critical DO₂**, beyond which lactate rises. ★ **ScvO₂ 70–80 %; a low value means inadequate delivery or excess demand; a high value in sepsis may mean the tissue cannot extract.**
+- ★ **CO = HR × SV; SV = preload + afterload + contractility.** ★ **Preload is not CVP**, the Starling curve ★ **flattens**, and ★ **about half of unstable patients are not fluid responsive.**
+- ★ **The failing ventricle is afterload-sensitive**; ★ **RV failure is managed opposite to LV failure — avoid fluid, cut PVR, maintain systemic pressure.**
+- ★ **Peak ↑ with normal plateau = resistance; both ↑ = compliance.** ★ **Keep driving pressure (plateau − PEEP) ≤ 15.** ★ **A rising PaCO₂ in a tiring tachypnoeic patient is pre-arrest, not improvement.** ★ **Auto-PEEP: expiratory flow not reaching zero; treat by disconnecting and lengthening expiration.**
+- ★ Acid–base in six steps; ★ **Winter's formula (1.5 × HCO₃ + 8 ± 2)**; ★ **correct the anion gap for albumin (+2.5 per 10 g/L below 40)**; ★ **GOLDMARK** and ★ **USED CARP**; ★ **delta ratio 1–2 = pure high-gap.**
+- ★ **Lactate > 2 abnormal, > 4 severe; trend and clearance matter; adrenaline and salbutamol raise it without hypoperfusion.** ★ **Bicarbonate only for pH < 7.1 with compromise, hyperkalaemia, TCA overdose or severe normal-gap acidosis.**
+- ★ **Per litre: dextrose gives ~75 mL of plasma volume, crystalloid ~200–250 mL.** ★ **Saline causes hyperchloraemic acidosis and more AKI — prefer balanced solutions**, except in alkalosis, hyponatraemia and TBI.
+- ★ **The glycocalyx is shed by sepsis and by hypervolaemia itself; a cumulative positive balance independently predicts death.** ★ **ROSE: resuscitate, optimise, stabilise, evacuate.**
+- ★ **The kidney is perfusion- and congestion-dependent; creatinine lags and is diluted; watch for the NSAID + ACEi + hypovolaemia triple whammy and for augmented renal clearance.**
+- ★ **In liver failure: low albumin raises free drug levels, flow-dependent drugs last longer, a raised INR is not protective anticoagulation, and hypoglycaemia and hyperammonaemia must be sought.**
+
+---
+
+**Check your understanding**
+
+1. Patient A: Hb 15 g/dL, SaO₂ 80 %. Patient B: Hb 7 g/dL, SaO₂ 100 %. Calculate CaO₂ for each and say which has better oxygen content.
+2. A patient has ScvO₂ 55 %. List the four physiological causes and the bedside check for each.
+3. Why can a septic patient have a lactate of 6 mmol/L and an ScvO₂ of 85 % at the same time?
+4. Peak pressure has risen from 28 to 42 cmH₂O. Plateau is unchanged at 22. What is the problem and what do you do?
+5. Calculate driving pressure for Vt 420 mL, plateau 30, PEEP 12. Comment on it.
+6. A ventilated asthmatic becomes acutely hypotensive. State the two diagnoses to exclude first, and the immediate manoeuvre.
+7. ABG: pH 7.22, PaCO₂ 32, HCO₃⁻ 13, Na⁺ 139, Cl⁻ 100, albumin 18 g/L. Work through all six steps.
+8. How much plasma volume does one litre of 5 % dextrose provide, and why is it the wrong fluid in cerebral oedema?
+9. Give three reasons to prefer a balanced crystalloid to 0.9 % saline, and three situations where saline is still the better choice.
+10. Explain congestive AKI and why diuresis can improve renal function in a patient with a rising creatinine.
+11. What is the "triple whammy" and why does each component matter?
+12. A cirrhotic patient has INR 2.4 and is bleeding from a cannula site. Why is "correct the INR" the wrong frame, and what else do you consider?
+
+**Answers**
+
+1. ★ **Patient A: (1.34 × 15 × 0.80) + (0.003 × ~45) ≈ 16.1 + 0.1 = ~16.2 mL/dL.** ★ **Patient B: (1.34 × 7 × 1.0) + (0.003 × 100) ≈ 9.4 + 0.3 = ~9.7 mL/dL.** ★ **Patient A has substantially better oxygen content despite the alarming saturation**, because haemoglobin, not saturation, carries oxygen. ★ The oximeter would reassure you about B and alarm about A — the opposite of the truth.
+2. ★ **Low cardiac output** (check perfusion, capillary refill, echo, cardiac output monitor, response to a passive leg raise); ★ **low haemoglobin** (check Hb, look for bleeding); ★ **low arterial saturation** (check SpO₂ and a gas); ★ **raised consumption** (check for fever, shivering, agitation, pain, seizures and work of breathing — treat with antipyretics, sedation, analgesia, and ventilatory support to unload the respiratory muscles).
+3. ★ Because in septic shock the problem is not only delivery but ★ **extraction** — microcirculatory shunting and mitochondrial (cytopathic) dysfunction mean oxygen is delivered to the capillary but not taken up by the cell. ★ Venous blood therefore returns highly saturated **because** the tissue could not use the oxygen, while anaerobic metabolism continues and lactate rises. ★ A high ScvO₂ here is a marker of severity, not of adequacy — which is why ScvO₂ must always be read with lactate.
+4. ★ **A resistance problem** — the peak-to-plateau gap has widened from 6 to 20 while alveolar distending pressure is unchanged. ★ Causes: a blocked, kinked or bitten endotracheal tube, secretions, bronchospasm, water in the circuit, or a malpositioned tube. ★ **Act:** disconnect from the ventilator and hand-ventilate to assess resistance directly, pass a suction catheter to check tube patency and clear secretions, auscultate for wheeze, check the circuit and the bite block, treat bronchospasm, and confirm tube position. ★ A plateau that had also risen would instead have pointed to pneumothorax, oedema, consolidation or over-distension.
+5. ★ **ΔP = 30 − 12 = 18 cmH₂O**, which is ★ **above the target of ≤ 15 and associated with higher mortality.** Compliance is 420/18 ≈ 23 mL/cmH₂O — a stiff lung. ★ Reduce tidal volume towards 4–6 mL/kg predicted body weight, reassess PEEP (a recruitable lung may improve compliance and *lower* driving pressure at higher PEEP, while an over-distended one will worsen), ensure deep sedation or paralysis if the patient is fighting, consider prone positioning, and ★ exclude a stiff chest wall (obesity, ascites, abdominal hypertension) where oesophageal manometry would change the interpretation.
+6. ★ **Dynamic hyperinflation with auto-PEEP, and tension pneumothorax.** ★ **Immediate manoeuvre: disconnect the patient from the ventilator and allow a prolonged full exhalation** (with gentle chest compression if needed) — if the blood pressure recovers, auto-PEEP is confirmed. ★ Then reduce respiratory rate and tidal volume, lengthen expiratory time, accept permissive hypercapnia, treat bronchospasm, and examine and image for pneumothorax (decompressing immediately if clinically tensioning).
+7. ★ **(1) pH 7.22 — acidaemia.** ★ **(2)** HCO₃⁻ is low at 13 and moves with the pH → ★ **primary metabolic acidosis.** ★ **(3) Winter's: expected PaCO₂ = (1.5 × 13) + 8 ± 2 = 27.5 ± 2 (25.5–29.5).** Measured is 32 — ★ **higher than expected, so there is a superimposed respiratory acidosis**; this patient is not compensating adequately and may be tiring. ★ **(4) AG = 139 − (100 + 13) = 26** — raised. ★ **(5) Δ ratio = (26 − 12) / (24 − 13) = 14/11 = 1.27** → ★ **a pure high-anion-gap acidosis.** ★ **(6) Albumin correction:** albumin is 22 g/L below 40, so add ~5.5 → ★ **corrected AG ≈ 31**, confirming a substantial unmeasured-anion load. ★ **Conclusion: high-anion-gap metabolic acidosis with inadequate respiratory compensation (a second, respiratory, acidosis).** Pursue GOLDMARK — lactate, ketones, renal function, toxicology — and ★ **assess urgently for impending respiratory failure.**
+8. ★ **About 70–80 mL.** The glucose is metabolised, leaving free water that distributes across total body water, so roughly 28 of every 42 parts enters cells and only about one-fourteenth remains in plasma. ★ **In cerebral oedema it is actively harmful: free water lowers plasma osmolality, water moves down the osmotic gradient into brain cells, and intracranial pressure rises.** ★ Hypotonic fluids are contraindicated in brain injury.
+9. ★ **Prefer balanced:** avoids hyperchloraemic metabolic acidosis; avoids chloride-mediated renal afferent vasoconstriction and is associated with less AKI and less need for renal replacement; more physiological electrolyte composition (and avoids the strong-ion effect of a 154 mmol/L chloride load). ★ **Saline still preferred:** hypochloraemic metabolic alkalosis (e.g. after prolonged vomiting or diuretics); hyponatraemia where sodium must be given; ★ **traumatic brain injury, where the slight hypotonicity of Ringer's lactate (273 mOsm/L) is undesirable**; also where hyperkalaemia makes even the small potassium content of a balanced solution unwelcome, and where calcium-containing Ringer's is incompatible with a co-infused drug or blood product.
+10. ★ **The kidney is enclosed in a non-distensible capsule.** A high central venous pressure is transmitted to the renal veins, raising intracapsular pressure and ★ **reducing the arteriovenous perfusion gradient across the kidney**; interstitial oedema compresses tubules and peritubular capillaries. ★ The result is congestive AKI, in which renal function worsens from too much volume rather than too little. ★ **Diuresis or ultrafiltration lowers venous pressure, restores the gradient and improves urine output and creatinine** — which is why a rising creatinine in a fluid-overloaded, congested patient should prompt assessment of volume status (echo, IVC, CVP waveform, lung ultrasound) rather than a reflex bolus.
+11. ★ **An NSAID + an ACE inhibitor or ARB + hypovolaemia (or a diuretic).** ★ The NSAID blocks prostaglandin-mediated **afferent** arteriolar dilatation; the ACEi/ARB blocks angiotensin II-mediated **efferent** constriction; hypovolaemia removes the perfusion pressure that autoregulation was compensating for. ★ **Together they abolish both arms of glomerular autoregulation at the moment they are most needed, and glomerular filtration pressure collapses — a frequent, wholly preventable cause of AKI.**
+12. ★ Because in cirrhosis the liver's synthetic failure is **balanced**: pro-coagulant factors (II, V, VII, X) fall, but so do the anticoagulants (protein C, protein S, antithrombin), while von Willebrand factor rises and factor VIII is preserved. ★ **The INR measures only the pro-coagulant arm, so it does not predict bleeding and does not indicate auto-anticoagulation — these patients are at risk of thrombosis as well as haemorrhage, and correcting an INR with plasma mainly delivers volume, raising portal pressure and the risk of variceal bleeding and transfusion-related lung injury.** ★ **Instead consider:** viscoelastic testing (TEG/ROTEM) to find the actual defect; ★ **fibrinogen (keep > 1.5 g/L, as hypofibrinogenaemia is a real and correctable problem)**; platelet count and function; local haemostasis at the site; ★ **vitamin K if there is cholestasis or malnutrition**; renal failure and uraemic platelet dysfunction; sepsis-driven DIC; and ★ **treating the bleeding lesion rather than the laboratory number.**
+
+=== Unit 2 – Monitoring
+
+**What you will learn**
+
+By the end of this unit you will be able to:
+- Set up, zero, level and troubleshoot an ★ **arterial line**, and recognise over- and under-damping
+- Interpret ★ **ECG monitoring** in the ICU, including lead choice and artefact
+- State honestly what ★ **CVP** can and cannot tell you
+- Describe ★ **cardiac output monitoring** — thermodilution, PiCCO, oesophageal Doppler and echocardiography — and choose between them
+- Use ★ **capnography** for tube confirmation, CPR quality and ventilatory assessment
+- Apply ★ **POCUS** to the four questions it answers fastest in a shocked patient
+- Describe the basics of ★ **neuromonitoring**
+
+> **Why this matters to you** — ★ **A monitor does not treat anyone. It produces a number, and the number is only as good as the question you asked and the waveform behind it.** More patients are harmed in intensive care by the confident misreading of a monitor than by its absence: a CVP of 4 that triggers two unnecessary litres, a cardiac output number from a badly damped trace, a capnograph ignored during a cardiac arrest. ★ **The skill this unit teaches is to look at the waveform before you look at the number, and to know what each device physically measures.**
+
+---
+
+**2.1 Arterial pressure monitoring**
+
+★ **An arterial line gives you a continuous beat-to-beat pressure, a waveform rich in information, and painless repeated blood sampling.** It does not give you cardiac output or perfusion.
+
+**Indications** — any patient on vasoactive drugs; shock of any cause; frequent blood gases; wide swings in pressure expected (neurosurgery, aortic work); severe respiratory failure; where non-invasive cuff readings are unreliable (arrhythmia, obesity, severe vasoconstriction, cardiac arrest).
+
+**Sites** — ★ **radial** (first choice: superficial, collateral supply via the ulnar artery, low complication rate), ★ **femoral** (reliable in shock, more central and therefore more accurate when peripheral vasoconstriction is severe, higher infection risk), brachial (★ **an end artery — avoid where possible**), dorsalis pedis, axillary.
+
+★ **The modified Allen's test is poorly predictive and is no longer required**, but gross evidence of poor collateral supply should still deter you.
+
+**Setting it up correctly — the four steps that decide accuracy**
+
+1. ★ **Zero to atmosphere** — open the transducer to air at the reference level and press zero. ★ **This corrects for atmospheric pressure, and must be repeated at the start of each shift and whenever the readings look wrong.**
+2. ★ **Level the transducer at the phlebostatic axis** — the ★ **4th intercostal space in the mid-axillary line** (the level of the right atrium). ★ **Every 1 cm the transducer sits BELOW the axis adds about 0.74 mmHg; every 1 cm ABOVE subtracts the same.** ★ **A transducer taped to the bed rail instead of the patient will read dramatically wrong the moment the bed is raised** — a genuinely common cause of unnecessary vasopressor escalation.
+3. ★ **Check the dynamic response with the square-wave (fast-flush) test** — flush the line briskly and watch the oscillations that follow.
+4. ★ **Keep the pressure bag at 300 mmHg**, with continuous flush of 3–4 mL/h, and no air in the tubing.
+
+★ **The square-wave test and what it tells you:**
+
+| Result | Appearance | ★ Consequence | ★ Cause and fix |
+|---|---|---|---|
+| ★ **Optimally damped** | ★ **1–2 brisk oscillations before returning to baseline** | Accurate | — |
+| ★ **Over-damped** | ★ **No oscillation; a slurred, sluggish return** | ★ **Systolic reads falsely LOW, diastolic falsely HIGH, waveform loses the dicrotic notch; MAP stays roughly accurate** | ★ Air bubbles, clot, kinked line, compliant (soft) tubing, long tubing, low pressure bag, arterial spasm, partially occluded cannula. ★ **Aspirate and flush, remove bubbles, shorten/stiffen tubing, check the bag.** |
+| ★ **Under-damped** | ★ **Many oscillations (> 3), "ringing"** | ★ **Systolic reads falsely HIGH, diastolic falsely LOW, with overshoot spikes** | ★ Excessively stiff or long tubing, tachycardia, high-output states. ★ **Add a damping device; believe the MAP, not the systolic.** |
+
+★ **The practical rule: in a damped or ringing trace, the MAP remains the most reliable number. Titrate to MAP, not to systolic.**
+
+**Reading the arterial waveform**
+
+- ★ **Upstroke slope** reflects contractility (dP/dt) — a slurred, slow upstroke suggests poor contractility or aortic stenosis
+- ★ **Area under the systolic portion** relates to stroke volume
+- ★ **Dicrotic notch** marks aortic valve closure; ★ **a notch low on the downstroke suggests low systemic vascular resistance (vasodilated/septic); a high notch suggests high resistance**
+- ★ **Narrow pulse pressure** → low stroke volume, tamponade, severe aortic stenosis, hypovolaemia. ★ **Wide pulse pressure** → aortic regurgitation, sepsis, anaemia, hyperthyroidism, stiff aorta in the elderly
+- ★ **Pulsus paradoxus** (> 10 mmHg inspiratory fall in systolic) → ★ **tamponade, severe asthma, massive PE, constrictive pericarditis, hypovolaemia**
+- ★ **Pulsus alternans** (alternating strong and weak beats) → severe LV systolic failure
+- ★ **Systolic pressure variation / pulse pressure variation** → see dynamic preload assessment below
+
+★ **Dynamic preload assessment — the correct way to decide about fluid.**
+
+| Index | ★ Threshold suggesting fluid responsiveness | ★ Valid only when |
+|---|---|---|
+| ★ **Pulse pressure variation (PPV)** | ★ **> 13 %** | ★ **Fully mechanically ventilated, passive (no spontaneous effort), sinus rhythm, Vt ≥ 8 mL/kg, no severe RV failure, closed chest, no high-frequency or very high respiratory rate** |
+| ★ **Stroke volume variation (SVV)** | ★ **> 10–13 %** | As above |
+| ★ **Passive leg raise (PLR)** | ★ **≥ 10 % rise in stroke volume or cardiac output** | ★ **Valid in spontaneous breathing, arrhythmia and low tidal volumes — the most broadly applicable test** |
+| **End-expiratory occlusion test** | ≥ 5 % rise in CO after a 15-s hold | Ventilated patients who tolerate the hold |
+
+★ **The passive leg raise is the single most useful bedside test of fluid responsiveness**, because it works where PPV and SVV fail. ★ **Do it correctly: start semi-recumbent at 45°, then lower the trunk to horizontal and raise the legs to 45° using the bed, not by lifting the legs by hand** (pain and touch cause an adrenergic response that invalidates it). ★ **Measure the effect on stroke volume or cardiac output within 60–90 seconds, because the effect is transient** — ★ **and do not use blood pressure as the read-out: it is too insensitive.** ★ The great advantage is that it is a reversible, self-limiting "bolus" of about 300 mL of the patient's own blood, with nothing given.
+
+★ **Complications of arterial lines:** thrombosis and distal ischaemia, infection, haemorrhage (★ **exsanguination from an unnoticed disconnection — always keep the site visible and the alarms on**), pseudoaneurysm, arteriovenous fistula, nerve injury, and ★ **accidental intra-arterial drug injection, which can cause catastrophic limb ischaemia — label every arterial line clearly and never use it for drug administration.**
+
+---
+
+**2.2 ECG monitoring**
+
+**Lead configuration**
+
+| Configuration | ★ What it gives you |
+|---|---|
+| ★ **3-lead** | Leads I, II, III only. ★ Adequate for rate and gross rhythm; ★ **poor for ischaemia.** |
+| ★ **5-lead** | Leads I, II, III, aVR, aVL, aVF and one chest lead (usually V1 or V5). ★ **The ICU standard: V5 detects most LV ischaemia, V1 is best for rhythm and bundle branch morphology.** |
+| ★ **12-lead** | ★ Required for any diagnosis of ischaemia, infarction or complex arrhythmia. ★ **A monitor strip never substitutes for a 12-lead.** |
+
+★ **Electrode placement matters: V1 is 4th intercostal space at the right sternal edge; V5 is the 5th space in the anterior axillary line.** ★ **Misplaced limb leads are a leading cause of spurious axis and infarct patterns — a reversal of the arm leads inverts lead I, a finding frequently mistaken for dextrocardia.**
+
+**What ICU ECG monitoring is for**
+
+★ **Rate and rhythm**, ★ **ischaemia (ST-segment trending in the ST monitoring mode — enable it; most units never do)**, ★ **electrolyte effects**, ★ **drug effects and QT monitoring**, and ★ **pacing capture.**
+
+★ **Electrolyte patterns worth recognising instantly:**
+
+| Disturbance | ★ ECG |
+|---|---|
+| ★ **Hyperkalaemia** | ★ **Peaked T waves → flattened P waves and PR prolongation → wide QRS → sine wave → arrest.** ★ A widening QRS in a hyperkalaemic patient is a pre-arrest emergency needing immediate calcium. |
+| **Hypokalaemia** | ★ Flattened T, ★ **prominent U waves**, ST depression, long QT, ventricular ectopy and torsades |
+| ★ **Hypocalcaemia** | ★ **Long QT** |
+| **Hypercalcaemia** | ★ **Short QT**, J (Osborn) waves at extremes |
+| Hypomagnesaemia | Long QT, ★ **torsades — always give magnesium in torsades** |
+
+★ **The QT interval:** ★ **correct it (QTc = QT / √RR) and treat a QTc > 500 ms as a torsades risk.** ★ In ICU, the common culprits combine: amiodarone, haloperidol, ondansetron, macrolides, fluoroquinolones, antifungals, methadone — ★ **plus hypokalaemia, hypomagnesaemia, hypocalcaemia and bradycardia.** ★ **Check the QTc before and after starting any of these, and correct potassium and magnesium first.**
+
+★ **Artefact that is mistaken for arrhythmia:** shivering and tremor (mimics atrial flutter or VF), chest physiotherapy, patient movement, a 50 Hz mains interference pattern, electrode drying out, and ★ **CPR compressions.** ★ **The first and last question in any "arrhythmia" is: does the patient have a pulse and does the arterial trace show it?** ★ **Treat the patient, not the monitor — but never dismiss a malignant-looking rhythm without checking the patient.**
+
+---
+
+**2.3 Central venous pressure — and its limits**
+
+★ **CVP is the pressure in the superior vena cava / right atrium, measured with the transducer at the phlebostatic axis. Normal 2–8 mmHg.**
+
+★ **The single most important thing to know about CVP is that it does not predict fluid responsiveness.** Multiple systematic reviews have found essentially no relationship between a CVP value and whether cardiac output will rise with a fluid bolus — ★ **the correlation is close to that of a coin toss.** ★ **The physiological reason is that CVP is a pressure, while preload is a volume, and the relationship between them depends on ventricular compliance, intrathoracic pressure, intra-abdominal pressure and venous tone — all of which are abnormal and changing in the critically ill.**
+
+★ **"The patient's CVP is 5, so give fluid" is not a physiological statement.** ★ **Use dynamic indices instead (2.1).**
+
+★ **What CVP IS genuinely useful for:**
+
+- ★ **As a measure of venous congestion and the downstream pressure for organ perfusion** — ★ **a high CVP is harmful: it impedes renal and hepatic venous drainage and is independently associated with AKI and mortality.** ★ **CVP is better at telling you when to stop or remove fluid than when to give it.**
+- ★ **Waveform diagnosis** (below)
+- ★ Trends within a single patient when interpreted with everything else
+- ★ Calculating perfusion pressures: ★ **mean perfusion pressure = MAP − CVP**; ★ **abdominal perfusion pressure = MAP − IAP**; ★ **cerebral perfusion pressure = MAP − ICP**
+- ★ **ScvO₂ sampling** and safe administration of vasopressors and irritant drugs
+
+★ **Reading the CVP waveform:**
+
+| Wave | Cause | ★ Abnormality |
+|---|---|---|
+| ★ **a wave** | Atrial contraction | ★ **Absent in atrial fibrillation.** ★ **Large "cannon a waves" in complete heart block, junctional rhythm, VT — atrium contracting against a closed tricuspid valve.** ★ Large a waves also in tricuspid stenosis, pulmonary hypertension and RV hypertrophy |
+| **c wave** | Tricuspid bulging in early systole | — |
+| **x descent** | Atrial relaxation and downward pull of the annulus | ★ **Prominent in tamponade** |
+| ★ **v wave** | Atrial filling against a closed valve | ★ **Giant v waves in tricuspid regurgitation** (the trace becomes "ventricularised") |
+| **y descent** | Tricuspid opening and rapid ventricular filling | ★ **Absent or blunted in tamponade; steep and deep ("square root sign") in constrictive pericarditis and RV restriction** |
+
+★ **Pattern recognition that saves lives: a high CVP with a prominent x descent and an absent y descent, in a hypotensive patient with pulsus paradoxus, is tamponade until proven otherwise.**
+
+★ **Causes of a raised CVP:** fluid overload, right ventricular failure, pulmonary hypertension and PE, ★ **tension pneumothorax**, ★ **tamponade**, tricuspid disease, high PEEP or auto-PEEP, raised intra-abdominal pressure, SVC obstruction, and ★ **a transducer that is too low.**
+
+★ **Central line complications to know and prevent:** arterial puncture, pneumothorax and haemothorax, ★ **air embolism (position head-down for internal jugular and subclavian insertion and removal, and occlude the hub)**, arrhythmia from guidewire contact, thrombosis, ★ **catheter-related bloodstream infection** (see Unit 5 bundles), and ★ **guidewire retention — a never event; always account for the wire.** ★ **Ultrasound guidance is now the standard of care for internal jugular access and reduces complications substantially.**
+
+---
+
+**2.4 Cardiac output monitoring**
+
+★ **Know what each device measures, what it assumes, and when it lies.**
+
+| Method | How | ★ Advantages | ★ Limitations |
+|---|---|---|---|
+| ★ **Pulmonary artery catheter (thermodilution)** | Cold bolus injected into the RA; temperature change detected in the PA; ★ **area under the thermodilution curve is inversely proportional to CO** (Stewart–Hamilton) | ★ **Direct CO, PA pressures, PAOP, true SvO₂, RV function, PVR; the reference standard** | ★ **Invasive; no mortality benefit shown in general ICU populations; frequent measurement and interpretation error; ★ falsely high CO in tricuspid regurgitation and intracardiac shunt; complications include PA rupture, knotting, infarction and arrhythmia.** ★ Now reserved for selected cases — severe RV failure, pulmonary hypertension, complex shock, transplant and VAD work |
+| ★ **Transpulmonary thermodilution (PiCCO, VolumeView)** | Cold bolus into a central vein, detected by a thermistor-tipped **femoral arterial** catheter; calibrates a continuous pulse-contour analysis | ★ **CO plus volumetric preload (GEDV, ITBV), ★ extravascular lung water (EVLW) and ★ pulmonary vascular permeability index — the only bedside quantification of pulmonary oedema; continuous CO between calibrations** | ★ Needs a central vein **and** a femoral artery; ★ **recalibrate after any major haemodynamic change or vasopressor adjustment; pulse-contour accuracy degrades in arrhythmia, aortic regurgitation, IABP and severe vasoplegia** |
+| ★ **Uncalibrated pulse contour (FloTrac/Vigileo, LiDCOrapid)** | Derives SV from arterial waveform characteristics using a proprietary algorithm | ★ Needs only an arterial line; easy | ★ **Least reliable in exactly the patients who need it — vasoplegic shock and rapidly changing vascular tone; ★ absolutely dependent on a well-damped arterial trace** |
+| ★ **Oesophageal Doppler** | Probe in the oesophagus measures descending aortic blood velocity; ★ **stroke distance × a nomogram-derived aortic area = SV** | ★ Minimally invasive, rapid, excellent for ★ **trend and for guiding fluid challenges**; ★ corrected flow time (FTc) and peak velocity are useful | ★ **Assumes a fixed proportion of CO to the descending aorta; probe position-dependent and needs frequent refocusing; needs sedation; contraindicated in oesophageal disease** |
+| ★ **Echocardiography (TTE/TOE)** | Direct imaging; ★ **SV = LVOT area × LVOT VTI** | ★ **Diagnostic as well as quantitative — tells you WHY, not just how much: tamponade, RV failure, regional wall motion, valve lesions, hypovolaemia, LVOT obstruction.** ★ Non-invasive, repeatable | ★ **Intermittent, not continuous; operator-dependent; windows can be poor in ventilated, obese or post-surgical patients** |
+| **Bioreactance / bioimpedance** | Thoracic electrical signal changes | Fully non-invasive | ★ Unreliable in oedema, arrhythmia and movement; poor agreement in shock |
+
+★ **The decision that matters most is not which monitor but what question you are asking.** ★ **"Is the patient fluid responsive?" → passive leg raise with a stroke-volume read-out. "Why is this patient shocked?" → echocardiography. "Is the lung wet or is the chest wall stiff?" → EVLW or lung ultrasound. "Is the RV failing?" → echo or a PA catheter.**
+
+★ **No haemodynamic monitor has ever improved outcome by itself.** ★ **Outcome changes only when the monitor is attached to a protocol that changes treatment — the device is the thermometer, not the medicine.**
+
+---
+
+**2.5 Capnography**
+
+★ **Continuous waveform capnography is the single most information-dense, least-used monitor in acute care.** ★ **EtCO₂ (end-tidal CO₂): normal 35–45 mmHg, normally 2–5 mmHg below PaCO₂.**
+
+★ **Its four indispensable uses:**
+
+1. ★ **Confirming tracheal intubation — the standard of care.** ★ **A sustained waveform over six breaths confirms the tube is in the trachea; its absence means oesophageal intubation until proven otherwise.** ★ **Auscultation, chest rise, misting of the tube and an oximeter that is still reading are all unreliable — waveform capnography is not.** ★ Caveat: in cardiac arrest with no circulation there may be no CO₂ delivered to the lungs, so absence must be interpreted with that in mind — ★ **but in a patient with a cardiac output, no trace means no trachea.**
+2. ★ **Detecting displacement, disconnection and obstruction continuously** — ★ **a sudden loss of waveform is an emergency: check the tube, the circuit and the patient.**
+3. ★ **CPR quality and ROSC.** ★ **EtCO₂ during CPR reflects pulmonary blood flow and therefore the effectiveness of compressions. Aim for > 10 mmHg, ideally > 20 mmHg; a value persistently < 10 mmHg indicates inadequate compressions (or a futile resuscitation).** ★ **An abrupt rise to 35–40 mmHg is the earliest sign of return of spontaneous circulation and should prompt you to check for a pulse rather than interrupt compressions speculatively.** ★ Capnography also avoids pauses for pulse checks.
+4. ★ **Ventilatory assessment** — trending adequacy of ventilation in ventilated patients, in procedural sedation and in non-invasive ventilation, and ★ **detecting hypoventilation before desaturation** (an oximeter on supplemental oxygen is a late warning).
+
+★ **Reading the shape, not just the number:**
+
+| Pattern | ★ Meaning |
+|---|---|
+| ★ **Normal square wave** | Phase I baseline, II rapid upstroke, III alveolar plateau, then a sharp downstroke |
+| ★ **"Shark fin" (upsloping phase III)** | ★ **Obstructive disease — asthma, COPD, bronchospasm, or a partially obstructed tube.** ★ Watch it flatten as bronchodilators work — an objective response measure |
+| ★ **Sudden drop to zero** | ★ **Extubation, disconnection, complete obstruction, ventilator failure, or oesophageal placement** |
+| ★ **Sudden fall to a low but non-zero value** | ★ **A sudden fall in pulmonary blood flow — massive PE, cardiac arrest, severe hypotension, air embolism — or a leak around the cuff** |
+| ★ **Gradual rise** | Hypoventilation, rising CO₂ production (fever, sepsis, shivering, malignant hyperthermia), exhausted soda lime |
+| ★ **Gradual fall** | Falling cardiac output, hyperventilation, falling temperature, hypovolaemia |
+| ★ **Baseline fails to return to zero** | ★ **Rebreathing — faulty valve, exhausted absorber, inadequate expiratory time** |
+| ★ **Curare cleft (notch in the plateau)** | ★ Spontaneous diaphragmatic effort during mechanical ventilation — the patient is waking or neuromuscular blockade is wearing off |
+
+★ **The PaCO₂–EtCO₂ gradient widens with dead space.** ★ **A large gradient means alveolar dead space: pulmonary embolism, low cardiac output, hypovolaemia, high PEEP over-distension, severe lung disease.** ★ **Do not titrate ventilation to EtCO₂ alone in a patient with a wide gradient — correlate with an arterial gas first, then trend the EtCO₂.**
+
+---
+
+**2.6 Point-of-care ultrasound (POCUS)**
+
+★ **POCUS has become a core critical-care skill because it answers, in minutes and at the bedside, the questions that used to require a transfer, a chest film and a guess.**
+
+★ **The shocked patient: a structured scan (RUSH / FALLS / FATE approach) answers four questions.**
+
+| Question | ★ Look at | ★ Findings |
+|---|---|---|
+| ★ **1. Is the pump working?** | Subcostal, parasternal long and short axis, apical 4-chamber | ★ **Pericardial effusion with RA/RV diastolic collapse → tamponade. Dilated, poorly contracting LV → cardiogenic. Hyperdynamic, empty LV → hypovolaemia or vasoplegia. ★ RV larger than LV with septal flattening (D-sign) → acute RV strain / PE** |
+| ★ **2. Is the tank full, empty or leaking?** | IVC; lungs; abdomen (FAST) | ★ **Small collapsing IVC → likely hypovolaemia (in a spontaneously breathing patient). Plethoric non-collapsing IVC → congestion or obstruction. ★ B-lines bilaterally → interstitial oedema. Free fluid in Morison's pouch, splenorenal recess, pelvis → haemorrhage** |
+| ★ **3. Are the pipes intact?** | Aorta (abdominal and suprasternal); femoral and popliteal veins | ★ **Abdominal aortic aneurysm or dissection flap; DVT supporting a PE diagnosis** |
+| ★ **4. Is the lung the problem?** | Anterior, lateral and posterior zones | ★ **Absent lung sliding + absent B-lines + a lung point → pneumothorax (★ more sensitive than a supine chest film). Consolidation with air bronchograms → pneumonia. Pleural effusion → thoracocentesis target** |
+
+★ **Lung ultrasound signs to recognise:** ★ **lung sliding and seashore sign on M-mode (normal); stratosphere/barcode sign (no sliding — pneumothorax); the lung point (pathognomonic for pneumothorax); A-lines (normal, dry); B-lines — three or more in a field means interstitial syndrome, and bilateral diffuse B-lines means cardiogenic oedema or ARDS; a quad sign and sinusoid sign for effusion; hepatisation for consolidation.**
+
+★ **Caution on the IVC:** ★ **IVC diameter and collapsibility are weak predictors of fluid responsiveness on their own** — they are confounded by ventilation, raised intra-abdominal pressure, RV failure and PEEP. ★ **Use the IVC to generate a hypothesis, then test it with a passive leg raise.**
+
+★ **POCUS is also procedural:** ★ **vascular access (now standard for internal jugular), pleural and ascitic drainage, pericardiocentesis, lumbar puncture, confirming nasogastric tube and endotracheal tube position, and assessing gastric contents before intubation.**
+
+★ **Its limits must be stated plainly: POCUS is operator-dependent, answers focused binary questions rather than providing a comprehensive study, and a negative scan does not exclude disease.** ★ **It supplements, and does not replace, a formal echocardiogram or CT where those are indicated.**
+
+---
+
+**2.7 Neuromonitoring basics**
+
+| Modality | ★ What it measures | ★ Key numbers and uses |
+|---|---|---|
+| ★ **Clinical examination** | ★ **The most important neuromonitor there is** | ★ **GCS (eye 4, verbal 5, motor 6; score 3–15; ★ report the components, since the motor score carries most of the prognostic weight), pupil size and reactivity, lateralising signs, brainstem reflexes.** ★ Sedation interruption to allow examination, where safe |
+| ★ **Intracranial pressure (ICP)** | Pressure inside the cranium (external ventricular drain is the standard; intraparenchymal bolt is common) | ★ **Normal 5–15 mmHg; ★ treat sustained ICP > 20–22 mmHg.** ★ **CPP = MAP − ICP; target 60–70 mmHg.** ★ An EVD also allows therapeutic CSF drainage and sampling |
+| ★ **Pupillometry** | Quantitative pupillary light reflex (NPi) | ★ Objective, serial, independent of the observer; ★ **a falling NPi can precede a clinical change** |
+| ★ **Transcranial Doppler** | Flow velocity in basal cerebral arteries | ★ **Vasospasm after subarachnoid haemorrhage; non-invasive estimate of raised ICP and of cerebral circulatory arrest** |
+| ★ **Continuous EEG** | Cortical electrical activity | ★ **Non-convulsive status epilepticus — which is present in a significant minority of unexplained coma in ICU and is invisible without EEG; burst suppression titration; prognostication after cardiac arrest** |
+| ★ **Jugular venous oximetry (SjvO₂)** | Global cerebral oxygen extraction | ★ **Normal 55–75 %; < 55 % suggests ischaemia, > 75 % hyperaemia or infarction** |
+| ★ **Near-infrared spectroscopy (NIRS)** | Regional cerebral oxygen saturation | ★ Non-invasive trend monitor, chiefly in cardiac surgery and ECMO |
+| ★ **Processed EEG (BIS and similar)** | Depth of sedation index | ★ Mainly validated for ★ **titrating deep sedation and neuromuscular blockade** so that an awake, paralysed patient is never missed |
+
+★ **The Monro–Kellie doctrine underlies all of this: the skull is a fixed box containing brain, blood and CSF. An increase in any one must be matched by a decrease in another, or pressure rises. Compensation is initially effective and then abruptly exhausted** — ★ **which is why a patient with raised ICP looks stable and then deteriorates precipitously.**
+
+★ **Cushing's triad — hypertension, bradycardia and irregular respiration — is a late and ominous sign of raised ICP and impending herniation, not an early warning.**
+
+> **In India:** Monitoring capability varies enormously between a tertiary metropolitan ICU and a district hospital, and good practice is to ★ **exploit fully what is available rather than lament what is not.** ★ **Clinical examination, a well-levelled arterial line, waveform capnography and POCUS deliver the overwhelming majority of the decision-making value at a fraction of the cost of advanced cardiac output monitoring** — and POCUS in particular, with portable and handheld machines now widely affordable, has been transformative in Indian ICUs. ★ **ISCCM has published position statements on haemodynamic monitoring and on critical-care ultrasound, and runs structured certification courses in critical-care ultrasonography** — a realistic training route. Two practical cautions for Indian units: ★ **capnography is still not universally available and intubation is sometimes confirmed by auscultation alone — this is the single highest-yield monitoring gap to close, because an unrecognised oesophageal intubation is rapidly fatal**; and ★ **transducer levelling discipline is frequently poor on busy wards**, producing spurious hypotension and unnecessary vasopressors.
+
+---
+
+**Summary**
+
+- ★ **Zero to atmosphere, level at the phlebostatic axis (4th ICS, mid-axillary line), 300 mmHg bag, and do a square-wave test.** ★ **1–2 oscillations = optimal; none = over-damped (systolic falsely low); many = under-damped (systolic falsely high).** ★ **In doubt, titrate to MAP.**
+- ★ **PPV/SVV > 13 %/>10 % predict fluid responsiveness but only in a passive, ventilated, sinus-rhythm patient with Vt ≥ 8 mL/kg.** ★ **The passive leg raise works when those fail — do it with the bed, read stroke volume not blood pressure, within 60–90 seconds.**
+- ★ **5-lead with V5 is the ICU standard; a monitor strip never replaces a 12-lead.** ★ Know the hyperkalaemia sequence and ★ **treat QTc > 500 ms as a torsades risk after correcting K⁺ and Mg²⁺.**
+- ★ **CVP does not predict fluid responsiveness.** ★ It is useful for ★ **venous congestion, waveform diagnosis (cannon a waves, giant v waves, the tamponade x/y pattern), perfusion-pressure calculations and ScvO₂.**
+- Cardiac output: ★ **PA catheter is the reference but has no general mortality benefit; transpulmonary thermodilution adds EVLW; uncalibrated pulse contour fails in vasoplegia; oesophageal Doppler is good for trends; ★ echocardiography tells you *why*.** ★ **No monitor improves outcome unless it changes treatment.**
+- ★ **Waveform capnography confirms intubation, detects disconnection, guides CPR (> 10–20 mmHg; an abrupt rise to 35–40 means ROSC) and detects hypoventilation early.** ★ **Shark fin = obstruction; sudden zero = tube or circuit; sudden low = loss of pulmonary blood flow; raised baseline = rebreathing.** ★ **A wide PaCO₂–EtCO₂ gradient means dead space.**
+- ★ **POCUS answers four questions in shock — pump, tank, pipes, lung.** ★ **Absent sliding plus a lung point = pneumothorax; three or more B-lines = interstitial syndrome; RV > LV with a D-sign = acute RV strain.** ★ **The IVC generates a hypothesis; the leg raise tests it.**
+- ★ **Neuromonitoring starts with the examination.** ★ **ICP > 20–22 mmHg is treated; CPP = MAP − ICP, target 60–70.** ★ **Monro–Kellie explains the sudden decompensation; Cushing's triad is late.**
+
+---
+
+**Check your understanding**
+
+1. The arterial trace shows a sluggish return with no oscillations after a flush. Which numbers are wrong and in which direction, and what will you do?
+2. The bed has just been raised 20 cm with the transducer taped to the rail. What happens to the displayed pressure and by roughly how much?
+3. List the conditions under which PPV is a valid guide to fluid responsiveness, and name the test to use when they are not met.
+4. Describe how to perform a passive leg raise correctly, including the two commonest errors.
+5. Why is "CVP is 4, give fluid" not a physiological statement? Give two things CVP IS useful for.
+6. A hypotensive patient has a raised CVP with a prominent x descent and absent y descent. What is the diagnosis and the confirmatory test?
+7. During CPR the EtCO₂ reads 6 mmHg. What does that tell you and what do you do? It then suddenly rises to 38 mmHg — what has happened?
+8. A ventilated patient's capnograph shows a progressively upsloping plateau. What is it and how do you use it to assess treatment?
+9. Explain a widened PaCO₂–EtCO₂ gradient and give three causes.
+10. Name the four POCUS questions in shock and one key finding for each.
+11. Why are IVC diameter and collapsibility unreliable as a sole guide to fluid therapy?
+12. Define CPP and state the targets for ICP and CPP. Why does a patient with raised ICP deteriorate suddenly rather than gradually?
+
+**Answers**
+
+1. ★ **The trace is over-damped.** ★ **Systolic reads falsely LOW and diastolic falsely HIGH; the MAP remains approximately correct**, and the dicrotic notch is lost. ★ **Act:** inspect for air bubbles and flush them out, aspirate for clot and flush, check for kinks and for a partially occluded or positional cannula, shorten the tubing and ensure it is stiff (not compliant) tubing with minimal three-way taps, confirm the pressure bag is at 300 mmHg, and consider arterial spasm. ★ **Until it is fixed, titrate therapy to the MAP and confirm with a cuff.**
+2. ★ **The transducer is now 20 cm above the phlebostatic axis, so the displayed pressure falls by about 20 × 0.74 ≈ 15 mmHg.** ★ A true MAP of 75 will display as about 60 — ★ **a spurious hypotension that commonly triggers an unnecessary fluid bolus or vasopressor increase.** ★ Re-level to the 4th intercostal space in the mid-axillary line and re-zero.
+3. ★ **Valid only when: the patient is fully mechanically ventilated with no spontaneous effort; in sinus rhythm; tidal volume ≥ 8 mL/kg predicted body weight; no severe right ventricular failure; chest closed; respiratory rate not very high relative to heart rate; and no raised intra-abdominal pressure distorting the transmission.** ★ **When these are not met, use the passive leg raise** (or an end-expiratory occlusion test in a ventilated patient who tolerates a hold).
+4. ★ Start the patient **semi-recumbent at 45°**; then, ★ **using the bed, lower the trunk to horizontal while raising the legs to 45°**; ★ **measure stroke volume or cardiac output within 60–90 seconds**, taking a rise of ≥ 10 % as positive. ★ **Commonest errors: lifting the legs by hand** (pain and touch cause a sympathetic response that invalidates the test), and ★ **using blood pressure as the read-out instead of stroke volume or cardiac output** (too insensitive). A third is measuring too late, after the transient effect has passed.
+5. ★ Because CVP is a **pressure** and preload is a **volume**, and the relationship between them depends on ventricular compliance, intrathoracic pressure, intra-abdominal pressure and venous tone — all abnormal and changing in critical illness. ★ **Studies show essentially no predictive relationship between a CVP value and the cardiac output response to fluid.** ★ **CVP is useful for:** assessing ★ **venous congestion** (a high CVP impedes renal and hepatic venous drainage and is associated with AKI and death — it tells you when to **stop** fluid); ★ **waveform diagnosis** (cannon a waves, giant v waves, the tamponade pattern); also perfusion-pressure calculations (MAP − CVP) and ScvO₂ sampling.
+6. ★ **Cardiac tamponade** — the combination of a raised CVP, a prominent x descent and an absent or blunted y descent, with hypotension and pulsus paradoxus, is characteristic (filling occurs only during systolic atrial relaxation, not in diastole). ★ **Confirm with urgent echocardiography**, looking for a pericardial effusion with right atrial systolic and right ventricular diastolic collapse, a plethoric non-collapsing IVC, and respiratory variation in mitral and tricuspid inflow. ★ Treatment is pericardiocentesis or surgical drainage; ★ **give fluid and avoid intubation and positive-pressure ventilation if at all possible until the pericardium is drained.**
+7. ★ **An EtCO₂ of 6 mmHg indicates very low pulmonary blood flow — the compressions are not generating adequate circulation (or the resuscitation is futile).** ★ **Act:** change the compressor, correct hand position and ensure a depth of 5–6 cm at 100–120/min with full recoil, minimise interruptions, check for over-ventilation (which raises intrathoracic pressure and reduces venous return), and reconsider reversible causes. ★ **A sudden rise to 38 mmHg indicates return of spontaneous circulation** — complete the current compression cycle and check for a pulse at the next rhythm check rather than interrupting immediately.
+8. ★ **A "shark fin" pattern — loss of the flat alveolar plateau, indicating obstructive airflow limitation**: bronchospasm (asthma, COPD, anaphylaxis) or a partially obstructed endotracheal tube. ★ **Use it as an objective response measure: as bronchodilators take effect, the plateau flattens and the phase II upstroke steepens** — a visible, continuous measure of treatment effect that does not need a blood gas and does not depend on auscultation through a noisy chest.
+9. ★ The gradient reflects ★ **alveolar dead space — alveoli that are ventilated but not perfused**, so expired gas is diluted with CO₂-free gas and EtCO₂ falls below PaCO₂. ★ Three causes from: ★ **pulmonary embolism, low cardiac output or cardiac arrest, hypovolaemia, excessive PEEP causing over-distension and capillary compression, severe COPD or ARDS, and high airway pressures.** ★ Practical point: do not titrate ventilation to EtCO₂ alone when the gradient is wide — anchor it to an arterial gas, then trend.
+10. ★ **(1) Is the pump working?** — pericardial effusion with chamber collapse (tamponade), a dilated poorly contracting LV (cardiogenic), a hyperdynamic empty LV (hypovolaemia/vasoplegia), or ★ RV > LV with septal flattening (acute RV strain/PE). ★ **(2) Is the tank full, empty or leaking?** — IVC calibre and collapse, bilateral B-lines (oedema), free fluid on FAST (haemorrhage). ★ **(3) Are the pipes intact?** — abdominal aortic aneurysm or dissection flap, DVT. ★ **(4) Is the lung the problem?** — absent sliding with a lung point (pneumothorax), consolidation with air bronchograms, pleural effusion.
+11. ★ Because they are confounded by many of the conditions that coexist in critical illness: ★ **positive-pressure ventilation and the level of PEEP, spontaneous respiratory effort, raised intra-abdominal pressure, right ventricular failure and tricuspid regurgitation, and in the ventilated patient the direction of respiratory variation is reversed.** ★ Studies show poor discrimination for fluid responsiveness. ★ **Use the IVC to generate a hypothesis and then test it with a passive leg raise measured on stroke volume.**
+12. ★ **CPP = MAP − ICP.** ★ **Treat a sustained ICP above 20–22 mmHg; target a CPP of 60–70 mmHg.** ★ The sudden deterioration is explained by the ★ **Monro–Kellie doctrine**: the skull is a fixed container of brain, blood and CSF, so a rising volume is initially compensated by displacement of CSF and venous blood, keeping pressure nearly normal. ★ **Once that compensatory reserve is exhausted, the pressure–volume curve becomes almost vertical, so a tiny further increase in volume produces a large jump in pressure** — the patient appears stable and then herniates. ★ **Cushing's triad — hypertension, bradycardia, irregular respiration — marks that late phase, not an early one.**
+
+=== Unit 3 – Resuscitation
+
+**What you will learn**
+
+By the end of this unit you will be able to:
+- Run the ★ **ACLS algorithms** for shockable and non-shockable rhythms, with correct CPR metrics
+- Deliver ★ **post-cardiac-arrest care**, including targeted temperature management and prognostication timing
+- Perform ★ **airway management and rapid sequence intubation** safely in a critically ill patient
+- Recognise ★ **shock** early and classify it by mechanism
+- Prescribe ★ **fluid resuscitation** by indication, type, volume and end point
+- Choose and titrate ★ **vasopressors and inotropes** on physiological grounds
+
+> **Why this matters to you** — ★ **Resuscitation is the one area of medicine where the quality of the first ten minutes determines everything that follows, and where the evidence says the basics matter more than the sophistication.** The interventions that change survival in cardiac arrest are early recognition, ★ **high-quality chest compressions with minimal interruption**, and ★ **early defibrillation** — not the drugs. The interventions that change survival in shock are early recognition and source control, not the choice of vasopressor. ★ **This unit is about doing the few things that work, extremely well, under pressure.**
+
+---
+
+**3.1 Cardiac arrest and the ACLS algorithms**
+
+★ **The chain of survival: early recognition and call for help → early high-quality CPR → early defibrillation → advanced care and post-arrest care → recovery.** ★ **In-hospital, the first link is recognising deterioration before the arrest — most in-hospital arrests are preceded by hours of abnormal vital signs.**
+
+★ **CPR metrics — these are the numbers that save lives:**
+
+| Metric | ★ Target |
+|---|---|
+| ★ **Rate** | ★ **100–120 compressions per minute** |
+| ★ **Depth (adult)** | ★ **5–6 cm (at least 5, not more than 6)** |
+| ★ **Recoil** | ★ **Complete — do not lean on the chest between compressions** |
+| ★ **Chest compression fraction** | ★ **> 80 % of the resuscitation time spent compressing** |
+| ★ **Interruptions** | ★ **< 10 seconds, including for rhythm checks and intubation** |
+| ★ **Ventilation (unprotected airway)** | ★ **30:2** |
+| ★ **Ventilation (after advanced airway)** | ★ **Continuous compressions with 1 breath every 6 seconds (10/min)** |
+| ★ **Compressor change** | ★ **Every 2 minutes** (fatigue degrades quality before the compressor notices) |
+| ★ **EtCO₂ guide** | ★ **> 10 mmHg, ideally > 20 mmHg** |
+
+★ **Over-ventilation is a classic and lethal error: it raises intrathoracic pressure, reduces venous return and coronary perfusion pressure, and reduces survival.** ★ **Deliver only enough volume to see the chest rise, no faster than every 6 seconds.**
+
+**The shockable arm — VF and pulseless VT**
+
+1. ★ **Recognise the rhythm and defibrillate immediately** — ★ **biphasic 120–200 J per the manufacturer (or maximum if unknown); monophasic 360 J.**
+2. ★ **Resume compressions immediately after the shock without a pulse check** and continue for 2 minutes.
+3. ★ **Rhythm check at 2 minutes; shock again if still shockable.**
+4. ★ **Adrenaline 1 mg IV/IO after the SECOND shock, then every 3–5 minutes** (i.e. every other cycle). ★ In shockable rhythms adrenaline comes **after** the second shock; in non-shockable rhythms it is given **as soon as possible**.
+5. ★ **Amiodarone 300 mg IV after the THIRD shock, with a further 150 mg after the fifth** (lignocaine 1–1.5 mg/kg then 0.5–0.75 mg/kg is the alternative where amiodarone is unavailable).
+6. ★ Secure the airway without interrupting compressions; attach waveform capnography.
+7. ★ **Treat reversible causes throughout** (below).
+8. ★ Consider ★ **double sequential external defibrillation or changed pad vector in genuinely refractory VF**, and ★ **extracorporeal CPR (eCPR)** where a programme exists and the patient is a candidate.
+
+★ **Defibrillation practice:** ★ **pads in anterolateral (sternal–apical) or anteroposterior position; shave excessive hair; remove transdermal patches; keep pads clear of an implanted device by at least 8 cm; ensure nobody is touching the patient and oxygen is directed away; ★ charge the defibrillator WHILE compressions continue and pause only for the shock itself, keeping the hands-off time under 5 seconds.**
+
+**The non-shockable arm — PEA and asystole**
+
+1. ★ **Compressions immediately and continuously.**
+2. ★ **Adrenaline 1 mg IV/IO as soon as possible, then every 3–5 minutes.** ★ **Early adrenaline in non-shockable arrest is associated with better outcome.**
+3. ★ **Rhythm check every 2 minutes.**
+4. ★ **Confirm asystole is genuine** — check leads, gain and a second lead; ★ **fine VF can masquerade as asystole.**
+5. ★ **The entire management of PEA is the search for the cause** — ★ **PEA is a diagnosis to be made, not a rhythm to be shocked.** ★ Use POCUS during the rhythm-check pause to look for tamponade, RV dilatation, pneumothorax, hypovolaemia and cardiac standstill — ★ **but do not let the scan prolong the pause beyond 10 seconds; assign someone to call the time.**
+6. ★ **Atropine is no longer recommended in cardiac arrest.**
+
+★ **Reversible causes — the 4 Hs and 4 Ts:**
+
+| **4 Hs** | ★ Clue and treatment |
+|---|---|
+| ★ **Hypoxia** | ★ Confirm airway and oxygenation; capnography |
+| ★ **Hypovolaemia** | ★ History of bleeding or fluid loss; FAST; ★ **volume and blood, control haemorrhage** |
+| ★ **Hypo/hyperkalaemia and metabolic** | ★ Gas or point-of-care potassium; ★ **calcium chloride/gluconate, insulin-dextrose, bicarbonate for hyperkalaemia; potassium and magnesium for hypokalaemia** |
+| ★ **Hypothermia** | ★ Core temperature; ★ **rewarm; prolong the resuscitation — "not dead until warm and dead"** |
+
+| **4 Ts** | ★ Clue and treatment |
+|---|---|
+| ★ **Tension pneumothorax** | ★ Absent sliding on POCUS, high airway pressures, deviated trachea; ★ **immediate decompression — finger thoracostomy is more reliable than a needle in adults** |
+| ★ **Tamponade** | ★ Effusion with chamber collapse on POCUS, penetrating trauma, recent cardiac surgery; ★ **pericardiocentesis or thoracotomy** |
+| ★ **Toxins** | ★ History, pupils, ECG; ★ **specific antidotes — bicarbonate for TCA, lipid emulsion for local anaesthetic, naloxone, digoxin Fab, high-dose insulin for calcium-channel blocker** |
+| ★ **Thrombosis (coronary or pulmonary)** | ★ RV dilatation on POCUS, risk factors; ★ **thrombolysis for suspected massive PE — and if given, continue CPR for 60–90 minutes; PCI for coronary occlusion** |
+
+★ **Deciding to stop:** consider ★ **the duration of resuscitation, the initial rhythm, whether the arrest was witnessed and bystander CPR given, the cause and its reversibility, persistent asystole despite full ALS, EtCO₂ persistently below 10 mmHg after 20 minutes of good-quality CPR, comorbidity and the patient's known wishes.** ★ **Prolong the attempt in hypothermia, poisoning, pregnancy, thrombolysis given, drowning, and in children.** ★ **The decision belongs to the team leader, is made explicitly and out loud, and is documented with a time.**
+
+★ **Special situations in brief:** ★ **pregnancy — manual left uterine displacement, hands slightly higher on the sternum, and ★ perimortem caesarean delivery started by 4 minutes if there is no ROSC, for the mother's sake as much as the baby's**; ★ **trauma — treat the cause (haemorrhage control, bilateral thoracostomies, pelvic binder, blood) rather than relying on compressions and adrenaline**; ★ **hyperkalaemic arrest — calcium immediately and repeatedly**; ★ **local anaesthetic toxicity — 20 % lipid emulsion.**
+
+---
+
+**3.2 Post-cardiac-arrest care**
+
+★ **Returning a pulse is the beginning of the illness, not the end of it. The post-cardiac-arrest syndrome has four components: brain injury, myocardial dysfunction, a systemic ischaemia-reperfusion response resembling sepsis, and the persistent precipitating pathology.**
+
+★ **The immediate bundle after ROSC:**
+
+| Domain | ★ Target |
+|---|---|
+| ★ **Oxygenation** | ★ **Titrate FiO₂ to SpO₂ 94–98 %.** ★ **Avoid hyperoxia — it worsens reperfusion injury and is associated with higher mortality; do not leave the patient on 100 % oxygen.** |
+| ★ **Ventilation** | ★ **Normocapnia, PaCO₂ 35–45 mmHg.** ★ **Avoid hypocapnia, which causes cerebral vasoconstriction and worsens ischaemia; avoid hypercapnia, which raises ICP.** |
+| ★ **Circulation** | ★ **MAP > 65 mmHg (consider 80–100 in those with chronic hypertension or evidence of inadequate cerebral perfusion); treat with fluid, vasopressors and inotropes guided by echo.** ★ Expect ★ **myocardial stunning**, which is usually reversible over 24–72 hours |
+| ★ **Coronary reperfusion** | ★ **Immediate angiography for ST elevation or ongoing cardiogenic shock with suspected coronary cause; strongly consider it in out-of-hospital arrest with a shockable rhythm** |
+| ★ **Temperature** | ★ **Targeted temperature management — actively prevent fever, maintaining a constant temperature ≤ 37.5 °C for at least 72 hours.** ★ Current guidance emphasises ★ **fever prevention** over deep cooling; where hypothermia is used, 32–36 °C with slow controlled rewarming (≤ 0.25–0.5 °C/h) |
+| ★ **Glucose** | ★ **Treat hyperglycaemia, target roughly 7.8–10 mmol/L; ★ avoid hypoglycaemia absolutely** |
+| ★ **Seizures** | ★ **Treat clinical seizures; ★ obtain EEG in any patient who does not wake, because non-convulsive status is common and invisible** |
+| ★ **Sedation** | Short-acting agents, to allow neurological assessment |
+
+★ **Prognostication — the discipline that matters most and is most often got wrong.** ★ **Do not prognosticate for at least 72 hours after ROSC (longer if sedation, paralysis, hypothermia, renal or hepatic failure may be confounding the examination).** ★ **Use a multimodal approach and never a single finding:** ★ **bilaterally absent pupillary and corneal reflexes at ≥ 72 hours; bilaterally absent N20 somatosensory evoked potentials; a malignant EEG pattern; status myoclonus within 48 hours; very high neuron-specific enolase; and diffuse anoxic injury on CT or MRI.** ★ **A self-fulfilling prophecy is a real and documented harm: withdrawal of treatment based on an early, confounded examination.**
+
+---
+
+**3.3 Airway management and rapid sequence intubation**
+
+★ **Intubating a critically ill patient is not anaesthesia. The physiology is hostile: hypoxaemia with no reserve, hypovolaemia and vasoplegia that collapse with induction, acidosis dependent on a high minute ventilation, and a full stomach.** ★ **Peri-intubation cardiac arrest is a recognised and largely preventable event.**
+
+★ **Resuscitate before you intubate.** ★ **Correct hypovolaemia, start a vasopressor, and have one drawn up and running or immediately available — a fluid bolus and a prepared push-dose vasopressor prevent more harm than any choice of induction agent.**
+
+★ **Predicting difficulty:** ★ **MACOCHA** (Mallampati III–IV, obstructive sleep Apnoea, Cervical spine limitation, Opening of the mouth < 3 cm, Coma, Hypoxaemia, non-Anaesthetist operator) is validated in ICU; also ★ **LEMON** (Look, Evaluate 3-3-2, Mallampati, Obstruction, Neck mobility). ★ **Always plan for difficulty and verbalise the plan — A, B, C and D — before the drugs are given.**
+
+★ **The pre-intubation checklist:** ★ **suction working and to hand; two laryngoscopes (including a videolaryngoscope if available); tubes of two sizes with cuffs checked; a bougie; working IV access ×2; monitoring including waveform capnography; drugs drawn up and labelled, including a vasopressor; bag-valve-mask with PEEP valve; supraglottic airway as rescue; a front-of-neck access kit identified; the trolley at the correct height; the team briefed with roles named; and the plan for failure stated aloud.**
+
+★ **Pre-oxygenation — the step that buys you time:** ★ **high-flow oxygen or a tight-fitting mask with a reservoir for 3–5 minutes; ★ 20–25° head-up or reverse Trendelenburg; ★ consider non-invasive ventilation or high-flow nasal oxygen in the hypoxaemic patient; ★ apnoeic oxygenation with nasal cannulae at 15 L/min left on throughout the attempt.** ★ **In a shunted patient, pre-oxygenation will not achieve a high saturation — accept it, plan a short apnoea time, and have the rescue strategy ready.**
+
+★ **Positioning:** ★ **ear-to-sternal-notch alignment, with ramping in obesity.**
+
+★ **Rapid sequence induction — the drugs:**
+
+| Agent | ★ Dose | ★ Notes |
+|---|---|---|
+| ★ **Ketamine** | ★ **1–2 mg/kg IV** | ★ **The default induction agent for the haemodynamically unstable** — preserves sympathetic drive and airway reflexes, bronchodilates. ★ Note it is a direct myocardial depressant in the catecholamine-depleted, so hypotension can still follow |
+| ★ **Etomidate** | ★ **0.3 mg/kg IV** | ★ **Haemodynamically the most stable induction agent**; ★ **causes transient adrenal suppression — the clinical significance in a single dose remains debated, but many units avoid it in septic shock** |
+| ★ **Propofol** | 1–2 mg/kg (★ **much reduced, 0.5–1 mg/kg or less, in the critically ill**) | ★ **Causes vasodilatation and myocardial depression — dangerous in shock; a full anaesthetic dose in a hypovolaemic patient can cause arrest** |
+| ★ **Midazolam** | 0.1–0.3 mg/kg | Slow onset, unpredictable, hypotension |
+| ★ **Suxamethonium** | ★ **1–1.5 mg/kg** | ★ Fast on (45 s), fast off (6–10 min). ★ **Contraindicated in hyperkalaemia, burns and crush injury after ~24–48 hours, chronic denervation and neuromuscular disease, prolonged immobility, and a personal or family history of malignant hyperthermia** |
+| ★ **Rocuronium** | ★ **1.2 mg/kg for RSI** | ★ Equivalent intubating conditions at this dose; ★ **long duration (45–60 min) — which matters only if you have no plan for a failed airway; sugammadex reverses it** |
+
+★ **Cricoid pressure is no longer mandated** — the evidence does not support benefit and it can worsen the laryngoscopic view; ★ **if used, release it immediately if the view is poor.**
+
+★ **Confirm placement with waveform capnography in every case, and document it.** ★ **Then: secure the tube, note the depth at the teeth, set the ventilator (lung-protective from the first breath), start sedation and analgesia, obtain a chest radiograph, and insert a gastric tube.**
+
+★ **The failed airway:** ★ **follow the declared plan — optimise and limit attempts (no more than three by the most experienced operator), insert a supraglottic airway, maintain oxygenation by bag-mask with an oral airway and two-person technique, and declare "can't intubate, can't oxygenate" early and proceed to front-of-neck access (scalpel–bougie–tube cricothyroidotomy) without delay.** ★ **Deaths in airway management come from persisting with laryngoscopy, not from cutting the neck too early.**
+
+★ **The commonest post-intubation emergencies — DOPES:** ★ **D**isplacement, ★ **O**bstruction, ★ **P**neumothorax, ★ **E**quipment failure, ★ **S**tacked breaths (auto-PEEP). ★ **For sudden deterioration on a ventilator: disconnect from the ventilator, bag by hand with 100 % oxygen, feel the compliance, pass a suction catheter, check capnography, and examine and scan the chest.**
+
+---
+
+**3.4 Shock recognition**
+
+★ **Shock is inadequate tissue oxygen delivery relative to demand, with cellular dysfunction. It is a diagnosis of perfusion, not of blood pressure.**
+
+★ **Shock can exist with a normal blood pressure ("cryptic" or compensated shock) because vasoconstriction maintains pressure while flow falls — and a young patient can lose 30 % of blood volume before the systolic pressure falls at all.** ★ **Conversely a low blood pressure in a warm, lucid, well-perfused patient may not be shock.**
+
+★ **The three windows of perfusion — examine all three, at the bedside, before any monitor:**
+
+| Window | ★ What to look for |
+|---|---|
+| ★ **Skin** | ★ **Capillary refill time > 3 s (★ a validated resuscitation target), mottling (score the knee), cold peripheries with a sharp demarcation, sweating** |
+| ★ **Kidney** | ★ **Urine output < 0.5 mL/kg/h** |
+| ★ **Brain** | ★ **Altered mental state — agitation, confusion, drowsiness** |
+
+★ Add: ★ **lactate > 2 mmol/L, a widening base deficit, a low ScvO₂ (or a high one with high lactate), tachycardia, tachypnoea, and a narrow pulse pressure.**
+
+★ **The four mechanisms — and the key point that they frequently coexist:**
+
+| Type | ★ Mechanism | ★ CO | ★ SVR | ★ CVP/filling | ★ Examples |
+|---|---|---|---|---|---|
+| ★ **Hypovolaemic** | Loss of intravascular volume | ↓ | ↑ | ↓ | Haemorrhage, diarrhoea, burns, DKA, third-spacing |
+| ★ **Cardiogenic** | Pump failure | ↓ | ↑ | ★ **↑** | MI, arrhythmia, valve failure, myocarditis, drug overdose |
+| ★ **Obstructive** | Mechanical obstruction to filling or ejection | ↓ | ↑ | ★ **↑** | ★ **Tension pneumothorax, tamponade, massive PE, auto-PEEP** |
+| ★ **Distributive** | Vasodilatation and maldistribution | ★ **↑ or normal** | ★ **↓** | ↓ or normal | ★ **Sepsis, anaphylaxis, neurogenic, adrenal crisis, liver failure** |
+
+★ **Cardiogenic and obstructive shock look identical on the numbers — both give a low output with a high filling pressure. ★ Echocardiography separates them, and the distinction is urgent because obstructive shock is treated by a procedure (decompression, drainage, thrombolysis), not by an inotrope.**
+
+★ **Anaphylaxis deserves a separate reflex: ★ adrenaline 0.5 mg (0.5 mL of 1:1,000) intramuscularly into the anterolateral thigh, immediately, repeated at 5 minutes; lie the patient flat; large-volume fluid; and an adrenaline infusion for refractory cases.** ★ **Never stand the patient up.**
+
+★ **Neurogenic shock (high spinal cord injury): hypotension with ★ bradycardia and warm peripheries** — ★ **the absence of tachycardia distinguishes it from hypovolaemia, and the trap is to miss concurrent haemorrhage.**
+
+---
+
+**3.5 Fluid resuscitation**
+
+★ **Fluid is a drug: it has an indication, a dose, a route, a duration and a toxicity. Prescribe it as one.**
+
+★ **Indication — give fluid only when you believe both that the patient is fluid responsive and that increasing cardiac output will help.** ★ **Fluid responsiveness is not an indication to give fluid; a normal person is fluid responsive.**
+
+★ **The fluid challenge, done properly:** ★ **a defined volume (250–500 mL of crystalloid, or 4 mL/kg), given rapidly over 5–10 minutes, with a pre-defined measured end point, reassessed immediately.** ★ **If stroke volume rises by ≥ 10 % it was useful; if not, stop and do not repeat.** ★ **"Maintenance" infusions do not test anything and are a major source of cumulative overload.**
+
+★ **Choice of fluid:**
+
+- ★ **Balanced crystalloid (Ringer's lactate, Plasma-Lyte) for most resuscitation** — ★ **less hyperchloraemic acidosis and less AKI than 0.9 % saline**
+- ★ **0.9 % saline where there is hypochloraemic alkalosis, hyponatraemia requiring sodium, or traumatic brain injury** (avoiding the slight hypotonicity of Ringer's lactate)
+- ★ **Blood and blood products for haemorrhagic shock** — ★ **not crystalloid; in major haemorrhage use a balanced transfusion strategy (approximately 1:1:1 red cells, plasma and platelets), give tranexamic acid within 3 hours, prevent hypothermia and acidosis, and ★ control the bleeding — the only definitive treatment**
+- ★ **Albumin** — reasonable in cirrhosis with spontaneous bacterial peritonitis or large-volume paracentesis, and as a second-line resuscitation fluid in sepsis; ★ **contraindicated in traumatic brain injury, where it increased mortality**
+- ★ **Avoid hydroxyethyl starches entirely** — ★ **they increase AKI, renal replacement therapy and mortality**
+- ★ **5 % dextrose is not a resuscitation fluid**
+
+★ **End points — use a bundle, not one number:** ★ **a MAP target (usually > 65 mmHg, higher in chronic hypertension), lactate clearance, capillary refill time normalisation (an equally effective and cheaper target), urine output, mental state, and the disappearance of fluid responsiveness.** ★ **Stop when the patient is no longer fluid responsive, or when oxygenation or B-lines worsen — whichever comes first.**
+
+★ **In sepsis, roughly 30 mL/kg of crystalloid within the first 3 hours is the common starting recommendation, but it is a starting point and not a mandate: ★ in cardiogenic shock, severe RV failure, end-stage renal disease and severe ARDS, that volume can be harmful, and should be given in smaller titrated aliquots with reassessment.**
+
+---
+
+**3.6 Vasopressors and inotropes**
+
+★ **Choose the drug from the physiology you have measured, not from habit.**
+
+| Drug | ★ Receptors | ★ Effect | ★ Place in therapy |
+|---|---|---|---|
+| ★ **Noradrenaline (norepinephrine)** | ★ **α₁ ≫ β₁** | ★ Marked vasoconstriction, modest inotropy, little tachycardia | ★ **First-line vasopressor in septic, hypovolaemic (after volume), cardiogenic and most undifferentiated shock.** ★ Start 0.05–0.1 mcg/kg/min and titrate |
+| ★ **Adrenaline (epinephrine)** | α₁, β₁, β₂ | Inotropy, chronotropy, vasoconstriction, bronchodilatation | ★ **Cardiac arrest; anaphylaxis; second-line in septic shock; low cardiac output after cardiac surgery.** ★ **Raises lactate and glucose through β₂ effects — do not misread that lactate as worsening hypoperfusion** |
+| ★ **Vasopressin** | V₁ receptors (non-adrenergic) | Vasoconstriction without β effects | ★ **Added at a fixed 0.03 U/min to spare noradrenaline in septic shock; useful in vasoplegia and in acidosis where catecholamine responsiveness is reduced.** ★ Not titrated upwards; ★ risk of digital and mesenteric ischaemia |
+| ★ **Dobutamine** | ★ **β₁ > β₂** | ★ **Inotropy and vasodilatation (inodilator)** | ★ **Low cardiac output with adequate or high filling pressures — cardiogenic shock, septic cardiomyopathy.** ★ **Will drop the blood pressure; usually paired with noradrenaline** |
+| ★ **Milrinone** | Phosphodiesterase-3 inhibitor | Inotropy and marked vasodilatation; ★ **acts distal to the β receptor** | ★ **Useful in β-blocked patients and in RV failure (reduces PVR).** ★ **Renally cleared with a long half-life — accumulates in AKI** |
+| ★ **Dopamine** | Dose-dependent | — | ★ **No longer recommended as a first-line vasopressor: more arrhythmia and higher mortality than noradrenaline in cardiogenic shock.** ★ **"Renal-dose" dopamine does not protect the kidney and should not be used** |
+| ★ **Phenylephrine** | Pure α₁ | Vasoconstriction, reflex bradycardia | Niche: ★ **tachyarrhythmia where β stimulation is undesirable, or LVOT obstruction / hypertrophic cardiomyopathy** |
+| ★ **Levosimendan** | Calcium sensitiser | Inotropy without raising myocardial oxygen demand | Selected low-output states; long-acting metabolite |
+
+★ **Principles of use:**
+
+- ★ **Fill the tank before squeezing the pipes** — but ★ **do not withhold a vasopressor while giving fluid in profound hypotension; start them together and wean the vasopressor as volume is restored.** ★ A diastolic pressure below about 40 mmHg indicates vasoplegia and argues for starting a vasopressor early.
+- ★ **Give vasopressors through a central line wherever possible**; ★ **a dilute peripheral infusion into a large, well-sited, visible cannula is acceptable for a limited period while central access is obtained, with vigilance for extravasation.** ★ **Treat extravasation with phentolamine infiltration.**
+- ★ **Correct what blunts catecholamine response: acidosis (pH < 7.2), hypocalcaemia, hypoxia, hypothermia, hypoglycaemia, and adrenal insufficiency.** ★ **Consider hydrocortisone 200 mg/day in septic shock requiring escalating vasopressors.**
+- ★ **Higher doses are not automatically better: at a certain point you are trading organ perfusion for a number**, causing digital, mesenteric and renal ischaemia. ★ **Escalating vasopressor requirement is a signal to re-examine the diagnosis** — missed source, occult bleeding, tamponade, pneumothorax, abdominal compartment syndrome, adrenal crisis, or a mechanical problem.
+- ★ **Target a MAP of 65 mmHg in most patients, individualised upward in chronic hypertension and where there is evidence of inadequate organ perfusion at 65.**
+
+> **In India:** Resuscitation practice in Indian ICUs follows AHA and ERC guidance, with ★ **ISCCM** providing national position statements and training. Several practical realities deserve naming. ★ **Noradrenaline and adrenaline are inexpensive and widely available; vasopressin, milrinone and levosimendan are not always stocked, and dopamine remains over-used in smaller units despite the evidence against it** — ★ **a unit-level change from dopamine to noradrenaline as the default vasopressor is one of the highest-value, lowest-cost quality improvements available.** ★ **Etomidate availability varies; ketamine is widely available, cheap and is the appropriate default induction agent for the shocked patient in most Indian settings.** ★ **Waveform capnography remains inconsistently available — its absence is the single most important airway-safety gap.** ★ Cause-specific points: ★ **organophosphate poisoning requires atropine titrated to secretions and pralidoxime, with prolonged ventilation and awareness of the intermediate syndrome**; ★ **snakebite requires polyvalent antivenom, with adrenaline ready for anaphylaxis to the antivenom itself**; ★ **severe falciparum malaria requires parenteral artesunate and careful fluid balance, as these patients develop pulmonary oedema readily**; and ★ **blood product availability — particularly platelets and plasma for a 1:1:1 strategy — must be planned for in advance with the blood bank rather than discovered during a major haemorrhage.**
+
+---
+
+**Summary**
+
+- ★ **CPR: 100–120/min, 5–6 cm, full recoil, compression fraction > 80 %, interruptions < 10 s, change compressor every 2 minutes, EtCO₂ > 10–20 mmHg.** ★ **Over-ventilation kills.**
+- ★ **Shockable: shock first, resume compressions immediately, adrenaline after the 2nd shock then 3–5-minutely, amiodarone 300 mg after the 3rd.** ★ **Non-shockable: adrenaline as early as possible; PEA is a diagnosis to be found.**
+- ★ **4 Hs and 4 Ts in every arrest**; ★ **POCUS during the rhythm-check pause, without extending it.**
+- ★ **Post-ROSC: SpO₂ 94–98 % (no hyperoxia), PaCO₂ 35–45, MAP > 65, early angiography when indicated, ★ fever prevention ≤ 37.5 °C for 72 h, EEG if not waking, ★ and NO prognostication before 72 hours, by multimodal assessment.**
+- ★ **Resuscitate before you intubate**: vasopressor ready, pre-oxygenate head-up with apnoeic oxygenation, ★ **ketamine or etomidate in shock — not a full dose of propofol**, rocuronium 1.2 mg/kg or suxamethonium 1–1.5 mg/kg, ★ **confirm with waveform capnography**, declare the failed-airway plan aloud. ★ **DOPES for sudden deterioration.**
+- ★ **Shock is a perfusion diagnosis, not a pressure one** — ★ **examine skin, kidney and brain; lactate and capillary refill as targets.** ★ **Cardiogenic and obstructive look the same; echo separates them, and obstructive shock needs a procedure.**
+- ★ **Fluid is a drug: 250–500 mL over 5–10 min with a measured end point; stop when no longer fluid responsive.** ★ **Balanced crystalloid by default; blood for haemorrhage; ★ no starches; albumin not in TBI.**
+- ★ **Noradrenaline first-line; vasopressin to spare it; dobutamine for low output with good filling; ★ dopamine is not first-line and "renal-dose" dopamine does not work.** ★ **Correct acidosis, calcium and oxygenation before escalating, and read escalating requirement as a signal to re-examine the diagnosis.**
+
+---
+
+**Check your understanding**
+
+1. State the six CPR quality metrics with their target values.
+2. In VF, when is adrenaline given and when is amiodarone? Give both doses.
+3. Why is over-ventilation during CPR harmful?
+4. List the 4 Hs and 4 Ts with one bedside clue for each.
+5. A patient has ROSC and is on 100 % oxygen with SpO₂ 100 % and PaCO₂ 28. What two things are wrong and what are the targets?
+6. When may you prognosticate after cardiac arrest, and what modalities do you combine?
+7. You must intubate a patient with septic shock, BP 80/40, lactate 6. State your induction agent and dose, your paralytic and dose, and the two things you do before giving any drug.
+8. What does MACOCHA predict and what is DOPES used for?
+9. A young trauma patient has BP 120/100, HR 118, cold peripheries and a capillary refill of 4 s. Is this shock? Explain.
+10. Distinguish cardiogenic from obstructive shock on haemodynamic numbers, and say why the distinction is urgent.
+11. Describe a properly conducted fluid challenge, including the volume, time, end point and what you do with each result.
+12. A septic patient on noradrenaline 0.6 mcg/kg/min remains hypotensive with pH 7.14 and ionised calcium 0.82. What do you do, and what does escalating vasopressor requirement tell you?
+
+**Answers**
+
+1. ★ **Rate 100–120/min; depth 5–6 cm in an adult; complete recoil with no leaning; chest compression fraction > 80 %; interruptions < 10 seconds; compressor change every 2 minutes.** ★ (Ventilation 30:2 before an advanced airway, then continuous compressions with 1 breath every 6 seconds; EtCO₂ > 10 mmHg, ideally > 20.)
+2. ★ **Adrenaline 1 mg IV/IO after the SECOND shock, then every 3–5 minutes.** ★ **Amiodarone 300 mg IV after the THIRD shock, with a further 150 mg after the fifth.** ★ (In non-shockable rhythms adrenaline is given as early as possible instead.)
+3. ★ Because each positive-pressure breath raises intrathoracic pressure, which ★ **reduces venous return and therefore coronary and cerebral perfusion pressure during the decompression phase** — the phase in which the heart actually fills. ★ It also causes gastric insufflation and regurgitation. ★ Survival falls measurably; deliver only enough volume to see the chest rise, no more often than every 6 seconds.
+4. ★ **Hypoxia** (capnography, saturation, airway check); ★ **Hypovolaemia** (history of blood or fluid loss, FAST, flat IVC); ★ **Hypo/hyperkalaemia and metabolic** (point-of-care gas, ECG changes); ★ **Hypothermia** (core temperature). ★ **Tension pneumothorax** (absent lung sliding, high airway pressures, deviated trachea); ★ **Tamponade** (effusion with chamber collapse on POCUS, penetrating injury, recent cardiac surgery); ★ **Toxins** (history, pupils, ECG); ★ **Thrombosis** (dilated RV on POCUS, risk factors for PE or ACS).
+5. ★ **Hyperoxia and hypocapnia.** ★ Hyperoxia worsens reperfusion injury and is associated with higher mortality — ★ **titrate FiO₂ down to a target SpO₂ of 94–98 %.** ★ Hypocapnia causes cerebral vasoconstriction and worsens cerebral ischaemia — ★ **reduce minute ventilation to achieve a PaCO₂ of 35–45 mmHg.** ★ Both are extremely common in the first hour after ROSC and both are easily corrected.
+6. ★ **Not before 72 hours after ROSC, and later still if sedation, neuromuscular blockade, hypothermia, hepatic or renal failure may be confounding the examination.** ★ **Combine modalities and never rely on one:** bilaterally absent pupillary and corneal reflexes at ≥ 72 h; ★ **bilaterally absent N20 SSEPs**; a malignant EEG pattern; status myoclonus within 48 h; markedly elevated neuron-specific enolase; and diffuse anoxic injury on CT or MRI. ★ Early prognostication risks a self-fulfilling prophecy through premature withdrawal.
+7. ★ **Ketamine 1–2 mg/kg IV** (etomidate 0.3 mg/kg is the alternative; ★ **a full induction dose of propofol would be dangerous**) with ★ **rocuronium 1.2 mg/kg** (or suxamethonium 1–1.5 mg/kg if not contraindicated). ★ **Before any drug: (1) optimise the haemodynamics — a fluid bolus if fluid responsive and ★ a vasopressor running or a push-dose vasopressor drawn up and in hand; (2) pre-oxygenate properly, head-up 20–25° with a tight mask or HFNO/NIV and apnoeic nasal oxygen at 15 L/min, and complete the checklist with the team, stating the failed-airway plan aloud.**
+8. ★ **MACOCHA predicts difficult intubation in the ICU** (Mallampati III–IV, obstructive sleep Apnoea, Cervical spine limitation, mouth Opening < 3 cm, Coma, Hypoxaemia, non-Anaesthetist operator). ★ **DOPES is the checklist for sudden deterioration in a ventilated patient:** ★ **D**isplacement of the tube, ★ **O**bstruction, ★ **P**neumothorax, ★ **E**quipment failure, ★ **S**tacked breaths (auto-PEEP) — ★ the response is to disconnect, hand-ventilate with 100 % oxygen, assess compliance, suction, check capnography and examine/scan the chest.
+9. ★ **Yes — this is compensated ("cryptic") shock.** The systolic pressure is maintained by intense vasoconstriction, which is visible as the ★ **narrow pulse pressure (120/100 = 20 mmHg), cold peripheries and a capillary refill of 4 seconds.** ★ A young patient can lose up to 30 % of blood volume before the systolic pressure falls, so a "normal" blood pressure is falsely reassuring. ★ Act on the perfusion findings: look for haemorrhage, obtain blood, and do not wait for hypotension.
+10. ★ Both give a ★ **low cardiac output with high filling pressures (raised CVP) and a compensatory high SVR** — the numbers are indistinguishable. ★ **The distinction is urgent because the treatments are opposite in kind: cardiogenic shock needs inotropic and afterload support (and often revascularisation), while obstructive shock needs an immediate mechanical intervention — decompression of a tension pneumothorax, drainage of a tamponade, or thrombolysis/embolectomy for massive PE — and will not respond to an inotrope.** ★ **Echocardiography separates them in minutes.**
+11. ★ Give ★ **a defined volume — 250–500 mL of balanced crystalloid (or 4 mL/kg) — rapidly, over 5–10 minutes**, having first ★ **defined the end point you will measure (stroke volume or cardiac output, not blood pressure alone)** and taken a baseline. ★ **Reassess immediately.** ★ **If stroke volume rises ≥ 10 %, the challenge was useful and may be repeated while the patient remains responsive and while increasing output is still the goal. If it does not rise, stop — the patient is on the flat part of the Starling curve and further fluid produces only oedema.** ★ Also stop if oxygenation deteriorates or B-lines increase.
+12. ★ **Correct the modifiers before escalating the drug:** ★ **give calcium to correct the ionised hypocalcaemia (0.82 mmol/L markedly blunts catecholamine response and myocardial contractility)**, address the acidaemia by treating its cause and optimising ventilation (★ a pH below 7.2 substantially reduces vasopressor responsiveness), check and correct magnesium, phosphate, glucose, oxygenation and temperature, and ★ **consider hydrocortisone 200 mg/day and the addition of vasopressin 0.03 U/min to spare noradrenaline.** ★ **Escalating vasopressor requirement is a diagnostic signal, not merely a dosing problem** — re-examine for an uncontrolled source of sepsis, occult haemorrhage, tamponade, tension pneumothorax, abdominal compartment syndrome, bowel ischaemia, adrenal crisis or a drug error. ★ Echocardiography and a full re-examination are indicated.
+
+=== Unit 4 – Investigations
+
+**What you will learn**
+
+By the end of this unit you will be able to:
+- Interpret an ★ **arterial blood gas** by a fixed stepwise method, including oxygenation indices
+- Use ★ **lactate** correctly as a resuscitation marker, including its trend and its false positives
+- Read a ★ **chest radiograph in the ICU** systematically, including line and tube positions
+- Apply the common ★ **biomarkers** — procalcitonin, troponin, BNP, D-dimer — knowing what each does and does not tell you
+- Take ★ **microbiological samples** correctly, in the right order and at the right time
+- Calculate and use the ★ **severity scores** — APACHE II, SOFA, qSOFA, SAPS, NEWS2
+
+> **Why this matters to you** — ★ **In critical care, investigations are ordered in volume and interpreted in haste.** A troponin is sent on every breathless patient and then treated as though it means infarction; a D-dimer is sent on a septic patient and then triggers a CT; a procalcitonin is used to start antibiotics rather than to stop them; a chest film is reported as "ICU film, no acute change" without anyone checking that the endotracheal tube is 2 cm above the carina. ★ **The skill here is not knowing more tests — it is knowing precisely what each one measures, what makes it wrong, and what you will do differently once you have the result.** ★ **If the answer will not change your management, do not send it: every blood test in ICU also causes anaemia.**
+
+---
+
+**4.1 Arterial blood gas interpretation**
+
+★ **Use the same order every time.** The acid–base steps were covered in Unit 1; this section adds the oxygenation and sampling dimensions.
+
+★ **The full sequence:** ★ **(1) Is the sample valid? (2) Oxygenation. (3) pH. (4) Primary disorder. (5) Compensation. (6) Anion gap, corrected for albumin. (7) Delta ratio. (8) Electrolytes, glucose, lactate and haemoglobin. (9) Does it fit the patient?**
+
+**Is the sample valid?**
+
+★ **Check before you act on it:** ★ **air bubbles** (raise PaO₂ towards 150 mmHg and lower PaCO₂); ★ **venous contamination** (a low PaO₂ with a saturation that does not match the pulse oximeter — a common cause of a panicked, unnecessary escalation); ★ **delay in analysis without icing** (ongoing leucocyte metabolism lowers PaO₂ and pH and raises PaCO₂ and lactate, ★ markedly so in leucocytosis); ★ **excess heparin** (dilutes and lowers PaCO₂ and bicarbonate); ★ **a clotted sample**; ★ **the wrong FiO₂ recorded**; and ★ **a sample taken from the arm with the blood-pressure cuff or downstream of an infusion.**
+
+★ **The cardinal rule: if the gas does not fit the patient, repeat the gas before you treat it.**
+
+**Oxygenation indices**
+
+| Index | ★ Formula | ★ Interpretation |
+|---|---|---|
+| ★ **P/F ratio** | ★ **PaO₂ (mmHg) / FiO₂ (fraction)** | ★ **Normal > 400. ★ ARDS (Berlin) with PEEP ≥ 5: mild 200–300, moderate 100–200, severe < 100** |
+| ★ **A–a gradient** | ★ **PAO₂ − PaO₂**, where ★ **PAO₂ = FiO₂ × (Patm − 47) − PaCO₂/0.8** | ★ **Normal ≈ (age/4) + 4 on room air. ★ A raised gradient means shunt or V/Q mismatch; a normal gradient with hypoxaemia means hypoventilation or a low inspired oxygen** |
+| ★ **Oxygenation index** | ★ **(FiO₂ × mean airway pressure × 100) / PaO₂** | ★ Incorporates ventilator pressure; used in severe ARDS and paediatrics; ★ **> 25 is severe, > 40 suggests consideration of ECMO** |
+| ★ **SpO₂/FiO₂ ratio** | SpO₂ / FiO₂ | ★ Non-invasive surrogate; ★ **S/F 235 ≈ P/F 200; S/F 315 ≈ P/F 300** — useful where gases are limited |
+
+★ **The P/F ratio's weakness is that it is altitude- and PEEP-dependent and is distorted at high FiO₂.** ★ **Always record the PEEP and FiO₂ with it; a P/F of 150 on PEEP 5 and on PEEP 15 are different diseases.**
+
+★ **The five causes of hypoxaemia, and how to separate them:**
+
+| Cause | ★ A–a gradient | ★ Responds to oxygen? | Example |
+|---|---|---|---|
+| ★ **Hypoventilation** | ★ **Normal** | ★ **Yes** | Opioids, neuromuscular weakness, exhaustion |
+| ★ **Low inspired FiO₂** | Normal | Yes | Altitude, equipment failure |
+| ★ **V/Q mismatch** | Raised | ★ **Yes** | Pneumonia, COPD, asthma, PE |
+| ★ **Shunt** | Raised | ★ **No or poorly — the defining feature** | ★ **Consolidation, collapse, ARDS, pulmonary oedema, intracardiac shunt** |
+| ★ **Diffusion limitation** | Raised | Yes | Fibrosis, emphysema |
+
+★ **A patient whose hypoxaemia does not improve with a rise in FiO₂ has a shunt, and shunt is treated by recruiting lung (PEEP, positioning, drainage, physiotherapy, prone position) — not by more oxygen.** ★ **Pouring FiO₂ into a shunt causes absorption atelectasis and worsens it.**
+
+**Venous gas as a substitute**
+
+★ **A venous gas is adequate for pH, bicarbonate, base excess, lactate, potassium, sodium and haemoglobin** (pH ~0.03–0.05 lower, bicarbonate ~1–2 mmol/L higher than arterial). ★ **It is NOT adequate for PaO₂ and is unreliable for PaCO₂ in shock** (where the venous–arterial CO₂ gap widens). ★ **Use a venous gas to screen and an arterial gas when oxygenation or precise CO₂ matters.**
+
+★ **The venous–arterial CO₂ gap (Pv-aCO₂)** — ★ **normal < 6 mmHg; a gap > 6 mmHg suggests inadequate cardiac output to clear CO₂ even when ScvO₂ looks acceptable**, and is a useful adjunct in deciding whether flow is sufficient.
+
+---
+
+**4.2 Lactate**
+
+★ Covered physiologically in Unit 1; here is how to use it.
+
+★ **As a diagnostic marker:** ★ **lactate > 2 mmol/L defines septic shock when it persists after adequate fluid resuscitation with vasopressors needed to maintain MAP ≥ 65 mmHg; > 4 mmol/L identifies a high-mortality group and should trigger a full sepsis response even in a normotensive patient** ("cryptic shock").
+
+★ **As a resuscitation target:** ★ **aim for lactate clearance of ≥ 10–20 % every 2 hours, or normalisation within 24 hours.** ★ **The trend is the signal; a single value is a snapshot.**
+
+★ **Equivalence worth knowing: capillary refill time-guided resuscitation performs at least as well as lactate-guided resuscitation and may cause less fluid administration** — ★ **a finding of real importance where point-of-care lactate is unavailable or expensive.**
+
+★ **The false positives that cause over-resuscitation — read these carefully, because each one leads to fluid and vasopressors being given to a patient who does not need them:** ★ **adrenaline and salbutamol infusions (β₂-mediated glycolysis — extremely common in ICU)**, ★ **seizures and shivering**, ★ **severe exertion or agitation**, ★ **liver failure (reduced clearance)**, ★ **metformin**, ★ **thiamine deficiency**, ★ **alkalosis**, ★ **malignancy**, ★ **propofol infusion syndrome**, ★ **linezolid and antiretrovirals**, and ★ **a tourniquet-held or delayed sample.**
+
+★ **A lactate that fails to fall despite apparently adequate resuscitation demands a diagnostic re-think, not more fluid: look for an uncontrolled source, mesenteric ischaemia, occult haemorrhage, tamponade, a compartment syndrome, or one of the type B causes above.**
+
+---
+
+**4.3 The chest radiograph in the ICU**
+
+★ **The ICU film is almost always supine, antero-posterior, taken at an unknown degree of inspiration on a patient who cannot cooperate — and every one of those facts changes what you see.**
+
+★ **Technical consequences you must allow for:** ★ **the AP projection magnifies the heart, so cardiomegaly cannot be assessed reliably; ★ supine positioning spreads pleural fluid posteriorly as a vague haze rather than a meniscus, so a large effusion can be missed; ★ supine pneumothorax collects anteriorly and medially — look for the deep sulcus sign, a lucent upper abdomen, and an unusually sharp cardiac or diaphragmatic border, not for an apical line; ★ rotation and poor inspiration create spurious mediastinal widening and basal opacity.**
+
+★ **A fixed reading sequence, every time:**
+
+1. ★ **Details** — correct patient, date, time, projection, and ★ **comparison with the previous film** (★ the single most informative step in a serial ICU film)
+2. ★ **Lines and tubes** — before the lungs. ★ **This is where the actionable findings usually are.**
+3. **Airway** — trachea central, carina, main bronchi
+4. **Breathing** — lung fields zone by zone, compared side to side; pleura
+5. **Circulation** — heart size (with the AP caveat), mediastinal contours, vessels
+6. **Diaphragm** — contours, free gas beneath
+7. **Everything else** — bones, soft tissues, subcutaneous emphysema, surgical devices
+
+★ **Line and tube positions — know every number:**
+
+| Device | ★ Correct position | ★ Malposition to look for |
+|---|---|---|
+| ★ **Endotracheal tube** | ★ **Tip 3–5 cm above the carina with the head in neutral (roughly at the level of the clavicles / T2–T4)** | ★ **Right main bronchus intubation (left lung collapse); too high (risk of extubation); ★ the tube moves up to 2 cm with neck flexion and extension** |
+| ★ **Central venous catheter** | ★ **Tip in the lower SVC, at or just above the cavo-atrial junction (around the level of the carina)** | ★ **Too deep (right atrium or ventricle — arrhythmia and perforation), in the azygos vein, crossing to the opposite innominate vein, in the internal jugular pointing upwards, or ★ in the artery** |
+| ★ **Nasogastric tube** | ★ **Tip below the left hemidiaphragm, bisecting the carina and staying in the midline** | ★ **Coiled in the oesophagus, or ★ in the bronchial tree — a never event if fed through; ★ pH testing < 5.5 or radiography must confirm before the first feed** |
+| **Pulmonary artery catheter** | Tip in a proximal pulmonary artery, no more than 2 cm beyond the hilum | Too distal (pulmonary infarction), coiled, knotted |
+| **Intercostal drain** | Side holes all within the pleural cavity; apical for air, basal for fluid | Last side hole outside the chest wall, kinked, in the fissure, intraparenchymal |
+| **Tracheostomy** | Tip in the mid-trachea, half the tracheal width | Too long, impinging on the wall, displaced |
+| **IABP** | Tip just distal to the left subclavian origin | Too high (occluding the subclavian or carotid), too low (occluding renal arteries) |
+| **Pacing wire** | Tip at the RV apex | Displaced, perforated |
+
+★ **Patterns to recognise:**
+
+- ★ **Cardiogenic oedema** — ★ upper-lobe diversion, ★ **Kerley B lines, peribronchial cuffing, a bat's-wing perihilar distribution, pleural effusions, and often an enlarged heart**; changes quickly with treatment
+- ★ **ARDS** — ★ **bilateral, patchy, peripheral and gravity-independent infiltrates, with a normal heart size and usually no effusions**; ★ **changes slowly**; ★ air bronchograms common
+- ★ **Pneumonia** — focal consolidation with air bronchograms, often lobar or segmental
+- ★ **Atelectasis** — ★ **volume loss**: raised hemidiaphragm, mediastinal shift **towards** the opacity, crowded ribs — ★ **the key discriminator from consolidation, which does not lose volume**
+- ★ **Pleural effusion (supine)** — a generalised increased density of the hemithorax with preserved vascular markings, blunting of the costophrenic angle, and apical capping
+- ★ **Tension pneumothorax** — ★ **mediastinal shift AWAY, depressed hemidiaphragm, hyperlucency; ★ this is a clinical diagnosis to be treated before the film**
+
+★ **Lung ultrasound outperforms the supine chest radiograph for pneumothorax, pleural effusion, consolidation and interstitial oedema, is radiation-free and repeatable.** ★ **Where both are available, ultrasound is the better first test for these questions; the film retains its place for line and tube position.**
+
+---
+
+**4.4 Biomarkers**
+
+★ **No biomarker makes a diagnosis. Each shifts a probability, and each has a specific set of conditions in which it is misleading.**
+
+**Procalcitonin (PCT)**
+
+★ **Rises within 3–6 hours of a bacterial insult, peaks at 12–24 hours, half-life 24 hours.** ★ **Normal < 0.05 ng/mL; < 0.5 suggests bacterial infection is unlikely; > 2 ng/mL suggests significant bacterial infection or sepsis.**
+
+★ **Its evidence-based use is to STOP antibiotics, not to start them.** ★ **A PCT-guided discontinuation protocol (stop when PCT falls by ≥ 80 % from peak or to < 0.5 ng/mL) safely shortens antibiotic courses and reduces mortality.** ★ **Never withhold antibiotics from a patient with suspected septic shock because the procalcitonin is low.**
+
+★ **False positives:** ★ **major surgery and trauma, burns, cardiogenic shock and after cardiac arrest, pancreatitis, severe AKI, prolonged severe stress, malaria, and the first days of life.** ★ **False negatives:** ★ **early infection (before the rise), localised infection such as an abscess or empyema, endocarditis, and some atypical and viral pathogens.**
+
+**Troponin (hs-cTn)**
+
+★ **A marker of myocyte injury, not of mechanism.** ★ **Most raised troponins in the ICU are NOT type 1 myocardial infarction.**
+
+★ **Type 1 MI** = atherothrombotic plaque event. ★ **Type 2 MI** = supply–demand mismatch (tachyarrhythmia, hypotension, hypoxaemia, anaemia, sepsis). ★ **Non-ischaemic myocardial injury** = myocarditis, Takotsubo, pulmonary embolism, severe heart failure, sepsis, cardiac contusion, cardioversion, ablation, chemotherapy. ★ **Chronic elevation** = chronic kidney disease, structural heart disease.
+
+★ **Interpretation requires a rise and/or fall on serial sampling plus clinical, ECG or imaging evidence of ischaemia.** ★ **A single elevated troponin in a septic patient is expected, is prognostically significant, and is usually not an indication for antiplatelets, anticoagulation or angiography** — ★ **treating it as an MI in this setting causes bleeding.**
+
+**Natriuretic peptides (BNP / NT-proBNP)**
+
+★ **Released in response to ventricular wall stretch.** ★ **Their chief strength is their NEGATIVE predictive value: a low BNP largely excludes heart failure as the cause of breathlessness.**
+
+★ **Raised also in:** ★ **AKI and CKD (NT-proBNP is renally cleared and is substantially elevated in renal failure), age, atrial fibrillation, pulmonary embolism, pulmonary hypertension, sepsis, ARDS and right ventricular strain of any cause.** ★ **Lowered in obesity** — ★ **a "normal" BNP in an obese patient may conceal heart failure.**
+
+**D-dimer**
+
+★ **A fibrin degradation product — highly sensitive, extremely non-specific.** ★ **Its only sound use is to EXCLUDE venous thromboembolism in a patient with a LOW or intermediate pre-test probability, using an age-adjusted threshold (age × 10 µg/L above 50 years).**
+
+★ **In the ICU it is raised in almost everyone** — sepsis, surgery, trauma, malignancy, pregnancy, DIC, AKI, liver disease, recent thrombolysis, prolonged immobility. ★ **Sending a D-dimer on a critically ill patient generates an unnecessary CT pulmonary angiogram and contrast load, and it cannot exclude PE when the pre-test probability is high.** ★ **If you genuinely suspect PE in a critically ill patient, image.**
+
+**Others in common ICU use**
+
+★ **CRP** — slow (peaks at 48 h), non-specific; useful only as a trend. ★ **Lactate** (4.2). ★ **Blood culture** (4.5). ★ **1,3-β-D-glucan and galactomannan** for invasive fungal disease. ★ **NGAL and TIMP-2·IGFBP7** as early AKI biomarkers — available but not yet routine. ★ **Ammonia** in encephalopathy (★ **must be taken free-flowing, on ice, and analysed immediately — a tourniquet or delay falsely raises it**). ★ **Cortisol** for adrenal insufficiency (★ a random cortisol < 275 nmol/L in shock supports it). ★ **Ferritin** — ★ **extremely high values (> 10,000 µg/L) should prompt consideration of haemophagocytic lymphohistiocytosis, a diagnosis frequently missed in "refractory sepsis".**
+
+---
+
+**4.5 Microbiological sampling**
+
+★ **The single most consequential rule: take cultures BEFORE antibiotics — but do not delay antibiotics in septic shock to obtain them.** ★ **In septic shock, every hour of delay to effective antibiotics increases mortality; cultures should be obtained within minutes, in parallel, not in sequence.** ★ **If obtaining a sample will take more than about 45 minutes, give the antibiotic.**
+
+★ **Blood cultures:**
+
+- ★ **At least two sets (each set = one aerobic + one anaerobic bottle) from two separate peripheral sites, by separate venepunctures.**
+- ★ **Volume is the most important determinant of yield: 8–10 mL per bottle in an adult.** ★ **Under-filling is the commonest reason a culture fails to grow.**
+- ★ **Disinfect the skin with 2 % chlorhexidine in 70 % alcohol and allow it to DRY**; ★ disinfect the bottle tops too.
+- ★ **Taking cultures through an existing central line increases contamination** — ★ **but paired central and peripheral cultures are specifically useful for diagnosing catheter-related bloodstream infection: a ★ differential time to positivity of ≥ 2 hours in favour of the catheter sample indicates the line is the source.**
+- ★ Do not routinely repeat cultures daily; repeat for persistent fever, *S. aureus* or candidaemia (★ **where clearance must be documented**), or a change in clinical course.
+
+★ **Respiratory samples:** ★ **endotracheal aspirate** (simple, adequate for most ventilator-associated pneumonia, semi-quantitative threshold ≥ 10⁵ CFU/mL); ★ **bronchoalveolar lavage** (≥ 10⁴ CFU/mL) and ★ **protected specimen brush** (≥ 10³ CFU/mL) for greater specificity. ★ **Distinguish colonisation from infection — a positive aspirate in an afebrile patient with a clear film and no gas exchange deterioration is colonisation, and treating it drives resistance.**
+
+★ **Urine** — ★ **from the sampling port of a freshly placed catheter, never from the drainage bag.** ★ **Asymptomatic bacteriuria in a catheterised patient must not be treated** (except in pregnancy and before urological instrumentation).
+
+★ **Other samples:** ★ **CSF** (cell count, protein, glucose with a paired blood glucose, Gram stain, culture, and PCR panels — ★ **do not delay antibiotics for a CT or an LP in suspected bacterial meningitis**); ★ **pleural and ascitic fluid** (★ **inoculate ascitic fluid into blood culture bottles at the bedside to raise the yield in spontaneous bacterial peritonitis, and send a cell count — ★ > 250 neutrophils/mm³ is diagnostic**); ★ **wound and tissue — ★ a tissue biopsy or deep aspirate is far superior to a superficial swab, which mostly grows colonisers**; ★ **catheter tips** only when infection is suspected; ★ **stool for *C. difficile* toxin** (★ **only on diarrhoeal stool — never test formed stool, and never test for cure**).
+
+★ **Practical discipline:** ★ **label at the bedside, state the antibiotic already given and the suspected site on the request, transport promptly (blood cultures to the incubator within 2 hours; CSF immediately and never refrigerated), and ★ talk to the microbiologist** — ★ **a conversation with the laboratory changes management more often than an extra test.**
+
+---
+
+**4.6 Severity scores**
+
+★ **Severity scores are designed to describe populations, benchmark units and stratify research. ★ They are not designed to decide the fate of an individual patient, and must never be used alone to withhold or withdraw treatment.**
+
+| Score | ★ What it does | ★ Key features |
+|---|---|---|
+| ★ **APACHE II** | ★ **Mortality prediction from the first 24 hours** | ★ **12 physiological variables + age + chronic health; 0–71; ★ calculated from the WORST value in the first 24 hours; needs a diagnostic category weighting.** ★ Widely used and widely mis-stated; APACHE III and IV are more accurate but proprietary |
+| ★ **SOFA** | ★ **Describes and TRACKS organ dysfunction** | ★ **Six organ systems — respiratory (P/F), coagulation (platelets), liver (bilirubin), cardiovascular (MAP and vasopressor dose), CNS (GCS), renal (creatinine or urine output) — each scored 0–4; total 0–24.** ★ **Repeated daily; ★ a rising SOFA is a worse sign than a high admission SOFA.** ★ **An acute rise of ≥ 2 points defines sepsis in Sepsis-3** |
+| ★ **qSOFA** | ★ **A bedside prompt, not a diagnostic test** | ★ **Respiratory rate ≥ 22, altered mentation (GCS < 15), systolic BP ≤ 100 mmHg; ★ 2 or more identifies higher risk.** ★ **Poorly sensitive — ★ a qSOFA of 0 does NOT exclude sepsis, and it must not be used as a screening tool to rule out** |
+| ★ **SAPS II / SAPS 3** | Mortality prediction | European equivalent of APACHE; SAPS 3 uses data from the first hour of admission |
+| ★ **NEWS2** | ★ **Ward-based deterioration detection** | ★ **Respiratory rate, oxygen saturation (with a separate scale for hypercapnic respiratory failure), supplemental oxygen, systolic BP, pulse, consciousness (ACVPU) and temperature.** ★ **A score ≥ 5, or 3 in any single parameter, triggers urgent review; ≥ 7 triggers an emergency response.** ★ **This is the score that actually prevents ICU admissions and in-hospital arrests** |
+| ★ **MODS, LODS** | Organ dysfunction description | Alternatives to SOFA |
+| ★ **Specific scores** | — | ★ **Ranson/BISAP (pancreatitis), Child-Pugh and MELD (liver), GCS and FOUR (neurological), Glasgow-Blatchford and Rockall (GI bleed), CURB-65 (pneumonia), Wells and PESI (PE), KDIGO (AKI), CAM-ICU and ICDSC (delirium), RASS (sedation), Braden (pressure injury), CPIS (VAP)** |
+
+★ **Three rules for using scores honestly:**
+
+1. ★ **A score describes probability for a group, not destiny for a person.** A predicted mortality of 70 % means 30 of 100 such patients live.
+2. ★ **Garbage in, garbage out** — scores are frequently miscalculated (★ **using an admission value instead of the worst value, omitting the diagnostic weighting in APACHE II, scoring GCS in a sedated patient**). ★ **For a sedated patient, score the GCS as it was before sedation or as estimated off sedation, and state what you did.**
+3. ★ **Trend beats snapshot.** ★ **A SOFA rising over three days carries more information than any single admission score.**
+
+★ **Their legitimate uses:** case-mix adjustment and unit benchmarking (★ **standardised mortality ratio = observed deaths / predicted deaths — the central ICU quality indicator**), research stratification, resource planning and triage frameworks, audit, and ★ **structured communication with families about likely trajectory, always with the uncertainty stated.**
+
+> **In India:** Several practical points shape investigation in Indian ICUs. ★ **Point-of-care blood gas and lactate are not universally available**, which makes ★ **capillary refill time, urine output and mental state even more valuable as resuscitation targets — and the evidence supports capillary-refill-guided resuscitation as non-inferior to lactate-guided.** ★ **Procalcitonin is relatively expensive and is often used to start rather than to stop antibiotics, which is the wrong way round and wastes its value** — ★ its highest-value application in India is antibiotic de-escalation in a setting with very high antimicrobial resistance. ★ **ICMR publishes annual antimicrobial resistance surveillance data and national treatment guidelines for antimicrobial use**, and ★ **every unit should prescribe from its own local antibiogram rather than from a textbook**, because resistance patterns vary sharply between institutions. ★ **Carbapenem-resistant Enterobacterales, MDR *Acinetobacter* and *Klebsiella* are endemic in many Indian ICUs**, which raises the stakes on taking proper cultures before antibiotics. ★ Diagnostic reflexes worth building: ★ **in an undifferentiated febrile critically ill patient, send malaria rapid test and smear, dengue NS1 and serology, scrub typhus IgM, leptospira serology and blood cultures for enteric fever, alongside the routine sepsis work-up — and consider tuberculosis in any subacute presentation, including TB meningitis and disseminated TB with a high ferritin.** ★ ISCCM provides Indian consensus guidance on sepsis and on severity scoring; ★ **APACHE II and SOFA remain the most widely used scores in Indian units and in INDICAPS, the Indian ICU epidemiology study.**
+
+---
+
+**Summary**
+
+- ★ **ABG in a fixed order, starting with "is the sample valid?"** ★ Air bubbles, venous contamination, delay without ice and excess heparin all falsify it — ★ **if the gas does not fit the patient, repeat it.**
+- ★ **P/F ratio: ARDS mild 200–300, moderate 100–200, severe < 100 — always with the PEEP and FiO₂ recorded.** ★ **A–a gradient separates hypoventilation (normal gradient) from shunt and mismatch (raised).**
+- ★ **Hypoxaemia that does not improve with FiO₂ is a shunt — treat it by recruiting lung, not by more oxygen.**
+- ★ **Venous gas is fine for pH, bicarbonate, lactate and electrolytes; useless for PaO₂.** ★ **A Pv-aCO₂ gap > 6 mmHg suggests inadequate flow.**
+- ★ **Lactate > 2 abnormal, > 4 high risk; aim for ≥ 10–20 % clearance per 2 hours.** ★ **Adrenaline, salbutamol, seizures, shivering, liver failure, metformin and thiamine deficiency raise it without hypoperfusion.** ★ **Capillary refill-guided resuscitation is at least as good.**
+- ★ **Read the ICU film in a fixed sequence and look at lines and tubes FIRST.** ★ **ETT 3–5 cm above the carina; CVC tip at the cavo-atrial junction; NG tube below the left hemidiaphragm, confirmed before feeding.** ★ **Supine pneumothorax: deep sulcus sign, not an apical line.** ★ **Atelectasis loses volume and pulls the mediastinum towards it; consolidation does not.**
+- ★ **Procalcitonin is for STOPPING antibiotics, not starting them.** ★ **Most raised troponins in ICU are type 2 injury, not type 1 MI — treating them as MI causes bleeding.** ★ **BNP's value is its negative predictive value, and it is lowered by obesity and raised by renal failure.** ★ **D-dimer has no place in a critically ill patient with high pre-test probability — image instead.**
+- ★ **Cultures before antibiotics, but never delay antibiotics in septic shock.** ★ **Two sets, two sites, 8–10 mL per bottle — volume determines yield.** ★ **Differential time to positivity ≥ 2 hours implicates the line.** ★ **Distinguish colonisation from infection; do not treat asymptomatic bacteriuria; a tissue sample beats a swab.**
+- ★ **APACHE II predicts from the worst first-24-hour values; SOFA tracks organ dysfunction daily and a rise of ≥ 2 defines sepsis; ★ qSOFA is a prompt and cannot rule sepsis out; ★ NEWS2 is the ward score that prevents arrests.** ★ **Scores describe groups, never decide an individual's treatment.**
+
+---
+
+**Check your understanding**
+
+1. A gas shows PaO₂ 148 on FiO₂ 0.4 in a patient who looks terrible with SpO₂ 86 %. What do you suspect and what do you do?
+2. Calculate the P/F ratio for PaO₂ 76 mmHg on FiO₂ 0.6, and classify it. What two further pieces of information must you record?
+3. A hypoxaemic patient's PaO₂ barely changes when FiO₂ is increased from 0.4 to 0.8. What is the mechanism and what is the correct treatment?
+4. Which values can you take from a venous gas, and which must you not? What is the Pv-aCO₂ gap used for?
+5. A septic patient on an adrenaline infusion has a lactate that has risen from 3 to 4.5 mmol/L. Give two possible interpretations and how you would distinguish them.
+6. On a supine ICU film, what four signs suggest a pneumothorax, and why is an apical lucency not one of them?
+7. State the correct radiographic position for an endotracheal tube, a central venous catheter and a nasogastric tube.
+8. How do you distinguish atelectasis from consolidation on a chest radiograph?
+9. A patient with septic shock has a procalcitonin of 0.3 ng/mL. Do you withhold antibiotics? What is procalcitonin's proper use?
+10. A ventilated septic patient has a troponin of 450 ng/L. Classify the likely mechanism and explain why treating this as an MI may harm them.
+11. Describe correct blood culture technique, including the single most important determinant of yield, and explain differential time to positivity.
+12. Contrast APACHE II, SOFA, qSOFA and NEWS2 by what each is designed to do. Why must a score never decide withdrawal of treatment?
+
+**Answers**
+
+1. ★ **An air bubble in the sample (or venous contamination of a different kind) — the PaO₂ has been dragged towards the ~150 mmHg of room air, and it is incompatible with an SpO₂ of 86 %.** ★ The mismatch between the gas and the oximeter is the clue. ★ **Act: repeat the sample, expelling all air immediately after sampling, capping it, and analysing it promptly; do not change the FiO₂ or the ventilator on the strength of the suspect result.** ★ The general rule: if the gas does not fit the patient, repeat the gas before treating it.
+2. ★ **P/F = 76 / 0.6 = 127** — ★ **moderate ARDS (100–200) by the Berlin definition, provided PEEP is ≥ 5 cmH₂O.** ★ You must also record ★ **the PEEP** (the definition requires PEEP ≥ 5, and a given P/F on PEEP 5 and PEEP 15 represent very different disease) ★ **and the FiO₂ itself with the altitude/barometric context** — the ratio is distorted at high FiO₂ and at altitude.
+3. ★ **Shunt** — blood passing from the right to the left side of the circulation without encountering ventilated alveoli, as in consolidation, lobar collapse, ARDS, pulmonary oedema or an intracardiac shunt. ★ Oxygen cannot help blood that never meets a ventilated alveolus, which is why the response to FiO₂ is the defining feature. ★ **Treatment is to recruit or restore ventilation to that lung: appropriate PEEP, prone positioning, drainage of effusion or pneumothorax, physiotherapy and suction for collapse, treating the oedema or pneumonia — and ★ avoiding a very high FiO₂, which causes absorption atelectasis and worsens the shunt.**
+4. ★ **Valid on a venous gas: pH (about 0.03–0.05 lower than arterial), bicarbonate (1–2 mmol/L higher), base excess, lactate, potassium, sodium, chloride, glucose and haemoglobin.** ★ **Not valid: PaO₂ (useless), and PaCO₂ is unreliable in shock.** ★ **The Pv-aCO₂ gap (normal < 6 mmHg) is used to assess the adequacy of cardiac output — a widened gap indicates flow insufficient to wash out CO₂, and is a useful adjunct when ScvO₂ looks acceptable but perfusion is doubtful.**
+5. ★ **(1) Worsening tissue hypoperfusion** — an uncontrolled source, new bleeding, mesenteric ischaemia, tamponade or inadequate resuscitation. ★ **(2) A β₂-mediated rise from the adrenaline itself**, which drives aerobic glycolysis and raises lactate without any hypoperfusion. ★ **Distinguish by examining the three perfusion windows (capillary refill, urine output, mental state), checking ScvO₂ and the Pv-aCO₂ gap, echocardiography, and — most directly — by observing what happens to the lactate if adrenaline is substituted with or spared by noradrenaline.** ★ Do not reflexively give more fluid on the lactate alone.
+6. ★ **The deep sulcus sign (an abnormally deep, lucent costophrenic sulcus); an unusually lucent upper abdomen or hemithorax; an abnormally sharp cardiac, mediastinal or diaphragmatic border (air outlining it); and visualisation of the anterior junctional line or a double-diaphragm sign.** ★ **An apical lucent line is not expected because in a supine patient air collects anteriorly and medially — the least dependent region — rather than at the apex**, which is why the classic erect appearance is absent and why the supine film misses pneumothoraces that lung ultrasound detects readily.
+7. ★ **Endotracheal tube: tip 3–5 cm above the carina with the head in neutral** (roughly clavicular level, T2–T4) — remembering it moves up to 2 cm with neck flexion and extension. ★ **Central venous catheter: tip in the lower SVC at or just above the cavo-atrial junction, approximately at the level of the carina** — not in the right atrium or ventricle. ★ **Nasogastric tube: following the midline, bisecting the carina, with the tip clearly below the left hemidiaphragm** — and confirmed by aspirate pH < 5.5 or radiograph before any feed or drug is given.
+8. ★ **By volume loss.** ★ **Atelectasis loses volume: the hemidiaphragm is raised, the mediastinum and trachea shift TOWARDS the opacity, the ribs are crowded, and the fissures are displaced towards it.** ★ **Consolidation preserves volume: no shift (or shift away if there is an associated effusion), normal rib spacing, and prominent air bronchograms.** ★ Both may show air bronchograms, so the volume signs are the discriminator.
+9. ★ **No — do not withhold antibiotics.** ★ **In suspected septic shock, antibiotics are given within the first hour regardless of procalcitonin; a low PCT does not exclude sepsis** (it is falsely low in early infection, localised abscess or empyema, endocarditis and some atypical organisms). ★ **Procalcitonin's evidence-based use is to STOP antibiotics** — discontinuing when it falls by ≥ 80 % from peak or to < 0.5 ng/mL safely shortens courses and reduces mortality, which is its highest-value application in a high-resistance setting.
+10. ★ **Most likely type 2 myocardial infarction or non-ischaemic myocardial injury** — supply–demand mismatch from tachycardia, hypotension, hypoxaemia and anaemia, together with sepsis-related myocardial injury — ★ **not a type 1 atherothrombotic event.** ★ **Harm from mistreating it:** dual antiplatelet therapy and anticoagulation in a septic, often thrombocytopenic, coagulopathic patient cause bleeding; transfer for angiography destabilises a critically ill patient and adds contrast load to an injured kidney. ★ **The correct response is to treat the mismatch — control rate, restore perfusion pressure, correct hypoxaemia and anaemia — and to interpret serial troponins alongside the ECG and echocardiography.**
+11. ★ **At least two sets (aerobic + anaerobic in each) from two separate peripheral venepuncture sites; skin disinfected with 2 % chlorhexidine in 70 % alcohol and allowed to dry; bottle tops disinfected; ★ 8–10 mL per bottle in an adult — ★ volume is the single most important determinant of yield, and under-filling is the commonest reason a culture fails to grow; labelled at the bedside and to the incubator within 2 hours.** ★ **Differential time to positivity: paired cultures drawn simultaneously from the central catheter and a peripheral vein; if the catheter sample turns positive ≥ 2 hours before the peripheral one, the catheter is the source of the bloodstream infection** — a finding that justifies removing the line.
+12. ★ **APACHE II** — ★ predicts hospital mortality for a population from the **worst** physiological values of the first 24 hours plus age and chronic health. ★ **SOFA** — ★ describes and **tracks** organ dysfunction across six systems, scored daily; an acute rise of ≥ 2 points defines sepsis. ★ **qSOFA** — ★ a three-item **bedside prompt** to identify patients at higher risk; it is insufficiently sensitive and **cannot be used to rule sepsis out.** ★ **NEWS2** — ★ a **ward-based deterioration** trigger driving escalation thresholds (≥ 5, or 3 in one parameter, or ≥ 7). ★ **A score must never decide withdrawal because it expresses a probability for a group, not a prediction for the individual** — a 70 % predicted mortality means 30 in 100 survive — and because scores are frequently miscalculated, are derived from populations that may not resemble your patient, and take no account of the patient's values, the reversibility of the cause, or the trajectory. ★ Withdrawal decisions rest on clinical trajectory, the reversibility of the pathology, and the patient's own wishes.
+
+=== Unit 5 – ICU Organisation
+
+**What you will learn**
+
+By the end of this unit you will be able to:
+- Describe the ★ **levels of critical care** and match a patient to the right level
+- State the evidence on ★ **staffing and nurse-to-patient ratios** and why they matter
+- Apply ★ **admission, discharge and triage criteria**, including when ICU is not appropriate
+- Summarise the relevant ★ **ISCCM guidance** for Indian ICUs
+- Implement the ★ **infection-control bundles** — VAP, CLABSI, CAUTI, hand hygiene
+- Measure and use ★ **quality indicators**, including the standardised mortality ratio
+
+> **Why this matters to you** — ★ **The organisation of an ICU changes outcomes at least as much as any drug in it.** Nurse staffing ratios, whether a bundle is actually completed, whether a daily goals sheet exists, whether handovers are structured, whether patients are discharged at night — these are among the strongest determinants of survival in intensive care, and all of them are system properties rather than clinical decisions. ★ **A clinician who understands only the physiology will be defeated by the system; a clinician who understands both can change the outcomes of every patient in the unit, not only the one in front of them.**
+
+---
+
+**5.1 Levels of care**
+
+★ **Match the patient to the level, and know what your unit can actually deliver.**
+
+| Level | ★ Description | ★ Typical patient |
+|---|---|---|
+| ★ **Level 0** | Normal ward care | Stable ward patient |
+| ★ **Level 1** | ★ **Ward care with additional monitoring or input from the critical care team; at risk of deterioration** | Recently stepped down from ICU; early deterioration; NEWS2 trigger |
+| ★ **Level 2 (HDU / high dependency)** | ★ **Single organ support (excluding advanced respiratory support), or more detailed observation; ★ nurse:patient 1:2** | Non-invasive ventilation; a single vasopressor; post-operative high-risk; renal replacement alone |
+| ★ **Level 3 (ICU)** | ★ **Advanced respiratory support alone, or support of two or more organ systems; ★ nurse:patient 1:1** | Mechanical ventilation with vasopressors; multi-organ failure |
+
+★ **The Indian classification (ISCCM) describes three levels of ICU by capability rather than by individual patient:** ★ **Level I — a small hospital or peripheral unit, providing basic monitoring, oxygen, resuscitation and short-term ventilation, with the capacity to stabilise and transfer; ★ Level II — a district or larger general hospital with the ability to provide prolonged mechanical ventilation, renal replacement and most organ support, with resident medical cover; ★ Level III — a tertiary referral unit providing all forms of organ support including advanced modalities, with a dedicated intensivist-led team, 24-hour resident cover, on-site specialist services and research and training functions.**
+
+★ **The practical corollary: a unit must know its level and its transfer thresholds in advance.** ★ **The commonest organisational failure is a Level I unit attempting Level III care because transfer was not arranged early enough.**
+
+---
+
+**5.2 Staffing**
+
+★ **Staffing is the intervention with the strongest and most consistent evidence base in critical care organisation.**
+
+★ **Nursing:** ★ **1:1 for a Level 3 (ventilated, multi-organ) patient; 1:2 for Level 2.** ★ **Higher patient-to-nurse ratios are associated with more infections, more medication errors, more missed care, more unplanned extubations, longer stay and higher mortality.** ★ **A supernumerary shift leader (nurse-in-charge without a patient allocation) is recommended, and so is a minimum proportion of staff with post-registration critical care qualification.**
+
+★ **Medical:** ★ **A dedicated intensivist-led "closed" or high-intensity model, in which the intensive care team has primary or mandatory-consultation responsibility, is associated with lower mortality and shorter stay than an "open" model where any admitting consultant manages their own patient.** ★ **24-hour immediate availability of a resident competent in airway management and resuscitation is a minimum standard.** ★ Night-time intensivist physical presence has not shown consistent additional mortality benefit where good daytime intensivist staffing and resident cover exist.
+
+★ **The multidisciplinary team is not optional.** ★ **A clinical pharmacist on the ICU ward round reduces prescribing errors and adverse drug events substantially** — one of the best-evidenced and least-implemented interventions. ★ **Physiotherapy** for early mobilisation and respiratory care; ★ **dietitian** for nutrition prescription; ★ **microbiologist and infection-control link**; ★ **speech and language therapy** for swallowing and tracheostomy; ★ **psychologist and palliative care**; ★ **biomedical engineering**; ★ **social worker**.
+
+★ **Ward rounds and documentation that change outcomes:** ★ **a structured daily multidisciplinary round with a ★ daily goals checklist** (★ which markedly improves understanding of the plan among nurses and residents and shortens stay); ★ **structured handover (SBAR or ISBAR) at every shift change**; and ★ **the FAST HUG mnemonic as a daily minimum check** — ★ **F**eeding, ★ **A**nalgesia, ★ **S**edation, ★ **T**hromboprophylaxis, ★ **H**ead of bed elevation, ★ **U**lcer (stress ulcer) prophylaxis, ★ **G**lucose control — often extended to ★ **FAST HUGS BID** adding ★ **S**pontaneous breathing trial, ★ **B**owel care, ★ **I**ndwelling catheter removal, ★ **D**e-escalation of antibiotics.
+
+★ **Burnout is a patient-safety issue, not a wellbeing extra.** ★ Critical care carries among the highest rates of burnout and moral distress in medicine; ★ **it is associated with more errors and with staff leaving — and a unit that loses experienced nurses loses its outcomes with them.**
+
+---
+
+**5.3 Admission, discharge and triage**
+
+★ **The central question is not "is this patient sick enough for ICU?" but "will ICU benefit this patient?"**
+
+★ **Admission criteria — a prioritisation model:**
+
+| Priority | ★ Description |
+|---|---|
+| ★ **Priority 1** | ★ **Critically ill, needing treatment that can only be given in ICU (ventilation, vasopressors, continuous titration) — no limits on treatment.** Highest benefit |
+| ★ **Priority 2** | ★ **Not currently needing organ support but at high risk and requiring intensive monitoring, with possible need for immediate intervention** |
+| ★ **Priority 3** | ★ **Critically ill but with a substantially reduced likelihood of recovery because of the underlying disease — admission may be appropriate with agreed limits of treatment** |
+| ★ **Priority 4** | ★ **Generally not appropriate: either too well to benefit, or too sick to benefit — irreversible disease with imminent death.** ★ Admit only by exception and for a specific stated reason |
+
+★ **Appropriate reasons NOT to admit:** ★ **the patient's own advance refusal or stated wishes; irreversible underlying disease with a dying trajectory where ICU would prolong dying rather than life; a condition fully manageable at a lower level of care; or a situation in which palliative care is the better treatment.** ★ **"Not for ICU" must never mean "not for treatment"** — ★ **it must be accompanied by an explicit, documented plan for active ward-based or palliative care, communicated to the patient and family.**
+
+★ **Discharge criteria:** ★ physiological stability without organ support; the original indication resolved or sufficiently improved; a safe level of care available to receive the patient; and ★ **a clear, written handover plan.**
+
+★ **Discharge practice that harms patients:**
+
+- ★ **Night-time discharge (roughly 22:00–07:00) is associated with higher mortality and higher readmission** — ★ **avoid it except where it is genuinely in the patient's interest, and audit it as a quality indicator.**
+- ★ **Premature discharge driven by bed pressure** increases readmission; ★ **ICU readmission within 48–72 hours carries markedly increased mortality** and is itself a quality indicator.
+- ★ **Discharge without structured handover** — ★ use a written ICU discharge summary covering the diagnosis, the course, outstanding issues, drug changes (★ especially ★ **stopping the stress-ulcer prophylaxis, sedatives and antipsychotics that were started in ICU and are otherwise continued for years**), follow-up needs, and ★ **the resuscitation and escalation plan.**
+- ★ **Failing to address post-intensive care syndrome (PICS)** — ★ physical weakness (including ICU-acquired weakness), cognitive impairment and psychological morbidity (anxiety, depression, PTSD) affecting a large proportion of survivors, ★ **and PICS-F in family members.** ★ **An ICU follow-up service, a patient diary and early rehabilitation all help.**
+
+★ **Triage in a surge or pandemic** must be ★ **planned in advance, written, transparent, applied consistently, based on the likelihood of benefit rather than on social worth, age alone, or disability, decided by a triage team rather than by the treating clinician, and subject to review and appeal.** ★ **Decisions made ad hoc at the bedside under pressure are both unjust and distressing to staff.**
+
+---
+
+**5.4 Infection-control bundles**
+
+★ **A bundle is a small set of evidence-based practices performed together, all or nothing, for every patient, every time. Its power is in the completeness of compliance, not in the individual components — and compliance must be measured.**
+
+★ **Ventilator-associated pneumonia (VAP) bundle:**
+
+- ★ **Head of bed elevated 30–45°**
+- ★ **Daily sedation interruption ("sedation hold") and a daily assessment of readiness to extubate, coupled with a spontaneous breathing trial** — ★ **the single most effective component, because the best way to prevent ventilator-associated pneumonia is to remove the ventilator**
+- ★ **Oral care with chlorhexidine** (★ note that the evidence for chlorhexidine has been questioned and some guidance now favours chlorhexidine-free meticulous oral care — ★ **follow your current national and unit policy**)
+- ★ **Subglottic secretion drainage** where tubes with a drainage port are available
+- ★ **Cuff pressure maintained at 20–30 cmH₂O and checked each shift**
+- ★ **Peptic ulcer and DVT prophylaxis** (historically bundled)
+- ★ **Avoid unnecessary ventilator circuit changes** — change only when soiled or malfunctioning
+- ★ **Prefer non-invasive ventilation and high-flow nasal oxygen where appropriate, and avoid intubation altogether where it can be safely avoided**
+
+★ **Central line-associated bloodstream infection (CLABSI) bundle:**
+
+- ★ **Hand hygiene**
+- ★ **Maximal sterile barrier precautions at insertion** — cap, mask, sterile gown, sterile gloves and a full-body drape
+- ★ **2 % chlorhexidine in 70 % alcohol skin antisepsis, allowed to DRY**
+- ★ **Optimal site selection — ★ prefer the subclavian for infection risk, avoid the femoral where possible in adults; weigh against mechanical risk and operator skill**
+- ★ **Ultrasound guidance for insertion**
+- ★ **Daily review of line necessity with ★ prompt removal of every line that is no longer needed — the most effective single measure**
+- ★ **Sterile dressing care, scrub the hub, needleless connector discipline, and no routine guidewire exchange**
+- ★ **An insertion checklist with the authority for any team member to stop the procedure if a step is breached**
+
+★ **Catheter-associated urinary tract infection (CAUTI) bundle:** ★ **insert only for a valid indication; aseptic insertion; closed drainage system kept below bladder level and off the floor; secure the catheter; daily review of necessity and ★ prompt removal; ★ do not change catheters routinely; ★ do not irrigate; ★ do not send or treat asymptomatic bacteriuria.**
+
+★ **Hand hygiene — the WHO Five Moments:** ★ **(1) before touching a patient; (2) before a clean or aseptic procedure; (3) after body-fluid exposure risk; (4) after touching a patient; (5) after touching patient surroundings.** ★ **Alcohol-based hand rub is the default; ★ soap and water is required for visibly soiled hands and for *C. difficile* and norovirus, against which alcohol is ineffective.** ★ **Compliance is typically 40–60 % without active intervention and is the single most cost-effective infection-control measure in existence.**
+
+★ **Antimicrobial stewardship:** ★ **start promptly and broadly in septic shock, then ★ de-escalate on culture results at 48–72 hours; ★ use the shortest effective course (★ 7 days is adequate for most VAP, intra-abdominal infection with source control, and bacteraemia other than *S. aureus* or candidaemia); ★ dose by pharmacokinetics (loading doses in the volume-expanded, extended infusions of beta-lactams, therapeutic drug monitoring for vancomycin and aminoglycosides); ★ prescribe from the local antibiogram; and ★ stop antibiotics when infection is excluded — "just in case" courses are a principal driver of resistance.**
+
+★ **Other preventive bundles:** ★ **VTE prophylaxis (pharmacological unless contraindicated, with mechanical methods where it is); ★ stress ulcer prophylaxis only for patients with real risk factors — mechanical ventilation > 48 h, coagulopathy, GI bleeding history, shock — and ★ stopped on ICU discharge; ★ pressure injury prevention with risk assessment, repositioning and support surfaces; ★ early enteral nutrition within 24–48 hours; ★ the ABCDEF bundle — Assess and manage pain, Both spontaneous awakening and breathing trials, Choice of sedation, Delirium assessment and management, Early mobility, Family engagement — which is associated with reduced mortality, delirium, ventilator days and restraint use.**
+
+---
+
+**5.5 Quality indicators**
+
+★ **Measure a small number of things that matter, feed them back, and act on them.**
+
+| Domain | ★ Indicators |
+|---|---|
+| ★ **Outcome** | ★ **Standardised mortality ratio (observed deaths ÷ predicted deaths from APACHE/SAPS) — the central case-mix-adjusted outcome measure; ★ ICU and hospital mortality; ★ readmission within 48–72 hours; ★ length of stay** |
+| ★ **Infection** | ★ **VAP per 1,000 ventilator-days; CLABSI per 1,000 catheter-days; CAUTI per 1,000 catheter-days; MDRO acquisition rate; hand hygiene compliance** |
+| ★ **Process** | ★ **Bundle compliance (all-or-nothing); sedation interruption and SBT performance; DVT and ulcer prophylaxis rates; early enteral nutrition within 48 h; daily goals sheet completion; ★ time to antibiotics in sepsis** |
+| ★ **Safety** | ★ **Unplanned extubation rate; reintubation within 48 h; medication error and adverse drug event rate; pressure injury incidence; falls; ★ never events (retained guidewire, wrong-route drug administration, misplaced NG tube fed through)** |
+| ★ **Patient- and family-centred** | ★ **Delirium prevalence (CAM-ICU); physical restraint use; family satisfaction; documented family meetings; end-of-life care quality; ★ night-time discharge rate** |
+| ★ **Efficiency** | ★ **Bed occupancy; refused-admission and delayed-admission rates; ventilator-free days; discharge delay** |
+
+★ **The standardised mortality ratio interpreted honestly:** ★ **SMR < 1 means fewer deaths than predicted; > 1 more.** ★ **But it is only as good as the case-mix model and the accuracy of the data entered, and it is sensitive to admission policy** — ★ **a unit that admits many low-risk patients will look excellent, and one that accepts the sickest referrals will look poor.** ★ **Never compare units' raw mortality.**
+
+★ **Making quality work:** ★ **collect data prospectively and accurately (★ and resist the temptation to score to flatter); feed results back to the team visibly and regularly; use plan-do-study-act cycles on one problem at a time; ★ run mortality and morbidity meetings in a blame-free, systems-focused way; ★ use incident reporting with feedback, because a reporting system with no visible response dies within months; and ★ participate in a registry or benchmarking collaborative, because a unit cannot see its own outliers.**
+
+> **In India:** ★ **ISCCM (the Indian Society of Critical Care Medicine) publishes the principal national guidance for Indian ICUs** — including ★ **ICU planning and design recommendations, levels of care, staffing norms, admission–discharge–triage guidance, nutrition, sedation and analgesia, antimicrobial and sepsis management, and end-of-life care position statements** — and runs the ★ **IDCCM and IFCCM fellowship training and certification programmes.** ★ **INDICAPS**, the Indian intensive care case-mix and practice patterns study, provides the national epidemiological picture against which a unit can compare itself.
+>
+> Several realities shape Indian ICU organisation. ★ **Nurse-to-patient ratios frequently fall short of 1:1 for ventilated patients, and this is the most consequential quality gap in many units** — where it cannot be fixed immediately, ★ **protecting a supernumerary shift leader, limiting the number of ventilated patients per nurse, and rigorous bundle discipline are the available mitigations.** ★ **Antimicrobial resistance is among the highest in the world**, making ★ **ICMR's national AMR surveillance and treatment guidelines, a unit-specific antibiogram and genuine stewardship (particularly procalcitonin- or clinically-guided de-escalation) not optional but central.** ★ **NABH accreditation standards** drive much of the formal quality infrastructure in Indian hospitals, and ★ **the Hospital Infection Control Committee (HICC) with a trained infection-control nurse** is both an accreditation requirement and the practical engine of bundle compliance.
+>
+> ★ **Cost and consent have a particular weight in India**, where a large proportion of ICU care is paid out of pocket: ★ **catastrophic health expenditure is a genuine outcome of ICU admission, and an honest, early conversation about likely benefit, expected duration and cost is part of good practice, not an intrusion into it.** ★ **End-of-life decision-making is governed by the Supreme Court's judgments on passive euthanasia and advance medical directives (Common Cause, 2018, with the procedural simplification of 2023), and ISCCM has issued consensus guidance on limiting life-prolonging treatment** — ★ **foregoing or withdrawing a treatment that cannot benefit the patient is lawful and ethical when the correct process is followed and documented, and knowing that process prevents both futile suffering and defensive over-treatment.**
+
+---
+
+**Summary**
+
+- ★ **Levels 0–3 by organ support: ★ Level 2 is single-organ support at 1:2 nursing; Level 3 is advanced respiratory support or ≥ 2 organs at 1:1.** ★ ISCCM classifies **units** as Level I–III by capability — ★ **know your unit's level and transfer early.**
+- ★ **Staffing is the best-evidenced organisational intervention: ★ 1:1 nursing for ventilated patients, a supernumerary shift leader, and ★ an intensivist-led "closed" model with 24-hour airway-competent resident cover.** ★ **A pharmacist on the round prevents errors.**
+- ★ **Use a structured multidisciplinary round with a daily goals sheet, ISBAR handover and ★ FAST HUGS BID as the daily minimum.**
+- ★ **Admit by likely benefit, not by severity alone** (Priority 1–4). ★ **"Not for ICU" must come with an explicit active or palliative plan.**
+- ★ **Avoid night-time discharge and premature discharge; audit 48–72-hour readmission; write a real discharge summary that ★ stops the ICU-started drugs; and ★ address PICS and PICS-F.**
+- ★ **Bundles are all-or-nothing and must be measured.** ★ **VAP: head up 30–45°, sedation hold + SBT, oral care, subglottic drainage, cuff 20–30 cmH₂O.** ★ **CLABSI: maximal barriers, chlorhexidine-alcohol allowed to dry, ultrasound, ★ daily review and prompt removal.** ★ **CAUTI: valid indication, closed system, ★ remove early, ★ never treat asymptomatic bacteriuria.**
+- ★ **WHO Five Moments; alcohol rub by default; ★ soap and water for *C. difficile* and visibly soiled hands.**
+- ★ **Stewardship: broad and fast in shock, then ★ de-escalate at 48–72 h, ★ 7 days for most infections, dose by pharmacokinetics, prescribe from the local antibiogram, and stop when infection is excluded.**
+- ★ **ABCDEF bundle reduces mortality, delirium and ventilator days.**
+- ★ **Quality: SMR as the case-mix-adjusted outcome (★ never compare raw mortality), device-days-denominated infection rates, all-or-nothing bundle compliance, never events, delirium and restraint rates, and ★ night-time discharge rate.**
+
+---
+
+**Check your understanding**
+
+1. A patient is on non-invasive ventilation and a single vasopressor. What level of care is this and what nursing ratio?
+2. What is a "closed" ICU model and what is the evidence for it?
+3. Expand FAST HUGS BID and say why a daily goals sheet matters.
+4. A patient with metastatic cancer, poor performance status and progressive disease develops septic shock. Classify the admission priority and state what must accompany a decision not to admit.
+5. Give three features of discharge practice that increase mortality or readmission.
+6. What is post-intensive care syndrome and which ICU-initiated drugs must be explicitly stopped at discharge?
+7. List the components of the VAP bundle and say which one does the most work, and why.
+8. List the CLABSI bundle and name the single most effective measure.
+9. State the WHO Five Moments and the two situations in which alcohol rub is inadequate.
+10. How long should antibiotics run for most VAP and intra-abdominal infection with source control, and which two bloodstream infections are exceptions?
+11. Define the standardised mortality ratio and give two reasons it cannot be used to compare units' raw performance.
+12. Name five ICU quality indicators from different domains and say what each is intended to detect.
+
+**Answers**
+
+1. ★ **Level 2 — high dependency: single organ system support (cardiovascular), without advanced respiratory support** (non-invasive ventilation is generally classed as basic respiratory support, though a patient dependent on NIV with escalating requirements should be managed at Level 3). ★ **Nursing ratio 1:2.** ★ If the patient required intubation or a second organ support, they would become Level 3 at 1:1.
+2. ★ **A model in which the intensive care team has primary responsibility for ICU patients (or mandatory consultation), rather than each admitting specialty managing its own patients in the unit ("open" model).** ★ **High-intensity, intensivist-led staffing is associated with lower ICU and hospital mortality and shorter length of stay.** The mechanisms are consistency of practice, protocol adherence, 24-hour continuity, and a team whose whole expertise is critical illness.
+3. ★ **F**eeding, ★ **A**nalgesia, ★ **S**edation, ★ **T**hromboprophylaxis, ★ **H**ead of bed elevation, ★ **U**lcer prophylaxis, ★ **G**lucose control, ★ **S**pontaneous breathing trial, ★ **B**owel care, ★ **I**ndwelling catheter removal, ★ **D**e-escalation of antibiotics. ★ **A daily goals sheet matters because it converts a verbal plan into an explicit, shared, written one** — studies show that without it, a large proportion of nurses and residents cannot state the day's goals for their own patient; with it, understanding rises sharply and length of stay falls.
+4. ★ **Priority 3 or 4**, depending on the reversibility of this episode and the patient's functional status and wishes — ★ Priority 3 if admission with agreed limits of treatment might achieve meaningful recovery, ★ Priority 4 if the underlying disease is irreversible with imminent death, where ICU would prolong dying. ★ **A decision not to admit must be accompanied by: an explicit, documented active treatment plan at ward level (antibiotics, fluids, oxygen, analgesia as appropriate); a clear palliative-care plan with symptom control; a documented resuscitation and escalation decision; a conversation with the patient where possible and with the family; and a named consultant responsible.** ★ **"Not for ICU" must never be allowed to become "not for treatment".**
+5. Any three of: ★ **night-time discharge (roughly 22:00–07:00), associated with higher mortality and readmission**; ★ **premature discharge driven by bed pressure, which raises 48–72-hour readmission — itself associated with markedly higher mortality**; ★ **discharge without a structured written handover**; ★ **discharge to a level of care that cannot deliver the ongoing needs**; and ★ **discharge without stopping ICU-initiated drugs or arranging follow-up.**
+6. ★ **PICS is the triad of new or worsened physical, cognitive and mental-health impairment persisting after critical illness** — ICU-acquired weakness and reduced exercise capacity, memory and executive dysfunction, and anxiety, depression and PTSD — ★ **with PICS-F affecting family members.** ★ **Drugs that must be explicitly stopped or reviewed at discharge: stress-ulcer prophylaxis (proton pump inhibitors), sedatives and benzodiazepines, antipsychotics started for delirium, opioids, and any antibiotic without a defined stop date** — ★ each of these is routinely continued for months or years by default when the discharge summary does not say to stop it.
+7. ★ **Head of bed elevated 30–45°; daily sedation interruption with a coupled spontaneous breathing trial and assessment of extubation readiness; oral care; subglottic secretion drainage where available; cuff pressure 20–30 cmH₂O checked each shift; circuit changes only when soiled; plus thromboprophylaxis and ulcer prophylaxis historically bundled.** ★ **The sedation hold coupled to a spontaneous breathing trial does the most work, because it shortens the duration of mechanical ventilation — and ★ the most effective way to prevent ventilator-associated pneumonia is to remove the ventilator.**
+8. ★ **Hand hygiene; maximal sterile barrier precautions (cap, mask, sterile gown and gloves, full-body drape); 2 % chlorhexidine in 70 % alcohol allowed to dry; optimal site selection (prefer subclavian, avoid femoral in adults where feasible); ultrasound guidance; sterile dressing care and hub disinfection; an insertion checklist with stop authority; and daily review of line necessity.** ★ **The single most effective measure is daily review with prompt removal of any line that is no longer needed** — a catheter that is not in situ cannot become infected.
+9. ★ **(1) Before touching a patient; (2) before a clean or aseptic procedure; (3) after body-fluid exposure risk; (4) after touching a patient; (5) after touching patient surroundings.** ★ **Alcohol hand rub is inadequate for visibly soiled hands (it does not remove dirt or organic matter) and against spore-forming or non-enveloped organisms — ★ *Clostridioides difficile* and norovirus — where soap and water with mechanical washing is required.**
+10. ★ **Seven days is adequate for most ventilator-associated pneumonia and for intra-abdominal infection once source control has been achieved**, with equivalent outcomes to longer courses and less resistance. ★ **The exceptions among bloodstream infections are *Staphylococcus aureus* bacteraemia and candidaemia**, both of which require longer, defined courses, documented clearance of blood cultures, and a search for metastatic foci (echocardiography, imaging).
+11. ★ **SMR = observed deaths ÷ deaths predicted by a case-mix model (APACHE, SAPS); below 1 means fewer deaths than predicted.** ★ Two reasons it cannot be used to compare raw performance: ★ **it depends entirely on the accuracy and completeness of the data entered and on whether the case-mix model was developed in a comparable population** (models developed elsewhere may calibrate poorly in a different health system); and ★ **it is highly sensitive to admission and discharge policy — a unit that admits many low-risk patients will appear to perform well, while a tertiary unit accepting the sickest referrals, or one that discharges dying patients to the ward, will have its figures distorted.** ★ Raw mortality without case-mix adjustment is meaningless for comparison.
+12. Any five, with the domain and purpose, from: ★ **standardised mortality ratio (outcome — case-mix-adjusted survival); ★ 48–72-hour readmission rate (outcome/safety — premature or unsafe discharge); ★ VAP, CLABSI or CAUTI per 1,000 device-days (infection — device-related harm, denominated to exposure); ★ hand hygiene compliance (process — the fundamental infection-control behaviour); ★ all-or-nothing bundle compliance (process — whether evidence-based care is actually delivered); ★ time to antibiotics in sepsis (process — recognition and response speed); ★ unplanned extubation and reintubation within 48 h (safety — airway and sedation management); ★ delirium prevalence by CAM-ICU and physical restraint use (patient-centred — recognition and humane management); ★ night-time discharge rate (patient-centred/safety — a known modifiable mortality risk); ★ ventilator-free days (efficiency and outcome combined); ★ never events such as a retained guidewire or a fed misplaced NG tube (safety — systemic failure).**
+
+=== Practical Guide – Applied Physiology, Monitoring & Resuscitation
+
+★ **How to use this guide.** Each practical below is assessed. ★ **All invasive procedures in this guide are performed on simulators, manikins or phantoms — never practised on a patient outside supervised clinical training with a competent supervisor present and consent obtained.** ★ Items marked **critical** are those where an error kills or permanently harms a patient; your assessor will fail the whole practical on a critical error rather than deducting a mark.
+
+---
+
+**Practical 1 – Arterial blood gas interpretation exercises**
+
+*Equipment:* a set of at least 20 worked ABG cases with clinical vignettes, electrolytes, albumin and lactate; a calculator; the unit's reference ranges; blank structured interpretation sheets.
+
+For each case, complete the sheet in the fixed order:
+
+1. ★ **Validity** — state whether the sample is plausible and name any suspected pre-analytical error (bubble, venous contamination, delay, heparin dilution, wrong FiO₂ recorded).
+2. ★ **Oxygenation** — calculate the ★ **P/F ratio** and the ★ **A–a gradient**, state the expected A–a for the patient's age, and classify the mechanism of any hypoxaemia among the five causes.
+3. ★ **pH** — acidaemia, alkalaemia or normal.
+4. ★ **Primary disorder.**
+5. ★ **Compensation** — calculate the expected value (★ **Winter's formula for metabolic acidosis**) and state whether a second disorder is present.
+6. ★ **Anion gap, corrected for albumin** (★ **+2.5 mmol/L per 10 g/L below 40**).
+7. ★ **Delta ratio** where the gap is raised.
+8. ★ **Differential diagnosis** using ★ **GOLDMARK** or ★ **USED CARP**.
+9. ★ **Action** — the three things you would do next for this patient.
+
+★ The case set must include at least one each of: ★ **a pure high-anion-gap acidosis; a hyperchloraemic acidosis from saline resuscitation; a mixed metabolic acidosis with respiratory acidosis in a tiring patient; a compensated chronic respiratory acidosis; a metabolic alkalosis from vomiting or diuretics; a triple disorder; a hypoalbuminaemic patient whose gap is only abnormal after correction; and a technically invalid sample.**
+
+*Assessment:* ★ all 20 cases interpreted with the correct primary disorder and all coexisting disorders identified; ★ **compensation calculated, not estimated**; ★ **albumin correction applied in every case**; ★ delta ratio correct where applicable; ★ oxygenation mechanism correctly classified; ★ a defensible action list. ★ **Critical errors:** missing a second disorder in a mixed picture (particularly an inadequately compensated metabolic acidosis in a patient who is tiring); ★ **failing to correct the anion gap for albumin and therefore missing an unmeasured-anion acidosis**; ★ treating an invalid sample as real; ★ concluding "normal" from a normal pH in a mixed disorder.
+
+---
+
+**Practical 2 – Arterial and central line insertion on simulators**
+
+*Equipment:* arterial line and central venous access phantoms (ultrasound-compatible), ultrasound machine with linear probe and sterile sheath, full insertion packs, transducers, pressure bags, flush solution, monitor, checklist forms.
+
+**A. Arterial line**
+
+1. ★ Indications, contraindications, site selection and consent.
+2. ★ Aseptic technique; position and support the wrist; ultrasound-guided or palpation technique; Seldinger or cannula-over-needle.
+3. ★ **Assemble, prime (no bubbles), pressurise the bag to 300 mmHg, connect, ★ level at the phlebostatic axis and ★ zero to atmosphere.**
+4. ★ **Perform and interpret a square-wave test**; demonstrate correction of an over-damped and an under-damped trace.
+5. ★ Identify waveform features: upstroke, dicrotic notch position, pulse pressure, ★ **pulse pressure variation** — and state the validity conditions for PPV.
+6. ★ **Label the line as arterial** and state the drug-safety implications.
+
+**B. Central venous catheter**
+
+1. ★ Indications, site choice with the infection–mechanical risk trade-off, coagulopathy considerations, consent.
+2. ★ **Maximal sterile barrier precautions: cap, mask, sterile gown, sterile gloves, full-body drape.**
+3. ★ **2 % chlorhexidine in 70 % alcohol, applied and ★ allowed to dry.**
+4. ★ **Ultrasound: identify vein versus artery by compressibility and Doppler, scan out of plane and in plane, and ★ visualise the needle tip at all times.**
+5. ★ Seldinger technique; ★ **confirm venous placement before dilating (pressure transduction or manometry; never colour alone)**; ★ **maintain control of the guidewire at every moment and account for it at the end.**
+6. ★ Secure, dress, ★ **transduce the CVP, level and zero**, and identify the a, c, v waves and the x and y descents.
+7. ★ Order and interpret the confirmatory film for tip position; ★ state the complications and how each is prevented.
+8. ★ Complete the insertion checklist and declare the **stop authority** for any team member.
+
+*Assessment:* full aseptic technique maintained throughout; correct ultrasound identification and needle-tip visualisation; correct levelling and zeroing; ★ square-wave test performed and interpreted; CVP waveform components identified; checklist completed; complications and their prevention stated. ★ **Critical errors (automatic fail):** ★ **dilating a vessel before confirming venous placement**; ★ **losing control of or failing to account for the guidewire**; ★ breaking maximal sterile barriers without declaring and restarting; ★ **dilating with the needle in the artery**; ★ failing to level and zero before interpreting a pressure; ★ failing to label an arterial line.
+
+---
+
+**Practical 3 – POCUS hands-on**
+
+*Equipment:* ultrasound machine with phased-array (cardiac), curvilinear and linear probes; healthy volunteers for normal anatomy; pathology phantoms and a reviewed image/clip library for abnormal findings.
+
+1. ★ **Knobology:** depth, gain, time-gain compensation, focus, frequency, presets, M-mode, colour and pulsed-wave Doppler, freeze and calliper, image storage and documentation.
+2. ★ **Focused cardiac views on a volunteer:** ★ **parasternal long axis, parasternal short axis, apical 4-chamber, subcostal 4-chamber and subcostal IVC** — obtain and record each, and state what each view is best for.
+3. ★ **Assess and state:** LV size and gross systolic function (qualitatively, plus ★ measure LVOT VTI and calculate stroke volume), ★ **RV:LV size ratio and septal shape (the D-sign)**, pericardial space, and IVC calibre and respiratory variation.
+4. ★ **Lung ultrasound in a defined zone protocol:** identify ★ **pleural line, lung sliding, A-lines, B-lines (and the threshold of ≥ 3 per field), seashore sign on M-mode, stratosphere/barcode sign, the lung point, consolidation with air bronchograms, and effusion with the quad and sinusoid signs.**
+5. ★ **FAST:** right upper quadrant (Morison's pouch), left upper quadrant (splenorenal), pelvis, and subxiphoid pericardial view.
+6. ★ **Integrate into a shock protocol:** present two simulated shocked patients and, in under 10 minutes each, answer ★ **pump, tank, pipes, lung** and state a working diagnosis with the findings that support it.
+7. ★ **State the limitations aloud**, including ★ **why IVC alone must not drive fluid therapy**, and ★ confirm the plan to test fluid responsiveness with a passive leg raise.
+8. ★ **Document** the study: views obtained, findings, interpretation, operator and time.
+
+*Assessment:* all five cardiac views obtained independently with adequate image quality; lung signs correctly identified on both volunteer and library images; FAST views obtained; ★ **a correct and justified working diagnosis for both shock cases**; limitations stated; documentation complete. ★ **Critical errors:** ★ **calling a pneumothorax on absent sliding alone without seeking a lung point or excluding the other causes of absent sliding (main-bronchus intubation, apnoea, pleurodesis, severe consolidation)**; ★ **using IVC findings alone to prescribe fluid**; ★ **mistaking the RV for the LV in an apical view**; declaring a normal study from inadequate images rather than stating that the windows were insufficient.
+
+---
+
+**Practical 4 – ACLS simulation**
+
+*Equipment:* high-fidelity or ALS manikin, defibrillator with monitor and pads (training mode), airway equipment including supraglottic devices and a videolaryngoscope, waveform capnography trainer, IO device trainer, drug box with labelled training ampoules, CPR feedback device (metronome and depth sensor), scenario scripts, debrief room.
+
+Run ★ **at least four scenarios**, rotating every candidate through the roles of ★ **team leader, compressor, airway, drugs/access, and scribe**:
+
+| Scenario | ★ Must demonstrate |
+|---|---|
+| ★ **A — Witnessed VF arrest** | ★ Immediate recognition and defibrillation; ★ **charging during compressions with hands-off time < 5 s**; shock sequence; ★ **adrenaline after the 2nd shock, amiodarone 300 mg after the 3rd**; ★ CPR metrics maintained |
+| ★ **B — PEA arrest** | ★ **Early adrenaline**; ★ **systematic 4 Hs and 4 Ts out loud**; ★ **POCUS during the rhythm-check pause without exceeding 10 s** |
+| ★ **C — Hyperkalaemic arrest** | ★ Recognition from history and ECG; ★ **immediate calcium, then insulin-dextrose and bicarbonate**; ★ plan for dialysis |
+| ★ **D — Post-ROSC care** | ★ **FiO₂ titrated down to SpO₂ 94–98 %; PaCO₂ 35–45; MAP > 65; ★ fever prevention; 12-lead ECG and referral for angiography; ★ explicit statement that prognostication waits 72 hours** |
+
+★ Each scenario is followed by a ★ **structured debrief** (what went well, what to change, what the data showed), using the ★ **CPR feedback output as objective evidence** of rate, depth, recoil and compression fraction.
+
+*Assessment:* ★ **measured CPR quality — rate 100–120, depth 5–6 cm, recoil complete, ★ compression fraction > 80 %, interruptions < 10 s, compressor changed every 2 minutes**; correct drug, dose and timing in every scenario; ★ **capnography attached and used (compression quality and ROSC recognition)**; closed-loop communication with named roles; reversible causes verbalised; a legible timed record from the scribe; and a safe, explicit decision-making process including, where scripted, the decision to stop. ★ **Critical errors (automatic fail):** ★ **hands-off time exceeding 10 seconds or failure to charge during compressions**; ★ **over-ventilation**; ★ **delayed or omitted defibrillation in a shockable rhythm**; ★ **giving a shock without a clear safety check**; ★ **failing to confirm an advanced airway with capnography**; ★ **leaving the patient on 100 % oxygen and hyperventilated after ROSC**; ★ **prognosticating within 72 hours.**
+
+---
+
+**Practical 5 – Severity-score calculation**
+
+*Equipment:* at least ten anonymised case records with 24-hour observation and laboratory data, score worksheets or validated calculators, the unit's current scoring policy.
+
+For each case:
+
+1. ★ Calculate ★ **APACHE II** — ★ **using the WORST value for each variable in the first 24 hours**, with the age points, chronic health points and ★ **the correct diagnostic category weighting**; state the predicted mortality.
+2. ★ Calculate ★ **SOFA** for each of three consecutive days, for all six systems, and ★ **plot the trend**; state whether the change meets the Sepsis-3 criterion of an acute rise of ≥ 2 points.
+3. ★ Calculate ★ **qSOFA** and ★ **NEWS2**, and state the escalation action each would trigger.
+4. ★ Calculate at least two disease-specific scores where relevant (★ **GCS, CAM-ICU, RASS, KDIGO stage, Child-Pugh or MELD, CURB-65, BISAP**).
+5. ★ **State explicitly how you scored GCS in a sedated patient and justify it.**
+6. ★ **Write the one-sentence interpretation you would give a family**, including the uncertainty.
+7. ★ For the cohort, calculate ★ **observed deaths ÷ predicted deaths = the standardised mortality ratio**, and ★ **state three reasons it must not be used to compare your unit with another.**
+
+*Assessment:* scores calculated accurately and reproducibly (within the agreed tolerance against the model answers); ★ **worst-value rule applied in APACHE II**; ★ **diagnostic weighting included**; SOFA trended across three days and the Sepsis-3 criterion applied correctly; NEWS2 escalation stated; GCS-in-sedation approach declared; SMR computed and its limitations stated. ★ **Critical errors:** ★ **using admission rather than worst values for APACHE II**; ★ **omitting the diagnostic category weighting**; ★ **using qSOFA to rule sepsis out**; ★ **presenting a predicted mortality to a family as an individual prognosis**; ★ **any suggestion that a score alone should determine withdrawal or withholding of treatment.**
+
+---
+
+**Self-check before you work unsupervised**
+
+Tick only what you can do without looking anything up.
+
+- [ ] ★ I can write and use the CaO₂ and DO₂ equations and name the three modifiable components of delivery
+- [ ] ★ I know normal extraction is 25 %, and what a low and a high ScvO₂ each mean in sepsis
+- [ ] ★ I know why a normal SpO₂ can accompany dangerously low oxygen content, and when the oximeter lies
+- [ ] ★ I can name the four determinants of cardiac output and manipulate each deliberately
+- [ ] ★ I know the Starling curve flattens and that about half of unstable patients are not fluid responsive
+- [ ] ★ I manage RV failure the opposite way to LV failure
+- [ ] ★ I can use the peak–plateau gap to separate a resistance problem from a compliance problem
+- [ ] ★ I keep driving pressure ≤ 15 and know why it matters more than tidal volume alone
+- [ ] ★ I can detect and treat auto-PEEP, and I know a rising PaCO₂ in a tiring patient is pre-arrest
+- [ ] ★ I interpret an ABG in a fixed order, apply Winter's formula and ★ always correct the anion gap for albumin
+- [ ] ★ I know GOLDMARK and USED CARP and the delta ratio thresholds
+- [ ] ★ I know the type B causes of a raised lactate, especially adrenaline and salbutamol
+- [ ] ★ I know how much plasma volume each fluid gives and why dextrose is not a resuscitation fluid
+- [ ] ★ I prefer a balanced crystalloid and know the three situations where saline is better
+- [ ] ★ I know the ROSE phases and that a cumulative positive balance predicts death
+- [ ] ★ I can level, zero and square-wave-test an arterial line, and I know which number to trust when it is damped
+- [ ] ★ I know the validity conditions for PPV/SVV and can perform a passive leg raise correctly
+- [ ] ★ I know CVP does not predict fluid responsiveness, and what it IS good for
+- [ ] ★ I can read a CVP waveform and recognise the tamponade pattern
+- [ ] ★ I can state what each cardiac output monitor measures, assumes and fails at
+- [ ] ★ I use waveform capnography to confirm every intubation, and I can read the shapes
+- [ ] ★ I know what a widened PaCO₂–EtCO₂ gradient means
+- [ ] ★ I can answer the four POCUS questions in shock and I know POCUS's limits
+- [ ] ★ I know ICP and CPP targets and why Monro–Kellie explains sudden decompensation
+- [ ] ★ I can run a shockable and a non-shockable arrest with correct drug timing
+- [ ] ★ I can state all six CPR quality metrics and I know over-ventilation harms
+- [ ] ★ I verbalise the 4 Hs and 4 Ts in every arrest
+- [ ] ★ I deliver the post-ROSC bundle and ★ I do not prognosticate before 72 hours
+- [ ] ★ I resuscitate before I intubate, with a vasopressor ready and a failed-airway plan declared aloud
+- [ ] ★ I can choose and dose induction drugs for a shocked patient and I know DOPES
+- [ ] ★ I diagnose shock from perfusion, not pressure, and I check skin, kidney and brain
+- [ ] ★ I can separate the four shock mechanisms and I know obstructive shock needs a procedure
+- [ ] ★ I prescribe fluid as a drug, with a volume, a time and a measured end point
+- [ ] ★ I can choose between noradrenaline, adrenaline, vasopressin, dobutamine and milrinone on physiological grounds
+- [ ] ★ I correct acidosis, calcium and oxygenation before escalating a vasopressor
+- [ ] ★ I read an ICU chest film in a fixed order and check lines and tubes first
+- [ ] ★ I know the correct positions for ETT, CVC and NG tube, and the supine pneumothorax signs
+- [ ] ★ I use procalcitonin to stop antibiotics, not to start them
+- [ ] ★ I know most ICU troponins are type 2 injury and why treating them as MI harms
+- [ ] ★ I take two sets of cultures from two sites with 8–10 mL per bottle, before antibiotics but ★ without delaying them in shock
+- [ ] ★ I distinguish colonisation from infection and I do not treat asymptomatic bacteriuria
+- [ ] ★ I can calculate APACHE II, SOFA, qSOFA and NEWS2 correctly, and I never let a score decide an individual's treatment
+- [ ] ★ I can state the levels of care and the nursing ratios
+- [ ] ★ I complete the VAP, CLABSI and CAUTI bundles as all-or-nothing and I review every line and catheter daily
+- [ ] ★ I know the WHO Five Moments and when alcohol rub is not enough
+- [ ] ★ I de-escalate antibiotics at 48–72 hours and prescribe from the local antibiogram
+- [ ] ★ I use FAST HUGS BID and a daily goals sheet
+- [ ] ★ I avoid night-time discharge, write a real discharge summary, and stop the ICU-started drugs
+- [ ] ★ I know what PICS is and that an SMR cannot compare two units' raw mortality
+
+---
+
+**References and further reading**
+
+1. ★ **Marino PL, *The ICU Book* / *Marino's The Little ICU Book*** (Wolters Kluwer) — the standard applied-physiology reference for the bedside.
+2. ★ **Bersten A, Handy J (eds), *Oh's Intensive Care Manual*** (Elsevier) — comprehensive reference for organ support and investigation.
+3. ★ **American Heart Association, *Advanced Cardiovascular Life Support (ACLS) Provider Manual*** and the current **AHA Guidelines for CPR and Emergency Cardiovascular Care**.
+4. ★ **European Resuscitation Council, *Guidelines: Adult Advanced Life Support* and *Post-Resuscitation Care*** (with ESICM).
+5. ★ **Indian Society of Critical Care Medicine (ISCCM) — position statements and guidelines**, including ICU planning and design, levels of care, admission–discharge–triage, sepsis management, haemodynamic monitoring, critical-care ultrasonography, and end-of-life care; **IDCCM / IFCCM curricula**.
+6. ★ **CoBaTrICE — the international competency-based training programme in intensive care medicine (ESICM)** — the competency framework this subject is aligned to.
+7. ★ **Vincent J-L et al., *Textbook of Critical Care*** and ★ **Vincent J-L, "Give your patient a FAST HUG (at least) once a day"**, *Critical Care Medicine*.
+8. ★ **Evans L et al., *Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock*** (2021) — fluid, vasopressor, lactate and antibiotic recommendations.
+9. ★ **WHO, *Hand Hygiene: Why, How and When* and the Five Moments**; ★ **IHI/SHEA/IDSA bundle resources for VAP, CLABSI and CAUTI prevention**; ★ **NABH accreditation standards for hospitals (India)**.
+10. ★ **Knaus WA et al., APACHE II**, *Critical Care Medicine* 1985; ★ **Vincent J-L et al., the SOFA score**, *Intensive Care Medicine* 1996; ★ **Singer M et al., Sepsis-3**, *JAMA* 2016; ★ **Royal College of Physicians, *National Early Warning Score (NEWS2)***.
+11. ★ **Monnet X, Marik PE, Teboul J-L, "Prediction of fluid responsiveness: an update"**, *Annals of Intensive Care* — the evidence base for dynamic indices and the passive leg raise; ★ **Marik PE et al. on the CVP literature.**
+12. ★ **ICMR, *Treatment Guidelines for Antimicrobial Use in Common Syndromes* and the annual *Antimicrobial Resistance Surveillance Network report***; ★ **Divatia JV et al., *INDICAPS* — Intensive Care in India: the Indian Intensive Care Case Mix and Practice Patterns Study**, *Indian Journal of Critical Care Medicine*.
+
+---
+
+**Alignment:** This subject is aligned to ★ **CoBaTrICE**, the European competency-based training programme in intensive care medicine (domains covering resuscitation and initial management, diagnosis and assessment, disease management, organ system support, practical procedures, and professionalism), and to ★ **AHA ACLS and ERC/ESICM advanced life support and post-resuscitation guidelines**, ★ **Surviving Sepsis Campaign** recommendations, and ★ **WHO and IHI infection-prevention bundle standards**. In India it is aligned to ★ **ISCCM guidelines and position statements** on ICU levels of care, planning and staffing, haemodynamic monitoring, critical-care ultrasonography, sepsis and end-of-life care, to the ★ **IDCCM/IFCCM** training framework, to ★ **ICMR antimicrobial use and resistance surveillance guidance**, and to ★ **NABH** accreditation standards for critical-care quality and infection control.

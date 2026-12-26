@@ -1100,14 +1100,12 @@ Children rarely disclose all at once. They test an adult with a small piece of t
 
 > **In India — who to call:**
 >
-> | Service | Number / route | What it is |
-> |---|---|---|
-> | ★ **Childline** | **1098** | 24-hour, toll-free, national child helpline for any child in need of care and protection; links to police, CWC and shelter |
-> | Police emergency | **112** (national emergency number) or **100** | Immediate danger; every district has a **Special Juvenile Police Unit (SJPU)** and a Child Welfare Police Officer in each station |
-> | Women and child helpline | **181** | Women and girls in distress, including child marriage and domestic violence |
-> | **Child Welfare Committee (CWC)** | District-level, under the JJ Act | Statutory body that decides care and protection for a child |
-> | **NCPCR / State Commission (SCPCR)** | POCSO e-Box, ncpcr.gov.in | Online complaint route for child rights violations |
-> | Cyber crime | **1930** and cybercrime.gov.in | Online abuse, child sexual abuse material, grooming |
+> - ★ **Childline — 1098.** 24-hour, toll-free, national child helpline for any child in need of care and protection; links to police, CWC and shelter.
+> - **Police emergency — 112** (national emergency number) **or 100.** For immediate danger; every district has a **Special Juvenile Police Unit (SJPU)** and a Child Welfare Police Officer in each station.
+> - **Women and child helpline — 181.** Women and girls in distress, including child marriage and domestic violence.
+> - **Child Welfare Committee (CWC)** — district-level, under the JJ Act. The statutory body that decides care and protection for a child.
+> - **NCPCR / State Commission (SCPCR)** — POCSO e-Box at ncpcr.gov.in. The online complaint route for child rights violations.
+> - **Cyber crime — 1930** and cybercrime.gov.in. Online abuse, child sexual abuse material, grooming.
 >
 > ★ **Under POCSO Section 19, a report may be made to the Special Juvenile Police Unit or the local police, and the police must record it in simple language, read it back to the informant, and refer the child for care and medical examination within 24 hours.** The child's identity is protected by law (Section 23) — ★ **never name a child victim, publish their photograph, or reveal their school or address, in any medium.** Doing so is a separate offence. Under the JJ Act, a child found in a situation of neglect, abandonment, child labour, child marriage or trafficking is a "child in need of care and protection" and must be produced before the CWC.
 

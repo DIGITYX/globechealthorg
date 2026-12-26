@@ -871,12 +871,10 @@ Also look at the ★ **conjunctiva (lower eyelid), the tongue, the nail beds and
 
 > **In India:** ★ **Anaemia Mukt Bharat (AMB)** is the national programme, built on ★ **six interventions, six beneficiary groups and six institutional mechanisms**, and delivered largely through the anganwadi, the school and the health sub-centre. ★ **The IFA (iron and folic acid) schedule by colour:**
 >
-> | Group | ★ Product | Schedule |
-> |---|---|---|
-> | Children 6–59 months | ★ **IFA syrup (bi-weekly)** — 1 mL twice a week | Via ASHA / anganwadi |
-> | Children 5–9 years | ★ **IFA pink tablet** (45 mg iron + 400 mcg folic acid) | ★ **Weekly** |
-> | Adolescents 10–19 years | ★ **IFA blue tablet** (100 mg iron + 500 mcg folic acid) | ★ **Weekly (WIFS — Weekly Iron and Folic Acid Supplementation)** |
-> | Pregnant and lactating women | ★ **IFA red tablet** (100 mg iron + 500 mcg folic acid) | ★ **Daily for at least 180 days in pregnancy and 180 days postpartum** |
+> - **Children 6–59 months** — ★ **IFA syrup, 1 mL twice a week (bi-weekly)**, given through the ASHA or anganwadi worker.
+> - **Children 5–9 years** — ★ **IFA pink tablet** (45 mg iron + 400 mcg folic acid), ★ **weekly**.
+> - **Adolescents 10–19 years** — ★ **IFA blue tablet** (100 mg iron + 500 mcg folic acid), ★ **weekly, under WIFS (Weekly Iron and Folic Acid Supplementation)**.
+> - **Pregnant and lactating women** — ★ **IFA red tablet** (100 mg iron + 500 mcg folic acid), ★ **daily for at least 180 days in pregnancy and 180 days postpartum**.
 >
 > ★ Also: ★ **biannual deworming with albendazole** (National Deworming Day, 10 February and 10 August); ★ **point-of-care haemoglobin testing with digital haemoglobinometers**; ★ **fortified rice, wheat flour, oil, milk and double-fortified salt**; and ★ **screening for thalassaemia and sickle cell disease**, which matters particularly in Gujarat, Maharashtra, Madhya Pradesh, Chhattisgarh, Odisha and among several tribal populations — ★ **a child with anaemia who does not respond to iron must be tested, not given more iron.** ★ **Point to raise with families gently: tea given with or just after meals, very common in Indian households, is a major and entirely avoidable cause of iron deficiency in children.**
 

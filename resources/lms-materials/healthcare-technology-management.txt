@@ -1,0 +1,954 @@
+SUBJECT: Healthcare Technology Management
+
+=== Unit 1 – Technology Management: Study Notes
+## What you will learn in this unit
+- The concept of healthcare technology management
+- Life cycle from planning to disposal
+- Roles of the biomedical department
+- Policies and standard operating procedures
+- Clinical engineering
+
+> Why this matters to you: a hospital can own a crore of equipment and still be unable to treat a patient, because the ventilator has no circuit, the defibrillator's battery died two years ago, the ultrasound sits in a store room since nobody was trained on it, and the only service engineer is four hundred kilometres away. Technology does not fail mainly because machines break. It fails because nobody manages them. That management is the subject of this course.
+
+## 1. What healthcare technology management is
+- ★ **HEALTH TECHNOLOGY (WHO definition)** – ★ ★ **"the application of organized knowledge and skills in the form of ★ DEVICES, ★ MEDICINES, ★ VACCINES, ★ PROCEDURES and ★ SYSTEMS developed to solve a health problem and improve quality of lives."**
+- ★ **MEDICAL DEVICE** – ★ ★ **any instrument, apparatus, implement, machine, appliance, implant, reagent for in vitro use, software, material or other similar article intended by the manufacturer for a MEDICAL PURPOSE in human beings, ★ ★ and which does NOT achieve its primary intended action by pharmacological, immunological or metabolic means (★ ★ which is what distinguishes it from a drug).**
+- ★ ★ **HEALTHCARE TECHNOLOGY MANAGEMENT (HTM)** – ★ ★ **a systematic, planned approach to ★ managing medical equipment and health technology ★ ★ THROUGHOUT ITS ENTIRE LIFE CYCLE — ★ from ★ assessment and selection, ★ through ★ procurement, ★ installation, ★ training, ★ use, ★ maintenance and ★ monitoring, ★ to ★ replacement and ★ safe disposal — ★ ★ so that the right equipment is ★ AVAILABLE, ★ SAFE, ★ ACCURATE, ★ PROPERLY USED and ★ COST-EFFECTIVE where and when patients need it.**
+- ★ ★ **THE OBJECTIVES OF HTM**:
+  1. ★ ★ **SAFETY — ★ of the patient, the operator and the environment.**
+  2. ★ ★ **AVAILABILITY AND RELIABILITY — ★ ★ the equipment works when it is needed (★ ★ maximum uptime).**
+  3. ★ ★ **ACCURACY AND PERFORMANCE — ★ ★ calibrated, so that the reading or the dose is correct.**
+  4. ★ ★ **APPROPRIATENESS — ★ ★ the technology fits the need, the skills, the infrastructure and the setting.**
+  5. ★ ★ **COST-EFFECTIVENESS — ★ ★ value for money over the whole life, not just the purchase price.**
+  6. ★ ★ **REGULATORY AND QUALITY COMPLIANCE.**
+  7. ★ ★ **OPTIMAL UTILISATION — ★ ★ equipment is actually used, by trained people, for the purpose intended.**
+  8. ★ ★ **SUSTAINABILITY — ★ ★ spares, consumables, service and skills exist for as long as the device does.**
+- ★ ★ **WHY IT IS NEEDED — ★ the problems HTM exists to solve**:
+  - ★ ★ **A large proportion of medical equipment in low- and middle-income countries is ★ ★ OUT OF SERVICE at any time (★ ★ WHO estimates have placed this at around 40 % or more in some settings), ★ ★ and much of the installed base is ★ ★ NEVER USED AT ALL.**
+  - ★ ★ **The commonest causes are NOT manufacturing defects: ★ ★ lack of ★ TRAINING of users and of technicians; ★ ★ lack of ★ SPARE PARTS and CONSUMABLES; ★ ★ no ★ PLANNED PREVENTIVE MAINTENANCE; ★ ★ inappropriate ★ DONATIONS and purchases unsuited to the setting; ★ ★ absent ★ service support and no service contract; ★ ★ unreliable ★ POWER, water, gases and ★ temperature/humidity; ★ ★ no ★ manuals, ★ no accessories and ★ no budget for them; ★ ★ purchase decisions driven by price or by a supplier rather than by need; ★ ★ and ★ ★ no inventory, so nobody even knows what the institution owns.**
+- ★ ★ **THE FOUR PILLARS OF HTM (★ a useful framework)** – ★ **★ ★ (1) ★ THE RIGHT EQUIPMENT (★ needs-based assessment and selection); ★ ★ (2) ★ THE RIGHT PEOPLE (★ trained users and trained maintainers); ★ ★ (3) ★ THE RIGHT SUPPORT (★ spares, consumables, service, utilities, documentation); ★ ★ (4) ★ THE RIGHT SYSTEM (★ inventory, policies, SOPs, budget, monitoring and governance).**
+- ★ ★ **HEALTH TECHNOLOGY ASSESSMENT (HTA) — ★ distinguish it from HTM** – ★ ★ **HTA is the systematic evaluation of the ★ clinical effectiveness, ★ safety, ★ cost-effectiveness, ★ and ★ social, ethical, legal and organisational implications of a health technology, ★ ★ to inform POLICY and purchasing decisions (★ ★ "SHOULD we adopt this technology at all?"). ★ ★ HTM is the management of the technology once adopted (★ ★ "how do we make it work and keep it working?"). ★ ★ HTA informs HTM.**
+
+> In India: ★ ★ the ★ Health Technology Assessment in India (HTAIn) board, under the Department of Health Research, ★ conducts health technology assessment to inform national decisions. ★ ★ Medical devices are regulated under the ★ ★ Medical Devices Rules, 2017, ★ made under the ★ Drugs and Cosmetics Act, 1940, ★ and administered by the ★ ★ Central Drugs Standard Control Organisation (CDSCO) ★ under the Drugs Controller General of India; ★ ★ since 2020 ALL medical devices are notified as "drugs", ★ with a ★ risk-based classification (★ ★ Class A low risk, ★ B low–moderate, ★ C moderate–high, ★ D high risk), ★ ★ a voluntary-then-mandatory registration and licensing regime, and ★ ★ the Indian Certification of Medical Devices (ICMED) scheme. ★ ★ The ★ Bureau of Indian Standards (BIS) issues device standards, ★ and ★ AERB (the Atomic Energy Regulatory Board) licenses and regulates all ★ RADIATION-emitting equipment (X-ray, CT, cath lab, radiotherapy, nuclear medicine) through the ★ ★ eLORA portal.
+
+## 2. Life cycle from planning to disposal
+- ★ ★ **THE MEDICAL EQUIPMENT LIFE CYCLE — ★ the central organising idea of this subject**:
+
+| Phase | ★ **Key activities** | ★ **Who leads** |
+|---|---|---|
+| ★ ★ **1. NEEDS ASSESSMENT AND PLANNING** | ★ **Identify the clinical need; ★ service and case-load data; ★ gap analysis against existing equipment; ★ health technology assessment; ★ ★ check against the national/essential equipment list and the facility's service level; ★ consider alternatives including doing nothing** | ★ **Clinical users + HTM/biomedical + management** |
+| ★ ★ **2. BUDGETING AND FINANCING** | ★ **Capital AND recurrent cost; ★ ★ TOTAL COST OF OWNERSHIP; ★ funding source; ★ approval** | ★ Finance + management |
+| ★ ★ **3. SPECIFICATION AND PROCUREMENT** | ★ ★ **Write GENERIC, performance-based TECHNICAL SPECIFICATIONS (★ ★ not copied from one brand's brochure); ★ tender/quotation; ★ technical and financial evaluation; ★ ★ check after-sales support, spares availability and training in the contract; ★ purchase order** | ★ **HTM/biomedical + procurement + users** |
+| ★ ★ **4. DELIVERY, INSTALLATION AND COMMISSIONING** | ★ ★ **Pre-installation site preparation (★ space, ★ power, ★ earthing, ★ UPS, ★ air conditioning, ★ water, ★ drainage, ★ medical gases, ★ shielding, ★ network); ★ ★ inspection and acceptance testing against the specification; ★ ★ electrical safety test; ★ ★ calibration; ★ ★ ENTRY INTO THE INVENTORY and asset tagging; ★ ★ handover of manuals, accessories and the warranty certificate** | ★ **HTM/biomedical + supplier** |
+| ★ ★ **5. TRAINING** | ★ ★ **USER training (clinical staff, ★ all shifts, ★ with refreshers and new-joiner training) ★ AND ★ TECHNICAL training (biomedical staff); ★ ★ documented, with attendance records; ★ ★ built into the purchase contract** | ★ **Supplier + HTM + nursing/clinical education** |
+| ★ ★ **6. OPERATION AND USE** | ★ **Correct use by trained staff; ★ daily/shift user checks; ★ ★ consumables and accessories supply; ★ ★ infection control and cleaning/disinfection; ★ ★ incident and adverse-event reporting; ★ utilisation monitoring** | ★ **Clinical users** |
+| ★ ★ **7. MAINTENANCE** | ★ ★ **PLANNED PREVENTIVE MAINTENANCE (PPM) to schedule; ★ ★ CALIBRATION and performance verification; ★ ★ ELECTRICAL SAFETY TESTING; ★ ★ corrective/breakdown maintenance; ★ ★ spare parts management; ★ ★ service contracts (CMC/AMC)** | ★ **HTM/biomedical + service providers** |
+| ★ ★ **8. MONITORING AND EVALUATION** | ★ ★ **Uptime/downtime, ★ KPIs, ★ utilisation, ★ cost of maintenance, ★ user feedback, ★ safety incidents, ★ audit** | ★ HTM + management |
+| ★ ★ **9. REPLACEMENT PLANNING** | ★ ★ **Assess condition, ★ age against useful life, ★ repair cost ratio, ★ obsolescence, ★ spares availability, ★ clinical adequacy → ★ ★ a rolling replacement plan and budget** | ★ HTM + management |
+| ★ ★ **10. DECOMMISSIONING, CONDEMNATION AND DISPOSAL** | ★ ★ **Condemnation committee; ★ ★ data erasure; ★ ★ decontamination; ★ ★ removal of hazardous components (★ batteries, ★ mercury, ★ radioactive sources, ★ capacitors); ★ ★ E-WASTE disposal through an authorised recycler; ★ ★ removal from the inventory and the asset register** | ★ **HTM + stores + management** |
+
+- ★ ★ **THE GOLDEN RULES OF THE LIFE CYCLE**:
+  1. ★ ★ **DECISIONS MADE EARLY DETERMINE EVERYTHING LATER — ★ ★ a wrong specification or an unsupported brand cannot be fixed by good maintenance.**
+  2. ★ ★ **THE PURCHASE PRICE IS A FRACTION OF THE TOTAL COST — ★ ★ consumables, spares, service, training, utilities and disposal frequently exceed it over the device's life.**
+  3. ★ ★ **NEVER BUY WITHOUT PLANNING FOR ★ TRAINING, ★ CONSUMABLES, ★ SPARES AND ★ SERVICE.**
+  4. ★ ★ **PREPARE THE SITE BEFORE THE EQUIPMENT ARRIVES — ★ ★ equipment waiting in a crate for a three-phase connection is the classic HTM failure.**
+  5. ★ ★ **EVERY DEVICE ENTERS AND LEAVES THROUGH THE INVENTORY.**
+  6. ★ ★ **PLAN THE REPLACEMENT FROM THE DAY OF PURCHASE, ★ not from the day it fails.**
+
+## 3. Roles of the biomedical department
+- ★ ★ **The biomedical engineering / clinical engineering department is the custodian of all medical equipment in the institution. ★ ★ Its functions**:
+  1. ★ ★ **INVENTORY MANAGEMENT** – ★ **create and maintain the ★ complete equipment inventory and asset register (Unit 2).**
+  2. ★ ★ **PROCUREMENT SUPPORT** – ★ **★ needs assessment; ★ ★ writing generic technical specifications; ★ ★ technical evaluation of bids; ★ ★ advising on total cost of ownership, ★ compatibility, ★ standardisation of makes and models, ★ and ★ after-sales support.**
+  3. ★ ★ **INSTALLATION AND COMMISSIONING** – ★ **★ site preparation advice; ★ ★ acceptance testing; ★ ★ baseline electrical safety testing and calibration; ★ ★ inventory entry and tagging.**
+  4. ★ ★ **PLANNED PREVENTIVE MAINTENANCE** – ★ **★ prepare and run the ★ PPM SCHEDULE for every device by risk and manufacturer's recommendation; ★ ★ perform and document it.**
+  5. ★ ★ **CORRECTIVE MAINTENANCE / BREAKDOWN REPAIR** – ★ **★ receive and log complaints, ★ ★ respond within the agreed time, ★ ★ diagnose and repair or escalate to the vendor, ★ ★ and ★ record the downtime and the cause.**
+  6. ★ ★ **CALIBRATION AND PERFORMANCE VERIFICATION** – ★ **★ to a documented schedule, ★ ★ with TRACEABLE standards, ★ ★ and ★ calibration stickers and certificates.**
+  7. ★ ★ **SAFETY** – ★ **★ ★ ELECTRICAL SAFETY TESTING (★ earth continuity, ★ insulation resistance, ★ earth leakage current, ★ patient leakage current); ★ ★ radiation safety liaison with the RSO; ★ ★ medical gas and pressure safety; ★ ★ laser and MRI safety; ★ ★ risk assessment; ★ ★ and ★ ★ incident investigation.**
+  8. ★ ★ **SPARE PARTS AND CONSUMABLES MANAGEMENT** – ★ **★ critical spares stock, ★ ★ reorder levels, ★ ★ and ★ ensuring accessories and consumables are available.**
+  9. ★ ★ **SERVICE CONTRACT MANAGEMENT** – ★ **★ decide what needs ★ AMC vs ★ CMC vs in-house vs on-call; ★ ★ monitor vendor response and resolution times against the contract; ★ ★ verify service reports; ★ ★ and ★ certify payment.**
+  10. ★ ★ **TRAINING** – ★ **★ user training and refreshers (★ ★ especially for new staff and across all shifts), ★ ★ user-level daily check training, ★ ★ and ★ continuing technical training of its own staff.**
+  11. ★ ★ **MONITORING AND REPORTING** – ★ **★ uptime, ★ KPIs, ★ utilisation, ★ cost, ★ breakdown analysis, ★ ★ and ★ reports to management (Unit 3).**
+  12. ★ ★ **REPLACEMENT AND CONDEMNATION** – ★ **★ technical assessment, ★ ★ condemnation certification, ★ ★ replacement planning and ★ ★ disposal supervision (Unit 5).**
+  13. ★ ★ **REGULATORY AND ACCREDITATION COMPLIANCE** – ★ **★ AERB licences for radiation equipment, ★ ★ BIS/CDSCO requirements, ★ ★ e-waste authorisation, ★ ★ and the ★ equipment chapters of NABH/NABL/NQAS.**
+  14. ★ ★ **TECHNOLOGY ADVICE AND CLINICAL LIAISON** – ★ **★ advising clinicians on new technology, ★ troubleshooting at the bedside, ★ ★ and acting as the ★ bridge between clinical need and engineering reality.**
+- ★ ★ **STAFFING AND STRUCTURE** – ★ **★ a ★ head of biomedical engineering; ★ ★ biomedical engineers; ★ ★ biomedical equipment technicians; ★ ★ a ★ store/inventory assistant; ★ ★ with ★ workshop space, ★ ★ test and calibration equipment, ★ ★ tools, ★ ★ a spares store, ★ ★ manuals and ★ ★ a computerised maintenance management system (CMMS).** ★ ★ **Reporting should be ★ ★ high enough in the organisation to influence purchasing decisions (★ ★ a department that is told what has been bought, rather than consulted before buying, cannot do its job).**
+- ★ ★ **THE SERVICE MODELS** – ★ **★ ★ IN-HOUSE (★ own staff — ★ fast response, ★ cheaper for simple devices, ★ needs training and test equipment); ★ ★ OEM/vendor contract (★ ★ AMC — annual maintenance contract, ★ usually labour and visits only; ★ ★ CMC — comprehensive maintenance contract, ★ ★ which INCLUDES SPARE PARTS and is therefore more expensive but far more predictable); ★ ★ third-party service providers; ★ ★ and ★ ★ OUTSOURCED/managed equipment services (★ ★ where a company owns or maintains the whole estate against an uptime guarantee — ★ ★ the model used in India's Biomedical Equipment Maintenance Programme, Unit 5).**
+
+## 4. Policies and standard operating procedures
+- ★ ★ **Why written policies and SOPs matter** – ★ ★ **they make practice ★ CONSISTENT regardless of who is on duty, ★ ★ they are the basis of ★ TRAINING, ★ ★ they are what ★ ACCREDITATION and the law require, ★ ★ they protect staff and patients, ★ ★ and ★ ★ they survive staff turnover, which verbal custom does not.**
+- ★ ★ **POLICIES EVERY HTM PROGRAMME SHOULD HAVE**:
+  1. ★ **An ★ ★ EQUIPMENT MANAGEMENT POLICY / plan** – ★ **scope, objectives, responsibilities, and the life-cycle processes.**
+  2. ★ **★ Procurement and specification policy** – ★ **★ how needs are assessed and approved, ★ ★ who writes specifications, ★ ★ the requirement for GENERIC specifications, ★ ★ evaluation criteria, ★ ★ and ★ the mandatory inclusion of training, manuals, accessories, spares and warranty.**
+  3. ★ **★ Installation, acceptance and commissioning policy.**
+  4. ★ **★ ★ PLANNED PREVENTIVE MAINTENANCE AND CALIBRATION POLICY** – ★ **★ frequency by ★ RISK CLASSIFICATION, ★ ★ who performs it, ★ ★ documentation and stickers.**
+  5. ★ **★ ★ BREAKDOWN/COMPLAINT POLICY** – ★ **★ ★ how a fault is reported, ★ ★ the response time by criticality, ★ ★ escalation, ★ ★ and ★ the arrangement for a ★ BACKUP/standby device for critical equipment.**
+  6. ★ **★ ★ EQUIPMENT SAFETY POLICY** – ★ **★ electrical safety testing, ★ radiation safety, ★ laser and MRI safety, ★ gas safety, ★ ★ and the ★ ★ removal from service of unsafe equipment ("DO NOT USE" tagging).**
+  7. ★ **★ ★ MEDICAL DEVICE ADVERSE EVENT AND RECALL POLICY** – ★ **★ reporting to the ★ ★ Materiovigilance Programme of India (MvPI) / CDSCO, ★ ★ quarantining the device and its accessories AND the consumables involved, ★ ★ preserving settings and data, ★ ★ and ★ handling manufacturer field safety notices and recalls.**
+  8. ★ **★ Training and competency policy** – ★ **★ ★ no staff member uses a device unless trained and assessed; ★ ★ records kept.**
+  9. ★ **★ Equipment issue, movement and loan policy** – ★ **★ ★ no device moves between departments without the inventory being updated.**
+  10. ★ **★ ★ DONATION POLICY (Unit 4).**
+  11. ★ **★ ★ CONDEMNATION AND DISPOSAL POLICY, including ★ e-waste (Unit 5).**
+  12. ★ **★ ★ DOWNTIME, UTILISATION AND KPI REPORTING POLICY.**
+  13. ★ **★ Cleaning, disinfection and sterilisation of equipment policy (★ with infection control).**
+  14. ★ **★ ★ MEDICAL DEVICE CYBERSECURITY AND DATA POLICY** – ★ **★ network-connected devices, ★ password management, ★ patching, ★ ★ and ★ ★ patient data erasure before disposal or return.**
+  15. ★ **★ ★ CONTINGENCY/DISASTER PLAN for equipment failure — ★ ★ power failure, ★ UPS, ★ generator, ★ medical gas failure, ★ ★ and ★ what the ward does when a critical device fails.**
+- ★ ★ **WHAT AN SOP MUST CONTAIN** – ★ **★ ★ a title and a unique ★ DOCUMENT NUMBER; ★ ★ the version and the ★ effective date and ★ review date; ★ ★ the ★ purpose and ★ scope; ★ ★ definitions; ★ ★ ★ RESPONSIBILITIES (who does what); ★ ★ the ★ step-by-step PROCEDURE; ★ ★ precautions and safety warnings; ★ ★ the ★ records and forms generated; ★ ★ references (★ the manufacturer's manual, ★ standards, ★ regulations); ★ ★ and ★ ★ the signatures of the ★ PREPARER, ★ REVIEWER and ★ APPROVER.**
+- ★ ★ **DOCUMENT CONTROL — ★ the discipline that makes SOPs real** – ★ **★ ★ a master list of all SOPs; ★ ★ only the ★ CURRENT version is in circulation and ★ ★ obsolete copies are withdrawn and marked; ★ ★ controlled distribution to the point of use; ★ ★ ★ the SOP is available WHERE THE WORK HAPPENS (★ ★ not locked in the manager's cupboard); ★ ★ periodic review (★ typically every 2–3 years and ★ ★ after any incident or change); ★ ★ staff sign that they have read and understood it; ★ ★ and ★ ★ it is used for training and for audit.**
+- ★ ★ **AT THE EQUIPMENT ITSELF, there should be** – ★ **★ ★ a laminated ★ USER QUICK-REFERENCE/operating instruction card; ★ ★ a ★ DAILY/SHIFT CHECK list; ★ ★ the ★ asset tag; ★ ★ the ★ calibration sticker with the due date; ★ ★ the ★ PPM sticker; ★ ★ the ★ complaint/helpline number; ★ ★ and ★ ★ the full manual accessible in the department.**
+
+## 5. Clinical engineering
+- ★ ★ **CLINICAL ENGINEER (definition)** – ★ ★ **a professional who ★ supports and advances patient care by ★ ★ applying engineering and management skills to healthcare technology — ★ ★ working at the interface between ★ engineering, ★ clinical practice and ★ management.**
+- ★ ★ **What distinguishes clinical engineering from pure biomedical engineering or from technician-level maintenance** – ★ **★ ★ its focus on ★ TECHNOLOGY IN USE IN THE CLINICAL ENVIRONMENT — ★ ★ not designing devices (★ biomedical engineering/R&D) and ★ ★ not only repairing them (★ biomedical equipment technician), ★ ★ but ensuring the whole socio-technical system of ★ device + ★ user + ★ environment + ★ procedure + ★ support ★ ★ delivers safe and effective care.**
+- ★ ★ **CORE COMPETENCIES**:
+  - ★ **Technical** – ★ **★ electronics, ★ mechanics, ★ instrumentation, ★ measurement and calibration, ★ ★ electrical safety, ★ ★ medical device physics and physiology, ★ ★ IT, networking and interoperability (★ HL7, ★ DICOM, ★ IHE), ★ ★ and ★ troubleshooting.**
+  - ★ **Clinical** – ★ **★ ★ understanding the clinical procedure the device supports, ★ ★ the clinical environment, ★ ★ infection control, ★ ★ and ★ the needs and pressures of clinical users.**
+  - ★ **Managerial** – ★ **★ inventory and asset management, ★ procurement and contracts, ★ ★ budgeting and costing, ★ ★ project management, ★ ★ KPI and performance management, ★ ★ quality systems and ★ audit.**
+  - ★ **Regulatory and quality** – ★ **★ CDSCO/Medical Devices Rules, ★ AERB, ★ BIS, ★ ISO 13485, ★ ★ IEC 60601 (★ ★ the electrical safety standard family for medical electrical equipment), ★ ★ ISO 14971 (risk management for medical devices), ★ ★ NABH, ★ NABL and ★ NQAS equipment standards.**
+  - ★ **Human factors and risk** – ★ **★ ★ usability and use error, ★ ★ alarm management and ★ ALARM FATIGUE, ★ ★ root cause analysis, ★ ★ failure mode and effects analysis (FMEA), ★ ★ and ★ incident investigation.**
+  - ★ **Communication and training** – ★ **★ ★ translating between clinicians, administrators, vendors and technicians; ★ ★ training users; ★ ★ writing specifications, reports and SOPs.**
+- ★ ★ **THE CLINICAL ENGINEER'S CONTRIBUTION TO PATIENT SAFETY** – ★ **★ ★ incident investigation (★ ★ "the infusion pump over-infused" — ★ ★ was it the pump, the set, the programming, the training, the alarm setting or the policy?); ★ ★ pre-purchase evaluation to exclude unsafe or unsuitable devices; ★ ★ standardising makes and models to reduce use error; ★ ★ setting up ★ DEFAULT and ★ hard limits on infusion pumps and ventilators; ★ ★ alarm policy; ★ ★ human-factors review of the clinical space; ★ ★ participation in ★ hospital safety and ★ infection control committees; ★ ★ and ★ ★ the equipment element of the ★ WHO Surgical Safety Checklist and of resuscitation readiness.**
+- ★ ★ **COMMITTEES THE HTM FUNCTION SITS ON** – ★ **★ the ★ equipment/technology committee; ★ ★ the purchase/tender technical committee; ★ ★ the ★ condemnation committee; ★ ★ the ★ hospital safety committee; ★ ★ infection control; ★ ★ quality/accreditation; ★ ★ radiation safety; ★ ★ and ★ the ★ disaster management committee.**
+
+> In India: ★ ★ clinical and biomedical engineering is a recognised and growing allied health profession, ★ with the ★ ★ National Commission for Allied and Healthcare Professions Act, 2021 ★ bringing medical equipment technology and related professions under statutory regulation, ★ ★ and with ★ qualifications ranging from ★ diplomas and ★ B.Sc./B.Tech in Biomedical Engineering to ★ M.Tech and ★ ★ the Healthcare Sector Skill Council's ★ Biomedical Equipment Technician qualification packs. ★ ★ Demand is driven by the ★ expansion of district hospitals and medical colleges, ★ ★ Ayushman Bharat Health and Wellness Centres, ★ ★ the ★ Biomedical Equipment Maintenance and Management Programme under the ★ National Health Mission, ★ ★ the ★ Production Linked Incentive scheme and ★ medical device parks, ★ ★ and ★ the growth of private hospital chains and ★ NABH accreditation.
+
+## Summary
+- ★ **Health technology includes devices, medicines, vaccines, procedures and systems; ★ ★ a medical device acts by means OTHER than pharmacological, immunological or metabolic.**
+- ★ ★ **HTM is the planned management of equipment across its WHOLE LIFE CYCLE so that it is available, safe, accurate, appropriately used and cost-effective.**
+- ★ ★ **A large share of equipment in low-resource settings is out of service — ★ ★ mostly for want of training, spares, consumables, preventive maintenance, service support, utilities and an inventory, ★ ★ not because of manufacturing faults.**
+- ★ **The life cycle runs ★ needs assessment → ★ budget → ★ specification and procurement → ★ installation and commissioning → ★ training → ★ use → ★ maintenance → ★ monitoring → ★ replacement planning → ★ condemnation and disposal.**
+- ★ ★ **The purchase price is only a fraction of the total cost of ownership; ★ ★ prepare the site before the device arrives; ★ ★ every device enters and leaves through the inventory; ★ ★ plan replacement from day one.**
+- ★ **The biomedical department manages ★ inventory, ★ procurement support, ★ commissioning, ★ PPM, ★ repairs, ★ calibration, ★ safety, ★ spares, ★ contracts, ★ training, ★ monitoring, ★ condemnation and ★ compliance — ★ ★ and must report high enough to influence purchasing.**
+- ★ **Know ★ AMC (labour only) versus ★ ★ CMC (includes spare parts), ★ and the in-house, OEM, third-party and managed-service models.**
+- ★ **Policies and SOPs make practice consistent, trainable and auditable; ★ ★ an SOP needs a number, version, responsibilities, steps, records, references and approval, ★ ★ with document control and availability at the point of work.**
+- ★ **Clinical engineering works at the interface of ★ engineering, ★ clinical practice and ★ management, ★ ★ and its distinctive contribution is to the SAFETY and EFFECTIVENESS of technology IN USE.**
+- ★ **In India: ★ CDSCO and the ★ Medical Devices Rules 2017 (Classes A–D), ★ AERB for radiation, ★ BIS standards, ★ MvPI for adverse events, ★ HTAIn for assessment, ★ and ★ NABH/NQAS for accreditation.**
+
+## Check your understanding
+1. Define a medical device and state what distinguishes it from a drug.
+2. Give four objectives of healthcare technology management.
+3. List five common reasons why medical equipment lies unused or out of service in low-resource settings.
+4. Name the ten phases of the medical equipment life cycle in order.
+5. Why must the site be prepared before equipment is delivered? Give three site requirements.
+6. Distinguish health technology assessment from healthcare technology management.
+7. Give eight functions of the biomedical engineering department.
+8. What is the difference between an AMC and a CMC?
+9. List eight elements that a standard operating procedure must contain.
+10. What should be physically attached to or available at every piece of equipment?
+11. How does clinical engineering differ from biomedical device design and from equipment repair?
+12. Name the Indian regulatory bodies for medical devices generally and for radiation-emitting equipment.
+
+## Answers
+1. A **medical device** is any instrument, apparatus, machine, appliance, implant, in vitro reagent, software or similar article intended by the manufacturer for a **medical purpose** in human beings. What distinguishes it from a drug is that it **does not achieve its primary intended action by pharmacological, immunological or metabolic means** — it works physically, mechanically or by measurement, even if a drug may assist its function.
+2. Any four of: **safety** of patient, operator and environment; **availability and reliability** (maximum uptime); **accuracy and performance** through calibration; **appropriateness** to the need, skills and setting; **cost-effectiveness over the whole life**; **regulatory and quality compliance**; **optimal utilisation**; **sustainability** of spares, consumables, service and skills.
+3. Any five of: **no training** of users or technicians; **no spare parts or consumables**; **no planned preventive maintenance**; **inappropriate donations or purchases** unsuited to the setting; **absent service support or service contract**; **unreliable power, water, gases, temperature or humidity**; **missing manuals and accessories**; purchase decisions driven by **price or supplier rather than need**; and **no inventory**, so the institution does not know what it owns.
+4. **(1)** Needs assessment and planning; **(2)** budgeting and financing; **(3)** specification and procurement; **(4)** delivery, installation and commissioning; **(5)** training; **(6)** operation and use; **(7)** maintenance; **(8)** monitoring and evaluation; **(9)** replacement planning; **(10)** decommissioning, condemnation and disposal.
+5. Because equipment that arrives before its site is ready **cannot be installed, sits in a crate deteriorating and out of warranty, and delivers no care** — a classic and expensive HTM failure. Three requirements from: adequate **space and access route**; **electrical supply of the correct phase and rating with proper earthing**; **UPS or generator backup**; **air conditioning, temperature and humidity control**; **water supply and drainage**; **medical gases**; **radiation shielding and AERB layout approval**; **network/data points**; and **floor loading**.
+6. **HTA** systematically evaluates a technology's clinical effectiveness, safety, cost-effectiveness and social, ethical, legal and organisational implications in order to answer **"should we adopt this at all?"**, and informs policy and purchasing. **HTM** manages the technology once adopted — answering **"how do we make it work and keep it working?"** across the life cycle. HTA feeds into HTM.
+7. Any eight of: **inventory management**; **procurement support** including generic specification writing and technical evaluation; **installation, acceptance testing and commissioning**; **planned preventive maintenance**; **corrective maintenance**; **calibration and performance verification**; **safety including electrical safety testing**; **spare parts and consumables management**; **service contract management**; **user and technical training**; **monitoring and KPI reporting**; **replacement planning and condemnation**; **regulatory and accreditation compliance**; and **technology advice and clinical liaison**.
+8. An **AMC (annual maintenance contract)** generally covers **labour, scheduled visits and preventive maintenance only** — **spare parts are charged separately**. A **CMC (comprehensive maintenance contract)** **includes spare parts** as well as labour and visits. A CMC costs more but makes expenditure predictable and avoids long downtime while a part is quoted, approved and purchased — which is why critical equipment is usually put on CMC.
+9. Any eight of: **title and unique document number**; **version**; **effective and review dates**; **purpose**; **scope**; **definitions**; **responsibilities**; **step-by-step procedure**; **precautions and safety warnings**; **records and forms generated**; **references** (manufacturer's manual, standards, regulations); and the **signatures of the preparer, reviewer and approver**.
+10. A **laminated user quick-reference/operating card**; a **daily or shift check list**; the **asset tag**; the **calibration sticker with the due date**; the **PPM sticker**; the **complaint/helpline number**; and the **full manual accessible in the department**.
+11. **Biomedical device design (R&D)** creates new devices. **Equipment repair (technician level)** restores a broken device to function. **Clinical engineering** manages **technology in use in the clinical environment** — ensuring that the whole system of **device + user + environment + procedure + support** delivers safe, effective care, and spanning selection, commissioning, training, safety, risk, human factors, contracts, monitoring and replacement as well as repair.
+12. Medical devices generally: the **Central Drugs Standard Control Organisation (CDSCO)** under the **Drugs Controller General of India**, administering the **Medical Devices Rules, 2017** under the Drugs and Cosmetics Act, with standards from the **Bureau of Indian Standards (BIS)**. Radiation-emitting equipment: the **Atomic Energy Regulatory Board (AERB)**, through the **eLORA** portal.
+
+=== Unit 2 – Inventory: Study Notes
+## What you will learn in this unit
+- The equipment inventory
+- Asset coding and tagging
+- Location tracking
+- Risk classification of devices
+- Inventory software
+
+> Why this matters to you: you cannot maintain, calibrate, budget for, replace or even find what you have not listed. The inventory is the foundation of every other HTM activity, and the single commonest finding of any hospital equipment audit is that the inventory is incomplete, out of date, or does not exist. Everything else in this course rests on this unit.
+
+## 1. The equipment inventory
+- ★ ★ **DEFINITION** – ★ ★ **a complete, accurate and current record of ★ EVERY item of medical equipment owned or held by the institution, ★ with the technical, financial, locational and service information needed to manage it throughout its life.**
+- ★ ★ **WHY IT IS THE FOUNDATION — ★ what the inventory enables**:
+  1. ★ ★ **PLANNED PREVENTIVE MAINTENANCE and ★ calibration scheduling (★ ★ you cannot schedule PPM for a device you have not listed).**
+  2. ★ ★ **Knowing ★ WHAT YOU HAVE, ★ HOW MANY, ★ WHERE and ★ IN WHAT CONDITION.**
+  3. ★ ★ **BUDGETING — ★ for maintenance, spares, consumables, contracts and ★ replacement.**
+  4. ★ ★ **REPLACEMENT PLANNING by age and condition.**
+  5. ★ ★ **PROCUREMENT decisions — ★ ★ avoiding duplicate purchase and identifying real gaps.**
+  6. ★ ★ **UTILISATION analysis — ★ ★ finding idle equipment that could be redeployed.**
+  7. ★ ★ **SERVICE CONTRACT management and ★ warranty tracking.**
+  8. ★ ★ **SAFETY ALERTS AND RECALLS — ★ ★ when a manufacturer issues a field safety notice for a serial number range, ★ ★ you must be able to find every affected unit within hours.**
+  9. ★ ★ **FINANCIAL ASSET ACCOUNTING, ★ depreciation and ★ audit.**
+  10. ★ ★ **ACCREDITATION and regulatory compliance (★ NABH, ★ NQAS, ★ AERB licences).**
+  11. ★ ★ **DISASTER AND CONTINGENCY PLANNING — ★ ★ knowing what critical equipment exists and where the backup is.**
+  12. ★ ★ **TRANSPARENCY AND ACCOUNTABILITY — ★ ★ preventing loss, theft and unrecorded transfer.**
+- ★ ★ **DATA FIELDS FOR EVERY ITEM (★ learn this list — ★ it is examinable and it is the practical core of the job)**:
+
+| Group | ★ **Fields** |
+|---|---|
+| ★ ★ **IDENTIFICATION** | ★ ★ **Unique ASSET/equipment ID code; ★ ★ generic equipment NAME (★ ★ from a standard nomenclature); ★ equipment category/type; ★ ★ MAKE/manufacturer; ★ ★ MODEL; ★ ★ SERIAL NUMBER; ★ country of origin; ★ ★ software/firmware version; ★ ★ UDI (unique device identifier) where available** |
+| ★ ★ **FINANCIAL/PROCUREMENT** | ★ ★ **Purchase order number and date; ★ ★ supplier/dealer name and contact; ★ ★ PURCHASE COST; ★ funding source (★ budget head, ★ grant, ★ CSR, ★ ★ DONATION); ★ invoice number; ★ depreciation and current book value** |
+| ★ ★ **WARRANTY AND CONTRACT** | ★ ★ **Date of installation/commissioning; ★ ★ WARRANTY START AND EXPIRY; ★ ★ AMC/CMC status, ★ vendor, ★ contract number, ★ ★ contract start and expiry, ★ cost, ★ and ★ scope (what is covered)** |
+| ★ ★ **LOCATION AND CUSTODY** | ★ ★ **Department; ★ ★ ward/room/bed; ★ ★ CUSTODIAN (the person/post responsible); ★ ★ whether MOBILE or fixed; ★ movement history** |
+| ★ ★ **TECHNICAL** | ★ ★ **Power requirement (★ voltage, ★ phase, ★ load); ★ ★ utilities needed (water, gas, vacuum, network, AC); ★ ★ RISK CLASSIFICATION; ★ ★ accessories and attachments supplied (★ with their own identification); ★ ★ consumables required; ★ ★ manual available (Y/N and where); ★ ★ CRITICAL SPARE PARTS and their part numbers** |
+| ★ ★ **MAINTENANCE** | ★ ★ **PPM frequency and ★ next PPM due date; ★ ★ CALIBRATION frequency and ★ next calibration due; ★ ★ last electrical safety test; ★ ★ complete SERVICE HISTORY (★ every breakdown, ★ its cause, ★ the action, ★ the parts used, ★ the cost, ★ ★ the downtime in hours or days); ★ ★ cumulative maintenance cost** |
+| ★ ★ **STATUS AND LIFE** | ★ ★ **Current STATUS (★ ★ in use / ★ standby / ★ under repair / ★ awaiting spares / ★ idle-not-in-use / ★ condemned / ★ disposed); ★ ★ condition grading; ★ ★ expected USEFUL LIFE; ★ ★ age; ★ ★ planned replacement year; ★ ★ condemnation and ★ disposal details** |
+| ★ ★ **REGULATORY** | ★ ★ **AERB licence/registration number and expiry for radiation equipment; ★ ★ calibration certificate numbers and traceability; ★ ★ any device-specific licence** |
+
+- ★ ★ **BUILDING AN INVENTORY FROM SCRATCH — ★ the physical verification method**:
+  1. ★ **Obtain management approval, ★ a team, ★ a format and ★ a timetable; ★ ★ inform all departments in writing.**
+  2. ★ **Gather existing records** – ★ **old asset registers, ★ purchase files, ★ stock books, ★ invoices, ★ AMC files, ★ donation records, ★ and the ★ previous inventory if any.**
+  3. ★ ★ **GO DEPARTMENT BY DEPARTMENT, ROOM BY ROOM, PHYSICALLY** – ★ **★ ★ and look everywhere, ★ ★ INCLUDING ★ store rooms, ★ corridors, ★ basements, ★ under beds, ★ locked cupboards, ★ the "repair" corner, ★ ★ and ★ any device out with a vendor — ★ ★ because the unlisted equipment is precisely the equipment nobody is maintaining.**
+  4. ★ **For each item, ★ ★ record every field above from the ★ RATING/NAME PLATE (★ ★ never from memory or from the purchase file alone), ★ ★ photograph it, ★ ★ note its condition and ★ ★ whether it is working — ★ ★ and if not working, since when and why.**
+  5. ★ ★ **AFFIX THE ASSET TAG immediately (section 2) and ★ record the code.**
+  6. ★ **Interview the department head and the staff** – ★ **★ ★ "is it used? ★ how often? ★ who is trained? ★ are consumables available? ★ what is the problem?"**
+  7. ★ **Reconcile the physical count with the records; ★ ★ investigate and document every discrepancy (★ ★ not found, ★ found but unrecorded, ★ transferred, ★ lost, ★ condemned but still present).**
+  8. ★ **Enter into the database/CMMS; ★ ★ verify the data entry; ★ ★ and ★ ★ generate the PPM and calibration schedules from it.**
+  9. ★ **Get the department head to ★ ★ SIGN the departmental inventory list, ★ ★ and give them a copy to display.**
+  10. ★ ★ **KEEP IT CURRENT — ★ ★ an inventory is a living record: ★ ★ update it at every ★ purchase, ★ installation, ★ transfer, ★ repair, ★ status change, ★ condemnation and ★ disposal, ★ ★ and ★ ★ carry out a periodic PHYSICAL VERIFICATION (★ ★ typically annually, ★ with a sample check more often).**
+- ★ ★ **COMMON INVENTORY FAILURES** – ★ ★ **it is a one-off exercise that is never updated; ★ ★ accessories and attachments are not listed separately and vanish; ★ ★ mobile equipment is recorded in one place and lives in another; ★ ★ devices "out for repair" leave and never return and nobody notices; ★ ★ donated and project equipment is never entered; ★ ★ condemned equipment stays on the list and in the corridor; ★ ★ departments keep private lists that differ from the master; ★ ★ and ★ ★ the list has no unique codes, so two "ECG machines, Ward 3" cannot be told apart.**
+
+## 2. Asset coding and tagging
+- ★ ★ **WHY A UNIQUE CODE** – ★ ★ **it is the ★ single key that links the physical device to ★ every record about it — ★ its history, ★ its PPM, ★ its contract, ★ its cost, ★ its complaints. ★ ★ The serial number alone is not enough: ★ ★ it can be unreadable, duplicated across manufacturers, missing, or changed with a replaced part, ★ ★ and it carries no information about the institution.**
+- ★ ★ **DESIGNING AN ASSET CODE — ★ principles** – ★ **★ ★ UNIQUE and never reused (★ ★ even after the device is disposed of — ★ ★ retiring the code preserves the history); ★ ★ short enough to write by hand; ★ ★ ★ meaningful/intelligent structure where possible (★ so a human can read something from it) ★ ★ but ★ ★ not so dependent on location that every transfer forces a re-code; ★ ★ consistent across the institution; ★ ★ and ★ ★ documented in a coding SOP.**
+- ★ ★ **A TYPICAL CODE STRUCTURE** – ★ **★ ★ FACILITY / DEPARTMENT / EQUIPMENT-TYPE / SERIAL-NUMBER**, ★ *for example* ★ ★ **`GAH/ICU/VENT/007`** — ★ **facility GAH, ★ department ICU, ★ equipment type ventilator, ★ the 7th such item.** ★ **Alternatively a ★ ★ purely SEQUENTIAL code (★ `BME-2026-0145`) ★ ★ with the department and type held as DATA FIELDS rather than in the code itself — ★ ★ which is more robust, because a device that moves department keeps its code and its history while the location field is simply updated.** ★ ★ **(★ ★ This is the key design decision: ★ ★ put nothing in the code that is likely to change.)**
+- ★ ★ **THE ASSET TAG / LABEL — ★ what it must show** – ★ **★ ★ the ★ ASSET CODE prominently; ★ ★ the institution's name; ★ ★ a ★ BARCODE or ★ ★ QR CODE encoding the asset code; ★ ★ and ★ optionally the department.** ★ **Separate adjacent stickers carry ★ ★ the CALIBRATION status and ★ DUE DATE, ★ ★ the PPM status and due date, ★ ★ the electrical safety test date, ★ ★ and ★ ★ the service/complaint helpline number.**
+- ★ ★ **TAGGING TECHNIQUE — ★ the practical rules**:
+  1. ★ ★ **Place the tag where it is ★ VISIBLE AND READABLE without moving the device or disconnecting it — ★ ★ typically on the front or side of the body at eye or hand level.**
+  2. ★ ★ **DO NOT cover ★ the rating plate, ★ the serial number, ★ ventilation slots, ★ display screens, ★ controls, ★ warning labels or ★ ports.**
+  3. ★ ★ **Clean and dry the surface first; ★ ★ apply to a flat, non-textured surface.**
+  4. ★ ★ **Choose the right LABEL MATERIAL for the environment** – ★ **★ ★ polyester or vinyl with strong adhesive for general use; ★ ★ ★ AUTOCLAVE/steam-resistant or etched/engraved metal or ★ laser-marked tags for sterilisable instruments and trays; ★ ★ solvent- and disinfectant-RESISTANT labels for anything repeatedly wiped with alcohol or hypochlorite (★ ★ an ordinary paper label is illegible within a month in an ICU); ★ ★ tamper-evident labels for high-value items; ★ ★ and ★ ★ cold- and moisture-resistant labels for refrigerators, freezers and cold rooms.**
+  5. ★ ★ **TAG THE ACCESSORIES TOO** – ★ **★ ★ probes, ★ transducers, ★ cables, ★ leads, ★ trolleys, ★ batteries, ★ ★ and detachable modules — ★ ★ ideally with the parent asset code plus a suffix (★ `GAH/ICU/VENT/007-A1`), ★ ★ because accessories are what actually go missing.**
+  6. ★ ★ **Record the tag on the inventory at the moment of affixing it, ★ ★ and ★ photograph the tagged device.**
+  7. ★ ★ **If a tag is damaged or illegible, ★ ★ REPLACE IT WITH THE SAME CODE — ★ ★ never issue a new code to an existing device.**
+  8. ★ ★ **Have a ★ standard colour or format convention (★ ★ e.g. a ★ RED "DO NOT USE — DEFECTIVE" tag, ★ a ★ YELLOW "AWAITING SPARES" tag, ★ a ★ GREEN calibration-valid sticker) ★ ★ and ★ ★ train all staff to recognise them.**
+- ★ ★ **BARCODES, QR CODES AND RFID** – ★ **★ ★ BARCODE (1-D) — ★ cheap, ★ reliable, ★ needs line-of-sight and a scanner; ★ ★ QR CODE (2-D) — ★ ★ holds more data, ★ ★ readable by any smartphone, ★ ★ can link directly to the device's record, manual or complaint form, ★ ★ and is the most practical low-cost option today; ★ ★ RFID — ★ ★ no line of sight needed, ★ ★ enables bulk reading and ★ ★ real-time location tracking of mobile assets, ★ ★ but costs more and needs readers installed.**
+- ★ ★ **UNIQUE DEVICE IDENTIFICATION (UDI)** – ★ ★ **an internationally standardised identifier carried by the device itself (★ ★ a device identifier for the make/model plus a production identifier for lot, serial, expiry), ★ ★ which enables ★ global traceability, ★ ★ recall management and ★ ★ adverse event reporting; ★ ★ record it in the inventory wherever the device carries one.**
+
+## 3. Location tracking
+- ★ ★ **The problem** – ★ ★ **in any busy hospital, ★ ★ mobile equipment migrates: ★ ★ an infusion pump leaves with a transferred patient, ★ a wheelchair is borrowed, ★ a monitor is taken to theatre, ★ a nebuliser is in a private room, ★ ★ and a defibrillator cannot be found during an arrest. ★ ★ Staff then hoard equipment in cupboards "so that we have one", ★ ★ which makes the shortage worse, ★ ★ and the institution buys more of what it already owns.**
+- ★ ★ **THE MANAGEMENT RESPONSE**:
+  1. ★ ★ **DEFINE A HOME LOCATION for every mobile device and ★ ★ mark it on the device ("Property of ICU — return after use").**
+  2. ★ ★ **A MOVEMENT/TRANSFER REGISTER AND FORM** – ★ **★ ★ no device moves permanently between departments without a ★ signed transfer note and ★ an inventory update; ★ ★ temporary loans are logged with ★ who took it, ★ when, ★ to where and ★ when it is due back.**
+  3. ★ ★ **A CENTRAL EQUIPMENT POOL/LIBRARY for high-turnover mobile items** – ★ **★ ★ pumps, ★ monitors, ★ nebulisers, ★ suction units, ★ wheelchairs, ★ ★ issued and returned against a record, ★ ★ cleaned, ★ checked and ★ charged between uses — ★ ★ which both improves availability and reduces the total number needed.**
+  4. ★ ★ **PERIODIC PHYSICAL VERIFICATION (★ ★ annual full count, ★ plus a spot check of a sample each month), ★ ★ with a signed departmental list.**
+  5. ★ ★ **CUSTODIANSHIP** – ★ **★ ★ a named post (★ ★ the ward sister, ★ the department head) is accountable for the equipment in that area, ★ ★ and signs the inventory list.**
+  6. ★ ★ **TECHNOLOGY** – ★ **★ ★ barcode/QR scanning at issue and return; ★ ★ RFID and ★ real-time location systems (RTLS) using ★ Wi-Fi, ★ Bluetooth beacons, ★ infrared or ★ ultrasound for high-value or critical items; ★ ★ with the caution that ★ ★ technology does not replace process — ★ ★ an RTLS over a broken movement policy simply tells you precisely where your chaos is.**
+  7. ★ ★ **A "SEARCH BEFORE YOU BUY" RULE** – ★ **★ ★ before any purchase, check the inventory for an idle or under-used unit elsewhere in the institution.**
+- ★ ★ **Critical-equipment readiness** – ★ **★ ★ for ★ defibrillators, ★ crash carts, ★ emergency ventilators, ★ suction and ★ oxygen, ★ ★ specify the LOCATION in policy, ★ ★ mark it with signage, ★ ★ check presence and function ★ EVERY SHIFT against a checklist, ★ ★ and ★ ★ never allow such a device to be "borrowed".**
+
+## 4. Risk classification of devices
+- ★ ★ **Why classify by risk** – ★ ★ **resources are finite; ★ ★ risk classification decides ★ ★ which devices get ★ more frequent PPM, ★ tighter calibration, ★ a CMC rather than on-call service, ★ a backup unit, ★ priority in a breakdown, ★ ★ and ★ closer monitoring. ★ ★ Treating a ventilator and a weighing scale alike wastes money on one and endangers a patient with the other.**
+- ★ ★ **TWO DIFFERENT CLASSIFICATIONS — ★ ★ do not confuse them**:
+  - ★ ★ **(A) REGULATORY risk class (★ for licensing and market approval)** – ★ **★ ★ India's Medical Devices Rules, 2017 (★ ★ aligned with the GHTF/IMDRF scheme): ★ ★ CLASS A (low risk — ★ e.g. thermometer, ★ tongue depressor, ★ stethoscope); ★ ★ CLASS B (low–moderate — ★ e.g. hypodermic needle, ★ suction equipment, ★ BP monitor); ★ ★ CLASS C (moderate–high — ★ e.g. ventilator, ★ orthopaedic implant, ★ dialysis machine, ★ infusion pump); ★ ★ CLASS D (high — ★ e.g. heart valve, ★ coronary stent, ★ implantable defibrillator).**
+  - ★ ★ **(B) MAINTENANCE/management risk classification (★ ★ for deciding PPM frequency and priority inside the hospital)** – ★ ★ **scored from several factors.**
+- ★ ★ **THE MAINTENANCE RISK SCORE — ★ the factors (★ ★ an EQ/equipment-management style scoring system)**:
+
+| Factor | ★ **What is assessed** | ★ **Example of high score** |
+|---|---|---|
+| ★ ★ **CLINICAL FUNCTION / consequence of failure** | ★ ★ **What happens to the patient if it fails? ★ ★ Life support? ★ Therapeutic? ★ Diagnostic? ★ Analytical? ★ Patient-related but non-critical?** | ★ ★ **LIFE SUPPORT — ★ ventilator, ★ defibrillator, ★ anaesthesia machine, ★ heart-lung machine, ★ infant incubator, ★ dialysis machine** |
+| ★ ★ **PHYSICAL RISK** | ★ ★ **Potential to cause injury — ★ electrical, ★ radiation, ★ mechanical, ★ thermal, ★ pressure, ★ laser** | ★ ★ **Radiotherapy, ★ X-ray and CT, ★ electrosurgical unit, ★ laser, ★ autoclave** |
+| ★ ★ **PROBLEM/FAILURE HISTORY** | ★ ★ **How often does this type of device actually fail?** | ★ **A model with frequent breakdowns** |
+| ★ ★ **MAINTENANCE REQUIREMENT** | ★ ★ **How much scheduled work does it need (★ per the manufacturer)?** | ★ **Complex, frequent calibration** |
+| ★ ★ **UTILISATION / criticality to service** | ★ ★ **How heavily used, and ★ ★ is there a BACKUP? ★ ★ Is the service stopped if it fails?** | ★ ★ **The only CT or the only autoclave in the hospital** |
+| ★ ★ **AGE AND CONDITION** | ★ Beyond useful life; deteriorating | ★ 12-year-old ventilator |
+
+★ ★ **The scores are summed to place each device in a band — ★ ★ typically ★ HIGH RISK/CRITICAL, ★ MEDIUM, ★ LOW — ★ ★ which then drives ★ the PPM interval, ★ the service model, ★ the spare-parts holding, ★ the backup requirement and ★ the breakdown response time.**
+
+- ★ ★ **A TYPICAL MAINTENANCE POLICY DERIVED FROM RISK**:
+
+| Risk band | ★ **Examples** | ★ **PPM frequency** | ★ **Breakdown response** | ★ **Other requirements** |
+|---|---|---|---|---|
+| ★ ★ **HIGH / CRITICAL (life support, high physical risk, no backup)** | ★ **Ventilator, ★ defibrillator, ★ anaesthesia machine, ★ dialysis machine, ★ infant warmer/incubator, ★ infusion pump, ★ OT lights, ★ cath lab, ★ linear accelerator, ★ blood bank refrigerator** | ★ ★ **Quarterly or more often (★ per manufacturer)** | ★ ★ **Immediate — ★ within 1–4 hours; ★ ★ a STANDBY UNIT must be available** | ★ ★ **CMC; ★ critical spares in stock; ★ ★ daily/shift user checks; ★ ★ calibration with certificates; ★ ★ electrical safety testing; ★ ★ UPS backup** |
+| ★ ★ **MEDIUM** | ★ **Multipara monitor, ★ ECG machine, ★ ultrasound, ★ suction apparatus, ★ nebuliser, ★ autoclave, ★ laboratory analyser, ★ phototherapy unit** | ★ **Half-yearly** | ★ **Within 24–48 hours** | ★ **AMC/CMC as appropriate; ★ calibration; ★ periodic safety testing** |
+| ★ ★ **LOW** | ★ **Examination light, ★ weighing scale, ★ wheelchair, ★ instrument trolley, ★ stethoscope, ★ BP apparatus (★ ★ though these still need calibration), ★ fans, ★ furniture-type items** | ★ **Annually, ★ or run-to-failure where safe and cheap to replace** | ★ **Within days; ★ ★ routine queue** | ★ **In-house maintenance; ★ periodic calibration where measurement matters** |
+
+- ★ ★ **ALSO CLASSIFY BY** – ★ **★ ★ INFECTION RISK (★ ★ Spaulding: ★ ★ CRITICAL — enters sterile tissue or the vascular system (surgical instruments, implants) → ★ ★ must be STERILISED; ★ ★ SEMI-CRITICAL — contacts mucous membranes or non-intact skin (endoscopes, laryngoscope blades, respiratory equipment) → ★ ★ high-level disinfection; ★ ★ NON-CRITICAL — contacts intact skin only (BP cuffs, stethoscopes, bedpans) → ★ ★ low-level disinfection/cleaning), ★ ★ and by ★ ★ ELECTRICAL SAFETY CLASS AND APPLIED-PART TYPE under ★ ★ IEC 60601 (★ ★ Class I earthed, ★ Class II double-insulated, ★ internally powered; ★ ★ applied parts ★ TYPE B, ★ TYPE BF (body, floating) and ★ ★ TYPE CF (cardiac, floating — ★ ★ for direct cardiac application, with the strictest leakage limits)).**
+
+## 5. Inventory software
+- ★ ★ **CMMS — ★ COMPUTERISED MAINTENANCE MANAGEMENT SYSTEM** – ★ ★ **software that holds the equipment inventory and ★ ★ automates and records the maintenance management process.**
+- ★ ★ **CORE FUNCTIONS OF A GOOD CMMS**:
+  1. ★ ★ **The ASSET REGISTER — ★ all the fields in section 1, ★ searchable and filterable, ★ ★ with photographs and attached documents (★ manuals, ★ invoices, ★ certificates, ★ contracts).**
+  2. ★ ★ **AUTOMATIC PPM AND CALIBRATION SCHEDULING with ★ ★ ALERTS AND REMINDERS before the due date, ★ ★ and ★ an overdue list.**
+  3. ★ ★ **WORK ORDER / JOB CARD MANAGEMENT** – ★ **★ ★ complaint logging (★ ★ ideally by the ward itself, by QR scan, phone or portal), ★ ★ automatic ticket number, ★ ★ assignment to a technician, ★ ★ status tracking, ★ ★ time stamps for ★ reported, ★ attended, ★ resolved and ★ returned to service, ★ ★ the parts used and ★ the cost, ★ ★ and ★ closure with user acknowledgement.**
+  4. ★ ★ **DOWNTIME AND UPTIME CALCULATION automatically from the work-order time stamps.**
+  5. ★ ★ **SPARE PARTS AND CONSUMABLES INVENTORY, ★ with ★ reorder levels and ★ consumption history.**
+  6. ★ ★ **CONTRACT AND WARRANTY TRACKING with ★ ★ expiry alerts (★ ★ so that a warranty is not wasted and a CMC does not lapse).**
+  7. ★ ★ **COST TRACKING per asset — ★ ★ cumulative maintenance cost against purchase cost (★ ★ which drives replacement decisions).**
+  8. ★ ★ **REPORTS AND DASHBOARDS — ★ ★ uptime, ★ MTBF, ★ MTTR, ★ breakdown analysis, ★ cost, ★ overdue PPM, ★ utilisation, ★ vendor performance (Unit 3).**
+  9. ★ ★ **BARCODE/QR SCANNING and ★ ★ MOBILE ACCESS for the technician at the bedside.**
+  10. ★ ★ **USER ROLES AND PERMISSIONS, ★ ★ an AUDIT TRAIL of who changed what, ★ ★ and ★ secure backup.**
+  11. ★ ★ **DOCUMENT REPOSITORY — ★ manuals, SOPs, service reports and certificates attached to the asset.**
+- ★ ★ **CHOOSING AND IMPLEMENTING A SYSTEM — ★ practical guidance**:
+  - ★ ★ **Start with the PROCESS, not the software — ★ ★ computerising a non-existent process produces an expensive non-existent process.**
+  - ★ ★ **Options range from ★ ★ a well-designed SPREADSHEET (★ ★ perfectly workable for a small facility, ★ ★ provided it has ★ one row per asset, ★ ★ a unique code, ★ ★ controlled access, ★ ★ dated backups and ★ ★ a single owner — ★ ★ its real weakness is ★ no audit trail, ★ no automatic alerts and ★ ★ the risk of multiple conflicting copies), ★ ★ through ★ FREE AND OPEN-SOURCE CMMS, ★ ★ to ★ commercial and ★ cloud/SaaS systems and ★ ★ modules inside a hospital ERP/HMIS.**
+  - ★ ★ **Requirements to check** – ★ **★ ★ does it do the core functions above? ★ ★ is it usable by a ward nurse to log a complaint? ★ ★ does it work on a phone? ★ ★ does it work OFFLINE or with intermittent internet (★ ★ critical in rural India)? ★ ★ is the DATA EXPORTABLE (★ ★ never accept a system you cannot get your own data out of)? ★ ★ who owns and where is the data? ★ ★ multi-site and multi-language support? ★ ★ cost of licence, implementation, training and annual support? ★ ★ integration with the HMIS and with finance/asset accounting?**
+  - ★ ★ **Implementation steps** – ★ **★ ★ clean and complete the inventory FIRST; ★ ★ define codes, ★ categories, ★ risk classes and ★ PPM frequencies; ★ ★ migrate data and ★ VERIFY it; ★ ★ configure workflows and roles; ★ ★ TRAIN everyone — ★ ★ including the clinical users who will raise complaints; ★ ★ run in parallel briefly; ★ ★ go live department by department; ★ ★ monitor data quality; ★ ★ and ★ ★ review and refine.**
+  - ★ ★ **THE CRITICAL SUCCESS FACTOR — ★ ★ DATA DISCIPLINE: ★ ★ the system is only as good as what is entered, when it is entered. ★ ★ A CMMS with an out-of-date inventory and half-closed work orders is worse than a good paper register, ★ ★ because it creates false confidence.**
+
+> In India: ★ ★ many states run a centralised equipment-management portal under the ★ Biomedical Equipment Maintenance and Management Programme, ★ ★ with ★ asset tagging and ★ QR-based complaint logging across district hospitals, CHCs and PHCs, ★ ★ linked to ★ uptime-based payment of the service provider. ★ ★ Public facilities also maintain ★ Stock and Asset Registers under ★ General Financial Rules, ★ ★ and ★ NQAS and NABH both require a ★ complete, updated equipment inventory with ★ PPM and calibration schedules as a measurable element.
+
+## Summary
+- ★ ★ **The inventory is the foundation of HTM: ★ without it there is no PPM schedule, no budget, no replacement plan, no recall response and no accountability.**
+- ★ **Record for every device: ★ identification (★ asset code, name, make, model, SERIAL NUMBER), ★ financial, ★ warranty and contract, ★ location and custodian, ★ technical, ★ maintenance history and ★ status and life data.**
+- ★ ★ **Build it by PHYSICAL verification room by room — ★ ★ including store rooms and the repair corner — ★ ★ reading the rating plate, tagging at once, and getting the department head to sign.**
+- ★ ★ **An inventory is a LIVING record: ★ update at every purchase, transfer, repair and disposal, ★ and verify physically each year.**
+- ★ **The asset code is the key linking device to records; ★ ★ make it unique, never reused, and ★ ★ put nothing in the code that is likely to change — ★ hold location and department as data fields instead.**
+- ★ **Tag visibly without covering the rating plate; ★ ★ choose label material for the environment; ★ ★ tag accessories with parent-code suffixes; ★ ★ use QR codes for low-cost linking and RFID for real-time tracking.**
+- ★ **Control mobile equipment with ★ home locations, ★ a movement register, ★ a central equipment pool, ★ named custodians, ★ periodic verification — ★ ★ and a "search before you buy" rule.**
+- ★ ★ **Distinguish the REGULATORY classes A–D from the internal MAINTENANCE risk score (★ clinical function, ★ physical risk, ★ failure history, ★ maintenance need, ★ utilisation/backup, ★ age), ★ ★ which sets PPM frequency, response time, service model and backup requirement.**
+- ★ **A CMMS should hold the register and automate ★ PPM scheduling, ★ work orders, ★ downtime, ★ spares, ★ contracts, ★ costs and ★ reports — ★ ★ but ★ process and DATA DISCIPLINE matter more than the software.**
+
+## Check your understanding
+1. Give six things the equipment inventory makes possible.
+2. List the main data fields under identification, warranty/contract and maintenance.
+3. Describe the steps in building an inventory by physical verification, and name three places people forget to look.
+4. Why is a serial number not sufficient as an asset identifier?
+5. What is the key design principle for an asset code, and what follows from it?
+6. State five rules for affixing an asset tag.
+7. Compare barcodes, QR codes and RFID for asset management.
+8. Give five measures to control the movement of mobile equipment.
+9. Distinguish the Indian regulatory device classes from an internal maintenance risk classification.
+10. Name six factors used in scoring maintenance risk.
+11. Give the Spaulding categories with the required level of reprocessing and one example each.
+12. List eight core functions of a CMMS, and state the critical success factor in using one.
+
+## Answers
+1. Any six of: **PPM and calibration scheduling**; knowing **what you have, how many, where and in what condition**; **budgeting** for maintenance, spares, consumables, contracts and replacement; **replacement planning**; **procurement decisions** and avoiding duplicate purchase; **utilisation analysis** and redeployment of idle equipment; **contract and warranty tracking**; **responding to safety alerts and recalls** by serial number; **financial asset accounting, depreciation and audit**; **accreditation and regulatory compliance**; **disaster and contingency planning**; and **transparency and accountability** against loss and theft.
+2. **Identification:** unique asset code, generic equipment name, category, make/manufacturer, model, **serial number**, country of origin, software/firmware version, UDI. **Warranty/contract:** installation and commissioning date, **warranty start and expiry**, AMC/CMC status, vendor, contract number, contract start and expiry, cost and scope of cover. **Maintenance:** PPM frequency and next due date, calibration frequency and next due date, last electrical safety test, full service history (each breakdown, cause, action, parts, cost, **downtime**) and cumulative maintenance cost.
+3. Approval, team, format and timetable → gather existing records → **go department by department and room by room physically** → record every field **from the rating plate**, photograph, note condition and working status → **affix the asset tag immediately** → interview staff about use, training and consumables → reconcile with records and document discrepancies → enter and verify in the database → generate PPM and calibration schedules → **have the department head sign the list** → keep it updated and verify physically each year. Three forgotten places from: **store rooms, basements, corridors, under beds, locked cupboards, the "repair" corner, private rooms, and devices out with a vendor**.
+4. Because a serial number can be **unreadable or worn, missing, duplicated between different manufacturers, or changed when a major part or board is replaced**, and it carries **no institutional information** — no department, no custodian, no link to the hospital's own records. The institution's own **unique asset code** is the stable key that links the physical device to every record about it.
+5. **Put nothing in the code that is likely to change — and never reuse a code.** It follows that location and department are better held as **updatable data fields** than embedded in the code, so a device that moves between wards **keeps its code and its entire history** while only the location field changes; and that a disposed device's code is **retired, not reissued**, so its history remains unambiguous.
+6. Any five of: place it **visible and readable without moving or disconnecting the device**; **do not cover** the rating plate, serial number, ventilation slots, display, controls, warning labels or ports; **clean and dry the surface** and use a flat area; choose **label material suited to the environment** (autoclavable, solvent-resistant, cold-resistant, tamper-evident); **tag accessories** with parent-code suffixes; **record the tag on the inventory at the moment of affixing** and photograph it; and **replace a damaged tag with the same code**.
+7. **Barcode (1-D)**: cheapest and reliable, but needs line-of-sight and a dedicated scanner, and holds little data. **QR code (2-D)**: holds more data, **readable by any smartphone**, can link straight to the device record, manual or complaint form — the most practical low-cost option today. **RFID**: needs no line of sight, allows **bulk reading and real-time location tracking** of mobile assets, but costs more and requires readers to be installed.
+8. Any five of: define and mark a **home location** for every mobile device; keep a **movement/transfer register** with signed transfer notes and logged loans; run a **central equipment pool/library** with issue, return, cleaning and charging; conduct **periodic physical verification**; assign a **named custodian** who signs the inventory; use **barcode/QR scanning at issue and return**, or RFID/RTLS for critical items; and apply a **"search before you buy" rule**.
+9. The **regulatory classes (A, B, C, D under the Medical Devices Rules, 2017)** grade a device type by the **risk it poses to the patient for the purposes of licensing and market approval**, and are set nationally. An **internal maintenance risk classification** grades each individual device in that hospital by the **consequence of its failure and the effort needed to keep it safe**, and is used to set **PPM frequency, breakdown response time, service model, spares holding and backup requirements**. A device can be Class B regulatorily and still be the hospital's highest maintenance priority if it is the only one and the service stops without it.
+10. **Clinical function / consequence of failure** (life support, therapeutic, diagnostic, analytical, non-critical); **physical risk** (electrical, radiation, mechanical, thermal, pressure, laser); **problem/failure history**; **maintenance requirement** per the manufacturer; **utilisation and criticality, including whether a backup exists**; and **age and condition**.
+11. **Critical** — enters sterile tissue or the vascular system → **sterilisation** → surgical instruments, implants. **Semi-critical** — contacts mucous membranes or non-intact skin → **high-level disinfection** → endoscopes, laryngoscope blades, respiratory equipment. **Non-critical** — contacts intact skin only → **low-level disinfection or cleaning** → BP cuffs, stethoscopes, bedpans.
+12. Any eight of: the **asset register** with documents and photographs; **automatic PPM and calibration scheduling with alerts and an overdue list**; **work-order/job-card management** with complaint logging and time stamps; **automatic downtime and uptime calculation**; **spare parts and consumables inventory with reorder levels**; **contract and warranty tracking with expiry alerts**; **per-asset cost tracking**; **reports and dashboards** (uptime, MTBF, MTTR, breakdown analysis, vendor performance); **barcode/QR scanning and mobile access**; **user roles, audit trail and secure backup**; and a **document repository**. The critical success factor is **data discipline** — entering accurate data at the time it happens; a CMMS with a stale inventory and half-closed work orders is worse than a good paper register because it creates false confidence.
+
+=== Unit 3 – Performance Monitoring: Study Notes
+## What you will learn in this unit
+- Uptime and downtime
+- Key performance indicators
+- Utilisation
+- User feedback
+- Reporting to management
+
+> Why this matters to you: "the equipment is fine" is not a statement anyone can act on. "The ICU ventilators achieved 96 % uptime this quarter, two breakdowns waited nine days for a part from the vendor, and the CT is running at 38 % of capacity because only one technician is trained" is a statement that gets a part stocked, a contract penalty applied and a technician trained. Measurement is how an HTM department converts its work into decisions.
+
+## 1. Uptime and downtime
+- ★ ★ **DEFINITIONS**:
+  - ★ ★ **UPTIME** – ★ **the time during which equipment is ★ available and fit for clinical use, ★ expressed as a percentage of the total time it was required to be available.**
+  - ★ ★ **DOWNTIME** – ★ **the time during which equipment is ★ NOT available for clinical use, ★ whether because of ★ breakdown, ★ awaiting spares, ★ awaiting the vendor, ★ undergoing planned maintenance, ★ awaiting calibration, ★ ★ or ★ because of a utility failure.**
+- ★ ★ **THE FORMULA**:
+  - ★ ★ **UPTIME (%) = (★ total available hours − downtime hours) ÷ total available hours × 100.**
+  - ★ ★ **DOWNTIME (%) = downtime hours ÷ total available hours × 100.**
+  - ★ *Example*: ★ **a ventilator over a 30-day month (★ 30 × 24 = ★ 720 hours) ★ is out of service for ★ 36 hours. ★ ★ Uptime = (720 − 36) ÷ 720 × 100 = ★ ★ 95 %.**
+  - ★ ★ **Decide and DOCUMENT whether you count ★ ★ 24 hours a day (★ for a ward or ICU device that must always be ready) ★ ★ or only ★ SCHEDULED OPERATING HOURS (★ ★ for an OPD X-ray or a laboratory analyser used 8 hours a day) — ★ ★ because the same 36 hours of fault gives 95 % uptime on a 24-hour basis and ★ ★ only 85 % on an 8-hour basis. ★ ★ Inconsistency here is the commonest way uptime figures are made meaningless.**
+- ★ ★ **MEASURING DOWNTIME — ★ the four time stamps you must capture**:
+  1. ★ ★ **T1 — the time the fault OCCURRED or was DETECTED by the user.**
+  2. ★ ★ **T2 — the time the fault was REPORTED to the biomedical department (★ ★ the gap T1→T2 is the ★ USER REPORTING DELAY, ★ ★ frequently the largest and most invisible part of total downtime, and ★ ★ a training issue, not an engineering one).**
+  3. ★ ★ **T3 — the time the technician ATTENDED (★ ★ T2→T3 is the ★ RESPONSE TIME, ★ ★ which is what a service contract specifies).**
+  4. ★ ★ **T4 — the time the device was ★ REPAIRED, tested and ★ RETURNED TO SERVICE and the user signed for it (★ ★ T3→T4 is the ★ REPAIR/RESOLUTION TIME; ★ ★ T2→T4 is the ★ TURNAROUND TIME; ★ ★ T1→T4 is the ★ ★ TRUE CLINICAL DOWNTIME, ★ ★ which is what the patient experiences).**
+- ★ ★ **CATEGORISE DOWNTIME BY CAUSE — ★ ★ because the cause determines the remedy**:
+
+| Cause of downtime | ★ **What it points to** |
+|---|---|
+| ★ ★ **Awaiting SPARE PARTS** | ★ ★ **Poor spares planning, ★ no critical-spares stock, ★ a long vendor supply chain, ★ obsolescence** |
+| ★ ★ **Awaiting the VENDOR/engineer** | ★ ★ **Weak contract terms or ★ vendor non-performance → ★ ★ apply penalty clauses** |
+| ★ ★ **Awaiting ADMINISTRATIVE approval or payment** | ★ ★ **An internal process problem — ★ ★ often the single largest avoidable cause in public facilities** |
+| ★ ★ **No trained technician / skill gap** | ★ ★ **Training need** |
+| ★ ★ **USER ERROR or misuse** | ★ ★ **User training and ★ SOP need (★ ★ a high proportion of "breakdowns" are actually wrong settings, a disconnected cable, a flat battery or a missing consumable)** |
+| ★ ★ **Consumable/accessory not available** | ★ ★ **A supply chain problem, not a technical one** |
+| ★ ★ **UTILITY failure (★ power, ★ UPS, ★ water, ★ gas, ★ AC)** | ★ ★ **Infrastructure — ★ ★ and a cause that is routinely mis-recorded as equipment failure** |
+| ★ ★ **PLANNED preventive maintenance** | ★ ★ **Should be SCHEDULED at low-use times; ★ ★ report it separately from breakdown downtime** |
+| ★ ★ **Beyond repair / awaiting condemnation** | ★ ★ **A replacement-planning failure — ★ ★ a condemned device sitting unreplaced is 100 % downtime** |
+
+- ★ ★ **REDUCING DOWNTIME — ★ the practical levers** – ★ **★ ★ TRAIN USERS to report immediately and to perform daily checks; ★ ★ make reporting EASY (★ ★ a QR code on the device, ★ a single helpline number, ★ a 24-hour log); ★ ★ hold ★ CRITICAL SPARES in stock for high-risk devices; ★ ★ put critical equipment on ★ CMC with a ★ contractual response and resolution time ★ ★ and penalties; ★ ★ maintain ★ STANDBY/backup units for life-support devices; ★ ★ pre-approve a ★ petty-repair financial limit so small repairs do not wait for committee approval; ★ ★ ★ STANDARDISE makes and models (★ ★ which reduces the variety of spares and training needed); ★ ★ schedule PPM at low-use times; ★ ★ keep manuals and service documentation; ★ ★ and ★ ★ analyse repeat failures rather than repeatedly repairing them.**
+
+## 2. Key performance indicators
+- ★ ★ **THE CORE HTM KPIs — ★ definition, formula and meaning**:
+
+| KPI | ★ **Formula / definition** | ★ **What it tells you** |
+|---|---|---|
+| ★ ★ **EQUIPMENT UPTIME (%)** | ★ **(available hours − downtime) ÷ available hours × 100** | ★ ★ **The headline availability measure; ★ ★ commonly targeted at ★ ≥ 95 % overall and ★ ★ ≥ 98–99 % for critical/life-support equipment** |
+| ★ ★ **MTBF — MEAN TIME BETWEEN FAILURES** | ★ **Total operating time ÷ number of failures** | ★ ★ **RELIABILITY — ★ ★ a HIGH value is good; ★ ★ a falling MTBF signals an ageing or poorly maintained device and ★ feeds replacement decisions** |
+| ★ ★ **MTTR — MEAN TIME TO REPAIR** | ★ **Total repair (downtime) time ÷ number of repairs** | ★ ★ **MAINTAINABILITY and the responsiveness of the service system — ★ ★ a LOW value is good** |
+| ★ ★ **MEAN RESPONSE TIME** | ★ **Σ (attended time − reported time) ÷ number of complaints** | ★ ★ **Departmental/vendor responsiveness; ★ ★ measured against the contract** |
+| ★ ★ **PPM COMPLIANCE / SCHEDULE ADHERENCE (%)** | ★ ★ **PPMs completed on time ÷ PPMs due × 100** | ★ ★ **Whether preventive maintenance is actually happening; ★ ★ target typically ★ ★ ≥ 95–100 %; ★ ★ a low figure predicts future breakdowns** |
+| ★ ★ **CALIBRATION COMPLIANCE (%)** | ★ **Devices with valid in-date calibration ÷ devices requiring calibration × 100** | ★ ★ **Measurement accuracy and accreditation compliance; ★ ★ target 100 %** |
+| ★ ★ **BREAKDOWN/CORRECTIVE CALL RATE** | ★ **Number of breakdown calls per 100 devices per month** | ★ **Overall estate health** |
+| ★ ★ **FIRST-TIME FIX RATE (%)** | ★ **Jobs closed on the first visit ÷ total jobs × 100** | ★ **Technician skill, spares availability and diagnostic quality** |
+| ★ ★ **REPEAT FAILURE RATE** | ★ **Devices failing again within a defined period (e.g. 30 days) ÷ total repairs** | ★ ★ **Quality of repair — ★ ★ a high rate means symptoms are being patched, not causes fixed** |
+| ★ ★ **COST OF MAINTENANCE RATIO (%)** | ★ ★ **Annual maintenance expenditure ÷ acquisition cost (or current replacement value) × 100** | ★ ★ **Value for money; ★ ★ commonly benchmarked around ★ 5–10 % a year for the estate; ★ ★ a single device whose annual repair cost exceeds a set share of its replacement value is a ★ REPLACEMENT CANDIDATE** |
+| ★ ★ **EQUIPMENT UTILISATION (%)** | ★ **Actual used hours or procedures ÷ available capacity × 100** | ★ **Whether what you own is being used (section 3)** |
+| ★ ★ **INVENTORY ACCURACY (%)** | ★ **Items verified correct on physical audit ÷ items checked × 100** | ★ **Data quality of the foundation record** |
+| ★ ★ **WARRANTY/CONTRACT COVERAGE (%)** | ★ **Critical devices under valid warranty or CMC ÷ total critical devices × 100** | ★ **Risk exposure** |
+| ★ ★ **TRAINING COVERAGE (%)** | ★ **Users trained and assessed ÷ users required to be trained × 100** | ★ **Use-error risk** |
+| ★ ★ **SAFETY/INCIDENT RATE** | ★ **Device-related adverse events and near-misses per period** | ★ ★ **Patient safety — ★ ★ with the caution that a RISE may reflect better REPORTING, which is desirable** |
+| ★ ★ **VENDOR PERFORMANCE SCORE** | ★ **Response time + resolution time + first-time fix + downtime attributable to the vendor** | ★ ★ **Contract management and renewal decisions** |
+
+- ★ *Worked examples*:
+  - ★ ★ **MTBF: ★ an X-ray unit operated ★ 2000 hours and failed ★ 4 times → ★ ★ MTBF = 2000 ÷ 4 = ★ 500 hours.**
+  - ★ ★ **MTTR: ★ those 4 repairs took ★ 6, ★ 10, ★ 4 and ★ 20 hours = ★ 40 hours → ★ ★ MTTR = 40 ÷ 4 = ★ 10 hours.**
+  - ★ ★ **PPM compliance: ★ 180 PPMs were due in the quarter and ★ 171 were done on time → ★ ★ 171 ÷ 180 × 100 = ★ 95 %.**
+- ★ ★ **USING KPIs PROPERLY — ★ the rules**:
+  1. ★ ★ **DEFINE each KPI precisely in writing (★ ★ especially what counts as "available hours" and what counts as "downtime") ★ ★ and keep the definition stable, ★ ★ or trends become meaningless.**
+  2. ★ ★ **SET A TARGET for each, ★ ★ by risk band — ★ ★ a higher uptime target for life support than for a weighing scale.**
+  3. ★ ★ **TREND over time — ★ ★ the direction matters more than a single month's figure.**
+  4. ★ ★ **DISAGGREGATE — ★ ★ by department, ★ by equipment category, ★ by risk band, ★ by vendor; ★ ★ a headline 95 % uptime can conceal a 70 % uptime on the only CT in the hospital.**
+  5. ★ ★ **BENCHMARK — ★ against your own past, ★ against the contract, ★ against other facilities and ★ against published norms.**
+  6. ★ ★ **ACT — ★ ★ every KPI must have an OWNER and a defined action when it breaches target; ★ ★ a dashboard nobody acts on is decoration.**
+  7. ★ ★ **BEWARE PERVERSE INCENTIVES — ★ ★ if staff are judged only on uptime, ★ ★ faults go unreported, ★ ★ work orders are closed before the device truly works, ★ ★ and PPM is signed off without being done. ★ ★ Always pair an availability KPI with a quality KPI (★ repeat failure rate, ★ PPM compliance verified by audit, ★ user feedback).**
+
+## 3. Utilisation
+- ★ ★ **Why measure it** – ★ ★ **under-utilisation is as wasteful as breakdown, and far less visible. ★ ★ A machine that works perfectly and is used at 20 % of capacity has consumed capital, space, power and a maintenance contract to deliver one-fifth of the care it could. ★ ★ Over-utilisation, conversely, accelerates wear, causes queues and delays, and signals a need for a second unit.**
+- ★ ★ **HOW TO MEASURE IT**:
+  - ★ ★ **UTILISATION (%) = ★ actual usage ÷ available capacity × 100, ★ ★ where usage may be measured as ★ ★ hours of operation, ★ ★ number of procedures/tests/scans, ★ ★ patient-days (★ for a ventilator or incubator), ★ ★ exposures (★ X-ray tube), ★ ★ cycles (★ autoclave, ★ washer-disinfector), ★ ★ or ★ reagent/consumable consumption.**
+  - ★ *Example*: ★ **an ultrasound machine available ★ 8 hours a day × 25 working days = ★ 200 hours; ★ actual scanning time recorded = ★ 96 hours → ★ ★ utilisation = 48 %.**
+  - ★ **Sources of data** – ★ **★ the device's own ★ HOUR METER, ★ exposure counter or ★ cycle counter; ★ ★ the machine log or service software; ★ ★ departmental registers and the ★ HMIS procedure counts; ★ ★ consumable issue records; ★ ★ and ★ direct observation/time study.**
+- ★ ★ **DIAGNOSING LOW UTILISATION — ★ ★ ask WHY before concluding the purchase was wrong**:
+
+| Reason | ★ **Remedy** |
+|---|---|
+| ★ ★ **No trained operator (★ ★ or the one trained person has been transferred)** | ★ ★ **Train more than one person per shift; ★ ★ build training into the contract; ★ ★ refresher and new-joiner training** |
+| ★ ★ **Consumables, reagents or accessories not available** | ★ ★ **Supply chain and budget — ★ ★ the commonest cause of an idle analyser** |
+| ★ ★ **Clinicians unaware of it, or do not trust it** | ★ ★ **Communicate, demonstrate, publish availability and turnaround** |
+| ★ ★ **No demand at this facility — ★ the technology does not match the case-load** | ★ ★ **REDEPLOY it to a facility that needs it (★ ★ which is only possible if there is an inventory)** |
+| ★ ★ **Frequent breakdown has destroyed confidence** | ★ ★ **Fix reliability first, then rebuild trust** |
+| ★ ★ **Referral pathway or reporting bottleneck (★ ★ no radiologist, ★ no pathologist)** | ★ ★ **Address the human resource, ★ or use teleradiology/telepathology** |
+| ★ ★ **Restricted hours (★ ★ available only 9–5 on weekdays)** | ★ ★ **Extend hours, ★ roster, ★ or train ward staff for emergency use** |
+| ★ ★ **Cost to the patient, or no scheme coverage** | ★ ★ **Link to Ayushman Bharat/state scheme packages and free-diagnostic initiatives** |
+| ★ ★ **Located inconveniently or inaccessibly** | ★ ★ **Relocate** |
+
+- ★ ★ **ACTING ON HIGH UTILISATION** – ★ **★ ★ plan a second unit or extended hours; ★ ★ increase PPM frequency and spares holding (★ ★ heavy use shortens the maintenance interval); ★ ★ budget for earlier replacement; ★ ★ and ★ ★ ensure a backup exists before the single unit becomes a single point of failure for the whole service.**
+- ★ ★ **The HTM principle** – ★ ★ **report utilisation ALONGSIDE uptime. ★ ★ Uptime says "it was available"; ★ ★ utilisation says "it was used". ★ ★ Only the two together say whether the investment is delivering care.**
+
+## 4. User feedback
+- ★ ★ **Why the user's view is data, not complaint** – ★ ★ **the clinical user is the only person who sees the device in real use, at 3 a.m., under pressure, with a deteriorating patient. ★ ★ They know which alarm is ignored because it is always false, ★ which pump's set is impossible to load, ★ which monitor's battery lasts ten minutes, ★ and ★ which machine everyone quietly avoids. ★ ★ None of that appears in a service report.**
+- ★ ★ **HOW TO COLLECT IT**:
+  1. ★ ★ **A STRUCTURED PERIODIC SURVEY of clinical users** – ★ **★ covering ★ availability, ★ reliability, ★ response time to complaints, ★ ★ ease and safety of use, ★ adequacy of training, ★ availability of consumables and accessories, ★ ★ cleanliness/condition, ★ ★ and ★ satisfaction with the biomedical department; ★ ★ short, ★ anonymous where needed, ★ and ★ repeated so trends can be seen.**
+  2. ★ ★ **FEEDBACK AT WORK-ORDER CLOSURE** – ★ **★ ★ the user signs that the device is working, ★ ★ and rates the response (★ ★ which also prevents premature closure of tickets).**
+  3. ★ ★ **POST-INSTALLATION AND POST-TRAINING FEEDBACK.**
+  4. ★ ★ **PRE-PURCHASE USER EVALUATION/trial** – ★ ★ **let the people who will use it try the shortlisted devices and score them (★ ★ which prevents the purchase of technically compliant but practically unusable equipment).**
+  5. ★ ★ **WARD ROUNDS BY THE BIOMEDICAL TEAM** – ★ ★ **a scheduled walk-round to look, ask and listen, ★ ★ which surfaces problems nobody thought worth a complaint.**
+  6. ★ ★ **INCIDENT AND NEAR-MISS REPORTS, ★ ★ and the hospital's patient safety reporting system.**
+  7. ★ ★ **EQUIPMENT COMMITTEE representation from clinical departments and nursing.**
+  8. ★ ★ **AN EASY, BLAME-FREE COMPLAINT CHANNEL** – ★ ★ **QR code, ★ helpline, ★ ward register, ★ app — ★ ★ and ★ ★ never a culture in which reporting a fault invites blame, ★ ★ because that guarantees silence until the device fails on a patient.**
+- ★ ★ **WHAT TO DO WITH IT** – ★ **★ ★ ACKNOWLEDGE every piece of feedback; ★ ★ analyse for patterns rather than treating each as an isolated gripe; ★ ★ feed it into ★ training, ★ SOPs, ★ alarm settings, ★ spares stocking, ★ contract terms, ★ replacement priorities and ★ ★ future specifications; ★ ★ and — ★ ★ critically — ★ ★ CLOSE THE LOOP: ★ ★ tell the users what changed because of what they said. ★ ★ Feedback collected and never answered is collected only once.**
+- ★ ★ **ALARM MANAGEMENT — ★ a recurring user-feedback theme worth knowing** – ★ ★ **excessive, duplicated and false alarms cause ★ ★ ALARM FATIGUE, ★ ★ in which staff silence, ignore, or disable alarms and ★ ★ miss the real one — ★ ★ a recognised cause of patient death. ★ ★ The HTM response: ★ ★ review default alarm limits and set clinically sensible ones, ★ ★ set appropriate delays, ★ ★ reduce duplicate alarms across devices, ★ ★ maintain electrodes, probes and sensors (★ ★ a high proportion of false alarms are a dried electrode or a poorly placed probe), ★ ★ train staff on customising limits per patient, ★ ★ and ★ ★ establish an alarm policy stating which alarms may never be disabled.**
+
+## 5. Reporting to management
+- ★ ★ **Why reporting matters to you** – ★ ★ **the HTM department does not control the budget, the procurement policy, the staffing or the contracts. ★ ★ Management does. ★ ★ The report is the instrument by which engineering facts become management decisions; ★ ★ a department that cannot report well is a department whose problems are never solved.**
+- ★ ★ **THE REPORTING LADDER**:
+
+| Report | ★ **Frequency** | ★ **To whom** | ★ **Content** |
+|---|---|---|---|
+| ★ **Daily/shift status** | ★ Daily | ★ **Department heads, ★ nursing in charge** | ★ **Critical equipment down, ★ standby arrangements, ★ jobs in hand** |
+| ★ **Monthly operational report** | ★ Monthly | ★ **Hospital administration** | ★ **Complaints received/closed/pending, ★ uptime, ★ response and repair times, ★ PPM and calibration compliance, ★ critical equipment status, ★ spares and contract issues** |
+| ★ **Quarterly performance review** | ★ Quarterly | ★ **Management/equipment committee** | ★ **All KPIs with trends, ★ utilisation, ★ cost analysis, ★ vendor performance, ★ user feedback, ★ safety incidents, ★ replacement candidates** |
+| ★ **Annual report** | ★ Annually | ★ **Governing body/board** | ★ **Estate profile and age, ★ full-year KPIs, ★ expenditure vs budget, ★ achievements, ★ ★ the REPLACEMENT PLAN and ★ CAPITAL REQUEST, ★ risks, ★ staffing and training needs** |
+| ★ **Exception/incident report** | ★ ★ **Immediately** | ★ **Administration, ★ safety committee, ★ ★ regulator where required** | ★ ★ **A device-related adverse event, ★ a recall/field safety notice, ★ the failure of a critical device with no backup, ★ an unsafe device withdrawn from service** |
+
+- ★ ★ **WHAT MAKES A REPORT USEFUL (★ as opposed to merely long)**:
+  1. ★ ★ **Lead with a ★ ONE-PAGE SUMMARY: ★ ★ the three things that are working, ★ the three that are not, ★ ★ and ★ ★ THE DECISION YOU ARE ASKING FOR.**
+  2. ★ ★ **Use ★ NUMBERS WITH CONTEXT — ★ ★ the figure, ★ the target, ★ the trend and ★ the comparison.**
+  3. ★ ★ **Use ★ CHARTS for trends and ★ ★ RAG (red-amber-green) status for compliance at a glance.**
+  4. ★ ★ **Translate engineering into ★ ★ CLINICAL AND FINANCIAL CONSEQUENCE — ★ ★ not "the autoclave's door gasket failed", ★ ★ but ★ ★ "the autoclave was down for 6 days, 84 elective operations were postponed, and instruments were outsourced at ₹X".**
+  5. ★ ★ **Name ★ ★ the CAUSE and the ★ OWNER of each problem — ★ ★ "19 days of the quarter's downtime was waiting for administrative approval of repairs under ₹10,000".**
+  6. ★ ★ **Make ★ ★ SPECIFIC, COSTED RECOMMENDATIONS with options, ★ ★ not general complaints — ★ ★ "delegate repair approval up to ₹10,000 to the biomedical head; ★ expected saving 19 downtime-days per quarter at no cost".**
+  7. ★ ★ **Report ★ ★ RISK explicitly — ★ ★ "there is one functioning defibrillator for three wards; ★ a second unit costs ₹X; ★ the risk if it fails during an arrest is a preventable death."**
+  8. ★ ★ **Be ★ HONEST — ★ ★ including about the department's own failures (★ overdue PPM, ★ missed response times); ★ ★ a report that is always green is not believed, and should not be.**
+  9. ★ ★ **TRACK PREVIOUS DECISIONS — ★ ★ what was agreed last time and what happened.**
+- ★ ★ **THE DASHBOARD** – ★ **★ ★ a small number of indicators (★ ★ 6–10, not 40), ★ ★ visible to management and to departments, ★ ★ updated on a fixed cycle, ★ ★ with ★ targets and ★ trends shown, ★ ★ and ★ each with a named owner.**
+- ★ ★ **AUDIT** – ★ **★ ★ internal audit of ★ inventory accuracy, ★ PPM records against actual work, ★ calibration validity, ★ work-order closure quality, ★ ★ contract compliance and ★ ★ documentation; ★ ★ plus external audit for ★ NABH/NQAS/NABL and ★ financial/asset audit; ★ ★ and ★ ★ the discipline of acting on audit findings and re-auditing (★ ★ closing the loop).**
+
+## Summary
+- ★ ★ **Uptime % = (available hours − downtime) ÷ available hours × 100; ★ ★ define and keep stable whether "available" means 24 hours or scheduled hours.**
+- ★ ★ **Capture four time stamps — ★ fault occurred, ★ reported, ★ attended, ★ returned to service — ★ ★ which yield ★ user reporting delay, ★ response time, ★ repair time, ★ turnaround and ★ true clinical downtime.**
+- ★ ★ **Categorise downtime by CAUSE — ★ spares, ★ vendor, ★ administrative approval, ★ skills, ★ user error, ★ consumables, ★ utilities, ★ planned — ★ ★ because the cause determines the remedy.**
+- ★ **Know the KPIs and their formulae: ★ ★ UPTIME, ★ ★ MTBF (high is good), ★ ★ MTTR (low is good), ★ response time, ★ ★ PPM compliance, ★ calibration compliance, ★ first-time fix, ★ repeat failure, ★ ★ cost of maintenance ratio, ★ utilisation, ★ inventory accuracy, ★ training coverage and ★ vendor performance.**
+- ★ **Define KPIs precisely, ★ set targets by risk band, ★ trend them, ★ disaggregate them, ★ benchmark them, ★ ★ act on them — ★ ★ and guard against the perverse incentive to under-report faults.**
+- ★ ★ **Utilisation = actual use ÷ available capacity × 100; ★ ★ low utilisation usually means ★ no trained operator, ★ no consumables, ★ no demand, ★ lost confidence or ★ a reporting bottleneck — ★ ★ not necessarily a bad machine.**
+- ★ ★ **User feedback is data: ★ collect it by survey, ★ at ticket closure, ★ at pre-purchase trial and ★ on ward rounds; ★ ★ analyse for patterns; ★ ★ and ★ CLOSE THE LOOP.**
+- ★ ★ **Report in a ladder from daily status to the annual capital request; ★ ★ lead with the decision you want, ★ ★ translate engineering into clinical and financial consequence, ★ ★ name the cause and the owner, ★ ★ and ★ make specific costed recommendations.**
+
+## Check your understanding
+1. Write the uptime formula and calculate uptime for a device down 36 hours in a 30-day month counted on a 24-hour basis.
+2. Why must the basis of "available hours" be documented?
+3. Name the four downtime time stamps and the four intervals they define.
+4. Give six causes of downtime and the remedy each points to.
+5. Define MTBF and MTTR, give their formulae, and state whether a high or low value is desirable for each.
+6. An X-ray unit ran 2000 hours with 4 failures taking 6, 10, 4 and 20 hours to repair. Calculate MTBF and MTTR.
+7. What does PPM compliance measure, and what does a low figure predict?
+8. Explain the cost of maintenance ratio and how it informs replacement.
+9. Give the utilisation formula and five reasons for low utilisation.
+10. What is alarm fatigue, and give four HTM responses to it.
+11. List six features of a report that is useful to management.
+12. Why must an availability KPI always be paired with a quality KPI?
+
+## Answers
+1. **Uptime (%) = (total available hours − downtime hours) ÷ total available hours × 100.** For 30 days at 24 hours = 720 available hours with 36 hours down: **(720 − 36) ÷ 720 × 100 = 684 ÷ 720 × 100 = 95 %.**
+2. Because the same fault duration produces very different percentages depending on the denominator: 36 hours of downtime is **95 % uptime on a 24-hour basis but only about 85 % on an 8-hour scheduled-hours basis**. Unless the basis is defined, documented and kept stable, figures cannot be compared between devices, departments, periods or facilities — and trends become meaningless.
+3. **T1** fault occurred/detected; **T2** reported to biomedical; **T3** technician attended; **T4** repaired, tested and returned to service. Intervals: **T1→T2 user reporting delay**; **T2→T3 response time**; **T3→T4 repair/resolution time**; **T2→T4 turnaround time**; and **T1→T4 true clinical downtime**.
+4. Any six of: **awaiting spare parts** → spares planning and critical-spares stock; **awaiting the vendor** → contract terms and penalty clauses; **awaiting administrative approval** → delegate a petty-repair financial limit; **no trained technician** → technical training; **user error** → user training and SOPs; **consumable/accessory unavailable** → supply chain and budget; **utility failure** → infrastructure (and correct recording, since this is often misattributed to the device); **planned maintenance** → schedule at low-use times and report separately; **beyond repair awaiting condemnation** → replacement planning.
+5. **MTBF (mean time between failures) = total operating time ÷ number of failures** — a measure of **reliability**, where a **high** value is desirable. **MTTR (mean time to repair) = total repair/downtime hours ÷ number of repairs** — a measure of **maintainability and service responsiveness**, where a **low** value is desirable.
+6. **MTBF = 2000 ÷ 4 = 500 hours.** Total repair time = 6 + 10 + 4 + 20 = 40 hours, so **MTTR = 40 ÷ 4 = 10 hours.**
+7. It measures **whether scheduled preventive maintenance is actually being carried out on time**: PPMs completed on time ÷ PPMs due × 100, typically targeted at 95–100 %. A **low figure predicts a rise in breakdowns, downtime and safety incidents in the following months** — it is a leading indicator, whereas breakdown counts are a lagging one.
+8. **Annual maintenance expenditure ÷ acquisition cost (or current replacement value) × 100.** It expresses what the institution is paying each year to keep equipment running, commonly benchmarked at roughly **5–10 % a year** for the estate as a whole. For an individual device, an annual repair cost that exceeds a set share of its replacement value — especially alongside a falling MTBF, advancing age and scarce spares — marks it as a **replacement candidate** rather than a repair candidate.
+9. **Utilisation (%) = actual usage ÷ available capacity × 100**, with usage measured as hours, procedures, patient-days, exposures, cycles or consumable use. Five reasons from: **no trained operator** (or the trained person was transferred); **consumables, reagents or accessories unavailable**; **clinicians unaware of it or distrustful**; **no demand at this facility** (technology mismatched to case-load); **frequent breakdowns have destroyed confidence**; **a reporting or referral bottleneck** (no radiologist/pathologist); **restricted operating hours**; **cost to the patient or no scheme coverage**; and **inconvenient location**.
+10. **Alarm fatigue** is the desensitisation of staff to alarms caused by excessive, duplicated and false alarms, leading them to silence, ignore or disable alarms and therefore **miss the genuine one** — a recognised cause of patient death. HTM responses from: **review and set clinically sensible default alarm limits**; **set appropriate alarm delays**; **reduce duplicate alarms across devices**; **maintain electrodes, probes and sensors**, since many false alarms are a dried electrode or a displaced probe; **train staff to customise limits per patient**; and **establish an alarm policy naming the alarms that may never be disabled**.
+11. Any six of: a **one-page summary leading with the decision requested**; **numbers with context** (figure, target, trend, comparison); **charts and RAG status**; **translation of engineering into clinical and financial consequence**; **naming the cause and the owner** of each problem; **specific, costed recommendations with options**; **explicit statement of risk**; **honesty, including about the department's own shortfalls**; and **tracking of previous decisions and what happened to them**.
+12. Because measuring availability alone creates a **perverse incentive**: faults go unreported, work orders are closed before the device truly works, and PPM is signed off without being performed — all of which raise the uptime figure while worsening real performance and patient safety. Pairing it with a quality measure such as **repeat failure rate, audited PPM compliance or user feedback** makes the figure trustworthy.
+
+=== Unit 4 – Planning & Budgeting: Study Notes
+## What you will learn in this unit
+- Needs assessment
+- Replacement planning
+- Capital and operating budget
+- Cost of ownership
+- Donated equipment
+
+> Why this matters to you: the most expensive mistakes in healthcare technology are made before anything is switched on. A device chosen without a needs assessment, bought on purchase price alone, with no provision for consumables, or accepted as a donation because it was free, becomes a monument in a corridor. Planning and budgeting is where an HTM professional saves — or wastes — the most money and the most lives.
+
+## 1. Needs assessment
+- ★ ★ **The purpose** – ★ ★ **to establish, with evidence, ★ ★ WHAT equipment is needed, ★ HOW MUCH, ★ WHERE, ★ WHY, ★ and ★ ★ WHETHER the institution can actually support it — ★ ★ before any money is committed.**
+- ★ ★ **THE STEPS**:
+  1. ★ ★ **DEFINE THE SERVICE** – ★ **★ what clinical services does this facility provide (★ or intend to provide)? ★ ★ At what LEVEL (★ PHC, ★ CHC, ★ sub-district, ★ district hospital, ★ medical college, ★ tertiary/specialty)? ★ ★ For what population and ★ case-load?**
+  2. ★ ★ **ESTABLISH THE NORMATIVE REQUIREMENT** – ★ **★ ★ compare against the ★ ESSENTIAL/STANDARD EQUIPMENT LIST for that level of facility (★ ★ in India, the ★ Indian Public Health Standards, ★ the service-package documents for Health and Wellness Centres, ★ and programme-specific lists; ★ ★ internationally, ★ the WHO priority medical devices and ★ interagency lists).**
+  3. ★ ★ **AUDIT WHAT EXISTS** – ★ **★ ★ from the INVENTORY: ★ what is there, ★ ★ how much of it works, ★ ★ its age and condition, ★ ★ and ★ its utilisation (★ ★ an idle machine elsewhere in the institution is the cheapest "new" machine you will ever find).**
+  4. ★ ★ **GAP ANALYSIS** – ★ ★ **required minus functional available = ★ the gap, ★ ★ separated into ★ ★ NEW capability, ★ ★ ADDITIONAL capacity, and ★ ★ REPLACEMENT of existing items.**
+  5. ★ ★ **PRIORITISE THE GAP** – ★ **★ ★ by ★ clinical need and ★ burden of disease; ★ ★ by ★ ★ SAFETY and life-support criticality; ★ ★ by the number of patients benefited; ★ ★ by ★ national programme and policy priority; ★ ★ by ★ accreditation and legal requirement; ★ ★ and ★ by cost-effectiveness.**
+  6. ★ ★ **ASSESS SUPPORTABILITY — ★ ★ the questions that stop bad purchases**:
+     - ★ ★ **Is there ★ SPACE, and is it suitable?**
+     - ★ ★ **Is there reliable ★ ★ POWER of the right phase and rating, ★ ★ proper EARTHING, ★ and ★ UPS/generator backup?**
+     - ★ ★ **Are the ★ utilities available — ★ water, ★ drainage, ★ medical gases, ★ vacuum, ★ ★ air conditioning and humidity control, ★ ★ network?**
+     - ★ ★ **Is ★ ★ TRAINED HUMAN RESOURCE available or obtainable — ★ ★ both the clinical operator AND the person who reports and interprets, ★ ★ on all required shifts?**
+     - ★ ★ **Can the ★ ★ CONSUMABLES AND REAGENTS be procured reliably and paid for, ★ ★ year after year?**
+     - ★ ★ **Is ★ ★ SERVICE SUPPORT available locally, ★ ★ and are ★ SPARES available for the expected life?**
+     - ★ ★ **Is there a ★ ★ RECURRENT BUDGET for all of the above?**
+     - ★ ★ **Are the ★ regulatory requirements met (★ ★ AERB layout approval and licence for radiation equipment, ★ ★ before purchase, not after)?**
+     - ★ ★ **Is the ★ expected ★ CASE-LOAD sufficient to justify and sustain competence?**
+  7. ★ ★ **CONSIDER ALTERNATIVES** – ★ **★ ★ a simpler or more robust technology; ★ ★ a different model or level of sophistication; ★ ★ REDEPLOYING an existing unit; ★ ★ repairing or upgrading what exists; ★ ★ sharing with a nearby facility; ★ ★ outsourcing the service (★ ★ PPP diagnostics, ★ teleradiology); ★ ★ LEASING or a reagent-rental/pay-per-test arrangement; ★ ★ and ★ ★ doing nothing.**
+  8. ★ ★ **DOCUMENT AND SUBMIT the justification** – ★ **★ the need, ★ the evidence, ★ the quantity, ★ the options considered, ★ ★ the TOTAL COST OF OWNERSHIP, ★ the supportability assessment, ★ ★ and ★ the recommendation.**
+- ★ ★ **COMMON NEEDS-ASSESSMENT FAILURES** – ★ ★ **the "wish list" compiled by asking each department what it wants, with no prioritisation; ★ ★ specification written from a single manufacturer's brochure (★ ★ which pre-selects the vendor and invalidates the tender); ★ ★ buying at the end of the financial year to use up a grant, without assessment; ★ ★ buying the most advanced model available rather than the most appropriate; ★ ★ ignoring human resource and consumables; ★ ★ and ★ ★ a purchase driven by a supplier's demonstration rather than by a gap analysis.**
+
+## 2. Replacement planning
+- ★ ★ **Why plan replacement rather than wait for failure** – ★ ★ **because unplanned replacement means ★ an unbudgeted emergency purchase at a poor price, ★ ★ a prolonged service interruption, ★ ★ and ★ a decision taken under pressure. ★ ★ Planned replacement means a ★ rolling, budgeted, prioritised programme.**
+- ★ ★ **CRITERIA FOR REPLACEMENT — ★ ★ no single criterion is sufficient; ★ use them together**:
+
+| Criterion | ★ **Indicator** |
+|---|---|
+| ★ ★ **AGE vs USEFUL LIFE** | ★ **The device has reached or exceeded its expected useful life (★ ★ broadly: ★ ~5 years for IT and some electronics, ★ ★ 7–10 years for most clinical electro-medical equipment, ★ ★ 10–15 years for imaging and heavy plant — ★ ★ but ALWAYS per the manufacturer and the actual condition)** |
+| ★ ★ **CONDITION AND RELIABILITY** | ★ ★ **FALLING MTBF, ★ rising breakdown frequency, ★ ★ frequent downtime, ★ visible deterioration** |
+| ★ ★ **COST OF REPAIR** | ★ ★ **Cumulative or annual repair cost exceeding a defined share of replacement value (★ ★ commonly a single repair > 50–60 %, ★ or annual maintenance > 20–25 %, ★ ★ per institutional policy)** |
+| ★ ★ **OBSOLESCENCE AND SPARES** | ★ ★ **Manufacturer has declared END OF LIFE/end of support; ★ ★ SPARES no longer available; ★ ★ no service engineer trained on it; ★ ★ software or operating system unsupported (★ ★ also a CYBERSECURITY risk)** |
+| ★ ★ **CLINICAL ADEQUACY** | ★ ★ **No longer meets current clinical standards, ★ guidelines or ★ accreditation requirements; ★ ★ image quality or accuracy inadequate; ★ ★ lacks essential modes or safety features** |
+| ★ ★ **SAFETY** | ★ ★ **Fails electrical safety or calibration and cannot be brought into limits; ★ ★ subject to an unresolvable recall; ★ ★ known hazardous design** |
+| ★ ★ **UTILISATION AND CAPACITY** | ★ ★ **Capacity inadequate for the case-load, ★ or ★ a single unit without backup for a critical service** |
+| ★ ★ **EFFICIENCY** | ★ **High energy, consumable or staffing cost compared with current models** |
+
+- ★ ★ **BUILDING A ROLLING REPLACEMENT PLAN**:
+  1. ★ ★ **From the inventory, ★ ★ list every device with its ★ age, ★ expected useful life, ★ condition grade, ★ cumulative repair cost and ★ risk band.**
+  2. ★ ★ **Produce an ★ ★ AGE PROFILE of the estate (★ ★ how much is within life, ★ approaching end of life, ★ and beyond it) — ★ ★ which is the single most persuasive chart you can show a board.**
+  3. ★ ★ **SCORE AND RANK the replacement candidates against the criteria above, ★ weighted by ★ clinical criticality.**
+  4. ★ ★ **Spread replacements across years to produce a ★ ★ LEVEL ANNUAL BUDGET rather than a peak (★ ★ avoiding the "everything was bought in one project and all dies in the same year" trap, ★ ★ which is extremely common after a one-off grant or donation).**
+  5. ★ ★ **Attach costs, ★ including ★ installation, ★ training, ★ accessories, ★ disposal of the old unit ★ and ★ any site modification.**
+  6. ★ ★ **Review and update ★ ANNUALLY, ★ ★ and ★ whenever a device fails catastrophically.**
+  7. ★ ★ **Decide the ★ DISPOSITION of the replaced unit — ★ ★ condemn and dispose, ★ ★ retain as a STANDBY (★ ★ only if safe, calibratable and supportable), ★ ★ or ★ redeploy to a lower-acuity setting (★ ★ only if genuinely fit for purpose there — ★ ★ "hand-me-down" equipment that nobody can service simply moves the problem).**
+- ★ ★ **STANDARDISATION** – ★ ★ **replacing with the same make and model family where possible reduces ★ training burden, ★ user error, ★ spares variety and ★ contract complexity — ★ ★ but ★ ★ must be balanced against ★ vendor lock-in and ★ procurement rules on competition.**
+
+## 3. Capital and operating budget
+- ★ ★ **THE TWO BUDGETS — ★ ★ and the failure that comes from funding only one**:
+
+| | ★ **CAPITAL (CAPEX)** | ★ **OPERATING/REVENUE (OPEX)** |
+|---|---|---|
+| ★ **What it buys** | ★ ★ **The equipment itself, ★ major accessories, ★ installation, ★ site modification, ★ initial training, ★ ★ and major upgrades** | ★ ★ **Consumables and reagents, ★ accessories and spares, ★ AMC/CMC, ★ calibration, ★ staff salaries, ★ electricity and utilities, ★ refresher training, ★ software licences, ★ waste disposal** |
+| ★ **Nature** | ★ **One-off, ★ capitalised and depreciated** | ★ ★ **RECURRENT, every year, ★ for the life of the device** |
+| ★ **Typical source** | ★ **Capital grant, ★ project or scheme funds, ★ CSR, ★ loan, ★ donation** | ★ ★ **The facility's own recurring budget** |
+| ★ ★ **The classic failure** | ★ ★ **Capital is granted and spent** | ★ ★ **No recurrent provision is made → ★ ★ the device runs until the first consumable or service bill, then stops. ★ ★ This is the single commonest reason that donated and project-funded equipment sits idle.** |
+
+- ★ ★ **THE RULE: ★ ★ NEVER APPROVE A CAPITAL PURCHASE WITHOUT A COMMITTED RECURRENT BUDGET LINE FOR ITS WHOLE EXPECTED LIFE.**
+- ★ ★ **BUILDING THE ANNUAL HTM BUDGET** – ★ **★ ★ (a) ★ MAINTENANCE: ★ AMC/CMC renewals (★ from the contract register), ★ ★ in-house repair and spares (★ estimated from last year's actuals plus the age profile), ★ ★ calibration and testing, ★ ★ test equipment and tools; ★ ★ (b) ★ CONSUMABLES AND ACCESSORIES by device; ★ ★ (c) ★ ★ REPLACEMENT per the rolling plan; ★ ★ (d) ★ NEW/additional equipment per the needs assessment; ★ ★ (e) ★ TRAINING; ★ ★ (f) ★ STAFF; ★ ★ (g) ★ ★ a CONTINGENCY for unplanned critical failure (★ ★ without which every emergency becomes a crisis); ★ ★ (h) ★ disposal costs; ★ ★ and (i) ★ software, CMMS and licence costs.**
+- ★ **Budgeting methods** – ★ **★ incremental (last year ± %, ★ simple but perpetuates error); ★ ★ zero-based (justify everything afresh, ★ rigorous but laborious); ★ ★ ★ activity/norm-based (★ ★ e.g. maintenance budgeted at a percentage of the current replacement value of the estate — ★ ★ a common and defensible approach); ★ ★ and ★ life-cycle costing (below).**
+- ★ ★ **FINANCING OPTIONS BEYOND OUTRIGHT PURCHASE** – ★ **★ ★ LEASING or hire-purchase; ★ ★ ★ REAGENT RENTAL / pay-per-test (★ ★ where the analyser is provided "free" against a committed reagent volume — ★ ★ scrutinise the total cost, the exclusivity and the exit terms); ★ ★ managed equipment services (★ ★ an uptime-guaranteed contract covering a whole estate); ★ ★ public-private partnership for diagnostics; ★ ★ CSR funding; ★ ★ scheme and programme funds; ★ ★ and ★ donation (section 5).** ★ ★ **In every case, ★ ★ compare on ★ TOTAL COST OF OWNERSHIP over the life, ★ ★ not on the headline figure.**
+
+## 4. Cost of ownership
+- ★ ★ **TOTAL COST OF OWNERSHIP (TCO) / LIFE-CYCLE COST** – ★ ★ **the sum of ALL costs of acquiring, operating, maintaining and disposing of a device over its entire useful life. ★ ★ The purchase price is frequently only ★ 20–40 % of it — ★ ★ and for reagent-dependent analysers and consumable-heavy devices it can be a far smaller fraction still.**
+- ★ ★ **THE COMPONENTS**:
+
+| Stage | ★ **Costs to include** |
+|---|---|
+| ★ ★ **ACQUISITION** | ★ **Purchase price; ★ taxes and duties; ★ freight, insurance and clearance; ★ ★ installation and commissioning; ★ ★ SITE PREPARATION (★ civil work, ★ electrical, ★ UPS, ★ air conditioning, ★ ★ radiation shielding, ★ gas lines, ★ network); ★ ★ initial TRAINING; ★ ★ essential accessories and the starting stock of consumables; ★ ★ regulatory licensing** |
+| ★ ★ **OPERATION** | ★ ★ **CONSUMABLES AND REAGENTS (★ ★ usually the largest single element); ★ ★ accessories and their replacement (★ probes, ★ cuffs, ★ cables, ★ sensors, ★ BATTERIES); ★ ★ ENERGY and utilities; ★ ★ water and gases; ★ ★ OPERATOR time and salary; ★ ★ quality control materials and external quality assurance; ★ ★ software licences and subscriptions** |
+| ★ ★ **MAINTENANCE** | ★ ★ **AMC/CMC premium; ★ ★ spare parts; ★ ★ in-house labour; ★ ★ CALIBRATION and performance testing; ★ ★ electrical safety testing; ★ ★ refresher training; ★ ★ and ★ ★ the COST OF DOWNTIME (★ ★ lost revenue, ★ outsourced tests, ★ cancelled procedures, ★ patient transfer — ★ ★ real, large and almost always omitted)** |
+| ★ ★ **END OF LIFE** | ★ ★ **Decommissioning; ★ ★ decontamination; ★ ★ data erasure; ★ ★ removal of hazardous components; ★ ★ e-waste disposal through an authorised recycler; ★ ★ transport; ★ ★ minus any ★ RESIDUAL/scrap value** |
+
+- ★ ★ **A WORKED COMPARISON — ★ why TCO changes decisions**:
+  - ★ **Machine A: ★ purchase ₹10 lakh, ★ consumables ₹1 lakh a year, ★ CMC ₹0.8 lakh a year, ★ life 10 years → ★ ★ TCO ≈ 10 + (1.8 × 10) = ★ ★ ₹28 lakh.**
+  - ★ **Machine B: ★ purchase ₹7 lakh, ★ ★ proprietary consumables ₹2.5 lakh a year, ★ CMC ₹1.2 lakh a year, ★ life 8 years → ★ ★ TCO ≈ 7 + (3.7 × 8) = ★ ★ ₹36.6 lakh.**
+  - ★ ★ **Machine B is 30 % cheaper to buy and ★ ★ about 30 % MORE EXPENSIVE to own — ★ ★ which is invisible to a tender evaluated on purchase price alone, ★ ★ and is exactly why HTM must be in the evaluation committee.**
+- ★ ★ **PRACTICAL TCO DISCIPLINE** – ★ **★ ★ require bidders to quote ★ ★ the price of consumables, accessories and spares ★ ★ AND a ★ ★ CMC price for years 2–7 AT THE TIME OF TENDER (★ ★ otherwise the vendor quotes low for the machine and recovers it later — ★ ★ the "razor and blades" model); ★ ★ check whether consumables are ★ ★ PROPRIETARY/locked (★ ★ closed systems, ★ chipped cartridges, ★ software keys) or ★ open-market; ★ ★ check spares availability and ★ ★ the declared end-of-support date; ★ ★ check the ★ energy consumption; ★ ★ check that ★ software updates and ★ licences are included; ★ ★ and ★ ★ evaluate on the whole-life cost.**
+- ★ **Related financial concepts** – ★ **★ DEPRECIATION (★ straight-line or written-down value — ★ ★ for accounting, ★ ★ and NOT the same as useful life or replacement timing); ★ ★ return on investment and ★ break-even analysis (★ ★ how many tests a month are needed to cover the cost); ★ ★ cost per test/procedure; ★ ★ and ★ cost-effectiveness (★ ★ cost per unit of health benefit — ★ the HTA question).**
+
+## 5. Donated equipment
+- ★ ★ **The paradox** – ★ ★ **donations can be enormously valuable, ★ ★ and badly managed donation is one of the largest sources of waste in healthcare technology. ★ ★ A substantial share of donated equipment in low- and middle-income countries never functions in the recipient facility at all.**
+- ★ ★ **WHY DONATIONS FAIL**:
+  1. ★ ★ **It is ★ ★ OLD, ★ end-of-life, or ★ ★ already non-functional (★ ★ a disposal problem transferred to the recipient at the recipient's cost).**
+  2. ★ ★ **NO MANUALS, ★ ★ no service documentation, ★ ★ and ★ no training.**
+  3. ★ ★ **NO SPARE PARTS AND NO SERVICE SUPPORT in the country; ★ ★ the model may never have been sold there.**
+  4. ★ ★ **PROPRIETARY CONSUMABLES that cannot be bought locally or are unaffordable.**
+  5. ★ ★ **WRONG UTILITIES — ★ ★ the wrong voltage, frequency or plug; ★ ★ needs three-phase power, chilled water, or an ambient temperature the facility cannot provide.**
+  6. ★ ★ **Not matched to the ★ clinical need, ★ the case-load or the ★ skills available.**
+  7. ★ ★ **Labels, software and manuals in a ★ ★ LANGUAGE nobody reads.**
+  8. ★ ★ **Arrives ★ unannounced, ★ ★ with duty, clearance and transport costs falling on the recipient.**
+  9. ★ ★ **No ★ recurrent budget to run it.**
+  10. ★ ★ **Not entered in the inventory, ★ ★ so it is maintained by nobody.**
+- ★ ★ **THE WHO MEDICAL DEVICE DONATION PRINCIPLES (★ the four core principles)**:
+  1. ★ ★ **The donation must ★ ★ BENEFIT THE RECIPIENT TO THE MAXIMUM EXTENT POSSIBLE, ★ ★ and be based on the ★ ★ EXPRESSED NEED of the recipient — ★ ★ not on what the donor wishes to dispose of.**
+  2. ★ ★ **The donation must be given with ★ ★ FULL RESPECT FOR THE AUTHORITY OF THE RECIPIENT, ★ ★ and be ★ ★ supportive of government health policies and administrative arrangements.**
+  3. ★ ★ **There should be ★ ★ NO DOUBLE STANDARD IN QUALITY: ★ ★ if the quality of an item is unacceptable in the donor country, ★ ★ it is unacceptable as a donation.**
+  4. ★ ★ **There should be ★ ★ EFFECTIVE COMMUNICATION between donor and recipient, ★ ★ with all donations made according to a plan formulated by both parties.**
+- ★ ★ **A DONATION ACCEPTANCE CHECKLIST (★ ★ the recipient's protection — ★ ★ and ★ ★ the right to REFUSE is part of it)**:
+  - ★ ★ **Is it on our ★ assessed NEEDS LIST? ★ ★ (★ ★ If we would not have bought it, we should not accept it.)**
+  - ★ ★ **Is it ★ NEW or ★ ★ reconditioned to a documented standard? ★ ★ If used, ★ ★ what is its age and ★ ★ how much useful life remains (★ ★ a common guideline is at least ★ ★ 70 % of its useful life, and generally not more than about 5 years old)?**
+  - ★ ★ **Is it ★ ★ FULLY FUNCTIONAL AND TESTED, ★ ★ with a certificate of functionality and ★ a recent service/calibration record?**
+  - ★ ★ **Are the ★ ★ USER AND SERVICE MANUALS included, ★ ★ in a language we read?**
+  - ★ ★ **Are ★ ★ ALL ACCESSORIES, ★ cables, ★ probes, ★ batteries and ★ a starting stock of CONSUMABLES included?**
+  - ★ ★ **Are ★ SPARE PARTS and ★ ★ LOCAL SERVICE SUPPORT available, ★ ★ and for how long (★ ★ has the manufacturer declared end of support)?**
+  - ★ ★ **Are the ★ ★ CONSUMABLES available and affordable in our market, ★ ★ and are they proprietary?**
+  - ★ ★ **Do the ★ ★ UTILITIES match (★ voltage, ★ frequency, ★ phase, ★ plug, ★ gases, ★ water, ★ ambient conditions)?**
+  - ★ ★ **Is ★ ★ TRAINING provided for users and technicians?**
+  - ★ ★ **Who pays ★ ★ freight, ★ insurance, ★ customs duty, ★ clearance, ★ transport and ★ installation?**
+  - ★ ★ **Is there a ★ ★ WARRANTY, and ★ who services it?**
+  - ★ ★ **Do we have the ★ ★ SPACE, the ★ ★ TRAINED STAFF and the ★ ★ RECURRENT BUDGET?**
+  - ★ ★ **Does it meet ★ ★ REGULATORY requirements (★ ★ CDSCO/import licence, ★ ★ AERB for radiation equipment, ★ BIS)?**
+  - ★ ★ **Is there any ★ ★ CONDITION attached that compromises our independence (★ ★ exclusive consumable supply, ★ branding, ★ clinical obligations)?**
+  - ★ ★ **Is there a ★ ★ WRITTEN DONATION AGREEMENT covering all of the above?**
+- ★ ★ **MANAGING AN ACCEPTED DONATION** – ★ **★ ★ enter it in the INVENTORY and tag it exactly as a purchased item, ★ ★ recording the funding source as "donation" and the donor; ★ ★ carry out ★ acceptance testing, ★ electrical safety testing and ★ calibration before clinical use; ★ ★ place it on the ★ PPM and calibration schedule; ★ ★ budget for its consumables and service; ★ ★ train users; ★ ★ acknowledge the donor and ★ ★ report back on its use (★ ★ which is both courteous and the basis of future support); ★ ★ and ★ ★ include it in the replacement plan.**
+- ★ ★ **THE POLICY** – ★ ★ **every institution should have a ★ WRITTEN DONATION POLICY that names ★ who may accept a donation (★ ★ not individual clinicians), ★ ★ requires biomedical/HTM technical clearance BEFORE acceptance, ★ ★ applies the checklist, ★ ★ and ★ ★ explicitly permits and protects the ★ ★ REFUSAL of an unsuitable donation — ★ ★ because the politically difficult "no" is almost always cheaper than the gracious "yes".**
+
+> In India: ★ ★ imported donated devices still require compliance with the ★ ★ Medical Devices Rules, 2017 and ★ CDSCO import requirements, ★ ★ and ★ ★ refurbished/pre-owned medical device imports are subject to specific restrictions — ★ ★ so a donation cannot bypass regulation. ★ ★ Radiation equipment additionally requires ★ ★ AERB approval of the layout and a licence before use. ★ ★ CSR funding under the Companies Act is a major source of equipment in Indian public and charitable hospitals, ★ ★ and the same discipline applies to it: ★ ★ CSR capital with no recurrent provision produces the same idle machine as a bad donation.
+
+## Summary
+- ★ **Needs assessment: ★ define the service and level → ★ ★ compare with the normative/essential equipment list (★ IPHS in India) → ★ audit the inventory → ★ ★ gap analysis → ★ prioritise → ★ ★ ASSESS SUPPORTABILITY (★ space, ★ power and earthing, ★ utilities, ★ trained staff, ★ consumables, ★ service and spares, ★ recurrent budget, ★ regulatory approval, ★ case-load) → ★ consider alternatives → ★ document with TCO.**
+- ★ ★ **Replace on the combined evidence of ★ age vs useful life, ★ falling MTBF and reliability, ★ repair cost ratio, ★ ★ obsolescence and spares/end-of-support, ★ clinical adequacy, ★ safety, ★ capacity and ★ efficiency — ★ ★ never on age alone.**
+- ★ **Build a ★ ROLLING replacement plan from the inventory's ★ AGE PROFILE, ★ ★ spread across years to level the budget, ★ ★ reviewed annually, ★ with the disposition of the old unit decided.**
+- ★ ★ **CAPITAL buys the machine; ★ ★ OPERATING runs it. ★ ★ Never approve a capital purchase without a committed recurrent budget line for its whole life — ★ ★ this is the commonest cause of idle equipment.**
+- ★ ★ **TOTAL COST OF OWNERSHIP = ★ acquisition + ★ operation + ★ maintenance + ★ end-of-life − ★ residual value; ★ ★ the purchase price is often only 20–40 % of it, ★ ★ so ★ ★ demand consumable, spare and CMC prices AT TENDER and evaluate on whole-life cost.**
+- ★ ★ **Donations: ★ apply the WHO principles — ★ ★ based on expressed NEED, ★ respecting the recipient's authority, ★ ★ NO DOUBLE STANDARD IN QUALITY, ★ and ★ effective two-way communication — ★ ★ use an acceptance checklist, ★ ★ demand manuals, accessories, consumables, spares, service, training and a written agreement, ★ ★ and ★ ★ be prepared to REFUSE.**
+
+## Check your understanding
+1. List the eight steps of a medical equipment needs assessment.
+2. Give eight supportability questions that must be answered before purchase.
+3. Name five common needs-assessment failures.
+4. Give six criteria for replacing a device, and explain why age alone is insufficient.
+5. What is an age profile and why is it persuasive to a board?
+6. Why should replacements be spread across years?
+7. Distinguish capital from operating budget and state the classic failure that arises.
+8. List the four stages of total cost of ownership with two cost items in each.
+9. Machine A costs ₹10 lakh with ₹1.8 lakh a year running cost over 10 years; Machine B costs ₹7 lakh with ₹3.7 lakh a year over 8 years. Which is cheaper to own, and by how much?
+10. Why must consumable, spare part and CMC prices be demanded at the tender stage?
+11. State the four WHO medical device donation principles.
+12. Give eight items from a donation acceptance checklist, and state why the right to refuse must be in the policy.
+
+## Answers
+1. **(1)** Define the service, its level and case-load; **(2)** establish the normative requirement against the essential/standard equipment list; **(3)** audit what exists from the inventory, including what functions and its utilisation; **(4)** gap analysis (required minus functional available, split into new capability, added capacity and replacement); **(5)** prioritise the gap; **(6)** assess supportability; **(7)** consider alternatives; **(8)** document and submit the justification with total cost of ownership.
+2. Any eight of: is there suitable **space**? Is there **power of the right phase and rating, with proper earthing and UPS/generator backup**? Are the **utilities** available (water, drainage, medical gases, vacuum, air conditioning, humidity control, network)? Is **trained human resource** available — operator and interpreter, on all shifts? Can **consumables and reagents** be procured and paid for year after year? Is **service support and spares availability** assured for the device's life? Is there a **recurrent budget**? Are **regulatory requirements** (AERB layout approval and licence, CDSCO) met **before** purchase? Is the **case-load** sufficient to justify it and sustain competence?
+3. Any five of: a **"wish list"** compiled by asking departments what they want with no prioritisation; **specifications copied from one manufacturer's brochure**, which pre-selects the vendor; **year-end spending** of a grant without assessment; buying the **most advanced rather than the most appropriate** model; **ignoring human resource and consumables**; and a purchase **driven by a supplier's demonstration** rather than a gap analysis.
+4. Any six of: **age against expected useful life**; **condition and reliability** (falling MTBF, rising breakdowns); **cost of repair** against replacement value; **obsolescence** — end of support, no spares, unsupported software; **clinical adequacy** against current standards; **safety** (fails electrical safety or calibration, unresolvable recall); **utilisation and capacity**, including a critical single unit with no backup; and **efficiency** (energy, consumables, staffing). Age alone is insufficient because a well-maintained older device may be perfectly safe, accurate, supported and clinically adequate, while a three-year-old device whose manufacturer has exited the market and for which no spares exist is already unusable — the decision must combine condition, support, cost, safety and clinical fitness.
+5. An **age profile** shows how much of the equipment estate is **within its useful life, approaching end of life, and already beyond it**, usually as a chart. It is persuasive because it converts a mass of individual requests into a single picture of **institutional risk and of the replacement liability the organisation is already carrying**, and it makes visible the wave of simultaneous failures that follows a one-off project purchase.
+6. To produce a **level annual replacement budget instead of a peak**. Equipment bought together in one project or donation reaches end of life together, creating a year in which the organisation cannot possibly fund all the replacements and services collapse. Spreading replacement smooths expenditure, keeps a predictable annual budget line, and avoids emergency unbudgeted purchases at poor prices.
+7. **Capital (CAPEX)** is the one-off cost of the equipment, major accessories, installation, site modification and initial training, capitalised and depreciated. **Operating (OPEX)** is the recurrent annual cost of consumables and reagents, accessories and spares, AMC/CMC, calibration, salaries, utilities, refresher training, licences and waste disposal. The classic failure is that **capital is granted and spent while no recurrent provision is made**, so the device stops at the first consumable or service bill — the commonest reason donated and project-funded equipment stands idle.
+8. **Acquisition** — purchase price, taxes and duties, freight and clearance, installation and commissioning, **site preparation**, initial training, essential accessories and starting consumables, regulatory licensing. **Operation** — **consumables and reagents**, accessories and their replacement (probes, cuffs, cables, batteries), energy and utilities, operator time, quality control and external quality assurance, software licences. **Maintenance** — AMC/CMC premium, spare parts, in-house labour, calibration, electrical safety testing, refresher training, and **the cost of downtime**. **End of life** — decommissioning, decontamination, data erasure, removal of hazardous components, e-waste disposal and transport, **less any residual/scrap value**.
+9. Machine A: 10 + (1.8 × 10) = **₹28 lakh**. Machine B: 7 + (3.7 × 8) = 7 + 29.6 = **₹36.6 lakh**. **Machine A is cheaper to own, by ₹8.6 lakh**, despite costing ₹3 lakh more to buy — and B's cost is spread over only 8 years rather than 10, making the per-year gap wider still. A tender evaluated on purchase price alone would have chosen the more expensive machine.
+10. Because otherwise the vendor can **quote a low price for the machine and recover the margin later** through proprietary consumables, expensive spares and a steep maintenance contract — the "razor and blades" model. Obtaining consumable, spare-part and years 2–7 CMC prices at tender makes the **whole-life cost comparable between bids**, exposes proprietary lock-in, and binds the vendor to the prices they quoted.
+11. **(1)** The donation must **benefit the recipient to the maximum extent possible and be based on the recipient's expressed need**. **(2)** It must be given with **full respect for the authority of the recipient** and be supportive of government health policies and administration. **(3)** There must be **no double standard in quality** — what is unacceptable in the donor country is unacceptable as a donation. **(4)** There must be **effective communication between donor and recipient**, with donations made to a plan formulated by both parties.
+12. Any eight of: is it on our **assessed needs list**? Is it **new or reconditioned to a documented standard**, and if used, how much **useful life remains** (commonly at least 70 %, and generally not over about 5 years old)? Is it **fully functional and tested with a certificate of functionality**? Are **user and service manuals** included in a language we read? Are **all accessories and a starting stock of consumables** included? Are **spares and local service support** available, and for how long? Are the **consumables available and affordable locally**, and are they proprietary? Do the **utilities match** (voltage, frequency, phase, plug, gases, water, ambient conditions)? Is **training** provided? Who pays **freight, duty, clearance, transport and installation**? Is there a **warranty**, and who services it? Do we have **space, trained staff and a recurrent budget**? Does it meet **regulatory requirements** (CDSCO/import, AERB, BIS)? Are there **conditions attached** that compromise our independence? Is there a **written donation agreement**? The right to refuse must be in the policy because accepting an unsupportable donation imposes storage, disposal, duty, clearance and opportunity costs on the recipient and delivers no care — the politically difficult "no" is almost always cheaper than the gracious "yes", and a written policy gives staff the authority to say it.
+
+=== Unit 5 – Disposal & Biomedical Programmes: Study Notes
+## What you will learn in this unit
+- Condemnation and disposal
+- E-waste rules
+- The Biomedical Equipment Maintenance Programme
+- NHM support
+- Documentation
+
+> Why this matters to you: a hospital's dead equipment is not harmless. It occupies clinical space, it is cannibalised unsafely, it leaks lead, mercury and acid, it holds patient data on its hard disk, and — until it is formally condemned and struck off — it sits on the inventory distorting every plan and every KPI. Disposal is not the end of HTM; it is the last and legally most exposed part of it.
+
+## 1. Condemnation and disposal
+- ★ ★ **CONDEMNATION** – ★ ★ **the formal administrative process by which an item of equipment is declared ★ ★ UNSERVICEABLE, ★ beyond economic repair, ★ obsolete or ★ surplus, ★ ★ and is authorised for removal from the asset register and for disposal.** ★ ★ **Until it is condemned, a non-working device remains an asset of the institution and the responsibility of its custodian.**
+- ★ ★ **GROUNDS FOR CONDEMNATION** – ★ **★ ★ beyond economic repair (★ repair cost exceeds the institutional threshold against replacement value); ★ ★ spares no longer available / manufacturer end-of-support; ★ ★ obsolete and clinically inadequate; ★ ★ UNSAFE and cannot be brought within safety or calibration limits; ★ ★ exceeded useful life with poor condition; ★ ★ damaged beyond repair (★ fire, ★ flood, ★ accident); ★ ★ surplus to requirement; ★ ★ and ★ ★ lost or stolen (★ ★ which follows a separate loss-of-property procedure, ★ with a written report, ★ investigation, ★ and ★ FIR where required).**
+- ★ ★ **THE CONDEMNATION PROCESS — ★ step by step**:
+  1. ★ ★ **The user department or the biomedical department ★ IDENTIFIES the item and raises a ★ condemnation proposal, ★ ★ with the asset code, make, model, serial number, year of purchase, cost, and the reason.**
+  2. ★ ★ **TECHNICAL INSPECTION AND REPORT by the biomedical engineer (★ ★ or by the authorised service agency/OEM for specialised equipment), ★ ★ certifying ★ the fault, ★ ★ whether it is repairable, ★ ★ the estimated repair cost, ★ ★ the availability of spares, ★ ★ and ★ a recommendation — ★ ★ this report is the evidentiary basis of the whole decision and must be specific, not "machine not working".**
+  3. ★ ★ **The ★ ★ CONDEMNATION/SURVEY COMMITTEE (★ ★ typically constituted by the head of the institution and including ★ the medical superintendent or nominee, ★ the ★ biomedical/technical member, ★ the ★ accounts/finance member, ★ the ★ stores officer and ★ the user department head) ★ ★ physically inspects the item, ★ ★ examines the technical report and the service history, ★ ★ and ★ ★ records its decision.**
+  4. ★ ★ **APPROVAL by the competent authority ★ ★ per the financial powers delegated (★ ★ which depend on the book value — ★ ★ higher value requires higher approval).**
+  5. ★ ★ **VALUATION and the decision on the ★ MODE OF DISPOSAL.**
+  6. ★ ★ **PRE-DISPOSAL PREPARATION (★ the safety and legal steps — ★ ★ section below).**
+  7. ★ ★ **DISPOSAL by the approved mode, ★ ★ with ★ a gate pass, ★ ★ weighment/handover record, ★ ★ and ★ the recycler's or buyer's receipt.**
+  8. ★ ★ **STRIKE OFF from the ★ asset register and the ★ INVENTORY/CMMS (★ ★ recording the condemnation and disposal references and the date — ★ ★ and ★ ★ RETIRING the asset code rather than reusing it); ★ ★ cancel the AMC/CMC and the insurance; ★ ★ surrender or amend any ★ AERB licence; ★ ★ and ★ ★ account for the sale proceeds.**
+  9. ★ ★ **RECORD AND FILE everything (section 5).**
+- ★ ★ **MODES OF DISPOSAL** – ★ **★ ★ sale by ★ public AUCTION or ★ e-auction; ★ ★ sale by ★ tender/sealed quotation; ★ ★ sale to an ★ ★ AUTHORISED E-WASTE RECYCLER/dismantler (★ ★ the required route for most electronic medical equipment); ★ ★ ★ BUY-BACK or trade-in against a new purchase; ★ ★ transfer to another government institution or a teaching/training institution (★ ★ for training use — ★ ★ with the device clearly and permanently marked ★ ★ "FOR TRAINING ONLY — NOT FOR CLINICAL USE"); ★ ★ ★ cannibalisation for spare parts (★ ★ only with formal approval, ★ ★ properly recorded, ★ ★ and ★ ★ never informally from a device still on the inventory); ★ ★ donation to a charitable institution where lawful and appropriate; ★ ★ and ★ ★ destruction/scrapping where sale is not permitted or the item is hazardous.**
+- ★ ★ **PRE-DISPOSAL PREPARATION — ★ ★ the steps that are most often skipped and most legally dangerous**:
+  1. ★ ★ **DECONTAMINATION AND DISINFECTION — ★ ★ a device that has been in clinical use is potentially infectious; ★ ★ clean and disinfect it, ★ ★ remove biological residues, ★ ★ flush fluid pathways, ★ ★ and ★ ★ ISSUE A WRITTEN DECONTAMINATION CERTIFICATE (★ ★ no recycler, engineer or buyer should be asked to handle a contaminated device, ★ ★ and this is also required when sending any device out for repair).**
+  2. ★ ★ **DATA ERASURE — ★ ★ hard disks, SSDs, memory cards and internal memory in ★ ultrasound machines, ★ CT and MRI consoles, ★ PACS workstations, ★ ECG machines, ★ monitors, ★ analysers, ★ ventilators and ★ infusion pumps ★ ★ hold PATIENT-IDENTIFIABLE DATA; ★ ★ securely wipe or ★ ★ PHYSICALLY DESTROY the storage media, ★ ★ and ★ ★ certify it — ★ ★ a data breach from a sold machine is a serious and entirely avoidable failure (★ ★ relevant to India's Digital Personal Data Protection Act, 2023 and to NABH information-security requirements).**
+  3. ★ ★ **REMOVE AND SEGREGATE HAZARDOUS COMPONENTS** – ★ **★ ★ BATTERIES (★ lead-acid, ★ lithium-ion, ★ nickel-cadmium); ★ ★ MERCURY (★ ★ mercury thermometers and sphygmomanometers — ★ ★ which must go through a mercury-waste route, ★ ★ never be broken or thrown in general waste); ★ ★ capacitors (★ possible PCBs); ★ ★ CRT monitors (lead); ★ ★ toner and ink; ★ ★ refrigerant gases; ★ ★ oils; ★ ★ and ★ ★ ★ RADIOACTIVE SOURCES (★ ★ brachytherapy and teletherapy sources, ★ nuclear medicine, ★ some blood irradiators and smoke detectors — ★ ★ which must be handled ★ ★ ONLY through the AERB-approved route, ★ ★ returned to the supplier or BRIT, ★ ★ with the Radiological Safety Officer involved — ★ ★ and ★ ★ NEVER sold as scrap, which has caused fatal radiation accidents).**
+  4. ★ ★ **REMOVE X-RAY TUBES, high-voltage assemblies and ★ pressure vessels safely; ★ ★ discharge capacitors; ★ ★ depressurise cylinders.**
+  5. ★ ★ **DEFACE OR REMOVE institution markings as policy requires, ★ ★ and ★ ★ ensure a condemned clinical device cannot return to clinical use — ★ ★ mark it indelibly and, where necessary, ★ ★ render it inoperable.**
+  6. ★ ★ **Photograph the item and ★ ★ record the serial number before it leaves.**
+- ★ ★ **WHAT MUST NEVER HAPPEN** – ★ ★ **a condemned device left in a corridor or ward for months; ★ ★ informal cannibalisation of inventory items; ★ ★ a non-working device left with the user department "in case it is repaired one day"; ★ ★ disposal to an unauthorised scrap dealer; ★ ★ sale with patient data intact; ★ ★ a radioactive source in the scrap chain; ★ ★ a condemned device quietly returning to clinical use; ★ ★ and ★ ★ an item disposed of physically but never struck off the register (★ ★ which corrupts the inventory, the KPIs and the audit).**
+
+## 2. E-waste rules
+- ★ ★ **E-WASTE** – ★ ★ **electrical and electronic equipment, whole or in part, discarded as waste, together with rejects from manufacturing and repair. ★ ★ Medical devices are explicitly covered by India's e-waste regime (★ ★ with the specific exclusion of ★ implanted and infected products, ★ which are handled as biomedical waste).**
+- ★ ★ **WHY IT IS HAZARDOUS** – ★ **★ ★ LEAD (★ solder, ★ CRT glass — ★ neurotoxic, ★ especially to children); ★ ★ MERCURY (★ thermometers, ★ sphygmomanometers, ★ some lamps and switches — ★ neurotoxic and bio-accumulative); ★ ★ CADMIUM (★ batteries, ★ some components — ★ nephrotoxic and carcinogenic); ★ ★ HEXAVALENT CHROMIUM; ★ ★ brominated flame retardants; ★ ★ POLYCHLORINATED BIPHENYLS (PCBs) in old capacitors; ★ ★ beryllium; ★ ★ arsenic; ★ ★ and ★ ★ ozone-depleting refrigerants.** ★ ★ **Informal recycling — ★ ★ open burning of cables, ★ acid leaching of circuit boards, ★ manual breaking of CRTs — ★ ★ exposes workers (★ ★ often including children) to all of these and contaminates soil, water and air.**
+- ★ ★ **INDIA'S E-WASTE (MANAGEMENT) RULES — ★ the key concepts**:
+  - ★ ★ **EXTENDED PRODUCER RESPONSIBILITY (EPR)** – ★ ★ **the PRODUCER is responsible for the environmentally sound management of the product at end of life, ★ ★ and must obtain ★ EPR AUTHORISATION from the ★ ★ Central Pollution Control Board, ★ ★ meet ★ annual COLLECTION/RECYCLING TARGETS expressed as a percentage of what it placed on the market, ★ ★ and ★ operate through registered recyclers, ★ ★ with ★ ★ EPR CERTIFICATES traded through the CPCB portal.**
+  - ★ ★ **THE DUTY OF THE "BULK CONSUMER"** – ★ ★ **a hospital is a BULK CONSUMER, and must: ★ ★ (a) ★ ★ channelise its e-waste ONLY to a ★ ★ REGISTERED/AUTHORISED RECYCLER OR DISMANTLER (★ ★ never to an informal scrap dealer); ★ ★ (b) ★ ★ MAINTAIN RECORDS of e-waste generated and handed over — ★ ★ in the prescribed FORM (★ ★ Form 2 under the 2022 Rules), ★ ★ available for inspection; ★ ★ (c) ★ ★ FILE ANNUAL RETURNS to the regulator in the prescribed form and by the prescribed date; ★ ★ (d) ★ ★ obtain and keep ★ ★ the recycler's AUTHORISATION COPY and the ★ ★ RECEIPT/manifest for every consignment; ★ ★ and (e) ★ ★ ensure ★ ★ safe STORAGE pending disposal (★ ★ a secure, covered, impermeable-floor area, ★ ★ generally for not more than 180 days).**
+  - ★ ★ **RESTRICTION OF HAZARDOUS SUBSTANCES (RoHS)** – ★ ★ **limits on lead, mercury, cadmium, hexavalent chromium and brominated flame retardants in new electrical and electronic equipment, ★ ★ with the producer required to provide a declaration of conformance — ★ ★ which is a point to check at PROCUREMENT.**
+  - ★ ★ **Related frameworks** – ★ **★ ★ the ★ Hazardous and Other Wastes (Management and Transboundary Movement) Rules (★ ★ for batteries, oils, mercury waste, chemicals); ★ ★ the ★ Battery Waste Management Rules; ★ ★ the ★ ★ Bio-Medical Waste Management Rules (★ ★ for infected and implanted items, ★ sharps, ★ and anything contaminated with body fluids); ★ ★ the ★ Plastic Waste Rules; ★ ★ and ★ ★ AERB regulations for radioactive items.**
+- ★ ★ **PRACTICAL E-WASTE MANAGEMENT IN A HOSPITAL**:
+  1. ★ ★ **An ★ E-WASTE POLICY AND SOP, ★ with a named responsible officer.**
+  2. ★ ★ **SEGREGATION at source — ★ ★ e-waste separated from ★ general waste and from ★ biomedical waste, ★ ★ and ★ ★ hazardous components separated within the e-waste.**
+  3. ★ ★ **A designated, ★ secure, ★ covered ★ ★ E-WASTE STORAGE AREA with an impermeable floor, ★ ★ signage, ★ ★ restricted access, ★ ★ and ★ a time limit on storage.**
+  4. ★ ★ **An ★ ★ EMPANELLED AUTHORISED RECYCLER, ★ ★ whose ★ CPCB/SPCB authorisation is on file and ★ ★ in date.**
+  5. ★ ★ **A ★ ★ MANIFEST/CHAIN OF CUSTODY for every consignment — ★ ★ item list with serial numbers, ★ weight, ★ date, ★ vehicle, ★ ★ signatures of both parties, ★ ★ and ★ the ★ CERTIFICATE OF RECYCLING/DESTRUCTION returned by the recycler.**
+  6. ★ ★ **RECORDS AND ANNUAL RETURNS as the Rules require.**
+  7. ★ ★ **TRAINING of staff and ★ ★ PPE for those handling it.**
+  8. ★ ★ **BUY-BACK/take-back clauses written into ★ PURCHASE CONTRACTS, ★ ★ so that disposal is the supplier's obligation.**
+  9. ★ ★ **Reduce and reuse first** – ★ **★ ★ repair and upgrade before replacing; ★ ★ redeploy serviceable equipment; ★ ★ specify durable, repairable, RoHS-compliant equipment at purchase; ★ ★ and ★ ★ prefer rechargeable over disposable batteries.**
+
+## 3. The Biomedical Equipment Maintenance Programme
+- ★ ★ **The problem it addresses** – ★ ★ **public health facilities in India — ★ ★ PHCs, ★ CHCs, ★ sub-district and ★ district hospitals — ★ ★ held large quantities of equipment with ★ ★ no inventory, ★ ★ no preventive maintenance, ★ ★ no calibration, ★ ★ no technicians, ★ ★ and ★ ★ a very large proportion of it non-functional at any time, ★ ★ while new equipment continued to be purchased.**
+- ★ ★ **THE PROGRAMME** – ★ ★ **the ★ BIOMEDICAL EQUIPMENT MANAGEMENT AND MAINTENANCE PROGRAMME (BMMP), ★ ★ implemented by states under the ★ ★ NATIONAL HEALTH MISSION, ★ ★ in which the maintenance of all medical equipment in public health facilities in a state (or group of districts) is ★ ★ OUTSOURCED to a service provider under a ★ ★ PERFORMANCE-BASED, UPTIME-LINKED CONTRACT.**
+- ★ ★ **THE MODEL AND ITS KEY FEATURES**:
+  1. ★ ★ **A complete ★ ★ PHYSICAL INVENTORY AND ASSET TAGGING of every device in every facility, ★ ★ entered into a ★ ★ centralised online portal — ★ ★ which in most states was the first time the state knew what it owned.**
+  2. ★ ★ **The service provider undertakes ★ ★ PREVENTIVE MAINTENANCE on a defined schedule, ★ ★ CORRECTIVE MAINTENANCE, ★ ★ CALIBRATION, ★ ★ and ★ ★ condemnation assessment, ★ ★ for a ★ ★ defined annual fee, ★ ★ usually as a percentage of the equipment's value.**
+  3. ★ ★ **★ ★ UPTIME GUARANTEE — ★ ★ typically ★ ★ 95 % or higher, ★ ★ with ★ ★ DEFINED RESPONSE AND RESOLUTION TIMES graded by the criticality of the equipment and the remoteness of the facility, ★ ★ and ★ ★ PENALTIES DEDUCTED FROM PAYMENT for shortfalls — ★ ★ which is the mechanism that makes the model work: ★ ★ the provider is paid for AVAILABILITY, not for visits.**
+  4. ★ ★ **A ★ ★ CALL CENTRE AND ONLINE COMPLAINT SYSTEM — ★ ★ a toll-free number and ★ ★ a QR code on every device, ★ ★ so that any staff member at any PHC can log a fault directly and ★ ★ the clock starts automatically and visibly.**
+  5. ★ ★ **★ REGIONAL SERVICE CENTRES and ★ ★ mobile service teams, ★ ★ with ★ spare-parts depots, ★ ★ so that remote facilities are actually reachable.**
+  6. ★ ★ **★ ★ TRANSPARENT MONITORING — ★ ★ a dashboard visible to the state, ★ district and facility, ★ ★ showing ★ inventory, ★ complaints, ★ response, ★ uptime and ★ condemnation status.**
+  7. ★ ★ **★ TRAINING of facility staff in user-level checks and in logging complaints.**
+  8. ★ ★ **★ ★ CONDEMNATION SUPPORT — ★ ★ technical assessment of unserviceable equipment to enable the facility to condemn and dispose of it, ★ ★ clearing years of accumulated dead stock.**
+- ★ ★ **THE RESULTS AND WHY IT MATTERS** – ★ ★ **states implementing BMMP have reported ★ ★ large increases in functional equipment (★ ★ from roughly two-thirds to well above 90 % uptime in several states), ★ ★ the recovery of substantial quantities of equipment previously lying idle, ★ ★ ★ cost savings relative to piecemeal AMCs, ★ ★ a first-ever accurate asset base for planning and procurement, ★ ★ and ★ ★ the identification of equipment that was never installed or never used.**
+- ★ ★ **THE LESSONS FOR AN HTM PROFESSIONAL (★ ★ which generalise far beyond India)**:
+  - ★ ★ **The inventory comes first — ★ nothing else is possible without it.**
+  - ★ ★ **PAY FOR OUTCOMES (UPTIME), NOT FOR ACTIVITY (visits) — ★ ★ and make the payment mechanism carry the penalty.**
+  - ★ ★ **MAKE COMPLAINT REPORTING TRIVIALLY EASY AND VISIBLE — ★ ★ a QR code and a toll-free number remove the reporting delay that dominates downtime.**
+  - ★ ★ **MEASURE AND PUBLISH — ★ ★ a dashboard the district can see changes behaviour.**
+  - ★ ★ **Preventive maintenance and calibration must be contractual, scheduled and verified, not optional.**
+  - ★ ★ **Dead equipment must be condemned and removed, ★ ★ or it corrupts every figure and occupies clinical space.**
+  - ★ ★ **The facility still needs its own capability** – ★ ★ **outsourcing maintenance does not remove the need for someone in the institution to ★ hold the contract to account, ★ verify the work, ★ check the data and ★ plan replacement; ★ ★ a contract nobody monitors becomes a payment nobody questions.**
+
+## 4. NHM support
+- ★ ★ **THE NATIONAL HEALTH MISSION (NHM)** – ★ ★ **the Government of India's principal vehicle for strengthening public health systems, ★ ★ comprising the ★ National Rural Health Mission and the ★ National Urban Health Mission, ★ ★ and funding states through an annual ★ ★ PROGRAMME IMPLEMENTATION PLAN (PIP) process, ★ ★ approved as a ★ Record of Proceedings.**
+- ★ ★ **HOW NHM SUPPORTS HEALTHCARE TECHNOLOGY**:
+  1. ★ ★ **CAPITAL — ★ ★ funds for the procurement of equipment for ★ PHCs, ★ CHCs, ★ sub-district and ★ district hospitals, ★ ★ Health and Wellness Centres/Ayushman Arogya Mandirs, ★ ★ and programme-specific equipment (★ ★ NBSU/SNCU for newborn care, ★ ★ labour rooms under LaQshya, ★ ★ operation theatres, ★ ★ blood banks and storage units, ★ ★ laboratories under the Free Diagnostics Service Initiative, ★ ★ dialysis under PMNDP, ★ ★ NCD screening, ★ ★ TB diagnostics (★ NAAT/CBNAAT machines), ★ ★ oxygen plants (PSA) and concentrators, ★ ★ cold chain and ★ ILR/deep freezers under immunisation).**
+  2. ★ ★ **MAINTENANCE — ★ ★ funding for the ★ ★ Biomedical Equipment Management and Maintenance Programme, ★ ★ and for ★ annual maintenance and calibration.**
+  3. ★ ★ **HUMAN RESOURCE — ★ ★ support for ★ biomedical engineers and technicians, ★ ★ lab technicians, ★ radiographers and ★ other technical staff on contract.**
+  4. ★ ★ **INFRASTRUCTURE — ★ ★ civil works, ★ electrical upgrading, ★ ★ power backup, ★ ★ and the site preparation that equipment requires.**
+  5. ★ ★ **TRAINING AND CAPACITY BUILDING.**
+  6. ★ ★ **QUALITY — ★ ★ the ★ ★ NATIONAL QUALITY ASSURANCE STANDARDS (NQAS) and ★ ★ KAYAKALP, ★ ★ under which facilities are assessed and certified, ★ ★ with ★ ★ equipment availability, functionality, inventory, PPM, calibration and safety as ★ MEASURABLE ELEMENTS — ★ ★ which is a powerful driver of HTM practice, ★ ★ since certification carries incentive funding.**
+  7. ★ ★ **FREE DIAGNOSTICS AND FREE DRUGS SERVICE INITIATIVES — ★ ★ which depend entirely on functioning laboratory and imaging equipment and on reagent supply.**
+  8. ★ ★ **PROCUREMENT REFORM — ★ ★ state medical services corporations (★ ★ on the Tamil Nadu and Rajasthan model), ★ ★ rate contracts, ★ ★ standard technical specifications, ★ ★ and ★ ★ the Government e-Marketplace (GeM) for transparent purchase.**
+- ★ ★ **WHAT THE HTM PROFESSIONAL MUST KNOW ABOUT THIS** – ★ **★ ★ equipment requirements must be ★ ★ JUSTIFIED AND INCLUDED IN THE PIP (★ ★ with the needs assessment, quantity, unit cost, ★ ★ and ★ the recurrent cost), ★ ★ in the planning cycle — ★ ★ which means the inventory, gap analysis and replacement plan must exist BEFORE the PIP window; ★ ★ that ★ ★ funds are head-specific and cannot usually be diverted between capital and maintenance; ★ ★ that ★ ★ utilisation of funds is monitored and ★ unspent funds jeopardise the next allocation; ★ ★ and ★ ★ that ★ NQAS assessment will test the equipment records in detail.**
+
+> In India: ★ ★ the overall framework a hospital's HTM function must satisfy therefore includes ★ ★ NQAS and Kayakalp (public facilities), ★ ★ NABH (hospitals) and ★ NABL (laboratories, ★ ★ with ISO 15189 requiring documented equipment records, calibration and traceability), ★ ★ the ★ Medical Devices Rules 2017 and ★ CDSCO, ★ ★ AERB for radiation, ★ ★ the ★ E-Waste and ★ Bio-Medical Waste Management Rules, ★ ★ the ★ Materiovigilance Programme of India for device adverse events, ★ ★ and ★ ★ the state's own ★ General Financial Rules and ★ store/asset procedures for condemnation and disposal.
+
+## 5. Documentation
+- ★ ★ **The principle** – ★ ★ **in healthcare technology management, ★ ★ what is not documented did not happen. ★ ★ Documentation is the basis of ★ safety, ★ accountability, ★ warranty and contract claims, ★ accreditation, ★ legal defence, ★ budget justification and ★ institutional memory across staff turnover.**
+- ★ ★ **THE DOCUMENTS AN HTM FUNCTION MUST HOLD**:
+
+| Category | ★ **Documents** |
+|---|---|
+| ★ ★ **GOVERNANCE** | ★ **Equipment management policy and plan; ★ all SOPs with a master list and version control; ★ committee constitutions and minutes; ★ delegation of financial powers; ★ annual plan and budget** |
+| ★ ★ **ASSET** | ★ ★ **The INVENTORY/asset register; ★ asset tag register and code allocation log; ★ ★ purchase file (★ indent, ★ specification, ★ tender/quotations, ★ comparative statement, ★ approval, ★ purchase order, ★ invoice, ★ ★ delivery challan); ★ ★ installation and ★ ACCEPTANCE/commissioning report; ★ ★ warranty certificate; ★ ★ user and SERVICE MANUALS; ★ ★ donation agreement where applicable** |
+| ★ ★ **MAINTENANCE** | ★ ★ **PPM schedule and ★ completed PPM checklists; ★ ★ job cards/work orders with the four time stamps; ★ ★ service reports from vendors (★ signed and verified); ★ ★ breakdown and downtime register; ★ ★ spare-parts issue records; ★ ★ AMC/CMC contracts and ★ renewal tracker; ★ ★ the equipment HISTORY SHEET for each asset** |
+| ★ ★ **CALIBRATION AND SAFETY** | ★ ★ **Calibration schedule and ★ CERTIFICATES with ★ TRACEABILITY to national/international standards; ★ ★ electrical safety test records; ★ ★ AERB licences and ★ radiation survey/TLD records; ★ ★ risk assessments; ★ ★ incident and adverse-event reports and ★ MvPI submissions; ★ ★ recall/field safety notices and the action taken** |
+| ★ ★ **TRAINING** | ★ ★ **Training plan; ★ attendance and ★ competency assessment records; ★ ★ induction records for new staff; ★ ★ the training clause fulfilment from the purchase contract** |
+| ★ ★ **PERFORMANCE** | ★ ★ **KPI and uptime reports; ★ utilisation data; ★ user feedback and survey results; ★ ★ management reports and the decisions taken; ★ ★ audit reports and corrective action** |
+| ★ ★ **END OF LIFE** | ★ ★ **Condemnation proposal and ★ TECHNICAL INSPECTION REPORT; ★ ★ condemnation committee minutes and ★ approval; ★ ★ DECONTAMINATION certificate; ★ ★ DATA ERASURE certificate; ★ ★ disposal mode approval; ★ ★ auction/tender/recycler documents; ★ ★ the recycler's AUTHORISATION copy and ★ ★ MANIFEST and ★ certificate of recycling; ★ ★ gate pass and weighment slip; ★ ★ the strike-off entry in the register; ★ ★ e-waste records and ★ ANNUAL RETURNS; ★ ★ radioactive source return documentation** |
+
+- ★ ★ **THE EQUIPMENT HISTORY SHEET / LOG BOOK (★ ★ the single most useful document per device)** – ★ **★ ★ the asset code and identification details at the top, ★ ★ then a chronological record of ★ every PPM, ★ every calibration, ★ every breakdown with its cause and remedy, ★ every part replaced, ★ every cost, ★ every downtime period, ★ every movement, ★ ★ and ★ every incident — ★ ★ which is what makes it possible to answer "should we repair it again or replace it?" with evidence rather than opinion.**
+- ★ ★ **RECORD-KEEPING DISCIPLINE** – ★ **★ ★ record ★ CONTEMPORANEOUSLY, ★ ★ legibly, ★ ★ with ★ date, ★ time and ★ the SIGNATURE and name of the person; ★ ★ ★ never backdate, ★ ★ never sign for work not done (★ ★ signing a PPM checklist that was not performed is falsification and, where the device then harms a patient, indefensible); ★ ★ correct an error by ★ ★ striking through with a single line, initialling and dating — ★ ★ never by obliterating or overwriting; ★ ★ maintain ★ RETENTION PERIODS per policy and law (★ ★ and retain condemnation, disposal and safety records well beyond the device's life); ★ ★ ★ BACK UP electronic records and ★ ★ control access; ★ ★ and ★ ★ keep records ★ RETRIEVABLE — ★ ★ a record that cannot be found within minutes during an audit, an incident investigation or a recall is of no use.**
+- ★ ★ **TRACEABILITY — ★ the thread that must be unbroken** – ★ ★ **from ★ the identified NEED → ★ the specification → ★ the purchase → ★ the acceptance test → ★ the asset code and tag → ★ every PPM and calibration → ★ every repair and part → ★ every incident → ★ the condemnation decision → ★ the disposal certificate → ★ the strike-off. ★ ★ If that thread can be followed for any device in the institution, the HTM programme is working; ★ ★ if it breaks anywhere, that is where the next failure will come from.**
+
+## Summary
+- ★ **Condemnation is the formal declaration that an item is ★ unserviceable, ★ beyond economic repair, ★ obsolete, ★ unsafe or ★ surplus; ★ ★ until it happens the device remains an asset and a responsibility.**
+- ★ **The process: ★ proposal → ★ ★ TECHNICAL INSPECTION REPORT → ★ ★ condemnation committee inspection → ★ competent-authority approval → ★ valuation and mode of disposal → ★ pre-disposal preparation → ★ disposal with documents → ★ ★ STRIKE OFF from the register (★ retiring the code) → ★ file everything.**
+- ★ ★ **Before disposal: ★ ★ DECONTAMINATE and certify it; ★ ★ ERASE OR DESTROY DATA and certify it; ★ ★ remove batteries, mercury, capacitors, refrigerants and ★ ★ RADIOACTIVE SOURCES (★ AERB route only, never scrap); ★ ★ and ★ ensure the device cannot return to clinical use.**
+- ★ ★ **A hospital is a ★ BULK CONSUMER under the E-Waste Rules: ★ ★ channelise only to an ★ AUTHORISED RECYCLER, ★ ★ keep records in the prescribed form, ★ ★ file annual returns, ★ ★ hold the recycler's authorisation and the manifest/certificate, ★ ★ and ★ store safely pending disposal; ★ ★ EPR places end-of-life responsibility on the producer, and ★ RoHS limits hazardous substances in new equipment.**
+- ★ ★ **The Biomedical Equipment Management and Maintenance Programme under NHM: ★ ★ full inventory and tagging, ★ ★ outsourced PPM, repairs and calibration, ★ ★ an ★ UPTIME GUARANTEE (≈ 95 %+) with ★ ★ penalties linked to payment, ★ ★ a call centre and ★ QR-based complaint logging, ★ ★ regional service centres, ★ ★ a transparent dashboard and ★ condemnation support.**
+- ★ ★ **Its lessons generalise: ★ inventory first; ★ ★ pay for UPTIME not visits; ★ ★ make reporting trivially easy; ★ ★ measure and publish; ★ ★ contract PPM and calibration; ★ ★ remove dead equipment; ★ ★ and ★ ★ retain the capability to hold the contract to account.**
+- ★ **NHM supports technology through ★ capital, ★ maintenance (BMMP), ★ technical human resource, ★ infrastructure, ★ training, ★ ★ NQAS/Kayakalp quality certification and ★ the free diagnostics initiative — ★ ★ accessed through the annual ★ PIP, ★ ★ which requires the needs assessment and replacement plan to exist in advance.**
+- ★ ★ **Documentation: ★ ★ what is not documented did not happen. ★ ★ Keep the equipment HISTORY SHEET, ★ record contemporaneously and signed, ★ ★ never sign for work not done, ★ ★ correct errors by a single struck-through line, ★ ★ and ★ ★ preserve an unbroken chain of traceability from need to strike-off.**
+
+## Check your understanding
+1. Define condemnation and state why a device must be condemned rather than simply left unused.
+2. List six grounds for condemnation.
+3. Describe the condemnation process, naming the members typically on the committee.
+4. Give five modes of disposal and one caution for each of any two of them.
+5. Name the six pre-disposal preparation steps, and explain the data and radioactive-source issues.
+6. Give four hazardous substances found in e-waste and the harm each causes.
+7. What are a hospital's five duties as a bulk consumer under the E-Waste Rules?
+8. Explain extended producer responsibility and RoHS, and state where RoHS is checked.
+9. Describe the BMMP model and the mechanism that makes it effective.
+10. Give six generalisable lessons from BMMP.
+11. Name six ways NHM supports healthcare technology, and state what an HTM professional must do to access capital funds.
+12. What belongs in an equipment history sheet, and why does it matter?
+13. State five rules of record-keeping discipline and describe the traceability chain.
+
+## Answers
+1. **Condemnation** is the formal administrative process by which equipment is declared **unserviceable, beyond economic repair, obsolete or surplus** and authorised for removal from the asset register and disposal. It must be done because **until it is condemned the device remains an asset of the institution and the responsibility of its custodian** — it continues to appear on the inventory, distorting gap analysis, replacement planning and KPIs; it occupies clinical space; it invites informal cannibalisation and the risk of returning to clinical use; and its hazardous components and patient data remain unmanaged.
+2. Any six of: **beyond economic repair**; **spares no longer available / manufacturer end-of-support**; **obsolete and clinically inadequate**; **unsafe and cannot be brought within safety or calibration limits**; **exceeded useful life with poor condition**; **damaged beyond repair** by fire, flood or accident; **surplus to requirement**; and **lost or stolen** (which follows a separate loss-of-property procedure with a written report, investigation and FIR where required).
+3. Proposal raised by the user or biomedical department with full asset details and reason → **technical inspection and report** by the biomedical engineer or authorised agency certifying the fault, repairability, estimated repair cost and spares availability → **condemnation/survey committee physically inspects** the item and examines the report and service history → **approval by the competent authority** per delegated financial powers → valuation and choice of disposal mode → pre-disposal preparation → disposal with gate pass and receipts → **strike-off from the asset register and inventory** with code retirement, contract and insurance cancellation and licence surrender → filing of all records. The committee typically includes the **medical superintendent or nominee, a biomedical/technical member, an accounts/finance member, the stores officer and the user department head**.
+4. Any five of: **public auction or e-auction**; **sale by tender/sealed quotation**; **sale to an authorised e-waste recycler/dismantler**; **buy-back or trade-in** against a new purchase; **transfer to another government or teaching institution**; **cannibalisation for spares**; **donation to a charitable institution**; and **destruction/scrapping**. Cautions, for example: transfer for training use requires the device to be **indelibly marked "for training only — not for clinical use"**; cannibalisation requires **formal approval and full recording and must never be done informally from a device still on the inventory**; and sale must never be to an **unauthorised scrap dealer**.
+5. **(1) Decontamination and disinfection with a written certificate**; **(2) data erasure or physical destruction of storage media, certified**; **(3) removal and segregation of hazardous components** (batteries, mercury, capacitors, CRTs, toner, refrigerants, oils, radioactive sources); **(4) safe removal of X-ray tubes, high-voltage assemblies and pressure vessels, discharging capacitors and depressurising cylinders**; **(5) defacing or removing institution markings and ensuring the device cannot return to clinical use**; **(6) photographing the item and recording the serial number before it leaves.** **Data**: ultrasound, CT and MRI consoles, PACS workstations, ECG machines, monitors, analysers, ventilators and infusion pumps hold **patient-identifiable data**, so media must be securely wiped or destroyed and certified, or the sale becomes a data breach. **Radioactive sources** (brachytherapy, teletherapy, nuclear medicine, some irradiators) must be handled **only through the AERB-approved route**, returned to the supplier or BRIT with the Radiological Safety Officer involved, and **never sold as scrap** — doing so has caused fatal radiation accidents.
+6. Any four of: **lead** (solder, CRT glass) — neurotoxic, especially to children; **mercury** (thermometers, sphygmomanometers, lamps) — neurotoxic and bio-accumulative; **cadmium** (batteries, components) — nephrotoxic and carcinogenic; **hexavalent chromium** — toxic and carcinogenic; **polychlorinated biphenyls (PCBs)** in old capacitors — persistent organic pollutants; **brominated flame retardants** — persistent and endocrine-disrupting; **beryllium** and **arsenic** — toxic; and **ozone-depleting refrigerants** — environmental harm.
+7. **(1)** Channelise e-waste **only to a registered/authorised recycler or dismantler**, never to an informal scrap dealer; **(2) maintain records** of e-waste generated and handed over in the prescribed form, available for inspection; **(3) file annual returns** to the regulator in the prescribed form and by the prescribed date; **(4)** obtain and retain the **recycler's authorisation copy and the receipt/manifest** for every consignment; **(5)** ensure **safe storage pending disposal** — a secure, covered area with an impermeable floor, generally for not more than 180 days.
+8. **Extended producer responsibility (EPR)** places responsibility for the environmentally sound end-of-life management of a product on its **producer**, who must hold **EPR authorisation from the CPCB**, meet **annual collection and recycling targets** as a share of what it placed on the market, and work through registered recyclers with EPR certificates. **RoHS (restriction of hazardous substances)** limits lead, mercury, cadmium, hexavalent chromium and brominated flame retardants in **new** electrical and electronic equipment, with a producer declaration of conformance. RoHS is checked **at procurement** — it is a specification and tender requirement, not a disposal one.
+9. Under the **Biomedical Equipment Management and Maintenance Programme**, a state outsources the maintenance of all medical equipment in its public facilities to a service provider under a **performance-based contract**. The provider first conducts a **complete physical inventory and asset tagging** onto a central portal, then delivers **preventive maintenance, corrective maintenance, calibration and condemnation assessment** for an annual fee, typically a percentage of equipment value, supported by **regional service centres, mobile teams and spares depots**, with a **call centre and QR code on every device** for direct complaint logging and a **transparent dashboard**. The mechanism that makes it effective is the **uptime guarantee (typically 95 % or more) with defined response and resolution times and penalties deducted from payment** — the provider is paid for **availability, not for visits**.
+10. Any six of: **the inventory comes first**; **pay for outcomes (uptime), not activity (visits)**, and make the payment mechanism carry the penalty; **make complaint reporting trivially easy and visible**, which removes the user reporting delay that dominates downtime; **measure and publish** — a dashboard the district can see changes behaviour; **make PPM and calibration contractual, scheduled and verified**, not optional; **condemn and remove dead equipment**, or it corrupts every figure and occupies clinical space; and **retain in-house capability to hold the contract to account** — a contract nobody monitors becomes a payment nobody questions.
+11. Any six of: **capital** for equipment at PHCs, CHCs, sub-district and district hospitals, Health and Wellness Centres and programme-specific needs (SNCU, labour rooms, OTs, blood storage, laboratories, dialysis, NCD screening, TB diagnostics, oxygen plants, cold chain); **maintenance funding** including BMMP, AMC and calibration; **technical human resource** (biomedical engineers and technicians, lab technicians, radiographers); **infrastructure** including civil, electrical and power backup; **training and capacity building**; **quality certification through NQAS and Kayakalp**, in which equipment availability, functionality, inventory, PPM, calibration and safety are measurable elements with incentive funding; the **Free Diagnostics and Free Drugs initiatives**; and **procurement reform** through state medical services corporations, rate contracts, standard specifications and GeM. To access capital funds, the HTM professional must ensure requirements are **justified and included in the annual Programme Implementation Plan**, with the needs assessment, quantity, unit cost **and recurrent cost** — which means the **inventory, gap analysis and replacement plan must already exist before the PIP window**.
+12. The **equipment history sheet** carries the asset code and identification details, then a chronological record of **every PPM, every calibration, every breakdown with its cause and remedy, every part replaced, every cost, every downtime period, every movement and every incident**. It matters because it is what allows the question **"should we repair this again or replace it?"** to be answered with **evidence rather than opinion** — supplying the MTBF trend, cumulative repair cost against replacement value, and the pattern of recurring faults — and because it is the first document any auditor, investigator or recall response will ask for.
+13. Five from: record **contemporaneously, legibly, with date, time, name and signature**; **never backdate and never sign for work not done** — signing an unperformed PPM checklist is falsification and is indefensible if the device subsequently harms a patient; correct an error by **striking through with a single line, initialling and dating**, never by obliterating or overwriting; observe **retention periods** set by policy and law, retaining condemnation, disposal and safety records well beyond the device's life; **back up electronic records and control access**; and keep records **retrievable within minutes** for audit, incident investigation or recall. The **traceability chain** runs: identified **need → specification → purchase → acceptance test → asset code and tag → every PPM and calibration → every repair and part → every incident → condemnation decision → disposal certificate → strike-off**. If that chain can be followed for any device, the programme is working; wherever it breaks is where the next failure will come from.
+
+=== Practical Guide – Healthcare Technology Management
+## How to use this practical guide
+This guide sets out the practical tasks for this subject step by step. Practise each under supervision until you can do it correctly and completely. Items marked ★ are **critical** — missing them causes equipment failure, patient harm, data breach, regulatory non-compliance or audit failure. ★ Always follow ★ **your institution's SOPs, the current national rules and the manufacturer's instructions**, since thresholds, forms, classifications and regulations are revised.
+
+## Before every task ★
+1. ★ **Know which ★ SOP governs the task and ★ ★ have the current version to hand.**
+2. ★ ★ **Never work on energised equipment** – ★ **★ isolate and lock off, ★ ★ discharge capacitors, ★ ★ depressurise, ★ ★ and ★ use the correct PPE.**
+3. ★ ★ **Treat every clinically used device as potentially infectious** – ★ **★ decontaminate before working on it or sending it out, ★ ★ and ★ issue a decontamination certificate.**
+4. ★ ★ **Never take a device out of clinical use without informing the department and arranging a ★ substitute for critical equipment.**
+5. ★ ★ **Tag an unsafe device ★ "DO NOT USE" and ★ ★ physically remove it from the clinical area.**
+6. ★ **Record what you did, when, and ★ sign it — ★ ★ contemporaneously.**
+
+## Practical 1 – Preparing an equipment inventory
+**Aim**: produce a complete, verified equipment inventory for a department or facility.
+1. ★ **Obtain ★ management approval, ★ a team, ★ a standard format and ★ a timetable; ★ ★ inform all departments in writing.**
+2. ★ **Collect existing records** – ★ **asset registers, ★ purchase files, ★ stock books, ★ AMC files, ★ donation records, ★ any previous inventory.**
+3. ★ ★ **VERIFY PHYSICALLY, ROOM BY ROOM** – ★ **★ ★ including ★ store rooms, ★ basements, ★ corridors, ★ locked cupboards, ★ under beds, ★ the "repair" corner ★ ★ and ★ anything out with a vendor.**
+4. ★ **For each item, ★ ★ record from the RATING PLATE: ★ ★ generic name, ★ make, ★ model, ★ ★ SERIAL NUMBER, ★ power requirement, ★ year of manufacture; ★ ★ and from the records: ★ purchase order and date, ★ cost, ★ supplier, ★ funding source, ★ ★ warranty and ★ AMC/CMC status and expiry.**
+5. ★ **Record ★ location, ★ ★ custodian, ★ ★ working status (★ ★ and if not working, ★ since when and why), ★ ★ condition grade, ★ ★ accessories present, ★ ★ manual available, ★ ★ and ★ consumables required.**
+6. ★ ★ **ASSIGN THE ASSET CODE AND AFFIX THE TAG IMMEDIATELY; ★ ★ photograph the tagged device.**
+7. ★ **Ask the staff** – ★ **★ ★ is it used? ★ how often? ★ who is trained? ★ are consumables available? ★ what is the problem?**
+8. ★ **Assign the ★ ★ RISK CLASSIFICATION (★ clinical function, ★ physical risk, ★ failure history, ★ maintenance need, ★ utilisation/backup, ★ age) and ★ ★ derive the PPM and calibration frequency.**
+9. ★ **Reconcile physical findings with records; ★ ★ document every discrepancy and investigate it.**
+10. ★ **Enter into the database/CMMS, ★ ★ verify the entry, ★ ★ and ★ ★ GENERATE THE PPM AND CALIBRATION SCHEDULES.**
+11. ★ ★ **Have the department head ★ SIGN the departmental list, ★ and give them a displayed copy.**
+12. ★ ★ **Set the update discipline** – ★ **★ update at every ★ purchase, ★ installation, ★ transfer, ★ repair, ★ status change and ★ disposal; ★ ★ and ★ carry out a ★ full physical verification annually with ★ monthly sample checks.**
+
+## Practical 2 – Asset tagging exercise
+**Aim**: code and tag a set of devices correctly and durably.
+1. ★ **Apply the institution's ★ ★ CODING SOP; ★ ★ ensure each code is ★ UNIQUE and ★ ★ never reused; ★ ★ put nothing in the code that is likely to change (★ ★ hold department and location as data fields).**
+2. ★ **Generate the label with ★ ★ the asset code prominently, ★ ★ the institution's name, ★ ★ a ★ BARCODE or ★ QR CODE, ★ and optionally the department.**
+3. ★ ★ **Choose the label MATERIAL for the environment** – ★ **★ polyester/vinyl for general use; ★ ★ autoclavable or ★ engraved/laser-marked for sterilisable items; ★ ★ solvent- and disinfectant-resistant for ICU/OT; ★ ★ cold-resistant for refrigerators and freezers; ★ ★ tamper-evident for high-value items.**
+4. ★ ★ **Site the tag ★ VISIBLY and READABLY without moving or disconnecting the device, ★ ★ and ★ ★ NOT covering ★ the rating plate, ★ serial number, ★ ventilation slots, ★ display, ★ controls, ★ warning labels or ★ ports.**
+5. ★ **Clean and dry the surface; ★ apply to a flat area; ★ press firmly and allow the adhesive to set.**
+6. ★ ★ **TAG THE ACCESSORIES with parent-code suffixes** (★ probes, ★ transducers, ★ cables, ★ batteries, ★ trolleys, ★ modules).
+7. ★ **Affix the companion stickers** – ★ **★ ★ CALIBRATION status and DUE DATE, ★ ★ PPM status and due date, ★ ★ electrical safety test date, ★ ★ and ★ the complaint/helpline number ★ or ★ a QR code that opens the complaint form.**
+8. ★ ★ **Record the code against the device in the inventory AT THE MOMENT OF TAGGING, ★ and photograph it.**
+9. ★ ★ **Replace a damaged or illegible tag ★ WITH THE SAME CODE.**
+10. ★ **Use and teach the ★ ★ status-tag convention — ★ ★ RED "DO NOT USE — DEFECTIVE", ★ YELLOW "AWAITING SPARES", ★ GREEN calibration valid.**
+
+## Practical 3 – KPI report
+**Aim**: compute and present the HTM key performance indicators for a period.
+1. ★ **Define the ★ period and the ★ scope (facility, department or equipment category), ★ ★ and ★ ★ state the BASIS of available hours (24-hour or scheduled) — ★ ★ and keep it consistent.**
+2. ★ **Extract from the CMMS/registers** – ★ **★ the asset list with risk bands; ★ ★ all work orders with the ★ four TIME STAMPS; ★ ★ PPMs due and completed; ★ ★ calibrations due and valid; ★ ★ parts and costs; ★ ★ utilisation data; ★ ★ incidents.**
+3. ★ **Calculate**:
+   - ★ ★ **UPTIME % = (available hours − downtime) ÷ available hours × 100.**
+   - ★ ★ **MTBF = total operating hours ÷ number of failures.**
+   - ★ ★ **MTTR = total repair hours ÷ number of repairs.**
+   - ★ ★ **Mean RESPONSE time = Σ(attended − reported) ÷ number of complaints.**
+   - ★ ★ **PPM COMPLIANCE % = completed on time ÷ due × 100.**
+   - ★ ★ **CALIBRATION COMPLIANCE % = valid in-date ÷ requiring calibration × 100.**
+   - ★ ★ **FIRST-TIME FIX % and ★ REPEAT FAILURE rate.**
+   - ★ ★ **COST OF MAINTENANCE RATIO % = annual maintenance spend ÷ acquisition or replacement value × 100.**
+   - ★ ★ **UTILISATION % = actual usage ÷ available capacity × 100.**
+4. ★ ★ **DISAGGREGATE — ★ by department, ★ equipment category, ★ ★ RISK BAND and ★ vendor; ★ ★ and ★ ★ report CRITICAL equipment separately.**
+5. ★ ★ **CATEGORISE THE DOWNTIME BY CAUSE** (★ spares, ★ vendor, ★ administrative approval, ★ skills, ★ user error, ★ consumables, ★ utilities, ★ planned) ★ ★ and ★ quantify each.
+6. ★ **Compare each figure with ★ its TARGET and ★ ★ the previous periods; ★ ★ show the TREND as a chart and ★ compliance as ★ RAG status.**
+7. ★ **Write the report** – ★ **★ ★ a one-page summary leading with ★ ★ THE DECISION YOU ARE ASKING FOR; ★ ★ the three things working and three not; ★ ★ ★ translate each problem into CLINICAL AND FINANCIAL CONSEQUENCE; ★ ★ name the ★ CAUSE and the ★ OWNER; ★ ★ make ★ SPECIFIC COSTED RECOMMENDATIONS; ★ ★ state the RISKS; ★ ★ be honest about your own department's shortfalls; ★ ★ and ★ ★ track what was decided last time.**
+8. ★ ★ **Pair every availability measure with a ★ QUALITY measure (★ repeat failures, ★ audited PPM, ★ user feedback) ★ ★ to guard against under-reporting.**
+9. ★ **Circulate per the reporting ladder and ★ ★ record the decisions taken.**
+
+## Practical 4 – Replacement plan
+**Aim**: build a costed, prioritised rolling replacement plan.
+1. ★ **From the inventory, ★ list every device with ★ age, ★ ★ expected useful life, ★ condition grade, ★ ★ cumulative and annual repair cost, ★ ★ MTBF trend, ★ risk band, ★ ★ spares/end-of-support status and ★ utilisation.**
+2. ★ ★ **Produce the ★ AGE PROFILE of the estate — ★ ★ within life / approaching end of life / beyond life — ★ ★ by department and by category.**
+3. ★ ★ **Score each candidate against the replacement criteria** – ★ **★ age vs useful life; ★ ★ reliability and falling MTBF; ★ ★ repair cost against replacement value; ★ ★ OBSOLESCENCE and spares; ★ ★ clinical adequacy; ★ ★ SAFETY (fails electrical safety or calibration, unresolvable recall); ★ ★ capacity and absence of backup; ★ efficiency.**
+4. ★ ★ **WEIGHT BY CLINICAL CRITICALITY and ★ rank.**
+5. ★ **For each item, ★ ★ cost the FULL replacement — ★ ★ equipment, ★ accessories, ★ installation, ★ site modification, ★ ★ training, ★ ★ first-year consumables, ★ ★ and ★ DISPOSAL of the old unit — ★ ★ i.e. the ★ ★ TOTAL COST OF OWNERSHIP, not the quoted price.**
+6. ★ ★ **SPREAD the plan across years to ★ LEVEL the annual budget; ★ ★ identify and break up any cluster bought together in a past project.**
+7. ★ ★ **Decide the ★ DISPOSITION of each replaced unit — ★ condemn and dispose, ★ ★ retain as a standby (★ ★ only if safe, calibratable and supportable), ★ ★ or redeploy (★ ★ only if genuinely fit for purpose and serviceable there).**
+8. ★ ★ **Check SUPPORTABILITY for each replacement** – ★ **★ space, ★ ★ power and earthing, ★ utilities, ★ ★ trained staff, ★ ★ consumables, ★ ★ service and spares, ★ ★ RECURRENT BUDGET, ★ ★ and ★ regulatory approval (★ ★ AERB before purchase for radiation equipment).**
+9. ★ ★ **Attach the ★ RECURRENT budget line for each item ★ ★ and state plainly that capital without it will produce idle equipment.**
+10. ★ **Submit in the ★ ★ planning cycle (★ ★ the PIP window in a public facility) ★ with the needs assessment and the age profile; ★ ★ review and update ★ ANNUALLY and after any catastrophic failure.**
+
+## Practical 5 – Condemnation report
+**Aim**: prepare a complete, defensible condemnation and disposal file.
+1. ★ **Raise the ★ CONDEMNATION PROPOSAL** – ★ **★ asset code, ★ generic name, ★ make, ★ model, ★ ★ SERIAL NUMBER, ★ ★ year of purchase, ★ original cost, ★ ★ book value, ★ department and custodian, ★ ★ and ★ the stated reason.**
+2. ★ ★ **WRITE THE TECHNICAL INSPECTION REPORT — ★ ★ the evidentiary core** – ★ **★ ★ the specific FAULT (★ ★ not "machine not working"); ★ ★ whether it is repairable; ★ ★ the ★ estimated repair cost and ★ ★ its ratio to replacement value; ★ ★ ★ SPARES AVAILABILITY and ★ ★ the manufacturer's end-of-support status; ★ ★ the ★ service history and ★ cumulative repair cost; ★ ★ safety and calibration status; ★ ★ clinical adequacy; ★ ★ and ★ ★ a clear RECOMMENDATION.** ★ **Attach the ★ history sheet, ★ service reports and ★ photographs.**
+3. ★ **Convene the ★ ★ CONDEMNATION/SURVEY COMMITTEE** – ★ **★ ★ physically inspect the item; ★ ★ examine the technical report and history; ★ ★ record the decision and ★ ★ sign the minutes.**
+4. ★ **Obtain ★ ★ APPROVAL from the competent authority per the delegated financial powers for the book value.**
+5. ★ **Determine the ★ VALUATION and the ★ ★ MODE OF DISPOSAL (★ e-auction, ★ tender, ★ ★ authorised recycler, ★ buy-back, ★ transfer for training, ★ approved cannibalisation, ★ scrapping) ★ ★ and record the justification.**
+6. ★ ★ **PRE-DISPOSAL PREPARATION — ★ ★ and certify each step**:
+   - ★ ★ **DECONTAMINATE and issue the ★ DECONTAMINATION CERTIFICATE.**
+   - ★ ★ **ERASE OR PHYSICALLY DESTROY all storage media and issue the ★ ★ DATA ERASURE CERTIFICATE.**
+   - ★ ★ **Remove and segregate ★ batteries, ★ ★ MERCURY items, ★ capacitors, ★ CRTs, ★ toner, ★ refrigerants and ★ oils.**
+   - ★ ★ **For any ★ ★ RADIOACTIVE SOURCE — ★ ★ involve the ★ RADIOLOGICAL SAFETY OFFICER and dispose ★ ★ ONLY through the AERB-approved route / return to the supplier or BRIT; ★ ★ NEVER into the scrap chain.**
+   - ★ ★ **Make safe ★ X-ray tubes, ★ high-voltage assemblies and ★ pressure vessels.**
+   - ★ ★ **Mark the device so that it ★ ★ CANNOT return to clinical use; ★ photograph it and record the serial number.**
+7. ★ **Dispose through the ★ ★ AUTHORISED RECYCLER or approved mode** – ★ **★ ★ hold the recycler's ★ AUTHORISATION copy (in date); ★ ★ complete the ★ MANIFEST/chain of custody with item list, serial numbers, weight, date, vehicle and both signatures; ★ ★ issue the ★ gate pass; ★ ★ and ★ ★ obtain the ★ CERTIFICATE OF RECYCLING/DESTRUCTION.**
+8. ★ ★ **STRIKE OFF** – ★ **★ ★ update the asset register and the ★ inventory/CMMS with the condemnation and disposal references and dates; ★ ★ RETIRE the asset code; ★ ★ cancel the ★ AMC/CMC and ★ insurance; ★ ★ surrender or amend the ★ AERB licence; ★ ★ and ★ account for the sale proceeds.**
+9. ★ ★ **E-WASTE COMPLIANCE** – ★ **★ ★ record the consignment in the prescribed ★ FORM, ★ ★ keep it for inspection, ★ ★ and ★ ★ include it in the ★ ANNUAL RETURN.**
+10. ★ ★ **FILE THE COMPLETE SET** – ★ **★ proposal, ★ technical report, ★ committee minutes, ★ approval, ★ valuation, ★ decontamination and data certificates, ★ disposal documents, ★ recycler authorisation and manifest, ★ recycling certificate, ★ gate pass, ★ strike-off entry ★ ★ and ★ the photographs — ★ ★ so that the traceability chain from need to strike-off is unbroken.**
+
+## Self-check list
+- [ ] I can define health technology, a medical device, HTM and HTA, and distinguish HTM from HTA.
+- [ ] **I can name the ten phases of the equipment life cycle and the golden rules that govern them.**
+- [ ] I can list the functions of a biomedical engineering department.
+- [ ] **I know the difference between an AMC and a CMC and when each is appropriate.**
+- [ ] I can state what an SOP must contain and how document control works.
+- [ ] I can explain what clinical engineering contributes to patient safety.
+- [ ] **I can list the data fields required for every item in an equipment inventory.**
+- [ ] I can build an inventory by physical verification and know where people forget to look.
+- [ ] **I can design an asset code and explain why nothing that changes belongs in it.**
+- [ ] I can tag a device and its accessories correctly and choose the right label material.
+- [ ] I can control the movement of mobile equipment.
+- [ ] **I can distinguish the regulatory device classes A–D from an internal maintenance risk classification.**
+- [ ] I can score maintenance risk and derive PPM frequency and response times from it.
+- [ ] I can state the Spaulding categories and the reprocessing each requires.
+- [ ] **I can list the core functions of a CMMS and state why data discipline matters more than software.**
+- [ ] **I can calculate uptime, MTBF, MTTR, PPM compliance and the cost of maintenance ratio.**
+- [ ] I can name the four downtime time stamps and the intervals they define.
+- [ ] **I can categorise downtime by cause and name the remedy each points to.**
+- [ ] I can calculate utilisation and diagnose the reasons for low utilisation.
+- [ ] I can explain alarm fatigue and the HTM response to it.
+- [ ] **I can write a management report that leads with the decision requested and translates engineering into clinical and financial consequence.**
+- [ ] I can conduct a needs assessment including the supportability questions.
+- [ ] **I can build a rolling replacement plan from an age profile and justify it.**
+- [ ] **I can explain why capital without a recurrent budget produces idle equipment.**
+- [ ] I can calculate and compare total cost of ownership between two options.
+- [ ] **I can state the four WHO donation principles and apply a donation acceptance checklist.**
+- [ ] I can run a condemnation process and write a defensible technical inspection report.
+- [ ] **I can list the pre-disposal steps, including decontamination, data erasure and radioactive source handling.**
+- [ ] **I know a hospital's duties as a bulk consumer under the E-Waste Rules.**
+- [ ] I can describe the BMMP model and the lessons it teaches.
+- [ ] I can name the ways NHM supports healthcare technology and what the PIP requires.
+- [ ] **I can describe the traceability chain from identified need to strike-off and keep records that satisfy it.**
+
+## References and further reading
+- World Health Organization — ★ *Medical Device Technical Series*, including ★ *Introduction to Medical Equipment Inventory Management*, ★ *Medical Equipment Maintenance Programme Overview*, ★ *Computerized Maintenance Management System*, ★ *Needs Assessment for Medical Devices*, ★ *Procurement Process Resource Guide*, ★ *Medical Device Donations: Considerations for Solicitation and Provision*, ★ *Medical Device Regulations: Global Overview and Guiding Principles*, and ★ *Decommissioning Medical Devices*.
+- World Health Organization — *Health Technology Assessment of Medical Devices*; *Priority Medical Devices* reports; WHO Compendium of innovative health technologies for low-resource settings.
+- World Health Organization and PAHO — guidance on healthcare technology management and clinical engineering; WHO *Human Resources for Medical Devices: the role of biomedical engineers*.
+- Ministry of Health and Family Welfare, Government of India — ★ *Biomedical Equipment Management and Maintenance Programme (BMMP)* operational guidelines under the National Health Mission; ★ National Health Mission Programme Implementation Plan guidance; ★ *Indian Public Health Standards (IPHS)*; ★ *National Quality Assurance Standards (NQAS)* and the Kayakalp scheme; ★ Free Diagnostics Service Initiative guidelines.
+- Central Drugs Standard Control Organisation (CDSCO) — ★ *Medical Devices Rules, 2017* and amendments, with the risk-based classification of devices; the Materiovigilance Programme of India (MvPI), Indian Pharmacopoeia Commission.
+- Atomic Energy Regulatory Board (AERB) — ★ safety codes and regulations for radiation-emitting medical equipment, layout approval and licensing through the eLORA portal; Board of Radiation and Isotope Technology (BRIT) source return procedures.
+- Ministry of Environment, Forest and Climate Change, Government of India — ★ *E-Waste (Management) Rules, 2022*; ★ *Bio-Medical Waste Management Rules, 2016* and amendments; ★ *Battery Waste Management Rules, 2022*; ★ *Hazardous and Other Wastes (Management and Transboundary Movement) Rules, 2016*; Central Pollution Control Board EPR guidance.
+- Bureau of Indian Standards — medical device standards; ★ IEC 60601 series on the safety of medical electrical equipment; ★ ISO 13485 (quality management for medical devices); ★ ISO 14971 (risk management for medical devices); ★ ISO 15189 (medical laboratories).
+- National Accreditation Board for Hospitals and Healthcare Providers (NABH) — ★ standards on facility management and safety and on equipment management; National Accreditation Board for Testing and Calibration Laboratories (NABL) — ★ requirements on equipment, calibration and traceability.
+- American College of Clinical Engineering (ACCE) and the IFMBE Clinical Engineering Division — clinical engineering body of knowledge and practice guidance; ECRI Institute — medical device evaluations, hazard reports and the annual *Top 10 Health Technology Hazards*.
+- Dyro J.F. (ed). *Clinical Engineering Handbook*. Academic Press.
+- Webster J.G. (ed). *Medical Instrumentation: Application and Design*. Wiley.
+- Khandpur R.S. *Handbook of Biomedical Instrumentation* and *Biomedical Instrumentation: Technology and Applications*. McGraw-Hill.
+- Government of India — ★ General Financial Rules and the Manual for Procurement of Goods, on condemnation, disposal and the auction of unserviceable stores; Government e-Marketplace (GeM) procurement guidance.
+
+**Alignment:** WHO healthcare technology management standards as set out in the WHO Medical Device Technical Series — covering inventory management, maintenance programmes, computerised maintenance management systems, needs assessment, procurement, decommissioning and the WHO medical device donation principles — together with WHO health technology assessment guidance and the clinical engineering body of knowledge of the ACCE and IFMBE; IEC 60601, ISO 13485, ISO 14971 and ISO 15189 for device safety, quality and laboratory equipment management; and, for the Indian practice context, the Medical Devices Rules 2017 and CDSCO classification, AERB radiation safety licensing, BIS standards, the Materiovigilance Programme of India, the E-Waste (Management) Rules 2022, Bio-Medical Waste Management Rules 2016 and Battery Waste Management Rules 2022, the National Health Mission's Biomedical Equipment Management and Maintenance Programme, Indian Public Health Standards, the National Quality Assurance Standards and Kayakalp, NABH and NABL equipment requirements, and the General Financial Rules governing condemnation and disposal.

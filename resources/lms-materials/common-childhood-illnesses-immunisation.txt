@@ -1,0 +1,1756 @@
+SUBJECT: Common Childhood Illnesses & Immunisation
+
+=== Unit 1 – The IMNCI Approach
+
+**What you will learn**
+
+By the end of this unit you will be able to:
+- Explain why an **integrated** approach to the sick child saves more lives than treating one disease at a time
+- Assess any sick child systematically and recognise the **general danger signs** that mean immediate referral
+- Apply the **assess → classify → identify treatment → treat** sequence using the colour-coded classification system
+- **Counsel the mother or carer** so that treatment actually happens at home
+- Arrange and check **follow-up**
+- Check every sick child's **immunisation and feeding status**, whatever they came in with
+
+> **Why this matters to you** — A sick child does not arrive with a diagnosis. They arrive with a fever, or a cough, or vomiting, and behind that sign may be pneumonia, malaria, measles, an ear infection or nothing much at all. ★ **Most child deaths happen from a small number of conditions that are easy to recognise and cheap to treat — if someone looks systematically and refers in time.** The IMCI/IMNCI method in this unit is how a health worker with no laboratory, no X-ray and twelve minutes per child still catches the children who are about to die. Learn the sequence until it is automatic, because the day you need it you will not have time to look it up.
+
+---
+
+**1.1 Why integrated management exists**
+
+**The problem it solves.** In the 1990s, child health programmes ran disease by disease — one programme for diarrhoea, one for immunisation, one for pneumonia, one for malnutrition. A child brought in with a cough was assessed for pneumonia and sent home, while the severe malnutrition that would kill them a month later went unexamined. ★ **Most sick children have more than one problem at once, and the sign a carer notices is rarely the condition that will kill them.**
+
+WHO and UNICEF therefore developed ★ **IMCI — Integrated Management of Childhood Illness** — in the mid-1990s: one protocol that assesses every sick child for every major killer, every time.
+
+**The conditions IMCI targets** — the small group responsible for the great majority of under-five deaths worldwide:
+
+| Condition | Why it matters |
+|---|---|
+| **Pneumonia and other acute respiratory infection** | ★ The largest single infectious cause of under-five death globally |
+| **Diarrhoea and dehydration** | Second largest; almost entirely preventable death |
+| **Malaria** (in endemic areas) | Rapid deterioration in young children |
+| **Measles** | Kills through pneumonia, diarrhoea and malnutrition |
+| **Malnutrition** | ★ An underlying cause in roughly **45 %** of all under-five deaths |
+| **Anaemia** | Common, cheap to treat, badly underdiagnosed |
+| **Newborn conditions** — sepsis, birth asphyxia, prematurity, low birth weight | ★ Nearly **half of all under-five deaths now occur in the first 28 days of life** |
+
+★ **The central insight: malnutrition rarely appears on a death certificate, but it is behind nearly half of child deaths.** That is why every IMCI assessment includes nutrition, whatever the child came in with.
+
+**The three components of IMCI**
+
+1. **Improving health-worker skills** — the case-management protocol and chart booklet taught in this unit
+2. **Improving the health system** — drug supply, referral, supervision, records
+3. **Improving family and community practices** — feeding, hygiene, home care, care-seeking
+
+★ **Component 3 does as much as the other two.** A perfect assessment is worthless if the family does not give the ORS or does not come back.
+
+> **In India:** India adapted IMCI into ★ **IMNCI — Integrated Management of Neonatal and Childhood Illness** — and made two major changes. First, ★ **the newborn was brought in**: IMNCI covers the child from **birth to 5 years**, with a separate protocol for the **young infant aged 0–2 months**, because that age group carries the heaviest mortality in India. Second, ★ **more training time was given to the newborn and young-infant module, and the approach was taken into the community** — delivered by **ASHAs, ANMs and anganwadi workers** through home visits, not only at facilities. The newborn-focused community version, ★ **Home Based Newborn Care (HBNC)**, gives ASHAs a schedule of home visits (days 1, 3, 7, 14, 21, 28 for a home delivery) to weigh, assess and refer. **F-IMNCI** adds facility-based care for the referred child. These sit inside the ★ **RMNCH+A strategy** (Reproductive, Maternal, Newborn, Child and Adolescent Health) and **Navjaat Shishu Suraksha Karyakram (NSSK)** for delivery-room newborn care.
+
+---
+
+**1.2 The structure of a case assessment**
+
+★ **Every sick child, every time, in this order.** Never skip a step because the child "only has a cough".
+
+| Step | What you do |
+|---|---|
+| **1. ASSESS** | Ask about the main problem; check for ★ **general danger signs**; then assess each main symptom in turn; then check **nutrition, anaemia, immunisation status, feeding** and any other problem |
+| **2. CLASSIFY** | Place each symptom into a colour-coded severity band using the chart |
+| **3. IDENTIFY TREATMENT** | Read the treatment from the classification |
+| **4. TREAT** | Give pre-referral treatment and refer, or treat at the facility, or teach home treatment |
+| **5. COUNSEL** | Feeding, fluids, when to return immediately, and the follow-up date |
+| **6. FOLLOW UP** | Reassess on the stated day and act on what has changed |
+
+★ **Assess the whole child before you classify anything.** The commonest fatal error is to find pneumonia, start treating it, and never look at the child's weight, immunisation card or ears.
+
+**The main symptoms assessed in every child aged 2 months to 5 years**
+
+1. Cough or difficult breathing
+2. Diarrhoea
+3. Fever
+4. Ear problem
+
+Then always: nutritional status, anaemia, immunisation status, vitamin A and deworming status, feeding assessment in any child under 2 years or with malnutrition or anaemia, and ★ **any other problem the carer raises.**
+
+---
+
+**1.3 General danger signs**
+
+★ **These are the signs that mean this child may die today. They are checked first, in every child, before anything else.**
+
+★ **The four general danger signs (2 months – 5 years):**
+
+| Sign | How you check it |
+|---|---|
+| ★ **Unable to drink or breastfeed** | Ask; then **watch** the child offered a drink or the breast. A child too weak to suck or swallow, not one who simply refuses. |
+| ★ **Vomits everything** | Cannot keep anything down at all — ask how many times and whether anything stays down |
+| ★ **Convulsions** (during this illness) | Ask the carer; use the local word; ask whether it was during *this* illness |
+| ★ **Lethargic or unconscious** | ★ **Look.** A lethargic child is drowsy, does not take an interest, does not look at the mother or at you, and has a vacant stare. An unconscious child cannot be woken. |
+
+Some protocols add **convulsing now** as a fifth, and treat it as an immediate emergency.
+
+★ **Any one general danger sign = SEVERE classification = urgent referral to hospital, after pre-referral treatment.** Not a wait-and-see, not a prescription and a review next week.
+
+★ **The danger signs in a young infant (0–2 months) are different and wider**, because small babies deteriorate faster and show fewer signs:
+
+- Not feeding well, or unable to feed at all
+- Convulsions
+- ★ **Fast breathing (60 or more per minute)** or ★ **severe chest indrawing**
+- ★ **Fever (37.5 °C or above) OR low body temperature (below 35.5 °C)** — ★ **a cold baby is as dangerous as a hot one**
+- ★ **Movement only when stimulated, or no movement at all**
+- Grunting, nasal flaring, or apnoea (pauses in breathing)
+- Bulging fontanelle
+- Umbilicus red or draining pus; skin pustules; jaundice of palms and soles or on day 1
+
+★ **Any of these in a young infant = possible serious bacterial infection = immediate referral.** ★ **A baby under 2 months with any danger sign is a medical emergency regardless of how well the baby looks between episodes.**
+
+---
+
+**1.4 Assessing each main symptom**
+
+**Cough or difficult breathing**
+
+Ask how long. Then ★ **count the breaths for a full 60 seconds with the child calm**, look for chest indrawing, and listen for stridor or wheeze.
+
+| Age | ★ Fast breathing threshold |
+|---|---|
+| Under 2 months | **60 or more** per minute |
+| 2–11 months | **50 or more** per minute |
+| 12 months – 5 years | **40 or more** per minute |
+
+★ **Chest indrawing** — the **lower** chest wall moves **in** when the child breathes **in**. It must be clearly visible and present all the time to count. (Soft-tissue movement between the ribs is not chest indrawing.)
+
+★ **Stridor** — a harsh noise on breathing **in**, heard when the child is calm. It signals obstruction in the upper airway.
+
+**Diarrhoea**
+
+Ask how long, and whether there is blood in the stool. Then look at the child's general condition (lethargic? restless and irritable?), look at the **eyes** (sunken?), offer fluid (★ drinking eagerly? unable to drink?), and ★ **pinch the skin of the abdomen** — does it go back **very slowly (over 2 seconds)**, **slowly**, or **immediately**?
+
+**Fever**
+
+Established by history, by feeling hot, or by a temperature of ★ **37.5 °C or more** (axillary). Ask how long, and whether it has been present every day. Decide the **malaria risk** of the area and whether the child has travelled. Then look for a **stiff neck**, a **runny nose**, signs of **measles** (generalised rash plus cough, runny nose or red eyes), and any other cause — and in measles, look for mouth ulcers and eye problems.
+
+**Ear problem**
+
+Ask about ear pain and ear discharge, and for how long. Look for pus draining from the ear and feel for ★ **tender swelling behind the ear** (mastoiditis — a severe classification).
+
+**Then, in every child:** check nutritional status (weight for age, visible severe wasting, ★ MUAC, oedema of both feet), check for ★ **palmar pallor** (anaemia), check the **immunisation card**, check vitamin A and deworming, assess **feeding** in a child under 2 years, and ask about any other problem.
+
+---
+
+**1.5 Classification: the colour code**
+
+★ **IMCI classifies by severity and action, not by diagnosis.** You are not naming a disease; you are deciding what must happen next. Each symptom gets its own classification, and a child can have several.
+
+| Colour | Meaning | Action |
+|---|---|---|
+| ★ **PINK** (or red) | Severe — hospital | ★ **Pre-referral treatment, then urgent referral** |
+| ★ **YELLOW** | Needs specific treatment, can be managed as an outpatient | ★ Treat at the facility, give medicine for home, **counsel**, and give a **follow-up date** |
+| ★ **GREEN** | No serious illness of this type | ★ Home care advice, counselling, and **when to return immediately** |
+
+★ **Always take the most severe classification the child qualifies for.**
+
+**Worked examples**
+
+| Symptom | Signs | Classification |
+|---|---|---|
+| Cough | Any general danger sign, or chest indrawing, or stridor when calm | ★ **PINK — Severe pneumonia or very severe disease** |
+| Cough | Fast breathing for age | ★ **YELLOW — Pneumonia** |
+| Cough | No fast breathing, no indrawing | **GREEN — Cough or cold** |
+| Diarrhoea | Two of: lethargic/unconscious, sunken eyes, unable to drink, skin pinch very slow | ★ **PINK — Severe dehydration** |
+| Diarrhoea | Two of: restless/irritable, sunken eyes, drinks eagerly, skin pinch slow | ★ **YELLOW — Some dehydration** |
+| Diarrhoea | Not enough signs for the above | **GREEN — No dehydration** |
+| Diarrhoea | 14 days or more **with** dehydration | ★ **PINK — Severe persistent diarrhoea** |
+| Diarrhoea | Blood in the stool | ★ **YELLOW — Dysentery** |
+| Fever (malaria risk) | Any danger sign or stiff neck | ★ **PINK — Very severe febrile disease** |
+| Ear | Tender swelling behind the ear | ★ **PINK — Mastoiditis** |
+| Ear | Pus draining for less than 14 days, or ear pain | ★ **YELLOW — Acute ear infection** |
+| Nutrition | Oedema of both feet, or severe wasting, or MUAC < 11.5 cm with a complication | ★ **PINK — Complicated severe acute malnutrition** |
+| Anaemia | Severe palmar pallor | ★ **PINK — Severe anaemia** |
+
+★ **Two life-saving habits:** every PINK child gets **pre-referral treatment before leaving** — not just a referral slip; and every YELLOW and GREEN child gets ★ **the "return immediately" signs** taught to the carer out loud, and checked by asking them to repeat them.
+
+---
+
+**1.6 Treatment and pre-referral care**
+
+★ **A referral is only as good as what you do in the ten minutes before it.** The child must leave with treatment already started.
+
+**Pre-referral treatment for a PINK child typically includes:**
+
+- ★ **The first dose of an appropriate antibiotic** (injectable where the child cannot swallow)
+- ★ **Treat low blood sugar** — breast milk, or sugar water / expressed milk by cup or spoon; a child who cannot swallow needs it by tube or a drip at the facility
+- ★ **Prevent and treat hypothermia** — ★ **skin-to-skin contact and a cap for a young infant**; wrap warmly; never send a cold baby in a cold vehicle uncovered
+- **Rectal or buccal anticonvulsant** if convulsing
+- ★ **Oxygen if available**, and ORS by frequent small sips on the way if the child can drink
+- **Vitamin A** where indicated
+- ★ **Antimalarial** where malaria is a possibility and the child can be treated before transfer
+- ★ **Tell the mother to continue breastfeeding on the way**
+
+**Writing a referral note** — the child's name and age; the problem and how long; the ★ **signs found** (breathing rate, indrawing, danger signs, temperature, weight, MUAC); the ★ **classification**; ★ **what treatment you gave and at what time**; what the child has eaten or drunk; the immunisation status; and your name and contact.
+
+**Helping the referral happen**
+
+★ Referral advice is useless if the family cannot act on it. Ask directly: can you go now? Who can go with you? Do you have money for transport? Who will look after the other children? ★ **Then solve the problem you find** — arrange the ambulance (in India, ★ **102 or 108**), involve the ASHA, tell the family what to expect at the hospital, and where it is genuinely impossible, give the best available treatment and arrange same-day reassessment.
+
+★ **Record a refused referral, explain the risk clearly and without threatening, treat as best you can, and follow up the next day.** Families refuse for reasons — cost, distance, fear, a previous bad experience, a decision-maker who is absent — and most are solvable if asked about.
+
+---
+
+**1.7 Counselling the mother or carer**
+
+★ **The treatment you hand over is only given if the carer understands it, agrees with it, and is able to do it. Counselling is not a courtesy at the end — it is half the treatment.**
+
+**The counselling method — ASK, PRAISE, ADVISE, CHECK**
+
+| Step | What it means |
+|---|---|
+| ★ **Ask and listen** | Find out what the carer is already doing, and what they believe is wrong |
+| ★ **Praise** | Name something they are doing right — continued breastfeeding, coming early, the completed immunisation card. ★ This is not flattery; it makes the advice that follows acceptable. |
+| ★ **Advise** | Give **one to three** key messages, in simple local words, without jargon. Correct a harmful practice gently and by name. |
+| ★ **Check understanding** | ★ **Ask the carer to tell you back what they will do** — "How much ORS will you give after each loose stool?" ★ **Never ask "Do you understand?" — the answer is always yes.** |
+
+★ **Three messages maximum.** A carer given ten instructions remembers none.
+
+**The four home-care rules — taught to every carer of a sick child**
+
+1. ★ **Give extra fluid** — more breast milk, more ORS, more clean water, soups and rice water
+2. ★ **Continue feeding** — ★ **do not stop food during illness, and give an extra meal a day for two weeks afterwards to catch up**
+3. ★ **When to return immediately** (below)
+4. **Follow up** on the stated day, even if the child seems better
+
+★ **The "return immediately" signs — every carer, every visit, said out loud and repeated back:**
+
+- ★ **Not able to drink or breastfeed, or drinking poorly**
+- ★ **Becomes sicker**
+- ★ **Develops a fever**
+- ★ **Fast or difficult breathing**
+- ★ **Blood in the stool, or drinking poorly** (for a child with diarrhoea)
+- For a young infant, also: ★ **cold to touch, stops moving, umbilicus red or draining, yellow palms and soles**
+
+**Giving a medicine at home** — show the exact dose using the actual container; ★ **demonstrate the first dose at the facility and watch the carer give the second**; explain how many times a day and for how many days; ★ **stress that the full course must be completed even when the child looks well**; and explain what to do if the child vomits the dose.
+
+**Correcting harmful practices, without shaming**
+
+★ **Never ridicule a family practice.** Say what to do, say why briefly, and offer a replacement — not just a prohibition.
+
+| Harmful practice | What to say |
+|---|---|
+| ★ Stopping fluids or food during diarrhoea "to rest the stomach" | "Fluids and food are the treatment. Stopping them is what makes a child weak. Keep feeding, and give extra." |
+| ★ Giving an antibiotic bought at the pharmacy for every fever | "Most fevers are viral; antibiotics don't help them and they stop working when we need them. Let's find out what this fever is." |
+| ★ Applying cow dung, ash or oil to the umbilicus | "Nothing on the cord — keep it clean, dry and open to the air. That is what prevents infection." |
+| ★ Bathing a feverish baby in cold water, or applying alcohol | "Cold and alcohol are dangerous. One light layer and extra fluids." |
+| ★ Giving honey, ghutti or water to a newborn | "Only breast milk for the first six months — nothing else, not even water." |
+| ★ Withholding food from a child with measles | "A child with measles needs more food, not less, and an extra meal a day for two weeks." |
+
+---
+
+**1.8 Follow-up**
+
+★ **Follow-up is the safety net that catches the child you classified wrongly.** A YELLOW classification is a bet that the child will improve; follow-up is how you find out whether the bet was right.
+
+| Classification | ★ Return for follow-up in |
+|---|---|
+| Pneumonia | **2 days** |
+| Dysentery | **2 days** |
+| Malaria, or fever with no apparent cause, if fever persists | **2 days** |
+| Acute ear infection | **5 days** |
+| Persistent diarrhoea | **5 days** |
+| Feeding problem | **5 days** |
+| Anaemia | **14 days** |
+| Low weight for age | **30 days** |
+
+**At the follow-up visit** — ★ **reassess fully, as if new**, then compare. Ask whether the medicine was given, how often, and whether any doses were missed, and ★ **look at the remaining tablets to check** rather than only asking.
+
+★ **Three outcomes:** **worse** → ★ refer urgently; **the same** → ★ reassess for another cause or a resistant organism and usually refer or change treatment; **better** → complete the course and reinforce the home-care rules.
+
+★ **If a child does not come back, that is information, not an absence.** Where there is a community health worker, send someone.
+
+---
+
+**1.9 Immunisation and feeding status — checked in every child**
+
+★ **Every sick-child visit is an immunisation opportunity, and most are wasted.**
+
+★ **Look at the card, every time.** Not "is he immunised?" — ★ **the answer is almost always yes.** Look at the card, count the doses, and compare with the schedule.
+
+★ **Give any due vaccine at the same visit**, unless the child is being referred urgently to hospital. ★ **A mild illness, a low fever, a cough, diarrhoea, or being on an antibiotic are NOT reasons to delay immunisation** — this is the single most common and most damaging false contraindication in practice. ★ **Malnutrition is a reason to immunise sooner, not later.** (The true contraindications are covered in Unit 4.)
+
+★ **Check vitamin A** (due every 6 months from 9 months) and ★ **deworming** (from 12 months, six-monthly) and give if due.
+
+★ **Assess feeding** in every child who is under 2 years, or has low weight for age, or has anaemia. Ask: do you breastfeed? how many times in 24 hours, and at night? does the child take anything else — what, how often, and with what? how much at each feed? who feeds the child, and from what utensil? ★ **a bottle?** has feeding changed during this illness?
+
+Then give the feeding advice for the child's age, ★ **in no more than three messages**, and check it back.
+
+★ **Counselling for feeding during illness:** keep breastfeeding and feed **more often**; offer small frequent amounts of favourite foods; ★ **give an extra meal a day for two weeks after the illness to regain the weight lost** — ★ **this catch-up feeding is the step families most often miss and the reason a child who had diarrhoea once ends up underweight for years.**
+
+---
+
+**Summary**
+
+- ★ IMCI/IMNCI exists because sick children have **several problems at once**, and ★ **malnutrition underlies about 45 % of under-five deaths** without ever being the presenting complaint.
+- India's ★ **IMNCI covers birth to 5 years with a separate 0–2-month young-infant protocol**, delivered through ASHAs, ANMs and anganwadi workers as well as facilities.
+- The sequence is ★ **assess → classify → identify treatment → treat → counsel → follow up**, in that order, in every child.
+- ★ **The four general danger signs: unable to drink or breastfeed; vomits everything; convulsions; lethargic or unconscious.** Any one means urgent referral.
+- ★ Young infants have a **wider and different** danger-sign list, including ★ **low temperature, movement only when stimulated, and umbilical infection** — a cold baby is as dangerous as a hot one.
+- Count breathing for ★ **a full 60 seconds**: fast is **60 / 50 / 40** by age; chest indrawing and stridor are severe signs.
+- Classify by ★ **PINK (refer), YELLOW (treat and follow up), GREEN (home care)** — always take the most severe band.
+- ★ **Pre-referral treatment before the child leaves**: first antibiotic dose, sugar for hypoglycaemia, warmth and skin-to-skin, anticonvulsant, continued breastfeeding, and a written referral note.
+- Counsel with ★ **ASK, PRAISE, ADVISE, CHECK**; ★ **no more than three messages**; ★ **ask the carer to repeat it back, never "do you understand?"**
+- Teach the ★ **four home-care rules** and the ★ **"return immediately" signs** to every carer, every visit.
+- ★ **Check the immunisation card in every sick child** and give what is due — ★ **mild illness is not a contraindication**; check vitamin A and deworming; assess feeding and insist on ★ **an extra meal a day for two weeks after illness.**
+
+---
+
+**Check your understanding**
+
+1. Why did disease-specific child health programmes fail, and what does "integrated" add?
+2. What proportion of under-five deaths has malnutrition as an underlying cause, and what does this mean for your assessment?
+3. List the four general danger signs and say what any one of them requires.
+4. Name five danger signs specific to a young infant under 2 months.
+5. A 7-month-old breathes 52 times a minute with no indrawing and no danger signs. Classify and state the action and follow-up day.
+6. How do you check for chest indrawing, and what does stridor indicate?
+7. A child with diarrhoea is restless and irritable, has sunken eyes and drinks eagerly. Classify, and say what would make it PINK instead.
+8. List five components of pre-referral treatment for a PINK child.
+9. What does ASK–PRAISE–ADVISE–CHECK mean, and why must you never ask "do you understand?"
+10. State the four home-care rules and four "return immediately" signs.
+11. A mother brings a child with a cough; the immunisation card shows a missed measles dose, and the child has a fever of 37.8 °C. Do you immunise? Justify.
+12. Name the follow-up intervals for pneumonia, acute ear infection, anaemia and low weight for age.
+
+**Answers**
+
+1. ★ Because most sick children have **more than one problem at once**, and the symptom the family notices is often not the condition that will kill the child — a child assessed only for the presenting cough went home with unexamined severe malnutrition or anaemia. Integration means ★ **every sick child is assessed for every major killer, plus nutrition, anaemia, immunisation and feeding, at every visit.**
+2. ★ About **45 %**. It means nutrition must be assessed in **every** sick child regardless of the presenting complaint — weight for age, visible wasting, MUAC and bilateral oedema — because malnutrition is almost never the reason the family came.
+3. ★ **Unable to drink or breastfeed; vomits everything; convulsions during this illness; lethargic or unconscious.** ★ Any one gives a **severe (PINK) classification requiring pre-referral treatment and urgent hospital referral.**
+4. Any five of: not feeding well or unable to feed; convulsions; ★ fast breathing ≥ 60/min; ★ severe chest indrawing; ★ fever ≥ 37.5 °C **or** temperature < 35.5 °C; ★ movement only on stimulation or no movement; grunting, nasal flaring or apnoea; bulging fontanelle; umbilicus red or draining pus; skin pustules; jaundice of palms and soles.
+5. ★ **YELLOW — Pneumonia** (fast breathing is ≥ 50/min for a 2–11-month-old). Action: give an appropriate oral antibiotic, teach the carer to give it and demonstrate the first dose, soothe the throat, teach the "return immediately" signs, check immunisation, vitamin A and feeding — and ★ **follow up in 2 days.**
+6. Look at the **lower** chest wall while the child breathes **in**, with the child calm and ideally lying; indrawing is present when the lower chest wall moves **inward** on inspiration, clearly and all the time. (Movement of soft tissue between the ribs only does not count.) ★ **Stridor** — a harsh noise on breathing **in**, heard when calm — indicates **upper airway obstruction** and is a severe sign.
+7. ★ **YELLOW — Some dehydration** (two or more of: restless/irritable, sunken eyes, drinks eagerly, skin pinch goes back slowly). It becomes ★ **PINK — Severe dehydration** if instead there are two or more of: **lethargic or unconscious, sunken eyes, unable to drink or drinking poorly, skin pinch goes back very slowly (over 2 seconds).**
+8. Any five of: ★ first dose of an appropriate antibiotic (injectable if the child cannot swallow); ★ treat/prevent low blood sugar with breast milk or sugar water; ★ keep warm — skin-to-skin and a cap for a young infant; rectal or buccal anticonvulsant if convulsing; oxygen if available; ORS in frequent sips if the child can drink; vitamin A if indicated; antimalarial where indicated; ★ continue breastfeeding during transport; and a written referral note with signs, classification and treatment given with times.
+9. ★ **Ask** what the carer is already doing and believes; ★ **Praise** something they do well, so the advice is acceptable; ★ **Advise** with one to three simple messages in local words; ★ **Check** understanding by ★ **asking them to tell you back what they will do.** "Do you understand?" produces "yes" regardless of understanding, because saying no feels like admitting ignorance to an authority figure.
+10. ★ **Rules:** give extra fluid; continue feeding (and an extra meal a day for two weeks after); know when to return immediately; come for follow-up on the stated day. ★ **Return immediately for:** not able to drink or breastfeed; becomes sicker; develops a fever; fast or difficult breathing; (with diarrhoea) blood in the stool or drinking poorly.
+11. ★ **Yes — immunise at this visit.** A mild illness, a low-grade fever, a cough, diarrhoea or a current antibiotic are **not** contraindications; delaying is the commonest and most damaging false contraindication, and a missed opportunity may not recur. ★ The only reason to defer here would be urgent referral to hospital for a severe classification.
+12. ★ Pneumonia **2 days**; acute ear infection **5 days**; anaemia **14 days**; low weight for age **30 days**.
+
+=== Unit 2 – Common Childhood Illnesses
+
+**What you will learn**
+
+By the end of this unit you will be able to:
+- Assess and classify **diarrhoea and dehydration**, and manage it with **ORS and zinc**
+- Prepare and give **ORS** correctly, and teach a carer to do it
+- Recognise and classify **pneumonia and acute respiratory infection** by breathing rate and chest signs
+- Assess **fever**, including malaria risk, and know when fever means hospital
+- Recognise **measles** and its complications
+- Assess and treat **ear problems**, and understand why a discharging ear matters for hearing
+- Know, for each condition, exactly when the child must be referred
+
+> **Why this matters to you** — Five conditions — diarrhoea, pneumonia, malaria, measles and malnutrition — account for the majority of preventable child deaths. ★ **None of them needs a laboratory to recognise and none needs an expensive drug to treat.** A child dies of diarrhoea not because ORS is unavailable but because nobody gave it in time; a child dies of pneumonia not because antibiotics are unavailable but because nobody counted the breaths. This unit is the practical core of child survival.
+
+---
+
+**2.1 Diarrhoea and dehydration**
+
+**Definition** — ★ **three or more loose or watery stools in 24 hours**, or a change in the stool pattern that the mother recognises as abnormal. ★ **Frequent passing of normal stool is not diarrhoea, and neither is the loose, pasty, frequent stool of an exclusively breastfed baby** — a commonly misread normal finding that leads families to stop breastfeeding.
+
+**The three clinical types**
+
+| Type | Definition | Main danger |
+|---|---|---|
+| **Acute watery diarrhoea** | Lasts hours to days; includes cholera | ★ **Dehydration and death within hours** |
+| ★ **Dysentery** | Diarrhoea with ★ **visible blood** in the stool | Intestinal damage, sepsis, malnutrition |
+| ★ **Persistent diarrhoea** | Lasts ★ **14 days or more** | Malnutrition and death from wasting |
+
+**Why children die of diarrhoea** — fluid and electrolyte loss causing dehydration; and, over weeks, the nutritional loss from repeated episodes. ★ **The killer is dehydration, and the cure is fluid — not an antibiotic and not an anti-diarrhoeal.**
+
+**Assessing dehydration**
+
+Look at four things: the child's general condition, the eyes, the response to offered fluid, and the skin pinch.
+
+★ **The skin pinch** — pinch the skin of the abdomen **halfway between the umbilicus and the side**, lengthways (not across), using the thumb and first finger, for one second, then release and watch:
+
+- ★ Goes back **very slowly — over 2 seconds** → severe dehydration
+- ★ Goes back **slowly** → some dehydration
+- Goes back **immediately** → no dehydration
+
+★ **Caution:** the skin pinch is unreliable in a severely wasted (marasmic) child, where it is slow anyway, and in an obese child, where it may be normal despite dehydration. ★ **Always use all four signs, not the pinch alone.**
+
+| | ★ **SEVERE DEHYDRATION (PINK)** | ★ **SOME DEHYDRATION (YELLOW)** | **NO DEHYDRATION (GREEN)** |
+|---|---|---|---|
+| **Condition** | ★ Lethargic or unconscious | ★ Restless, irritable | Well, alert |
+| **Eyes** | Sunken | Sunken | Normal |
+| **Drinking** | ★ Not able to drink, or drinking poorly | ★ Thirsty, drinks eagerly | Drinks normally, not thirsty |
+| **Skin pinch** | ★ Goes back very slowly (> 2 s) | Goes back slowly | Goes back immediately |
+| **Diagnosis needs** | ★ **Two or more** of the above | ★ **Two or more** of the above | Not enough signs for the others |
+| **Treatment** | ★ **Plan C** | ★ **Plan B** | ★ **Plan A** |
+
+★ **Other signs of severe dehydration:** sunken fontanelle in an infant, no tears when crying, very dry mouth and tongue, ★ **no urine for 6 hours or more**, cold hands and feet, weak or absent pulse, and rapid breathing (from acidosis — ★ **beware of misclassifying this as pneumonia**).
+
+**The three treatment plans**
+
+★ **PLAN A — no dehydration: treat at home. The four rules.**
+
+1. ★ **Give extra fluid** — as much as the child will take. After **each loose stool**: ★ **under 2 years, 50–100 mL (a quarter to half a large cup) of ORS**; ★ **2–10 years, 100–200 mL (half to one cup)**; older, as much as wanted. Also give breast milk more often, clean water, rice water (*kanji* / *mar*), dal water, lemon water with salt and sugar, soups, and plain curd or buttermilk. ★ **Avoid: sweetened fizzy drinks, commercial fruit juices, sweetened tea and energy drinks — their sugar load worsens the diarrhoea.**
+2. ★ **Give zinc** — see below.
+3. ★ **Continue feeding** — ★ never stop food, never dilute milk, never stop breastfeeding. Give small frequent meals and ★ **one extra meal a day for two weeks after recovery.**
+4. ★ **Know when to return immediately** — drinking poorly, becomes sicker, fever, blood in the stool, not eating or drinking, or many more stools.
+
+★ **PLAN B — some dehydration: ORS at the facility for 4 hours.**
+
+- Give approximately ★ **75 mL of ORS per kg of body weight over 4 hours** (where weight is unknown, use the age bands in the chart).
+- ★ **Give it by spoon or cup, slowly — a teaspoonful every 1–2 minutes for a small child, frequent sips for an older one.** Never by bottle.
+- ★ **If the child vomits, wait 10 minutes and then continue, more slowly.** ★ **Vomiting is not a reason to stop ORS** — this is the single most common reason ORS is abandoned.
+- ★ **Continue breastfeeding throughout**, between ORS.
+- ★ **Reassess after 4 hours** and reclassify: improved → Plan A with zinc; still some dehydration → repeat Plan B and start offering food; worsened to severe → ★ Plan C.
+- ★ Teach the mother to give ORS herself during these 4 hours; this is the teaching opportunity that prevents the next episode becoming severe.
+
+★ **PLAN C — severe dehydration: intravenous fluid, immediately.**
+
+- ★ **Ringer's lactate** (or normal saline if unavailable) intravenously. For a child under 12 months: ★ **30 mL/kg in the first hour, then 70 mL/kg over 5 hours**. For a child 12 months to 5 years: ★ **30 mL/kg in the first 30 minutes, then 70 mL/kg over 2½ hours.**
+- ★ **Reassess every 15–30 minutes**; if the pulse does not improve, give the first bolus faster.
+- ★ **Give ORS by mouth as well (about 5 mL/kg/hour) as soon as the child can drink**, usually within 3–4 hours.
+- ★ If IV is not possible and referral will take time: ★ **ORS by nasogastric tube, 20 mL/kg/hour for 6 hours**, while arranging urgent transfer. ★ **Never delay referral to keep trying a drip.**
+
+**ORS — what it is and why it works**
+
+★ **Low-osmolarity ORS** is the current standard: ★ **75 mmol/L sodium and 75 mmol/L glucose, total osmolarity 245 mOsm/L**. The glucose is not there for energy — ★ **glucose and sodium are absorbed together by a co-transporter in the gut wall, and water follows the sodium.** This mechanism continues to work even when the gut is inflamed, which is why ORS works in cholera.
+
+★ **The low-osmolarity formula (since 2004) reduced the need for IV fluid by about a third, reduced stool output by about a quarter, and reduced vomiting by about a sixth** compared with the old formula.
+
+★ **Preparing ORS correctly — the four errors that make it useless or dangerous:**
+
+| ★ Error | Consequence |
+|---|---|
+| **Using less water than stated** (a "stronger" solution) | ★ **Hypernatraemia** — too much salt, which can cause seizures and death |
+| **Using more water than stated** | Too dilute to drive absorption; ineffective |
+| **Using hot water** | Destroys nothing, but the sachet must be fully dissolved and the solution cooled before use |
+| **Mixing with milk, juice or soup** | Changes the osmolarity; it must be ★ **plain drinking water only** |
+
+★ **Also:** use the **whole sachet** in the stated volume (usually 1 litre; read the packet, as some are 200 mL); use a known measure, not a random vessel; mix fresh and ★ **discard after 24 hours**; store covered; and ★ **never add sugar, salt, glucose powder or anything else.**
+
+★ **Home-made salt-and-sugar solution** (only when no ORS sachet is available): ★ **six level teaspoons of sugar and half a level teaspoon of salt in one litre of clean drinking water.** ★ Taste it — **it must be no saltier than tears**. It is inferior to ORS and should be replaced by a sachet as soon as one can be obtained.
+
+**Zinc — the second essential treatment**
+
+★ **Zinc supplementation for 14 days in every child with diarrhoea:**
+
+| Age | ★ Dose | Duration |
+|---|---|---|
+| Under 6 months | **10 mg daily** | ★ **14 days** |
+| 6 months – 5 years | **20 mg daily** | ★ **14 days** |
+
+★ **Why:** zinc ★ **reduces the duration of the episode by about 25 %, reduces stool volume by about 30 %, and reduces the likelihood of a further episode in the next 2–3 months by about 20 %.** Diarrhoea itself causes zinc loss, and most children in low-income settings are already zinc-deficient.
+
+★ **The 14 days must be completed even after the diarrhoea stops** — this is the part families abandon, and the protective effect depends on it. Say it explicitly and write it on the packet.
+
+**What NOT to give**
+
+- ★ **No antibiotics for ordinary watery diarrhoea.** Most is viral (rotavirus above all). Antibiotics are indicated only for ★ **dysentery, suspected cholera with severe dehydration, and specific diagnosed infections such as giardiasis or amoebiasis.**
+- ★ **No anti-motility drugs — never loperamide, diphenoxylate, or codeine in a child.** They trap infected fluid in the gut, cause ileus and abdominal distension, mask ongoing fluid loss, and have caused deaths. ★ **Loperamide is contraindicated in children under 12 and must never be given to a young child.**
+- ★ **No anti-emetics, no "gut-binding" kaolin or pectin mixtures, no activated charcoal, no probiotic marketed as a cure, no antispasmodic.**
+- ★ **No combination "anti-diarrhoeal" products** containing an antibiotic plus an anti-motility drug — these are widely sold in India and are harmful.
+- ★ **Never stop food, never dilute the milk, never give a "rest the gut" starvation period.**
+
+**Dysentery**
+
+Diarrhoea with ★ **visible blood in the stool** — usually *Shigella*. ★ Treat with an appropriate oral antibiotic for *Shigella* (per national guidelines — commonly ciprofloxacin), ★ **plus ORS and zinc as for any diarrhoea**, and ★ **follow up in 2 days.** Refer if the child is under 2 months, has a danger sign, is severely malnourished, has measles, or is not improving at follow-up.
+
+**Persistent diarrhoea (14 days or more)**
+
+★ **With dehydration → PINK, refer.** Without dehydration → treat with a special feeding regime (reduce the lactose load, continue breastfeeding, give small frequent energy-dense meals, add micronutrients and zinc), ★ **follow up in 5 days**, and refer if there is no improvement. ★ **Persistent diarrhoea is as much a nutritional emergency as an infectious one.**
+
+**Preventing diarrhoea** — ★ exclusive breastfeeding for 6 months; continued breastfeeding to 2 years; ★ **hand washing with soap at the five critical moments**; safe drinking water (boiled, filtered or chlorinated) and safe storage in a covered narrow-necked vessel with a ladle; safe food handling; ★ **safe disposal of all stools, including infants' stools and nappies**; sanitation and no open defecation; ★ **rotavirus vaccination**; and vitamin A supplementation.
+
+> **In India:** Diarrhoea remains a major cause of under-five death despite ORS being free and available. ★ **The gap is not supply but use** — families still reduce fluids, stop feeding, buy antibiotics and anti-motility combinations over the counter, and give ORS only until the stools stop. India runs an annual ★ **Intensified Diarrhoea Control Fortnight (IDCF)**, with ASHAs distributing ORS and zinc house-to-house and ★ **ORS–zinc corners** at health facilities, and the ★ **rotavirus vaccine** is now in the Universal Immunisation Programme at 6, 10 and 14 weeks. ★ Practical points for an Indian setting: *kanji* (rice water), *dal* water, coconut water, buttermilk and lemon-salt-sugar water are all acceptable home fluids; ★ **coconut water alone is not a substitute for ORS in dehydration** (too little sodium); ★ **bottled "electrolyte" and glucose drinks sold as ORS are usually not ORS** — check for the WHO low-osmolarity formula on the label; and ★ **never give a child the sugary "ORS-flavoured" drinks marketed in colourful bottles.**
+
+---
+
+**2.2 Pneumonia and acute respiratory infection**
+
+★ **Pneumonia is the largest single infectious killer of children under five worldwide — and the diagnosis that matters most is made by counting.**
+
+**Assessment**
+
+Ask how long the cough has lasted. Then, with the child **calm**:
+
+1. ★ **Count the breaths for a full 60 seconds.** Watch the abdomen or chest rise. ★ **If the child starts to cry, wait and count again** — a crying child's count is useless.
+2. ★ **Look for chest indrawing** — the lower chest wall moving **in** on inspiration, present all the time.
+3. ★ **Listen for stridor** when calm (upper airway obstruction) and for **wheeze** (lower airway narrowing).
+4. Check for general danger signs, and check whether the child is also feverish or has had measles.
+
+| Age | ★ Fast breathing |
+|---|---|
+| Under 2 months | **≥ 60** per minute |
+| 2–11 months | **≥ 50** per minute |
+| 12 months – 5 years | **≥ 40** per minute |
+| Over 5 years | ≥ 30 per minute |
+
+**Classification**
+
+| Signs | Classification | Action |
+|---|---|---|
+| ★ Any general danger sign, **or** chest indrawing, **or** stridor when calm | ★ **PINK — Severe pneumonia / very severe disease** | ★ First dose of antibiotic, ★ oxygen if available, keep warm, treat hypoglycaemia, ★ **refer urgently** |
+| ★ Fast breathing for age | ★ **YELLOW — Pneumonia** | ★ Oral antibiotic (commonly **amoxicillin for 5 days** per national guidance), soothe the throat, advise, ★ **follow up in 2 days** |
+| No fast breathing, no indrawing, no danger sign | **GREEN — Cough or cold** | Home care, safe remedy for the throat, ★ **"return immediately" signs**, return in 5 days if not improving |
+
+★ **A cough lasting more than 14–21 days needs assessment for tuberculosis, asthma, whooping cough or a foreign body — not another course of antibiotics.**
+
+**Home care for a cough or cold**
+
+- ★ Keep feeding and give extra fluids
+- ★ Clear a blocked nose with **saline drops** and gentle suction before feeds — a baby who cannot breathe through the nose cannot feed
+- ★ **Safe throat remedies: breast milk for infants; warm water, and honey only over 12 months** (★ **never honey under 12 months — infant botulism**); warm lemon and honey for an older child
+- ★ **Do NOT give: over-the-counter cough and cold medicines to a child under 6** (ineffective and implicated in deaths); ★ **codeine or dextromethorphan**; ★ **antihistamine-decongestant syrups**; ★ **antibiotics for a simple cold**; ★ **oral or nasal drops containing xylometazoline in an infant**; or ★ **"steam with balm/vaporub in boiling water"**, which causes scalds and airway irritation.
+- ★ **Remove indoor smoke** — this is a treatment, not advice: biomass and coal cooking smoke, kerosene stoves, tobacco smoke, mosquito coils, agarbatti.
+
+**Danger signs to teach every carer of a child with a cough** — ★ **breathing becomes fast or difficult; the child cannot drink; the child becomes sicker; chest indrawing appears; the child makes a grunting noise; the lips or tongue go blue.**
+
+★ **Prevention:** exclusive breastfeeding; ★ **PCV (pneumococcal conjugate vaccine)**, ★ **Hib-containing pentavalent vaccine**, ★ **measles vaccine** and ★ **influenza vaccine where available**; vitamin A; zinc; ★ **reducing household air pollution**; hand washing; and avoiding crowding.
+
+> **In India:** ★ India's ★ **SAANS campaign** (*Social Awareness and Action to Neutralise Pneumonia Successfully*) promotes recognition of fast breathing and chest indrawing by families, and the use of ★ **pulse oximeters and amoxicillin dispersible tablets at the community level**; ★ **ASHAs are authorised to give the first dose of amoxicillin and refer**. ★ **PCV is now in the Universal Immunisation Programme nationwide.** The dominant modifiable risk factor in rural India remains ★ **household air pollution from biomass cooking** — a child carried on the mother's hip at a chulha inhales a very high particulate dose, and the single most useful counselling message may be to keep the child out of the kitchen and to ventilate it. ★ **Beware the widespread practice of giving a child a nebuliser or an antibiotic syrup for every cough**: a cough with no fast breathing needs neither.
+
+---
+
+**2.3 Fever**
+
+**Definition for assessment** — ★ fever by history, or the child feels hot, or ★ **axillary temperature ≥ 37.5 °C** (rectal ≥ 38.0 °C).
+
+★ **The first question is not "what is causing it?" but "is this child dangerously ill?"** Check the general danger signs and look for a stiff neck before anything else.
+
+**Assessment**
+
+Ask: how long has the fever lasted? Has it been present every day? Has the child had measles in the last three months? Has the child travelled to a malaria-endemic area? Then determine the **malaria risk** of the place, and look for: ★ **stiff neck** (a severe sign), runny nose, a generalised rash with cough/coryza/red eyes (measles), and any other apparent cause (ear infection, throat, skin, urine).
+
+★ **Testing a stiff neck in a child:** look at whether the child moves the neck freely; if not, lie the child down and gently try to bend the head towards the chest; or get the child to look at their own umbilicus, or at a toy placed low. ★ **A young infant may have no neck stiffness at all with meningitis — look instead for a bulging fontanelle, poor feeding and lethargy.**
+
+**Classification (high or low malaria risk)**
+
+| Signs | Classification | Action |
+|---|---|---|
+| ★ Any general danger sign **or** stiff neck | ★ **PINK — Very severe febrile disease / possible meningitis** | ★ First dose of antibiotic; ★ **antimalarial if malaria is possible**; prevent hypoglycaemia; paracetamol for high fever; ★ **refer urgently** |
+| Fever, malaria risk present, no severe signs | ★ **YELLOW — Malaria** | ★ Confirm with a ★ **rapid diagnostic test or blood smear**, treat per national guidance, follow up in 2 days if fever persists |
+| Fever, no malaria risk, no severe signs, another cause apparent | **Fever — no malaria / other cause** | Treat the cause; paracetamol if distressed; follow up in 2 days if fever persists |
+| ★ **Fever present every day for more than 7 days** | — | ★ **Refer for assessment** |
+
+★ **Malaria must be confirmed, not assumed.** ★ **Test-before-treat** is now standard: a rapid diagnostic test (RDT) or microscopy, because presumptive treatment wastes drugs, drives resistance, and — more dangerously — ★ **masks the real cause of a fever that is not malaria.**
+
+**Fever management at home** — ★ **paracetamol only if the child is distressed by the fever, 15 mg/kg per dose up to four doses in 24 hours**; extra fluids; one light layer of clothing; and rest. ★ **Never: cold or ice-water sponging; alcohol, spirit or kerosene on the skin; wrapping to "sweat it out"; aspirin (Reye's syndrome); or ibuprofen in a dehydrated child or where dengue is suspected.**
+
+**Febrile seizure** — note the time, place the child on their side, ★ **put nothing in the mouth**, do not restrain, and ★ **call for emergency help if it lasts more than 5 minutes, if a second follows, or if it is the first ever.** ★ **A first febrile seizure must be medically assessed the same day**, both to exclude meningitis and to counsel the family.
+
+> **In India:** Fever in a child in India requires a wider differential than malaria alone. ★ **Any fever of more than 3–5 days, especially in and after the monsoon, must be evaluated for dengue, malaria, typhoid, scrub typhus, chikungunya and leptospirosis.** ★ In suspected **dengue**, give **paracetamol only — never ibuprofen or aspirin** — and teach the family the ★ **warning signs that appear as the fever falls (day 3–7): severe abdominal pain, persistent vomiting, bleeding from gums or nose, black stools, lethargy or restlessness, and cold clammy skin.** India's ★ **National Vector Borne Disease Control Programme (now NCVBDC)** supplies free RDTs and ACT (artemisinin-based combination therapy) through ASHAs; ★ **ASHAs can perform an RDT and give the first-line antimalarial** in endemic districts. ★ **Chloroquine is no longer appropriate for falciparum malaria in India** — follow the current national drug policy, which is ACT for *P. falciparum* and chloroquine with primaquine for *P. vivax*. ★ **Never buy or give an antimalarial without a test.**
+
+---
+
+**2.4 Measles**
+
+Measles is one of the most contagious diseases known — ★ **one case infects 12–18 susceptible people**, and it spreads through the air and lingers in a room for up to two hours after the patient has left.
+
+**Recognising it**
+
+| Stage | Features |
+|---|---|
+| **Prodrome (3–5 days)** | ★ High fever, plus the "three Cs": **cough, coryza (runny nose) and conjunctivitis (red watery eyes)**; the child looks miserable |
+| ★ **Koplik spots** | Tiny white spots on a red base on the inside of the cheek, 1–2 days before the rash — ★ **pathognomonic** but easily missed |
+| ★ **Rash** | ★ Begins **behind the ears and on the face/hairline**, spreads **downwards** to the trunk and limbs over 3 days; ★ **blotchy, red, and becomes confluent**; ★ on dark skin it can be hard to see — **feel for it, and look in good light and at the palms and soles** |
+| **Recovery** | Fever falls as the rash reaches the feet; the rash then ★ **browns and peels (desquamates)** |
+
+★ **Classification:** measles **with** any general danger sign, clouding of the cornea, or deep or extensive mouth ulcers → ★ **PINK — severe complicated measles, refer.** Measles with pus draining from the eye or mouth ulcers that are not deep → ★ **YELLOW.** Measles now or in the last 3 months with no complication → treat and advise.
+
+**Complications — the reason measles kills**
+
+★ Pneumonia (the commonest cause of measles death); diarrhoea; ★ **corneal ulceration and blindness** (especially in vitamin A deficiency); stomatitis and mouth ulcers that stop the child eating; otitis media; croup; severe malnutrition triggered by the illness; ★ **encephalitis** (about 1 in 1,000); and ★ **SSPE (subacute sclerosing panencephalitis)** — a fatal degenerative brain disease appearing years later. ★ **Measles also causes "immune amnesia"**, wiping out part of the immune memory to other infections for up to two or three years afterwards.
+
+**Treatment** — there is no antiviral. Treatment is supportive and ★ **vitamin A is a life-saving drug, not a supplement:**
+
+★ **Give vitamin A immediately to every child with measles, and a second dose the next day** (and a third after 2–4 weeks if there are eye signs of deficiency):
+
+| Age | ★ Vitamin A dose |
+|---|---|
+| Under 6 months | **50,000 IU** |
+| 6–11 months | **100,000 IU** |
+| 12 months and over | **200,000 IU** |
+
+★ **Vitamin A in measles reduces mortality by about 50 % and prevents corneal blindness.**
+
+Also: ★ keep feeding and give extra fluids and an extra meal daily for two weeks; treat the eyes (clean with boiled cooled water, ★ tetracycline eye ointment if pus is draining, ★ **never use steroid eye drops**); treat mouth ulcers with gentian violet or saline rinses so the child can eat; paracetamol for fever; ★ **antibiotics only for a diagnosed bacterial complication**; and ★ **isolate the child from other children for 4 days after the rash appears** (longer if immunocompromised).
+
+★ **Prevention is the only real answer: two doses of measles-containing vaccine.** Measles outbreaks are the first visible sign of a falling immunisation rate anywhere in the world.
+
+> **In India:** India uses ★ **MR (measles–rubella) vaccine at 9–12 months and 16–24 months**, and has run large ★ **MR campaigns** targeting 9 months to 15 years. ★ Measles is a **notifiable disease** under India's measles and rubella elimination programme — ★ **every suspected case must be reported and investigated, with a blood sample for IgM, and the surrounding children checked and vaccinated.** ★ A child with measles must be given **vitamin A on the day of diagnosis and the next day** regardless of when the last routine dose was given. Cultural caution: in several parts of India measles is treated as a visitation of a goddess (*Mata*, *Sitala*), and families may ★ **withhold food, withhold bathing, refuse medicine and refuse to take the child out of the house** — which is exactly when a child needs vitamin A, fluids, food and assessment. ★ **Respect the belief, insist on the vitamin A and the feeding, and never argue with the family's faith — argue only for the child's intake.**
+
+---
+
+**2.5 Ear problems**
+
+★ **Ear infection rarely kills, but it is the leading preventable cause of childhood hearing loss — and hearing loss in the first years causes permanent language delay.**
+
+**Assessment** — ask about ear pain and discharge and for how long; look for pus draining from the ear; and ★ **feel behind both ears for a tender swelling** (comparing the two sides).
+
+| Signs | Classification | Action |
+|---|---|---|
+| ★ **Tender swelling behind the ear** | ★ **PINK — Mastoiditis** | ★ First dose of antibiotic, paracetamol, ★ **refer urgently** |
+| Ear pain, **or** pus draining for ★ **less than 14 days** | ★ **YELLOW — Acute ear infection** | ★ Oral antibiotic (5 days), paracetamol for pain, ★ **dry the ear by wicking**, ★ **follow up in 5 days** |
+| Pus draining for ★ **14 days or more** | ★ **Chronic ear infection** | ★ **Wicking at least 3 times a day**, ★ topical antibiotic drops (quinolone), follow up in 5 days, refer if not improving |
+| No pain, no discharge | **No ear infection** | — |
+
+★ **Wicking (dry ear by wicking) — the single most useful technique:** roll a clean absorbent cloth or soft tissue into a wick; ★ **do not use a cotton bud, a stick or anything rigid**; place the wick gently in the ear; remove it when wet; repeat with a fresh wick until it comes out dry. ★ **Do this at least three times a day for a chronically discharging ear, and teach the mother to do it at home.**
+
+★ **Never put oil, breast milk, herbal juice, garlic, onion juice or any traditional preparation into a child's ear.** ★ **Never attempt to remove an object or an insect from an ear.** ★ **Keep water out of a discharging ear** — no swimming, and shield the ear during a bath.
+
+★ **Suspect hearing loss and refer** in any child who does not respond to their name or to sound, who has had repeated or chronic ear infections, who is late to speak, who speaks unclearly or very loudly, or whose family thinks they do not hear well. ★ **"He hears when he wants to" is a description of hearing loss, not of naughtiness.**
+
+> **In India:** Chronic suppurative otitis media is common and often neglected for years, leading to permanent hearing loss and avoidable school failure. ★ India's ★ **National Programme for Prevention and Control of Deafness (NPPCD)** provides screening, ENT referral and hearing aids, and ★ **RBSK screens for hearing deficiency as one of the 4 Ds** and refers to District Early Intervention Centres. ★ **Newborn hearing screening** should be done before discharge or in the first month — ask the family whether it was done, and arrange it if not. ★ The ★ **1-3-6 rule** is the international standard: screened by **1 month**, diagnosed by **3 months**, intervention by **6 months**.
+
+---
+
+**Summary**
+
+- ★ Diarrhoea = **three or more loose stools in 24 hours**; the three types are **acute watery, dysentery (blood) and persistent (≥ 14 days)**.
+- ★ **The killer is dehydration and the cure is fluid.** Assess by ★ **condition, eyes, drinking and skin pinch — two or more signs** gives the classification.
+- ★ **Plan A (home, extra fluid + zinc + feeding + return signs); Plan B (75 mL/kg ORS over 4 hours by spoon); Plan C (IV Ringer's lactate 30 + 70 mL/kg).**
+- ★ **Vomiting is not a reason to stop ORS** — wait 10 minutes and continue more slowly.
+- ★ ORS is **low-osmolarity, whole sachet, plain water, fresh every 24 hours**, never mixed with milk or juice, never made "stronger".
+- ★ **Zinc for 14 days in every case** — 10 mg under 6 months, 20 mg over — ★ **completed even after the stools stop.**
+- ★ **No antibiotics for watery diarrhoea; never loperamide or any anti-motility drug; never stop or dilute feeds.**
+- Pneumonia is found by ★ **counting breaths for 60 seconds: 60 / 50 / 40**; ★ **chest indrawing or stridor = severe = refer**; fast breathing alone = pneumonia = oral amoxicillin and ★ **follow up in 2 days**.
+- ★ No cough and cold medicines under 6; ★ **no honey under 12 months**; ★ remove household smoke.
+- Fever: ★ **check danger signs and stiff neck first**; ★ **test before treating malaria**; ★ **fever every day for more than 7 days = refer**; ★ **in dengue, paracetamol only and watch for the warning signs as the fever falls.**
+- Measles: ★ the **three Cs**, Koplik spots, and a rash spreading **downwards from the face**; ★ **vitamin A on day 1 and day 2 halves mortality and prevents blindness**; keep feeding; isolate 4 days after the rash.
+- Ear: ★ **tender swelling behind the ear = mastoiditis = refer**; ★ **wicking three times a day**; ★ **nothing poured into the ear, ever**; and ★ **always consider hearing loss and the 1-3-6 rule.**
+
+---
+
+**Check your understanding**
+
+1. Define diarrhoea and explain why the loose frequent stool of an exclusively breastfed baby is not diarrhoea.
+2. A child is lethargic, has sunken eyes, drinks poorly, and the skin pinch takes 3 seconds. Classify and state the treatment plan with the fluid and dose.
+3. How much ORS is given after each loose stool to a child under 2, and to a child of 4?
+4. A mother says the child vomited the ORS so she stopped. What do you tell her?
+5. Why does ORS work even in cholera? What is the current sodium and glucose concentration?
+6. State the zinc dose and duration for a 9-month-old with diarrhoea, and three benefits of zinc.
+7. Name four treatments that must NOT be given for acute watery diarrhoea, and why loperamide in particular is dangerous.
+8. A 14-month-old has a cough and breathes 44 times a minute, with no indrawing or danger signs. Classify, treat, and give the follow-up day.
+9. A 3-year-old has had a fever for 9 days with no apparent cause and no danger signs. What do you do, and what conditions must be considered in India?
+10. Describe the measles rash and its progression, and state the vitamin A regimen for a 2-year-old with measles.
+11. Why is vitamin A described as a life-saving drug in measles rather than a supplement?
+12. A child has had pus draining from one ear for three weeks. Classify, describe the treatment technique in detail, and state what must never be done.
+
+**Answers**
+
+1. ★ **Three or more loose or watery stools in 24 hours**, or a change the mother recognises as abnormal. An exclusively breastfed baby normally passes frequent loose, pasty, yellow stools — up to several a day — because breast milk is almost completely absorbed and the stool is soft by nature. ★ Calling this diarrhoea leads families to stop breastfeeding, which is exactly the wrong action.
+2. ★ **PINK — Severe dehydration** (lethargic, sunken eyes, drinking poorly, skin pinch > 2 s — four signs). ★ **Plan C:** intravenous **Ringer's lactate** — if under 12 months, **30 mL/kg in the first hour then 70 mL/kg over 5 hours**; if 12 months to 5 years, **30 mL/kg in 30 minutes then 70 mL/kg over 2½ hours.** Reassess every 15–30 minutes, give ORS by mouth (~5 mL/kg/hour) as soon as the child can drink, continue breastfeeding, and ★ if IV is impossible, give ORS by nasogastric tube 20 mL/kg/hour while arranging urgent transfer.
+3. ★ **Under 2 years: 50–100 mL** (a quarter to half a large cup) after each loose stool. ★ **2–10 years: 100–200 mL** (half to one cup). Older children: as much as they want.
+4. ★ "Vomiting is not a reason to stop. Wait ten minutes, then start again more slowly — a teaspoonful every one to two minutes. Most of what she keeps down is absorbed, and stopping the fluid is what makes her worse." Demonstrate the slow spoon-feeding technique, watch her do it, and keep breastfeeding between ORS.
+5. ★ Because glucose and sodium are absorbed together by a **co-transporter** in the intestinal wall, and water follows the sodium — a mechanism that keeps working even when the gut is inflamed and secreting. ★ Current **low-osmolarity ORS: 75 mmol/L sodium, 75 mmol/L glucose, total osmolarity 245 mOsm/L.**
+6. ★ **20 mg daily for 14 days** (a 9-month-old is in the 6 months–5 years band). ★ Benefits: shortens the episode by about 25 %; reduces stool volume by about 30 %; and reduces further episodes over the next 2–3 months by about 20 %. ★ The 14 days must be completed even after the diarrhoea stops.
+7. Any four of: ★ antibiotics for ordinary watery diarrhoea; ★ **anti-motility drugs (loperamide, diphenoxylate, codeine)**; anti-emetics; kaolin/pectin or charcoal "binders"; combination anti-diarrhoeal products; stopping or diluting feeds; sweetened fizzy drinks and commercial juices. ★ **Loperamide** paralyses the gut, trapping infected fluid, causing ileus and abdominal distension, masking continuing fluid loss so dehydration is missed — and it has caused deaths. ★ It is contraindicated under 12 years.
+8. ★ **YELLOW — Pneumonia** (≥ 40/min is fast for 12 months–5 years). ★ Give an appropriate oral antibiotic (commonly amoxicillin for 5 days per national guidance), demonstrate the first dose, soothe the throat with safe remedies, teach the ★ "return immediately" signs, check immunisation, vitamin A and feeding, and ★ **follow up in 2 days.**
+9. ★ **Refer for assessment** — fever present every day for more than 7 days requires investigation. ★ In India, consider **dengue, malaria, typhoid (enteric fever), scrub typhus, chikungunya, leptospirosis, tuberculosis, urinary tract infection and Kawasaki disease**; test for malaria rather than treating presumptively, and give paracetamol only — ★ **no ibuprofen or aspirin where dengue is possible.**
+10. ★ The rash begins **behind the ears and along the hairline and face**, spreads **downwards** over about three days to the trunk and limbs, is blotchy, red and becomes confluent, and then ★ **browns and peels**. The fever falls as it reaches the feet; ★ on dark skin, feel for it and look in good light including palms and soles. ★ **Vitamin A for a 2-year-old: 200,000 IU immediately and a second 200,000 IU dose the next day** (and a third at 2–4 weeks if there are eye signs of deficiency).
+11. ★ Because measles both depletes vitamin A stores and is made far more lethal by deficiency: ★ **vitamin A given on the day of diagnosis and the next day reduces measles mortality by about half and prevents corneal ulceration and permanent blindness.** It changes the outcome of the illness itself, which is the definition of a treatment rather than a nutritional supplement.
+12. ★ **Chronic ear infection** (pus draining for 14 days or more). ★ **Treatment — wicking:** roll a clean absorbent cloth or soft tissue into a wick, place it gently in the ear canal, remove it when wet, and repeat with a fresh dry wick until it comes out dry; ★ **do this at least three times a day**, teach the mother to do it at home, add topical quinolone antibiotic drops, keep water out of the ear, follow up in 5 days and refer if not improving. ★ **Never:** use a cotton bud, stick or anything rigid; pour oil, breast milk, garlic, onion juice or any herbal preparation into the ear; attempt to remove an object or insect; or let the ear get wet. ★ Also assess hearing and refer — chronic discharge is a leading cause of preventable childhood deafness.
+
+=== Unit 3 – Nutrition Problems
+
+**What you will learn**
+
+By the end of this unit you will be able to:
+- Measure and interpret ★ **weight-for-age, weight-for-height, height-for-age and MUAC**, and check for ★ **bilateral pitting oedema**
+- Distinguish ★ **stunting, wasting and underweight**, and explain why they are not the same thing
+- Recognise ★ **severe acute malnutrition**, classify it as complicated or uncomplicated, and refer correctly
+- Describe the **community management of acute malnutrition (CMAM)** and the role of RUTF
+- Recognise and treat ★ **anaemia**, and know the iron and folic acid schedule
+- Recognise ★ **vitamin A deficiency** and give supplementation on schedule
+- Give ★ **deworming** correctly, and explain its place
+
+> **Why this matters to you** — ★ **Malnutrition underlies roughly 45 % of all under-five deaths, and a severely wasted child is about 11 times more likely to die than a well-nourished one.** It almost never appears as the reason a family seeks care. If you do not measure, you will not find it; if you do not find it, you will treat the pneumonia and the child will die of the malnutrition three months later. ★ **A tape measure costs almost nothing and is the most powerful diagnostic tool you will carry.**
+
+---
+
+**3.1 Measuring nutritional status**
+
+★ **Four measurements, and one look.** Learn to do all of them accurately; an inaccurate measurement is worse than none because it gives false reassurance.
+
+**1. Weight**
+
+- Use a ★ **calibrated scale, checked with a known weight daily** (a 5 kg weight or a sealed 5-litre water can).
+- Weigh with ★ **minimal clothing and no footwear**; under 2 years, use an infant scale or the tared mother-and-child method on a digital scale.
+- Read to the nearest ★ **100 g**, record immediately with the date.
+
+**2. Length / height**
+
+- ★ **Under 2 years (or under 87 cm): measure LYING DOWN (recumbent length)** with an infantometer — two people, head against the fixed board, legs straight, feet flat against the slide.
+- ★ **2 years and over: measure STANDING** with a stadiometer — barefoot, heels together, heels, buttocks and shoulders touching the board, head in the Frankfort plane (the line from the ear canal to the lower eye socket horizontal).
+- ★ **Length is about 0.7 cm more than height in the same child** — if you use the wrong position, you will misclassify. Record which you used.
+
+**3. MUAC — mid-upper arm circumference**
+
+★ **The single most useful field measurement for acute malnutrition in children 6–59 months**, because it predicts mortality better than weight-for-height and needs only a paper tape.
+
+How to do it: ★ use the **left arm**, relaxed and hanging; find the midpoint between the tip of the shoulder (acromion) and the tip of the elbow (olecranon) with the arm bent at 90°; mark it; ★ then straighten the arm and wrap the tape at the mark — ★ **snug but not compressing the flesh**; read to the nearest 1 mm.
+
+| ★ MUAC (6–59 months) | Meaning |
+|---|---|
+| ★ **< 11.5 cm (red)** | ★ **Severe acute malnutrition (SAM)** |
+| ★ **11.5 – 12.4 cm (yellow)** | ★ **Moderate acute malnutrition (MAM)** |
+| ★ **≥ 12.5 cm (green)** | Normal |
+
+★ MUAC is also used in pregnancy (< 23 cm indicates undernutrition) and, with different cut-offs, in older children.
+
+**4. ★ Bilateral pitting oedema — the look that overrides everything**
+
+★ **Press firmly with your thumb on the top of BOTH feet for 3 seconds. If a pit remains in both feet when you lift your thumbs, the child has nutritional oedema.**
+
+★ **Bilateral pitting oedema is severe acute malnutrition by definition, whatever the weight or MUAC says** — and because oedema **adds weight**, ★ **an oedematous child can look normal or even plump on the scale while being critically ill.** Grade it: + feet only; ++ feet and lower legs, hands or lower arms; +++ also the face. ★ **Any grade = SAM = refer.**
+
+★ Oedema in **one** foot only is not nutritional oedema — look for another cause.
+
+**The indices and what they mean**
+
+| Index | Compares | Tells you about | ★ Abnormal when |
+|---|---|---|---|
+| ★ **Weight-for-height / length (WHZ)** | Weight against other children of the same height | ★ **Wasting** — acute, recent, severe | ★ < −2 SD (moderate), ★ **< −3 SD (severe)** |
+| ★ **Height-for-age (HAZ)** | Height against other children of the same age | ★ **Stunting** — chronic, long-term, often irreversible | < −2 SD, severe < −3 SD |
+| ★ **Weight-for-age (WAZ)** | Weight against other children of the same age | ★ **Underweight** — a mixture of both; good for growth monitoring, ★ **cannot distinguish wasting from stunting** | < −2 SD, severe < −3 SD |
+| ★ **MUAC** | Arm circumference | ★ Acute malnutrition and **mortality risk** | < 12.5 cm (MAM), ★ **< 11.5 cm (SAM)** |
+
+★ **The distinction that matters most:**
+
+- ★ **WASTING is thin for height** — acute, recent, life-threatening **now**, and ★ **treatable in weeks.**
+- ★ **STUNTING is short for age** — the accumulated result of chronic undernutrition, repeated infection and poor care, usually beginning **before birth**; ★ **it is largely irreversible after about 2 years** and carries lifelong costs in cognition, school performance and adult earnings.
+- A child can be **both**, or stunted and not wasted (short but proportionate), or wasted and not stunted.
+
+★ **The first 1,000 days — conception to the second birthday — is the window in which stunting is prevented. After that, the opportunity is largely gone.** This is why nutrition programmes concentrate on pregnancy, breastfeeding and complementary feeding rather than on school-age children.
+
+**Growth monitoring**
+
+★ **A single weight tells you much less than a growth curve.** Plot the weight on the ★ **WHO growth chart / Mother and Child Protection Card** at every contact and look at the ★ **direction of the line**:
+
+- ★ Rising along a channel → growing well
+- ★ **Flat (static weight) for 2 months → a danger sign, investigate now**
+- ★ **Falling, or crossing downwards through channels → act immediately**
+- A child on a low but steadily rising line may be fine; ★ **a child on a "normal" line that has gone flat is not.**
+
+★ **Show the chart to the mother and explain the line.** A growth chart kept in a file and never shown to the family has achieved nothing.
+
+---
+
+**3.2 Severe acute malnutrition**
+
+★ **Definition of SAM in a child 6–59 months — any ONE of:**
+
+- ★ **Weight-for-height below −3 SD** (severe wasting), **or**
+- ★ **MUAC below 11.5 cm**, **or**
+- ★ **Bilateral pitting oedema** of any grade
+
+**The clinical forms**
+
+| | ★ **Marasmus** | ★ **Kwashiorkor** |
+|---|---|---|
+| **Appearance** | ★ Severe wasting — "skin and bone"; ★ **visible ribs, loose skin folds on the buttocks ("baggy pants")**, prominent facial bones, an "old man's face" | ★ **Bilateral pitting oedema**, moon face, a distended abdomen; the wasting is hidden under the swelling |
+| **Weight** | Very low | ★ **May appear normal or high because of the oedema** |
+| **Appetite** | Often hungry | ★ **Poor appetite — a key danger sign** |
+| **Mood** | Alert but irritable | ★ **Apathetic, miserable, does not want to be touched** |
+| **Skin and hair** | Thin, dry hair | ★ **Flaky-paint dermatosis, pale or reddish sparse hair that pulls out painlessly, skin ulceration** |
+| **Liver** | Normal | Enlarged (fatty) |
+| **Mortality** | High | ★ **Higher** |
+
+★ **Marasmic kwashiorkor** — both together — carries the highest mortality of all.
+
+★ **Classifying SAM for management — this decides where the child is treated:**
+
+| | ★ **COMPLICATED SAM** | ★ **UNCOMPLICATED SAM** |
+|---|---|---|
+| **Features** | SAM **plus** any of: ★ **any general danger sign**, ★ **failed appetite test**, ★ **severe oedema (+++)**, hypothermia, hypoglycaemia, severe anaemia, severe dehydration, pneumonia, high fever, persistent vomiting, severe skin lesions, age ★ **under 6 months** | SAM **with** a good appetite, **no** medical complication, alert and clinically well |
+| **Where treated** | ★ **Inpatient — refer urgently to a Nutrition Rehabilitation Centre / hospital** | ★ **Outpatient — community management with RUTF and weekly review** |
+
+★ **The appetite test is the deciding clinical test, and it is often skipped.** Offer the child a sachet of ready-to-use therapeutic food (RUTF) in a quiet place with water to drink, and watch for up to 30 minutes. ★ **A child who eats at least the minimum amount for their weight passes; a child who refuses or cannot eat fails and must be admitted — a failed appetite test means a metabolically unstable child, whatever they look like.**
+
+★ **The ten steps of inpatient management of SAM** (know the order and the reasoning, even if you are not the one delivering it):
+
+1. ★ **Treat/prevent hypoglycaemia** — feed immediately, 2-hourly including at night
+2. ★ **Treat/prevent hypothermia** — ★ keep warm, skin-to-skin, cover the head; a SAM child cannot generate heat
+3. **Treat/prevent dehydration** — ★ **ReSoMal** (a special low-sodium, high-potassium ORS), slowly and by mouth; ★ **never routine IV fluid in SAM — it causes heart failure**
+4. ★ **Correct electrolyte imbalance** — potassium and magnesium; ★ **never give extra sodium**
+5. ★ **Treat infection** — ★ **broad-spectrum antibiotics for every child with SAM, even with no fever**, because ★ **a severely malnourished child mounts no fever and no inflammatory signs**
+6. **Correct micronutrient deficiencies** — ★ **but withhold iron during the stabilisation phase** (see below)
+7. ★ **Start cautious feeding** — ★ **F-75** therapeutic milk, small volumes, frequently, ★ **to stabilise, not to gain weight**
+8. ★ **Achieve catch-up growth** — transition to ★ **F-100 or RUTF** once appetite returns and oedema is resolving
+9. **Provide sensory stimulation and emotional support** — ★ play and interaction are part of the treatment, not an extra
+10. **Prepare for follow-up** — feed the family's knowledge as well as the child
+
+★ **Refeeding syndrome is the reason step 7 is "cautious".** Feeding a severely malnourished child too much, too fast — especially with carbohydrate — causes a catastrophic intracellular shift of ★ **phosphate, potassium and magnesium**, precipitating heart failure, arrhythmia and death. ★ **"Kill with kindness" is a literal description.** Start low, go slow, give potassium and magnesium, ★ **never a high-sodium fluid, and never a routine drip.**
+
+★ **Iron is withheld during stabilisation** because free iron in a malnourished, infected child promotes bacterial growth and oxidative damage. ★ **Iron is started only in the rehabilitation phase, when the child is gaining weight and eating well.**
+
+---
+
+**3.3 Community management of acute malnutrition (CMAM)**
+
+★ **Before CMAM, every severely malnourished child needed a hospital bed, so most were never treated at all. CMAM recognised that about 80–90 % of SAM children have an appetite and no complications, and can be treated at home.**
+
+**The four components**
+
+| Component | What it is |
+|---|---|
+| ★ **Community outreach** | Active case-finding by MUAC tape in the community, with referral; mobilisation so families come early rather than at the point of collapse |
+| ★ **Outpatient care for uncomplicated SAM** | ★ **RUTF** + routine medicines + weekly or fortnightly review |
+| ★ **Inpatient care for complicated SAM** | Stabilisation using the ten steps, then transfer to outpatient care |
+| ★ **Supplementary feeding for MAM** | Supplementary food, counselling and monitoring to prevent progression to SAM |
+
+★ **RUTF — ready-to-use therapeutic food** — an energy- and micronutrient-dense paste (typically peanut, milk powder, oil, sugar and a micronutrient mix) giving about ★ **520–550 kcal per 92 g sachet**.
+
+★ **Why RUTF changed everything:** it needs ★ **no water, no cooking and no refrigeration**; it has a long shelf life; ★ **its very low water activity means bacteria cannot grow in it, so it is safe in an unhygienic home**; the child can eat it directly from the sachet; and it can therefore be given at home rather than on a ward.
+
+★ **Rules for RUTF at home, taught to every carer:**
+
+- ★ **It is a medicine, not a snack** — only the sick child eats it, at the prescribed number of sachets a day
+- ★ **Always offer breast milk first** in a breastfed child, and ★ **plenty of clean drinking water alongside** — RUTF is dry and increases thirst
+- ★ **Give small amounts frequently** through the day
+- ★ **Do not share with siblings, and do not sell or exchange it** — sharing is the commonest reason a child fails to gain weight
+- Continue other family foods alongside once appetite recovers
+- Keep the sachets clean and closed once opened
+
+★ **Monitoring in outpatient care — weekly:** weight, MUAC, oedema check, appetite, temperature, and a check for new complications. ★ **Expected weight gain is at least 5 g per kg per day.**
+
+★ **Discharge criteria** (per national protocol): ★ **MUAC ≥ 12.5 cm or weight-for-height ≥ −2 SD, sustained on two consecutive visits, with no oedema for at least two weeks, and clinically well.** ★ **Do not discharge on weight alone while oedema is still present.**
+
+★ **Refer back to inpatient care at any time if:** oedema appears or worsens, appetite is lost, weight is static or falling for 2–3 weeks, a danger sign develops, or the child develops any complication.
+
+**Routine medicines in outpatient SAM care** — ★ broad-spectrum antibiotic at admission; ★ vitamin A per protocol; ★ measles vaccination if due or missed; ★ deworming after the child has stabilised (usually at week 2 and over 12 months of age); ★ **iron only once in the rehabilitation phase, and not at all if the RUTF already contains it** (most RUTF does, so additional iron is usually unnecessary).
+
+> **In India:** India carries the world's largest burden of child undernutrition. ★ **NFHS-5 (2019–21)** recorded ★ **35.5 % of under-fives stunted, 19.3 % wasted, 32.1 % underweight, and 67.1 % of children aged 6–59 months anaemic.** The programme architecture is: ★ **POSHAN Abhiyaan (the National Nutrition Mission)** and **Saksham Anganwadi / Mission POSHAN 2.0**; ★ **ICDS and the anganwadi centre** delivering supplementary nutrition, growth monitoring, immunisation referral, pre-school education and health education; ★ **Nutrition Rehabilitation Centres (NRCs)** at district and sub-district level for complicated SAM; ★ **the Mother and Child Protection (MCP) Card** for growth plotting; ★ **Village Health, Sanitation and Nutrition Days (VHSND)** for monthly weighing; ★ **Poshan Vatika** kitchen gardens; and ★ **Anaemia Mukt Bharat** (below). ★ **India's protocol relies heavily on facility-based (NRC) care for SAM and has been cautious about community RUTF**, with policy debate over imported versus locally produced therapeutic food; ★ follow your **state's current protocol** on whether RUTF or a locally prepared energy-dense therapeutic food is used in outpatient care, and never improvise a formulation yourself. ★ A practical field priority: ★ **MUAC tapes in the hands of every ASHA and anganwadi worker**, because active case-finding in the community is what brings a child in while they still have an appetite.
+
+---
+
+**3.4 Anaemia**
+
+★ **Anaemia is the most widespread nutritional disorder in the world and one of the most under-treated, because it is invisible until it is severe.**
+
+**Why it matters in a child** — ★ **irreversible loss of cognitive and motor development** in the first two years; poor school performance; reduced immunity and more infection; poor growth; fatigue and poor appetite (which worsens the anaemia); ★ and in severe anaemia, **heart failure and death**.
+
+**Causes** — ★ **iron deficiency is the commonest**, from low dietary iron, poor absorption, rapid growth, and blood loss. Others: ★ **hookworm and other helminths**; malaria; repeated infection; vitamin B12 and folate deficiency; ★ **early or excessive cow's milk**, which causes occult intestinal blood loss and blocks iron absorption; prematurity and low birth weight (low iron stores); ★ **early cord clamping** (which deprives the newborn of a substantial share of its iron endowment); and ★ in India especially, **thalassaemia trait and sickle cell disease**, which must be considered in a child who does not respond to iron.
+
+**Recognising it**
+
+★ **In IMCI, the field sign is palmar pallor.** ★ **Look at the palm of the child's hand, with your own palm beside it for comparison, in good natural light** — never under a fluorescent tube:
+
+| Finding | Classification |
+|---|---|
+| ★ **Severe palmar pallor** — the palm looks very pale or white | ★ **PINK — Severe anaemia — refer urgently** |
+| ★ **Some palmar pallor** — paler than your hand but not white | ★ **YELLOW — Anaemia — treat with iron, ★ follow up in 14 days** |
+| No pallor | No anaemia |
+
+Also look at the ★ **conjunctiva (lower eyelid), the tongue, the nail beds and the soles**; and in dark-skinned children ★ **the palms and conjunctiva are the reliable sites.** Other signs: tiredness, breathlessness on exertion, poor appetite, irritability, and ★ **pica — eating mud, chalk or ice**, which is a classic and commonly missed sign.
+
+★ **Haemoglobin cut-offs (WHO):**
+
+| Age | Anaemia if Hb below | Severe |
+|---|---|---|
+| 6–59 months | ★ **11.0 g/dL** | ★ **< 7.0 g/dL** |
+| 5–11 years | 11.5 g/dL | < 8.0 g/dL |
+| 12–14 years and non-pregnant women | 12.0 g/dL | < 8.0 g/dL |
+| Pregnant women | 11.0 g/dL | < 7.0 g/dL |
+
+**Treatment of iron-deficiency anaemia** — ★ **oral iron, typically 3–6 mg of elemental iron per kg per day, for at least 3 months**, and ★ **continued for 2–3 months after the haemoglobin normalises, to refill the body's stores** — ★ **this continuation is the step almost always missed, and it is why anaemia recurs.**
+
+★ **Practical counselling that decides whether iron works:**
+
+- ★ **Give between meals or on an empty stomach** where tolerated, because food reduces absorption
+- ★ **Give with a vitamin C source** — lemon, orange, amla, guava, tomato — which substantially increases absorption
+- ★ **Do NOT give with milk, tea, coffee or calcium supplements** — ★ **tea taken with a meal can cut iron absorption dramatically, and tea with meals is a widespread habit worth asking about directly**
+- ★ **Warn the family that the stools will turn black** — this is harmless, and an unwarned family stops the iron
+- Warn about constipation and nausea; give with a little food if necessary rather than stopping
+- ★ **Store iron locked and out of reach — iron overdose is a leading cause of fatal childhood poisoning**
+- ★ **Deworm as well** where indicated (3.6) — treating iron without treating hookworm is pouring water into a leaking pot
+
+★ **Refer if:** haemoglobin is very low or there is severe pallor; the child has signs of heart failure or is very breathless; there is no response after 4 weeks of properly taken iron (★ **think thalassaemia, sickle cell, ongoing blood loss, malabsorption or a wrong diagnosis**); the child is under 2 months; or the anaemia is accompanied by jaundice, an enlarged spleen, or a family history of a blood disorder.
+
+★ **Prevention** — ★ **delayed cord clamping at birth (1–3 minutes)**; exclusive breastfeeding for 6 months; ★ **iron-rich complementary foods from 6 months** (see *Child Nutrition & Feeding*); ★ **no cow's milk before 12 months and no more than 500 mL a day after**; ★ **prophylactic iron and folic acid supplementation**; deworming; malaria control; and food fortification.
+
+> **In India:** ★ **Anaemia Mukt Bharat (AMB)** is the national programme, built on ★ **six interventions, six beneficiary groups and six institutional mechanisms**, and delivered largely through the anganwadi, the school and the health sub-centre. ★ **The IFA (iron and folic acid) schedule by colour:**
+>
+> | Group | ★ Product | Schedule |
+> |---|---|---|
+> | Children 6–59 months | ★ **IFA syrup (bi-weekly)** — 1 mL twice a week | Via ASHA / anganwadi |
+> | Children 5–9 years | ★ **IFA pink tablet** (45 mg iron + 400 mcg folic acid) | ★ **Weekly** |
+> | Adolescents 10–19 years | ★ **IFA blue tablet** (100 mg iron + 500 mcg folic acid) | ★ **Weekly (WIFS — Weekly Iron and Folic Acid Supplementation)** |
+> | Pregnant and lactating women | ★ **IFA red tablet** (100 mg iron + 500 mcg folic acid) | ★ **Daily for at least 180 days in pregnancy and 180 days postpartum** |
+>
+> ★ Also: ★ **biannual deworming with albendazole** (National Deworming Day, 10 February and 10 August); ★ **point-of-care haemoglobin testing with digital haemoglobinometers**; ★ **fortified rice, wheat flour, oil, milk and double-fortified salt**; and ★ **screening for thalassaemia and sickle cell disease**, which matters particularly in Gujarat, Maharashtra, Madhya Pradesh, Chhattisgarh, Odisha and among several tribal populations — ★ **a child with anaemia who does not respond to iron must be tested, not given more iron.** ★ **Point to raise with families gently: tea given with or just after meals, very common in Indian households, is a major and entirely avoidable cause of iron deficiency in children.**
+
+---
+
+**3.5 Vitamin A deficiency**
+
+★ **Vitamin A deficiency is the leading preventable cause of childhood blindness, and it increases the risk of dying from measles and diarrhoea.**
+
+**What vitamin A does** — maintains the cornea and conjunctiva; underpins the integrity of epithelial surfaces (gut, respiratory tract, skin); and is essential to immune function. ★ **A deficient child is both more likely to catch infections and far more likely to die of them.**
+
+**Recognising deficiency — the eye signs, in order of severity**
+
+| Sign | Description |
+|---|---|
+| ★ **Night blindness** | ★ The earliest sign: the child cannot see in dim light, stumbles at dusk, stops playing at twilight. ★ **Ask the mother using the local word — there is one in almost every Indian language.** |
+| ★ **Conjunctival xerosis** | Dry, dull, wrinkled conjunctiva |
+| ★ **Bitot's spots** | ★ Foamy, cheesy white triangular patches on the white of the eye, usually temporal — ★ **a classic, easily recognised, and often missed sign** |
+| ★ **Corneal xerosis** | The cornea becomes dry and hazy |
+| ★ **Corneal ulceration** | ★ **An emergency — treat immediately and refer; sight can be lost in days** |
+| ★ **Keratomalacia** | ★ Softening and destruction of the cornea → ★ **irreversible blindness** |
+
+★ **Suspect deficiency in any child with measles, persistent diarrhoea, severe acute malnutrition, repeated respiratory infection, or a very restricted diet.**
+
+★ **Supplementation schedule (WHO):**
+
+| Age | ★ Dose | Frequency |
+|---|---|---|
+| 6–11 months | ★ **100,000 IU** | Once |
+| 12–59 months | ★ **200,000 IU** | ★ **Every 6 months** |
+
+★ **Treatment doses in measles, xerophthalmia or SAM: the age-appropriate dose on day 1, repeated on day 2, and a third dose at 2–4 weeks where there are eye signs.**
+
+★ **Safety:** do not give a dose within one month of a previous one (except the day-2 and week-2 doses of a treatment course); ★ **a bulging fontanelle, vomiting or headache after a dose is transient hypervitaminosis — reassure, observe, and do not repeat the dose.** ★ **Never give high-dose vitamin A to a pregnant woman** (teratogenic) — pregnancy requires only small daily amounts from food.
+
+★ **Dietary sources to counsel** — ★ **breast milk** (the best source for an infant, and another reason exclusive breastfeeding matters); ★ dark green leafy vegetables (spinach, amaranth/*chaulai*, drumstick/*moringa* leaves, fenugreek/*methi*); ★ orange and yellow fruit and vegetables (carrot, pumpkin, sweet potato, mango, papaya); ★ **egg yolk, liver, milk, curd, ghee and butter**; and ★ fortified oil and milk. ★ **Point out that the carotene in plant foods needs a little fat to be absorbed — a spoon of oil or ghee with the dal or the saag is part of the treatment.**
+
+> **In India:** The ★ **National Vitamin A Prophylaxis Programme** gives ★ **nine doses in total**: the first at **9 months with the measles–rubella vaccine (100,000 IU)**, then ★ **200,000 IU every six months up to 5 years**, delivered largely through ★ **biannual rounds at VHSNDs and anganwadi centres** and recorded on the MCP card. ★ Check the card in every sick child and give the dose if one is due. ★ Vitamin A deficiency has fallen substantially in India but ★ **Bitot's spots and night blindness are still found** in poorer districts and in children with SAM or measles — ★ **look at the eyes of every malnourished child, and ask the mother the local word for night blindness rather than the clinical term.**
+
+---
+
+**3.6 Deworming**
+
+★ **Soil-transmitted helminths — roundworm (*Ascaris*), whipworm (*Trichuris*) and hookworm — infect hundreds of millions of children and cause anaemia, poor growth, poor appetite and impaired cognitive development.** Hookworm in particular causes chronic intestinal blood loss and is a major cause of iron-deficiency anaemia.
+
+★ **Schedule:**
+
+| Age | ★ Albendazole dose | Frequency |
+|---|---|---|
+| ★ **12–23 months** | ★ **400 mg (half tablet / 200 mg in some national protocols — follow your national guideline)** | ★ Six-monthly |
+| ★ **24 months – 19 years** | ★ **400 mg** | ★ **Six-monthly** |
+
+★ **In India, the national protocol is albendazole 400 mg — 200 mg (half tablet) for children 12–23 months and 400 mg for children and adolescents 24 months to 19 years, given twice yearly on National Deworming Day.**
+
+★ **How to give it:** ★ **the tablet must be chewed or crushed, not swallowed whole, in young children**; crush it between two spoons and mix with clean water for a toddler; ★ give it after food.
+
+★ **Practical points and cautions:**
+
+- ★ **Deworming is not a substitute for sanitation** — the child is re-infected within months if the underlying cause is unaddressed. Counsel on ★ **hand washing with soap, footwear outdoors (hookworm enters through the skin of the foot), safe faeces disposal, and no open defecation.**
+- ★ **Do not deworm in the acute stabilisation phase of SAM** — wait until the child is stable, usually around week 2.
+- ★ **Do not give albendazole in the first trimester of pregnancy**; it is given in the second and third trimesters in endemic areas.
+- ★ **Mild side effects are expected and normal** — abdominal pain, nausea, vomiting, occasional passing of worms, or dizziness, usually in heavily infected children. ★ **Warn the family in advance so that an expected reaction is not read as poisoning** — this is a frequent cause of community refusal on deworming days.
+- Record it on the MCP card or growth card.
+- ★ **A child with severe anaemia needs iron AND deworming** — neither alone is adequate where hookworm is endemic.
+
+> **In India:** ★ **National Deworming Day (NDD)** is held on ★ **10 February and 10 August** each year, delivering albendazole to all children and adolescents aged ★ **1–19 years** through schools and anganwadi centres, with a mop-up day about a week later for those missed. ★ It is one of the largest public-health campaigns in the world by number of beneficiaries. ★ Teachers and anganwadi workers administer the tablet, and ★ **they must be trained to crush tablets for the youngest children and to warn families about expected mild side effects.** ★ Deworming is one of the six interventions of **Anaemia Mukt Bharat**, and its effect on anaemia depends entirely on being paired with IFA supplementation and with sanitation under ★ **Swachh Bharat**.
+
+---
+
+**Summary**
+
+- Measure ★ **weight, length/height (★ lying under 2, standing over 2), MUAC (★ left arm, midpoint, snug) and check ★ bilateral pitting oedema (★ both feet, 3 seconds)**.
+- ★ **MUAC: < 11.5 cm = SAM; 11.5–12.4 = MAM; ≥ 12.5 = normal.**
+- ★ **Wasting (weight-for-height) is acute and treatable in weeks; stunting (height-for-age) is chronic and largely irreversible after 2 years; underweight (weight-for-age) mixes the two.** ★ The ★ **first 1,000 days** is the window.
+- ★ **Bilateral pitting oedema is SAM whatever the weight says**, and oedema can hide severe wasting on the scale.
+- ★ **SAM = WHZ < −3 SD, or MUAC < 11.5 cm, or bilateral oedema.** ★ **The appetite test and the presence of complications decide inpatient versus outpatient care.**
+- ★ In inpatient SAM care: ★ treat hypoglycaemia and hypothermia first; ★ **ReSoMal, never a routine drip**; ★ **antibiotics for every child even without fever**; ★ **F-75 to stabilise before F-100 to grow**; ★ **withhold iron in stabilisation**; ★ beware **refeeding syndrome**.
+- ★ CMAM treats the ★ **80–90 % of SAM children who have an appetite and no complications at home with RUTF** — ★ **a medicine, not a snack; never shared; always with clean water; breast milk first.** ★ Expect ★ **≥ 5 g/kg/day** weight gain.
+- Anaemia: ★ **look at the palm in natural light**; ★ Hb < 11.0 g/dL at 6–59 months, severe < 7.0; ★ **iron 3–6 mg/kg/day for 3 months and continue 2–3 months after the Hb normalises**; ★ **with vitamin C, not with milk or tea**; ★ **warn about black stools**; ★ **deworm too**; ★ **no response to iron = test for thalassaemia or sickle cell.**
+- Vitamin A: ★ **night blindness and Bitot's spots** are the signs to catch; ★ **100,000 IU at 9 months then 200,000 IU six-monthly to 5 years**; ★ **day 1 and day 2 doses in measles, xerophthalmia and SAM**; ★ never high-dose in pregnancy.
+- Deworming: ★ **albendazole six-monthly from 12 months**, ★ **chewed or crushed**, ★ **not during SAM stabilisation**, ★ **warn about expected mild side effects**, and ★ **useless without sanitation.**
+
+---
+
+**Check your understanding**
+
+1. How do you measure MUAC correctly, and what are the three cut-offs?
+2. Why can a child with kwashiorkor have a normal weight, and what single finding settles the diagnosis?
+3. Explain the difference between wasting and stunting, and say which is reversible.
+4. A 14-month-old has MUAC 10.9 cm, is alert, has no oedema and eats a whole RUTF sachet willingly. Classify and state where the child is treated.
+5. What is the appetite test, why does it matter, and what does failing it mean?
+6. Why is F-75 used before F-100, and what is refeeding syndrome?
+7. Why are antibiotics given to every child with SAM, and why is iron withheld during stabilisation?
+8. Why is RUTF safe to use in an unhygienic home, and what are the three rules you teach the carer?
+9. Describe how to check for palmar pallor and state the haemoglobin cut-offs for anaemia and severe anaemia at 6–59 months.
+10. A child has been on iron for 4 weeks with no improvement. Give four possible explanations.
+11. Name the vitamin A supplementation schedule from 9 months to 5 years, and the two earliest signs of deficiency.
+12. State the deworming schedule, how the tablet is given to a toddler, and two situations in which you would delay it.
+
+**Answers**
+
+1. ★ Use the **left arm**, relaxed and hanging. Find the midpoint between the tip of the shoulder and the tip of the elbow with the arm bent at 90°, mark it, then straighten the arm and wrap the tape at the mark — ★ **snug but not compressing the flesh** — and read to the nearest millimetre. ★ **< 11.5 cm = SAM (red); 11.5–12.4 cm = MAM (yellow); ≥ 12.5 cm = normal (green).**
+2. ★ Because the **oedema itself adds weight**, masking severe underlying wasting — a child can look plump and weigh normally while being critically ill. ★ The finding that settles it is ★ **bilateral pitting oedema: press firmly with the thumb on the top of both feet for 3 seconds and a pit remains in both.** That alone is severe acute malnutrition, whatever the weight or MUAC.
+3. ★ **Wasting** is low **weight-for-height** — acute, recent, immediately life-threatening, and ★ **treatable in weeks** with therapeutic feeding. ★ **Stunting** is low **height-for-age** — the accumulated effect of chronic undernutrition, repeated infection and poor care, usually beginning before birth, and ★ **largely irreversible after about two years**, with lifelong effects on cognition, schooling and earnings. ★ Wasting is the reversible one.
+4. ★ **Uncomplicated severe acute malnutrition** — MUAC < 11.5 cm is SAM, but the child is alert, has no oedema, no danger sign and ★ **passes the appetite test.** ★ Treated as an **outpatient** under community management (CMAM) with RUTF, routine medicines, counselling and ★ **weekly review** — with immediate referral to inpatient care if oedema appears, appetite is lost, weight stalls, or any complication develops.
+5. ★ Offering the child RUTF in a quiet place with water and watching for up to 30 minutes to see whether they eat at least the minimum amount for their weight. ★ It matters because it is the clinical test of whether the child is **metabolically stable** — appetite is the first thing lost and the first thing to return. ★ **Failing it means inpatient admission**, regardless of how well the child looks, because a child who will not eat cannot be treated at home and is at high risk of death.
+6. ★ **F-75** (75 kcal/100 mL, low protein, low sodium, high potassium) is designed to **stabilise** a child whose metabolism, heart and kidneys cannot handle a normal nutrient load; **F-100** is for catch-up growth once appetite returns and oedema is resolving. ★ **Refeeding syndrome** is the catastrophic shift of **phosphate, potassium and magnesium** into cells when a starved child is fed too much too fast, causing heart failure, arrhythmia and death — ★ hence "start low, go slow", potassium and magnesium supplementation, and ★ **no routine IV fluid.**
+7. ★ Because a severely malnourished child ★ **mounts no fever and no inflammatory response**, so a serious bacterial infection is present in a large proportion of cases with no clinical signs at all — waiting for a fever means waiting too long. ★ **Iron is withheld during stabilisation** because free iron in an infected, malnourished child promotes bacterial growth and oxidative tissue damage; it is started only in the rehabilitation phase when the child is gaining weight and eating well.
+8. ★ Because its **water activity is very low** — it contains almost no free water, so bacteria cannot multiply in it — and it needs no water, cooking or refrigeration to prepare. ★ The rules: ★ **it is a medicine, not a snack — only the sick child eats it, at the prescribed number of sachets**; ★ **never share, sell or exchange it**; and ★ **always offer breast milk first and plenty of clean drinking water alongside**, giving small amounts frequently.
+9. ★ Look at the **palm of the child's hand in good natural light**, holding your own palm beside it for comparison — never under fluorescent light. ★ Very pale or white = **severe palmar pallor = severe anaemia = refer urgently**; paler than yours but not white = **some pallor = anaemia = treat with iron and follow up in 14 days**. Also check the conjunctiva, tongue and nail beds. ★ **At 6–59 months: anaemia if Hb < 11.0 g/dL; severe if < 7.0 g/dL.**
+10. Any four of: ★ the iron was not actually given (★ check the remaining bottle or tablets, and ask about black stools); ★ it was given **with milk, tea or food** so absorption was blocked; ★ **ongoing hookworm infection** with no deworming; ★ **thalassaemia trait or sickle cell disease** (★ test, do not give more iron); ongoing blood loss; malabsorption or coeliac disease; B12 or folate deficiency; chronic infection or inflammation; or a wrong diagnosis.
+11. ★ **100,000 IU at 9 months with the measles–rubella vaccine, then 200,000 IU every six months up to 5 years** (nine doses in India's programme). ★ The two earliest signs: ★ **night blindness** — ask the mother in the local word, as the child stumbles or stops playing at dusk — and ★ **Bitot's spots**, foamy white triangular patches on the white of the eye.
+12. ★ **Albendazole six-monthly from 12 months to 19 years** — in India, **200 mg (half a tablet) for 12–23 months and 400 mg from 24 months**, on **National Deworming Day (10 February and 10 August)**. ★ For a toddler the tablet must be ★ **chewed or crushed between two spoons and mixed with clean water, never swallowed whole**, and given after food. ★ Delay it: during the **acute stabilisation phase of severe acute malnutrition** (wait until about week 2), and in the ★ **first trimester of pregnancy**; also defer in a child being referred urgently for a severe classification.
+
+=== Unit 4 – Immunisation
+
+**What you will learn**
+
+By the end of this unit you will be able to:
+- Explain how vaccines work, what **herd immunity** means, and why coverage thresholds matter
+- Describe the **national immunisation schedule** and what each vaccine protects against
+- Maintain the **cold chain** and recognise a vaccine that must be discarded
+- Apply **safe injection practice** and correct waste disposal
+- Recognise, manage and report an ★ **AEFI (adverse event following immunisation)**
+- Distinguish ★ **true contraindications from the false ones that cause most missed opportunities**
+- Counsel a hesitant family, and describe **Mission Indradhanush**
+
+> **Why this matters to you** — ★ **Immunisation prevents an estimated 3.5 to 5 million deaths a year and is, after clean water, the most effective public-health intervention ever devised.** Yet most children who miss doses do not miss them because a family refused; they miss them because a health worker deferred a vaccine for a runny nose, because a vial was frozen, because nobody looked at the card, or because the family was never told the next date. ★ **Every one of those failures is in your control.**
+
+---
+
+**4.1 How vaccines work**
+
+A vaccine presents the immune system with a safe version or component of a pathogen so that the body produces antibodies and, crucially, ★ **memory cells** — and can then respond rapidly if it ever meets the real organism.
+
+**Types of vaccine**
+
+| Type | How it works | Examples |
+|---|---|---|
+| ★ **Live attenuated** | A weakened living organism; produces strong, long-lasting immunity, often from one or two doses | ★ **BCG, OPV, measles–rubella, rotavirus, varicella, yellow fever** |
+| **Inactivated (killed)** | The organism is killed; safe in immunocompromised people; usually needs boosters | ★ **IPV, whole-cell pertussis, hepatitis A, rabies, typhoid Vi** (polysaccharide) |
+| **Subunit / conjugate / toxoid** | Only a protein, polysaccharide or inactivated toxin | ★ **Hepatitis B, Hib, PCV, tetanus and diphtheria toxoid, HPV** |
+| **mRNA / viral vector** | Instructs the body's own cells to make an antigen | COVID-19 vaccines |
+
+★ **Live vaccines are the ones with special rules:** they must not be given to severely immunocompromised children or in pregnancy, and ★ **two live injectable vaccines must be given on the same day or at least 4 weeks apart.**
+
+**Herd (community) immunity**
+
+★ **When enough of a population is immune, transmission chains break and even unvaccinated people are protected** — the newborn too young for the vaccine, the child on chemotherapy, the person whose vaccine did not take.
+
+★ **The threshold depends on how infectious the disease is:**
+
+| Disease | ★ Coverage needed for herd immunity |
+|---|---|
+| ★ **Measles** (the most infectious) | ★ **~95 %** |
+| Pertussis | ~92–94 % |
+| Diphtheria | ~85 % |
+| Polio | ~80–86 % |
+| Rubella | ~83–85 % |
+
+★ **This is why measles is always the first disease to come back when coverage slips — it is the sentinel.** It is also why ★ **a 90 % coverage figure, which sounds excellent, is a failing grade for measles.**
+
+★ **Tetanus is the exception: there is no herd immunity**, because it is acquired from soil, not from other people. ★ **Every individual must be vaccinated for themselves.**
+
+---
+
+**4.2 The schedule and what each vaccine prevents**
+
+★ **The exact schedule is set nationally and changes — always work from your country's current schedule and your state's current circular, not from memory or from a textbook.** The structure below follows the WHO-recommended core and India's Universal Immunisation Programme.
+
+| When | Vaccines (India UIP) | Protects against |
+|---|---|---|
+| ★ **At birth** (within the first days) | ★ **BCG**, ★ **OPV-0 (birth dose)**, ★ **Hepatitis B birth dose (within 24 hours)** | TB meningitis and miliary TB; polio; hepatitis B (★ **mother-to-child transmission — the birth dose must be within 24 hours to work**) |
+| ★ **6 weeks** | ★ **Pentavalent-1**, ★ **OPV-1**, ★ **Rotavirus-1**, ★ **fIPV-1**, ★ **PCV-1** | Diphtheria, pertussis, tetanus, hepatitis B, Hib; polio; rotavirus diarrhoea; pneumococcal pneumonia and meningitis |
+| ★ **10 weeks** | ★ **Pentavalent-2, OPV-2, Rotavirus-2** | As above |
+| ★ **14 weeks** | ★ **Pentavalent-3, OPV-3, Rotavirus-3, fIPV-2, PCV-2** | As above |
+| ★ **9–12 months** | ★ **MR-1**, ★ **JE-1** (endemic districts), ★ **PCV booster**, ★ **Vitamin A 1st dose (100,000 IU)** | Measles and rubella; Japanese encephalitis |
+| ★ **16–24 months** | ★ **MR-2**, ★ **JE-2**, ★ **DPT booster-1**, ★ **OPV booster**, ★ **Vitamin A 2nd dose (200,000 IU)** | — |
+| ★ **5–6 years** | ★ **DPT booster-2** | — |
+| ★ **10 years and 16 years** | ★ **Td** | Tetanus and diphtheria |
+| **Pregnancy** | ★ **Td-1, Td-2 (or Td booster)** | ★ **Maternal and neonatal tetanus** |
+| 16–60 months | ★ Vitamin A doses 3–9, ★ **200,000 IU every 6 months** | — |
+
+★ **Key administration facts worth memorising:**
+
+| Vaccine | ★ Route and site | Dose |
+|---|---|---|
+| ★ **BCG** | ★ **Intradermal, left upper arm** (over the deltoid insertion) | 0.05 mL under 1 month; 0.1 mL over 1 month |
+| ★ **Hepatitis B birth dose** | ★ **Intramuscular, anterolateral thigh** | 0.5 mL |
+| ★ **OPV** | ★ **Oral — 2 drops** | 2 drops |
+| ★ **Rotavirus** | ★ **Oral** | 5 drops (per product) |
+| ★ **Pentavalent, PCV, fIPV, JE, DPT** | ★ **Intramuscular, anterolateral thigh** (★ **never the buttock** — sciatic nerve injury and poor absorption) | 0.5 mL (fIPV 0.1 mL ★ intradermal) |
+| ★ **MR** | ★ **Subcutaneous, right upper arm** | 0.5 mL |
+| ★ **Td** | ★ **Intramuscular, upper arm** | 0.5 mL |
+
+★ **BCG leaves a papule that ulcerates and heals with a scar over 6–12 weeks. This is normal and must not be treated with an antibiotic, squeezed, covered with a dressing, or painted with anything.** ★ **The absence of a scar does not reliably mean the vaccine failed, and routine re-vaccination for a missing scar is not recommended.**
+
+**Catch-up rules**
+
+★ **Never restart a schedule.** ★ **An interrupted schedule is resumed from where it stopped — no dose is wasted, however long the gap.** The minimum interval between doses must be respected (★ usually 4 weeks for the primary series), but there is no maximum interval.
+
+★ **Minimum ages matter too:** no dose of the primary series before 6 weeks of age; ★ **measles-containing vaccine not before 9 months** in routine schedules (★ earlier only in an outbreak, from 6 months, and that dose does **not** count — the routine two doses must still be given).
+
+★ **An unimmunised child presenting late can and should be started today.** Work out the catch-up schedule, give what can be given at this visit, and write the next date on the card.
+
+---
+
+**4.3 The cold chain**
+
+★ **A vaccine that has been stored at the wrong temperature may look perfectly normal and be completely useless. The child is then injected, recorded as immunised, and left unprotected.** The cold chain is not a logistics detail; it is part of the dose.
+
+★ **Storage temperatures:**
+
+| Level | ★ Temperature |
+|---|---|
+| ★ **Vaccine carrier / ILR at the session site** | ★ **+2 °C to +8 °C** |
+| Deep freezer (regional, for OPV and some others) | −15 °C to −25 °C |
+| ★ **Diluent** | ★ **Must be cooled to +2 to +8 °C before reconstitution — never a warm diluent** |
+
+★ **The critical distinction — which vaccines are damaged by freezing and which by heat:**
+
+| ★ **DAMAGED BY FREEZING — never place against an ice pack or in a freezer** | ★ **More sensitive to heat** |
+|---|---|
+| ★ **Hepatitis B** | ★ **OPV (the most heat-sensitive of all)** |
+| ★ **Pentavalent, DPT, Td, TT** | ★ **Measles / MR (after reconstitution especially)** |
+| ★ **IPV** | BCG (after reconstitution) |
+| ★ **PCV** | — |
+| ★ **Rotavirus (liquid)** | — |
+
+★ **Freezing is the commonest and least-noticed cold-chain failure.** ★ **Freeze-damaged pentavalent, hepatitis B, PCV or IPV is permanently inactivated — there is no way to recover it, and it cannot be detected by looking at the vial.** ★ **In a vaccine carrier, place conditioned ice packs around the sides and keep the freeze-sensitive vaccines in the centre, never touching the packs.**
+
+★ **Conditioning ice packs — the step most often skipped:** take the frozen pack out, leave it at room temperature until ★ **beads of water appear on the surface and the ice inside moves when shaken** (typically 30–60 minutes), then wipe and pack. ★ **An unconditioned, rock-hard ice pack will freeze the vaccine beside it.**
+
+★ **The vaccine vial monitor (VVM)** — a heat-sensitive square inside a circle, printed on the label:
+
+| ★ Stage | Appearance | Action |
+|---|---|---|
+| ★ **Stage 1** | ★ Inner square **lighter** than the outer ring | ★ **USE** |
+| ★ **Stage 2** | Inner square still lighter, but darker than before | ★ **USE — use these first** |
+| ★ **Stage 3** | ★ Inner square **matches** the outer ring | ★ **DISCARD** |
+| ★ **Stage 4** | ★ Inner square **darker** than the outer ring | ★ **DISCARD** |
+
+★ **The VVM records cumulative heat exposure only. It does NOT detect freezing.** For that, use the ★ **shake test**.
+
+★ **The shake test — for a suspected frozen freeze-sensitive vaccine (DPT, pentavalent, hep B, PCV, IPV, Td):** take the suspect vial and a vial of the same vaccine and batch that you know has never been frozen; shake both vigorously for 10–15 seconds; stand them side by side against good light and watch. ★ **A never-frozen vial stays smooth and cloudy. A frozen-and-thawed vial shows flakes or granules that sediment quickly, leaving a clearer liquid above, with a visible sediment line within 5–30 minutes.** ★ **If the suspect vial sediments faster than the control — discard it, and report the whole batch.**
+
+★ **Open vial policy:** multi-dose vials of ★ **OPV, pentavalent, hepatitis B, Td, PCV and IPV may be used for up to 28 days after opening**, provided the expiry has not passed, the VVM is in stage 1 or 2, the vial has been kept at +2 to +8 °C, the septum has not been submerged in water, and aseptic technique was used, and the ★ **date and time of opening are written on the vial.** ★ **Vaccines that must be DISCARDED within 4 HOURS of reconstitution, or at the end of the session, whichever is sooner: BCG, measles/MR, JE (live) and any reconstituted vaccine, plus rotavirus once opened per product instruction.**
+
+★ **Other cold-chain rules:** ILR and deep freezers stay plugged in with a dedicated socket and a ★ **twice-daily temperature log, morning and evening, including holidays**; ★ **no food, drink, drugs or specimens in a vaccine refrigerator**; keep the door closed and open it as little as possible; ★ **never store vaccine in the door shelves** (the warmest and most variable place); and ★ **in a power failure, keep the door closed and record the duration** — an ILR holds temperature for hours if unopened.
+
+---
+
+**4.4 Safe injection practice and waste**
+
+★ **An unsafe injection can transmit hepatitis B, hepatitis C and HIV, and an abscess from poor technique destroys a family's trust in immunisation for a generation.**
+
+★ **The rules:**
+
+- ★ **A new sterile syringe and a new sterile needle for every single injection**, from a sealed, in-date pack. ★ Use ★ **auto-disable (AD) syringes** wherever supplied — they lock after one use and cannot be reused.
+- ★ **Never reuse, never rinse, never "sterilise" a disposable syringe.**
+- ★ **Never leave a needle in a vial septum** between doses.
+- ★ **Never pre-fill syringes** in advance of the session.
+- ★ **Never mix two vaccines in one syringe**, and never use a vaccine as a diluent for another.
+- ★ **Use only the diluent supplied with that vaccine, by that manufacturer** — ★ **never water for injection, never saline, never another product's diluent.** ★ Deaths have occurred from reconstituting a vaccine with a muscle relaxant or with insulin stored nearby — ★ **read the ampoule label aloud before you draw it up.**
+- ★ Clean the skin with a ★ **clean dry swab or water** if visibly dirty; ★ **alcohol is not required for routine immunisation and must be allowed to dry completely if used, because wet alcohol inactivates live vaccine.**
+- ★ **Correct site and route** — anterolateral thigh for infants, ★ **never the buttock**; separate limbs or ★ **at least 2.5 cm apart** when giving two injections in the same limb; record which vaccine went where.
+- ★ **Do NOT recap the needle** (the commonest cause of needle-stick injury); ★ **drop the syringe with the needle attached straight into the hub cutter or puncture-proof sharps box immediately after use.**
+- ★ The sharps box is ★ **sealed and replaced when three-quarters full**, never emptied by hand, and disposed of per the national biomedical waste rules.
+- ★ **Report every needle-stick injury immediately**, wash the wound with soap and running water, ★ **do not squeeze or suck it**, and seek post-exposure assessment the same day.
+
+★ **Waste segregation (India's Bio-Medical Waste Management Rules, 2016):** ★ **sharps in a white translucent puncture-proof container**; ★ **plastic syringe barrels (needle cut) in red**; ★ **contaminated, soiled items and expired/discarded vaccine in yellow**; ★ **glass vials and ampoules in a blue container.** ★ **Never burn syringes in the open, never bury them unprotected, and never throw them in general waste where children or waste-pickers can reach them.**
+
+---
+
+**4.5 AEFI — adverse events following immunisation**
+
+★ **An AEFI is any untoward medical occurrence which follows immunisation and does not necessarily have a causal relationship with the vaccine.** The definition is deliberately broad: ★ **you report the event; the committee decides the cause.**
+
+★ **The five causality categories:**
+
+| Category | Meaning | Example |
+|---|---|---|
+| ★ **Vaccine product-related** | Caused by the vaccine itself | Fever after pentavalent; BCG lymphadenitis |
+| ★ **Vaccine quality defect** | A manufacturing fault | A contaminated batch |
+| ★ **Immunisation error (programme error)** | ★ **A preventable error in handling or administration — historically the largest avoidable category** | ★ Wrong diluent; non-sterile injection causing abscess; wrong route; wrong dose; frozen vaccine given |
+| ★ **Immunisation anxiety / stress response** | The injection event, not the vaccine | ★ Fainting in an adolescent; breath-holding in a toddler |
+| ★ **Coincidental** | Would have happened anyway | ★ A child who develops a fever from malaria the day after a vaccine |
+
+★ **Most reported AEFIs turn out to be coincidental — and that is exactly why reporting and investigation matter. An unexamined coincidence becomes a rumour, and a rumour becomes an outbreak.**
+
+**Minor AEFIs — expect them, and warn the family in advance**
+
+★ Fever under 38.5 °C; pain, redness and swelling at the site; irritability and crying; loss of appetite for a day; ★ a mild rash 5–12 days after measles-containing vaccine; ★ the normal BCG papule–ulcer–scar sequence over 6–12 weeks.
+
+★ **Management:** ★ **paracetamol only if the child is distressed**; a ★ **clean cool cloth** on the injection site; extra fluids and extra breastfeeding; normal feeding; reassurance. ★ **Never apply oil, turmeric paste, a hot compress or any poultice to an injection site, and never massage it** — this is a common practice and a cause of abscesses.
+
+★ **Serious AEFIs — report immediately and investigate:**
+
+- ★ **Death, hospitalisation, disability, a life-threatening event, or a cluster of cases**
+- ★ **Anaphylaxis** — within minutes to an hour
+- ★ **Injection-site abscess**
+- ★ **Sepsis or toxic shock**
+- ★ **Seizures, encephalopathy, persistent inconsolable screaming (over 3 hours), hypotonic-hyporesponsive episode**
+- ★ **Any event that alarms the community or generates a rumour**
+
+★ **Anaphylaxis — be ready at every session.** ★ **Every immunisation session must have an anaphylaxis kit with in-date adrenaline (1:1,000), syringes, and a written dose chart, and every vaccinator must know the dose without looking it up.**
+
+★ **Recognise it by Airway, Breathing or Circulation** — swollen tongue or throat, hoarseness, stridor, wheeze, difficulty breathing, sudden pallor and floppiness, collapse, or loss of consciousness, usually within minutes.
+
+★ **Act:** ★ **lie the child flat (never stand them up)**, ★ **give adrenaline 1:1,000 by deep intramuscular injection into the outer mid-thigh — 0.01 mL/kg, to a maximum of 0.5 mL** (commonly 0.1 mL under 1 year, 0.15–0.3 mL for a young child — ★ **follow your national chart**), ★ **call for emergency transport**, ★ **repeat after 5 minutes if there is no improvement**, start CPR if breathing stops, and ★ **send every child who received adrenaline to hospital even if they recover completely**, because a biphasic reaction can follow hours later.
+
+★ **Keep every child under observation for at least 30 minutes after immunisation.** ★ This single rule catches almost all anaphylaxis — and it is the rule most often skipped when a session is busy.
+
+★ **Reporting an AEFI:** report immediately by the fastest route; complete the ★ **case reporting form**; ★ **retain the vial, the diluent, the syringe, the batch numbers and the VVM status** and store them securely at +2 to +8 °C; record every other child who received the same batch; and ★ **do not stop the session or the batch on your own authority unless instructed — but do report at once.**
+
+★ **Talking to the family and the community after a serious AEFI:** ★ **go to the family in person and quickly**; express genuine sympathy without speculating on the cause; explain that an investigation will take place and what it involves; ★ **never say "it can't be the vaccine" before the investigation, and never blame the family**; keep them informed of the outcome. ★ **How a programme behaves in the 24 hours after a child is harmed determines the next decade of community trust.**
+
+---
+
+**4.6 Contraindications — true and false**
+
+★ **False contraindications are responsible for the majority of missed immunisation opportunities worldwide. More children are left unprotected by over-cautious health workers than by refusing parents.**
+
+★ **TRUE contraindications — few, and specific:**
+
+| Contraindication | Applies to |
+|---|---|
+| ★ **Severe allergic reaction (anaphylaxis) to a previous dose or to a vaccine component** | ★ That vaccine, permanently |
+| ★ **Severe immunodeficiency** — congenital, chemotherapy, high-dose steroids, ★ **symptomatic HIV with severe immunosuppression** | ★ **Live vaccines only** (BCG, OPV, MR, rotavirus, varicella) |
+| ★ **Pregnancy** | ★ **Live vaccines** (MR, varicella) — ★ **Td is not only safe but essential** |
+| ★ **Encephalopathy within 7 days of a previous pertussis-containing dose, with no other cause** | ★ Further **pertussis-containing** vaccine (use DT/Td instead) |
+| ★ **Intussusception — a previous episode, or an uncorrected congenital malformation of the gut** | ★ **Rotavirus vaccine** |
+| ★ **Severe acute illness with a high fever** | ★ **Defer only until the acute episode settles — days, not weeks — and give it then** |
+| ★ **Known HIV-positive infant with symptoms** | ★ **BCG** (per national policy) |
+
+★ **FALSE contraindications — GIVE THE VACCINE. Every one of these is a reason to immunise, not to defer:**
+
+- ★ **Minor illness: a cold, a cough, a runny nose, mild diarrhoea, low-grade fever (< 38.5 °C) — immunise today.**
+- ★ **The child is on an antibiotic.**
+- ★ **The child is malnourished** — ★ **malnutrition is a reason to immunise sooner, because the child is at far higher risk of dying from the disease.**
+- ★ **The child is breastfeeding, or the mother is pregnant.**
+- ★ **Prematurity or low birth weight** — ★ **immunise by chronological age, not corrected age; do not reduce the dose.**
+- ★ **A family history of seizures, allergy or an adverse event.**
+- ★ **A previous mild local or febrile reaction.**
+- ★ **Jaundice in the newborn** — ★ **the hepatitis B birth dose is still given.**
+- ★ **Mild eczema, asthma, hay fever, or any stable chronic condition** (heart disease, Down syndrome, cerebral palsy, epilepsy controlled).
+- ★ **An egg allergy** — not a contraindication to MR vaccine.
+- ★ **The child is about to have surgery, or has recently had one.**
+- ★ **An interrupted schedule** — ★ resume, never restart.
+- ★ **The child is over the "recommended" age** — give it anyway.
+- ★ **Recent exposure to an infectious disease.**
+- ★ **No immunisation card** — ★ **if there is no documented evidence, treat the child as unimmunised and start the schedule; an extra dose does no harm, a missed dose may kill.**
+
+★ **The one-sentence rule to take away: if a child is well enough to go home, they are well enough to be immunised.**
+
+---
+
+**4.7 Counselling and vaccine hesitancy**
+
+★ **Hesitancy is rarely ignorance. It is usually fear, a bad previous experience, a rumour from a trusted source, or an unanswered question — and it is almost never changed by being told the person is wrong.**
+
+★ **What works:**
+
+- ★ **Presume, don't ask.** ★ **"Aarav is due for three vaccines today"** achieves far higher uptake than "Would you like him to have his vaccines?" ★ This is the single most effective communication change a vaccinator can make.
+- ★ **Listen to the specific worry** and answer **that** — not a general lecture. Ask: "What have you heard?"
+- ★ **Never argue, never ridicule, never shame**, and never imply the parent does not love their child.
+- ★ **Acknowledge what is true** — vaccines do cause fever and a sore arm; a child did have a bad reaction once; the injection does hurt.
+- ★ **Use the family's own words and local examples** — the neighbour's child with polio, the measles outbreak in the next village.
+- ★ **Involve the trusted voice** — the ASHA, the anganwadi worker, the religious leader, the mother-in-law, the grandmother. ★ **In many Indian households the decision-maker is not the mother; find out who it is and talk to them.**
+- ★ **Tell them exactly what to expect**: which vaccines, where, the fever that may follow, the paracetamol, and ★ **the exact date of the next visit, written on the card and said aloud.**
+- ★ **Reduce the pain** — ★ **breastfeeding during or immediately before the injection substantially reduces infant pain**; skin-to-skin; holding the child upright against the parent; distraction for an older child; ★ **giving the most painful vaccine last**; and ★ **never lying to the child that it will not hurt.**
+- ★ **Follow up the defaulter.** A child who misses a date is a child to visit, not a line in a register.
+
+★ **Answering the three commonest fears, briefly:**
+
+| Fear | Reply |
+|---|---|
+| ★ "Vaccines cause autism" | ★ "That claim came from a study that was found to be fraudulent and was withdrawn, and the doctor lost his licence. Very large studies in many countries since then have found no link at all. ★ What is true is that measles itself causes brain damage in about one child in a thousand." |
+| ★ "He's too small / too sick for so many injections" | ★ "A baby meets thousands of germs every day; these three are a tiny addition to what his immune system already handles. ★ And a small or malnourished child is the one most likely to die of these diseases — which is why he needs them more, not less." |
+| ★ "The disease has gone, so why vaccinate?" | ★ "It has gone **because** we vaccinate. ★ Measles came back within a year in countries that stopped. Polio is a flight away. The protection only lasts as long as we keep doing it." |
+
+---
+
+**4.8 Mission Indradhanush and programme strategies**
+
+> **In India:** ★ **Mission Indradhanush (MI)** was launched in **December 2014** to reach the children the routine programme was missing. ★ **The name — "rainbow" — refers to the seven diseases originally targeted: diphtheria, pertussis, tetanus, polio, tuberculosis, measles and hepatitis B** (later expanded to include Hib, rotavirus, PCV, JE and rubella).
+>
+> ★ **The approach:** identify ★ **low-coverage, high-risk and "left-out, drop-out" pockets** — urban slums, migrant and construction-site populations, brick kilns, nomadic groups, tribal and forest areas, riverine and hard-to-reach villages, and areas with resistance — then run ★ **intensive, pre-planned rounds of a week or more each month for several consecutive months**, with ★ **head-counting surveys, due lists, microplanning, mobilisers, and a named vaccinator for each site.**
+>
+> ★ **Intensified Mission Indradhanush (IMI)** rounds since 2017 (IMI, IMI 2.0, IMI 3.0, IMI 4.0, IMI 5.0) have sharpened the focus onto districts and urban blocks with the weakest coverage, and ★ **IMI 5.0 (2023) specifically targeted measles–rubella elimination, including children up to 5 years.** ★ **The goal is to raise full immunisation coverage and keep it above 90 %.**
+>
+> ★ **Supporting systems:** ★ **U-WIN**, the digital immunisation registry that records every dose for every child and generates due lists and reminders; ★ **eVIN (Electronic Vaccine Intelligence Network)**, which tracks vaccine stock and cold-chain temperature in real time across the supply chain; ★ **the Mother and Child Protection (MCP) card** held by the family; ★ **fixed-day immunisation sessions at VHSNDs** (commonly Wednesdays and Saturdays) run by the ANM with the ASHA and anganwadi worker; and ★ **Pulse Polio** national immunisation days, which continue despite India's polio-free certification (★ **WHO certified the South-East Asia Region polio-free in March 2014**) because of the risk of importation.
+>
+> ★ **The practical lesson for a health worker:** ★ **the children who are missed are overwhelmingly the mobile, the migrant, the newly arrived and the newborn of a family that moved during pregnancy.** ★ **Ask every family whether they have moved, ask to see the card rather than asking whether the child is immunised, and record every child under 1 year in your area in the due list — including the ones who arrived last week.**
+
+---
+
+**Summary**
+
+- Vaccines create ★ **memory cells**; ★ **live vaccines (BCG, OPV, MR, rotavirus) have special rules** — not in severe immunodeficiency or pregnancy, and two live injectables ★ **same day or 4 weeks apart**.
+- ★ **Herd immunity needs ~95 % coverage for measles** — the sentinel disease. ★ **Tetanus has no herd immunity.**
+- Know the schedule and ★ **routes: BCG intradermal left arm; MR subcutaneous right arm; pentavalent/PCV/IPV intramuscular anterolateral thigh — never the buttock; OPV and rotavirus oral.**
+- ★ **Never restart an interrupted schedule — resume it.**
+- Cold chain ★ **+2 to +8 °C**; ★ **freezing destroys hepatitis B, pentavalent, PCV, IPV and Td invisibly**; ★ **condition ice packs**; ★ **VVM detects heat only — use the shake test for freezing**; ★ **open-vial 28 days for liquid multi-dose vaccines, 4 hours for anything reconstituted.**
+- ★ **One sterile syringe and needle per injection, AD syringes, no recapping, hub cutter, sealed sharps box; only the manufacturer's own diluent.**
+- ★ AEFI: report the event, don't judge the cause; ★ **immunisation error is the preventable category**; ★ **observe every child for 30 minutes**; ★ **adrenaline IM into the outer thigh, lie the child flat, never stand them up.**
+- ★ **True contraindications are few; false ones cause most missed doses.** ★ **Minor illness, antibiotics, malnutrition, prematurity, breastfeeding and a lost card are all reasons to immunise today.**
+- ★ Counsel by ★ **presuming ("Aarav is due for three vaccines today")**, listening to the specific fear, involving the real decision-maker, ★ **breastfeeding during the injection**, and ★ **writing and saying the next date.**
+- ★ **Mission Indradhanush** targets left-out and drop-out children in high-risk pockets through intensive planned rounds, supported by ★ **U-WIN and eVIN**.
+
+---
+
+**Check your understanding**
+
+1. What coverage is needed for measles herd immunity, and why is measles called the sentinel disease?
+2. Why does tetanus have no herd immunity?
+3. State the route and site for BCG, MR, pentavalent and OPV.
+4. A child missed the 10-week doses and arrives at 7 months. What do you do?
+5. Which vaccines are destroyed by freezing, and why is freezing more dangerous than heat in practice?
+6. Describe the VVM stages and state what the VVM cannot detect.
+7. Describe the shake test, step by step, and state what result means "discard".
+8. State the open-vial policy for pentavalent and for reconstituted measles vaccine.
+9. Name the five AEFI causality categories and say which is the preventable one.
+10. A child collapses with a swollen tongue two minutes after a vaccine. State your actions in order, with the drug, route and site.
+11. List eight false contraindications.
+12. Rewrite this as a presumptive statement: "Would you like Riya to have her vaccines today?" — and give two ways to reduce an infant's pain during the injection.
+
+**Answers**
+
+1. ★ **About 95 %.** Measles is the most infectious of the vaccine-preventable diseases (one case infects 12–18 susceptible people), so it needs the highest threshold — ★ **which means it is the first disease to return whenever coverage slips, making an outbreak the earliest visible warning that a programme is failing.** ★ A 90 % figure that sounds good is a failing grade for measles.
+2. ★ Because tetanus is acquired from **spores in soil, dust and manure, not from other people** — there is no person-to-person transmission chain to break. ★ **Every individual must be vaccinated for their own protection**, which is also why maternal Td in pregnancy is essential to prevent neonatal tetanus.
+3. ★ **BCG — intradermal, left upper arm** (0.05 mL under 1 month, 0.1 mL over). ★ **MR — subcutaneous, right upper arm**, 0.5 mL. ★ **Pentavalent — intramuscular, anterolateral thigh**, 0.5 mL (★ never the buttock). ★ **OPV — oral, 2 drops.**
+4. ★ **Resume the schedule from where it stopped — never restart.** Give the due doses today, respecting the minimum intervals (usually 4 weeks), work out a catch-up plan for the remainder, give any other vaccine, vitamin A or deworming due, ★ **write the next date on the card and say it aloud**, and record the child in the due list for follow-up.
+5. ★ **Hepatitis B, pentavalent, DPT, Td/TT, IPV, PCV and liquid rotavirus are destroyed by freezing** — permanently and irreversibly. ★ It is more dangerous in practice because ★ **freeze damage is invisible: the vial looks normal, the VVM does not detect it, and there is no warning** — so the child is injected, recorded as immunised and left unprotected. Heat damage, by contrast, is flagged by the VVM.
+6. ★ **Stage 1** — inner square lighter than the outer ring: **use**. ★ **Stage 2** — still lighter but darkening: **use, and use these first**. ★ **Stage 3** — inner square **matches** the outer ring: ★ **discard**. ★ **Stage 4** — inner square **darker** than the ring: ★ **discard**. ★ **The VVM records cumulative heat exposure only and cannot detect freezing.**
+7. ★ Take the suspect vial and a vial of the **same vaccine and batch known never to have been frozen** as a control. Shake both vigorously for 10–15 seconds. Stand them side by side against good light and watch. ★ **A never-frozen vial stays smooth and uniformly cloudy; a frozen-and-thawed vial shows flakes or granules that sediment quickly, leaving clearer liquid above, with a sediment line within 5–30 minutes.** ★ **If the suspect vial sediments faster than the control, discard it — and report the whole batch.**
+8. ★ **Pentavalent (a liquid multi-dose vial): usable for up to 28 days after opening**, provided it is in date, the VVM is stage 1 or 2, it has been kept at +2 to +8 °C, the septum was never submerged, aseptic technique was used, and ★ **the date and time of opening are written on the vial.** ★ **Reconstituted measles/MR: discard within 4 hours of reconstitution or at the end of the session, whichever is sooner** — the same applies to BCG and live JE.
+9. ★ **Vaccine product-related; vaccine quality defect; immunisation error (programme error); immunisation anxiety/stress response; and coincidental.** ★ **Immunisation error is the preventable one** — wrong diluent, non-sterile injection, wrong route, wrong dose, or a frozen vaccine given — and it is the category a health worker directly controls.
+10. ★ **Anaphylaxis.** ★ (1) **Lie the child flat**, legs raised — ★ **never stand them up or walk them**. (2) ★ **Give adrenaline 1:1,000 by deep intramuscular injection into the outer mid-thigh, 0.01 mL/kg up to a maximum of 0.5 mL** (commonly 0.1 mL under 1 year), noting the time. (3) ★ **Call for emergency transport.** (4) ★ **Repeat the dose after 5 minutes if there is no improvement.** (5) Start CPR if breathing stops. (6) ★ **Send the child to hospital even if fully recovered**, because of biphasic reactions. (7) ★ **Retain the vial, diluent, syringe and batch number**, report the AEFI immediately and complete the form.
+11. Any eight of: ★ a cold, cough, runny nose, mild diarrhoea or low-grade fever; ★ the child is on an antibiotic; ★ malnutrition; ★ prematurity or low birth weight; ★ breastfeeding, or the mother being pregnant; ★ a family history of seizures or allergy; ★ a previous mild local or febrile reaction; ★ newborn jaundice; ★ stable chronic conditions (asthma, eczema, epilepsy controlled, cerebral palsy, Down syndrome, heart disease); ★ egg allergy for MR; ★ an interrupted schedule; ★ being over the recommended age; ★ recent exposure to an infectious disease; ★ no immunisation card.
+12. ★ **"Riya is due for three vaccines today — I'll get them ready."** ★ Pain reduction: ★ **breastfeed during or immediately before the injection** (substantially reduces infant pain); ★ hold the child upright, skin-to-skin against the parent; also acceptable: ★ **give the most painful vaccine last**, distract an older child, and ★ **never tell the child it will not hurt.**
+
+=== Unit 5 – Child Safety & Protection
+
+**What you will learn**
+
+By the end of this unit you will be able to:
+- Identify the major causes of **unintentional injury** in children and counsel families on prevention
+- Manage **poisoning** correctly, including what must never be done
+- Recognise the signs of **child abuse and neglect** in a clinical setting
+- State the **rights of the child** and what they require of a health worker
+- Report a concern through the correct route, including ★ **Childline 1098** and the ★ **POCSO** mandatory duty
+- Record and hand over a safeguarding concern professionally
+
+> **Why this matters to you** — ★ **Injury is now among the leading causes of death in children over the age of one, and in many countries it has overtaken infectious disease.** A child survives pneumonia at six months and drowns in an open water tank at eighteen. And some of the injuries you will see were not accidents at all. ★ **A health worker is often the only outsider who sees a child's body, hears the family's explanation, and can compare the two.** That position carries a duty, and in India it carries a statutory one.
+
+---
+
+**5.1 Injury prevention**
+
+★ **"Accident" is the wrong word. Injuries are predictable and preventable events** — which is why professionals say *injury*, not *accident*. The pattern of injury follows development precisely: a child is injured by whatever they have just learned to do.
+
+| Age | New skill | ★ Typical injury |
+|---|---|---|
+| 0–4 months | Wriggling, rolling | ★ Falls from a bed, cot or lap; being dropped; suffocation in bedding |
+| 4–8 months | Rolling, grasping, mouthing | ★ **Choking, falls, burns from hot drinks and tipped vessels** |
+| 8–18 months | Crawling, cruising, walking | ★ **Burns and scalds, falls down stairs, drowning in buckets, poisoning, electrical sockets** |
+| 18 months–3 years | Running, climbing, opening | ★ **Poisoning, drowning, road injury, falls from height, button batteries** |
+| 3–5 years | Independence, playing outside | ★ **Road injury, drowning, burns, animal bites, playground falls** |
+| 5+ years | Range, bicycles, water | ★ **Road injury, drowning, sport and bicycle injury** |
+
+★ **The six big killers of children by injury, worldwide: road traffic injury, drowning, burns, falls, poisoning and suffocation.**
+
+**Drowning**
+
+★ **Drowning is silent and fast. A child can drown in 20 seconds and in as little as 5 cm of water — a bucket, a drain, a water drum, a bathtub, a washing machine, a pond.** There is no splashing and no shouting.
+
+★ **Prevention:** ★ **never leave a child alone in or near water for any length of time, not even for a few seconds and not in the care of an older child**; ★ **empty buckets, tubs and basins immediately after use and store them upside down**; ★ **cover and lock water tanks, drums, sumps and wells**; fence ponds and pools; ★ **teach swimming and water safety from about 4 years**; use life jackets on boats; ★ **supervise bathing with an adult's hands on the child at all times.**
+
+> **In India:** ★ Drowning is a leading cause of child death and is grossly under-recorded. The specific Indian risks are ★ **open household water-storage vessels (drums, ghadas, buckets, sumps), uncovered overhead and underground tanks, open wells and borewells, village ponds and tanks, irrigation canals, rivers in spate during the monsoon, flooded paddy fields, and bathing or washing clothes at a ghat with a toddler alongside.** ★ **Open and abandoned borewells have killed many Indian children** — by law they must be capped and the pit filled; reporting an uncovered borewell is a legitimate act of child protection.
+
+**Burns and scalds**
+
+★ **Most childhood burns are scalds from hot liquids in the kitchen, and most happen in the presence of an adult.**
+
+★ **Prevention:** ★ **a "kitchen-free zone" or a barrier for under-5s**; ★ **turn pan handles inward**; ★ **never carry a hot drink while carrying a child, and never drink tea with a child on your lap**; ★ **keep hot vessels, pressure cookers and kettles away from table edges, and remove tablecloths a toddler can pull**; set hot-water taps to ★ **≤ 46 °C**; ★ **never leave a child alone with a lit stove, a candle, a diya, a kerosene lamp or a heater**; keep matches and lighters locked away; ★ **cook on a raised platform rather than a floor-level chulha where possible**; ★ test bathwater with your elbow or wrist before every bath.
+
+★ **First aid for a burn:** ★ **cool with cool running water for 20 minutes** (effective up to 3 hours after the injury); remove clothing and jewellery from the area unless stuck; ★ **cover with cling film laid lengthways, or a clean non-fluffy cloth**; keep the rest of the child warm; give pain relief; and ★ **refer any burn that is deep, larger than the child's palm, circumferential, or on the face, hands, feet, genitals or a joint — and any burn in an infant.** ★ **Never apply ice, butter, ghee, oil, toothpaste, turmeric, mud, ink, egg white, or any leaf or paste; never burst a blister; never use cotton wool.**
+
+> **In India:** ★ **Festival burns (Diwali crackers, diyas, Holi bonfires, Lohri) and kerosene and stove burns** are major seasonal causes; ★ **the practice of applying toothpaste, turmeric, ghee, ink or cow dung to a burn is widespread and causes infection and deeper injury** — ★ **say explicitly: only cool running water, then a clean cloth or cling film, then come to the health centre.** ★ **Never apply anything to a burn in a child who may later need a skin graft.**
+
+**Road traffic injury**
+
+★ **Prevention:** ★ **a correctly fitted, rear-facing car seat for as long as the seat allows, then forward-facing with a harness, then a booster — ★ never a child under 12 or under 135 cm in the front seat, and never a child on an adult's lap**; ★ **a correctly fitted helmet on a bicycle and on any two-wheeler**; ★ **hold hands near any road, and never let a child under about 10 cross alone**; ★ **supervise on the street side of the pavement**; ★ **never let a child play in a driveway or behind a reversing vehicle**; ★ **never leave a child alone in a parked vehicle** (heat and strangulation risk).
+
+> **In India:** ★ **Since 2022, a helmet is legally required for a child aged 9 months to 4 years riding pillion on a two-wheeler, with a speed limit of 40 km/h and a safety harness** — a rule widely unknown and widely ignored. ★ **Children are routinely carried standing in front of the rider, held on a lap in the front seat of a car, and transported unbelted in overcrowded school autos and vans.** ★ Counsel on it every time; it is the cheapest life you will ever save.
+
+**Falls**
+
+★ **Prevention:** ★ **never leave a baby unattended on a bed, sofa, table or changing surface — keep one hand on them always**; ★ **stair gates top and bottom**; ★ **window restrictors on any window above the ground floor, and furniture moved away from windows and balconies**; ★ **balcony railings with vertical bars under 6.5 cm apart and nothing climbable against them**; ★ **anchor televisions and heavy furniture to the wall**; ★ **no baby walkers** (banned or discouraged in many countries — they cause falls, give a child access to hazards, and do not help walking); and soft surfaces under play equipment.
+
+> **In India:** ★ **Falls from balconies, flat roofs, open terraces, open stairwells and unguarded multi-storey windows are a major and growing urban injury**, and ★ **falls from a charpoy, a cot or a parent's arms during sleep are common.** ★ **Ask directly about the balcony and the terrace at every home visit with a toddler.**
+
+**Choking and suffocation**
+
+★ **Prevention:** ★ **nothing smaller than a toilet-roll tube (about 3.2 cm) within a child under 3's reach**; ★ **no whole nuts, popcorn, hard sweets, raw carrot sticks, whole grapes or chunks of apple before about 4 years** — ★ **cut grapes lengthways into quarters**; ★ **always seat the child to eat, with an adult present, and never let a child eat while running, lying down, laughing or in a moving vehicle**; ★ **button batteries and small magnets secured** (★ a swallowed button battery can burn through the oesophagus within two hours — ★ **this is an emergency, go to hospital immediately, do not induce vomiting, do not give food or drink**); ★ no cords, strings, ribbons or necklaces on a sleeping baby; ★ **nothing in the cot under 12 months**; ★ no plastic bags or balloons within reach (★ **a burst balloon is the commonest fatal toy choking object**).
+
+**Animal bites**
+
+★ **Wash the wound immediately with soap and running water for at least 15 minutes**, apply an antiseptic, do **not** suture it immediately, and ★ **seek medical care the same day for rabies post-exposure prophylaxis and tetanus assessment.** ★ **Never apply chilli, turmeric, oil, mud or herbal paste to a bite, and never cauterise it.** ★ **Rabies is virtually 100 % fatal once symptoms appear and virtually 100 % preventable with prompt washing and vaccination** — ★ **wash and go, every single time, including for a lick on broken skin and for any bat contact.**
+
+---
+
+**5.2 Poisoning**
+
+★ **Most childhood poisoning happens in the home, in the presence of an adult, with a product the family uses every day.**
+
+**The common agents** — ★ **kerosene and other hydrocarbons; cleaning products, bleach, acid and drain cleaner; pesticides and rodenticides; ★ medicines, above all iron tablets, paracetamol, and the family's own prescribed drugs; button batteries; plants and seeds; naphthalene balls; and alcohol.**
+
+★ **Prevention — say these to every family:**
+
+- ★ **Everything in a locked or high, out-of-reach cupboard** — medicines, cleaning products, pesticides, kerosene
+- ★ **NEVER decant kerosene, pesticide, acid or any chemical into a water, soft-drink or medicine bottle.** ★ **This single practice causes a large share of serious Indian childhood poisonings** — a child drinks from a familiar bottle.
+- ★ Keep everything in its ★ **original, labelled container** with the cap closed
+- ★ **Never call medicine "sweets" or "toffee" to persuade a child to take it**
+- ★ Dispose of old medicines; do not keep leftovers
+- ★ Keep handbags and visitors' bags out of reach (★ a grandmother's handbag is a classic source)
+- ★ Teach "never eat or drink anything unless an adult gives it to you"
+- ★ Display the **emergency and poison-centre number** where it can be seen
+
+★ **FIRST AID FOR POISONING — what to DO:**
+
+1. ★ **Remove the child from the source**; take the container and anything left of the substance **with you**.
+2. ★ **Identify what, how much, and when** if you can — and do not delay going for help to find out.
+3. ★ **Skin or eye contact:** remove contaminated clothing and ★ **irrigate the skin, or the eye, with running water for at least 15–20 minutes.**
+4. ★ **Inhaled:** move into fresh air.
+5. ★ **Keep the child's airway open; place an unconscious child in the recovery position; be ready to give CPR.**
+6. ★ **Go to hospital immediately, with the container.**
+
+★ **FIRST AID FOR POISONING — what must NEVER be done:**
+
+- ★ **NEVER induce vomiting** — not with salt water, not with mustard, not with your fingers, not with syrup of ipecac. ★ **A corrosive burns the oesophagus a second time on the way up, and a hydrocarbon such as kerosene is aspirated into the lungs and causes a chemical pneumonitis that is often what kills the child.**
+- ★ **NEVER give milk, ghee, butter, oil or any fatty drink** — ★ fats **increase** the absorption of many poisons, including kerosene and pesticides, and the belief that milk "neutralises poison" is both widespread and dangerous.
+- ★ **NEVER give a "neutralising" acid or alkali** — never vinegar or lemon for an alkali, never soda for an acid. The reaction generates heat and worsens the burn.
+- ★ **NEVER give anything by mouth to a drowsy, convulsing or unconscious child.**
+- ★ **NEVER wait to see whether symptoms develop.**
+
+★ **Kerosene specifically** — ★ **do not induce vomiting, do not give milk or oil, keep the child upright, and go to hospital.** The danger is aspiration into the lungs, not the stomach.
+
+> **In India:** ★ **Kerosene remains among the commonest agents of childhood poisoning**, followed by household chemicals, pesticides (★ organophosphates in agricultural households), rodenticides and medicines. ★ The decanting of kerosene and pesticide into reused drinking-water and cold-drink bottles is the single most important habit to change. ★ **National poison information: AIIMS National Poisons Information Centre, New Delhi — 1800-116-117 (toll-free, 24 hours)**; ★ emergency ambulance ★ **108 / 102**; ★ **national emergency number 112.** ★ Write these on the family's wall or card.
+
+---
+
+**5.3 Recognising child abuse and neglect**
+
+★ **Every health contact is a safeguarding opportunity, because you see what others do not: the child undressed, the growth chart, the attendance record and the explanation.**
+
+**The four categories** — ★ **physical abuse, emotional (psychological) abuse, sexual abuse and neglect** (covered in full in *Child Safety, Hygiene & Paediatric First Aid*, Unit 5). What follows is what shows up clinically.
+
+★ **Physical signs that must raise a concern:**
+
+| Finding | Why |
+|---|---|
+| ★ **Any bruise in a baby who is not yet mobile** | ★ **"Those who don't cruise rarely bruise"** — a non-mobile infant cannot bruise itself; this requires urgent explanation |
+| ★ Bruises on **protected sites** — cheeks, ears, neck, inner arms, inner thighs, buttocks, genitals, back of the trunk | Accidental bruises fall on bony prominences: shins, knees, forehead, elbows |
+| ★ Bruising in the **shape of an implement** — a hand, a belt, a buckle, a cord loop, fingertip grip marks | A pattern implies an object |
+| ★ Burns with **sharp, clear edges** — a glove or stocking distribution, a doughnut-shaped buttock scald, small round cigarette burns, symmetrical burns | Accidental scalds splash with irregular, tapering edges |
+| ★ **Fractures in an infant**, multiple fractures of differing ages, rib fractures, spiral long-bone fractures | Rare without major force |
+| ★ **A torn frenulum, or injuries inside the mouth, in a baby** | Associated with forced feeding or a blow |
+| ★ **Retinal haemorrhage, subdural haemorrhage and an altered conscious level in an infant** | ★ **Abusive head trauma (shaken baby) — a medical emergency and a protection emergency** |
+| ★ **Delay in seeking care**, or a history that is vague, inconsistent, changes between tellings, blames a sibling or a pet, or ★ **does not match the child's developmental stage** | ★ **The history is as much evidence as the injury** — a "rolled off the bed" story in a 2-month-old who cannot roll is the finding |
+
+★ **Signs of neglect:** ★ **faltering growth with no medical cause that recovers in hospital**; persistent hunger and food-seeking; being dirty, smelly or inappropriately dressed; ★ **severe untreated nappy rash, scabies, lice or skin infection**; untreated dental decay; ★ **repeatedly missed immunisations, clinic appointments and follow-ups**; ★ **failure to collect or give prescribed medicine**; being left alone or with an unsuitable carer; and repeated accidental injuries suggesting inadequate supervision.
+
+★ **Signs that may suggest sexual abuse:** ★ **genital or anal injury, bleeding, discharge, pain or itching with no adequate explanation**; a ★ **sexually transmitted infection** or pregnancy in a child; pain on passing urine or stool; recurrent urinary infection; ★ **sexual knowledge, language or behaviour beyond the child's age**; fear of a particular person or place; and ★ **regression, withdrawal, self-harm or a sudden change in behaviour.**
+
+★ **Safeguarding concerns in a health setting specifically:**
+
+- ★ **Fabricated or induced illness** — a carer who reports symptoms no one else observes, seeks repeated invasive investigation, is unusually at ease on the ward, or whose child improves when separated
+- ★ **Repeated attendance at different facilities** to avoid recognition ("doctor shopping")
+- ★ **Refusal of clearly necessary treatment** or immunisation to the child's serious detriment
+- ★ **Discrimination between children in the family** — one child brought late, fed less, or not immunised; ★ **in India most often a girl child**
+- ★ **A disclosure by the child**
+
+★ **What a health worker must NOT do:** ★ **never undress a child, examine the genital or anal area, part the buttocks, or photograph a child in order to "check" a suspicion** — that is a medical examination carried out by an authorised doctor under the correct legal procedure. ★ **Record what you saw incidentally in the course of ordinary care, and refer.** ★ **Never confront the suspected person, never investigate, never interrogate the child, and never delay because you are "not certain".**
+
+★ **You need a concern, not proof.** The threshold is ★ **"reasonable cause to suspect"**.
+
+---
+
+**5.4 Rights of the child**
+
+★ The ★ **UN Convention on the Rights of the Child (UNCRC), 1989** — ratified by India in **1992** — is the framework. Its four general principles:
+
+| Principle | Article | Meaning |
+|---|---|---|
+| ★ **Non-discrimination** | 2 | Every child, regardless of sex, caste, religion, disability, birth or status |
+| ★ **Best interests of the child** | 3 | ★ **The child's best interests are a primary consideration in every decision** |
+| ★ **Right to life, survival and development** | 6 | Including health, nutrition and a safe environment |
+| ★ **Respect for the views of the child** | 12 | ★ **The child is heard, according to age and maturity** |
+
+★ **Rights particularly relevant to a health worker:** the ★ **highest attainable standard of health and access to health care (Article 24)**, including nutrition, clean water and primary care; ★ **protection from all forms of violence, abuse and neglect (Article 19)**; protection from exploitation and harmful work (32); ★ **protection from sexual abuse and exploitation (34)**; the rights of children with disabilities (23); education (28); ★ **play and leisure (31)**; and the right to an identity and to birth registration (7–8).
+
+★ **What this requires of you in practice:**
+
+- ★ **Treat every child the same** — no discrimination by sex, caste, religion, disability or the family's ability to pay
+- ★ **Speak to the child, not only about them** — explain what you are doing, in words they understand, and ask their consent for ordinary procedures from the age at which they can give it
+- ★ **Privacy and dignity** during examination — a screen, a chaperone, the minimum exposure, and an explanation first
+- ★ **Confidentiality**, with the one safeguarding override
+- ★ **Pain is treated, not dismissed** — children's pain is systematically under-treated
+- ★ **Never use force, restraint, threats or deception** to carry out a procedure; prepare and explain instead
+- ★ **A child's refusal is heard and addressed**, even where a parent consents
+- ★ **Advocate** — for the immunisation, the referral, the school place, the disability certificate, the birth registration
+
+> **In India:** The legal framework is ★ **the Constitution (Articles 21A, 23, 24, 39(e)–(f), 45)**; ★ **the Juvenile Justice (Care and Protection of Children) Act, 2015** — which defines a ★ **"child in need of care and protection"** and creates the ★ **Child Welfare Committee (CWC)** in every district, and whose ★ **Section 75 makes cruelty to a child punishable by up to three years' imprisonment**; ★ **POCSO, 2012**; the ★ **Right to Education Act, 2009**; the ★ **Prohibition of Child Marriage Act, 2006**; the ★ **Child Labour (Prohibition and Regulation) Amendment Act, 2016**; and the ★ **Rights of Persons with Disabilities Act, 2016**. ★ **The National and State Commissions for Protection of Child Rights (NCPCR / SCPCR)** monitor and receive complaints. ★ The ★ **PC-PNDT Act, 1994** prohibits prenatal sex determination — ★ **a health worker who is asked to reveal or arrange sex determination must refuse and report it; disclosing fetal sex is a criminal offence.**
+
+---
+
+**5.5 Reporting duties and the route**
+
+★ **In India, reporting child sexual abuse is not optional.**
+
+★ **POCSO Act, 2012, Section 19** — ★ **any person who has apprehension that an offence under the Act is likely to be committed, or knowledge that one has been committed, must report it** to the ★ **Special Juvenile Police Unit (SJPU)** or the ★ **local police**. ★ **Section 21 makes failure to report a punishable offence** — imprisonment up to six months or a fine, and ★ **up to one year for a person in charge of a company or an institution.** ★ **Section 23 protects the child's identity: a child victim must never be named, photographed, or identified by school, address or family in any medium** — doing so is a separate offence.
+
+★ **Additional duties under POCSO:** the police must record the report in simple language, read it back to the informant, and ★ **refer the child for care, protection and medical examination within 24 hours**; a medical examination of a girl child is conducted by ★ **a woman doctor, in the presence of a person the child trusts**, and ★ **no consent of a magistrate is needed for emergency medical care** — ★ **a hospital must not refuse or delay treatment for want of a police report or an FIR.**
+
+★ **The route — in order:**
+
+1. ★ **If the child is in immediate danger or needs urgent medical care — treat and call emergency services first.** ★ **Medical care is never delayed for a police formality.**
+2. ★ **Report the same day** to the designated person in your facility (the medical officer, the hospital child-protection focal point) and to ★ **the police / SJPU where POCSO applies** — ★ **and if the concern is about the parent or carer, do not tell them.**
+3. ★ **Call Childline 1098** where you need guidance, or where the child needs care and protection rather than a criminal investigation.
+4. ★ **Record it** — in the child's own words, with the date, time, place, who was present, and what you observed. Sign and date it.
+5. ★ **Refer the child** for medical examination and for CWC assessment as the route requires.
+6. ★ **Escalate if nothing happens.** ★ **Your duty does not end with telling one person.** Go above — to the medical superintendent, the CWC, the District Child Protection Unit, the SJPU, NCPCR/SCPCR, or Childline — and record every step.
+
+★ **The numbers to know by heart:**
+
+| Service | ★ Number |
+|---|---|
+| ★ **Childline — child in need of care and protection** | ★ **1098** |
+| ★ **National emergency** | ★ **112** (or police 100) |
+| ★ **Ambulance** | ★ **108 / 102** |
+| ★ **Women and child helpline** | ★ **181** |
+| ★ **Cyber crime (online abuse, CSAM)** | ★ **1930** / cybercrime.gov.in |
+| ★ **National Poisons Information Centre (AIIMS)** | ★ **1800-116-117** |
+| ★ **NCPCR POCSO e-Box** | ncpcr.gov.in |
+
+★ **Responding to a disclosure — the rules, in short** (the full method is in *Child Safety, Hygiene & Paediatric First Aid*, Unit 5): ★ **listen; believe; stay calm; never promise secrecy; never ask leading questions; use "Tell me… Explain… Describe…"; record in the child's exact words; report the same day; never confront the alleged abuser.** ★ **A leading question can make a prosecution impossible, which leaves the child unprotected.**
+
+---
+
+**Summary**
+
+- ★ **Injuries are predictable, not accidental**, and follow the child's development: ★ **road injury, drowning, burns, falls, poisoning and suffocation** are the six big killers.
+- ★ **A child can drown in 5 cm of water in 20 seconds, silently** — ★ **empty buckets, cover tanks and wells, cap borewells, and never leave a child near water.**
+- Burns: ★ **cool running water for 20 minutes, cling film or a clean cloth** — ★ **never ice, butter, ghee, oil, toothpaste, turmeric or any paste, and never burst a blister.**
+- Road: ★ **car seat, helmet (★ legally required in India for pillion children 9 months–4 years), hold hands, never a child in the front seat or on a lap, never alone in a parked car.**
+- Choking: ★ **nothing under 3.2 cm, no whole nuts or grapes, quarter grapes lengthways, always seated to eat** — ★ **a swallowed button battery is a hospital emergency within two hours.**
+- Bites: ★ **wash with soap under running water for 15 minutes and go the same day for rabies prophylaxis** — ★ **nothing applied to the wound.**
+- Poisoning: ★ **take the container, irrigate skin and eyes 15–20 minutes, recovery position, go to hospital** — ★ **NEVER induce vomiting, NEVER give milk, ghee or oil, NEVER neutralise, NEVER give anything by mouth to a drowsy child.** ★ **Never decant kerosene or pesticide into a drink bottle.**
+- Abuse: ★ **any bruise in a non-mobile baby**; protected-site and patterned injuries; sharp-edged burns; infant fractures; ★ **a history that changes or does not fit the child's development**; and ★ **retinal plus subdural haemorrhage in an infant = abusive head trauma.** ★ **Never examine the genital area or photograph a child to check a suspicion.**
+- Neglect: ★ **faltering growth that recovers in hospital, missed immunisations and appointments, untreated skin and dental disease, and discrimination between children.**
+- Rights: ★ **non-discrimination, best interests, survival and development, and the child's own views** — in practice: speak to the child, treat their pain, protect their privacy, never use force, and advocate.
+- ★ **POCSO Section 19 makes reporting mandatory and Section 21 makes silence an offence; Section 23 protects the child's identity.** ★ **Treat first, report the same day, record in the child's words, never tell the suspected person, and escalate if nothing happens.**
+- ★ **1098, 112, 108/102, 181, 1930, 1800-116-117.**
+
+---
+
+**Check your understanding**
+
+1. Why do professionals say "injury" rather than "accident"?
+2. How little water can a child drown in, how long does it take, and what makes drowning hard to notice?
+3. A toddler pulls a pan of hot dal onto herself. State the first aid in order, and four things that must never be applied.
+4. What is the Indian law on children riding pillion on a two-wheeler?
+5. A 2-year-old is found with an open bottle of kerosene. State what you do and the three things you must never do.
+6. Why is milk the wrong thing to give in poisoning?
+7. A 3-month-old has two bruises on the cheek. The mother says he rolled into the cot bars. What is your concern and what do you do?
+8. Give three features of a burn, and three features of a history, that suggest inflicted injury.
+9. Name four signs of neglect visible in a health setting.
+10. State the four general principles of the UNCRC and two things each requires of a health worker.
+11. Under POCSO, what are the duties created by Sections 19, 21 and 23?
+12. A mother asks you to arrange a scan to find out the sex of her fetus. What do you do?
+
+**Answers**
+
+1. ★ Because "accident" implies chance and unpredictability, whereas childhood injuries are ★ **predictable from the child's developmental stage and preventable by changing the environment.** The word "accident" discourages prevention and shifts blame onto fate or onto the parent; "injury" keeps the focus on the modifiable hazard.
+2. ★ **As little as 5 cm — a bucket, a basin, a drain, a bathtub — and in as little as 20 seconds.** ★ It is hard to notice because ★ **drowning is silent**: a drowning child cannot call out or splash, because the airway is occupied with trying to breathe. There is no shouting, so an adult a few metres away hears nothing.
+3. ★ **Cool with cool running water for 20 minutes** (effective up to 3 hours later); remove clothing and jewellery from the area unless stuck to the skin; ★ **cover with cling film laid lengthways or a clean non-fluffy cloth**; keep the rest of the child warm; give pain relief; ★ **refer** (any burn in an infant, or deep, larger than the child's palm, circumferential, or on face, hands, feet, genitals or a joint). ★ **Never apply:** ice, butter/ghee/oil, toothpaste, turmeric, mud, ink, egg white, cow dung or any leaf or paste — and ★ never burst a blister or use cotton wool.
+4. ★ Since 2022, a child aged ★ **9 months to 4 years** carried as a pillion passenger must wear a ★ **crash helmet (or a child-sized helmet) and be secured with a safety harness, and the two-wheeler must not exceed 40 km/h.** ★ In practice it is widely unknown and ignored — counsel on it at every contact.
+5. ★ **Do:** remove the child from the source; ★ **take the container with you**; keep the child **upright**, maintain the airway, place an unconscious child in the recovery position; ★ **go to hospital immediately.** ★ **Never:** ★ **induce vomiting** (kerosene is aspirated into the lungs on the way up and causes a chemical pneumonitis, which is often what kills); ★ **give milk, ghee or oil** (fats increase absorption); ★ **give anything by mouth to a drowsy or unconscious child** — and never wait to see whether symptoms develop.
+6. ★ Because the belief that milk "neutralises" poison is false, and ★ **fat actually increases the absorption of many poisons, including kerosene and organophosphate pesticides.** It also fills the stomach, raising the risk of vomiting and aspiration, and delays the journey to hospital.
+7. ★ **Concern: a bruise in a baby who is not yet mobile** — ★ "those who don't cruise rarely bruise" — and ★ **the explanation does not match the child's developmental stage**, because a 3-month-old cannot roll into the bars. ★ **Do:** record exactly what you see (site, size, colour, number) and the mother's exact words in quotation marks; ★ **do not undress to search, examine the genital area or photograph the child**; ★ **do not confront or accuse**; ★ refer the same day to the medical officer and the child-protection route for medical assessment; ★ do not tell the family you are reporting if the concern is about them; write and sign the record.
+8. ★ **Burn features:** sharply demarcated edges; a glove or stocking distribution on hands or feet; a doughnut-shaped sparing of the buttocks (forced immersion); small round uniform burns (cigarette); symmetrical burns on both limbs; the shape of an implement. ★ **History features:** ★ **delay in seeking care**; an account that is vague or changes between tellings; blaming a sibling or a pet; ★ **an explanation incompatible with the child's developmental stage**; inconsistency between two carers' accounts; or no explanation at all.
+9. Any four of: ★ **faltering growth with no medical cause that recovers in hospital**; persistent hunger and food-seeking; dirty, smelly or inappropriate clothing; ★ **severe untreated nappy rash, scabies, lice or skin infection**; untreated dental decay; ★ **repeatedly missed immunisations, appointments and follow-ups**; prescribed medicine never collected or given; repeated injuries from inadequate supervision; ★ **discrimination between siblings** in feeding, care-seeking or schooling.
+10. ★ **Non-discrimination (Art. 2)** — treat every child identically regardless of sex, caste, religion, disability or ability to pay; actively look for discrimination within a family. ★ **Best interests (Art. 3)** — the child's interest is the primary consideration in every decision, above family convenience or institutional preference; advocate for the referral or treatment the child needs. ★ **Survival and development (Art. 6)** — immunise, treat, feed, refer, and address the environment. ★ **Respect for the child's views (Art. 12)** — ★ **speak to the child and explain procedures in words they understand; hear and address a child's refusal rather than using force.**
+11. ★ **Section 19 — mandatory reporting:** any person with apprehension that an offence is likely, or knowledge that one has occurred, must report it to the SJPU or local police. ★ **Section 21 — failure to report is itself an offence**, punishable with up to six months' imprisonment or a fine, and ★ **up to one year for a person in charge of an institution.** ★ **Section 23 — protection of identity:** the child victim must never be named, photographed, or identified by school, address or family in any medium; breach is a separate offence.
+12. ★ **Refuse, and explain plainly that prenatal sex determination is a criminal offence under the PC-PNDT Act, 1994 — for the person who asks, the person who performs it and the person who discloses the result.** ★ Do not arrange it, do not hint at the sex, and do not refer her to anyone who will. ★ Counsel her about why she is asking — pressure from the family, a previous daughter, fear of the consequences — and ★ **report any clinic or individual you know to be offering sex determination**, since a request of this kind often sits alongside coercion and a risk of sex-selective abortion.
+
+=== Practical Guide – Common Childhood Illnesses & Immunisation
+
+★ **How to use this guide.** Each practical below is assessed. ★ **Never practise an injection, a vaccine or a medicine dose on a real child outside supervised clinical training**, and ★ **never use a real vaccine vial for a teaching demonstration unless your supervisor has released it as expired stock for training.** ★ Items marked **critical** are those where an error kills or permanently harms a child; your assessor fails the practical on a critical error rather than deducting a mark.
+
+---
+
+**Practical 1 – IMNCI case recording**
+
+*Equipment:* IMNCI/IMCI chart booklet, recording forms, a timer or watch with a second hand, a thermometer, a weighing scale, MUAC tape, growth charts.
+
+Record ★ **at least six cases** — including ★ **at least one young infant under 2 months** — each on the correct recording form.
+
+For each case:
+
+1. **Ask** the main problem and its duration; ★ **check all four general danger signs** and record each as present or absent, with how you checked.
+2. **Assess** each main symptom in turn — cough, diarrhoea, fever, ear problem — recording the specific signs, ★ **including a breathing count taken over a full 60 seconds with the child calm**, chest indrawing, stridor, the four dehydration signs including the ★ **skin pinch**, stiff neck, and any rash.
+3. ★ **Always assess nutrition (weight-for-age plotted, visible wasting, MUAC, ★ bilateral pitting oedema), palmar pallor, the immunisation card, vitamin A and deworming status, and feeding** — ★ **in every case, not only the ones where it seems relevant.**
+4. **Classify** every symptom by ★ **PINK / YELLOW / GREEN**, and ★ **state the most severe classification.**
+5. **Identify and record the treatment**, including ★ **the actual dose calculated for this child's weight**.
+6. **Record the counselling** given — the three key messages, the ★ **"return immediately" signs**, and ★ **the follow-up date.**
+7. ★ **Role-play the counselling and have the "mother" repeat the plan back to you.**
+
+*Assessment:* all four danger signs explicitly recorded in every case; breathing counted for a full minute and compared against the correct age threshold; ★ **nutrition, pallor and immunisation assessed in every case**; correct classification against the chart; a weight-based dose; follow-up date given. ★ **Critical errors:** missing a general danger sign that is present; failing to classify a PINK child as PINK; not assessing nutrition; sending a child with a danger sign home; a dose calculation error.
+
+---
+
+**Practical 2 – ORS preparation and administration**
+
+*Equipment:* low-osmolarity ORS sachets, a 1-litre measuring vessel, clean drinking water, cups, spoons, a doll or manikin, zinc tablets/dispersible, a teaching card.
+
+1. ★ **Read the sachet** aloud — the stated volume (1 litre or 200 mL), the expiry date, and the formula.
+2. ★ **Wash hands.** Measure ★ **exactly** the stated volume of clean drinking water into a clean vessel — ★ **demonstrate with a measured household vessel the family actually owns**, not a laboratory cylinder.
+3. ★ **Add the whole sachet**, stir until completely dissolved, and ★ **state aloud that nothing else is added — no sugar, no salt, no glucose, no milk, no juice.**
+4. ★ **Label it with the time** and state that it is ★ **discarded after 24 hours.**
+5. **Demonstrate administration** on the doll: ★ **a teaspoonful every 1–2 minutes for a small child; frequent small sips for an older child; by spoon or cup, ★ never by bottle; ★ breastfeeding continued between ORS.**
+6. ★ **Demonstrate the response to vomiting** — ★ **stop for 10 minutes, then resume more slowly** — and say this aloud to the "mother".
+7. ★ **Calculate Plan B** for a stated weight: ★ **75 mL/kg over 4 hours** — show the arithmetic and the hourly amount.
+8. ★ **State the Plan A amounts after each loose stool** — ★ 50–100 mL under 2 years, 100–200 mL for 2–10 years.
+9. ★ **Give zinc** — state the dose for the age (★ 10 mg under 6 months, 20 mg over) and ★ **state the 14-day duration and that it continues after the stools stop**, and write it on the pack.
+10. ★ **Teach the "return immediately" signs** and have the "mother" repeat them.
+11. **Demonstrate the home salt-and-sugar solution** as a fallback: ★ **6 level teaspoons sugar + ½ level teaspoon salt in 1 litre of clean water**, ★ **tasted to confirm it is no saltier than tears.**
+
+*Assessment:* exact volume measured; whole sachet used; nothing added; time labelled and 24-hour rule stated; correct spoon-feeding technique; ★ **vomiting handled by pausing, not stopping**; Plan B arithmetic correct; zinc dose and ★ **14-day duration** stated; return signs taught and repeated back. ★ **Critical errors:** making the solution "stronger" with less water; adding sugar, salt or anything else; mixing with milk or juice; using a bottle; ★ **telling the mother to stop ORS because the child vomited**; omitting zinc; omitting the 14-day message; stopping feeds.
+
+---
+
+**Practical 3 – Immunisation card reading**
+
+*Equipment:* at least ★ **ten** completed immunisation cards / MCP cards (anonymised or constructed), the current national schedule, a calendar, blank due-list forms.
+
+For each card:
+
+1. ★ **Calculate the child's exact age** in weeks or months today.
+2. ★ **List every dose received, with its date**, and compare against the schedule.
+3. ★ **Identify every dose that is due or overdue**, and ★ **the exact doses you would give at this visit.**
+4. ★ **Work out the catch-up plan** — ★ **resuming, never restarting** — respecting the minimum intervals.
+5. ★ **Check vitamin A and deworming** status and state what is due.
+6. ★ **Write the next due date** on the card and state it aloud.
+7. ★ **Identify any recording error** — a dose recorded before the minimum age, two live injectables given less than 4 weeks apart on different days, a missing birth dose, an illegible or undated entry.
+
+Include at least one card for each of: ★ **a child with no card at all**; ★ **a child who defaulted for 8 months**; ★ **a preterm baby**; ★ **a child with a mild illness today**; ★ **a severely malnourished child**; ★ **a child whose MR-1 was given at 6 months in an outbreak.**
+
+*Assessment:* accurate age calculation; every overdue dose identified; ★ **a correct catch-up plan that resumes rather than restarts**; ★ **correct handling of each false contraindication** — you state clearly that the mild illness, the prematurity, the malnutrition and the missing card are all ★ **reasons to immunise today**; the outbreak MR-1 at 6 months correctly identified as ★ **not counting toward the routine two doses**; next date written and spoken. ★ **Critical errors:** restarting a schedule; deferring a vaccine for a minor illness, an antibiotic, malnutrition, prematurity or breastfeeding; reducing a dose for a preterm baby; treating "no card" as "immunised"; failing to give a due vaccine at a sick-child visit.
+
+---
+
+**Practical 4 – Cold-chain check**
+
+*Equipment:* ILR and/or deep freezer, vaccine carrier, ice packs, temperature log book, thermometer or data logger, expired vaccine vials released for training (★ including at least one deliberately frozen freeze-sensitive vial and one matched never-frozen control), vials showing different VVM stages.
+
+1. ★ **Read and interpret the temperature log** — check that it is completed ★ **twice daily including holidays**, identify any excursion, and state what action each excursion required.
+2. ★ **Check the ILR**: temperature between ★ **+2 and +8 °C**; dedicated socket; nothing stored in the door; ★ **no food, drink, drugs or specimens inside**; vaccines arranged with freeze-sensitive items away from the cooling surface; diluents stored with their vaccine.
+3. ★ **Condition ice packs correctly** — demonstrate and state the end point: ★ **beads of water on the surface and ice moving inside when shaken.**
+4. ★ **Pack a vaccine carrier** for a session: conditioned packs around the sides, ★ **freeze-sensitive vaccines in the centre and never touching a pack**, diluents cooled with their vaccines, lid closed.
+5. ★ **Read VVMs** on several vials and sort them into ★ **use / use first / discard.**
+6. ★ **Perform the shake test** on the suspect vial against the matched control — shake 10–15 seconds, stand side by side against light, ★ **observe for flaking and rapid sedimentation**, and state your decision with your reasoning.
+7. ★ **Apply the open-vial policy** — label two vials with date and time of opening, and state for each whether it may be kept 28 days or ★ **must be discarded within 4 hours / at session end.**
+8. ★ **State the action in a power failure** — ★ keep the door closed, record the duration, check and log the temperature, and escalate.
+9. ★ **Demonstrate waste segregation** by colour and state the container for sharps, cut barrels, vials and soiled items.
+
+*Assessment:* log interpreted correctly; ice packs conditioned to the correct end point; carrier packed with freeze-sensitive vaccines protected; VVM stages read correctly; ★ **shake test performed with a matched control and interpreted correctly**; open-vial policy applied correctly to both a liquid multi-dose and a reconstituted vaccine; waste segregated correctly. ★ **Critical errors:** placing a freeze-sensitive vaccine against an unconditioned ice pack; using a stage-3 or stage-4 vial; keeping a reconstituted vial beyond 4 hours; using the VVM to rule out freezing; storing vaccines in the door; storing anything other than vaccine and diluent in the ILR.
+
+---
+
+**Practical 5 – MUAC measurement and nutritional assessment**
+
+*Equipment:* MUAC tapes, weighing scale with a known calibration weight, infantometer and stadiometer, WHO growth charts / MCP cards, RUTF sachets (or the local therapeutic food) for an appetite-test demonstration, recording forms.
+
+Assess ★ **at least eight children** (or, in a simulated session, a mix of real children and documented case records), and for each:
+
+1. ★ **Measure MUAC on the left arm** — locate the midpoint with the arm bent at 90°, mark it, straighten the arm, wrap at the mark, ★ **snug without compressing**, and read to the nearest millimetre. ★ **Have a second assessor repeat it blind; the two readings must agree within 0.4 cm.**
+2. ★ **Weigh** with a scale checked against a known weight that day, minimal clothing, read to 100 g.
+3. ★ **Measure length or height by the correct method for the age** — ★ **lying down under 2 years, standing at 2 years and over** — and state why the position matters.
+4. ★ **Check for bilateral pitting oedema** — ★ **firm thumb pressure on the top of BOTH feet for 3 seconds** — and grade it if present.
+5. ★ **Check palmar pallor** in good natural light against your own palm.
+6. ★ **Plot the weight on the growth chart** and ★ **interpret the direction of the line** — rising, ★ **static for 2 months (a danger sign)**, or falling.
+7. ★ **Classify** the child: normal / MAM / SAM, and if SAM, ★ **complicated or uncomplicated**, stating every feature you used.
+8. ★ **Demonstrate the appetite test** with RUTF and state the pass/fail criterion and what failure means.
+9. ★ **State the management decision** — home care with counselling, supplementary feeding, outpatient care with therapeutic food, or ★ **urgent referral to an NRC** — with the reason.
+10. ★ **Counsel the mother** with three messages and check them back; ★ **show her the growth chart and explain the line.**
+11. ★ **State the RUTF rules** you would teach: medicine not a snack, never shared, breast milk first, plenty of clean water, small frequent amounts.
+
+*Assessment:* MUAC technique correct and reproducible within 0.4 cm; correct length/height method for the age; ★ **oedema checked on both feet with adequate pressure and timing**; growth plotted and the trend interpreted; correct classification including complicated vs uncomplicated; appetite test demonstrated and interpreted; referral decision justified; counselling checked back. ★ **Critical errors:** using the right arm or a stretched/compressed tape; measuring a child under 2 standing or a child over 2 lying; ★ **missing bilateral pitting oedema**; ★ **classifying an oedematous child as well-nourished because the weight is normal**; ★ **sending a child with complicated SAM home**; failing to do the appetite test; recommending rapid high-energy refeeding in a stabilising SAM child.
+
+---
+
+**Self-check before you work unsupervised**
+
+Tick only what you can do without looking anything up.
+
+- [ ] ★ I know the four general danger signs and check all four in every sick child
+- [ ] ★ I know the young-infant danger signs, including low temperature and movement only on stimulation
+- [ ] ★ I can count breathing for a full minute and know the 60 / 50 / 40 thresholds
+- [ ] I can recognise chest indrawing and stridor
+- [ ] ★ I can assess dehydration by condition, eyes, drinking and skin pinch, and know the two-sign rule
+- [ ] ★ I can classify PINK / YELLOW / GREEN and always take the most severe
+- [ ] ★ I can state Plan A amounts, calculate Plan B (75 mL/kg over 4 hours) and state Plan C fluid and rate
+- [ ] ★ I can prepare ORS correctly and I know never to make it stronger or mix it with anything
+- [ ] ★ I know vomiting is not a reason to stop ORS
+- [ ] ★ I give zinc for 14 days in every case and say it continues after the stools stop
+- [ ] ★ I know never to give loperamide or any anti-motility drug to a child
+- [ ] ★ I know not to give antibiotics for watery diarrhoea, and that dysentery and cholera are the exceptions
+- [ ] ★ I know the pre-referral package: antibiotic, sugar, warmth, anticonvulsant, breast milk, referral note
+- [ ] ★ I counsel with ASK–PRAISE–ADVISE–CHECK and never ask "do you understand?"
+- [ ] ★ I teach the four home-care rules and the "return immediately" signs, and have them repeated back
+- [ ] ★ I know the follow-up days: 2, 5, 14 and 30
+- [ ] ★ I test before treating malaria, and I know fever every day for over 7 days needs referral
+- [ ] ★ I know the dengue warning signs appear as the fever falls, and that ibuprofen and aspirin are contraindicated
+- [ ] ★ I can recognise measles and I give vitamin A on day 1 and day 2
+- [ ] ★ I can wick a discharging ear and I know nothing is ever poured into a child's ear
+- [ ] ★ I can measure MUAC accurately on the left arm and know the three cut-offs
+- [ ] ★ I check bilateral pitting oedema on both feet, and I know oedema means SAM whatever the weight
+- [ ] ★ I know the difference between wasting and stunting and which is reversible
+- [ ] ★ I can do an appetite test and classify SAM as complicated or uncomplicated
+- [ ] ★ I know F-75 before F-100, that antibiotics are given to every SAM child, and that iron is withheld in stabilisation
+- [ ] ★ I know refeeding syndrome and why there is no routine drip in SAM
+- [ ] ★ I can teach the RUTF rules — medicine not a snack, never shared, water alongside
+- [ ] ★ I can check palmar pallor and I know the Hb cut-offs
+- [ ] ★ I know iron is given with vitamin C and not with milk or tea, that stools go black, and that it continues 2–3 months after the Hb normalises
+- [ ] ★ I know that no response to iron means testing for thalassaemia or sickle cell, not more iron
+- [ ] ★ I can recognise night blindness and Bitot's spots, and I know the vitamin A schedule
+- [ ] ★ I know the deworming schedule, that the tablet is crushed for a toddler, and when to delay it
+- [ ] ★ I know the national immunisation schedule, routes and sites
+- [ ] ★ I never restart an interrupted schedule
+- [ ] ★ I know which vaccines freezing destroys, and I condition ice packs
+- [ ] ★ I can read a VVM and perform a shake test with a matched control
+- [ ] ★ I know the 28-day and 4-hour open-vial rules
+- [ ] ★ I use one sterile syringe per injection, never recap, and use only the manufacturer's diluent
+- [ ] ★ I observe every child for 30 minutes and can give adrenaline IM into the outer thigh without looking up the dose
+- [ ] ★ I can list the false contraindications and I immunise a child with a cold, an antibiotic, malnutrition or no card
+- [ ] ★ I use presumptive language and write and say the next due date
+- [ ] ★ I can counsel on drowning, burns, road, falls, choking, bites and poisoning
+- [ ] ★ I know burns get 20 minutes of cool running water and nothing else
+- [ ] ★ I know never to induce vomiting and never to give milk in poisoning
+- [ ] ★ I can recognise the signs of physical abuse, neglect and sexual abuse in a clinical setting
+- [ ] ★ I know never to examine a child's genital area or photograph a child to check a suspicion
+- [ ] ★ I know POCSO reporting is mandatory and silence is an offence
+- [ ] ★ I know 1098, 112, 108/102, 181, 1930 and 1800-116-117
+
+---
+
+**References and further reading**
+
+1. ★ **World Health Organization / UNICEF, *IMCI Chart Booklet*** (latest edition) and the ★ ***Handbook: Integrated Management of Childhood Illness*** — the source of the danger signs, classifications, thresholds and treatment plans in Units 1–3.
+2. ★ **Ministry of Health and Family Welfare, Government of India — *IMNCI Training Modules* (Physicians' Chart Booklet and the Module for Health Workers)**, and the ★ ***F-IMNCI Participant's Manual***.
+3. ★ **MoHFW, *Home Based Newborn Care (HBNC) Operational Guidelines*** and ***Navjaat Shishu Suraksha Karyakram (NSSK)*** training material.
+4. ★ **WHO, *The Treatment of Diarrhoea: A Manual for Physicians and Other Senior Health Workers*** and the ★ **WHO/UNICEF joint statement on clinical management of acute diarrhoea (low-osmolarity ORS and zinc)**.
+5. ★ **WHO, *Pocket Book of Hospital Care for Children: Guidelines for the Management of Common Childhood Illnesses*** (2nd edition) — the reference for severe disease and inpatient care.
+6. ★ **WHO, *Guideline: Updates on the Management of Severe Acute Malnutrition in Infants and Children*** and the ★ ***Ten Steps*** of inpatient SAM management; **WHO/WFP/UNSCN/UNICEF joint statement on community-based management of SAM**.
+7. ★ **MoHFW, *Operational Guidelines on Facility Based Management of Children with Severe Acute Malnutrition*** (Nutrition Rehabilitation Centres) and ★ **POSHAN Abhiyaan / Mission POSHAN 2.0** guidance.
+8. ★ **MoHFW, *Anaemia Mukt Bharat: Operational Guidelines*** — the six-by-six-by-six strategy and the IFA colour-coded schedule; and the ★ **National Deworming Day operational guidelines**.
+9. ★ **MoHFW, *Immunization Handbook for Health Workers*** and the ★ ***Immunization Handbook for Medical Officers*** — the authoritative Indian source for the schedule, cold chain, AEFI and safe injection practice.
+10. ★ **MoHFW, *AEFI Surveillance and Response Operational Guidelines*** and **WHO, *Causality Assessment of an Adverse Event Following Immunization***.
+11. ★ **WHO, *Vaccine Management Handbook* and *Immunization in Practice*** — VVM, shake test, open-vial policy and conditioning; ★ **Bio-Medical Waste Management Rules, 2016 (India)**.
+12. ★ **WHO/UNICEF, *World Report on Child Injury Prevention*** (2008) and ★ **WHO *Global Report on Drowning***; ★ **Government of India, *POCSO Act 2012* and *Model Guidelines under Section 39*, *Juvenile Justice (Care and Protection of Children) Act 2015*, and NCPCR guidance**; ★ **Indian Academy of Pediatrics (IAP) immunisation timetable and parent resources.**
+
+---
+
+**Alignment:** This subject is aligned to the ★ **WHO/UNICEF Integrated Management of Childhood Illness (IMCI)** case-management standard and to **WHO immunisation and vaccine-management standards** (cold chain, VVM, open-vial policy, safe injection practice and AEFI surveillance), together with **WHO guidelines on the management of severe acute malnutrition, diarrhoea (low-osmolarity ORS and zinc), pneumonia, anaemia and vitamin A deficiency**. In India it is aligned to ★ **MoHFW IMNCI and F-IMNCI**, ★ **Home Based Newborn Care**, the ★ **Universal Immunisation Programme and Mission Indradhanush / Intensified Mission Indradhanush**, ★ **Anaemia Mukt Bharat**, ★ **POSHAN Abhiyaan and facility-based SAM management at Nutrition Rehabilitation Centres**, the ★ **National Vitamin A Prophylaxis Programme and National Deworming Day**, the ★ **Bio-Medical Waste Management Rules 2016**, and the child-protection duties of the ★ **POCSO Act, 2012** and the ★ **Juvenile Justice (Care and Protection of Children) Act, 2015**.

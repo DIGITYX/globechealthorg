@@ -1,0 +1,991 @@
+SUBJECT: Child Growth & Development
+
+=== Unit 1 – Growth: Study Notes
+## What you will learn in this unit
+- Factors affecting growth
+- Weight, length/height and head circumference
+- WHO growth standards (0–5 years) and reference (5–19 years)
+- Plotting and interpreting growth charts
+- Stunting, wasting and underweight
+
+> Why this matters to you: a growth chart is the cheapest early-warning system in medicine. A line that flattens tells you a child is in trouble weeks or months before anyone can see it, and long before the child looks thin. A worker who measures carelessly, guesses the age, or plots the dot without joining the line throws that warning away — and the child who could have been saved by a conversation about feeding is seen again only when they are severely malnourished.
+
+## 1. Growth and development: the two words
+- ★ ★ **GROWTH** – ★ ★ **the increase in the PHYSICAL SIZE of the body and its parts — ★ ★ a QUANTITATIVE change that can be MEASURED in kilograms, centimetres and centiles.**
+- ★ ★ **DEVELOPMENT** – ★ ★ **the progressive acquisition of FUNCTION, SKILL AND COMPLEXITY — ★ ★ a QUALITATIVE change, ★ ★ assessed against MILESTONES (Unit 2).**
+- ★ ★ **The two go together but are not the same: ★ ★ a child can be of normal size and developmentally delayed, ★ ★ or small and developing perfectly well. ★ ★ Both must be assessed at every contact.**
+- ★ **Periods of growth** – ★ **★ ★ PRENATAL (★ ovum 0–14 days, ★ embryo 2–8 weeks, ★ foetus 8 weeks to birth); ★ ★ NEONATE (birth–28 days); ★ ★ INFANCY (0–1 year); ★ ★ TODDLER (1–3 years); ★ ★ PRE-SCHOOL (3–6 years); ★ ★ SCHOOL AGE (6–10/12 years); ★ ★ ADOLESCENCE (10–19 years).**
+- ★ ★ **THE PATTERN OF GROWTH — ★ growth is NOT uniform**:
+  - ★ ★ **Two periods of RAPID growth: ★ ★ INFANCY (the first year) and ★ ★ ADOLESCENCE (the pubertal growth spurt), ★ ★ separated by the steadier childhood years.**
+  - ★ ★ **DIFFERENT TISSUES GROW AT DIFFERENT RATES (★ the Scammon growth curves): ★ ★ ★ NEURAL/brain tissue grows fastest and earliest — ★ ★ reaching about 25 % of adult size at birth, ★ ★ 75 % by age 2 and ★ ★ about 90 % by age 5 — ★ ★ which is why the first 1000 days (★ conception to the second birthday) are the irreversible window for brain development; ★ ★ GENERAL/somatic tissue follows the S-shaped curve with the two spurts; ★ ★ LYMPHOID tissue peaks in mid-childhood and then regresses; ★ ★ GENITAL/reproductive tissue grows late, at puberty.**
+  - ★ ★ **Growth proceeds ★ ★ CEPHALOCAUDALLY (head to toe) and ★ ★ PROXIMODISTALLY (centre to periphery), ★ ★ which is why the newborn's head is proportionally huge and ★ why head control comes before walking.**
+- ★ ★ **THE FIRST 1000 DAYS — ★ ★ the single most important public-health idea in this subject: ★ ★ the period from CONCEPTION to the child's SECOND BIRTHDAY, ★ ★ during which nutrition, infection, stimulation and care determine ★ ★ brain development, ★ linear growth, ★ school performance, ★ adult height, ★ adult earning and ★ risk of chronic disease — ★ ★ and after which ★ ★ STUNTING AND LOST BRAIN DEVELOPMENT ARE LARGELY IRREVERSIBLE.**
+
+## 2. Factors affecting growth
+- ★ ★ **GENETIC AND CONSTITUTIONAL** – ★ **★ parental height (★ ★ the mid-parental height predicts a child's target adult height); ★ ★ SEX (★ ★ boys are slightly heavier and longer at birth; ★ ★ girls enter puberty earlier); ★ ★ ethnicity (★ ★ but see the WHO standards, section 4 — ★ ★ differences in early childhood growth between ethnic groups are far smaller than differences caused by nutrition and health); ★ ★ chromosomal and genetic disorders (★ ★ Down syndrome, ★ Turner syndrome, ★ achondroplasia, ★ skeletal dysplasias).**
+- ★ ★ **PRENATAL AND BIRTH FACTORS** – ★ **★ ★ MATERNAL NUTRITION before and during pregnancy (★ ★ a short, thin, anaemic mother produces a small baby, ★ ★ and the cycle repeats across generations); ★ ★ maternal age (★ ★ adolescent pregnancy); ★ ★ maternal anaemia; ★ ★ short birth interval; ★ ★ maternal infection (★ ★ the TORCH group, ★ malaria, ★ syphilis, ★ HIV); ★ ★ tobacco, alcohol and substance use; ★ ★ pre-eclampsia and placental insufficiency; ★ ★ multiple pregnancy; ★ ★ and ★ ★ PRETERM BIRTH and ★ ★ LOW BIRTH WEIGHT / small for gestational age.**
+- ★ ★ **NUTRITION — ★ ★ the single most important modifiable factor** – ★ **★ ★ exclusive breastfeeding for 6 months; ★ ★ timely, adequate, safe and responsive COMPLEMENTARY feeding from 6 months; ★ ★ dietary diversity and ★ ★ adequate energy, protein and micronutrients (★ ★ especially ★ IRON, ★ zinc, ★ vitamin A, ★ iodine and ★ calcium/vitamin D); ★ ★ and ★ household FOOD SECURITY.**
+- ★ ★ **INFECTION** – ★ **★ ★ repeated DIARRHOEA, ★ ★ acute respiratory infection, ★ ★ measles, ★ ★ malaria, ★ ★ tuberculosis, ★ ★ and ★ ★ INTESTINAL WORMS — ★ ★ each episode causes anorexia, malabsorption, catabolism and weight loss, ★ ★ and repeated episodes in the first two years produce stunting. ★ ★ Infection and malnutrition form a VICIOUS CYCLE: ★ ★ malnutrition impairs immunity → ★ more infection → ★ worse malnutrition.**
+- ★ ★ **ENVIRONMENT AND HYGIENE** – ★ **★ ★ safe WATER, ★ ★ SANITATION and ★ ★ hand HYGIENE (★ ★ open defecation and faecal contamination cause ★ ★ ENVIRONMENTAL ENTERIC DYSFUNCTION — ★ ★ a subclinical gut disorder that blunts absorption and is now recognised as a major driver of stunting even where food is adequate); ★ ★ indoor air pollution and cooking smoke; ★ ★ overcrowding; ★ ★ lead and other environmental toxins.**
+- ★ ★ **SOCIO-ECONOMIC AND CULTURAL** – ★ **★ ★ poverty and income; ★ ★ ★ MATERNAL EDUCATION (★ ★ one of the strongest predictors of child growth anywhere in the world); ★ ★ family size and birth order; ★ ★ ★ GENDER DISCRIMINATION in feeding and care; ★ ★ intra-household food distribution; ★ ★ maternal workload and time; ★ ★ child marriage; ★ ★ access to health services; ★ ★ food beliefs and taboos.**
+- ★ ★ **PSYCHOSOCIAL AND CARE** – ★ **★ ★ responsive caregiving and stimulation; ★ ★ maternal depression; ★ ★ neglect, abuse and institutionalisation (★ ★ which cause ★ ★ PSYCHOSOCIAL/deprivation DWARFISM — ★ ★ growth failure in the absence of any nutritional deficiency, which reverses when the child is moved to a nurturing environment); ★ ★ and ★ security and attachment.**
+- ★ ★ **ENDOCRINE AND CHRONIC DISEASE** – ★ **★ growth hormone, ★ ★ THYROID hormone (★ ★ congenital hypothyroidism — ★ screened for, and ★ a treatable cause of both growth failure and intellectual disability), ★ insulin, ★ sex steroids, ★ cortisol (★ ★ and ★ long-term STEROID therapy, which suppresses growth); ★ ★ plus ★ congenital heart disease, ★ chronic kidney disease, ★ coeliac disease, ★ cystic fibrosis, ★ malabsorption and ★ malignancy.**
+
+## 3. Weight, length/height and head circumference
+### Weight
+- ★ ★ **NORMAL VALUES AND LANDMARKS (★ learn these)**:
+  - ★ ★ **Average BIRTH WEIGHT ≈ ★ 2.5–3.5 kg (★ ★ LOW BIRTH WEIGHT is < 2500 g, ★ ★ very low < 1500 g, ★ extremely low < 1000 g).**
+  - ★ ★ **PHYSIOLOGICAL WEIGHT LOSS in the first week: ★ ★ up to 7–10 % of birth weight, ★ ★ regained by ★ ★ day 10–14 — ★ ★ a loss of more than 10 %, or failure to regain birth weight by two weeks, requires assessment of feeding.**
+  - ★ ★ **DOUBLES birth weight by about ★ ★ 5 MONTHS; ★ ★ TRIPLES it by ★ ★ 1 YEAR; ★ ★ QUADRUPLES by ★ 2 years.**
+  - ★ **Average weight gain: ★ ★ 25–30 g/day in the first 3 months (★ about 750–800 g a month), ★ then slowing; ★ ★ roughly 2 kg a year between 2 and 10 years.**
+- ★ ★ **TECHNIQUE** – ★ **★ ★ CALIBRATE and ZERO the scale (★ against a known weight, daily); ★ ★ hard, level surface; ★ ★ INFANT — ★ ★ weigh NAKED and ★ ★ WITHOUT A NAPPY (★ ★ a wet nappy can weigh 200 g or more) on an infant pan or Salter scale, ★ ★ read to 10–100 g, ★ ★ never leave unattended; ★ ★ OLDER CHILD — ★ ★ minimal clothing, no footwear, ★ standing still in the centre, ★ ★ read to 0.1 kg; ★ ★ measure TWICE and average.**
+
+### Length and height
+- ★ ★ **NORMAL VALUES**:
+  - ★ ★ **Average birth LENGTH ≈ ★ 50 cm.**
+  - ★ ★ **About ★ 75 cm at 1 YEAR (★ ★ a gain of roughly 25 cm in the first year — ★ ★ 50 % of birth length).**
+  - ★ ★ **About ★ 87–90 cm at 2 YEARS; ★ ★ roughly DOUBLE birth length (100 cm) at ★ 4 YEARS.**
+  - ★ **Thereafter about ★ 5–6 cm a year until the pubertal spurt.**
+- ★ ★ **TECHNIQUE — ★ the rule you must never forget**:
+  - ★ ★ **UNDER 2 YEARS (or a child who cannot stand): ★ ★ measure RECUMBENT LENGTH on an infantometer — ★ ★ TWO people: ★ one holds the head against the headboard with the ★ ★ FRANKFURT PLANE vertical (★ ★ the line from the lower eye socket to the ear canal at right angles to the board), ★ ★ the other straightens the legs with gentle pressure on the knees and brings the footboard to the soles with ★ toes pointing up.**
+  - ★ ★ **2 YEARS AND OVER: ★ ★ measure STANDING HEIGHT on a stadiometer — ★ ★ no footwear or hair ornaments, ★ ★ heels together, ★ ★ heels, calves, buttocks, scapulae and back of head touching the vertical surface, ★ ★ head in the ★ FRANKFURT HORIZONTAL PLANE, ★ ★ deep breath in and gentle upward traction, ★ ★ headboard firmly onto the crown, ★ ★ read at eye level to 0.1 cm.**
+  - ★ ★ ★ **LENGTH IS ABOUT 0.7 cm MORE THAN HEIGHT. ★ ★ If a child under 2 is measured standing, ★ ★ ADD 0.7 cm. ★ ★ If a child over 2 is measured lying, ★ ★ SUBTRACT 0.7 cm. ★ ★ ALWAYS record which method was used — ★ ★ this single error has misclassified countless children as stunted or normal.**
+
+### Head circumference (occipitofrontal circumference)
+- ★ ★ **Why it matters** – ★ ★ **head circumference tracks ★ BRAIN GROWTH, ★ ★ and is the simplest screen for ★ MICROCEPHALY and ★ HYDROCEPHALUS.**
+- ★ ★ **NORMAL VALUES**:
+  - ★ ★ **At birth ≈ ★ 33–35 cm (★ ★ about 2 cm MORE than the chest circumference).**
+  - ★ ★ **Chest circumference ★ ★ EQUALS head circumference at about ★ ★ 9–12 months, ★ ★ and ★ exceeds it thereafter (★ ★ a useful low-tech indicator: ★ ★ in a malnourished child the chest stays smaller than the head beyond a year).**
+  - ★ ★ **≈ 47 cm at 1 year; ★ ★ ≈ 49 cm at 2 years; ★ ★ ≈ 52–53 cm by 5 years (★ ★ i.e. ★ most of adult head size is reached by 5).**
+  - ★ **Growth rate: ★ ★ about 2 cm a month for the first 3 months, ★ 1 cm a month for months 4–6, ★ then 0.5 cm a month to 12 months.**
+- ★ ★ **TECHNIQUE** – ★ **★ ★ a non-stretch tape around the ★ MAXIMUM circumference — ★ ★ over the ★ GLABELLA (just above the eyebrows) in front and the ★ ★ most prominent part of the OCCIPUT behind, ★ ★ passing above the ears; ★ ★ the tape snug, compressing the hair; ★ ★ remove hair ornaments and plaits; ★ ★ take the LARGEST of three readings; ★ ★ record to 0.1 cm; ★ ★ and ★ ★ plot it on the head-circumference-for-age chart.**
+- ★ ★ **WHEN TO REFER** – ★ **★ ★ head circumference below ★ −2 SD (★ MICROCEPHALY — ★ ★ consider congenital infection, genetic causes, perinatal brain injury, severe malnutrition) ★ ★ or above ★ +2 SD (★ MACROCEPHALY — ★ ★ consider HYDROCEPHALUS, ★ especially with ★ ★ a rapidly CROSSING-UPWARDS curve, ★ ★ a bulging or tense fontanelle, ★ ★ "sunsetting" eyes, ★ ★ widely separated sutures, ★ ★ a dilated scalp venous pattern, ★ ★ vomiting, ★ irritability or ★ developmental regression — ★ ★ which require urgent referral).**
+
+### Other measurements
+- ★ **★ MID-UPPER ARM CIRCUMFERENCE (MUAC)** – ★ **★ ★ for children 6–59 months, ★ ★ at the mid-point between acromion and olecranon on the ★ LEFT arm hanging relaxed; ★ ★ < 11.5 cm = ★ SEVERE acute malnutrition, ★ ★ 11.5–12.4 cm = ★ MODERATE acute malnutrition, ★ ★ ≥ 12.5 cm = normal. ★ ★ Its great advantage: ★ ★ it needs NO scale, NO height board and ★ ★ NO KNOWLEDGE OF AGE.**
+- ★ **Chest circumference, ★ skinfold thickness, ★ ★ and ★ the ★ ★ BILATERAL PITTING OEDEMA test (★ ★ press the tops of BOTH feet with the thumbs for ★ three full seconds — ★ ★ a remaining pit in both feet means ★ ★ nutritional oedema = ★ ★ SEVERE acute malnutrition regardless of weight, ★ and ★ urgent referral).**
+- ★ **Teeth** – ★ **★ first primary tooth at about ★ 6–8 months (★ lower central incisors); ★ ★ roughly ★ ★ "age in months minus 6" gives the number of teeth up to about 2 years; ★ ★ all 20 primary teeth by ★ 2–2.5 years.**
+- ★ **Fontanelles** – ★ **★ the ★ POSTERIOR fontanelle closes by ★ ★ 6–8 weeks; ★ ★ the ★ ANTERIOR fontanelle closes by ★ ★ 9–18 months (★ ★ late closure suggests ★ rickets, ★ hypothyroidism, ★ Down syndrome or ★ raised intracranial pressure; ★ ★ a SUNKEN fontanelle means ★ dehydration; ★ ★ a BULGING, tense one means ★ raised intracranial pressure — ★ ★ meningitis until proved otherwise).**
+
+## 4. WHO growth standards (0–5 years) and reference (5–19 years)
+- ★ ★ **THE WHO CHILD GROWTH STANDARDS (2006), for ★ 0–5 years** – ★ **built from the ★ ★ Multicentre Growth Reference Study, which followed ★ ★ healthy, BREASTFED children of non-smoking mothers in ★ optimal conditions in ★ ★ six countries (★ Brazil, ★ Ghana, ★ ★ INDIA (Delhi), ★ Norway, ★ Oman and the ★ USA).**
+- ★ ★ **WHY THEY ARE CALLED "STANDARDS" AND NOT A "REFERENCE"** – ★ ★ **they are ★ ★ PRESCRIPTIVE: ★ ★ they describe how children ★ SHOULD grow when their nutritional, health and care needs are met, ★ ★ rather than DESCRIBING how children in a particular population ★ DO grow (★ ★ which in most of the world includes the effects of undernutrition and infection). ★ ★ Because growth in early childhood under good conditions is remarkably similar across ethnic groups, ★ ★ the standards apply WORLDWIDE, ★ ★ India included — ★ ★ and the old argument that "our children are naturally smaller" is not supported by the evidence.**
+- ★ ★ **The ★ WHO GROWTH REFERENCE (2007) covers ★ 5–19 years** (★ ★ reconstructed from the earlier NCHS/WHO data and smoothed to join the 2006 standards at 5 years), ★ **and provides ★ height-for-age and ★ BMI-for-age (★ ★ and weight-for-age up to 10 years only).**
+- ★ ★ **THE INDICES AND WHAT EACH DETECTS**:
+
+| Index | ★ **Detects** | ★ **Reflects** | ★ **Age range** |
+|---|---|---|---|
+| ★ ★ **WEIGHT-FOR-LENGTH / HEIGHT** | ★ ★ **WASTING (thinness) — ★ ACUTE malnutrition** | ★ **Recent, rapid weight loss or failure to gain — ★ illness, acute food shortage** | ★ 0–5 years |
+| ★ ★ **LENGTH/HEIGHT-FOR-AGE** | ★ ★ **STUNTING (shortness) — ★ CHRONIC malnutrition** | ★ **Long-term, cumulative undernutrition and repeated infection — ★ ★ largely IRREVERSIBLE after about 2 years** | ★ 0–19 years |
+| ★ ★ **WEIGHT-FOR-AGE** | ★ ★ **UNDERWEIGHT — ★ a COMPOSITE** | ★ **Cannot distinguish wasting from stunting; ★ used for routine growth monitoring** | ★ 0–10 years |
+| ★ ★ **BMI-FOR-AGE** | ★ **Thinness, overweight and obesity** | ★ Current body proportion | ★ 0–19 years |
+| ★ **HEAD CIRCUMFERENCE-FOR-AGE** | ★ **Microcephaly and macrocephaly** | ★ Brain growth | ★ 0–5 years |
+| ★ **MUAC-for-age** | ★ Acute malnutrition | Muscle and fat | ★ 3 months–5 years |
+| ★ ★ **GROWTH VELOCITY** (weight and length gain per month) | ★ ★ **GROWTH FALTERING before any centile is crossed** | ★ ★ **The most SENSITIVE early indicator** | ★ All |
+
+- ★ ★ **Z-SCORES (standard deviation scores)**:
+  - ★ ★ **Z-score = (observed value − median of the reference) ÷ standard deviation of the reference.**
+  - ★ ★ **A Z-score of 0 is exactly the median; ★ ★ −1 is one SD below; ★ ★ −2 is the usual cut-off for "moderate"; ★ ★ −3 for "severe".**
+
+| Z-score | ★ **Weight-for-height** | ★ **Height-for-age** | ★ **Weight-for-age** | ★ **BMI-for-age** |
+|---|---|---|---|---|
+| ★ **Below −3 SD** | ★ ★ **SEVERE WASTING** | ★ ★ **SEVERE STUNTING** | ★ ★ **SEVERELY UNDERWEIGHT** | ★ Severe thinness |
+| ★ **−3 to below −2 SD** | ★ ★ **MODERATE WASTING** | ★ ★ **MODERATE STUNTING** | ★ ★ **UNDERWEIGHT** | ★ Thinness |
+| ★ **−2 to +1 SD** | ★ Normal | ★ Normal | ★ Normal | ★ Normal |
+| ★ **Above +1 SD** | ★ **Possible risk of overweight** | — | — | ★ **Risk of overweight (0–5 y)** |
+| ★ **Above +2 SD** | ★ ★ **OVERWEIGHT** | ★ Tall (rarely a problem) | ★ ★ **Use weight-for-height instead** | ★ **Overweight** |
+| ★ **Above +3 SD** | ★ ★ **OBESE** | — | — | ★ **Obese** |
+
+★ ★ **NOTE: ★ ★ a HIGH weight-for-age may simply mean the child is TALL — ★ ★ which is why weight-for-age must NEVER be used alone to diagnose overweight.**
+
+- ★ **Centiles** – ★ **an alternative expression: ★ ★ the 3rd centile ≈ −1.88 SD, ★ ★ the 50th centile = the median, ★ ★ the 97th centile ≈ +1.88 SD.** ★ ★ **Z-scores are preferred in programmes because they can be averaged and compared, and because they describe extreme values that centiles cannot.**
+- ★ ★ **CORRECTED (adjusted) AGE for a PRETERM infant** – ★ ★ **subtract the weeks of prematurity from the chronological age and plot at the corrected age, ★ ★ until ★ 2 years (★ ★ some services correct for head circumference to 18 months and weight/length to 24 months). ★ ★ Failing to correct makes every healthy preterm baby look growth-failing and developmentally delayed.**
+
+## 5. Plotting and interpreting growth charts
+- ★ ★ **HOW TO PLOT — ★ the procedure**:
+  1. ★ ★ **USE THE CORRECT CHART: ★ ★ the right ★ SEX (★ ★ boys' and girls' charts differ — ★ ★ using the wrong one is a common and serious error) and ★ the right ★ age range and ★ index.**
+  2. ★ ★ **ESTABLISH THE EXACT AGE from a ★ WRITTEN RECORD (★ birth certificate, ★ immunisation card, ★ hospital record), ★ ★ in COMPLETED months; ★ ★ use ★ CORRECTED age if preterm; ★ ★ a guessed age invalidates every age-based index.**
+  3. ★ ★ **MEASURE ACCURATELY (section 3) — ★ ★ length under 2, ★ height over 2.**
+  4. ★ **Find the age on the horizontal axis and the measurement on the vertical; ★ ★ mark the point precisely at the intersection with a dot or a small cross.**
+  5. ★ ★ **★ JOIN IT TO THE PREVIOUS POINTS WITH A STRAIGHT LINE — ★ ★ the line, not the dot, is the information.**
+  6. ★ **Record the date and the measurement in the table alongside.**
+- ★ ★ **HOW TO INTERPRET — ★ ★ the four questions**:
+  1. ★ ★ **WHERE is the child?** – ★ **★ which channel/Z-score band — ★ ★ is any point below −2 SD or above +2 SD?**
+  2. ★ ★ **WHICH WAY IS THE LINE GOING?** – ★ ★ **this is the most important question. ★ ★ A child tracking STEADILY along the −1 SD line is usually growing well; ★ ★ a child whose line is ★ FLATTENING or ★ FALLING is in trouble ★ ★ EVEN IF STILL WITHIN THE NORMAL BAND.**
+  3. ★ ★ **IS IT PARALLEL to the reference curves?** – ★ ★ **healthy growth runs roughly parallel to the printed lines.**
+  4. ★ ★ **WHAT CHANGED?** – ★ **★ ★ look for the cause at the point where the line changed direction: ★ ★ an illness, ★ ★ the introduction or delay of complementary feeding, ★ ★ stopping breastfeeding, ★ ★ a new pregnancy or the mother returning to work, ★ ★ a hospital admission, ★ ★ a family crisis, ★ ★ a change of carer.**
+- ★ ★ **DANGER SIGNS ON A CHART — ★ ★ act on any of these**:
+
+| Pattern | ★ **Meaning** |
+|---|---|
+| ★ ★ **A FLAT line (no weight gain over 1–2 months)** | ★ ★ **GROWTH FALTERING — ★ assess feeding and illness NOW** |
+| ★ ★ **A FALLING line (weight loss)** | ★ ★ **DANGER — ★ assess and refer** |
+| ★ ★ **Crossing TWO OR MORE centile/SD lines DOWNWARDS** | ★ ★ **Significant faltering, even if still "normal"** |
+| ★ **Any point ★ below −2 SD** | ★ **Moderate malnutrition — ★ manage and follow up** |
+| ★ **Any point ★ below −3 SD** | ★ ★ **SEVERE malnutrition — ★ ★ REFER** |
+| ★ ★ **A sharp, sudden RISE in weight** | ★ ★ **May be OEDEMA — ★ ★ check for bilateral pitting oedema, do not celebrate it** |
+| ★ ★ **A rapid upward crossing of centiles** | ★ ★ **Overfeeding/obesity risk — ★ counsel** |
+| ★ ★ **Head circumference crossing upwards rapidly** | ★ ★ **Possible HYDROCEPHALUS — ★ urgent referral** |
+| ★ ★ **Length-for-age falling while weight is maintained** | ★ ★ **Developing STUNTING — ★ chronic problem** |
+| ★ **Gaps with no measurements** | ★ **Defaulting from growth monitoring — ★ follow up** |
+- ★ ★ **GROWTH MONITORING AND PROMOTION — ★ the point is the PROMOTION** – ★ ★ **weighing a child and filing the chart achieves nothing. ★ ★ The chart is a ★ ★ COUNSELLING TOOL: ★ ★ SHOW THE MOTHER THE LINE, ★ ★ explain in her own words what its direction means, ★ ★ ask WHY together (★ feeding, illness, food availability, her workload, a new baby, who feeds the child), ★ ★ AGREE one or two achievable actions, ★ ★ praise what is going well, ★ ★ and ★ ★ FIX A FOLLOW-UP DATE.**
+- ★ **Frequency of monitoring** – ★ **★ ★ monthly in the first year, ★ ★ at least quarterly in the second year, ★ ★ then six-monthly to 5 years — ★ ★ with ★ length/height, ★ MUAC, ★ oedema check, ★ development, ★ immunisation and ★ feeding assessed at the appropriate visits.**
+
+## 6. Stunting, wasting and underweight
+- ★ ★ **THE THREE FORMS OF UNDERNUTRITION — ★ ★ learn the distinction cold; ★ ★ it is the most examined point in this subject and the most confused in practice**:
+
+| | ★ ★ **STUNTING** | ★ ★ **WASTING** | ★ ★ **UNDERWEIGHT** |
+|---|---|---|---|
+| ★ **Index** | ★ ★ **HEIGHT-for-AGE < −2 SD** | ★ ★ **WEIGHT-for-HEIGHT < −2 SD** | ★ ★ **WEIGHT-for-AGE < −2 SD** |
+| ★ **Describes** | ★ **Too SHORT for age** | ★ **Too THIN for height** | ★ **Too LIGHT for age** |
+| ★ **Time course** | ★ ★ **CHRONIC — ★ months to years** | ★ ★ **ACUTE — ★ weeks** | ★ **Composite of both** |
+| ★ **Causes** | ★ ★ **Prolonged inadequate nutrition, ★ ★ repeated infection, ★ ★ poor maternal nutrition and low birth weight, ★ ★ poor sanitation, ★ ★ lack of stimulation and care** | ★ ★ **Recent severe illness (★ especially diarrhoea), ★ ★ acute food shortage, ★ ★ sudden weaning, ★ ★ famine or displacement** | — |
+| ★ **Consequences** | ★ ★ **IMPAIRED BRAIN DEVELOPMENT and cognition, ★ ★ poorer school performance, ★ ★ reduced adult height and earning, ★ ★ higher risk of adult chronic disease, ★ ★ and ★ ★ for girls, a higher risk of obstructed labour and of bearing a low-birth-weight baby — ★ ★ transmitting it to the next generation** | ★ ★ **Immediate: ★ ★ sharply increased RISK OF DEATH (★ ★ 9–12 times higher in severe wasting), ★ ★ infection, ★ hypoglycaemia, ★ hypothermia** | Increased mortality and morbidity |
+| ★ **Reversible?** | ★ ★ **LARGELY IRREVERSIBLE after about 2 years — ★ ★ which is why PREVENTION in the first 1000 days is everything** | ★ ★ **YES — ★ ★ treatable, and ★ treatment works quickly** | Partially |
+| ★ **Programme response** | ★ ★ **PREVENTION — ★ maternal nutrition, ★ breastfeeding, ★ complementary feeding, ★ WASH, ★ immunisation, ★ birth spacing, ★ early stimulation** | ★ ★ **TREATMENT — ★ ★ screening by MUAC, ★ therapeutic feeding, ★ NRC admission for complicated cases** | Growth monitoring |
+
+- ★ ★ **SEVERE ACUTE MALNUTRITION (SAM) in a child 6–59 months is defined by ★ ★ ANY ONE of**: ★ **★ ★ weight-for-height Z-score ★ < −3 SD; ★ ★ MUAC ★ < 11.5 cm; ★ ★ or ★ ★ BILATERAL PITTING OEDEMA of nutritional origin.** ★ ★ **Oedema makes it SEVERE regardless of weight and MUAC.**
+- ★ **MODERATE ACUTE MALNUTRITION (MAM)** – ★ **★ weight-for-height between −3 and −2 SD, ★ ★ or MUAC 11.5–12.4 cm, ★ ★ without oedema.**
+- ★ ★ **THE TWO CLASSICAL CLINICAL SYNDROMES OF SEVERE MALNUTRITION**:
+  - ★ ★ **MARASMUS** – ★ **★ ★ severe WASTING, ★ ★ "skin and bone", ★ ★ loss of subcutaneous fat including the buccal pad, ★ ★ the "OLD MAN'S FACE", ★ ★ visible ribs and wasted buttocks, ★ ★ ★ NO OEDEMA, ★ ★ often RAVENOUSLY HUNGRY, ★ alert or irritable, ★ ★ and ★ weight far below expectation.**
+  - ★ ★ **KWASHIORKOR** – ★ **★ ★ ★ BILATERAL PITTING OEDEMA (★ the defining sign), ★ ★ "MOON FACE", ★ ★ ★ FLAKY-PAINT DERMATOSIS and hyper/hypopigmentation, ★ ★ hair changes — ★ sparse, ★ ★ easily and painlessly pluckable, ★ ★ depigmented, ★ ★ with the ★ ★ "FLAG SIGN" of alternating pale bands, ★ ★ an ENLARGED FATTY LIVER, ★ ★ ★ APATHY, misery and refusal to smile, ★ ★ ★ ANOREXIA (★ ★ which is what makes it dangerous — ★ ★ the child will not eat), ★ ★ and ★ some subcutaneous fat retained, so the weight may look deceptively adequate.**
+  - ★ **MARASMIC KWASHIORKOR — ★ ★ features of both.**
+- ★ ★ **WHEN TO REFER A CHILD URGENTLY** – ★ **★ ★ MUAC < 11.5 cm; ★ ★ weight-for-height < −3 SD; ★ ★ ★ ANY bilateral pitting oedema; ★ ★ weight loss or a flat weight curve over two months; ★ ★ failure to regain birth weight by 2 weeks; ★ ★ any IMNCI general danger sign (★ ★ unable to drink or breastfeed, ★ vomits everything, ★ convulsions, ★ lethargic or unconscious); ★ ★ a medical complication with SAM (★ ★ poor appetite, ★ fever or hypothermia, ★ severe dehydration, ★ severe anaemia, ★ pneumonia, ★ persistent vomiting, ★ hypoglycaemia); ★ ★ severe palmar pallor; ★ ★ eye signs of vitamin A deficiency; ★ ★ a head circumference crossing centiles upwards or below −2 SD; ★ ★ and ★ ★ developmental regression (★ loss of a skill already gained).**
+
+> In India: ★ ★ the ★ ★ Mother and Child Protection (MCP) Card — ★ a joint tool of the Ministry of Health and Family Welfare and the Ministry of Women and Child Development — ★ carries ★ WHO-based growth charts for weight-for-age and length/height-for-age, ★ with ★ immunisation, ★ developmental milestones and ★ counselling messages. ★ ★ Growth monitoring is carried out by ★ ANMs, ★ ★ ASHAs and ★ ★ Anganwadi Workers at ★ ★ Village Health, Sanitation and Nutrition Days (VHSND) and at ★ ★ Anganwadi centres under the ★ ★ Integrated Child Development Services (ICDS) and ★ ★ POSHAN Abhiyaan (the National Nutrition Mission), ★ with ★ Poshan Tracker for digital recording. ★ ★ Children with severe acute malnutrition and complications are admitted to ★ ★ NUTRITION REHABILITATION CENTRES (NRCs) at district and sub-district hospitals; ★ uncomplicated cases are managed in the community. ★ ★ The ★ National Family Health Survey (NFHS) measures stunting, wasting, underweight and anaemia to district level, ★ ★ and India's ★ persistently high stunting alongside a ★ rising prevalence of childhood overweight makes accurate measurement, plotting and counselling a national priority.
+
+## Summary
+- ★ **GROWTH is quantitative size, ★ DEVELOPMENT is qualitative function; ★ ★ assess both at every contact.**
+- ★ **Growth is fastest in ★ infancy and ★ adolescence; ★ ★ the BRAIN grows earliest — ★ 75 % of adult size by age 2 — ★ ★ which makes the ★ FIRST 1000 DAYS the irreversible window.**
+- ★ **Factors: ★ genetic, ★ prenatal and birth, ★ ★ NUTRITION, ★ ★ INFECTION, ★ ★ water, sanitation and hygiene, ★ socio-economic (★ ★ especially maternal education), ★ psychosocial care, ★ endocrine and chronic disease.**
+- ★ **Landmarks: ★ ★ birth weight doubles by 5 months, ★ triples by 1 year; ★ ★ birth length ≈ 50 cm, ★ ~75 cm at 1 year; ★ ★ head circumference ≈ 34 cm at birth, ★ 47 cm at 1 year, ★ ★ and equals chest circumference at 9–12 months.**
+- ★ ★ **Measure length lying under 2 and height standing over 2; ★ ★ the 0.7 cm difference matters; ★ ★ head circumference at the maximum over glabella and occiput; ★ ★ always verify AGE from a written record and ★ correct for prematurity.**
+- ★ ★ **WHO 2006 standards are ★ PRESCRIPTIVE and ★ globally applicable; ★ the 2007 reference covers 5–19 years.**
+- ★ ★ **WEIGHT-FOR-HEIGHT = wasting (acute); ★ HEIGHT-FOR-AGE = stunting (chronic); ★ WEIGHT-FOR-AGE = underweight (composite).**
+- ★ ★ **Plot on the right SEX chart at the right age, ★ ★ and ★ JOIN THE LINE — ★ ★ the DIRECTION of the line matters more than any single point; ★ ★ a flat or falling line is a danger sign even inside the normal band.**
+- ★ ★ **SAM = ★ WHZ < −3, ★ or MUAC < 11.5 cm, ★ or ★ ANY bilateral pitting oedema — ★ ★ refer.**
+- ★ ★ **Stunting is largely irreversible after 2 years and must be PREVENTED; ★ ★ wasting is treatable and must be FOUND AND TREATED.**
+- ★ ★ **The chart is a counselling tool: ★ ★ show the mother the line, ★ find the cause together, ★ agree one or two actions, ★ and ★ fix a follow-up date.**
+
+## Check your understanding
+1. Distinguish growth from development and give an example of each being normal while the other is not.
+2. Why are the first 1000 days described as an irreversible window?
+3. List five factors affecting growth, one from each of five different categories.
+4. State the weight landmarks at 5 months, 1 year and 2 years, and the normal physiological weight loss after birth.
+5. Describe how to measure head circumference and give the normal value at birth, 1 year and 2 years.
+6. At what age does chest circumference equal head circumference, and why is this useful?
+7. A 22-month-old child is measured standing. What correction is applied and why?
+8. Why are the WHO 2006 charts called standards rather than a reference, and what follows for Indian practice?
+9. A preterm baby born at 32 weeks is now 6 months old chronologically. At what age should she be plotted, and until when?
+10. Give six danger signs visible on a growth chart.
+11. Distinguish stunting, wasting and underweight by index, time course and reversibility.
+12. State the three criteria, any one of which defines severe acute malnutrition in a child aged 6–59 months.
+13. Contrast marasmus and kwashiorkor, and explain why a child with kwashiorkor may appear to have an adequate weight.
+
+## Answers
+1. **Growth** is the quantitative increase in physical size, measured in kilograms and centimetres. **Development** is the qualitative acquisition of function and skill, assessed against milestones. A child with **congenital hypothyroidism or Down syndrome** may be of adequate size but developmentally delayed; conversely a **constitutionally small or familially short child** may be well below the median in size while sitting, walking, speaking and socialising exactly on time. This is why both must be assessed at every contact.
+2. Because **brain growth is almost complete by then** — the brain reaches about **25 % of adult size at birth, 75 % by age 2 and 90 % by age 5** — and because **linear growth faltering (stunting) that occurs before about two years cannot be made up later**. Nutrition, infection, stimulation and care in this period therefore set cognition, school performance, adult height, adult earning and chronic-disease risk, and the damage done is largely permanent.
+3. For example: **genetic** — parental height and sex; **prenatal** — maternal nutrition, anaemia or preterm birth and low birth weight; **nutrition** — exclusive breastfeeding and timely, adequate complementary feeding; **infection** — repeated diarrhoea and respiratory infection, and intestinal worms; **environment** — safe water, sanitation and hand hygiene (environmental enteric dysfunction); **socio-economic** — poverty and maternal education; **psychosocial** — responsive caregiving, with neglect causing deprivation dwarfism; **endocrine/chronic disease** — hypothyroidism, growth hormone deficiency, congenital heart disease.
+4. Birth weight **doubles by about 5 months**, **triples by 1 year** and **quadruples by 2 years**. Normal **physiological weight loss** is up to **7–10 % of birth weight in the first week, regained by day 10–14**; a loss of more than 10 %, or failure to regain birth weight by two weeks, requires assessment of feeding.
+5. Use a **non-stretch tape around the maximum circumference** — over the **glabella** (just above the eyebrows) in front and the **most prominent part of the occiput** behind, passing **above the ears**; keep it snug, compressing the hair; remove hair ornaments and plaits; take the **largest of three readings** to 0.1 cm; and **plot it on the head-circumference-for-age chart**. Normal values: about **33–35 cm at birth, 47 cm at 1 year and 49 cm at 2 years**.
+6. They are **equal at about 9–12 months**; thereafter the chest exceeds the head. It is useful because it gives a **low-technology indicator of nutritional status**: in a malnourished child the chest remains smaller than the head beyond a year, since chest growth depends on muscle and fat while head growth is protected.
+7. **Subtract 0.7 cm** before plotting — no, the opposite: at 22 months the child is **under 2 years and should have been measured lying (recumbent length)**. Length is about **0.7 cm more than standing height**, so when a child under two is measured **standing**, **0.7 cm must be ADDED** to convert the figure to the length the chart expects. Always record which method was used.
+8. They are **prescriptive**: they were built from **healthy, breastfed children of non-smoking mothers raised in optimal conditions in six countries** (including Delhi, India), and so describe how children **should** grow when their needs are met, rather than describing (as a reference does) how children in a given population actually grow — which usually includes the effects of undernutrition and infection. Since early-childhood growth under good conditions is very similar across ethnic groups, **the standards apply to Indian children without modification**, and the claim that Indian children are "naturally smaller" cannot be used to explain away stunting.
+9. She was born **8 weeks preterm** (32 instead of 40 weeks), so she should be plotted at a **corrected age of 4 months**, not 6. Correction is applied **until 2 years** (some services correct head circumference to 18 months and weight and length to 24 months). Without correction every healthy preterm baby appears to be failing to grow and developmentally delayed.
+10. Any six of: a **flat line** (no weight gain over one to two months); a **falling line** (weight loss); **crossing two or more centile or SD lines downwards**; any point **below −2 SD** (and especially below −3 SD); a **sharp sudden rise** in weight, which may be **oedema**; a **rapid upward crossing** of centiles suggesting overfeeding; **head circumference crossing upwards rapidly** (possible hydrocephalus) or falling below −2 SD; **length-for-age falling while weight is maintained** (developing stunting); and **gaps with no measurements**, indicating defaulting.
+11. **Stunting** — low **height-for-age** (< −2 SD); **chronic**, developing over months to years from prolonged inadequate nutrition, repeated infection, poor maternal nutrition and poor sanitation; **largely irreversible after about two years**, so it must be prevented. **Wasting** — low **weight-for-height** (< −2 SD); **acute**, developing over weeks from severe illness or acute food shortage; **reversible and treatable**, so it must be found and treated. **Underweight** — low **weight-for-age** (< −2 SD); a **composite** of the other two that cannot distinguish them, used mainly for routine growth monitoring.
+12. **Any one** of: **weight-for-height Z-score below −3 SD**; **MUAC less than 11.5 cm**; or **bilateral pitting oedema of nutritional origin**. Oedema makes the case severe **regardless of weight and MUAC**.
+13. **Marasmus**: severe wasting, "skin and bone", loss of subcutaneous fat including the buccal pad, the "old man's face", visible ribs and wasted buttocks, **no oedema**, often **ravenously hungry**, and alert or irritable. **Kwashiorkor**: **bilateral pitting oedema** (the defining sign), "moon face", flaky-paint dermatosis and pigmentary change, sparse easily pluckable depigmented hair with the "flag sign", an enlarged fatty liver, **apathy and misery**, and **anorexia** — the refusal to eat being what makes it so dangerous. A child with kwashiorkor may appear to have an adequate weight because **the oedema fluid itself weighs**, masking the true tissue deficit, and because some subcutaneous fat is retained — which is exactly why **every child must be examined for bilateral pitting oedema and not assessed on weight alone**.
+
+=== Unit 2 – Development: Study Notes
+## What you will learn in this unit
+- Principles of development
+- Gross motor milestones
+- Fine motor milestones
+- Language milestones
+- Social and emotional milestones
+- Developmental red flags
+
+> Why this matters to you: developmental delay is common, and the earlier it is found the more can be done about it — the developing brain's plasticity is greatest in the first years and narrows thereafter. A worker who knows the milestones can identify a child who needs help at nine months rather than at four years. Equally, a worker who knows the normal range can reassure a frightened parent that a nine-month-old who is not yet walking is entirely normal.
+
+## 1. Principles of development
+- ★ ★ **THE PRINCIPLES (★ learn these — ★ they explain everything that follows)**:
+  1. ★ ★ **DEVELOPMENT IS CONTINUOUS from conception to maturity, ★ ★ but ★ NOT at a uniform rate.**
+  2. ★ ★ **IT FOLLOWS A DEFINITE, ORDERLY SEQUENCE THAT IS THE SAME IN ALL CHILDREN, ★ ★ although ★ ★ THE RATE VARIES BETWEEN CHILDREN. ★ ★ A child sits before standing and stands before walking, everywhere in the world; ★ ★ but one child walks at 10 months and another at 16, and both are normal.**
+  3. ★ ★ **CEPHALOCAUDAL DIRECTION — ★ ★ head to toe: ★ ★ head control → ★ sitting → ★ standing → ★ walking.**
+  4. ★ ★ **PROXIMODISTAL DIRECTION — ★ ★ centre to periphery: ★ ★ shoulder and arm control before hand control, ★ ★ whole-hand grasp before finger-thumb grasp.**
+  5. ★ ★ **GENERAL TO SPECIFIC (mass to specific activity) — ★ ★ the young infant moves the whole body in response to a stimulus; ★ ★ the older child makes a precise, isolated movement.**
+  6. ★ ★ **PRIMITIVE REFLEXES MUST DISAPPEAR BEFORE VOLUNTARY SKILL APPEARS — ★ ★ the grasp reflex must go before the child can let go; ★ ★ persistence of primitive reflexes beyond their normal age is itself a RED FLAG for cerebral palsy.**
+  7. ★ ★ **DEVELOPMENT IS THE PRODUCT OF MATURATION AND LEARNING — ★ ★ nature AND nurture: ★ ★ the nervous system must be ready (maturation), ★ ★ and the child must have the opportunity, stimulation and practice (learning). ★ ★ Neither alone is sufficient.**
+  8. ★ ★ **THERE ARE CRITICAL AND SENSITIVE PERIODS — ★ ★ windows in which a particular capacity develops most readily, ★ ★ and after which it is harder or impossible to acquire (★ ★ e.g. ★ vision in the first months — ★ untreated congenital cataract or squint causes permanent amblyopia; ★ ★ hearing and language in the first 2–3 years — ★ ★ undetected deafness causes permanent language loss; ★ ★ attachment in infancy).**
+  9. ★ ★ **DIFFERENT DOMAINS DEVELOP AT DIFFERENT RATES in the same child, ★ ★ and ★ ★ a spurt in one may pause another (★ ★ a child concentrating on learning to walk often pauses in speech for some weeks).**
+  10. ★ ★ **EACH STAGE BUILDS ON THE LAST and ★ ★ has its own characteristic features and needs.**
+  11. ★ ★ **DEVELOPMENT IS INFLUENCED BY ★ heredity, ★ nutrition, ★ health, ★ ★ STIMULATION AND RESPONSIVE CARE, ★ family, ★ culture and ★ opportunity.**
+  12. ★ ★ **DEVELOPMENT MOVES TOWARD INDEPENDENCE — ★ from total dependence to autonomy.**
+- ★ ★ **THE FOUR (or five) DOMAINS assessed in practice** – ★ **★ ★ GROSS MOTOR; ★ ★ FINE MOTOR (and vision); ★ ★ LANGUAGE/SPEECH (and hearing); ★ ★ SOCIAL, EMOTIONAL AND BEHAVIOURAL (★ and self-help/adaptive); ★ ★ with ★ COGNITION assessed across them.**
+- ★ ★ **KEY TERMS**:
+  - ★ ★ **DEVELOPMENTAL DELAY** – ★ **★ failure to reach milestones at the expected age; ★ ★ GLOBAL developmental delay = ★ significant delay in ★ two or more domains.**
+  - ★ ★ **DEVELOPMENTAL REGRESSION** – ★ ★ **the LOSS of a skill that was previously acquired — ★ ★ ALWAYS abnormal and ★ ★ ALWAYS requires urgent referral (★ ★ it suggests a neurodegenerative disorder, ★ a metabolic disease, ★ epileptic encephalopathy, ★ a brain tumour, ★ severe neglect or ★ autism regression).**
+  - ★ ★ **DEVELOPMENTAL DISSOCIATION** – ★ **one domain far behind the others (★ ★ e.g. ★ language alone delayed — ★ ★ suspect HEARING LOSS, ★ autism or ★ specific language disorder).**
+  - ★ ★ **DEVIANCE** – ★ **milestones out of sequence (★ ★ e.g. ★ a child who walks before sitting, ★ or ★ early hand preference before 18 months — ★ ★ which suggests weakness on the other side, ★ i.e. hemiplegia).**
+  - ★ ★ **LIMIT AGE (★ the most practically useful concept)** – ★ ★ **the age by which a milestone should have been achieved in virtually all normal children (★ ★ usually the mean plus 2 SD). ★ ★ Act on LIMIT AGES, not on average ages — ★ ★ the average age of walking is 12–13 months, ★ ★ but the limit age is 18 months, ★ ★ so a 14-month-old who is not walking needs reassurance, while an 19-month-old needs assessment.**
+- ★ ★ **PRIMITIVE REFLEXES — ★ ★ appearance and the age by which they MUST have gone**:
+
+| Reflex | ★ **How elicited / what happens** | ★ **Disappears by** |
+|---|---|---|
+| ★ ★ **MORO (startle)** | ★ **Sudden drop of the head → ★ symmetrical abduction and extension of the arms, then adduction and a cry** | ★ ★ **3–6 months** (★ ★ ASYMMETRY suggests ★ fracture of clavicle, ★ brachial plexus injury or ★ hemiplegia; ★ ★ absence suggests severe CNS depression) |
+| ★ ★ **PALMAR GRASP** | ★ **Pressure on the palm → ★ fingers close** | ★ ★ **3–4 months** (★ ★ must go before voluntary grasp and release) |
+| ★ **Plantar grasp** | ★ Pressure on the sole → toes curl | ★ **8–15 months** (★ before walking) |
+| ★ ★ **ROOTING** | ★ **Stroking the cheek → ★ head turns toward the stimulus, mouth opens** | ★ **3–4 months (awake)** |
+| ★ **Sucking** | ★ Object in the mouth → sucks | ★ 4 months (voluntary thereafter) |
+| ★ ★ **ASYMMETRIC TONIC NECK ("fencing")** | ★ **Head turned to one side → ★ arm and leg extend on that side, flex on the other** | ★ ★ **4–6 months** (★ ★ persistence prevents rolling, midline play and hand-to-mouth — ★ a cerebral palsy sign) |
+| ★ **Stepping/walking** | ★ Held upright with soles on a surface → steps | ★ 2–3 months |
+| ★ **Galant (trunk incurvation)** | ★ Stroking beside the spine → trunk curves to that side | ★ 2–3 months |
+| ★ ★ **PARACHUTE (a POSTURAL reflex — ★ it APPEARS, and should NOT disappear)** | ★ **Held prone and lowered head-first → ★ arms extend to protect** | ★ ★ **APPEARS at 6–9 months; ★ ★ its ABSENCE after 9–10 months is abnormal** |
+- ★ ★ **The rule: ★ ★ primitive reflexes PERSISTING beyond their age, ★ ★ or postural reflexes FAILING TO APPEAR, ★ ★ are among the earliest signs of cerebral palsy — ★ ★ often before any milestone is obviously late.**
+
+## 2. Gross motor milestones
+- ★ ★ **THE SEQUENCE — ★ ★ learn the average age and ★ ★ the LIMIT AGE**:
+
+| Milestone | ★ **Average age** | ★ ★ **LIMIT AGE (refer if not achieved)** |
+|---|---|---|
+| ★ **Lifts head briefly in prone** | ★ 1 month | — |
+| ★ ★ **HEAD CONTROL — ★ no head lag on pull-to-sit** | ★ ★ **3 months** | ★ ★ **4 months** |
+| ★ **Chest up on forearms in prone** | ★ 3 months | — |
+| ★ **Rolls front to back** | ★ 4–5 months | ★ 6 months |
+| ★ **Rolls back to front** | ★ 5–6 months | ★ 7 months |
+| ★ ★ **SITS WITH SUPPORT** | ★ 5 months | ★ 6 months |
+| ★ ★ **SITS WITHOUT SUPPORT** | ★ ★ **6–8 months** | ★ ★ **9 months** |
+| ★ **Crawls / commando crawls** | ★ 8–9 months | ★ *(not essential — ★ ★ some normal children never crawl and go straight to walking; ★ ★ "bottom-shufflers" also walk later and are usually normal)* |
+| ★ ★ **PULLS TO STAND** | ★ 9 months | ★ ★ **12 months** |
+| ★ **Cruises (walks holding furniture)** | ★ 10–11 months | ★ 13 months |
+| ★ **Stands alone** | ★ 11–12 months | ★ 14 months |
+| ★ ★ **WALKS INDEPENDENTLY** | ★ ★ **12–13 months** | ★ ★ **18 MONTHS** |
+| ★ **Walks up stairs with help; ★ runs stiffly** | ★ 15–18 months | ★ 24 months |
+| ★ **Runs well; ★ kicks a ball; ★ walks backwards** | ★ 2 years | — |
+| ★ **Jumps with both feet; ★ climbs stairs two feet per step** | ★ 2.5 years | — |
+| ★ **Rides a tricycle; ★ stairs one foot per step going up; ★ stands on one foot briefly** | ★ 3 years | — |
+| ★ **Hops on one foot; ★ stairs one foot per step down** | ★ 4 years | — |
+| ★ **Skips; ★ heel-to-toe walk; ★ stands on one foot 10 seconds** | ★ 5 years | — |
+
+- ★ ★ **THE FOUR AGES WORTH MEMORISING ABOVE ALL** – ★ **★ ★ HEAD CONTROL at 3 months, ★ ★ SITS UNSUPPORTED at 6–8 months, ★ ★ STANDS WITH SUPPORT at 9 months, ★ ★ WALKS ALONE at 12–13 months.**
+- ★ **Practical notes** – ★ **★ ★ always use CORRECTED age for a preterm child; ★ ★ assess on a firm, safe surface with the child undressed enough to see; ★ ★ a baby kept constantly swaddled, carried, or in a walker may appear motor-delayed from lack of floor time; ★ ★ "tummy time" while awake and supervised promotes head control and upper-body strength; ★ ★ ★ BABY WALKERS are NOT recommended — ★ ★ they do not help walking, they delay it, and ★ ★ they cause serious injury (★ ★ banned in several countries).**
+
+## 3. Fine motor milestones
+- ★ ★ **THE SEQUENCE (★ fine motor and vision are assessed together)**:
+
+| Milestone | ★ **Average age** | ★ **Limit age** |
+|---|---|---|
+| ★ ★ **FIXES AND FOLLOWS a face/light** | ★ **6 weeks** | ★ ★ **3 months** (★ ★ no visual fixation by 3 months = ★ URGENT eye referral) |
+| ★ **Hands mostly open; ★ grasp reflex gone** | ★ 3 months | ★ 4 months |
+| ★ ★ **Brings hands TO THE MIDLINE and to the mouth** | ★ 3–4 months | ★ 5 months |
+| ★ ★ **REACHES for and grasps an object (ulnar/palmar grasp)** | ★ ★ **4–5 months** | ★ ★ **6 months** |
+| ★ **Transfers object hand to hand** | ★ 6 months | ★ 9 months |
+| ★ **Rakes at a small object; ★ bangs two objects** | ★ 7–8 months | — |
+| ★ ★ **PINCER GRASP (neat thumb–index)** | ★ ★ **9–10 months** | ★ ★ **12 months** |
+| ★ ★ **Releases voluntarily; ★ puts an object INTO a cup** | ★ 10–12 months | ★ 15 months |
+| ★ **Scribbles spontaneously; ★ tower of 2 cubes** | ★ 15 months | ★ 18 months |
+| ★ **Tower of 3–4 cubes; ★ turns 2–3 pages at a time** | ★ 18 months | — |
+| ★ **Tower of 6 cubes; ★ turns pages singly; ★ imitates a vertical line** | ★ 2 years | — |
+| ★ **Tower of 8; ★ copies a CIRCLE; ★ threads large beads** | ★ 3 years | — |
+| ★ **Copies a CROSS and a SQUARE; ★ uses scissors; ★ draws a person with 3 parts** | ★ 4 years | — |
+| ★ **Copies a TRIANGLE; ★ draws a person with 6 parts; ★ writes some letters** | ★ 5 years | — |
+
+- ★ ★ **A memory aid for drawing: ★ ★ CIRCLE at 3, ★ ★ CROSS and SQUARE at 4, ★ ★ TRIANGLE at 5 (★ ★ and a diamond at 6–7).**
+- ★ ★ **VISION — ★ what must be checked** – ★ **★ ★ RED REFLEX in both eyes at birth, at 6 weeks and at each contact (★ ★ an ABSENT or WHITE reflex — ★ leukocoria — ★ ★ means ★ CONGENITAL CATARACT or ★ ★ RETINOBLASTOMA and requires ★ ★ IMMEDIATE referral); ★ ★ fixing and following by 6 weeks; ★ ★ ★ a SQUINT persisting beyond 3 months, or any squint that is constant, ★ ★ requires referral (★ ★ untreated it causes permanent AMBLYOPIA); ★ ★ no visual fixation, ★ ★ roving or wandering eye movements, ★ ★ nystagmus, ★ ★ a persistent head tilt, ★ ★ or ★ a parent's concern about vision — ★ ★ refer.**
+- ★ ★ **RED FLAG: ★ ★ ★ HAND PREFERENCE BEFORE 18 MONTHS (★ ★ or before 2–3 years) ★ ★ is ABNORMAL — ★ ★ it usually means the other hand is WEAK, i.e. ★ ★ HEMIPLEGIC cerebral palsy — ★ ★ and must be referred, not admired as "he is left-handed already".**
+
+## 4. Language milestones
+- ★ ★ **THE SEQUENCE**:
+
+| Milestone | ★ **Average age** | ★ ★ **LIMIT AGE** |
+|---|---|---|
+| ★ ★ **Startles / stills to sound** | ★ **Birth** | ★ ★ *(newborn hearing screening — ★ before 1 month)* |
+| ★ **Vocalises; ★ coos (vowel sounds)** | ★ 6 weeks–3 months | ★ 4 months |
+| ★ ★ **Turns HEAD TO SOUND; ★ laughs aloud** | ★ 4 months | ★ ★ **6 months** |
+| ★ ★ **BABBLES — ★ repeated consonant-vowel syllables ("ba-ba", "da-da") — ★ CANONICAL babbling** | ★ ★ **6–9 months** | ★ ★ **10 months** (★ ★ no babble by 10 months = ★ HEARING assessment) |
+| ★ **Understands "no"; ★ responds to own name** | ★ 9 months | ★ 12 months |
+| ★ ★ **FIRST WORD with meaning (other than mama/dada non-specifically)** | ★ ★ **12 months** | ★ ★ **18 months** |
+| ★ **Understands simple one-step commands; ★ points to want things** | ★ 12–15 months | ★ 18 months |
+| ★ **6–10 words; ★ points to body parts** | ★ 18 months | ★ 24 months |
+| ★ ★ **TWO-WORD PHRASES ("mama go", "more milk")** | ★ ★ **2 years** | ★ ★ **2.5 years** |
+| ★ **50+ words; ★ uses "I", "me", "you"; ★ about ★ 50 % intelligible to a stranger** | ★ 2 years | — |
+| ★ ★ **THREE-WORD SENTENCES; ★ asks "what" and "why"; ★ ★ 75 % intelligible** | ★ ★ **3 years** | ★ 3.5 years |
+| ★ **Tells a story; ★ counts to 10; ★ ★ nearly 100 % intelligible; ★ asks "how" and "when"** | ★ 4 years | — |
+| ★ **Fluent grammatical speech; ★ ★ speech fully intelligible; ★ recounts events** | ★ 5 years | — |
+
+- ★ ★ **THE INTELLIGIBILITY RULE (★ very useful in practice)** – ★ ★ **about ★ 50 % intelligible to a stranger at ★ 2 years, ★ ★ 75 % at ★ 3, ★ ★ and ★ nearly ★ 100 % at ★ 4.**
+- ★ ★ **COMPREHENSION PRECEDES EXPRESSION — ★ ★ always assess what the child UNDERSTANDS as well as what they SAY; ★ ★ a child who understands well but speaks little has a better outlook than one who understands nothing.**
+- ★ ★ **HEARING — ★ the single most important thing to exclude in any language delay** – ★ **★ ★ every newborn should have ★ HEARING SCREENING (★ otoacoustic emissions and/or auditory brainstem response); ★ ★ risk factors: ★ family history of deafness, ★ consanguinity, ★ ★ congenital infection (★ CMV, rubella), ★ ★ NICU stay, ★ ★ hyperbilirubinaemia requiring exchange transfusion, ★ ★ ototoxic drugs (gentamicin), ★ ★ meningitis, ★ ★ recurrent otitis media with effusion, ★ birth asphyxia, ★ craniofacial anomalies; ★ ★ ★ ANY delay in babble, response to name or first words requires a FORMAL HEARING TEST — ★ ★ "he hears when he wants to" is not a hearing test, ★ ★ and a parent's suspicion of deafness is right far more often than not.**
+- ★ ★ **BILINGUAL CHILDREN** – ★ ★ **growing up with two or more languages ★ ★ does NOT cause language delay. ★ ★ The total vocabulary across both languages is comparable to a monolingual child's, ★ ★ some mixing of languages is normal, ★ ★ and ★ ★ families should be encouraged to speak the language they speak best and most naturally — ★ ★ advising parents to drop their mother tongue is wrong, harms the parent–child relationship, and does not help the child. ★ ★ A genuinely delayed bilingual child is delayed in BOTH languages, and must be assessed, not dismissed as "he's just confused by two languages".**
+
+## 5. Social and emotional milestones
+- ★ ★ **THE SEQUENCE**:
+
+| Milestone | ★ **Average age** | ★ **Limit age** |
+|---|---|---|
+| ★ ★ **SOCIAL SMILE (responsive, to a face)** | ★ ★ **6 weeks** | ★ ★ **8–10 weeks** (★ ★ an early and important red flag) |
+| ★ **Recognises mother; ★ quietens to her voice** | ★ 2–3 months | — |
+| ★ **Laughs; ★ enjoys being played with; ★ reaches for a familiar person** | ★ 4 months | — |
+| ★ **Shows interest in mirror image; ★ holds own feeding object** | ★ 6 months | — |
+| ★ ★ **STRANGER ANXIETY** | ★ ★ **6–9 months** (★ ★ a NORMAL and positive sign of attachment) | — |
+| ★ ★ **SEPARATION ANXIETY; ★ waves bye-bye; ★ plays peek-a-boo** | ★ **9–12 months** (★ ★ peaking 12–18 months) | — |
+| ★ ★ **JOINT ATTENTION — ★ ★ POINTS to show interest and ★ ★ follows a point; ★ ★ looks back at the parent to share** | ★ ★ **9–14 months** | ★ ★ **18 months** (★ ★ its absence is a key AUTISM red flag) |
+| ★ **Drinks from a cup; ★ helps with dressing; ★ imitates housework** | ★ 12–18 months | — |
+| ★ ★ **Parallel play; ★ ★ TANTRUMS; ★ says "no"; ★ feeds self with a spoon** | ★ **18 months–2 years** (★ ★ tantrums are NORMAL at this age) | — |
+| ★ **Toilet training begins; ★ removes some clothing** | ★ 2–3 years | — |
+| ★ ★ **PRETEND/imaginative play; ★ shares with prompting; ★ ★ plays WITH other children** | ★ ★ **3 years** | — |
+| ★ **Dresses with little help; ★ has friends; ★ follows rules in games; ★ shows concern for others** | ★ 4 years | — |
+| ★ **Plays cooperatively; ★ understands rules and fairness; ★ dresses fully; ★ ★ separates confidently from parents** | ★ 5 years | — |
+
+- ★ ★ **ATTACHMENT** – ★ ★ **the enduring emotional bond between child and primary caregiver, ★ ★ built through ★ RESPONSIVE, consistent, warm caregiving, ★ ★ and the foundation of emotional security, exploration, learning and later relationships. ★ ★ Stranger and separation anxiety are EVIDENCE of healthy attachment, ★ ★ not of a spoilt child; ★ ★ and ★ ★ the absence of any preference for a familiar carer, or indiscriminate friendliness to strangers, is a sign of ★ disordered attachment and ★ possible neglect.**
+- ★ ★ **PLAY as a developmental marker** – ★ **★ ★ SOLITARY play (infancy) → ★ ★ ONLOOKER (around 2) → ★ ★ PARALLEL — ★ alongside but not with others (2–3) → ★ ★ ASSOCIATIVE (3–4) → ★ ★ COOPERATIVE (4+). ★ ★ Pretend play appearing by 18–24 months is an important positive sign, ★ ★ and its absence is an autism red flag.**
+- ★ ★ **AUTISM — ★ the early red flags every worker should know** – ★ **★ ★ no ★ SOCIAL SMILE; ★ ★ no response to NAME by 12 months; ★ ★ ★ no POINTING to share interest by 14–18 months and ★ no following of a point; ★ ★ reduced EYE CONTACT and ★ ★ absent joint attention; ★ ★ no pretend play by 18–24 months; ★ ★ no single words by 16 months or ★ no two-word phrases by 24 months; ★ ★ ★ ANY LOSS of language or social skill AT ANY AGE; ★ ★ lining up objects, ★ repetitive movements, ★ unusual sensory responses, ★ ★ and ★ extreme distress at change.** ★ ★ **Refer for formal assessment — ★ ★ early intervention changes outcomes, and ★ ★ "wait and see" wastes the window.**
+
+## 6. Developmental red flags
+- ★ ★ **THE ABSOLUTE RED FLAGS — ★ ★ refer at ANY age, whatever else is normal**:
+  1. ★ ★ ★ **REGRESSION — ★ ★ the LOSS of any skill already acquired (motor, language or social).**
+  2. ★ ★ ★ **PARENTAL CONCERN — ★ ★ a parent who thinks something is wrong is right far more often than not; ★ ★ take it seriously and ★ ★ never dismiss it.**
+  3. ★ ★ **No visual fixation, ★ ★ an absent or white RED REFLEX, ★ ★ or a constant squint.**
+  4. ★ ★ **Suspected HEARING LOSS, ★ ★ or no response to sound.**
+  5. ★ ★ **HAND PREFERENCE BEFORE 18 MONTHS.**
+  6. ★ ★ **Persistent PRIMITIVE REFLEXES beyond their age, ★ ★ or ★ absent parachute response after 9–10 months.**
+  7. ★ ★ **Abnormal TONE — ★ ★ marked HYPOTONIA (floppiness) or ★ ★ HYPERTONIA/spasticity, ★ ★ scissoring of the legs, ★ ★ persistent fisting beyond 3–4 months, ★ ★ or ★ a persistently arched back.**
+  8. ★ ★ **A head circumference crossing centiles UPWARDS or ★ below −2 SD.**
+  9. ★ ★ **SEIZURES.**
+  10. ★ ★ **Dysmorphic features, ★ or ★ a known risk factor (★ preterm, ★ birth asphyxia, ★ neonatal jaundice requiring exchange, ★ meningitis, ★ seizures, ★ congenital infection, ★ consanguinity, ★ family history).**
+- ★ ★ **AGE-SPECIFIC LIMIT AGES — ★ ★ the practical referral list**:
+
+| By this age | ★ **Refer if the child CANNOT** |
+|---|---|
+| ★ ★ **3 months** | ★ **Fix and follow with the eyes; ★ ★ smile responsively (by 10 weeks)** |
+| ★ ★ **4 months** | ★ **Hold the head steady (★ persistent head lag); ★ vocalise** |
+| ★ ★ **6 months** | ★ **Reach for an object; ★ turn to sound; ★ roll; ★ ★ sit with support; ★ ★ *(persistent primitive reflexes)*** |
+| ★ ★ **9–10 months** | ★ ★ **Sit without support; ★ ★ BABBLE; ★ ★ *(absent parachute)*** |
+| ★ ★ **12 months** | ★ **Pull to stand; ★ ★ pincer grasp; ★ ★ respond to own name; ★ wave or point** |
+| ★ ★ **18 months** | ★ ★ **WALK INDEPENDENTLY; ★ ★ say any single words; ★ ★ POINT to share interest; ★ ★ *(or if hand preference has appeared)*** |
+| ★ ★ **2 years** | ★ ★ **Use TWO-WORD phrases; ★ run; ★ ★ feed self with a spoon; ★ show pretend play** |
+| ★ ★ **2.5–3 years** | ★ ★ **Make a 3-word sentence; ★ ★ be 50–75 % intelligible; ★ ★ play with other children; ★ climb stairs; ★ copy a circle** |
+| ★ ★ **4–5 years** | ★ **Dress with little help; ★ ★ speak intelligibly; ★ hop; ★ copy a cross or square; ★ ★ separate from parents and join a group** |
+
+- ★ ★ **WHAT TO DO WHEN YOU FIND A RED FLAG**:
+  1. ★ ★ **Do NOT say "wait and see" — ★ ★ the single most damaging phrase in child development.**
+  2. ★ **Take a full history** – ★ **★ pregnancy, ★ birth and ★ ★ perinatal events; ★ ★ neonatal course; ★ ★ immunisation and nutrition; ★ ★ illnesses, ★ seizures and ★ hospital admissions; ★ ★ family history and ★ CONSANGUINITY; ★ ★ the HOME environment, ★ carers and ★ stimulation; ★ ★ and ★ ★ when the parent first became worried.**
+  3. ★ **Examine** – ★ **★ growth including ★ head circumference; ★ ★ tone, posture, reflexes and movement; ★ ★ vision and ★ RED REFLEX; ★ ★ hearing; ★ ★ dysmorphic features; ★ ★ anaemia and nutrition; ★ ★ the heart; ★ ★ the skin (★ ★ café-au-lait and hypopigmented macules).**
+  4. ★ ★ **Use a validated screening tool** (section below) ★ **and ★ record the findings against ages, not impressions.**
+  5. ★ ★ **REFER — ★ ★ to the paediatrician, ★ ★ the District Early Intervention Centre (Unit 5), ★ ★ audiology, ★ ★ ophthalmology, ★ ★ physiotherapy, ★ ★ speech and language therapy, ★ ★ or ★ child psychiatry as appropriate — ★ ★ and ★ ★ make the referral specific and write down what you found.**
+  6. ★ ★ **DO NOT WAIT FOR A DIAGNOSIS TO START HELPING — ★ ★ begin ★ early stimulation, ★ feeding support, ★ positioning and handling advice, ★ and ★ parent counselling at once.**
+  7. ★ ★ **Support the family** – ★ **★ ★ explain honestly and kindly; ★ ★ never blame the mother; ★ ★ address guilt; ★ ★ give realistic hope; ★ ★ link to disability entitlements and support groups; ★ ★ and ★ ★ follow up — ★ ★ a referral that is never followed up is a referral that did not happen.**
+- ★ ★ **SCREENING TOOLS** – ★ **★ ★ TRIVANDRUM DEVELOPMENTAL SCREENING CHART (TDSC) — ★ ★ developed and validated in India, ★ simple, ★ for 0–6 years, ★ needing no equipment; ★ ★ Baroda Development Screening Test; ★ ★ Denver Developmental Screening Test II; ★ ★ Ages and Stages Questionnaire (ASQ — ★ parent-completed); ★ ★ M-CHAT-R/F for autism at 16–30 months; ★ ★ and ★ ★ in India the ★ ★ RBSK developmental screening tools and the ★ MCP card milestones.**
+
+## Summary
+- ★ **Development follows a ★ fixed SEQUENCE at a ★ VARIABLE RATE, ★ ★ cephalocaudally and proximodistally, ★ ★ from general to specific, ★ ★ driven by ★ maturation AND ★ learning, ★ with ★ critical periods.**
+- ★ ★ **Use LIMIT AGES, not average ages, to decide whether to act.**
+- ★ ★ **Primitive reflexes must GO on time (★ Moro 3–6 months, ★ palmar grasp 3–4, ★ ATNR 4–6) ★ ★ and the PARACHUTE must APPEAR by 9 months.**
+- ★ **Gross motor: ★ ★ head control 3 months, ★ ★ sits unsupported 6–8, ★ ★ pulls to stand 9, ★ ★ walks 12–13 — ★ ★ limit age for walking is ★ 18 MONTHS.**
+- ★ **Fine motor: ★ fixes and follows 6 weeks, ★ reaches 4–5 months, ★ ★ PINCER grasp 9–10 months; ★ ★ circle at 3, cross and square at 4, triangle at 5.**
+- ★ **Language: ★ coos 6 weeks, ★ ★ BABBLES 6–9 months, ★ ★ first word 12 months, ★ ★ two-word phrases 2 years, ★ three-word sentences 3 years; ★ ★ intelligibility 50 % at 2, 75 % at 3, 100 % at 4.**
+- ★ ★ **ANY language delay demands a FORMAL HEARING TEST; ★ ★ bilingualism does NOT cause delay.**
+- ★ **Social: ★ ★ social smile 6 weeks, ★ stranger anxiety 6–9 months, ★ ★ JOINT ATTENTION and pointing 9–14 months, ★ pretend play by 2, ★ cooperative play by 4.**
+- ★ ★ **Absolute red flags: ★ ★ REGRESSION, ★ ★ PARENTAL CONCERN, ★ ★ no visual fixation or abnormal red reflex, ★ ★ suspected deafness, ★ ★ HAND PREFERENCE BEFORE 18 MONTHS, ★ ★ persistent primitive reflexes, ★ ★ abnormal tone, ★ ★ abnormal head growth, ★ ★ seizures.**
+- ★ ★ **Never say "wait and see": ★ ★ screen, ★ refer, ★ start stimulation at once, ★ support the family and ★ FOLLOW UP.**
+
+## Check your understanding
+1. State six principles of development.
+2. Define limit age and explain, with the example of walking, why it matters more than the average age.
+3. Name four primitive reflexes with the age by which each should disappear, and one postural reflex with the age by which it should appear.
+4. Give the average and limit ages for head control, sitting unsupported and independent walking.
+5. At what age does the pincer grasp appear, and what is its limit age?
+6. Give the drawing milestones for ages 3, 4 and 5.
+7. Why is hand preference before 18 months abnormal?
+8. Give the language milestones at 6–9 months, 12 months, 2 years and 3 years, with the intelligibility rule.
+9. A 20-month-old says no words. What is the first investigation, and what must you not say to the parents?
+10. What advice should be given to the parents of a bilingual child whose speech seems late?
+11. Define joint attention and list five early red flags for autism.
+12. List eight absolute developmental red flags that require referral at any age.
+13. What should be done immediately on finding a red flag, before any diagnosis is made?
+
+## Answers
+1. Any six of: development is **continuous but not uniform in rate**; it follows a **definite orderly sequence that is the same in all children while the rate varies**; it proceeds **cephalocaudally** (head to toe); it proceeds **proximodistally** (centre to periphery); it moves from **general (mass) to specific** activity; **primitive reflexes must disappear before voluntary skills appear**; it is the product of **maturation and learning** together; there are **critical and sensitive periods**; **different domains develop at different rates** in the same child; **each stage builds on the last**; it is influenced by heredity, nutrition, health, **stimulation and responsive care**, family and culture; and it moves **towards independence**.
+2. The **limit age** is the age by which a milestone should have been achieved in virtually all normal children (usually the mean plus two standard deviations). It matters more than the average because the normal range is wide: the **average age of walking is 12–13 months but the limit age is 18 months**, so a 14-month-old who is not walking needs **reassurance**, while a 19-month-old who is not walking needs **assessment**. Acting on average ages generates needless anxiety in some families and false reassurance in others.
+3. For example: **Moro** — gone by **3–6 months**; **palmar grasp** — gone by **3–4 months**; **rooting** — gone by **3–4 months** (awake); **asymmetric tonic neck reflex** — gone by **4–6 months**; **stepping** — gone by 2–3 months; **plantar grasp** — gone by 8–15 months, before walking. The postural reflex: the **parachute response appears at 6–9 months** and its **absence after 9–10 months is abnormal**.
+4. **Head control** — average **3 months**, limit **4 months**. **Sits unsupported** — average **6–8 months**, limit **9 months**. **Walks independently** — average **12–13 months**, limit **18 months**.
+5. The **neat pincer grasp (thumb to index finger)** appears at about **9–10 months**, with a limit age of **12 months**.
+6. **3 years — copies a circle**; **4 years — copies a cross and a square**; **5 years — copies a triangle** (and a diamond at 6–7).
+7. Because a true hand preference normally emerges only after about 18 months to 3 years. Its early appearance usually means the child is **not using the other hand because it is weak** — that is, **hemiplegic cerebral palsy** — so it signals a unilateral neurological problem and requires referral, rather than being a charming sign of early left- or right-handedness.
+8. **6–9 months — canonical babble** (repeated consonant-vowel syllables such as "ba-ba"), limit 10 months. **12 months — first meaningful word**, limit 18 months. **2 years — two-word phrases**, limit 2.5 years. **3 years — three-word sentences**, asking "what" and "why". The **intelligibility rule**: speech is about **50 % intelligible to a stranger at 2 years, 75 % at 3 and nearly 100 % at 4**.
+9. A **formal hearing test** (audiological assessment — otoacoustic emissions, auditory brainstem response or age-appropriate audiometry), because **hearing loss is the first thing to exclude in any language delay**. You must **not say "wait and see", "boys talk late" or "he hears when he wants to"** — delay in referral wastes the critical period for language acquisition, during which intervention is most effective.
+10. That **bilingualism does not cause language delay**: the child's total vocabulary across both languages is comparable to a monolingual child's, and **some mixing of languages is normal**. They should be encouraged to **speak the language they speak best and most naturally**, because advising them to drop their mother tongue damages the parent–child relationship without helping the child. At the same time, the apparent delay must be **assessed properly, not dismissed** — a genuinely delayed bilingual child is delayed in **both** languages, and needs a hearing test and developmental assessment like any other child.
+11. **Joint attention** is the sharing of attention to an object or event with another person — the child **points to show interest (not merely to request), follows another person's point or gaze, and looks back at the caregiver to share the experience**; it normally appears at 9–14 months, with a limit of 18 months. Five autism red flags from: **no social smile**; **no response to name by 12 months**; **no pointing to share interest by 14–18 months and no following of a point**; **reduced eye contact and absent joint attention**; **no pretend play by 18–24 months**; **no single words by 16 months or no two-word phrases by 24 months**; **any loss of language or social skill at any age**; and **lining up objects, repetitive movements, unusual sensory responses or extreme distress at change**.
+12. Any eight of: **regression — loss of any acquired skill**; **parental concern**; **no visual fixation, or an absent or white red reflex, or a constant squint**; **suspected hearing loss or no response to sound**; **hand preference before 18 months**; **persistent primitive reflexes beyond their age, or an absent parachute response after 9–10 months**; **abnormal tone — marked hypotonia or hypertonia, scissoring, persistent fisting beyond 3–4 months, persistent arching**; **head circumference crossing centiles upwards or below −2 SD**; **seizures**; and **dysmorphic features or a known risk factor** (prematurity, asphyxia, exchange transfusion, meningitis, congenital infection, consanguinity, family history).
+13. **Do not say "wait and see."** Take a full **history** (pregnancy, birth and perinatal events, neonatal course, immunisation and nutrition, illnesses and seizures, family history and consanguinity, home environment and stimulation, and when the parent first became worried); **examine** (growth and head circumference, tone, posture and reflexes, vision and red reflex, hearing, dysmorphic features, anaemia, heart, skin); apply a **validated screening tool** and record findings against ages; **refer specifically** to the paediatrician, District Early Intervention Centre, audiology, ophthalmology, physiotherapy or speech and language therapy; **start early stimulation, feeding support, positioning advice and parent counselling immediately without waiting for a diagnosis**; **support the family** honestly and without blame, linking them to entitlements and support; and **follow up**, since an unfollowed referral has not happened.
+
+=== Unit 3 – Early Childhood Development: Study Notes
+## What you will learn in this unit
+- The Nurturing Care Framework (WHO/UNICEF)
+- Responsive caregiving and play
+- Early stimulation
+- Screen time
+- The role of parents and the anganwadi in early learning
+- Identifying children at risk
+
+> Why this matters to you: food and vaccines keep a child alive. Talk, play, touch and responsiveness are what build the brain. In the first three years a child's brain forms more than a million new neural connections every second, and those connections are shaped by what the child experiences. A child who is fed but never spoken to, never played with and never responded to will survive and will still lose a large part of their potential — and nothing in a clinic can give it back later.
+
+## 1. The Nurturing Care Framework (WHO/UNICEF)
+- ★ ★ **EARLY CHILDHOOD DEVELOPMENT (ECD)** – ★ ★ **the physical, cognitive, language, social and emotional development of a child from conception to 8 years, ★ ★ with the first three years being the period of most rapid brain development and the greatest vulnerability and opportunity.**
+- ★ ★ **The science behind it** – ★ **★ ★ more than ★ ONE MILLION new neural connections form every SECOND in the first years; ★ ★ the brain is built "from the bottom up", ★ ★ with simple circuits forming first and complex ones built on them; ★ ★ ★ SERVE AND RETURN interaction (★ ★ the child babbles, gestures or looks — ★ the "serve" — ★ ★ and the adult responds with eye contact, words or a cuddle — ★ the "return") ★ ★ is the mechanism by which experience shapes the architecture; ★ ★ and ★ ★ TOXIC STRESS (★ ★ strong, frequent or prolonged adversity — ★ abuse, ★ neglect, ★ violence, ★ caregiver mental illness or substance use, ★ extreme poverty — ★ ★ WITHOUT the buffering of a supportive adult relationship) ★ ★ disrupts that architecture and raises lifelong risk of disease, mental illness and poor learning.**
+- ★ ★ **THE NURTURING CARE FRAMEWORK (WHO, UNICEF and the World Bank Group, 2018)** – ★ ★ **it sets out the five inseparable, interrelated components that every child needs to survive and thrive**:
+
+| Component | ★ **What it means** | ★ **Examples of action** |
+|---|---|---|
+| ★ ★ **1. GOOD HEALTH** | ★ **Monitoring the child's condition; ★ caring for them when unwell; ★ ★ and the caregivers' own physical and MENTAL health** | ★ **Antenatal and postnatal care, ★ growth monitoring, ★ ★ immunisation, ★ prompt treatment of illness, ★ ★ maternal mental health support** |
+| ★ ★ **2. ADEQUATE NUTRITION** | ★ **Maternal nutrition, ★ ★ exclusive breastfeeding, ★ ★ timely and adequate complementary feeding, ★ household food security** | ★ **IYCF counselling, ★ micronutrient supplementation, ★ ★ responsive feeding, ★ supplementary nutrition** |
+| ★ ★ **3. RESPONSIVE CARE­GIVING** | ★ ★ **Observing and RESPONDING to the child's movements, sounds, gestures and needs — ★ ★ the foundation on which the other components depend** | ★ **Serve-and-return interaction, ★ ★ responsive feeding, ★ ★ comforting, ★ reading cues, ★ ★ secure attachment** |
+| ★ ★ **4. OPPORTUNITIES FOR EARLY LEARNING** | ★ ★ **Every interaction — ★ ★ talking, singing, playing, exploring — ★ ★ is a learning opportunity; ★ ★ it is NOT formal schooling** | ★ **Play, ★ talk, ★ books and stories, ★ ★ household objects as toys, ★ ★ preschool/anganwadi activities** |
+| ★ ★ **5. SECURITY AND SAFETY** | ★ **Physical safety; ★ ★ protection from harm, violence, neglect and environmental risk; ★ ★ and ★ emotional security** | ★ **Safe home and environment, ★ ★ birth registration, ★ ★ protection from abuse, ★ ★ social protection, ★ freedom from toxic stress** |
+
+- ★ ★ **The Framework's central messages** – ★ **★ ★ the five components are ★ ★ INSEPARABLE — ★ ★ nutrition alone does not produce development, and ★ ★ stimulation alone cannot overcome hunger and disease; ★ ★ they are delivered mainly by ★ ★ FAMILIES, so ★ ★ the job of services is to SUPPORT CAREGIVERS, not to replace them; ★ ★ caregivers need ★ ★ time, resources, knowledge, and their OWN wellbeing to provide them; ★ ★ the greatest returns come from the ★ ★ EARLIEST period; ★ ★ and ★ ★ investment in ECD yields one of the highest returns of any development spending.**
+- ★ ★ **The strategic actions the Framework asks of services** – ★ **★ lead and invest; ★ ★ focus on families and their communities; ★ ★ strengthen services; ★ ★ monitor progress; ★ ★ and ★ use data and innovate.**
+- ★ ★ **THE CONSEQUENCES OF NOT PROVIDING NURTURING CARE** – ★ ★ **a very large number of children in low- and middle-income countries fail to reach their developmental potential, ★ ★ chiefly because of ★ ★ STUNTING and ★ ★ POVERTY-related lack of stimulation — ★ ★ leading to poorer school achievement, ★ fewer years of schooling, ★ ★ and substantially lower adult earnings.**
+
+## 2. Responsive caregiving and play
+- ★ ★ **RESPONSIVE CAREGIVING — ★ ★ what it actually is** – ★ ★ **the caregiver ★ (1) ★ OBSERVES the child's signals — ★ movements, sounds, gestures, facial expressions, cries; ★ (2) ★ ★ INTERPRETS them correctly; ★ (3) ★ ★ RESPONDS promptly, appropriately and consistently; ★ ★ and (4) ★ does so ★ warmly and with pleasure. ★ ★ It is not indulgence — ★ ★ it is the mechanism by which a child learns that the world is predictable, that they can affect it, and that they are valued.**
+- ★ ★ **SERVE AND RETURN — ★ the five steps to teach parents**:
+  1. ★ ★ **NOTICE the serve and SHARE the child's focus of attention (★ ★ look at what they are looking at).**
+  2. ★ ★ **RETURN the serve — ★ ★ by supporting and encouraging (★ a smile, ★ a nod, ★ a word, ★ a touch, ★ picking the object up).**
+  3. ★ ★ **GIVE IT A NAME — ★ ★ "that's a spoon!", "you found the cat!" — ★ ★ which builds vocabulary and makes the world coherent.**
+  4. ★ ★ **TAKE TURNS AND WAIT — ★ ★ pause and give the child time to respond; ★ ★ waiting is the step adults skip most and the one children need most.**
+  5. ★ ★ **PRACTISE ENDINGS AND BEGINNINGS — ★ ★ follow the child's lead about when a game is over.**
+- ★ ★ **WHY PLAY IS NOT A LUXURY** – ★ ★ **play is how children learn. ★ ★ Through play a child develops ★ ★ motor skill, ★ ★ language, ★ ★ problem-solving and ★ thinking, ★ ★ imagination and creativity, ★ ★ social skill, ★ ★ turn-taking and ★ sharing, ★ ★ emotional regulation, ★ ★ confidence, ★ and ★ an understanding of the world. ★ ★ Play is recognised as a RIGHT of the child under ★ ★ Article 31 of the UN Convention on the Rights of the Child.**
+- ★ ★ **PLAY BY AGE — ★ ★ what to do with a child at each stage (★ ★ this is the practical counselling content)**:
+
+| Age | ★ **Play and interaction** | ★ **Low-cost "toys"** |
+|---|---|---|
+| ★ ★ **0–6 months** | ★ ★ **SKIN-TO-SKIN contact; ★ ★ look into the baby's eyes and ★ TALK and SING; ★ ★ copy their sounds and expressions; ★ ★ let them look at faces and high-contrast patterns; ★ ★ supervised TUMMY TIME; ★ ★ gentle massage; ★ ★ let them grasp your finger and ★ reach for objects** | ★ **Your FACE and voice (★ ★ the best toy there is), ★ ★ a rattle made from a sealed bottle with pulses, ★ ★ coloured cloth, ★ a steel plate as a mirror** |
+| ★ ★ **6–12 months** | ★ ★ **PEEK-A-BOO and hiding games (★ ★ teaching object permanence); ★ ★ name everything; ★ ★ let them BANG, drop and explore; ★ ★ give objects to put IN and take OUT of a container; ★ ★ respond to babble as if it were conversation; ★ ★ safe floor space to crawl** | ★ **Steel katoris and spoons, ★ ★ a cloth to hide under, ★ ★ a plastic bottle with a lid, ★ ★ large blocks of wood, ★ ★ a ball** |
+| ★ ★ **1–2 years** | ★ ★ **Name objects and body parts; ★ ★ simple instructions; ★ ★ stacking and knocking down; ★ ★ ★ picture BOOKS and naming; ★ ★ rhymes with actions; ★ ★ pushing and pulling things; ★ ★ scribbling; ★ ★ pouring water and sand; ★ ★ let them "help" with household tasks** | ★ **Stacking cups and tins, ★ ★ a cloth doll, ★ ★ a push-along made from a tin and string, ★ ★ a homemade picture book from old magazines** |
+| ★ ★ **2–3 years** | ★ ★ **PRETEND play (★ cooking, shop, doctor); ★ ★ simple puzzles; ★ ★ sorting by colour and shape; ★ ★ counting; ★ ★ stories with questions; ★ ★ drawing; ★ ★ running, jumping and climbing; ★ ★ playing alongside other children** | ★ **Old utensils, ★ ★ cloth and boxes, ★ ★ clay or dough, ★ ★ bottle caps to sort and count, ★ ★ paper and a pencil** |
+| ★ ★ **3–6 years** | ★ ★ **COOPERATIVE play and games with rules; ★ ★ story-telling and letting the child tell stories; ★ ★ rhymes, songs and dance; ★ ★ drawing, painting and craft; ★ ★ early letters and numbers THROUGH PLAY; ★ ★ nature exploration; ★ ★ answering their endless "why"** | ★ **Anganwadi play materials, ★ ★ chalk and a slate, ★ ★ locally made puzzles, ★ ★ seeds, leaves and stones, ★ ★ skipping rope** |
+
+- ★ ★ **COUNSELLING MESSAGES THAT WORK WITH POOR FAMILIES** – ★ **★ ★ "PLAY AND TALK COST NOTHING" — ★ ★ no toy is needed; ★ ★ "talk to your baby while you work" — ★ ★ cooking, washing and walking are all opportunities; ★ ★ "your baby understands your love before your words"; ★ ★ "answer the babble as if it were speech"; ★ ★ "let him touch, drop and explore — ★ that is how he learns, not naughtiness"; ★ ★ "sing the songs your mother sang to you"; ★ ★ "tell the story in your own language"; ★ ★ and ★ ★ "look at him when you feed him" — ★ ★ since feeding is the single most frequent and reliable interaction opportunity of the day.**
+- ★ ★ **The caregiver's own wellbeing** – ★ ★ **a depressed, exhausted, frightened or isolated mother cannot be responsive, and ★ ★ MATERNAL DEPRESSION is one of the strongest predictors of poor child development. ★ ★ Ask about her mood, her sleep, her support and her workload; ★ ★ involve fathers and grandparents; ★ ★ and ★ ★ treat maternal depression as a child-development intervention, which is exactly what it is.**
+
+## 3. Early stimulation
+- ★ ★ **EARLY STIMULATION** – ★ ★ **the deliberate provision of appropriate sensory, motor, language and social experiences to promote development — ★ ★ delivered through everyday caregiving and play, ★ ★ and ★ ★ especially important for children at risk (★ low birth weight, ★ preterm, ★ malnourished, ★ ill, ★ disabled, ★ or ★ deprived).**
+- ★ ★ **THE PRINCIPLES**:
+  1. ★ ★ **START EARLY — ★ ★ from birth, and for a preterm or sick baby, in the nursery.**
+  2. ★ ★ **FOLLOW THE CHILD'S DEVELOPMENTAL LEVEL, NOT THEIR AGE — ★ ★ offer activities just above what they can already do.**
+  3. ★ ★ **USE EVERYDAY ROUTINES — ★ ★ bathing, feeding, dressing, nappy change and household work are all stimulation opportunities; ★ ★ a separate "stimulation hour" is neither necessary nor sustainable.**
+  4. ★ ★ **ENGAGE ALL THE SENSES — ★ sight, ★ sound, ★ touch, ★ movement, ★ smell and ★ taste.**
+  5. ★ ★ **BE RESPONSIVE AND FOLLOW THE CHILD'S LEAD — ★ ★ stimulation is interaction, not instruction.**
+  6. ★ ★ **REPEAT — ★ ★ children learn through repetition; ★ ★ the same song and the same story a hundred times is not boredom, it is learning.**
+  7. ★ ★ **MAKE IT ENJOYABLE — ★ ★ stop when the child is tired, hungry, distressed or has lost interest; ★ ★ never force.**
+  8. ★ ★ **TEACH THE PARENT, NOT THE CHILD — ★ ★ the health worker sees the child for ten minutes a month; ★ ★ the parent has every other hour. ★ ★ DEMONSTRATE, let the parent DO IT and then ★ PRAISE them.**
+- ★ ★ **KANGAROO MOTHER CARE** – ★ ★ **continuous skin-to-skin contact of a low-birth-weight baby on the mother's chest, with exclusive breastfeeding and early discharge with follow-up — ★ ★ which improves survival, temperature control, breastfeeding, weight gain, ★ ★ bonding AND ★ ★ neurodevelopment, ★ ★ and is the single most powerful early-stimulation intervention available to a low-resource nursery.**
+- ★ ★ **STIMULATION FOR A CHILD WITH A DISABILITY** – ★ **★ ★ adapt the position (★ ★ good positioning and handling advice from a physiotherapist is itself stimulation); ★ ★ use the child's strongest sense; ★ ★ break skills into small steps; ★ ★ give extra time to respond; ★ ★ use touch and sound for a visually impaired child and ★ sight and vibration for a hearing-impaired child; ★ ★ keep expectations high; ★ ★ involve siblings; ★ ★ and ★ ★ link the family to therapy and to the District Early Intervention Centre.**
+- ★ ★ **WHAT HARMS DEVELOPMENT (★ ★ counsel against these)** – ★ **★ ★ leaving a baby alone for long periods, swaddled or tied in a cradle, with nothing to look at and no one to talk to; ★ ★ propping a bottle instead of holding the baby; ★ ★ ★ harsh punishment, shouting, shaking and beating (★ ★ which impair development and attachment and are never educational); ★ ★ ★ SHAKING an infant — ★ ★ ABUSIVE HEAD TRAUMA causes permanent brain damage and death; ★ ★ frightening a child into obedience; ★ ★ domestic violence in front of the child; ★ ★ ★ excessive SCREEN exposure (section 4); ★ ★ keeping a child confined "so he does not get dirty"; ★ ★ baby walkers; ★ ★ and ★ ★ institutional care, which is harmful to young children and should be the last resort.**
+
+## 4. Screen time
+- ★ ★ **WHY IT MATTERS** – ★ ★ **screen exposure in early childhood ★ DISPLACES the three things that build the brain — ★ ★ face-to-face interaction, ★ ★ play, and ★ ★ sleep. ★ ★ The harm is less about the content than about ★ ★ what the screen is replacing, ★ ★ and about the loss of the serve-and-return exchanges a screen cannot provide.**
+- ★ ★ **THE WHO GUIDELINES (2019) on physical activity, sedentary behaviour and sleep for children under 5 — ★ ★ learn these numbers**:
+
+| Age | ★ ★ **SCREEN TIME** | ★ **Physical activity** | ★ **Sleep** |
+|---|---|---|---|
+| ★ ★ **Under 1 year** | ★ ★ **NONE — ★ ★ screen time is NOT recommended at all** | ★ **Interactive floor-based play several times a day; ★ ★ at least 30 minutes of TUMMY TIME spread through the day for those not yet mobile** | ★ **14–17 h (0–3 months); ★ 12–16 h (4–11 months), including naps** |
+| ★ ★ **1 year** | ★ ★ **NONE recommended** | ★ **At least 180 minutes of varied activity a day** | ★ **11–14 h, including naps, with regular sleep and wake times** |
+| ★ ★ **2 years** | ★ ★ **NO MORE THAN 1 HOUR — ★ ★ less is better** | ★ **At least 180 minutes a day** | ★ **11–14 h** |
+| ★ ★ **3–4 years** | ★ ★ **NO MORE THAN 1 HOUR — ★ ★ less is better** | ★ **At least 180 minutes, of which ★ 60 minutes moderate-to-vigorous** | ★ **10–13 h** |
+
+★ ★ **Also: ★ ★ do not restrain a child in a pram, high chair or carrier for more than ★ 1 hour at a time, ★ ★ and ★ ★ when sedentary, ★ ★ READING AND STORY-TELLING with a caregiver is encouraged.**
+
+- ★ ★ **THE HARMS OF EXCESS SCREEN TIME IN EARLY CHILDHOOD** – ★ **★ ★ delayed LANGUAGE development (★ ★ fewer words heard and, crucially, ★ ★ fewer conversational turns); ★ ★ reduced play and physical activity → ★ ★ obesity; ★ ★ disturbed SLEEP (★ ★ especially from screens in the hour before bed and from screens in the bedroom); ★ ★ shorter attention span and ★ difficulty with self-regulation; ★ ★ reduced parent–child interaction; ★ ★ eye strain and myopia; ★ ★ exposure to inappropriate content and advertising; ★ ★ and ★ ★ the use of a screen to pacify a distressed child, which prevents the child from learning to manage their own feelings.**
+- ★ ★ **PRACTICAL COUNSELLING** – ★ **★ ★ "no screens for children under 2, and under an hour a day for those over 2 — ★ and less is better"; ★ ★ ★ NO SCREENS DURING MEALS and ★ ★ none in the hour before bed; ★ ★ ★ NO SCREEN OR TELEVISION IN THE BEDROOM; ★ ★ never use a screen to feed a reluctant eater (★ ★ a very common Indian practice that destroys responsive feeding and teaches the child not to notice hunger and fullness); ★ ★ if a screen is used, ★ ★ WATCH TOGETHER AND TALK ABOUT IT (★ ★ co-viewing partly restores the interaction); ★ ★ choose slow-paced, age-appropriate content; ★ ★ ★ keep background TELEVISION OFF (★ ★ background TV measurably reduces the amount and quality of adult talk to children); ★ ★ and ★ ★ the parents' own screen use matters — ★ ★ a parent absorbed in a phone is not returning serves.**
+
+## 5. The role of parents and the anganwadi in early learning
+- ★ ★ **PARENTS AND FAMILY — ★ ★ the primary and irreplaceable educators** – ★ **★ ★ they provide ★ attachment and emotional security; ★ ★ the LANGUAGE environment (★ ★ the number and quality of words and conversational turns a child hears is one of the strongest predictors of later language and literacy); ★ ★ daily routines and predictability; ★ ★ play and exploration; ★ ★ behaviour guidance; ★ ★ values and culture; ★ ★ health and nutrition; ★ ★ and ★ the link to services.**
+- ★ ★ **INVOLVE FATHERS AND GRANDPARENTS DELIBERATELY** – ★ ★ **father involvement independently improves child development, ★ ★ and in Indian households ★ ★ the grandmother and mother-in-law often control feeding and care decisions, ★ ★ so counselling the mother alone frequently fails. ★ ★ Invite them, give them a role, and respect their experience.**
+- ★ ★ **WHAT PARENTS SHOULD BE TAUGHT (★ ★ the core package)** – ★ **★ ★ talk, sing and read to the child from birth; ★ ★ respond to cues and ★ never leave a baby to cry alone; ★ ★ play daily with household objects; ★ ★ let the child explore safely; ★ ★ breastfeed and feed responsively; ★ ★ keep routines for sleep and meals; ★ ★ ★ guide behaviour POSITIVELY and ★ ★ never hit or shout; ★ ★ limit screens; ★ ★ attend growth monitoring and immunisation; ★ ★ watch for danger signs; ★ ★ and ★ ★ look after their own health and mood.**
+- ★ ★ **THE ANGANWADI CENTRE — ★ the frontline institution for ECD in India** – ★ ★ **a village-level centre under the ★ ★ INTEGRATED CHILD DEVELOPMENT SERVICES (ICDS), ★ staffed by an ★ ★ ANGANWADI WORKER and a ★ helper, ★ ★ serving children 0–6 years and ★ pregnant and lactating women.**
+- ★ ★ **THE SIX SERVICES OF ICDS (★ learn all six)**:
+  1. ★ ★ **SUPPLEMENTARY NUTRITION** (★ ★ for children 6 months–6 years, ★ pregnant and lactating mothers, ★ and ★ adolescent girls in some schemes — ★ ★ including take-home rations for under-3s and hot cooked meals for 3–6-year-olds).
+  2. ★ ★ **IMMUNISATION** (★ in coordination with the health system).
+  3. ★ ★ **HEALTH CHECK-UP.**
+  4. ★ ★ **REFERRAL SERVICES.**
+  5. ★ ★ **NON-FORMAL PRE-SCHOOL EDUCATION (★ ★ for 3–6-year-olds — ★ ★ the "early learning" service, and ★ ★ the one most often squeezed out by the nutrition work).**
+  6. ★ ★ **NUTRITION AND HEALTH EDUCATION** (★ for women 15–45 years).
+- ★ ★ **THE ANGANWADI WORKER'S ECD ROLE** – ★ **★ ★ growth monitoring and plotting on the MCP card; ★ ★ developmental screening and referral; ★ ★ ★ PRE-SCHOOL EDUCATION through play; ★ ★ home visits to counsel on feeding, play and stimulation; ★ ★ running mothers' groups; ★ ★ organising ★ Village Health, Sanitation and Nutrition Days; ★ ★ identifying children at risk (section 6); ★ ★ linking families to health services and entitlements; ★ ★ and ★ ★ recording on the Poshan Tracker.**
+- ★ ★ **WHAT GOOD PRE-SCHOOL/ANGANWADI EARLY LEARNING LOOKS LIKE** – ★ **★ ★ PLAY-BASED, not rote; ★ ★ activity corners and ★ locally made, low-cost materials; ★ ★ songs, rhymes, stories and ★ free play; ★ ★ ★ learning in the CHILD'S MOTHER TONGUE; ★ ★ a daily routine the children can predict; ★ ★ outdoor and gross-motor play; ★ ★ art, water and sand play; ★ ★ ★ no writing drills, no homework and no punishment for 3-year-olds; ★ ★ children grouped by age; ★ ★ a warm, welcoming worker who knows each child's name; ★ ★ and ★ ★ parents invited in.**
+
+> In India: ★ ★ the ★ ★ National Education Policy 2020 made ★ ★ EARLY CHILDHOOD CARE AND EDUCATION (ECCE) for ages 3–6 a formal part of the school structure (★ the ★ "5+3+3+4" design, ★ with a ★ "Foundational Stage" of three years of preschool plus Classes 1–2), ★ ★ and launched ★ ★ NIPUN BHARAT for foundational literacy and numeracy, ★ ★ with the ★ ★ NCERT curricular framework ★ ★ "Aadharshila"/the National Curriculum Framework for the Foundational Stage ★ ★ and the ★ ★ "POSHAN bhi, Padhai bhi" programme to strengthen early learning at anganwadis. ★ ★ ICDS is delivered under ★ ★ Mission Saksham Anganwadi and POSHAN 2.0; ★ ★ the ★ ★ Mother and Child Protection Card carries developmental milestones for parents; ★ ★ and ★ ★ the ★ Rashtriya Bal Swasthya Karyakram (Unit 5) provides screening and referral, with ★ ★ District Early Intervention Centres for children with developmental problems. ★ ★ Teaching in the ★ MOTHER TONGUE in the foundational years is explicit national policy.
+
+## 6. Identifying children at risk
+- ★ ★ **WHY ACTIVE IDENTIFICATION MATTERS** – ★ ★ **children at developmental risk rarely present complaining of it. ★ ★ They are found by workers who know the risk factors and who look — ★ ★ at the growth chart, at the child's behaviour, at the mother's face and at the home.**
+- ★ ★ **BIOLOGICAL RISK FACTORS** – ★ **★ ★ LOW BIRTH WEIGHT and ★ PRETERM birth; ★ ★ birth ASPHYXIA and the need for resuscitation; ★ ★ neonatal ★ SEIZURES, ★ ★ sepsis, ★ ★ meningitis, ★ ★ hypoglycaemia and ★ ★ severe jaundice requiring exchange transfusion; ★ ★ NICU admission; ★ ★ congenital anomalies and ★ dysmorphism; ★ ★ congenital infection; ★ ★ ★ SEVERE MALNUTRITION and ★ ★ STUNTING; ★ ★ severe anaemia; ★ ★ recurrent diarrhoea and respiratory infection; ★ ★ ★ HEARING or VISION impairment; ★ ★ chronic illness; ★ ★ head injury; ★ ★ consanguinity and a ★ family history of disability; ★ ★ and ★ ★ a mother who is adolescent, anaemic, short, undernourished, or who used alcohol, tobacco or drugs in pregnancy.**
+- ★ ★ **PSYCHOSOCIAL AND ENVIRONMENTAL RISK FACTORS** – ★ **★ ★ POVERTY and food insecurity; ★ ★ low maternal education; ★ ★ ★ MATERNAL DEPRESSION or mental illness; ★ ★ parental substance misuse; ★ ★ ★ DOMESTIC VIOLENCE; ★ ★ neglect and abuse; ★ ★ a single, very young or unsupported mother; ★ ★ a very large family or ★ closely spaced births; ★ ★ the death or absence of a parent; ★ ★ migration, displacement or homelessness; ★ ★ institutional care; ★ ★ child labour; ★ ★ ★ GENDER DISCRIMINATION; ★ ★ a disabled parent without support; ★ ★ lack of any play material or stimulation at home; ★ ★ and ★ ★ a child who is not brought for immunisation or growth monitoring (★ ★ the "defaulter" is often the child most at risk).**
+- ★ ★ **WHAT TO LOOK FOR — ★ ★ the observable signs**:
+  - ★ ★ **On the GROWTH CHART: ★ ★ a flat or falling line, ★ ★ stunting, ★ ★ a point below −2 SD, ★ ★ abnormal head growth.**
+  - ★ ★ **In DEVELOPMENT: ★ ★ any missed limit-age milestone, ★ ★ regression, ★ ★ dissociation between domains.**
+  - ★ ★ **In the CHILD: ★ ★ apathy and lack of curiosity, ★ ★ no eye contact, ★ ★ flat affect or a child who does not smile, ★ ★ excessive fear or ★ ★ indiscriminate friendliness to strangers, ★ ★ unexplained injuries, ★ ★ poor hygiene, ★ ★ withdrawal, ★ ★ self-stimulating behaviour, ★ ★ or ★ unusual watchfulness ("frozen watchfulness").**
+  - ★ ★ **In the CAREGIVER: ★ ★ no eye contact with or talking to the baby, ★ ★ rough or indifferent handling, ★ ★ propping the bottle, ★ ★ negative or hopeless talk about the child, ★ ★ visible depression or exhaustion, ★ ★ no response to the child's cry, ★ ★ and ★ ★ a mother who is not permitted to speak.**
+  - ★ ★ **In the HOME: ★ ★ no play material at all, ★ ★ no books, ★ ★ the baby left tied or alone, ★ ★ a television always on, ★ ★ unsafe environment, ★ ★ and ★ visible conflict.**
+- ★ ★ **WHAT TO DO** – ★ **★ ★ (1) ★ maintain an ★ ★ AT-RISK REGISTER in the anganwadi/sub-centre and ★ ★ visit those families MORE OFTEN; ★ ★ (2) ★ ★ SCREEN formally with a validated tool at defined ages; ★ ★ (3) ★ ★ REFER to the paediatrician, ★ ★ the District Early Intervention Centre, ★ audiology, ★ ophthalmology, ★ therapy services or ★ mental health as needed; ★ ★ (4) ★ ★ begin STIMULATION AND COUNSELLING IMMEDIATELY, without waiting for the referral; ★ ★ (5) ★ ★ address the modifiable causes — ★ ★ feeding, ★ anaemia, ★ infection, ★ maternal depression, ★ entitlements, ★ safe water, ★ a safe home; ★ ★ (6) ★ ★ link to ★ social protection and ★ disability entitlements; ★ ★ (7) ★ ★ involve the whole family and the community; ★ ★ and (8) ★ ★ FOLLOW UP and ★ document.**
+- ★ ★ **The two rules to carry away** – ★ ★ **(a) ★ ★ an at-risk child needs MORE contact, not the same; ★ ★ and (b) ★ ★ the most important thing a worker can give a struggling family is ★ ★ to come back.**
+
+## Summary
+- ★ **Over ★ a million neural connections form every second in early childhood; ★ ★ they are built by ★ SERVE-AND-RETURN interaction and ★ ★ damaged by ★ TOXIC STRESS unbuffered by a caring adult.**
+- ★ ★ **The NURTURING CARE FRAMEWORK has five inseparable components: ★ ★ GOOD HEALTH, ★ ★ ADEQUATE NUTRITION, ★ ★ RESPONSIVE CAREGIVING, ★ ★ OPPORTUNITIES FOR EARLY LEARNING and ★ ★ SECURITY AND SAFETY — ★ ★ delivered by families, whom services must SUPPORT rather than replace.**
+- ★ **Responsive caregiving = ★ observe → ★ interpret → ★ respond promptly and warmly; ★ ★ teach parents the five serve-and-return steps, ★ ★ of which ★ WAITING is the one adults skip.**
+- ★ ★ **Play is a RIGHT and the means of learning; ★ ★ "play and talk cost nothing" — ★ ★ household objects and the parent's own face and voice are enough.**
+- ★ **Early stimulation: ★ start early, ★ ★ follow the developmental level not the age, ★ ★ use everyday routines, ★ repeat, ★ keep it enjoyable, ★ ★ and ★ TEACH THE PARENT, not the child; ★ ★ Kangaroo Mother Care is the most powerful nursery intervention.**
+- ★ ★ **WHO screen-time limits: ★ ★ NONE under 2 years, ★ ★ no more than 1 hour at 2–4 years (less is better); ★ ★ at least 180 minutes of activity a day from age 1; ★ ★ no screens at meals or before bed and none in the bedroom; ★ ★ never use a screen to feed a child.**
+- ★ **Parents are the primary educators — ★ ★ involve FATHERS AND GRANDPARENTS; ★ ★ the anganwadi delivers ICDS's ★ six services, including ★ ★ non-formal pre-school education, ★ ★ which should be ★ play-based and in the ★ MOTHER TONGUE.**
+- ★ ★ **Identify at-risk children actively — ★ biological and ★ psychosocial risks, ★ signs in the child, the caregiver and the home — ★ ★ keep an at-risk register, ★ visit MORE often, ★ screen, ★ refer, ★ ★ start stimulation at once and ★ FOLLOW UP.**
+
+## Check your understanding
+1. Name the five components of the Nurturing Care Framework and state why they are described as inseparable.
+2. Explain serve and return, and name the step adults most often omit.
+3. Define toxic stress and name four sources of it.
+4. Give four play activities and four low-cost "toys" suitable for a 6–12-month-old.
+5. State four principles of early stimulation.
+6. Why is Kangaroo Mother Care described as an early-stimulation intervention?
+7. Give the WHO screen-time limits for children under 1, at 1, at 2 and at 3–4 years, with the daily activity and sleep recommendations.
+8. Why is using a screen to feed a reluctant eater particularly harmful?
+9. Name the six services of ICDS.
+10. Describe five features of good play-based anganwadi early learning.
+11. Give six biological and six psychosocial risk factors for poor development.
+12. List five observable signs in a caregiver that should concern you.
+13. What are the eight actions to take for a child identified as at risk?
+
+## Answers
+1. **Good health; adequate nutrition; responsive caregiving; opportunities for early learning; and security and safety.** They are inseparable because each depends on the others: **nutrition alone does not produce development**, and **stimulation alone cannot overcome hunger, infection or fear**. A child needs all five simultaneously, and because families deliver them, the task of services is to **support caregivers**, not to substitute for them.
+2. **Serve and return** is the back-and-forth interaction by which a child's brain architecture is built: the child "serves" with a babble, gesture, look or cry, and the adult "returns" with eye contact, words, a touch or a response. The five steps are **notice the serve and share the child's focus; return the serve with support and encouragement; give it a name; take turns and wait; and practise endings and beginnings**. The step adults most often omit is **waiting** — pausing long enough for the child to respond.
+3. **Toxic stress** is strong, frequent or prolonged adversity experienced **without the buffering protection of a supportive adult relationship**, which disrupts developing brain architecture and raises lifelong risk of disease, mental illness and poor learning. Four sources from: **abuse; neglect; exposure to violence (including domestic violence); caregiver mental illness, especially maternal depression; caregiver substance misuse; extreme poverty and food insecurity; and the accumulated instability of homelessness, displacement or institutional care.**
+4. Activities: **peek-a-boo and hiding games** (teaching object permanence); **naming everything** the baby looks at; letting them **bang, drop and explore**; giving objects to **put in and take out of a container**; **responding to babble as if it were conversation**; and **safe floor space to crawl**. Low-cost toys: **steel katoris and spoons; a cloth to hide under; a plastic bottle with a lid; large wooden blocks; a ball; a sealed bottle with pulses as a rattle**.
+5. Any four of: **start early**, from birth and in the nursery for a preterm or sick baby; **follow the child's developmental level rather than their age**, offering activities just above current ability; **use everyday routines** — bathing, feeding, dressing, household work — rather than a separate stimulation session; **engage all the senses**; **be responsive and follow the child's lead**; **repeat**, since children learn through repetition; **keep it enjoyable** and stop when the child is tired or distressed; and **teach the parent, not the child**, by demonstrating, letting the parent do it and praising them.
+6. Because continuous skin-to-skin contact provides **touch, warmth, the mother's voice, heartbeat, smell and movement**, together with frequent breastfeeding and constant proximity — the richest possible sensory and relational environment for a vulnerable newborn. It demonstrably improves not only survival, temperature control, breastfeeding and weight gain but also **bonding and neurodevelopment**, which is why it is the most powerful early-stimulation intervention available in a low-resource nursery.
+7. **Under 1 year: no screen time at all**, with interactive floor-based play several times a day and **at least 30 minutes of tummy time** spread through the day, and 14–17 hours of sleep (0–3 months) or 12–16 hours (4–11 months). **1 year: no screen time recommended**; at least **180 minutes** of varied activity; 11–14 hours of sleep. **2 years: no more than 1 hour, less is better**; 180 minutes of activity; 11–14 hours of sleep. **3–4 years: no more than 1 hour, less is better**; 180 minutes of activity, of which **60 minutes moderate-to-vigorous**; 10–13 hours of sleep. Also: do not restrain a child for more than an hour at a time, and prefer **reading and story-telling** when sedentary.
+8. Because it destroys **responsive feeding**: the child eats while absorbed in the screen and therefore **stops noticing their own hunger and fullness cues**, which are precisely what responsive feeding teaches them to recognise. It also removes the face-to-face interaction that feeding would otherwise provide — the most frequent and reliable interaction opportunity in the day — and establishes a pattern in which the child will not eat without a screen, and in which overfeeding becomes easy.
+9. **Supplementary nutrition; immunisation; health check-up; referral services; non-formal pre-school education; and nutrition and health education** (for women aged 15–45).
+10. Any five of: it is **play-based rather than rote**; it uses **activity corners and locally made, low-cost materials**; it includes **songs, rhymes, stories and free play**; it teaches **in the child's mother tongue**; it follows a **predictable daily routine**; it includes **outdoor and gross-motor play** and art, water and sand play; there are **no writing drills, no homework and no punishment** for three-year-olds; children are **grouped by age**; the worker is **warm and knows every child's name**; and **parents are invited in**.
+11. **Biological** (six from): low birth weight and preterm birth; birth asphyxia or need for resuscitation; neonatal seizures, sepsis, meningitis, hypoglycaemia or severe jaundice needing exchange transfusion; NICU admission; congenital anomalies or dysmorphism; congenital infection; **severe malnutrition and stunting**; severe anaemia; recurrent diarrhoea and respiratory infection; **hearing or vision impairment**; chronic illness; head injury; consanguinity or family history of disability; and an adolescent, anaemic, short or undernourished mother or one who used alcohol, tobacco or drugs in pregnancy. **Psychosocial** (six from): poverty and food insecurity; low maternal education; **maternal depression or mental illness**; parental substance misuse; **domestic violence**; neglect and abuse; a single, very young or unsupported mother; a very large family or closely spaced births; death or absence of a parent; migration, displacement or homelessness; institutional care; child labour; **gender discrimination**; a disabled parent without support; no play material or stimulation at home; and **failure to attend immunisation or growth monitoring**.
+12. Any five of: **no eye contact with or talking to the baby**; **rough or indifferent handling**; **propping the bottle** instead of holding the baby; **negative or hopeless talk about the child**; **visible depression or exhaustion**; **no response to the child's cry**; and **a mother who is not permitted to speak** in the consultation.
+13. **(1)** Keep an **at-risk register** and **visit those families more often**; **(2) screen formally** with a validated tool at defined ages; **(3) refer** to the paediatrician, District Early Intervention Centre, audiology, ophthalmology, therapy or mental health services as needed; **(4) begin stimulation and counselling immediately**, without waiting for the referral; **(5) address the modifiable causes** — feeding, anaemia, infection, maternal depression, entitlements, safe water, a safe home; **(6) link to social protection and disability entitlements**; **(7) involve the whole family and the community**; and **(8) follow up and document** — an at-risk child needs more contact, not the same, and the most valuable thing a worker can give a struggling family is **to come back**.
+
+=== Unit 4 – Adolescent Health: Study Notes
+## What you will learn in this unit
+- Puberty
+- Nutrition in adolescence
+- Mental health
+- Rashtriya Kishor Swasthya Karyakram (RKSK)
+- Menstrual hygiene
+
+> Why this matters to you: adolescence is the second and last great growth spurt, and the last chance to correct what went wrong earlier. It is also the age at which young people stop bringing their problems to adults. An adolescent girl who is anaemic now will have an anaemic, low-birth-weight baby in five years; an adolescent who is depressed now may not survive to twenty. Both will be missed unless somebody creates a space where it is safe to ask.
+
+## 1. Puberty
+- ★ **Definitions** – ★ **★ ★ ADOLESCENCE: ★ ★ WHO defines it as ★ 10–19 years (★ ★ "young people" 10–24, ★ "youth" 15–24); ★ ★ PUBERTY: ★ the biological process of sexual maturation and the growth spurt.**
+- ★ ★ **THE HORMONAL EVENTS** – ★ **★ reactivation of the ★ hypothalamic–pituitary–gonadal axis → ★ pulsatile ★ GnRH → ★ ★ LH and FSH → ★ ★ gonadal sex steroids (★ oestrogen and ★ testosterone); ★ ★ plus ★ ADRENARCHE (★ adrenal androgens, ★ causing pubic and axillary hair, body odour and acne, ★ ★ often a year or two before gonadarche).**
+- ★ ★ **SEQUENCE IN GIRLS (★ ★ learn the order)**:
+  1. ★ ★ **THELARCHE — ★ ★ BREAST BUD (the FIRST sign) — ★ ★ about 8–13 years.**
+  2. ★ **PUBARCHE — pubic hair.**
+  3. ★ ★ **THE GROWTH SPURT — ★ ★ occurring EARLY in girls' puberty (★ ★ peak height velocity around Tanner stage 2–3, ★ ★ about 8–9 cm a year).**
+  4. ★ ★ **MENARCHE — ★ ★ the FIRST MENSTRUAL PERIOD — ★ ★ typically ★ 2–2.5 years AFTER breast budding, ★ ★ at a mean of about ★ 12–13 years (★ ★ normal range 10–15), ★ ★ and ★ ★ occurring AFTER the peak of the growth spurt — ★ ★ which is why a girl grows only about ★ 5–7 cm more after menarche.**
+  5. ★ **Adult breast and pubic hair; ★ ★ regular ovulatory cycles (★ ★ the first 1–2 years of cycles are often irregular and anovulatory, ★ ★ which is NORMAL).**
+- ★ ★ **SEQUENCE IN BOYS**:
+  1. ★ ★ **TESTICULAR ENLARGEMENT (★ ★ volume > 4 mL — ★ ★ the FIRST sign) — ★ ★ about 9–14 years.**
+  2. ★ **Pubic hair; ★ penile growth.**
+  3. ★ ★ **THE GROWTH SPURT — ★ ★ occurring LATE in boys' puberty (★ ★ around Tanner stage 3–4, ★ ★ about 9–10 cm a year) — ★ ★ which, with the extra two years of pre-pubertal growth, ★ ★ is why adult men are on average taller than women.**
+  4. ★ **Voice break; ★ facial and body hair; ★ ★ spermarche and nocturnal emissions; ★ ★ gynaecomastia in up to half of boys (★ ★ usually transient and benign — ★ reassure).**
+- ★ ★ **TANNER STAGING (sexual maturity rating) — ★ ★ stages 1 (pre-pubertal) to 5 (adult)**, ★ **for ★ breast and pubic hair in girls and ★ genital and pubic hair development in boys.** ★ ★ **(★ ★ Examination for staging requires ★ consent, ★ a chaperone, ★ privacy and ★ a clear clinical indication — ★ ★ it is not a routine screening procedure.)**
+- ★ ★ **ABNORMAL PUBERTY — ★ ★ when to refer**:
+  - ★ ★ **PRECOCIOUS PUBERTY — ★ ★ any sign of puberty before ★ 8 years in GIRLS or ★ 9 years in BOYS (★ ★ refer — ★ ★ causes include CNS lesions, especially in boys).**
+  - ★ ★ **DELAYED PUBERTY — ★ ★ no breast development by ★ 13 years or ★ no menarche by ★ 15–16 years in girls (★ ★ primary amenorrhoea); ★ ★ no testicular enlargement by ★ 14 years in boys (★ ★ refer — ★ ★ causes include ★ chronic illness, ★ undernutrition, ★ excessive exercise, ★ hypothyroidism, ★ Turner and Klinefelter syndromes, ★ coeliac disease).**
+  - ★ ★ **Other referral triggers: ★ ★ heavy or very painful periods affecting school attendance, ★ ★ secondary amenorrhoea, ★ ★ virilisation in a girl, ★ ★ undescended testis, ★ ★ persistent or painful gynaecomastia, ★ ★ and ★ severe acne.**
+- ★ ★ **PSYCHOSOCIAL DEVELOPMENT IN ADOLESCENCE** – ★ **★ ★ early (10–13): ★ concrete thinking, ★ preoccupation with body changes and normality, ★ same-sex friendships; ★ ★ middle (14–16): ★ ★ peer influence at its peak, ★ risk-taking and experimentation, ★ ★ conflict with parents, ★ identity exploration, ★ romantic and sexual interest; ★ ★ late (17–19): ★ abstract thinking and future orientation, ★ ★ firmer identity and values, ★ ★ intimate relationships, ★ ★ vocational focus.** ★ ★ **The biological explanation worth knowing: ★ ★ the limbic/reward system matures BEFORE the prefrontal cortex that controls impulse and judgement, ★ ★ which is why adolescents can know the risk perfectly well and take it anyway — ★ ★ a developmental fact, not a moral failing.**
+- ★ ★ **WHAT ADOLESCENTS NEED FROM A HEALTH WORKER** – ★ **★ ★ PRIVACY and ★ ★ CONFIDENTIALITY (★ ★ stated explicitly, with its limits); ★ ★ to be seen ★ ALONE for part of the consultation; ★ ★ a non-judgemental manner; ★ ★ accurate information; ★ ★ respect and being taken seriously; ★ ★ and ★ ★ not being lectured.** ★ ★ **The HEEADSSS framework structures the interview: ★ ★ Home, ★ Education/employment, ★ Eating, ★ Activities, ★ Drugs, ★ Sexuality, ★ Suicide/depression, ★ Safety.**
+
+## 2. Nutrition in adolescence
+- ★ ★ **Why adolescence is nutritionally critical** – ★ ★ **adolescents gain about ★ ★ 20–25 % of their adult HEIGHT and ★ ★ up to 50 % of their adult WEIGHT and ★ ★ BONE MASS in these years; ★ ★ nutrient requirements per kilogram are the highest since infancy; ★ ★ and ★ ★ for girls, nutritional status now determines the outcome of a pregnancy later — ★ ★ making adolescence the point at which the intergenerational cycle of undernutrition can be broken.**
+- ★ ★ **KEY NUTRIENTS AND WHY**:
+
+| Nutrient | ★ **Why it matters now** | ★ **Sources** |
+|---|---|---|
+| ★ **Energy and protein** | ★ **Growth spurt and muscle accretion** | ★ Cereals, millets, dals, egg, milk, meat, fish |
+| ★ ★ **IRON** | ★ ★ **Expanding blood volume and muscle mass; ★ ★ MENSTRUAL LOSSES in girls — ★ ★ the commonest deficiency of adolescence** | ★ ★ **Green leafy vegetables, ★ jaggery, ★ dals, ★ liver and meat, ★ ★ with VITAMIN C (lemon, amla, guava) to aid absorption and ★ ★ no tea with meals** |
+| ★ ★ **CALCIUM and VITAMIN D** | ★ ★ **PEAK BONE MASS is largely laid down by the late teens/early twenties — ★ ★ and determines lifelong osteoporosis risk** | ★ **Milk and dairy, ★ ragi, ★ sesame, ★ small fish with bones, ★ green leaves; ★ ★ sunlight** |
+| ★ **Iodine** | ★ Growth and cognition | ★ ★ **Iodised salt** |
+| ★ **Zinc** | ★ Growth, immunity, sexual maturation | ★ Pulses, nuts, whole grains, meat |
+| ★ ★ **FOLATE** | ★ ★ **Growth, and ★ prevention of neural tube defects in a future pregnancy** | ★ Green leaves, legumes, citrus |
+| ★ **Vitamin A** | ★ Vision, immunity | ★ Dark green and orange vegetables, milk, egg |
+
+- ★ ★ **THE DOUBLE BURDEN** – ★ ★ **adolescent populations now show ★ ★ UNDERNUTRITION (★ thinness, ★ stunting, ★ ★ and very high rates of ANAEMIA) ★ ★ AND ★ ★ OVERWEIGHT AND OBESITY at the same time, ★ ★ often in the same community and sometimes in the same household — ★ ★ driven by ★ energy-dense packaged food, ★ sugary drinks, ★ reduced physical activity and ★ screen time.**
+- ★ ★ **ADOLESCENT ANAEMIA — ★ the priority problem** – ★ **★ causes: ★ ★ menstrual loss, ★ ★ rapid growth, ★ ★ poor dietary iron, ★ ★ low-bioavailability vegetarian diets with high phytate, ★ ★ tea with meals, ★ ★ HOOKWORM, ★ ★ malaria, ★ ★ dieting and ★ ★ early pregnancy.** ★ **Consequences: ★ ★ fatigue and poor concentration, ★ ★ reduced school and work performance, ★ ★ reduced physical capacity, ★ ★ lowered immunity, ★ ★ and ★ ★ in pregnancy, ★ maternal mortality, ★ preterm birth and ★ low birth weight.** ★ ★ **Assess with ★ haemoglobin and the WHO cut-offs (★ ★ 11.5 g/dL for 5–11 years, ★ 12.0 for 12–14 years and for non-pregnant girls 15+, ★ 13.0 for boys 15+).**
+- ★ ★ **EATING DISORDERS AND BODY IMAGE** – ★ ★ **recognise ★ ★ ANOREXIA NERVOSA (★ ★ restriction, ★ intense fear of weight gain, ★ distorted body image, ★ ★ amenorrhoea, ★ ★ excessive exercise, ★ ★ bradycardia and hypotension, ★ ★ lanugo hair, ★ ★ cold intolerance, ★ ★ and ★ denial of the problem), ★ ★ BULIMIA (★ ★ binge-purge cycles, ★ ★ dental erosion, ★ ★ parotid swelling, ★ ★ knuckle calluses, ★ ★ electrolyte disturbance) ★ ★ and ★ binge-eating; ★ ★ refer early, ★ ★ never comment on an adolescent's weight or shape carelessly, ★ ★ and ★ ★ be aware that media and social media body ideals are a major driver.**
+- ★ ★ **PRACTICAL COUNSELLING FOR ADOLESCENTS** – ★ **★ ★ do not skip breakfast; ★ ★ eat iron-rich foods with a vitamin-C source; ★ ★ take tea and coffee away from meals; ★ ★ take the IFA tablet; ★ ★ use iodised salt; ★ ★ limit packaged snacks, fried food and sugary and energy drinks; ★ ★ drink water; ★ ★ 60 minutes of physical activity daily; ★ ★ adequate sleep (★ ★ 8–10 hours — ★ ★ chronically short-changed by screens and tuition); ★ ★ no tobacco, alcohol or substances; ★ ★ and ★ ★ for girls, the particular importance of iron, calcium and folate before any pregnancy.**
+
+## 3. Mental health
+- ★ ★ **The scale of the problem** – ★ ★ **about half of all lifetime mental disorders begin by the mid-teens and three-quarters by the mid-twenties, ★ ★ yet adolescent mental health is the most neglected part of adolescent care; ★ ★ and ★ ★ SUICIDE is among the leading causes of death in this age group worldwide — ★ ★ and a leading cause of death among young people in India.**
+- ★ ★ **COMMON PROBLEMS** – ★ **★ ★ DEPRESSION; ★ ★ ANXIETY disorders, including exam and performance anxiety; ★ ★ ★ SELF-HARM and ★ ★ SUICIDAL behaviour; ★ ★ substance use (★ ★ tobacco, ★ alcohol, ★ cannabis, ★ ★ inhalants/whitener and glue — ★ which are cheap and common among street and working children, ★ and ★ prescription misuse); ★ ★ behavioural disorders; ★ ★ ADHD; ★ ★ eating disorders; ★ ★ psychosis (★ ★ first episode typically presents in late adolescence); ★ ★ school refusal; ★ ★ internet and gaming addiction; ★ ★ and ★ ★ the consequences of ★ bullying and ★ cyberbullying, ★ abuse, ★ violence and ★ discrimination.**
+- ★ ★ **RISK FACTORS** – ★ **★ ★ academic pressure and fear of failure (★ ★ a dominant driver in India); ★ ★ family conflict, ★ violence and ★ parental mental illness or substance use; ★ ★ bereavement; ★ ★ bullying; ★ ★ abuse; ★ ★ poverty; ★ ★ chronic illness or disability; ★ ★ ★ EARLY MARRIAGE and early pregnancy; ★ ★ gender discrimination and restriction; ★ ★ sexual identity and discrimination; ★ ★ social isolation; ★ ★ social media comparison; ★ ★ substance use; ★ ★ and ★ a previous attempt at self-harm.**
+- ★ ★ **PROTECTIVE FACTORS** – ★ **★ ★ at least ONE trusted, caring adult; ★ ★ a sense of connectedness to family and school; ★ ★ friends; ★ ★ sleep, activity and routine; ★ ★ problem-solving and coping skills; ★ ★ participation and being listened to; ★ ★ and ★ ★ access to help.**
+- ★ ★ **WARNING SIGNS TO RECOGNISE** – ★ **★ ★ withdrawal from friends and activities; ★ ★ a change in sleep or appetite; ★ ★ falling school performance or attendance; ★ ★ irritability and anger (★ ★ which in adolescents is often how DEPRESSION presents, rather than sadness); ★ ★ persistent unexplained physical complaints (★ ★ headache, ★ abdominal pain, ★ fatigue — ★ ★ a very common presentation); ★ ★ hopelessness or worthlessness; ★ ★ self-neglect; ★ ★ risk-taking; ★ ★ substance use; ★ ★ ★ talking or writing about death; ★ ★ giving away possessions; ★ ★ ★ unexplained cuts, burns or scars, especially on the forearms, and ★ wearing long sleeves in hot weather; ★ ★ and ★ ★ a sudden, unexplained calm after a period of distress.**
+- ★ ★ **ASKING ABOUT SUICIDE — ★ ★ the single most important skill in this unit** – ★ ★ **ASKING DOES NOT PLANT THE IDEA. ★ ★ The evidence is clear and consistent: ★ ★ asking directly reduces distress and opens the door. ★ ★ Ask ★ ★ calmly, ★ privately, ★ directly and ★ without euphemism — ★ ★ "Have you ever felt so bad that you thought about ending your life?" ★ ★ and, if yes, ★ ★ "Have you thought about how?", ★ ★ "Have you made any preparations?", ★ ★ "Do you have the means?", ★ ★ "What has stopped you?"** ★ ★ **A plan, the means, and a previous attempt indicate high risk.**
+- ★ ★ **WHAT TO DO** – ★ **★ ★ do NOT leave the young person alone if the risk is high; ★ ★ listen without judging, arguing or minimising; ★ ★ ★ do NOT promise absolute secrecy — ★ ★ explain honestly at the start that you will keep what they say private ★ EXCEPT where their life or someone else's is at risk; ★ ★ remove access to means (★ ★ pesticides, ★ medicines, ★ sharp objects, ★ ropes — ★ ★ means restriction is one of the most effective suicide-prevention measures there is, and ★ ★ pesticide is the commonest method in rural India); ★ ★ involve a trusted adult with the young person's knowledge; ★ ★ ★ REFER to a doctor, counsellor or mental health service; ★ ★ give the ★ ★ TELE-MANAS helpline ★ 14416 and ★ ★ Childline ★ 1098; ★ ★ arrange a specific follow-up and ★ ★ make the next contact yourself; ★ ★ and ★ ★ never dismiss it as "attention-seeking" — ★ ★ a young person seeking attention this way needs attention.**
+- ★ ★ **PROMOTION AND PREVENTION** – ★ **★ ★ LIFE-SKILLS education (★ ★ self-awareness, ★ empathy, ★ communication, ★ interpersonal relationships, ★ critical thinking, ★ creative thinking, ★ decision-making, ★ problem-solving, ★ coping with emotions and ★ coping with stress — ★ ★ the WHO ten core life skills); ★ ★ peer educators; ★ ★ safe spaces and adolescent-friendly clinics; ★ ★ anti-bullying policy; ★ ★ sleep and screen hygiene; ★ ★ physical activity and sport; ★ ★ parent and teacher sensitisation; ★ ★ reducing exam pressure; ★ ★ and ★ ★ addressing stigma — ★ ★ which is the main reason young people do not come.**
+
+## 4. Rashtriya Kishor Swasthya Karyakram (RKSK)
+- ★ ★ **WHAT IT IS** – ★ ★ **India's ★ National Adolescent Health Programme, ★ launched in ★ 2014, ★ ★ covering ★ ★ ALL adolescents aged 10–19 years — ★ ★ rural and urban, ★ in school and out of school, ★ married and unmarried, ★ boys and girls, ★ ★ and marking a shift from a narrow reproductive-health focus to ★ ★ comprehensive, preventive and promotive adolescent health.**
+- ★ ★ **THE SIX STRATEGIC PRIORITIES (★ ★ learn all six)**:
+  1. ★ ★ **NUTRITION** (★ ★ anaemia, ★ undernutrition, ★ and ★ obesity).
+  2. ★ ★ **SEXUAL AND REPRODUCTIVE HEALTH (SRH)** (★ ★ including menstrual hygiene, ★ contraception, ★ and ★ the prevention of early pregnancy).
+  3. ★ ★ **NON-COMMUNICABLE DISEASES** (★ prevention, and ★ healthy lifestyle).
+  4. ★ ★ **SUBSTANCE MISUSE** (★ tobacco, ★ alcohol, ★ drugs).
+  5. ★ ★ **INJURIES AND VIOLENCE** (★ ★ including gender-based violence).
+  6. ★ ★ **MENTAL HEALTH.**
+- ★ ★ **THE KEY INTERVENTIONS AND PLATFORMS**:
+
+| Intervention | ★ **What it is** |
+|---|---|
+| ★ ★ **AFHC — ADOLESCENT FRIENDLY HEALTH CLINICS** | ★ ★ **Clinics at PHC, CHC and district level offering ★ confidential, ★ non-judgemental, ★ free services at convenient times, ★ ★ with trained providers; ★ ★ also branded ★ "Saathiya Kendra"** |
+| ★ ★ **PEER EDUCATORS (SAATHIYA)** | ★ ★ **Four peer educators per 1000 population (★ ★ two boys and two girls, aged 15–19), ★ ★ who hold weekly participatory sessions with adolescent groups, ★ ★ using the ★ ★ "Saathiya Resource Kit" and the ★ ★ "Saathiya Salah" mobile app** |
+| ★ ★ **WIFS — WEEKLY IRON AND FOLIC ACID SUPPLEMENTATION** | ★ ★ **A weekly ★ IFA tablet (★ ★ BLUE tablet: ★ 100 mg elemental iron + 500 µg folic acid) for adolescents 10–19 years, ★ ★ delivered in schools and through anganwadis for out-of-school girls, ★ ★ with ★ biannual ALBENDAZOLE deworming** |
+| ★ ★ **MHS — MENSTRUAL HYGIENE SCHEME** | ★ ★ **Promotion and supply of sanitary napkins to adolescent girls in rural areas (section 5)** |
+| ★ ★ **ADOLESCENT HEALTH DAY (AHD)** | ★ ★ **Held quarterly at the anganwadi/village level — ★ screening, ★ counselling, ★ IFA, ★ referral and ★ community mobilisation** |
+| ★ **Counselling and referral** | ★ **Trained counsellors at AFHCs; ★ ★ linkage to RBSK, ★ NRC, ★ mental health and ★ specialist services** |
+| ★ **Community-based activities** | ★ **Parent and community sensitisation; ★ ★ engagement with schools, ★ ★ and with ASHAs and ANMs** |
+
+- ★ ★ **The guiding principles of RKSK** – ★ **★ ★ ADOLESCENT PARTICIPATION AND LEADERSHIP; ★ ★ EQUITY AND INCLUSION; ★ ★ GENDER EQUITY; ★ ★ and ★ ★ STRATEGIC PARTNERSHIPS.**
+- ★ ★ **Related Indian programmes to know** – ★ **★ ★ SABLA / the ★ Scheme for Adolescent Girls (★ ★ nutrition, life skills and vocational training for out-of-school girls 11–18, under ICDS); ★ ★ ★ ANAEMIA MUKT BHARAT (★ ★ the 6×6×6 strategy — ★ six target groups, ★ six interventions, ★ six institutional mechanisms); ★ ★ ★ POCSO Act 2012 (★ ★ protection of children from sexual offences — ★ ★ and ★ ★ its mandatory reporting duty); ★ ★ the ★ Prohibition of Child Marriage Act (★ ★ 18 for girls, 21 for boys); ★ ★ the ★ ★ PCPNDT Act; ★ ★ ★ Childline 1098; ★ ★ ★ Tele-MANAS 14416; ★ ★ the ★ National Tobacco Control Programme and ★ COTPA; ★ ★ and ★ ★ Beti Bachao Beti Padhao.**
+
+## 5. Menstrual hygiene
+- ★ ★ **THE PHYSIOLOGY, BRIEFLY** – ★ **★ the menstrual cycle averages ★ 28 days (★ normal 21–35 in adults, ★ ★ and often longer and irregular for the first 1–2 years after menarche); ★ ★ bleeding lasts ★ 2–7 days; ★ ★ normal loss is about ★ 30–80 mL.** ★ **Phases: ★ menstrual, ★ ★ proliferative/follicular (oestrogen), ★ ★ ovulation (★ around day 14, ★ LH surge), ★ ★ secretory/luteal (progesterone).**
+- ★ ★ **WHAT ADOLESCENT GIRLS NEED TO BE TAUGHT (★ ★ and most are not)** – ★ **★ ★ that menstruation is ★ NORMAL, ★ HEALTHY and ★ NOT dirty, ★ ★ and ★ ★ that she should be told BEFORE menarche, not after (★ ★ a very large proportion of Indian girls know nothing about menstruation until it happens, and are frightened); ★ ★ what to expect; ★ ★ how to use, change and dispose of a pad or cloth; ★ ★ ★ how to track her cycle; ★ ★ what is normal and what is not; ★ ★ that she can ★ bathe, ★ wash her hair, ★ ★ eat anything, ★ ★ exercise, ★ ★ go to school and ★ ★ take part in normal life; ★ ★ and ★ ★ that boys should be taught about it too.**
+- ★ ★ **PRACTICAL MENSTRUAL HYGIENE — ★ the teaching points**:
+  1. ★ ★ **USE A CLEAN ABSORBENT MATERIAL — ★ ★ a sanitary napkin, ★ a clean cotton cloth, ★ a reusable cloth pad, ★ a menstrual cup or ★ tampon as available and acceptable.**
+  2. ★ ★ **CHANGE IT EVERY 4–6 HOURS (★ ★ more often if the flow is heavy) — ★ ★ not once a day, which causes odour, rash and infection.**
+  3. ★ ★ **IF USING CLOTH: ★ ★ wash it with soap and clean water, ★ ★ ★ DRY IT IN DIRECT SUNLIGHT (★ ★ sunlight disinfects — ★ ★ and the common practice of drying cloth hidden in a dark corner for reasons of shame is exactly what causes infection), ★ ★ store it clean and dry, ★ ★ and ★ ★ do not share it.**
+  4. ★ ★ **WASH THE GENITAL AREA with clean water at least daily and at each change; ★ ★ wipe ★ ★ FRONT TO BACK; ★ ★ ★ do NOT use soap, antiseptics, douches or "intimate washes" INSIDE the vagina — ★ ★ the vagina is self-cleaning and these cause irritation and infection.**
+  5. ★ ★ **WASH HANDS with soap before and after changing.**
+  6. ★ ★ **BATHE normally, ★ ★ including during the period.**
+  7. ★ ★ **DISPOSE of used pads ★ ★ wrapped, in a covered bin or by the facility's prescribed route — ★ ★ ★ NEVER flush them down a toilet (★ ★ blockage) and ★ ★ never leave them in the open; ★ ★ and ★ ★ know that menstrual waste is a recognised category requiring proper disposal (★ ★ incineration or deep burial, per local rules).**
+  8. ★ ★ **Pain: ★ ★ dysmenorrhoea is common and treatable — ★ ★ a warm compress, ★ activity and exercise, ★ ★ adequate sleep, ★ ★ and ★ simple analgesics (★ ★ an NSAID with food) are effective; ★ ★ severe pain that keeps her from school needs assessment, not endurance.**
+- ★ ★ **WHEN TO REFER** – ★ **★ ★ no menarche by ★ 15–16 years; ★ ★ heavy bleeding (★ ★ soaking a pad in under 2 hours, ★ flooding, ★ clots, ★ bleeding over 7 days, ★ or ★ ★ anaemia); ★ ★ severe dysmenorrhoea not relieved by simple measures or ★ causing school absence; ★ ★ bleeding between periods or after intercourse; ★ ★ secondary amenorrhoea; ★ ★ foul-smelling or coloured discharge, ★ itching or ★ ulcers; ★ ★ fever with pelvic pain; ★ ★ and ★ ★ any possibility of pregnancy or of sexual abuse.**
+- ★ ★ **THE SOCIAL DIMENSION — ★ ★ what actually keeps girls out of school** – ★ ★ **the problem is rarely ignorance alone. ★ ★ It is ★ ★ the absence of a functioning, private, lockable TOILET with ★ WATER and ★ a disposal bin at school; ★ ★ the cost and availability of materials; ★ ★ ★ SHAME AND SILENCE; ★ ★ restrictions and taboos (★ ★ exclusion from the kitchen, from worship, from touching others, from certain foods — ★ ★ and in some places from the home itself); ★ ★ teasing by boys; ★ ★ and ★ ★ no one to ask. ★ ★ Addressing menstrual hygiene therefore means ★ ★ toilets, ★ water, ★ disposal, ★ affordable materials, ★ ★ and ★ ★ breaking the silence — ★ ★ not lectures to girls.**
+- ★ ★ **HOW TO TALK ABOUT RESTRICTIONS AND TABOOS** – ★ ★ **never ridicule a family's practice. ★ ★ Ask where the belief comes from and what the concern behind it is; ★ ★ distinguish what is ★ HARMLESS (★ ★ and can simply be left alone) from what is ★ ★ HARMFUL (★ ★ being made to sleep outside, ★ excluded from food, ★ kept from school, ★ prevented from bathing); ★ ★ correct the harmful part gently, with reasons, in the family's own language; ★ ★ ★ involve the mother and grandmother rather than contradicting them in front of the girl; ★ ★ and ★ ★ engage boys, fathers and teachers, since silence is maintained by everyone.**
+
+> In India: ★ ★ the ★ ★ MENSTRUAL HYGIENE SCHEME under the National Health Mission promotes and supplies ★ sanitary napkins to adolescent girls in rural areas, ★ ★ distributed through ★ ASHAs, ★ ★ with ★ ★ "Nischay"/low-cost napkins and ★ ★ the ★ Jan Aushadhi "Suvidha" napkin; ★ ★ the ★ ★ Swachh Bharat Mission requires ★ ★ separate girls' toilets with water and ★ ★ menstrual waste disposal in every school, ★ ★ and the ★ ★ Ministry of Jal Shakti's ★ Menstrual Hygiene Management guidelines set the norms; ★ ★ ★ Weekly Iron and Folic Acid Supplementation and ★ ★ Anaemia Mukt Bharat address the anaemia that heavy menstrual loss causes; ★ ★ and ★ ★ RKSK's peer educators and Adolescent Friendly Health Clinics are the service platform. ★ ★ Helplines to know and to give: ★ ★ ★ Childline ★ 1098, ★ ★ Tele-MANAS ★ 14416, ★ ★ Women's helpline ★ 181, ★ ★ and ★ emergency ★ 112.
+
+## Summary
+- ★ **Adolescence is ★ 10–19 years; ★ ★ puberty brings the second growth spurt and the last chance to correct earlier deficits.**
+- ★ ★ **In GIRLS the first sign is the ★ BREAST BUD, ★ the growth spurt comes EARLY, ★ ★ and MENARCHE comes AFTER its peak (★ ~12–13 years), ★ ★ leaving only 5–7 cm of growth. ★ ★ In BOYS the first sign is ★ TESTICULAR ENLARGEMENT (> 4 mL) and ★ the spurt comes LATE.**
+- ★ ★ **Refer: ★ puberty before ★ 8 (girls) or ★ 9 (boys); ★ ★ no breast development by 13 or ★ no menarche by 15–16; ★ ★ no testicular enlargement by 14.**
+- ★ ★ **The reward system matures before the prefrontal cortex — ★ ★ which explains adolescent risk-taking better than any moral account.**
+- ★ **Nutrition: ★ ★ 20–25 % of adult height, ★ up to 50 % of adult weight and bone mass; ★ ★ key nutrients ★ IRON, ★ CALCIUM and vitamin D, ★ folate, ★ iodine, ★ zinc; ★ ★ a DOUBLE BURDEN of undernutrition and obesity; ★ ★ anaemia is the priority problem.**
+- ★ ★ **Mental health: ★ half of lifetime disorders begin by the mid-teens; ★ ★ depression in adolescents often presents as ★ IRRITABILITY or unexplained physical complaints; ★ ★ ★ ASKING ABOUT SUICIDE DOES NOT PLANT THE IDEA; ★ ★ restrict access to means; ★ ★ never promise absolute secrecy; ★ ★ refer, and ★ give ★ Tele-MANAS 14416 and ★ Childline 1098.**
+- ★ ★ **RKSK (2014) covers ALL adolescents 10–19 across ★ six priorities: ★ nutrition, ★ SRH, ★ NCDs, ★ substance misuse, ★ injuries and violence, ★ mental health — ★ ★ through ★ Adolescent Friendly Health Clinics, ★ ★ peer educators (Saathiya), ★ ★ WIFS (★ blue tablet weekly, with biannual albendazole), ★ ★ the Menstrual Hygiene Scheme and ★ Adolescent Health Days.**
+- ★ ★ **Menstrual hygiene: ★ teach BEFORE menarche; ★ ★ change every 4–6 hours; ★ ★ wash cloth with soap and ★ DRY IT IN SUNLIGHT; ★ ★ wash front to back; ★ ★ nothing inside the vagina; ★ ★ bathe normally; ★ ★ dispose of pads wrapped and never flushed; ★ ★ and ★ ★ the real barriers are toilets, water, cost, shame and silence — ★ ★ not ignorance alone.**
+
+## Check your understanding
+1. Give the first sign of puberty in girls and in boys, and state when the growth spurt occurs in each.
+2. How much growth remains after menarche, and why?
+3. State the referral criteria for precocious and delayed puberty in both sexes.
+4. Explain, in developmental terms, why adolescents take risks they know to be risky.
+5. What proportion of adult height, weight and bone mass is gained in adolescence, and which nutrients matter most?
+6. Give five causes and four consequences of adolescent anaemia.
+7. Name four warning signs of depression in an adolescent, noting how it differs from the adult presentation.
+8. Is it safe to ask an adolescent directly about suicide? Justify your answer and give four follow-up questions.
+9. Why must you not promise absolute confidentiality, and how should the limits be explained?
+10. Name the six strategic priorities of RKSK and four of its key interventions.
+11. What is WIFS, what does the tablet contain, and what is given alongside it?
+12. Give seven practical menstrual hygiene teaching points.
+13. List five real barriers to menstrual hygiene for a rural schoolgirl and say what addressing them requires.
+
+## Answers
+1. In **girls** the first sign is the **breast bud (thelarche)**, at about 8–13 years, and the **growth spurt occurs early in puberty** (around Tanner stage 2–3, about 8–9 cm a year). In **boys** the first sign is **testicular enlargement (volume over 4 mL)**, at about 9–14 years, and the **growth spurt occurs late** (around Tanner stage 3–4, about 9–10 cm a year).
+2. Only about **5–7 cm**. Menarche occurs **2–2.5 years after breast budding and after the peak of the growth spurt has already passed**, so most of the pubertal height gain is complete before the first period — which is why a girl's final height is largely determined before menarche, and why nutrition in the years before it matters so much.
+3. **Precocious**: any sign of puberty before **8 years in girls** or **9 years in boys** (CNS causes are particularly important in boys). **Delayed**: in girls, **no breast development by 13 years** or **no menarche by 15–16 years**; in boys, **no testicular enlargement by 14 years**.
+4. Because the **limbic reward system matures before the prefrontal cortex** that governs impulse control, planning and judgement. The drive toward reward, novelty and peer approval is therefore fully active while the braking system is still developing, so an adolescent can **know the risk accurately and take it anyway**. This is a normal developmental fact, not a moral failing — which is why information alone changes little and why skills, environment and supervision matter.
+5. About **20–25 % of adult height**, up to **50 % of adult weight**, and up to **50 % of adult bone mass**. The key nutrients are **energy and protein**, **iron** (expanding blood volume and muscle, plus menstrual loss), **calcium and vitamin D** (peak bone mass is laid down now and sets lifelong osteoporosis risk), **folate**, **iodine**, **zinc** and **vitamin A**.
+6. **Causes** (five from): menstrual loss; rapid growth; poor dietary iron; low-bioavailability vegetarian diets high in phytate; tea with meals; **hookworm**; malaria; dieting; and **early pregnancy**. **Consequences** (four from): fatigue and poor concentration; **reduced school and work performance**; reduced physical capacity; lowered immunity; and, in pregnancy, **maternal mortality, preterm birth and low birth weight**.
+7. Any four of: **withdrawal** from friends and activities; **change in sleep or appetite**; **falling school performance or attendance**; **irritability and anger**; **persistent unexplained physical complaints** (headache, abdominal pain, fatigue); hopelessness or worthlessness; self-neglect; risk-taking or substance use; and talking or writing about death. It differs from the adult presentation in that adolescents frequently present with **irritability and anger rather than overt sadness**, and with **somatic complaints**, which is why depression is so often missed and mislabelled as bad behaviour or laziness.
+8. **Yes — asking does not plant the idea.** The evidence is clear and consistent that asking directly **reduces distress and opens the conversation**, whereas avoiding it leaves the young person isolated with the thought. Ask calmly, privately and without euphemism: "Have you ever felt so bad that you thought about ending your life?" Follow-up questions: **"Have you thought about how?"**, **"Have you made any preparations?"**, **"Do you have the means?"**, and **"What has stopped you?"** A specific plan, access to means and a previous attempt indicate high risk.
+9. Because a young person may disclose something that puts their life, or another's, at serious risk, and acting on that may require involving others. Explain the limits **at the start, before any disclosure**: that what they say will be kept private **except where their life or someone else's safety is at risk**, in which case you will have to involve someone who can help — and that you will **tell them first and involve them in deciding who**. Promising absolute secrecy and then breaking it destroys the trust of that young person and of everyone they tell.
+10. Priorities: **nutrition; sexual and reproductive health; non-communicable diseases; substance misuse; injuries and violence; and mental health.** Interventions (four from): **Adolescent Friendly Health Clinics (Saathiya Kendra)**; **peer educators (Saathiya)** with the Saathiya Resource Kit and app; **Weekly Iron and Folic Acid Supplementation**; the **Menstrual Hygiene Scheme**; **quarterly Adolescent Health Days**; and counselling and referral linkages.
+11. **Weekly Iron and Folic Acid Supplementation** — a weekly tablet for adolescents aged 10–19, given in schools and through anganwadis for out-of-school girls. The **blue tablet contains 100 mg of elemental iron and 500 µg of folic acid**, and **biannual albendazole deworming** is given alongside it.
+12. Any seven of: use a **clean absorbent material**; **change it every 4–6 hours**; if using cloth, wash it with soap and clean water and **dry it in direct sunlight**, store it clean and dry and never share it; **wash the genital area with clean water** at least daily and at each change, wiping **front to back**; **put nothing inside the vagina** — no soap, antiseptic, douche or "intimate wash"; **wash hands with soap** before and after changing; **bathe normally, including during the period**; **dispose of used pads wrapped in a covered bin, never flushed**; and treat **dysmenorrhoea** with a warm compress, activity, sleep and a simple NSAID with food, referring severe pain rather than enduring it.
+13. Five from: **no functioning, private, lockable toilet with water and a disposal bin at school**; the **cost and availability** of materials; **shame and silence**; **restrictions and taboos** (exclusion from the kitchen, worship, certain foods, or even the home); **teasing by boys**; and **having no one to ask**. Addressing them requires **toilets, water and disposal facilities; affordable or free materials; and breaking the silence** — by teaching girls **before** menarche, engaging **boys, fathers, mothers, grandmothers and teachers**, and handling taboos respectfully by separating the harmless from the harmful — rather than simply lecturing girls about hygiene.
+
+=== Unit 5 – Screening Programmes: Study Notes
+## What you will learn in this unit
+- Rashtriya Bal Swasthya Karyakram (RBSK) — the 4Ds
+- School health
+- Hearing and vision screening
+- Referral pathways
+- District Early Intervention Centres
+
+> Why this matters to you: screening finds the child who is not yet complaining. A squint found at two is correctable; found at seven it is permanent. A deaf child found at six months can learn to speak; found at four she will not. A heart defect found at a school check is operable; found at twenty it is not. Screening programmes exist to convert these differences into practice — but only if someone screens, refers, and follows up.
+
+## 1. Rashtriya Bal Swasthya Karyakram (RBSK) — the 4Ds
+- ★ ★ **WHAT IT IS** – ★ ★ **India's ★ CHILD HEALTH SCREENING AND EARLY INTERVENTION SERVICES programme, ★ launched in ★ 2013 under the National Health Mission, ★ ★ providing ★ ★ systematic screening of ★ ★ ALL children from ★ ★ BIRTH TO 18 YEARS ★ ★ for the ★ ★ "4Ds", ★ ★ with ★ FREE treatment and management, including surgery, for the conditions found.**
+- ★ ★ **THE 4Ds AND THE 30 CONDITIONS (★ ★ the central examinable content)**:
+
+| "D" | ★ **Meaning** | ★ **The conditions screened** |
+|---|---|---|
+| ★ ★ **1. DEFECTS AT BIRTH** | ★ **Structural birth defects detectable at or soon after birth** | ★ ★ **Neural tube defect; ★ Down syndrome; ★ ★ CLEFT LIP AND PALATE; ★ talipes (club foot); ★ ★ developmental dysplasia of the hip; ★ ★ CONGENITAL CATARACT; ★ ★ congenital deafness; ★ ★ CONGENITAL HEART DISEASE; ★ ★ retinopathy of prematurity** |
+| ★ ★ **2. DEFICIENCIES** | ★ **Nutritional deficiencies** | ★ ★ **ANAEMIA (especially severe); ★ ★ vitamin A deficiency (★ Bitot's spots); ★ ★ vitamin D deficiency (★ rickets); ★ ★ SEVERE ACUTE MALNUTRITION; ★ ★ goitre (iodine deficiency)** |
+| ★ ★ **3. DISEASES of childhood** | ★ **Common childhood conditions** | ★ ★ **Skin conditions (★ scabies, ★ fungal infection, ★ eczema); ★ ★ OTITIS MEDIA; ★ ★ RHEUMATIC HEART DISEASE; ★ ★ reactive airway disease/ASTHMA; ★ ★ DENTAL CARIES; ★ ★ convulsive disorders (epilepsy)** |
+| ★ ★ **4. DEVELOPMENTAL DELAYS AND DISABILITIES** | ★ **Developmental and functional problems** | ★ ★ **Vision impairment; ★ ★ HEARING impairment; ★ ★ neuro-motor impairment; ★ ★ motor delay; ★ ★ cognitive delay; ★ ★ LANGUAGE delay; ★ ★ behaviour disorder (★ autism); ★ ★ LEARNING DISORDER; ★ ★ attention deficit hyperactivity disorder; ★ *(and, where included, ★ congenital hypothyroidism, ★ sickle cell anaemia and ★ beta-thalassaemia as additional screened conditions)*** |
+
+- ★ ★ **HOW RBSK IS DELIVERED — ★ ★ the three target groups and their platforms**:
+  1. ★ ★ **NEWBORNS IN FACILITIES (★ birth to 6 weeks)** – ★ **★ ★ screened by the ★ existing health staff — ★ ★ ANM/nurse/medical officer — ★ ★ at the delivery point, ★ ★ using the newborn examination and the ★ birth-defect checklist.**
+  2. ★ ★ **CHILDREN 6 WEEKS TO 6 YEARS IN THE COMMUNITY** – ★ **★ ★ screened by ★ ★ MOBILE HEALTH TEAMS at ★ ★ ANGANWADI CENTRES, ★ ★ at least ★ ★ TWICE A YEAR; ★ ★ with ★ ★ ASHAs conducting ★ home visits using the ★ ★ MCP card and a ★ ★ MOTHER'S/parent CHECKLIST of simple questions.**
+  3. ★ ★ **CHILDREN AND ADOLESCENTS 6–18 YEARS IN SCHOOL** – ★ **★ ★ screened by ★ MOBILE HEALTH TEAMS in ★ ★ government and government-aided SCHOOLS, ★ ★ at least ★ ★ ONCE A YEAR.**
+- ★ ★ **THE MOBILE HEALTH TEAM (★ ★ one of the most examinable facts)** – ★ ★ **a dedicated ★ ★ team of FOUR: ★ ★ ★ TWO AYUSH medical officers (★ one male and one female), ★ ★ ONE ANM or staff nurse, and ★ ★ ONE pharmacist with computer and data-management skills — ★ ★ with ★ ★ two teams per block (typically), ★ ★ a vehicle, ★ ★ and ★ basic equipment (★ weighing scale, ★ stadiometer, ★ MUAC tape, ★ ★ Snellen/vision chart, ★ ★ otoscope, ★ ★ torch, ★ ★ stethoscope, ★ ★ BP apparatus, ★ ★ haemoglobinometer, ★ ★ thermometer, ★ ★ and the ★ RBSK screening tools and registers).**
+- ★ ★ **THE PATHWAY** – ★ ★ **SCREEN (at the anganwadi, school or delivery point) → ★ ★ REFER (to the ★ DEIC, ★ or to a facility of appropriate level) → ★ ★ CONFIRM/diagnose → ★ ★ TREAT, including ★ ★ FREE SURGERY and therapy at ★ empanelled tertiary institutions → ★ ★ FOLLOW UP and ★ ★ RECORD (★ ★ with a ★ child health screening and referral card, and ★ a unique ID).**
+- ★ ★ **Why RBSK matters** – ★ ★ **it treats a very large number of children who would otherwise never reach care; ★ ★ it covers conditions that are ★ CURABLE or ★ CORRECTABLE if caught early and ★ PERMANENT if not (★ ★ cataract, ★ squint, ★ deafness, ★ clubfoot, ★ hip dysplasia, ★ rheumatic heart disease, ★ developmental delay); ★ ★ and ★ ★ it is free at the point of care, ★ ★ which removes the commonest reason poor families do not act on a diagnosis.**
+
+## 2. School health
+- ★ ★ **Why the school is a uniquely good screening platform** – ★ ★ **nearly all children of school age are gathered in one place at a predictable time, ★ ★ they can be examined in a familiar environment, ★ ★ teachers can be trained as the first observers, ★ ★ health education reaches the whole group, ★ ★ and ★ ★ children carry messages home to the family.**
+- ★ ★ **THE COMPONENTS OF A SCHOOL HEALTH PROGRAMME**:
+  1. ★ ★ **HEALTH APPRAISAL/screening** – ★ **★ ★ height, weight and BMI-for-age; ★ ★ vision; ★ ★ hearing; ★ ★ dental; ★ ★ ENT; ★ ★ skin; ★ ★ anaemia and pallor; ★ ★ goitre; ★ ★ cardiac examination (★ ★ rheumatic heart disease); ★ ★ hygiene; ★ ★ posture and spine; ★ ★ behaviour and learning problems; ★ ★ and ★ ★ the RBSK 4D conditions.**
+  2. ★ ★ **REMEDIAL MEASURES AND FOLLOW-UP** – ★ **★ ★ treatment of minor ailments, ★ referral, ★ ★ spectacles, ★ ★ and ★ ★ ensuring the referral was actually completed (★ ★ the step that most often fails).**
+  3. ★ ★ **PREVENTION** – ★ **★ immunisation (★ ★ including the ★ Td booster at 10 and 16 years and ★ catch-up doses); ★ ★ ★ WEEKLY IRON AND FOLIC ACID SUPPLEMENTATION; ★ ★ ★ biannual DEWORMING (★ ★ National Deworming Day, ★ albendazole); ★ ★ and ★ vitamin A where indicated.**
+  4. ★ ★ **NUTRITIONAL SERVICES** – ★ **★ ★ the ★ MID-DAY MEAL / ★ PM POSHAN scheme; ★ ★ safe drinking water; ★ ★ food safety in the kitchen; ★ ★ and ★ ★ nutrition education and kitchen gardens.**
+  5. ★ ★ **A HEALTHFUL SCHOOL ENVIRONMENT** – ★ **★ ★ safe drinking water; ★ ★ ★ separate, functional, private toilets for GIRLS with water and ★ ★ menstrual waste disposal; ★ ★ hand-washing stations with soap; ★ ★ adequate light, ventilation, seating and ★ ★ blackboard visibility; ★ ★ a safe playground; ★ ★ ★ a tobacco-free zone; ★ ★ fire safety and ★ ★ a safe route and safe transport; ★ ★ and ★ ★ freedom from corporal punishment and bullying.**
+  6. ★ ★ **HEALTH EDUCATION AND LIFE SKILLS** – ★ **★ hygiene and handwashing; ★ nutrition; ★ ★ menstrual hygiene for girls AND boys; ★ ★ physical activity; ★ ★ tobacco, alcohol and substance prevention; ★ ★ road safety; ★ ★ first aid; ★ ★ mental health and ★ ★ anti-bullying; ★ ★ and ★ ★ age-appropriate information on growing up and on ★ ★ GOOD TOUCH/BAD TOUCH and personal safety.**
+  7. ★ ★ **FIRST AID AND EMERGENCY care, ★ ★ with a stocked first-aid box and trained staff.**
+  8. ★ ★ **MENTAL HEALTH AND COUNSELLING** – ★ **★ identifying children with learning, behaviour and emotional problems, ★ ★ reducing exam pressure, ★ and ★ referral.**
+  9. ★ ★ **TEACHER TRAINING AND PARTICIPATION** – ★ **★ ★ teachers are the first-line observers: ★ ★ train them to notice the child who ★ squints, ★ sits close to the board, ★ ★ turns one ear, ★ ★ cannot hear instructions, ★ ★ is always tired or pale, ★ ★ is losing weight, ★ ★ scratches constantly, ★ ★ stops attending, ★ ★ has suddenly changed behaviour, ★ ★ or ★ ★ struggles to read or write despite effort.**
+  10. ★ ★ **RECORDS** – ★ **★ ★ a health card for every child, ★ ★ with the screening findings, referrals and outcomes.**
+
+> In India: ★ ★ school health is delivered through ★ ★ RBSK's annual school screening and through the ★ ★ SCHOOL HEALTH AND WELLNESS PROGRAMME under ★ ★ Ayushman Bharat, ★ ★ in which ★ ★ TWO TEACHERS per school ("★ ★ HEALTH AND WELLNESS AMBASSADORS") deliver ★ ★ weekly one-hour sessions on ★ eleven themes (★ ★ including growing up healthy, ★ emotional wellbeing and mental health, ★ interpersonal relationships, ★ ★ values and responsible citizenship, ★ ★ gender equality, ★ nutrition, health and sanitation, ★ ★ prevention of substance misuse, ★ ★ promotion of healthy lifestyles, ★ ★ reproductive health and HIV prevention, ★ ★ safety and security against violence and injury, ★ ★ and ★ promotion of safe use of the internet and social media); ★ ★ with ★ ★ PM POSHAN (mid-day meals), ★ ★ National Deworming Day, ★ ★ WIFS, ★ ★ Swachh Bharat: Swachh Vidyalaya for water, sanitation and hygiene, ★ ★ Eat Right School under FSSAI, ★ ★ and ★ Fit India.
+
+## 3. Hearing and vision screening
+### Hearing
+- ★ ★ **Why early detection is critical** – ★ ★ **the ★ CRITICAL PERIOD for auditory and language development is the ★ first 2–3 years. ★ ★ A child whose deafness is identified and managed (★ hearing aid or ★ cochlear implant, with ★ auditory-verbal therapy) in the ★ FIRST SIX MONTHS can develop language close to normally; ★ ★ a child identified at three or four will have permanent language impairment regardless of what is then done. ★ ★ Nothing else in child health has quite this sharp a time dependence.**
+- ★ ★ **THE 1-3-6 RULE (★ ★ the international standard for newborn hearing screening)** – ★ ★ **SCREEN by ★ ★ 1 MONTH; ★ ★ diagnostic CONFIRMATION by ★ ★ 3 MONTHS; ★ ★ INTERVENTION started by ★ ★ 6 MONTHS.**
+- ★ ★ **SCREENING METHODS** – ★ **★ ★ OTOACOUSTIC EMISSIONS (OAE — ★ quick, ★ automated, ★ cheap, ★ ★ used for universal newborn screening; ★ ★ may be affected by debris or middle-ear fluid in the first day or two, so ★ repeat before referring); ★ ★ ★ AUTOMATED AUDITORY BRAINSTEM RESPONSE (AABR/BERA — ★ ★ tests the whole pathway including the auditory nerve, ★ ★ and is essential for ★ NICU graduates and for ★ suspected auditory neuropathy); ★ ★ behavioural observation and ★ distraction testing in infants; ★ ★ ★ PURE TONE AUDIOMETRY from about 4–5 years and in school screening; ★ ★ tympanometry for middle-ear function; ★ ★ and ★ ★ simple field methods — ★ ★ the parent's report, ★ response to name, ★ ★ and the ★ ★ whisper test or the ★ ★ "clap/rattle behind the child" check.**
+- ★ ★ **HIGH-RISK FACTORS requiring testing even if screening passed** – ★ **★ ★ family history of permanent childhood hearing loss; ★ ★ CONSANGUINITY; ★ ★ congenital infection (★ ★ CMV, ★ rubella, ★ toxoplasmosis, ★ syphilis); ★ ★ NICU stay > 5 days; ★ ★ ★ HYPERBILIRUBINAEMIA requiring exchange transfusion; ★ ★ ★ OTOTOXIC drugs (★ aminoglycosides, ★ loop diuretics); ★ ★ ★ BACTERIAL MENINGITIS; ★ ★ birth asphyxia with low Apgar; ★ ★ craniofacial anomalies and ★ ear malformations; ★ ★ syndromes associated with deafness; ★ ★ head injury; ★ ★ and ★ ★ RECURRENT OR PERSISTENT OTITIS MEDIA WITH EFFUSION — ★ ★ the commonest cause of acquired, often reversible, hearing loss in children and a frequent cause of apparent "inattention" and poor school performance.**
+- ★ ★ **SIGNS THAT SHOULD PROMPT A HEARING TEST** – ★ **★ ★ no startle to loud sound; ★ ★ does not turn to sound by ★ 6 months; ★ ★ ★ NO BABBLE BY 10 MONTHS or ★ ★ babble that stops; ★ ★ no response to name by ★ 12 months; ★ ★ no words by ★ 18 months; ★ ★ unclear speech; ★ ★ turning one ear towards a speaker; ★ ★ watching faces intently; ★ ★ needing the television loud; ★ ★ inattention and "not listening"; ★ ★ falling school performance; ★ ★ ear discharge or pain; ★ ★ and ★ ★ ★ ANY PARENTAL SUSPICION — ★ ★ which is right far more often than not and ★ ★ must never be answered with "he hears when he wants to".**
+
+### Vision
+- ★ ★ **THE RED REFLEX — ★ ★ the single most important newborn eye check** – ★ ★ **shine an ophthalmoscope or a bright light at both eyes from about 30–50 cm in a darkened room; ★ ★ a normal reflex is ★ ★ RED/orange and ★ ★ EQUAL IN BOTH EYES. ★ ★ An ★ ★ ABSENT, ★ WHITE (leukocoria), ★ dull or ★ ASYMMETRIC reflex requires ★ ★ IMMEDIATE referral — ★ ★ because the causes are ★ ★ CONGENITAL CATARACT (★ ★ which must be operated within weeks to avoid permanent deprivation amblyopia) and ★ ★ ★ RETINOBLASTOMA (★ ★ a malignant tumour that is curable if treated early and ★ ★ fatal if not).** ★ ★ **Check it at ★ birth, ★ at 6 weeks, ★ and at every well-child contact.**
+- ★ ★ **AGE-APPROPRIATE VISION SCREENING**:
+
+| Age | ★ **What to check** |
+|---|---|
+| ★ **Birth and 6 weeks** | ★ ★ **RED REFLEX; ★ external eye examination; ★ ★ fixing and following by 6 weeks** |
+| ★ **3–6 months** | ★ ★ **Fixation, ★ following, ★ ★ and ★ ALIGNMENT — ★ ★ a constant squint, or any squint persisting beyond 3 months, must be referred** |
+| ★ **1–3 years** | ★ **Visual behaviour, ★ corneal light reflex, ★ ★ cover test, ★ parental concern** |
+| ★ **3–5 years** | ★ ★ **Visual acuity with a ★ picture/LEA symbol, ★ ★ "E" (tumbling E) or ★ HOTV chart; ★ ★ cover test; ★ squint; ★ colour vision** |
+| ★ ★ **School age** | ★ ★ **SNELLEN chart at 6 metres, ★ ★ each eye tested SEPARATELY with the other properly occluded; ★ ★ refer if ★ 6/9 or worse in either eye (★ per programme norm), ★ ★ or a two-line difference between eyes** |
+
+- ★ ★ **THE KEY CONDITIONS AND WHY TIMING MATTERS**:
+  - ★ ★ **AMBLYOPIA ("lazy eye")** – ★ ★ **reduced vision in an eye whose visual development was disrupted (★ by ★ squint, ★ ★ unequal refractive error, or ★ ★ deprivation from cataract or ptosis). ★ ★ It is TREATABLE by correcting the cause and ★ patching the good eye — ★ ★ but ONLY while the visual system is plastic, ★ ★ broadly up to about ★ 7–8 years. ★ ★ After that it is PERMANENT. ★ ★ This single fact is the reason vision screening exists.**
+  - ★ ★ **SQUINT (strabismus)** – ★ ★ **intermittent squint may be normal in the first ★ 3 months; ★ ★ any squint after that, ★ ★ or any constant squint at any age, ★ ★ must be referred. ★ ★ "He will grow out of it" is wrong and costs the child an eye's vision.**
+  - ★ ★ **REFRACTIVE ERROR** – ★ ★ **the commonest cause of visual impairment in children and ★ ★ almost entirely correctable with spectacles; ★ ★ suspect it in a child who ★ sits close to the television or board, ★ holds books close, ★ ★ squeezes the eyes, ★ ★ tilts the head, ★ ★ complains of headache, ★ ★ rubs the eyes, ★ ★ or ★ ★ is thought to be inattentive or a poor learner. ★ ★ Myopia is rising sharply in children — ★ ★ and ★ ★ at least 2 hours of OUTDOOR time a day is protective.**
+  - ★ ★ **VITAMIN A DEFICIENCY** – ★ **★ ★ night blindness, ★ conjunctival xerosis, ★ ★ BITOT'S SPOTS, ★ ★ corneal xerosis and ★ ★ KERATOMALACIA — ★ ★ a leading preventable cause of childhood blindness; ★ ★ treat urgently with vitamin A.**
+  - ★ ★ **RETINOPATHY OF PREMATURITY (ROP)** – ★ ★ **a preventable cause of blindness in preterm and low-birth-weight babies who received oxygen; ★ ★ ★ screening must be done by ★ ★ 30 days of life (★ ★ and per protocol by birth weight and gestation), ★ ★ because the window for laser treatment is narrow and ★ ★ once the retina detaches the child is blind for life.**
+  - ★ ★ **Others: ★ congenital glaucoma (★ ★ large watery eyes, ★ photophobia, ★ corneal haze), ★ ★ ptosis, ★ nystagmus, ★ ★ corneal opacity, ★ ★ conjunctivitis and ★ trachoma, ★ ★ eye injury (★ ★ and the particular dangers of firecrackers, bows and arrows, and sharp sticks).**
+
+## 4. Referral pathways
+- ★ ★ **The principle of levels** – ★ ★ **screening happens closest to the child, ★ ★ and the child is moved up only as far as is needed. ★ ★ The pathway must be known in advance, ★ ★ written down, and ★ ★ accompanied — ★ ★ not improvised at the moment of crisis.**
+- ★ ★ **THE TYPICAL PATHWAY IN INDIA**:
+
+| Level | ★ **Who / where** | ★ **Role** |
+|---|---|---|
+| ★ ★ **Home and community** | ★ **ASHA, ★ Anganwadi Worker, ★ ★ the mother herself using the ★ MCP card and parent checklist** | ★ ★ **Identify, ★ advise, ★ bring the child in, ★ ★ and ★ FOLLOW UP at home** |
+| ★ ★ **Sub-centre / Health and Wellness Centre (Ayushman Arogya Mandir)** | ★ **ANM, ★ Community Health Officer** | ★ **Basic screening, ★ growth monitoring, ★ immunisation, ★ IFA, ★ ★ first referral** |
+| ★ ★ **PHC / CHC** | ★ **Medical officer; ★ ★ RBSK mobile health team** | ★ ★ **Screening, ★ confirmation of simple conditions, ★ treatment, ★ ★ onward referral** |
+| ★ ★ **DEIC — District Early Intervention Centre** | ★ **Paediatrician, ★ ★ and the full therapy team (section 5)** | ★ ★ **Confirmation of the 4Ds, ★ ★ early intervention and therapy, ★ ★ and ★ the referral hub** |
+| ★ ★ **District hospital** | ★ **Paediatrics, ★ ENT, ★ ophthalmology, ★ orthopaedics, ★ dental, ★ psychiatry** | ★ **Specialist diagnosis and treatment** |
+| ★ ★ **Tertiary / empanelled institutions** | ★ **Medical colleges and ★ empanelled private hospitals** | ★ ★ **Surgery (★ cardiac, ★ cleft, ★ cataract, ★ cochlear implant, ★ orthopaedic), ★ ★ FREE under RBSK** |
+| ★ ★ **Specialised facilities** | ★ ★ **NRC (severe acute malnutrition), ★ ★ DEIC, ★ ★ Mental Health Establishments and ★ Tele-MANAS, ★ ★ District Disability Rehabilitation Centres, ★ ★ CBR and special schools** | ★ Condition-specific care |
+
+- ★ ★ **WHAT MAKES A REFERRAL WORK (★ ★ and most referrals fail for these reasons)**:
+  1. ★ ★ **EXPLAIN to the family ★ WHAT was found, ★ WHY it matters, ★ WHAT will happen and ★ ★ that it is FREE — ★ ★ cost is the commonest reason a family does not go.**
+  2. ★ ★ **WRITE IT DOWN — ★ ★ a proper referral slip with ★ the child's name and ID, ★ ★ what was found, ★ ★ where to go, ★ ★ to whom, ★ ★ by when, ★ ★ and ★ a contact number.**
+  3. ★ ★ **FIX THE APPOINTMENT and, where possible, ★ ★ telephone ahead.**
+  4. ★ ★ **ARRANGE TRANSPORT (★ ★ 102/108 ambulance, ★ ★ or the scheme's transport support) and ★ ★ tell the family what it will cost them in wages and time — ★ ★ a daily-wage family may lose two days' income, which is a real barrier.**
+  5. ★ ★ **ACCOMPANY the family where the case is complex or the family is anxious, illiterate or has been turned away before (★ ★ the ASHA's role).**
+  6. ★ ★ **DO NOT WAIT for the referral to start what you can do yourself — ★ ★ stimulation, ★ feeding advice, ★ iron, ★ positioning, ★ counselling.**
+  7. ★ ★ **CLOSE THE LOOP — ★ ★ record the referral, ★ ★ find out whether the child went, ★ ★ obtain the outcome, ★ ★ and ★ ★ FOLLOW UP AT HOME. ★ ★ A referral that is not followed up is a referral that did not happen — ★ ★ and "referral completion rate" is the indicator that actually measures whether a screening programme works.**
+  8. ★ ★ **Record and report** – ★ **in the ★ screening register, ★ the child's ★ health card and ★ the programme's reporting format.**
+- ★ ★ **URGENT/EMERGENCY REFERRALS that must not be deferred** – ★ **★ ★ an ★ ABSENT OR WHITE RED REFLEX; ★ ★ severe acute malnutrition with any complication, or ★ ★ any bilateral pitting oedema; ★ ★ severe anaemia; ★ ★ any IMNCI general danger sign; ★ ★ a suspected congenital heart defect with ★ cyanosis, ★ breathlessness or ★ feeding difficulty; ★ ★ a preterm baby due for ★ ROP screening; ★ ★ suspected ★ meningitis or ★ sepsis; ★ ★ convulsions; ★ ★ developmental ★ REGRESSION; ★ ★ a head circumference crossing centiles upwards; ★ ★ suspected ★ ABUSE (★ ★ with the ★ POCSO duty to report and ★ ★ Childline ★ 1098); ★ ★ and ★ ★ suicidal ideation in an adolescent (★ ★ Tele-MANAS ★ 14416).**
+
+## 5. District Early Intervention Centres
+- ★ ★ **WHAT A DEIC IS** – ★ ★ **a ★ District Early Intervention Centre established under ★ RBSK at the ★ district hospital, ★ ★ serving as the ★ ★ referral and management hub for children ★ ★ 0–6 years identified with any of the 4Ds, ★ ★ providing ★ ★ confirmation of diagnosis, ★ ★ early intervention and therapy, ★ ★ and ★ onward referral — ★ ★ all free of cost.** ★ ★ **(★ ★ Children 6–18 years are managed through the district hospital and empanelled institutions rather than the DEIC.)**
+- ★ ★ **THE DEIC TEAM (★ ★ frequently examined)** – ★ **★ ★ a ★ PAEDIATRICIAN (★ the team leader); ★ ★ a ★ MEDICAL OFFICER; ★ ★ a ★ DENTIST; ★ ★ a ★ PHYSIOTHERAPIST; ★ ★ an ★ OCCUPATIONAL THERAPIST; ★ ★ an ★ AUDIOLOGIST AND SPEECH THERAPIST; ★ ★ a ★ CLINICAL PSYCHOLOGIST; ★ ★ an ★ OPTOMETRIST; ★ ★ a ★ SPECIAL EDUCATOR; ★ ★ a ★ social worker; ★ ★ an ★ early interventionist/DEIC manager; ★ ★ a ★ lab technician; ★ ★ and ★ ★ a ★ dental and ★ paediatric nurse — ★ ★ i.e. ★ ★ a MULTIDISCIPLINARY team under one roof, which is the whole point: ★ ★ a child with cerebral palsy needs a paediatrician, physiotherapist, occupational therapist, speech therapist, psychologist, special educator and social worker, ★ ★ and a family cannot chase seven appointments in seven places.**
+- ★ ★ **DEIC SERVICES** – ★ **★ ★ confirmation and diagnosis of the 4D conditions; ★ ★ ★ hearing assessment (OAE/BERA) and ★ hearing-aid fitting and auditory-verbal therapy; ★ ★ ★ vision assessment and spectacles; ★ ★ ★ physiotherapy and ★ occupational therapy (★ ★ positioning, handling, ★ therapy for cerebral palsy, ★ ★ and ★ assistive devices); ★ ★ ★ speech and language therapy; ★ ★ ★ psychological assessment and ★ ★ behaviour and developmental therapy (★ ★ including for autism, ★ ADHD and ★ learning disorder); ★ ★ ★ special education and ★ school-readiness support; ★ ★ nutrition assessment and counselling; ★ ★ dental care; ★ ★ ★ PARENT TRAINING AND COUNSELLING (★ ★ so that therapy continues at home, which is where it actually works); ★ ★ ★ DISABILITY CERTIFICATION and linkage to ★ entitlements, ★ ★ assistive devices (★ ADIP scheme) and ★ pensions; ★ ★ referral to tertiary care for surgery; ★ ★ and ★ ★ follow-up and tracking with a ★ unique ID.**
+- ★ ★ **THE PRINCIPLES OF EARLY INTERVENTION** – ★ **★ ★ START AS EARLY AS POSSIBLE — ★ ★ brain plasticity is greatest early and the gains are largest; ★ ★ ★ FAMILY-CENTRED — ★ ★ the parents are the therapists for the other 23 hours of the day, ★ ★ so every session must teach them something to do at home; ★ ★ ★ MULTIDISCIPLINARY and coordinated; ★ ★ ★ INDIVIDUALISED, with a written plan and goals; ★ ★ ★ PLAY-BASED and functional (★ ★ aimed at skills the child needs in daily life, not at abstract exercises); ★ ★ ★ in the child's NATURAL ENVIRONMENT wherever possible; ★ ★ ★ INCLUSIVE — ★ ★ aiming at participation in family, anganwadi and school, not segregation; ★ ★ and ★ ★ CONTINUOUS, with regular review.**
+- ★ ★ **Supporting the family of a child with a disability** – ★ **★ ★ tell them honestly and kindly, ★ ★ in private, ★ ★ with both parents present where possible; ★ ★ ★ NEVER BLAME THE MOTHER (★ ★ the universal and damaging assumption); ★ ★ allow grief, denial and anger; ★ ★ answer "will he be normal?" truthfully but with the realistic hope that function can be improved; ★ ★ give something concrete to DO today; ★ ★ link them to ★ parent support groups and ★ other families; ★ ★ address ★ siblings; ★ ★ discuss ★ cost, ★ transport and ★ entitlements; ★ ★ and ★ ★ keep the door open — ★ ★ families return when they are ready, and the worst outcome is the family that never comes back.**
+
+> In India: ★ ★ the legal and entitlement framework that a DEIC links families to includes ★ ★ the ★ ★ RIGHTS OF PERSONS WITH DISABILITIES ACT, 2016 (★ ★ recognising ★ 21 disabilities, ★ ★ providing for ★ certification, ★ reservation, ★ ★ inclusive education and ★ reasonable accommodation); ★ ★ the ★ ★ UDID (Unique Disability ID) card; ★ ★ the ★ ADIP scheme for assistive devices through ALIMCO; ★ ★ disability pensions and ★ ★ the Niramaya health insurance scheme; ★ ★ the ★ ★ National Trust for persons with autism, cerebral palsy, intellectual disability and multiple disabilities; ★ ★ ★ Samagra Shiksha for inclusive education; ★ ★ District Disability Rehabilitation Centres and ★ ★ Composite Regional Centres; ★ ★ and ★ ★ the ★ Rehabilitation Council of India, which registers rehabilitation professionals. ★ ★ Helplines: ★ ★ Childline ★ 1098, ★ ★ Tele-MANAS ★ 14416, ★ emergency ★ 112 and ★ ambulance ★ 108/102.
+
+## Summary
+- ★ ★ **RBSK (2013) screens ALL children ★ birth to 18 years for the ★ ★ 4Ds — ★ ★ DEFECTS at birth, ★ DEFICIENCIES, ★ DISEASES and ★ DEVELOPMENTAL delays and disabilities (30 conditions) — ★ ★ with free treatment including surgery.**
+- ★ ★ **Delivery: ★ facility newborns by existing staff; ★ ★ 6 weeks–6 years at ★ ANGANWADIS ★ TWICE a year; ★ ★ 6–18 years in ★ SCHOOLS ★ ONCE a year — ★ ★ by a ★ MOBILE HEALTH TEAM of ★ ★ two AYUSH medical officers (one male, one female), ★ one ANM/nurse and ★ one pharmacist.**
+- ★ **School health covers ★ appraisal, ★ remedial care, ★ prevention (★ WIFS, ★ deworming, ★ immunisation), ★ nutrition (★ PM POSHAN), ★ ★ a healthful environment (★ ★ especially girls' toilets with water and disposal), ★ health education and ★ life skills, ★ first aid, ★ mental health and ★ ★ teacher training.**
+- ★ ★ **Hearing: ★ ★ the ★ 1-3-6 RULE — ★ screen by 1 month, ★ confirm by 3, ★ ★ intervene by 6; ★ ★ OAE and ★ AABR/BERA; ★ ★ any language delay needs a FORMAL hearing test; ★ ★ otitis media with effusion is the commonest acquired cause.**
+- ★ ★ **Vision: ★ ★ check the ★ RED REFLEX at birth, 6 weeks and every contact — ★ ★ absent or white means ★ ★ CONGENITAL CATARACT or ★ RETINOBLASTOMA and ★ IMMEDIATE referral; ★ ★ refer any squint persisting past 3 months; ★ ★ AMBLYOPIA is treatable only up to about ★ 7–8 years; ★ ★ refractive error is the commonest and most correctable cause of impairment; ★ ★ screen preterm babies for ★ ROP by 30 days.**
+- ★ ★ **A referral works only if it is ★ explained, ★ written, ★ ★ appointed, ★ ★ transported, ★ accompanied where needed, ★ ★ begun locally without waiting, and ★ ★ FOLLOWED UP — ★ ★ referral completion is the real measure of a screening programme.**
+- ★ ★ **DEICs at district hospitals serve children ★ 0–6 years with a ★ ★ MULTIDISCIPLINARY team (★ paediatrician, ★ physiotherapist, ★ occupational therapist, ★ audiologist and speech therapist, ★ psychologist, ★ optometrist, ★ special educator, ★ dentist, ★ social worker) ★ ★ delivering free confirmation, therapy, ★ parent training, ★ ★ disability certification and ★ entitlement linkage.**
+- ★ ★ **Early intervention is ★ early, ★ ★ FAMILY-CENTRED, ★ multidisciplinary, ★ individualised, ★ play-based, ★ ★ in the natural environment, ★ ★ inclusive and ★ continuous.**
+
+## Check your understanding
+1. Name the 4Ds of RBSK and give three conditions under each.
+2. State the age range covered by RBSK and the screening frequency for each of its three target groups.
+3. Describe the composition of an RBSK mobile health team.
+4. List eight components of a school health programme.
+5. Name six things a trained teacher should notice and report.
+6. State the 1-3-6 rule and explain why the timing matters so much for hearing.
+7. Name four high-risk factors for childhood hearing loss and four signs that should prompt a hearing test.
+8. Describe the red reflex test and the two conditions an abnormal result may indicate.
+9. Why must a squint persisting beyond three months be referred? What is amblyopia and until what age is it treatable?
+10. What is retinopathy of prematurity and by when must screening occur?
+11. Give eight things that make a referral actually work.
+12. List eight members of a DEIC team and explain why a multidisciplinary centre is better than separate referrals.
+13. State six principles of early intervention.
+
+## Answers
+1. **Defects at birth** — e.g. neural tube defect, Down syndrome, **cleft lip and palate**, club foot, developmental dysplasia of the hip, **congenital cataract**, congenital deafness, **congenital heart disease**, retinopathy of prematurity. **Deficiencies** — **anaemia**, vitamin A deficiency (Bitot's spots), vitamin D deficiency (rickets), **severe acute malnutrition**, goitre. **Diseases of childhood** — skin conditions, **otitis media**, **rheumatic heart disease**, reactive airway disease/asthma, **dental caries**, convulsive disorders. **Developmental delays and disabilities** — vision impairment, **hearing impairment**, neuro-motor impairment, motor delay, cognitive delay, **language delay**, behaviour disorder/autism, **learning disorder**, ADHD.
+2. **Birth to 18 years.** Newborns in facilities (birth–6 weeks) are screened by **existing health staff at the delivery point**; children **6 weeks to 6 years** are screened by **mobile health teams at anganwadi centres at least twice a year** (with ASHA home visits using the MCP card and parent checklist); and children and adolescents **6–18 years** are screened by mobile health teams **in government and government-aided schools at least once a year**.
+3. **Four members: two AYUSH medical officers (one male and one female), one ANM or staff nurse, and one pharmacist** with computer and data-management skills — typically two teams per block, with a vehicle and basic screening equipment.
+4. Any eight of: **health appraisal/screening**; **remedial measures and follow-up**; **prevention** (immunisation including Td boosters, WIFS, biannual deworming, vitamin A); **nutritional services** (mid-day meal/PM POSHAN, safe water, food safety, nutrition education); **a healthful school environment** (water, separate functional girls' toilets with water and menstrual waste disposal, handwashing with soap, light, ventilation, blackboard visibility, safe playground, tobacco-free zone, freedom from corporal punishment and bullying); **health education and life skills**; **first aid and emergency care**; **mental health and counselling**; **teacher training and participation**; and **records/health cards**.
+5. Any six of: the child who **squints or sits close to the board**; who **turns one ear towards the speaker or cannot hear instructions**; who is **always tired or pale**; who is **losing weight**; who **scratches constantly**; who has **stopped attending**; whose **behaviour has suddenly changed**; and who **struggles to read or write despite effort**.
+6. **Screen by 1 month, confirm the diagnosis by 3 months, and begin intervention by 6 months.** Timing matters because the **critical period for auditory and language development is the first two to three years**: a child whose deafness is identified and managed with a hearing aid or cochlear implant and auditory-verbal therapy **within the first six months can develop language close to normally**, while a child identified at three or four will have **permanent language impairment** whatever is then done.
+7. **Risk factors** (four from): family history of permanent childhood hearing loss; **consanguinity**; congenital infection (CMV, rubella, toxoplasmosis, syphilis); **NICU stay over 5 days**; **hyperbilirubinaemia requiring exchange transfusion**; **ototoxic drugs** (aminoglycosides, loop diuretics); **bacterial meningitis**; birth asphyxia; craniofacial or ear malformations; and **recurrent or persistent otitis media with effusion**. **Signs** (four from): no startle to loud sound; **does not turn to sound by 6 months**; **no babble by 10 months, or babble that stops**; no response to name by 12 months; no words by 18 months; unclear speech; turning one ear to the speaker; needing the television loud; apparent inattention; ear discharge; and **any parental suspicion**.
+8. Shine an ophthalmoscope or bright light at both eyes from about **30–50 cm in a darkened room**; the normal reflex is **red or orange and equal in both eyes**. An **absent, white (leukocoria), dull or asymmetric** reflex requires **immediate referral**, because it may indicate **congenital cataract** — which must be operated within weeks to prevent permanent deprivation amblyopia — or **retinoblastoma**, a malignant tumour that is **curable if treated early and fatal if not**.
+9. Because an intermittent squint may be normal only in the **first three months**; beyond that, or if constant at any age, it causes the brain to suppress the image from the deviating eye, producing **amblyopia**. **Amblyopia** is reduced vision in an eye whose visual development was disrupted — by squint, unequal refractive error, or deprivation from cataract or ptosis — and it is **treatable by correcting the cause and patching the better eye, but only while the visual system remains plastic, broadly up to about 7–8 years**, after which the loss is permanent. "He will grow out of it" costs the child the sight of that eye.
+10. **Retinopathy of prematurity** is abnormal retinal vessel growth in preterm and low-birth-weight babies, especially those who received oxygen, which can progress to retinal detachment and **permanent blindness**. Screening must be done **by 30 days of life** (and per protocol according to birth weight and gestation), because the **window for laser treatment is narrow** and once the retina detaches nothing can restore sight.
+11. **(1) Explain** what was found, why it matters, what will happen and **that it is free**; **(2) write it down** on a proper referral slip with the child's details, findings, destination, named person, deadline and a contact number; **(3) fix the appointment** and telephone ahead; **(4) arrange transport** and acknowledge the family's loss of wages and time; **(5) accompany** the family where the case is complex or they are anxious, illiterate or previously turned away; **(6) do not wait** — start stimulation, feeding advice, iron or positioning yourself; **(7) close the loop** by recording the referral, checking whether the child went, obtaining the outcome and **following up at home**; and **(8) record and report** in the register, the child's health card and the programme format.
+12. Eight from: **paediatrician** (team leader), medical officer, **dentist**, **physiotherapist**, **occupational therapist**, **audiologist and speech therapist**, **clinical psychologist**, **optometrist**, **special educator**, social worker, early interventionist/DEIC manager, lab technician, and dental and paediatric nurses. A multidisciplinary centre is better because a child with, say, cerebral palsy needs **a paediatrician, physiotherapist, occupational therapist, speech therapist, psychologist, special educator and social worker simultaneously and in coordination** — and a poor family **cannot chase seven appointments in seven places**, so separate referrals mean the child receives none of them.
+13. Any six of: **start as early as possible**, since plasticity and gains are greatest early; be **family-centred**, teaching parents something to do at home because they are the therapists for the other 23 hours; be **multidisciplinary and coordinated**; be **individualised**, with a written plan and goals; be **play-based and functional**, aimed at skills needed in daily life; deliver it **in the child's natural environment** wherever possible; be **inclusive**, aiming at participation in family, anganwadi and school rather than segregation; and be **continuous, with regular review**.
+
+=== Practical Guide – Child Growth & Development
+## How to use this practical guide
+This guide sets out the practical tasks for this subject step by step. Practise each under supervision until you can do it correctly and safely. Items marked ★ are **critical** — missing them makes the measurement invalid, the screening useless, or causes a child with a correctable condition to be missed. ★ Always follow ★ **your institution's SOPs and the current national programme guidelines**, since cut-offs, tools, schedules and forms are revised.
+
+## Before every child contact ★
+1. ★ ★ **HAND HYGIENE; ★ clean and warm equipment between children.**
+2. ★ ★ **GREET the child and the carer by name; ★ ★ introduce yourself; ★ ★ get down to the CHILD'S LEVEL; ★ ★ speak to the child, not only about them.**
+3. ★ ★ **EXPLAIN what you will do and why, and ★ ★ OBTAIN CONSENT from the parent or guardian (★ and the child's assent).**
+4. ★ ★ **PRIVACY AND DIGNITY** – ★ **a screen or separate space; ★ ★ minimal exposure; ★ ★ never weigh, measure or examine a child in front of others; ★ ★ a chaperone for any genital or pubertal examination; ★ ★ and ★ ★ never comment on a child's size, weight or shape in front of them.**
+5. ★ ★ **VERIFY THE AGE from a written record (★ birth certificate, ★ immunisation card, ★ MCP card) and ★ ★ CORRECT FOR PREMATURITY where applicable.**
+6. ★ ★ **CALIBRATE AND ZERO the scale; ★ check the tape is not stretched; ★ check the board is true.**
+7. ★ ★ **KEEP THE CHILD WARM AND SAFE — ★ ★ never leave an infant unattended on a scale, couch or table.**
+8. ★ **Record every measurement with the date, ★ to the stated precision, ★ and ★ sign it.**
+
+## Practical 1 – Weighing infants and children
+**Aim**: weigh accurately and interpret the result.
+1. ★ **Select the right scale** – ★ **★ infant pan/beam scale or ★ Salter hanging scale with trousers for under-fives (★ precision 10–100 g); ★ ★ digital or beam standing scale for older children (★ 0.1 kg).**
+2. ★ ★ **CALIBRATE against a known weight and ★ ★ ZERO the scale on a ★ HARD, LEVEL surface — ★ ★ never on a bed, mattress, carpet or soil.**
+3. ★ ★ **INFANT: ★ ★ zero WITH the cloth or pan liner in place; ★ ★ weigh ★ NAKED and ★ ★ WITHOUT A NAPPY; ★ ★ lay the baby in the pan with your hand held above but NOT touching; ★ ★ read when the reading settles; ★ ★ record to 10–100 g; ★ ★ keep the baby warm and ★ ★ NEVER leave them unattended.**
+4. ★ **Older child: ★ minimal clothing, ★ no footwear, ★ pockets emptied; ★ ★ stand in the centre with weight evenly on both feet, ★ arms at the sides, ★ looking ahead, ★ ★ not holding anything or anyone; ★ read to 0.1 kg.**
+5. ★ ★ **TARE/double weighing for an uncooperative toddler: ★ ★ weigh the carer alone, ★ then the carer holding the child, ★ ★ and subtract.**
+6. ★ ★ **Measure TWICE and average; ★ ★ record immediately.**
+7. ★ **Interpret** – ★ **★ ★ plot weight-for-age; ★ ★ compare with the landmarks (★ doubles by 5 months, ★ triples by 1 year); ★ ★ calculate percentage weight loss if relevant; ★ ★ and ★ ★ beware a weight that is falsely maintained by OEDEMA — ★ ★ always check for bilateral pitting oedema.**
+
+## Practical 2 – Length and height measurement
+**Aim**: measure recumbent length and standing height correctly.
+1. ★ ★ **DECIDE WHICH: ★ ★ recumbent LENGTH for a child ★ UNDER 2 YEARS or who cannot stand; ★ ★ standing HEIGHT for ★ 2 YEARS AND OVER.**
+2. ★ ★ **LENGTH — ★ ★ TWO MEASURERS are required** – ★ **★ use an ★ infantometer/length board on a firm surface; ★ ★ measurer 1 holds the head against the ★ FIXED headboard with the ★ ★ FRANKFURT PLANE VERTICAL (★ the line from the lower eye socket to the ear canal at right angles to the board); ★ ★ measurer 2 ★ straightens the legs with ★ gentle pressure on the knees, ★ ★ brings the sliding footboard firmly to the soles with ★ toes pointing UP; ★ ★ read to 0.1 cm.**
+3. ★ ★ **HEIGHT** – ★ **★ ★ stadiometer against a ★ TRUE VERTICAL surface with ★ no skirting board, on a ★ hard level floor; ★ ★ remove footwear, socks and ★ ★ hair ornaments, buns and plaits; ★ ★ heels together; ★ ★ the ★ FIVE CONTACT POINTS — ★ heels, ★ calves, ★ buttocks, ★ scapulae, ★ back of head — ★ against the surface; ★ ★ head in the ★ FRANKFURT HORIZONTAL PLANE, ★ looking straight ahead; ★ ★ arms loose; ★ ★ ask for a deep breath in and ★ apply gentle upward traction at the mastoids; ★ ★ lower the headboard firmly onto the crown; ★ ★ READ AT EYE LEVEL to 0.1 cm.**
+4. ★ ★ **APPLY THE 0.7 cm CORRECTION if the wrong method was used — ★ ★ ADD 0.7 cm if a child under 2 was measured standing; ★ ★ SUBTRACT 0.7 cm if a child over 2 was measured lying — ★ ★ and ★ ★ RECORD WHICH METHOD WAS USED.**
+5. ★ ★ **Measure TWICE and average; ★ ★ repeat a third time if the two differ by more than 0.5 cm.**
+6. ★ **Also measure ★ ★ HEAD CIRCUMFERENCE in under-fives** – ★ **★ ★ tape around the MAXIMUM circumference over the ★ GLABELLA and the ★ most prominent OCCIPUT, ★ above the ears; ★ ★ snug, compressing the hair; ★ ★ take the LARGEST of three readings; ★ ★ record to 0.1 cm and ★ ★ PLOT it.**
+7. ★ **And ★ ★ MUAC in children 6–59 months** – ★ **★ LEFT arm, ★ ★ midpoint between acromion and olecranon marked with the elbow at 90°, ★ ★ arm hanging loose, ★ tape horizontal, snug but not compressing, ★ ★ read to 0.1 cm; ★ ★ act on the colour/cut-off.**
+
+## Practical 3 – Plotting WHO growth charts
+**Aim**: plot and interpret all the relevant indices.
+1. ★ ★ **SELECT THE CORRECT CHART — ★ ★ the right SEX (★ ★ check twice: ★ this is a common and serious error), ★ the right age range (★ 0–5 or 5–19) and ★ the right index.**
+2. ★ ★ **ESTABLISH THE AGE in completed months from a ★ WRITTEN record; ★ ★ use ★ CORRECTED age for a preterm child until 2 years.**
+3. ★ **Plot each index** – ★ **★ ★ WEIGHT-FOR-AGE; ★ ★ LENGTH/HEIGHT-FOR-AGE; ★ ★ WEIGHT-FOR-LENGTH/HEIGHT; ★ ★ BMI-FOR-AGE; ★ ★ HEAD CIRCUMFERENCE-FOR-AGE.**
+4. ★ **Mark the point precisely at the intersection, ★ ★ and ★ ★ JOIN IT TO THE PREVIOUS POINTS WITH A STRAIGHT LINE.**
+5. ★ **Read off the ★ Z-score band** – ★ **★ ★ below −3, ★ −3 to −2, ★ −2 to +1, ★ +1 to +2, ★ ★ above +2, ★ above +3 — ★ ★ and ★ classify (★ wasting, ★ stunting, ★ underweight, ★ overweight, ★ obese).**
+6. ★ ★ **INTERPRET THE LINE, NOT THE DOT** – ★ **★ ★ is it rising, ★ FLAT or ★ FALLING? ★ ★ Is it parallel to the printed curves? ★ ★ Has it crossed centile lines downwards? ★ ★ A flat or falling line is a DANGER SIGN even inside the normal band.**
+7. ★ ★ **ACT** – ★ **★ ★ refer for ★ any point below −3 SD, ★ ★ MUAC < 11.5 cm, ★ ★ ANY bilateral pitting oedema, ★ ★ a falling line, ★ ★ or ★ abnormal head growth; ★ ★ manage and follow up closely for −2 to −3 SD.**
+8. ★ ★ **COUNSEL WITH THE CHART** – ★ **★ ★ SHOW THE MOTHER THE LINE; ★ ★ explain its direction in her own words; ★ ★ explore the cause together; ★ ★ praise what is going well; ★ ★ agree ★ ONE OR TWO achievable actions; ★ ★ and ★ ★ FIX THE FOLLOW-UP DATE before she leaves.**
+9. ★ **Record on the ★ ★ MCP card and in the register; ★ enter in the Poshan Tracker where applicable.**
+
+## Practical 4 – Developmental screening
+**Aim**: screen development, recognise red flags and act.
+1. ★ **Prepare** – ★ **★ a quiet, warm, well-lit space; ★ ★ a few simple objects (★ a red ring or ball, ★ small cubes, ★ a bell or rattle, ★ a small raisin or bead for pincer grasp, ★ a cup, ★ paper and pencil, ★ a picture book); ★ ★ the screening tool (★ ★ Trivandrum Developmental Screening Chart, ★ Baroda test, ★ ASQ, ★ or the ★ RBSK/MCP milestones); ★ ★ and ★ the child's records.**
+2. ★ ★ **ESTABLISH THE CORRECTED AGE.**
+3. ★ ★ **START WITH THE PARENT'S CONCERNS — ★ ★ "do you have any worry about how she is growing or learning?" ★ ★ and ★ take the answer seriously.**
+4. ★ **Take the history** – ★ **★ pregnancy, ★ ★ birth and perinatal events (★ ★ asphyxia, ★ resuscitation, ★ NICU, ★ seizures, ★ jaundice needing exchange, ★ sepsis, ★ meningitis); ★ ★ feeding and nutrition; ★ ★ illnesses and hospitalisations; ★ ★ immunisation; ★ ★ ★ family history and CONSANGUINITY; ★ ★ the home, carers and ★ stimulation; ★ ★ screen use; ★ ★ and ★ ★ when the parent first became worried.**
+5. ★ ★ **OBSERVE FIRST, before touching** – ★ **★ ★ posture, ★ spontaneous movement, ★ symmetry, ★ ★ hand use, ★ ★ eye contact, ★ ★ interaction with the parent, ★ ★ response to sound and to name, ★ ★ vocalisation and ★ play.**
+6. ★ **Screen each domain against ★ ★ LIMIT AGES** – ★ **★ ★ GROSS MOTOR (★ head control 4 months, ★ sits 9 months, ★ ★ walks 18 months); ★ ★ FINE MOTOR and VISION (★ fixes and follows 3 months, ★ reaches 6 months, ★ ★ pincer 12 months); ★ ★ LANGUAGE and HEARING (★ ★ babble 10 months, ★ ★ a word 18 months, ★ ★ two-word phrase 2.5 years); ★ ★ SOCIAL (★ ★ social smile 10 weeks, ★ ★ pointing to share by 18 months, ★ pretend play by 2 years).**
+7. ★ ★ **EXAMINE for ★ ★ TONE and posture, ★ ★ persistent PRIMITIVE REFLEXES, ★ ★ the PARACHUTE response, ★ ★ ★ HAND PREFERENCE (★ ★ abnormal before 18 months), ★ ★ the ★ RED REFLEX, ★ ★ hearing response, ★ ★ HEAD CIRCUMFERENCE, ★ ★ dysmorphic features, ★ ★ anaemia and nutrition, ★ ★ the heart, ★ ★ and ★ the skin.**
+8. ★ ★ **IDENTIFY RED FLAGS** – ★ **★ ★ any missed limit-age milestone; ★ ★ ★ REGRESSION; ★ ★ parental concern; ★ ★ abnormal red reflex or constant squint; ★ ★ suspected deafness; ★ ★ early hand preference; ★ ★ persistent primitive reflexes or absent parachute; ★ ★ abnormal tone; ★ ★ abnormal head growth; ★ ★ seizures.**
+9. ★ ★ **ACT** – ★ **★ ★ NEVER say "wait and see"; ★ ★ refer specifically (★ ★ paediatrician, ★ ★ DEIC, ★ audiology, ★ ophthalmology, ★ physiotherapy, ★ speech therapy); ★ ★ ★ START EARLY STIMULATION AND COUNSELLING AT ONCE; ★ ★ address modifiable causes (★ anaemia, ★ feeding, ★ infection, ★ maternal depression, ★ stimulation); ★ ★ put the child on the ★ AT-RISK REGISTER; ★ ★ and ★ ★ FOLLOW UP.**
+10. ★ **Record the findings ★ against ages, not impressions, ★ and ★ document the referral and its outcome.**
+
+## Practical 5 – Parent counselling role-play
+**Aim**: counsel a parent about growth, development or a referral, and be observed.
+1. ★ **Set up** – ★ **★ a private space; ★ ★ seats at the ★ SAME LEVEL, ★ ★ no desk between you; ★ ★ the growth chart, MCP card and any aids to hand; ★ ★ phone silenced; ★ ★ and ★ ★ invite the father and grandmother where relevant.**
+2. ★ **Greet, introduce yourself, ★ ★ sit down, ★ ★ and ★ assure confidentiality; ★ ★ ask an opening question about the child and the family, not the problem.**
+3. ★ ★ **ASK FIRST, THEN TELL** – ★ **★ ★ "what have you noticed?", ★ "what worries you most?", ★ "what have you already tried?"; ★ ★ listen, ★ reflect, ★ ★ and ★ use silence.**
+4. ★ ★ **EXPLORE the context** – ★ **★ ★ who feeds and who decides; ★ ★ what the household eats and what it can afford; ★ ★ the mother's workload, support and ★ ★ MOOD; ★ ★ beliefs and advice she has been given; ★ ★ the child's play and stimulation; ★ ★ screens; ★ ★ illnesses; ★ ★ and ★ previous experience of the health system.**
+5. ★ ★ **SHOW HER THE GROWTH CHART** – ★ **★ ★ point to the line, ★ ★ explain the DIRECTION in plain language in her own tongue, ★ ★ and ★ ★ avoid numbers and jargon ("Z-score", "centile").**
+6. ★ ★ **GIVE INFORMATION IN SMALL PIECES, WITH PERMISSION** – ★ **★ "would it be all right if I explained what we usually find helps?"; ★ ★ use her own foods and routine as examples; ★ ★ ★ and ★ PRAISE what she is already doing right.**
+7. ★ ★ **AGREE ★ ONE OR TWO SMALL, SPECIFIC, ACHIEVABLE ACTIONS** – ★ **★ ★ the parent chooses; ★ ★ behavioural and concrete ("I will add one spoon of ghee to the dal-rice and feed her three times a day in her own bowl"); ★ ★ built from what the household already has.**
+8. ★ ★ **ASK "WHAT WOULD MAKE THIS DIFFICULT?"** – ★ **★ and ★ problem-solve together (★ cost, ★ the mother-in-law, ★ time, ★ the father's agreement, ★ transport, ★ wages lost).**
+9. ★ ★ **CHECK UNDERSTANDING WITH TEACH-BACK** – ★ **★ ★ "so I can be sure I explained it clearly, tell me in your own words what you will do tomorrow" — ★ ★ NEVER "do you understand?"**
+10. ★ ★ **For a REFERRAL: ★ ★ explain what was found, ★ why it matters, ★ what will happen, ★ ★ THAT IT IS FREE; ★ ★ give a ★ WRITTEN slip; ★ ★ fix the appointment; ★ ★ arrange transport; ★ ★ offer to accompany or ask the ASHA to; ★ ★ and ★ ★ start what you can today.**
+11. ★ **Close** – ★ **★ summarise, ★ ★ express genuine confidence in her, ★ ★ FIX THE FOLLOW-UP DATE, ★ give a contact number, ★ and ★ document.**
+12. ★ ★ **DEBRIEF THE ROLE-PLAY** – ★ **★ ask the "parent" first how it felt; ★ then the observer; ★ then yourself; ★ ★ check: ★ ★ who talked more? ★ ★ was the chart actually shown? ★ ★ did she choose the actions? ★ ★ was any blame or jargon used? ★ ★ was teach-back done? ★ ★ was follow-up fixed?**
+
+## Self-check list
+- [ ] I can distinguish growth from development and explain the first 1000 days.
+- [ ] **I can list the factors affecting growth across all the main categories.**
+- [ ] I know the weight, length and head circumference landmarks at birth, 1 year and 2 years.
+- [ ] **I can weigh an infant and a child correctly, including tare weighing.**
+- [ ] **I can measure recumbent length and standing height correctly, including the Frankfurt plane and the 0.7 cm rule.**
+- [ ] I can measure head circumference and MUAC and act on the result.
+- [ ] **I can test for bilateral pitting oedema and know why it overrides weight.**
+- [ ] I can explain why the WHO 2006 charts are standards and apply to Indian children.
+- [ ] **I can plot all the indices on the correct chart and calculate corrected age for a preterm child.**
+- [ ] **I can interpret the direction of the growth line and name six danger signs on a chart.**
+- [ ] I can distinguish stunting, wasting and underweight, and state the three criteria for SAM.
+- [ ] I can contrast marasmus and kwashiorkor.
+- [ ] **I can state six principles of development and explain the concept of limit age.**
+- [ ] I know the primitive reflexes, when each must disappear, and when the parachute must appear.
+- [ ] **I know the limit ages for head control, sitting, walking, babble, first word and two-word phrases.**
+- [ ] I know the fine motor and drawing milestones, and why early hand preference is abnormal.
+- [ ] **I know the social milestones and the early red flags for autism.**
+- [ ] **I can list the absolute developmental red flags and say what to do on finding one.**
+- [ ] I can name the five components of the Nurturing Care Framework.
+- [ ] **I can teach a parent serve-and-return and age-appropriate play with household objects.**
+- [ ] **I know the WHO screen-time, activity and sleep recommendations for under-fives.**
+- [ ] I can name the six services of ICDS and the anganwadi worker's ECD role.
+- [ ] **I can identify at-risk children and state the eight actions that follow.**
+- [ ] I know the pubertal sequence in both sexes and the referral criteria for precocious and delayed puberty.
+- [ ] **I can counsel an adolescent on nutrition and recognise adolescent anaemia and eating disorders.**
+- [ ] **I can recognise adolescent depression, ask about suicide safely, and name the helplines.**
+- [ ] I can name the six priorities and key interventions of RKSK, including WIFS.
+- [ ] **I can teach menstrual hygiene and identify the real barriers a rural schoolgirl faces.**
+- [ ] **I can name the 4Ds of RBSK, the target groups, frequencies and mobile health team composition.**
+- [ ] I can list the components of a school health programme.
+- [ ] **I can state the 1-3-6 rule and the signs that require a formal hearing test.**
+- [ ] **I can perform and interpret the red reflex test and know what an abnormal result means.**
+- [ ] I know why a squint after 3 months must be referred and until what age amblyopia is treatable.
+- [ ] **I can make a referral that actually works, and close the loop.**
+- [ ] I can name the DEIC team and the principles of early intervention.
+- [ ] **I can counsel a parent using the growth chart, with teach-back and an agreed follow-up date.**
+
+## References and further reading
+- Paul V.K. and Bagga A. (eds). *Ghai Essential Pediatrics*. CBS Publishers.
+- Gupte S. *The Short Textbook of Pediatrics*. Jaypee.
+- Illingworth R.S. *The Development of the Infant and Young Child: Normal and Abnormal*. Churchill Livingstone.
+- Sharma R. *Growth and Development* chapters; Nair M.K.C. et al. — ★ *Trivandrum Developmental Screening Chart (TDSC)* and Indian developmental screening literature.
+- World Health Organization — ★ *WHO Child Growth Standards* (2006) and the ★ *WHO Growth Reference 5–19 years* (2007), with the training course on child growth assessment; ★ *Guidelines on physical activity, sedentary behaviour and sleep for children under 5 years of age* (2019); ★ *Guideline: updates on the management of severe acute malnutrition in infants and children*; ★ *IMCI/IMNCI chart booklet*; ★ *Orientation Programme on Adolescent Health for Health-care Providers*; ★ *Global Accelerated Action for the Health of Adolescents (AA-HA!)*.
+- WHO, UNICEF and World Bank Group — ★ *Nurturing Care Framework for Early Childhood Development* and the *Care for Child Development* package.
+- Center on the Developing Child, Harvard University — serve and return, toxic stress and brain architecture resources.
+- UNICEF — *Learning Through Play*; *Early Moments Matter*.
+- Ministry of Health and Family Welfare, Government of India — ★ *Rashtriya Bal Swasthya Karyakram (RBSK) operational guidelines* and the ★ *Resource Material for District Early Intervention Centres*; ★ *Rashtriya Kishor Swasthya Karyakram (RKSK) strategy handbook* and the ★ *Saathiya Resource Kit*; ★ *Weekly Iron and Folic Acid Supplementation* and ★ *Anaemia Mukt Bharat* operational guidelines; ★ *Menstrual Hygiene Scheme* guidelines; ★ *Mother and Child Protection (MCP) Card*; ★ *Facility Based Care of Severe Acute Malnutrition* and NRC guidelines; ★ *Universal Immunization Programme — Immunization Handbook for Health Workers*; ★ School Health and Wellness Programme (Ayushman Bharat) operational guidelines and ★ *Health and Wellness Ambassadors* training modules.
+- Ministry of Women and Child Development, Government of India — ICDS, ★ Mission Saksham Anganwadi and POSHAN 2.0, ★ POSHAN Abhiyaan and the ★ Poshan Tracker; ★ Scheme for Adolescent Girls; the ★ National Trust and the ★ Rights of Persons with Disabilities Act, 2016.
+- Ministry of Education, Government of India and NCERT — ★ *National Education Policy 2020* (Early Childhood Care and Education); ★ *National Curriculum Framework for the Foundational Stage* and ★ *Aadharshila*; ★ NIPUN Bharat; ★ PM POSHAN.
+- ICMR–National Institute of Nutrition — *Dietary Guidelines for Indians*; *Nutrient Requirements for Indians*.
+- Indian Academy of Pediatrics — growth charts for 5–18 years, immunisation schedule and position papers; Rehabilitation Council of India early-intervention material.
+
+**Alignment:** WHO Child Growth Standards (2006) and the WHO Growth Reference for 5–19 years (2007); the WHO/UNICEF/World Bank **Nurturing Care Framework for Early Childhood Development** and the Care for Child Development package; WHO guidelines on physical activity, sedentary behaviour and sleep for children under 5; WHO IMCI and severe acute malnutrition guidance; WHO adolescent health standards (AA-HA! and the Orientation Programme on Adolescent Health) and the WHO ten core life skills; international newborn hearing screening practice (the 1-3-6 rule) and standard paediatric vision screening including red reflex testing and amblyopia management; together with, for the Indian practice context, the Rashtriya Bal Swasthya Karyakram and its District Early Intervention Centres, Rashtriya Kishor Swasthya Karyakram, Weekly Iron and Folic Acid Supplementation and Anaemia Mukt Bharat, the Menstrual Hygiene Scheme, the Mother and Child Protection Card, ICDS/POSHAN 2.0 and Saksham Anganwadi, the Ayushman Bharat School Health and Wellness Programme, National Education Policy 2020 and the NCERT foundational-stage framework, and the Rights of Persons with Disabilities Act, 2016.

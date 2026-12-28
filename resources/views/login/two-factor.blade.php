@@ -61,4 +61,5 @@
             </div>
         </div>
     </section>
+    <x-csrf-refresh />
 </x-DefaultLayout>

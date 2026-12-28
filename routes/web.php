@@ -1477,6 +1477,12 @@ Route::controller(AdminController::class)->group(function () {
     Route::post("course-fetch", "CourseFetch")->name("course-fetch");
     Route::get("batch-months", "GetCourseBatchMonths")->name("public-batch-months");
 });
+// A fresh CSRF token for a public form that has been open a long time, so the
+// submit does not fail with "Page Expired". Returns nothing but the token.
+Route::get("csrf-token", fn () => response()->json(["token" => csrf_token()]))
+    ->name("csrf-token")
+    ->middleware("throttle:30,1");
+
 Route::controller(StudentSupportController::class)->group(function () {
     Route::get("studentmarksheet", "StudentMarkSheet");
     Route::get("studentcertificate", "StudentCertificate");

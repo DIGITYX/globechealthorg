@@ -66,4 +66,5 @@
         }
     </style>
     @endsection
+    <x-csrf-refresh />
 </x-DefaultLayout>

@@ -1298,16 +1298,42 @@
                 },
             });
 
+            // The hero video is several megabytes. Download it only when the
+            // visitor is on a screen and a connection that can take it;
+            // otherwise show the still and leave their data alone.
+            const heroVideoWanted = (() => {
+                const c = navigator.connection || {};
+                if (c.saveData) return false;
+                if (/2g|slow-2g|3g/.test(c.effectiveType || '')) return false;
+                if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+                return window.matchMedia('(min-width: 768px)').matches;
+            })();
+
             $.get('{{ route("fetch-landing-content") }}', (response) => {
                 const content = response.length ?
                     response.map((item) => {
                         const LandingImg = '{{ asset("storage") }}/' + item.landing_videofile;
+                        const poster = item.landing_poster ? '{{ asset("storage") }}/' + item.landing_poster : '';
+                        const posterAttr = poster ? ` poster="${poster}"` : '';
+                        const tagline = item.landing_videotagline || '';
+
+                        // No poster and no video would leave the hero empty, so
+                        // fall back to the video when there is no still to show.
+                        if (!heroVideoWanted && poster) {
+                            return `
+                                <div class="card position-absolute top-0 start-0 w-100 h-100 border-0">
+                                    <div class="card-body p-0">
+                                        <img src="${poster}" class="w-100" alt="${tagline}" fetchpriority="high" decoding="async">
+                                    </div>
+                                </div>
+                            `;
+                        }
 
                         return `
                                 <div class="card position-absolute top-0 start-0 w-100 h-100 border-0">
                                     <div class="card-body p-0">
-                                        <video autoplay muted loop id="main-video" class="w-100">
-                                            <source src="${LandingImg}" type="video/mp4" title="${item.landing_videotagline}">
+                                        <video autoplay muted loop playsinline preload="metadata" id="main-video" class="w-100"${posterAttr}>
+                                            <source src="${LandingImg}" type="video/mp4" title="${tagline}">
                                         </video>
                                     </div>
                                 </div>

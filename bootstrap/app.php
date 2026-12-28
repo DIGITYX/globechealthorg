@@ -72,6 +72,28 @@ return Application::configure(basePath: dirname(__DIR__))
 
             return back()->withInput($request->except(['password', 'password_confirmation']))->with('failed', $e->getMessage());
         });
+        // A page left open past the session lifetime posted an old CSRF token and
+        // the person got Laravel's bare "Page Expired" screen with nowhere to go.
+        // Send them back to the form they were on, with a fresh token and a
+        // message that says what happened.
+        $exceptions->render(function (\Illuminate\Session\TokenMismatchException $e, Request $request) {
+            $message = 'The page was open too long, so it was signed out for safety. Please try again.';
+
+            if ($request->expectsJson() || $request->ajax()) {
+                return response()->json([
+                    'status' => 419,
+                    'message' => $message,
+                    'csrf' => csrf_token(),
+                ], 419);
+            }
+
+            return redirect()
+                ->back()
+                ->withInput($request->except(['password', 'password_confirmation', '_token']))
+                ->with('failed', $message)
+                ->with('error', $message);
+        });
+
         $exceptions->render(function (TooManyRequestsHttpException $e, Request $request) {
             if ($request->is('admin-verify')) {
                 if (config('security.audit_log.enabled')) {

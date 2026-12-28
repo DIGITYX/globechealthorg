@@ -111,7 +111,23 @@ class HomeController extends Controller
     public function LandingComponent()
     {
         $landingComponent = LandingContents::first();
-        return response()->json($landingComponent ? [$landingComponent] : []);
+        if (!$landingComponent) {
+            return response()->json([]);
+        }
+
+        // A still from the hero video, so a phone can show the hero without
+        // fetching megabytes of video first. Null when no poster has been made:
+        // the page then simply has no poster rather than a broken request.
+        $poster = null;
+        if ($landingComponent->landing_videofile) {
+            $candidate = preg_replace('/\.[^.]+$/', '', $landingComponent->landing_videofile) . '-poster.jpg';
+            if (\Illuminate\Support\Facades\Storage::disk('public')->exists($candidate)) {
+                $poster = $candidate;
+            }
+        }
+        $landingComponent->landing_poster = $poster;
+
+        return response()->json([$landingComponent]);
     }
 
     public function LandingNotice()

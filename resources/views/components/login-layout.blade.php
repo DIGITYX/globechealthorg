@@ -44,7 +44,9 @@
             </div>
         </div>
     </section>
-    @include('admindashboard.admin-popups')
+    {{-- Only the session toasts: the dashboard's modals are not usable from a login page. --}}
+    @include('admindashboard._session-toasts')
+    <x-csrf-refresh />
     @section('extrajs')
     <script>
         $(document).ready(function() {

@@ -6,9 +6,8 @@
 <title>Become a Member | {{ org_name('Globe Allied Healthcare Skill Council') }}</title>
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <meta name="description" content="Apply online for membership of {{ org_name('Globe Allied Healthcare Skill Council') }} ({{ org_short('GAHSC') }}).">
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="/lib/fonts/fonts.css" rel="stylesheet">
-<link rel="stylesheet" href="{{ asset('assets/css/membership.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/css/membership.css') }}?v=20261228a">
 </head>
 <body>
 @php
@@ -61,7 +60,18 @@
   <div class="center rv" style="margin-bottom:28px"><span class="eyebrow">{{ $sec('form', 'subtitle') }}</span><h2 class="t">{{ $sec('form', 'title') }}</h2>
   <p class="lead">{{ $sec('form', 'body') }}</p></div>
   <div class="shell">
-    <aside class="side rv"><h4>Your Progress</h4><div class="pbar"><i id="pb"></i></div><div class="pct" id="pct">Step 1 of 10</div><ul class="sl" id="sl"></ul></aside>
+    <aside class="side rv"><h4>Your Progress</h4><div class="pbar"><i id="pb"></i></div><div class="pct" id="pct">Step 1 of 10</div><ul class="sl" id="sl"></ul>
+      <div class="statusbox">
+        <h5>Check Application Status</h5>
+        <p>Already applied? Enter your reference number and the mobile number you applied with to see where the review has got to.</p>
+        <form id="status-form" class="statusform" autocomplete="off">
+          <input type="text" id="status-ref" name="reference" placeholder="e.g. {{ org_short('GAHSC') }}-MEM-{{ date('Y') }}-482913" aria-label="Application reference number" maxlength="40">
+          <input type="tel" id="status-mobile" name="mobile" placeholder="Mobile number used on the form" aria-label="Mobile number" maxlength="20" inputmode="tel">
+          <button type="submit" id="status-btn">Check</button>
+        </form>
+        <div class="statusresult" id="status-result" aria-live="polite"></div>
+      </div>
+    </aside>
     <div class="formcard rv">
       <form id="mf" novalidate></form>
       <div class="bnote" id="sferr" style="display:none;margin-top:14px;color:#a00;border-color:#e3b0b0;background:#fff5f5"></div>
@@ -73,7 +83,7 @@
         <p>Our team may review the information and documents submitted by you. If additional information or clarification is required, you may be contacted using the contact details provided in your application.</p>
         <h4 style="color:var(--maroon);margin-top:18px">What happens next?</h4>
         <div class="next"><span>Application Received</span><i>→</i><span>Review</span><i>→</i><span>Verification, if required</span><i>→</i><span>Decision</span><i>→</i><span>Membership Confirmation</span></div>
-        <p style="font-size:13.5px">Please keep your Application Reference Number for future communication.</p>
+        <p style="font-size:13.5px">Please keep your Application Reference Number for future communication. You can check the progress of your application any time under <b>Your Progress &rarr; Check Application Status</b>, using this reference number and the mobile number you applied with.</p>
         <a class="btn m" href="{{ route('membership') }}" style="margin-top:12px">Return to Membership</a>
       </div>
     </div>
@@ -290,7 +300,34 @@ $("#mf").onsubmit=async e=>{
     $("#sferr").scrollIntoView({behavior:"smooth",block:"center"});
   }
 };
-function showDone(no){$("#refno").textContent=no||"—";$("#mf").style.display="none";$("#ok").style.display="block";$(".side").style.display="none";$(".shell").style.gridTemplateColumns="1fr";$("#pb").style.width="100%";$(".formcard").scrollIntoView({behavior:"smooth"})}
+function showDone(no){$("#refno").textContent=no||"—";$("#mf").style.display="none";$("#ok").style.display="block";$("#sl").style.display="none";$("#pb").style.width="100%";$("#pct").textContent="Submitted \u2713";if(no){$("#status-ref").value=no}$(".formcard").scrollIntoView({behavior:"smooth"})}
+
+/* ===== status check (Your Progress) ===== */
+const STATUS_ENDPOINT="{{ route('membership-application-status') }}";
+const SF=$("#status-form"),SR=$("#status-result");
+SF.onsubmit=async e=>{
+ e.preventDefault();
+ const ref=($("#status-ref").value||"").trim(),mob=($("#status-mobile").value||"").trim();
+ if(!ref||!mob){SR.innerHTML='<div class="scard">Please enter both your reference number and your mobile number.</div>';return}
+ const btn=$("#status-btn");btn.disabled=true;btn.textContent="Checking\u2026";SR.innerHTML='<div class="scard">Checking your application\u2026</div>';
+ try{
+  const r=await fetch(STATUS_ENDPOINT+"?reference="+encodeURIComponent(ref)+"&mobile="+encodeURIComponent(mob),{headers:{"Accept":"application/json"}});
+  const res=await r.json().catch(()=>({}));
+  if(!r.ok){SR.innerHTML=`<div class="scard">${esc(res.message||"No application found for that reference number and mobile number.")}</div>`;return}
+  const d=res.data||{},k=d.status||"pending";
+  SR.innerHTML=`<div class="scard">
+   <div><span class="st-pill st-${esc(k)}">${esc(d.status_label||k)}</span></div>
+   <div style="margin-top:8px"><b>${esc(d.name||"")}</b><br>${esc(d.type_label||"")}${d.category?" &middot; "+esc(d.category):""}</div>
+   <div style="margin-top:6px">Reference: ${esc(d.reference||ref)}</div>
+   <div style="margin-top:6px">Submitted: ${esc(d.submitted_at||"\u2014")}</div>
+   ${d.membership_no?`<div style="margin-top:6px">Membership No: <span class="appid">${esc(d.membership_no)}</span></div>`:""}
+   ${d.decided_at?`<div style="margin-top:6px">Reviewed: ${esc(d.decided_at)}</div>`:""}
+   ${d.review_note?`<div style="margin-top:6px">Remark: ${esc(d.review_note)}</div>`:""}
+   ${k==="pending"?`<div style="margin-top:8px">Your application is awaiting review. This box shows the decision as soon as the Council records it.</div>`:""}
+  </div>`;
+ }catch(err){SR.innerHTML='<div class="scard">Could not check the status right now. Please try again.</div>'}
+ finally{btn.disabled=false;btn.textContent="Check"}
+};
 
 /* reveal */
 const io="IntersectionObserver"in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.08}):null;

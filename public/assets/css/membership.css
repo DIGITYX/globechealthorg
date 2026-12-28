@@ -210,3 +210,23 @@ tbody tr{transition:.25s}tbody tr:hover{background:#fff3dc}tbody tr:last-child t
 @media(max-width:1000px){.g3,.g4{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}.steps::before{display:none}.st{padding-top:54px}.flow{grid-template-columns:repeat(4,1fr)}.shell{grid-template-columns:1fr}.side{position:static}.sl{display:none}.split{grid-template-columns:1fr}.path{grid-template-columns:repeat(3,1fr)}.path::before{display:none}.ps{margin-top:14px}.hw{grid-template-columns:repeat(2,1fr)}.stairs{grid-template-columns:repeat(2,1fr);align-items:stretch}.lv{border-radius:20px;min-height:0!important}.ejr{grid-template-columns:repeat(4,1fr)}.ejr::before{display:none}}
 @media(max-width:640px){section.s{padding:44px 0}.g2,.g3,.g4,.g5,.steps,.flow,.path,.hw,.stairs,.fgrid,.formcard .grid{grid-template-columns:1fr}.chk.two{columns:1}.ribbon{display:none}.panel{padding:24px 18px}.sub .apply,.sub .ap{display:none}.disc{flex-direction:column;padding:20px}.formcard{padding:26px 18px}.nav .btn{flex:1;justify-content:center;padding:13px 10px}.ejr{grid-template-columns:repeat(2,1fr)}.st{margin-top:14px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* "Check Application Status" inside Your Progress. The applicant is told on
+   submission to keep the reference number; this is where they use it. Styles
+   mirror the same box on the Employer Registration page so the two read alike. */
+.statusbox{margin-top:22px;padding-top:18px;border-top:1.5px dashed var(--line)}
+.statusbox h5{color:var(--maroon);font-size:14px;margin-bottom:6px}
+.statusbox p{color:var(--muted);font-size:12.5px;line-height:1.5;margin-bottom:10px}
+.statusform{display:flex;flex-direction:column;gap:6px}
+.statusform input{padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;font:500 12.5px Poppins;outline:none}
+.statusform input:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(245,158,44,.18)}
+.statusform button{border:0;border-radius:12px;padding:10px 14px;background:var(--maroon);color:#fff;font:700 12.5px Poppins;cursor:pointer}
+.statusform button:disabled{opacity:.6;cursor:default}
+.statusresult{margin-top:12px;font-size:12.5px;line-height:1.55;color:var(--muted)}
+.statusresult .scard{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff;margin-top:8px}
+.statusresult b{color:var(--maroon)}
+.statusresult .appid{font:700 14px Poppins;color:var(--green-d);word-break:break-all}
+.st-pill{display:inline-block;padding:3px 12px;border-radius:30px;font:700 11px Poppins;letter-spacing:.6px;text-transform:uppercase}
+.st-pending{background:#fff3dc;color:#8a5b00}
+.st-approved{background:#e4f7ea;color:#0f7a35}
+.st-rejected{background:#fdeaea;color:#a00}

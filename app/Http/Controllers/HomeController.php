@@ -630,6 +630,50 @@ class HomeController extends Controller
     }
 
     /**
+     * Status check for a membership application: the applicant enters the
+     * reference number they were given on submission and sees where the review
+     * has got to.
+     *
+     * Unlike the employer check, this one also asks for the mobile number the
+     * application was made with, and compares the last ten digits. A membership
+     * reference is a six-digit number inside a known prefix, so a reference on
+     * its own would let anyone step through them and read other applicants'
+     * names, categories and decisions. MembershipSubmission::statusPayload()
+     * already excludes contact details and uploaded documents.
+     */
+    public function MembershipStatus(Request $request)
+    {
+        $data = $request->validate([
+            'reference' => 'required|string|max:40',
+            'mobile' => 'required|string|max:20',
+        ], [
+            'reference.required' => 'Please enter your application reference number.',
+            'mobile.required' => 'Please enter the mobile number you applied with.',
+        ]);
+
+        $mobile = preg_replace('/\D+/', '', $data['mobile']);
+        $submission = MembershipSubmission::where('reference', strtoupper(trim($data['reference'])))->first();
+
+        // One message for "no such reference" and "wrong mobile" alike, so the
+        // response cannot be used to confirm that a reference exists.
+        $matches = $submission
+            && strlen($mobile) >= 10
+            && substr(preg_replace('/\D+/', '', (string) $submission->mobile), -10) === substr($mobile, -10);
+
+        if (!$matches) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'No application found for that reference number and mobile number. Please check both and try again.',
+            ], 404);
+        }
+
+        return response()->json([
+            'status' => 'success',
+            'data' => $submission->statusPayload(),
+        ]);
+    }
+
+    /**
      * Store a Become a Member application. The form carries many optional
      * fields, so every submitted value is kept in the payload JSON and the
      * admin reads it from there; uploaded documents go to

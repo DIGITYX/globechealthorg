@@ -29,7 +29,7 @@
                     <span class="badge bg-secondary"><i class="bi bi-eye-slash me-1"></i>Hidden</span>
                 @endif
                 @if(!$department->requires_centre)
-                    <span class="badge bg-info text-dark"><i class="bi bi-globe2 me-1"></i>Online — No Centre</span>
+                    <span class="badge bg-info text-dark"><i class="bi bi-geo-alt-fill me-1"></i>No Study Centre</span>
                 @endif
                 @if($department->full_payment)
                     <span class="badge bg-warning text-dark"><i class="bi bi-cash-coin me-1"></i>Full Payment</span>

@@ -13,6 +13,7 @@ class CreateDepartment extends Model
         'academic_department_name',
         'academic_department_content',
         'is_visible',
+        'requires_centre',
         'has_syllabus',
         'full_payment',
         'no_marksheet',
@@ -20,6 +21,7 @@ class CreateDepartment extends Model
 
     protected $casts = [
         'is_visible' => 'boolean',
+        'requires_centre' => 'boolean',
         'has_syllabus' => 'boolean',
     ];
 

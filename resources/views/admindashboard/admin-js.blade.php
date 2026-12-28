@@ -6992,6 +6992,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             let departmentDes = $(this).closest('tr').find('td').eq(1).text();
             let id = $(this).data('id');
             let isVisible = $(this).data('visible');
+            let requiresCentre = $(this).data('requires-centre');
             let hasSyllabus = $(this).data('has-syllabus');
             let fullPayment = $(this).data('full-payment');
             let noMarksheet = $(this).data('no-marksheet');
@@ -7000,6 +7001,7 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
             $(document).find('#edit-department-form #department-description').val(departmentDes);
             $(document).find('#edit-department-form #id').val(id);
             $(document).find('#edit-department-form #department-is-visible').prop('checked', isVisible == 1);
+            $(document).find('#edit-department-form #department-requires-centre').prop('checked', requiresCentre == 1);
             $(document).find('#edit-department-form #department-has-syllabus').prop('checked', hasSyllabus == 1);
             $(document).find('#edit-department-form #department-full-payment').prop('checked', fullPayment == 1);
             $(document).find('#edit-department-form #department-no-marksheet').prop('checked', noMarksheet == 1);

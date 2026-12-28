@@ -23,6 +23,12 @@
             </label>
         </div>
         <div class="mb-3 form-check">
+            <input type="checkbox" class="form-check-input shadow-none" id="academic-department-requires-centre" name="academic-department-requires-centre" value="1" checked>
+            <label class="form-check-label main-font fze text-capitalize" for="academic-department-requires-centre">
+                <i class="bi bi-geo-alt me-1"></i> Needs a Study Centre <small class="text-muted fze">(untick for courses awarded online, e.g. Fellowship — the Study Centre field is then hidden on the admission form)</small>
+            </label>
+        </div>
+        <div class="mb-3 form-check">
             <input type="checkbox" class="form-check-input shadow-none" id="academic-department-full-payment" name="academic-department-full-payment" value="1">
             <label class="form-check-label main-font fze text-capitalize" for="academic-department-full-payment">
                 <i class="bi bi-cash-coin me-1"></i> Full Payment Only <small class="text-muted fze">(online admission: pay full course fee upfront, no post-approval payment)</small>

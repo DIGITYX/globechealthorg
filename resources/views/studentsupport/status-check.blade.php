@@ -65,9 +65,9 @@
             @enderror
         </div>
         <div class="mb-3">
-            <label for="applicant-institute" class="form-label text-capitalize main-font fze">institute</label>
+            <label for="applicant-institute" class="form-label main-font fze">Institute <small class="text-muted">(leave blank for courses awarded online, e.g. Fellowship)</small></label>
             <select aria-label="Institute" class="form-select main-font fze shadow-none" id="applicant-institute" name="applicant-institute">
-                <option value="">Choose Institute</option>
+                <option value="">Not applicable / applied online</option>
                 @forelse($allInstitute ?? [] as $institute)
                 <option value="{{ $institute->institute_name }}" {{ old('applicant-institute') == $institute->institute_name ? 'selected' : '' }}>
                     {{ $institute->institute_name }}

@@ -3028,7 +3028,9 @@ class AdminController extends Controller
                         $department = $request->input('applicant-course-department');
                         if ($department) {
                             $dept = \App\Models\CreateDepartment::where('academic_department_name', $department)->first();
-                            if ($dept && $dept->is_visible && empty($value)) {
+                            // Departments awarded online (Fellowship) have no
+                            // study centre, so the field is neither shown nor required.
+                            if ($dept && $dept->requires_centre && empty($value)) {
                                 $fail('Please select student centre.');
                             }
                         }
@@ -4122,6 +4124,7 @@ class AdminController extends Controller
             "academic_department_content" =>
                 $request["academic-department-content"],
             "is_visible" => $request->has('academic-department-visibility') ? 1 : 0,
+            "requires_centre" => $request->has('academic-department-requires-centre') ? 1 : 0,
             "has_syllabus" => $request->has('academic-department-has-syllabus') ? 1 : 0,
             "full_payment" => $request->has('academic-department-full-payment') ? 1 : 0,
             "no_marksheet" => $request->has('academic-department-no-marksheet') ? 1 : 0,
@@ -4160,6 +4163,7 @@ class AdminController extends Controller
                 "academic_department_content" =>
                     $validated["department-description"],
                 "is_visible" => $request->has('department-is-visible') ? 1 : 0,
+                "requires_centre" => $request->has('department-requires-centre') ? 1 : 0,
                 "has_syllabus" => $request->has('department-has-syllabus') ? 1 : 0,
                 "full_payment" => $request->has('department-full-payment') ? 1 : 0,
                 "no_marksheet" => $request->has('department-no-marksheet') ? 1 : 0,

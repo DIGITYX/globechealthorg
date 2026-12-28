@@ -642,17 +642,18 @@
                     }
                 }
 
-            // ── Department Visibility → Show/Hide Institute ──
-            var departmentVisibility = {
+            // ── Department → Show/Hide Study Centre ──
+            // Departments awarded online (Fellowship) have no study centre.
+            var departmentNeedsCentre = {
                 @foreach($allDepartments as $dept)
-                    "{!! $dept->academic_department_name !!}": {{ $dept->is_visible ? 'true' : 'false' }},
+                    "{!! $dept->academic_department_name !!}": {{ $dept->requires_centre ? 'true' : 'false' }},
                 @endforeach
             };
 
             function toggleInstituteField() {
                 var selectedDept = $('#applicant-CD').val();
-                var isVisible = selectedDept ? departmentVisibility[selectedDept] : true;
-                if (selectedDept && !isVisible) {
+                var needsCentre = selectedDept ? departmentNeedsCentre[selectedDept] : true;
+                if (selectedDept && !needsCentre) {
                     $('#institute-field-container').hide();
                     $('#applicant-institute').val('');
                     $('#applicant-institute').prop('required', false);

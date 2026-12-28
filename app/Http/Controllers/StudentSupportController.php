@@ -236,7 +236,9 @@ public function onlineApplication(Request $request)
                         $department = $request->input('applicant-CD');
                         if ($department) {
                             $dept = \App\Models\CreateDepartment::where('academic_department_name', $department)->first();
-                            if ($dept && $dept->is_visible && empty($value)) {
+                            // Departments awarded online (Fellowship) have no
+                            // study centre, so the field is neither shown nor required.
+                            if ($dept && $dept->requires_centre && empty($value)) {
                                 $fail('Please select your institute.');
                             }
                         }
@@ -363,7 +365,12 @@ public function onlineApplication(Request $request)
             "online_applicant_dob" => $getData["applicant-DOB"],
             "online_applicant_post" => $getData["online-applicant-post"],
             "online_applicant_state" => $getData["online-applicant-state"],
-            "applicant_institute" => $getData["applicant-institute"],
+            // Courses awarded online (Fellowship) have no study centre: the
+            // hidden field still posts an empty string, so store NULL instead.
+            "applicant_institute" =>
+                filled($getData["applicant-institute"] ?? null)
+                    ? $getData["applicant-institute"]
+                    : null,
             "admission_type" => $getData["applicant-admission-type"],
             "semester_applied" => $getData["applicant-semester"],
             "marital_status" => $getData["applicant-marital"],
@@ -943,7 +950,10 @@ public function onlineApplication(Request $request)
             [
                 "student-application-no" => "required|digits:10|integer",
                 "student-dob" => "required|date",
-                "applicant-institute" => "required|string",
+                // Optional: courses awarded online (Fellowship) have no study
+                // centre, so the application number + date of birth identify
+                // the application on their own.
+                "applicant-institute" => "nullable|string",
             ],
             [
                 "student-application-no.required" =>
@@ -954,25 +964,26 @@ public function onlineApplication(Request $request)
                     "Application number should be integer",
                 "student-dob.required" => "Please enter your date of birth",
                 "student-dob.date" => "Invalid date of birth",
-                "applicant-institute.required" =>
-                    "Please select your institute",
             ],
         );
 
-        $institute = AddInstitute::where(
-            "institute_name",
-            $request["applicant-institute"],
-        )->first();
-        $statusdata = $institute
-            ? $institute
-                ->onlineApplications()
-                ->where(
-                    "online_applicant_applicstion_no",
-                    $request["student-application-no"],
-                )
-                ->where("online_applicant_dob", $request["student-dob"])
-                ->first()
-            : null;
+        $query = OnlineApplication::where(
+            "online_applicant_applicstion_no",
+            $request["student-application-no"],
+        )->where("online_applicant_dob", $request["student-dob"]);
+
+        // When a centre is given it only narrows the search. The column holds
+        // the centre name (AddInstitute::onlineApplications() joins on
+        // applicant_institute = institute_name), so an unknown name simply
+        // matches nothing rather than widening the search.
+        if (filled($request["applicant-institute"])) {
+            $query->where(
+                "applicant_institute",
+                $request["applicant-institute"],
+            );
+        }
+
+        $statusdata = $query->first();
 
         if (!$statusdata) {
             return back()->with(

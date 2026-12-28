@@ -388,6 +388,12 @@
             </label>
           </div>
           <div class="mb-3 form-check">
+            <input type="checkbox" class="form-check-input shadow-none" id="department-requires-centre" name="department-requires-centre" value="1" checked>
+            <label class="form-check-label main-font fze text-capitalize" for="department-requires-centre">
+              <i class="bi bi-geo-alt me-1"></i> Needs a Study Centre
+            </label>
+          </div>
+          <div class="mb-3 form-check">
             <input type="checkbox" class="form-check-input shadow-none" id="department-full-payment" name="department-full-payment" value="1">
             <label class="form-check-label main-font fze text-capitalize" for="department-full-payment">
               <i class="bi bi-cash-coin me-1"></i> Full Payment Only

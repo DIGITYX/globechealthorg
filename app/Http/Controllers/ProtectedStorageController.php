@@ -21,7 +21,14 @@ use Throwable;
  */
 class ProtectedStorageController extends Controller
 {
-    public const FOLDERS = ['studentdetails', 'old_student', 'old_student_new', 'institute_head_docs', 'wallet_screenshots', 'pledges', 'fellowship_docs'];
+    /**
+     * Upload folders that nginx hands to this controller instead of serving itself.
+     * Keep this list and the regex in deploy/nginx/gahsc-perf.conf identical: this
+     * one builds the route constraint (routes/web.php), that one does the routing,
+     * and a folder missing from either is served straight off the disk to anyone
+     * with the URL. membership and career-resumes were missing from both.
+     */
+    public const FOLDERS = ['studentdetails', 'old_student', 'old_student_new', 'institute_head_docs', 'wallet_screenshots', 'pledges', 'fellowship_docs', 'membership', 'career-resumes'];
 
     public function show(Request $request, string $path)
     {

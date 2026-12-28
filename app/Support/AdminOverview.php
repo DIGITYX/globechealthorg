@@ -40,8 +40,12 @@ class AdminOverview
         return Cache::remember('admin-overview', now()->addMinutes(5), function () {
             $pending = [];
             foreach (self::PENDING as $table => $label) {
+                // "expired" belongs with the decided ones: FreePendingSeatsAfterExpiry
+                // auto-rejects an unpaid application after 30 days and frees the seat,
+                // so there is nothing left for the office to decide. Counting it here
+                // showed 2 online admissions waiting when only 1 actually was.
                 $pending[] = ['label' => $label, 'count' => self::safe(fn () => DB::table($table)
-                    ->where(fn ($q) => $q->whereNull('status')->orWhereNotIn('status', ['approved', 'reject', 'rejected']))
+                    ->where(fn ($q) => $q->whereNull('status')->orWhereNotIn('status', ['approved', 'reject', 'rejected', 'expired']))
                     ->count(), $table)];
             }
             foreach (self::UNREAD as $table => $label) {

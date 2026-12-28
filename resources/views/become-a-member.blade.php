@@ -368,6 +368,7 @@ SF.onsubmit=async e=>{
    <div style="margin-top:6px">Submitted: ${esc(d.submitted_at||"\u2014")}</div>
    ${d.membership_no?`<div style="margin-top:6px">Membership No: <span class="appid">${esc(d.membership_no)}</span></div>`:""}
    ${d.decided_at?`<div style="margin-top:6px">Reviewed: ${esc(d.decided_at)}</div>`:""}
+   ${d.certificate_url?`<div style="margin-top:10px"><a href="${esc(d.certificate_url)}" target="_blank" rel="noopener" style="display:inline-block;background:var(--maroon);color:#fff;padding:8px 14px;border-radius:10px;font-weight:700;text-decoration:none">View / print certificate</a></div>`:""}
    ${d.review_note?`<div style="margin-top:6px">Remark: ${esc(d.review_note)}</div>`:""}
    ${k==="pending"?`<div style="margin-top:8px">Your application is awaiting review. This box shows the decision as soon as the Council records it.</div>`:""}
   </div>`;

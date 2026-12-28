@@ -673,9 +673,20 @@ class HomeController extends Controller
             ], 404);
         }
 
+        $data = $submission->statusPayload();
+        // An approved member can print their certificate straight from here. The link
+        // is signed rather than plain, because membership login does not exist yet and
+        // /membership/certificate/{id} would otherwise be guessable.
+        if (\App\Support\Membership::certified($submission)) {
+            $data['certificate_url'] = \Illuminate\Support\Facades\URL::signedRoute(
+                'membership-certificate-mine',
+                ['id' => $submission->id]
+            );
+        }
+
         return response()->json([
             'status' => 'success',
-            'data' => $submission->statusPayload(),
+            'data' => $data,
         ]);
     }
 

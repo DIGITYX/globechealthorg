@@ -77,4 +77,52 @@ final class Membership
     {
         return (string) (self::settings()['payment_note'] ?? '');
     }
+
+    /* ------------------------------ Certificate ------------------------------ */
+
+    /**
+     * A certificate exists only once the application has been approved and a
+     * membership number minted. Award and honorary types get one on approval too;
+     * engagement and interest forms never do - there is nothing to certify.
+     */
+    public static function certified(MembershipSubmission $m): bool
+    {
+        return $m->status === 'approved' && in_array($m->type, [
+            MembershipSubmission::TYPE_MEMBERSHIP,
+            MembershipSubmission::TYPE_NOMINATION,
+            MembershipSubmission::TYPE_HONORARY,
+        ], true);
+    }
+
+    /** Public page that confirms a certificate is genuine. */
+    public static function verifyUrl(MembershipSubmission $m): string
+    {
+        return route('membership-verify', ['no' => $m->membership_no ?: $m->reference]);
+    }
+
+    /** What the certificate prints. Signatures and stamp come from the shared office
+     *  record ("Add sign"), the same source fellowship certificates fall back to. */
+    public static function certificateData(MembershipSubmission $m): array
+    {
+        $sign = DB::table('add_sign')->first();
+        $signatories = [];
+        foreach ([['Controller of Examinations', $sign->examination_controller ?? null],
+                  ['Director (Academics)', $sign->director_academics ?? null]] as [$title, $img]) {
+            $signatories[] = ['title' => $title, 'image' => $img ? url('storage/' . ltrim($img, '/')) : null];
+        }
+
+        return [
+            'm' => $m,
+            'signatories' => $signatories,
+            'stamp' => ($sign->stamp_pic ?? null) ? url('storage/' . ltrim($sign->stamp_pic, '/')) : null,
+            'qr' => \App\Support\LocalCode::qr(self::verifyUrl($m)),
+            'verifyUrl' => self::verifyUrl($m),
+            'org' => org_name('Globe Allied Healthcare Skill Council'),
+            'short' => strtoupper(org_short('GAHSC')),
+            'address' => org_contact('address', ''),
+            'email' => org_contact('email', ''),
+            'website' => org_contact('website', ''),
+            'issuedOn' => $m->approved_at?->timezone('Asia/Kolkata'),
+        ];
+    }
 }

@@ -15560,6 +15560,11 @@ function dsFormatDisplay(dateStr) {
                 '<h6 class="fw-bold text-capitalize mt-3 mb-2" style="color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-list-check me-2"></i>Submitted details</h6>' +
                 (fields || '<p class="text-muted fze mb-0">No additional details were submitted.</p>') +
                 membershipPaymentHtml(r) +
+                (r.certificate_url
+                    ? '<h6 class="fw-bold text-capitalize mt-3 mb-2" style="color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-patch-check me-2"></i>Certificate</h6>'
+                      + '<p class="fze mb-2 text-muted">Generated automatically on approval. The member also received a link by email.</p>'
+                      + '<a href="' + esc(r.certificate_url) + '" target="_blank" rel="noopener" class="btn btn-sm btn-outline-danger"><i class="bi bi-printer me-1"></i>Open certificate</a>'
+                    : '') +
                 '<h6 class="fw-bold text-capitalize mt-3 mb-2" style="color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-paperclip me-2"></i>Documents</h6>' + docs +
                 '<small class="text-muted fze d-block mt-2">Submitted ' + esc(r.received_at) + ' (IST)' +
                 (r.decided_at ? ' · Decided ' + esc(r.decided_at) + ' (IST)' : '') + '</small>' +

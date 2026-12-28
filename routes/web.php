@@ -1433,6 +1433,12 @@ Route::middleware("auth:admin")->controller(\App\Http\Controllers\MembershipSett
     Route::get("admin/membership/settings", "show")->name("membership-settings");
     Route::post("admin/membership/settings", "save")->name("membership-settings-save");
 });
+// Membership and award certificates. The applicant reaches their own copy through
+// the signed link the status check hands out: membership login does not exist yet,
+// and a plain /membership/certificate/{id} would otherwise be guessable.
+Route::get("membership/verify", [\App\Http\Controllers\MembershipCertificateController::class, "verify"])->middleware("throttle:30,1")->name("membership-verify");
+Route::get("membership/certificate/{id}", [\App\Http\Controllers\MembershipCertificateController::class, "mine"])->whereNumber("id")->middleware("signed")->name("membership-certificate-mine");
+Route::get("admin/membership/{id}/certificate", [\App\Http\Controllers\MembershipCertificateController::class, "admin"])->whereNumber("id")->middleware("auth:admin")->name("membership-certificate");
 Route::post("member-engagement", [HomeController::class, "StoreMemberEngagement"])->name("save-member-engagement")->middleware("throttle:10,1");
 // Membership sub-pages: recognition, nomination, honorary awards, community, consultant
 Route::get("awards-recognition", [HomeController::class, "AwardsRecognition"])->name("awards-recognition");

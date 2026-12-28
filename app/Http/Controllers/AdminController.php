@@ -2682,6 +2682,7 @@ class AdminController extends Controller
                 "payment_date" => $row->payment_date?->format("d M Y"),
                 "payment_proof" => $row->payment_screenshot ? route("download-membership-payment", $row->id) : null,
                 "payment_verified_at" => $row->payment_verified_at?->timezone("Asia/Kolkata")->format("d M Y, h:i A"),
+                "certificate_url" => \App\Support\Membership::certified($row) ? route("membership-certificate", $row->id) : null,
             ];
         });
 
@@ -2750,10 +2751,18 @@ class AdminController extends Controller
         }
 
         if (in_array($request->status, ["approved", "rejected"], true)) {
+            // On approval the certificate exists straight away, so the email carries a
+            // signed link to it as the next step rather than asking the member to write in.
+            $nextStep = null;
+            if (\App\Support\Membership::certified($submission)) {
+                $nextStep = 'Your certificate is ready. Open or print it here: '
+                    . \Illuminate\Support\Facades\URL::signedRoute('membership-certificate-mine', ['id' => $submission->id]);
+            }
+
             \App\Support\FormNotifier::statusChanged(str_replace(['-', '_'], ' ', (string) $submission->type) . ' application', $request->status === "approved",
                 $submission->email, $submission->name, $submission->reference,
                 ['Membership no.' => $submission->membership_no, 'Category' => $submission->category],
-                $request->status === "rejected" ? $note : null);
+                $request->status === "rejected" ? $note : null, $nextStep);
         }
 
         return response()->json([

@@ -76,7 +76,14 @@ return Application::configure(basePath: dirname(__DIR__))
         // the person got Laravel's bare "Page Expired" screen with nowhere to go.
         // Send them back to the form they were on, with a fresh token and a
         // message that says what happened.
-        $exceptions->render(function (\Illuminate\Session\TokenMismatchException $e, Request $request) {
+        // Type-hinting TokenMismatchException here would never match: the
+        // framework runs prepareException() before the render callbacks, which
+        // has already wrapped it in an HttpException(419).
+        $exceptions->render(function (\Symfony\Component\HttpKernel\Exception\HttpException $e, Request $request) {
+            if ($e->getStatusCode() !== 419 && !($e->getPrevious() instanceof \Illuminate\Session\TokenMismatchException)) {
+                return null;
+            }
+
             $message = 'The page was open too long, so it was signed out for safety. Please try again.';
 
             if ($request->expectsJson() || $request->ajax()) {

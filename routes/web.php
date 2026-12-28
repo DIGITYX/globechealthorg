@@ -1427,6 +1427,11 @@ Route::get("membership-benefits", [HomeController::class, "MembershipBenefits"])
 Route::get("member-engagement", [HomeController::class, "MemberEngagement"])->name("member-engagement");
 Route::post("membership-application", [HomeController::class, "StoreMembershipApplication"])->name("save-membership-application")->middleware("throttle:10,1");
 Route::get("membership-application/status", [HomeController::class, "MembershipStatus"])->name("membership-application-status")->middleware("throttle:20,1");
+// Membership fees, set by the office. Lives inside the admin Membership menu.
+Route::middleware("auth:admin")->controller(\App\Http\Controllers\MembershipSettingsController::class)->group(function () {
+    Route::get("admin/membership/settings", "show")->name("membership-settings");
+    Route::post("admin/membership/settings", "save")->name("membership-settings-save");
+});
 Route::post("member-engagement", [HomeController::class, "StoreMemberEngagement"])->name("save-member-engagement")->middleware("throttle:10,1");
 // Membership sub-pages: recognition, nomination, honorary awards, community, consultant
 Route::get("awards-recognition", [HomeController::class, "AwardsRecognition"])->name("awards-recognition");

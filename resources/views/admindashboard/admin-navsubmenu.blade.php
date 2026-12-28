@@ -252,6 +252,11 @@
             @endif
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-membership-content" data-mem-content="{{ $memSlug }}"><i class="bi bi-pencil-square me-2"></i>page content</li>
             @endforeach
+            {{-- Fees are set here, not in the page content: the public form reads them
+                 to decide whether to ask for payment. Opens inside the dashboard, like
+                 fellowship settings. --}}
+            <li class="list-group-item bg-transparent fze main-font fw-bold text-uppercase text-secondary border-top mt-2 pt-3"><i class="bi bi-cash-coin me-2"></i>fees &amp; payment</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-exam" data-oe-url="{{ route('membership-settings') }}"><i class="bi bi-gear me-2"></i>membership settings</li>
         </ul>
     </div>
 

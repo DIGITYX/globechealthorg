@@ -1,0 +1,66 @@
+<x-panel-page title="Membership — fees & payment" :back="route('admindashboard')" back-label="Admin panel">
+    @if (session('success'))
+        <div class="alert alert-success py-2">{{ session('success') }}</div>
+    @endif
+    @if ($errors->any())
+        <div class="alert alert-danger py-2"><ul class="mb-0 ps-3">@foreach ($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul></div>
+    @endif
+
+    <div class="pp-card mb-3">
+        <h2>How this works</h2>
+        <p class="small text-muted mb-0">
+            Enter the fee for each membership category. A category left <b>blank</b> collects nothing:
+            applicants in that category see no payment step and apply exactly as they do now.
+            Applicants pay by UPI / QR or bank transfer using the account below, then enter the
+            payment details and upload a screenshot or receipt with their application.
+        </p>
+    </div>
+
+    <form method="POST" action="{{ route('membership-settings-save') }}">
+        @csrf
+        <div class="pp-card mb-3">
+            <h2>Fee per category</h2>
+            <div class="row g-3">
+                @foreach ($fees as $category => $fee)
+                    @php($key = \App\Support\Membership::feeKey($category))
+                    <div class="col-md-6 col-lg-4">
+                        <label for="ms-{{ $key }}" class="form-label">{{ $category }}</label>
+                        <div class="input-group">
+                            <span class="input-group-text">&#8377;</span>
+                            <input id="ms-{{ $key }}" name="{{ $key }}" class="form-control" type="number"
+                                   step="0.01" min="0" max="9999999.99" placeholder="No fee"
+                                   value="{{ old($key, $fee) }}">
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+
+        <div class="pp-card mb-3">
+            <h2>Note shown with the payment details</h2>
+            <label for="ms-note" class="form-label visually-hidden">Payment note</label>
+            <textarea id="ms-note" name="payment_note" class="form-control" rows="3" maxlength="500"
+                      placeholder="For example: write your application reference number in the UPI remark.">{{ old('payment_note', $note) }}</textarea>
+        </div>
+
+        <button class="btn btn-danger" type="submit">Save fees</button>
+    </form>
+
+    <div class="pp-card mt-3">
+        <h2>Account applicants will pay into</h2>
+        @if ($bank)
+            <div class="row g-3 small">
+                <div class="col-md-4"><b>Account holder</b><br>{{ $bank->holder_name ?: '—' }}</div>
+                <div class="col-md-4"><b>Bank</b><br>{{ $bank->bank_name ?: '—' }}</div>
+                <div class="col-md-4"><b>IFSC</b><br>{{ $bank->ifsc_code ?: '—' }}</div>
+            </div>
+            <p class="small text-muted mt-3 mb-0">
+                These come from the existing bank details used by fellowship and portal activation.
+                Change them there and membership follows.
+            </p>
+        @else
+            <p class="small text-danger mb-0">No bank details are saved yet, so applicants would have
+                nothing to pay into. Add them before setting any fee.</p>
+        @endif
+    </div>
+</x-panel-page>

@@ -1500,6 +1500,9 @@ Route::controller(StudentSupportController::class)->group(function () {
         "online-admission/admission-status-check",
     "AdmissionStatusCheck",
         )->name("status-check-admission");
+    // Back into an application that stopped at step 1, straight after a
+    // successful status check (which already matched number + date of birth).
+    Route::get("online-admission/continue", "ResumeApplication")->name("online-application-resume");
     Route::post("online-application", "onlineApplication")->name(
         "online-application-data",
     );

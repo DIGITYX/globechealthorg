@@ -1010,6 +1010,49 @@ public function onlineApplication(Request $request)
             );
         }
 
-        return back()->with("pending", "Your application is pending.");
+        // An application that never reached the academic-details step is stranded:
+        // that step reads session("applicationo"), so closing the browser used to
+        // end the application for good. Offer the way back in.
+        $academicDone = AdmissionAcademicDetails::where(
+            "application_no",
+            $statusdata->online_applicant_applicstion_no,
+        )->exists();
+
+        return back()
+            ->with("pending", $academicDone
+                ? "Your application is pending."
+                : "Your application is not complete yet - the academic details are still missing.")
+            ->with("can_resume", !$academicDone);
+    }
+
+    /**
+     * Resume an incomplete application at the academic-details step. Only
+     * reachable straight after a successful status check, which already matched
+     * the application number against the date of birth, so this adds no new way
+     * in; it just restores the session that step relies on.
+     */
+    public function ResumeApplication()
+    {
+        $applicationNo = session("checked_application_no");
+        if (!$applicationNo) {
+            return redirect()
+                ->route("online-application-status-check")
+                ->with("error", "Please check your application status first.");
+        }
+
+        $application = OnlineApplication::where(
+            "online_applicant_applicstion_no",
+            $applicationNo,
+        )->first();
+
+        if (!$application || in_array(strtolower((string) $application->status), ["approved", "reject", "rejected", "expired"], true)) {
+            return redirect()
+                ->route("online-application-status-check")
+                ->with("error", "This application can no longer be continued. Please contact the office.");
+        }
+
+        session(["applicationo" => $applicationNo]);
+
+        return redirect()->route("online-application-academic-details");
     }
 }

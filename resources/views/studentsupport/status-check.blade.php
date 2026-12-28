@@ -29,6 +29,16 @@
         <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
     </div>
     @endif
+    @if(session('can_resume'))
+    <div class="card border-0 shadow-sm mb-3" style="background-color: #fff3cd;">
+        <div class="card-body text-center">
+            <h6 class="main-font fw-bold mb-2">Finish your application</h6>
+            <p class="fze main-font text-muted mb-3">Your personal details were saved, but the academic details were never submitted. Continue from where you left off.</p>
+            <a href="{{ route('online-application-resume') }}" class="btn web-btn-2 main-font fze px-4"><i class="bi bi-arrow-right-circle me-2"></i>Continue my application</a>
+        </div>
+    </div>
+    @endif
+
     @if(session('pdf_generated'))
     <div class="alert alert-info fze alert-dismissible fade show" role="alert">
         <strong>{{ session('pdf_generated') }}</strong>

@@ -3920,10 +3920,10 @@ class AdminController extends Controller
                     $q->whereNull('status')->orWhere('status', '')
                       ->orWhereRaw('LOWER(status) = ?', ['pending']);
                 });
-                // Only show in pending if academic details have been submitted
-                $query->whereIn('online_applicant_applicstion_no', function ($sub) {
-                    $sub->select('application_no')->from('admission_academicdetails');
-                });
+                // Applications that never reached step 2 used to be hidden here,
+                // so an applicant who closed the browser mid-way vanished from
+                // the office's list while the dashboard tile kept counting them.
+                // They are shown now and flagged by academic_submitted below.
             } elseif ($status === 'rejected') {
                 $query->whereRaw('LOWER(status) = ?', ['reject']);
             } else {
@@ -3940,6 +3940,13 @@ class AdminController extends Controller
                 }
             }
         }
+
+        // 1 when the applicant completed the academic-details step, null when the
+        // application is still only step 1. The list marks the difference.
+        $query->addSelect(['academic_submitted' => \Illuminate\Support\Facades\DB::table('admission_academicdetails')
+            ->selectRaw('1')
+            ->whereColumn('admission_academicdetails.application_no', 'online_applications.online_applicant_applicstion_no')
+            ->limit(1)]);
 
         $results = $query->orderByDesc('id')->get();
         return response()->json($results);

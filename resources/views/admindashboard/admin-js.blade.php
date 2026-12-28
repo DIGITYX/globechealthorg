@@ -13865,7 +13865,9 @@ function dsFormatDisplay(dateStr) {
                 html += '<tr>';
                 html += '<td class="fze">' + (i+1) + '</td>';
                 html += '<td class="fze">' + s.application_no + '</td>';
-                html += '<td class="fze text-capitalize">' + s.name + '</td>';
+                html += '<td class="fze text-capitalize">' + s.name
+                     + (s.academic_submitted ? '' : ' <span class="badge bg-warning text-dark" title="The applicant filled the first step but never submitted the academic details.">Academic details not submitted</span>')
+                     + '</td>';
                 html += '<td class="fze text-capitalize">' + (s.institute_name || '<span class="badge bg-secondary">No Institute</span>') + '</td>';
                 html += '<td class="fze text-capitalize">' + (s.course || '') + '</td>';
                 html += '<td class="fze">' + (s.session || '-') + '</td>';

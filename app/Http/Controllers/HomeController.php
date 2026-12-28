@@ -513,10 +513,11 @@ class HomeController extends Controller
     {
         return view('become-a-member', [
             'content' => MembershipContent::content(MembershipContent::PAGE_BECOME),
-            // Fees per category, so the form knows whether to ask for payment at all.
-            // Every category is blank until the office fills them in under
-            // Membership -> membership settings, and the form then behaves as before.
-            'fees' => \App\Support\Membership::feeTable(),
+            // The fee actually due per category, so the form asks for payment
+            // exactly when the server will require it. Every category is blank
+            // until the office fills the amounts in under Membership ->
+            // membership settings, and the form then behaves as before.
+            'fees' => \App\Support\Membership::effectiveFeeTable(),
             'payNote' => \App\Support\Membership::paymentNote(),
             'bank' => \App\Models\BankDetail::first(),
         ]);
@@ -537,6 +538,11 @@ class HomeController extends Controller
         return view('member-engagement', [
             'content' => MembershipContent::content(MembershipContent::PAGE_ENGAGEMENT),
             'adminInfo' => \App\Models\AdminInfo::first(),
+            // Null until the office sets a fee, and then the form grows a
+            // payment step. Membership -> membership settings.
+            'fee' => \App\Support\Membership::feeFor(MembershipSubmission::TYPE_ENGAGEMENT),
+            'payNote' => \App\Support\Membership::paymentNote(),
+            'bank' => \App\Models\BankDetail::first(),
         ]);
     }
 
@@ -718,14 +724,13 @@ class HomeController extends Controller
         // Payment is asked for only when the office has set a fee for the chosen
         // category (Membership -> membership settings). The amount itself is never
         // taken from the form; it is read from the settings when the row is written.
-        $feeDue = \App\Support\Membership::fee((string) $request->input('category'));
-        $feeDue = ($feeDue !== null && $feeDue > 0) ? $feeDue : null;
+        \App\Support\Membership::prepare($request);
+        $feeDue = \App\Support\Membership::feeFor(
+            MembershipSubmission::TYPE_MEMBERSHIP,
+            (string) $request->input('category'),
+        );
         if ($feeDue !== null) {
-            $requirements['payment_mode'] = 'required|in:qr,bank_transfer';
-            $requirements['payment_reference'] = 'required|string|max:100';
-            $requirements['payment_date'] = 'required|date|before_or_equal:today';
-            $requirements['payment_bank'] = 'nullable|string|max:255';
-            $requirements['payment_screenshot'] = 'required|file|mimes:pdf,jpg,jpeg,png|max:5120';
+            $requirements += \App\Support\Membership::paymentRules();
         }
 
         $data = $request->validate($requirements, [
@@ -790,14 +795,7 @@ class HomeController extends Controller
             'is_read' => false,
             'payload' => $payload,
             'files' => $files ?: null,
-            'payment_required' => $feeDue !== null,
-            'payment_amount' => $feeDue,
-            'payment_mode' => $data['payment_mode'] ?? null,
-            'payment_reference' => isset($data['payment_reference']) ? trim($data['payment_reference']) : null,
-            'payment_bank' => isset($data['payment_bank']) ? trim((string) $data['payment_bank']) : null,
-            'payment_date' => $data['payment_date'] ?? null,
-            'payment_screenshot' => $proofPath,
-        ]);
+        ] + \App\Support\Membership::paymentColumns($data, $feeDue, $proofPath));
 
         \App\Support\FormNotifier::submitted('membership application', [
             'Reference' => $submission->reference,
@@ -821,7 +819,13 @@ class HomeController extends Controller
     /** Store a Member Engagement interest form submission. */
     public function StoreMemberEngagement(Request $request)
     {
-        $data = $request->validate([
+        // Payment is asked for only when the office has set a fee for this form
+        // (Membership -> membership settings). The amount is read from the
+        // settings, never from the form.
+        \App\Support\Membership::prepare($request);
+        $feeDue = \App\Support\Membership::feeFor(MembershipSubmission::TYPE_ENGAGEMENT);
+
+        $data = $request->validate((($feeDue !== null) ? \App\Support\Membership::paymentRules() : []) + [
             'memNo' => 'required|string|max:60',
             'name' => 'required|string|min:2|max:200',
             'cat' => 'required|string|in:' . implode(',', MembershipSubmission::CATEGORIES),
@@ -844,9 +848,15 @@ class HomeController extends Controller
             'expertise.required' => 'Please enter your area of expertise.',
             'c1.required' => 'Please confirm that the information provided is accurate.',
             'c2.required' => 'Please agree to follow the applicable policies and guidelines.',
-        ]);
+        ] + \App\Support\Membership::paymentMessages());
 
-        $payload = $this->membershipPayload($request->except(['_token']));
+        $proofPath = ($feeDue !== null && $request->hasFile('payment_screenshot'))
+            ? $request->file('payment_screenshot')->store('membership/payments', 'public')
+            : null;
+
+        $payload = $this->membershipPayload($request->except(
+            array_merge(['_token'], \App\Support\Membership::paymentFields())
+        ));
 
         $submission = MembershipSubmission::create([
             'type' => MembershipSubmission::TYPE_ENGAGEMENT,
@@ -860,7 +870,7 @@ class HomeController extends Controller
             'status' => 'pending',
             'is_read' => false,
             'payload' => $payload,
-        ]);
+        ] + \App\Support\Membership::paymentColumns($data, $feeDue, $proofPath));
 
         \App\Support\FormNotifier::submitted('member engagement request', [
             'Reference' => $submission->reference,
@@ -916,6 +926,11 @@ class HomeController extends Controller
         return view('award-nomination', [
             'content' => MembershipContent::content(MembershipContent::PAGE_NOMINATION),
             'adminInfo' => \App\Models\AdminInfo::first(),
+            // Null until the office sets a fee, and then the form grows a
+            // payment step. Membership -> membership settings.
+            'fee' => \App\Support\Membership::feeFor(MembershipSubmission::TYPE_NOMINATION),
+            'payNote' => \App\Support\Membership::paymentNote(),
+            'bank' => \App\Models\BankDetail::first(),
         ]);
     }
 
@@ -925,6 +940,11 @@ class HomeController extends Controller
         return view('honorary-awards', [
             'content' => MembershipContent::content(MembershipContent::PAGE_HONORARY),
             'adminInfo' => \App\Models\AdminInfo::first(),
+            // Null until the office sets a fee, and then the form grows a
+            // payment step. Membership -> membership settings.
+            'fee' => \App\Support\Membership::feeFor(MembershipSubmission::TYPE_HONORARY),
+            'payNote' => \App\Support\Membership::paymentNote(),
+            'bank' => \App\Models\BankDetail::first(),
         ]);
     }
 
@@ -934,6 +954,11 @@ class HomeController extends Controller
         return view('social-community-engagement', [
             'content' => MembershipContent::content(MembershipContent::PAGE_COMMUNITY),
             'adminInfo' => \App\Models\AdminInfo::first(),
+            // Null until the office sets a fee, and then the form grows a
+            // payment step. Membership -> membership settings.
+            'fee' => \App\Support\Membership::feeFor(MembershipSubmission::TYPE_COMMUNITY),
+            'payNote' => \App\Support\Membership::paymentNote(),
+            'bank' => \App\Models\BankDetail::first(),
         ]);
     }
 
@@ -943,6 +968,11 @@ class HomeController extends Controller
         return view('consultant', [
             'content' => MembershipContent::content(MembershipContent::PAGE_CONSULTANT),
             'adminInfo' => \App\Models\AdminInfo::first(),
+            // Null until the office sets a fee, and then the form grows a
+            // payment step. Membership -> membership settings.
+            'fee' => \App\Support\Membership::feeFor(MembershipSubmission::TYPE_CONSULTANT),
+            'payNote' => \App\Support\Membership::paymentNote(),
+            'bank' => \App\Models\BankDetail::first(),
         ]);
     }
 
@@ -952,6 +982,11 @@ class HomeController extends Controller
         return view('become-a-volunteer', [
             'content' => MembershipContent::content(MembershipContent::PAGE_VOLUNTEER),
             'adminInfo' => \App\Models\AdminInfo::first(),
+            // Null until the office sets a fee, and then the form grows a
+            // payment step. Membership -> membership settings.
+            'fee' => \App\Support\Membership::feeFor(MembershipSubmission::TYPE_VOLUNTEER),
+            'payNote' => \App\Support\Membership::paymentNote(),
+            'bank' => \App\Models\BankDetail::first(),
         ]);
     }
 
@@ -967,7 +1002,21 @@ class HomeController extends Controller
             abort(404);
         }
 
-        $payload = $this->membershipPayload($request->except(['_token']));
+        // Payment is asked for only when the office has set a fee for this form
+        // (Membership -> membership settings). The amount is read from the
+        // settings, never from the form.
+        \App\Support\Membership::prepare($request);
+        $feeDue = \App\Support\Membership::feeFor($type);
+        if ($feeDue !== null) {
+            $request->validate(
+                \App\Support\Membership::paymentRules(),
+                \App\Support\Membership::paymentMessages()
+            );
+        }
+
+        $payload = $this->membershipPayload($request->except(
+            array_merge(['_token'], \App\Support\Membership::paymentFields())
+        ));
         if (!$payload) {
             return response()->json([
                 'message' => 'Please complete the form before submitting.',
@@ -978,6 +1027,10 @@ class HomeController extends Controller
         // Uploads: one entry per uploaded file, keyed by its field name.
         $files = [];
         foreach ($request->allFiles() as $key => $uploaded) {
+            // The payment proof is held in its own column, not with the answers.
+            if ($key === 'payment_screenshot') {
+                continue;
+            }
             $list = is_array($uploaded) ? $uploaded : [$uploaded];
             $list = array_values(array_filter($list, fn ($f) => $f && $f->isValid()));
             foreach ($list as $i => $file) {
@@ -1005,7 +1058,13 @@ class HomeController extends Controller
             'is_read' => false,
             'payload' => $payload,
             'files' => $files ?: null,
-        ]);
+        ] + \App\Support\Membership::paymentColumns(
+            $request->only(\App\Support\Membership::paymentFields()),
+            $feeDue,
+            ($feeDue !== null && $request->hasFile('payment_screenshot'))
+                ? $request->file('payment_screenshot')->store('membership/payments', 'public')
+                : null
+        ));
 
         \App\Support\FormNotifier::submitted(str_replace(['-', '_'], ' ', $type) . ' form', [
             'Reference' => $submission->reference,

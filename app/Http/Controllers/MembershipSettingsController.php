@@ -10,10 +10,13 @@ use Illuminate\Http\Request;
 /**
  * Membership fees, set by the office (Membership → membership settings).
  *
- * The public Become a Member form reads these. A category left blank collects
- * nothing and shows no payment step, so membership keeps working exactly as it
- * does today until the amounts are filled in. No fee is assumed anywhere in the
- * code: none exists in this project to copy.
+ * Two sets of amounts: one per membership category (Become a Member) and one
+ * per application form (award nomination, honorary award, engagement,
+ * community engagement, consultant, volunteer), which have no category.
+ *
+ * Anything left blank collects nothing and shows no payment step, so every form
+ * keeps working exactly as it does today until the amounts are filled in. No fee
+ * is assumed anywhere in the code: none exists in this project to copy.
  */
 class MembershipSettingsController extends Controller
 {
@@ -21,6 +24,7 @@ class MembershipSettingsController extends Controller
     {
         return view('membership.settings', [
             'fees' => Membership::feeTable(),
+            'typeFees' => Membership::typeFeeTable(),
             'note' => Membership::paymentNote(),
             'bank' => BankDetail::first(),
         ]);
@@ -33,15 +37,23 @@ class MembershipSettingsController extends Controller
             // Blank clears the fee, which turns the payment step off again.
             $rules[Membership::feeKey($category)] = 'nullable|numeric|min:0|max:9999999.99';
         }
+        foreach (array_keys(MembershipSubmission::TYPES) as $type) {
+            $rules[Membership::typeFeeKey($type)] = 'nullable|numeric|min:0|max:9999999.99';
+        }
         $data = $request->validate($rules, [
             '*.numeric' => 'A fee must be a number, or left blank to collect nothing.',
             '*.min' => 'A fee cannot be negative.',
         ]);
 
-        foreach (MembershipSubmission::CATEGORIES as $category) {
-            $key = Membership::feeKey($category);
+        $store = function (string $key) use ($data) {
             $value = $data[$key] ?? null;
             Membership::put($key, ($value === null || $value === '') ? null : (string) round((float) $value, 2));
+        };
+        foreach (MembershipSubmission::CATEGORIES as $category) {
+            $store(Membership::feeKey($category));
+        }
+        foreach (array_keys(MembershipSubmission::TYPES) as $type) {
+            $store(Membership::typeFeeKey($type));
         }
         Membership::put('payment_note', $data['payment_note'] ?? null);
 

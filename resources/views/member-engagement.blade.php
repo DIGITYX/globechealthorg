@@ -204,6 +204,32 @@ const F=[
 {sec:"Member Engagement Consent"},
 {k:"c1",t:"consent",r:1,w:1,l:"I confirm that the information provided by me is accurate and I am interested in participating in suitable {{ org_short('GAHSC') }} member engagement activities. I understand that participation is subject to eligibility, availability, programme requirements and organisational approval."},
 {k:"c2",t:"consent",r:1,w:1,l:"I agree to follow applicable {{ org_short('GAHSC') }} policies, professional conduct requirements and programme-specific guidelines."}];
+@if (($fee ?? null) !== null)
+@php
+    // Payment step, added only once the office sets a fee for this form under
+    // Membership -> membership settings. With no fee the form is unchanged.
+    $payLines = ['<b>Fee &amp; Payment &mdash; amount payable: &#8377;' . number_format($fee, 2) . '</b>'];
+    if ($bank) {
+        $payLines[] = 'Pay to ' . e($bank->holder_name) . ' (' . e($bank->bank_name) . '), A/c '
+            . e($bank->account_number) . ', IFSC ' . e($bank->ifsc_code);
+    }
+    if (trim((string) ($payNote ?? '')) !== '') {
+        $payLines[] = e($payNote);
+    }
+    $payHtml = implode('<br>', $payLines);
+@endphp
+/* Fee & payment fields, placed just before the consent block. */
+(function(){
+  const at=F.findIndex(f=>f.sec&&f.sec.indexOf("Consent")>-1);
+  F.splice(at<0?F.length:at, 0,
+    {sec:@json($payHtml)},
+    {k:"payment_mode",l:"How did you pay?",t:"select",r:1,o:["UPI / QR","Bank transfer"]},
+    {k:"payment_reference",l:"UPI / Transaction Reference",t:"text",r:1},
+    {k:"payment_date",l:"Date Paid",t:"date",r:1},
+    {k:"payment_bank",l:"Bank / UPI App Used",t:"text"},
+    {k:"payment_screenshot",l:"Payment Screenshot or Receipt",h:"PDF / JPG / PNG, max 5 MB",t:"file",r:1,w:1});
+})();
+@endif
 const fld=f=>{if(f.sec)return`<div class="sec">${f.sec}</div>`;
  if(f.t==="consent")return`<div class="fld full"><label class="cons"><input type="checkbox" name="${f.k}" data-req><span>${f.l} <span class="rq" style="color:#d33">*</span></span></label><div class="em">This confirmation is required</div></div>`;
  const lab=`<label class="lb" for="${f.k}">${f.l}${f.r?' <span class="rq">*</span>':""}${f.h?`<span class="hint">${f.h}</span>`:""}</label>`;let c;

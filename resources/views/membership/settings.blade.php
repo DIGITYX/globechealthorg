@@ -9,8 +9,9 @@
     <div class="pp-card mb-3">
         <h2>How this works</h2>
         <p class="small text-muted mb-0">
-            Enter the fee for each membership category. A category left <b>blank</b> collects nothing:
-            applicants in that category see no payment step and apply exactly as they do now.
+            Enter the fee for each membership category, and for each of the other application
+            forms. Anything left <b>blank</b> collects nothing: those applicants see no payment
+            step and apply exactly as they do now.
             Applicants pay by UPI / QR or bank transfer using the account below, then enter the
             payment details and upload a screenshot or receipt with their application.
         </p>
@@ -30,6 +31,28 @@
                             <input id="ms-{{ $key }}" name="{{ $key }}" class="form-control" type="number"
                                    step="0.01" min="0" max="9999999.99" placeholder="No fee"
                                    value="{{ old($key, $fee) }}">
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+
+        <div class="pp-card mb-3">
+            <h2>Fee per application form</h2>
+            <p class="small text-muted">
+                These forms have no membership category of their own. For <b>Membership Application</b>
+                the category fee above is used when it is set, and this amount only when it is not.
+            </p>
+            <div class="row g-3">
+                @foreach ($typeFees as $type => $row)
+                    @php($key = \App\Support\Membership::typeFeeKey($type))
+                    <div class="col-md-6 col-lg-4">
+                        <label for="ms-{{ $key }}" class="form-label">{{ $row['label'] }}</label>
+                        <div class="input-group">
+                            <span class="input-group-text">&#8377;</span>
+                            <input id="ms-{{ $key }}" name="{{ $key }}" class="form-control" type="number"
+                                   step="0.01" min="0" max="9999999.99" placeholder="No fee"
+                                   value="{{ old($key, $row['fee']) }}">
                         </div>
                     </div>
                 @endforeach

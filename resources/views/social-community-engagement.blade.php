@@ -244,6 +244,28 @@ const STEPS=[
  {k:"d4",t:"consent",r:1,w:1,m:"Please confirm this declaration",l:"I understand that participation does not automatically constitute employment or professional appointment."},
  {k:"d5",t:"consent",r:1,w:1,m:"Privacy acknowledgement is required",l:"I acknowledge the applicable privacy provisions."}]}
 ];
+@if (($fee ?? null) !== null)
+@php
+    // Payment step, added only once the office sets a fee for this form under
+    // Membership -> membership settings. With no fee the form is unchanged.
+    $payLines = ['<b>Amount payable: &#8377;' . number_format($fee, 2) . '</b>'];
+    if ($bank) {
+        $payLines[] = 'Pay to ' . e($bank->holder_name) . ' (' . e($bank->bank_name) . '), A/c '
+            . e($bank->account_number) . ', IFSC ' . e($bank->ifsc_code);
+    }
+    if (trim((string) ($payNote ?? '')) !== '') {
+        $payLines[] = e($payNote);
+    }
+    $payHtml = implode('<br>', $payLines);
+@endphp
+STEPS.splice(STEPS.length - 1, 0, {n:"Fee &amp; Payment",d:"A fee applies to this application. Pay it first, then enter the details below.",f:[
+ {note:@json($payHtml)},
+ {k:"payment_mode",l:"How did you pay?",t:"select",r:1,o:["UPI / QR","Bank transfer"]},
+ {k:"payment_reference",l:"UPI / Transaction Reference",t:"text",r:1},
+ {k:"payment_date",l:"Date Paid",t:"date",r:1},
+ {k:"payment_bank",l:"Bank / UPI App Used",t:"text"},
+ {k:"payment_screenshot",l:"Payment Screenshot or Receipt",h:"PDF / JPG / PNG, max 5 MB",t:"file",r:1,acc:".pdf,.jpg,.jpeg,.png",max:5,w:1}]});
+@endif
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let fid=0;const showFns=[];
 function field(f){

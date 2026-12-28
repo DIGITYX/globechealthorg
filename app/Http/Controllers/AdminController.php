@@ -2398,6 +2398,12 @@ class AdminController extends Controller
                 "note" => $application->note,
                 "resume_name" => $application->resume_name,
                 "resume_url" => route("download-career-resume", $application->id),
+                "resume_view_url" => route("download-career-resume", $application->id) . "?view=1",
+                "resume_viewable" => in_array(
+                    strtolower((string) pathinfo((string) $application->resume_path, PATHINFO_EXTENSION)),
+                    ["pdf", "jpg", "jpeg", "png", "webp"],
+                    true
+                ),
                 "is_read" => (bool) $application->is_read,
                 "received_at" => $application->created_at?->timezone("Asia/Kolkata")->format("d M Y, h:i A"),
             ];
@@ -2429,16 +2435,51 @@ class AdminController extends Controller
         ]);
     }
 
-    public function DownloadCareerResume($id)
+    /**
+     * The CV an applicant uploaded. ?view=1 opens it in the browser instead of
+     * downloading it, so the office can read a CV in another tab without saving
+     * a copy. storage/career-resumes is blocked at the web server, so this admin
+     * route is the only way to it.
+     */
+    public function DownloadCareerResume($id, Request $request)
     {
         $application = \App\Models\CareerApplication::findOrFail($id);
         $disk = \Illuminate\Support\Facades\Storage::disk("public");
 
-        if (!$disk->exists($application->resume_path)) {
+        if (!$application->resume_path || !$disk->exists($application->resume_path)) {
             abort(404, "Resume file not found.");
         }
 
-        return response()->download($disk->path($application->resume_path), $application->resume_name ?: "resume.pdf");
+        $path = $disk->path($application->resume_path);
+        $name = $application->resume_name ?: "resume.pdf";
+
+        if (!$request->boolean("view")) {
+            return response()->download($path, $name);
+        }
+
+        // Only formats a browser renders safely are shown inline; anything else
+        // (.doc, .docx, .zip) is downloaded, because an inline unknown type
+        // invites the browser to run it.
+        $inlineTypes = [
+            "pdf" => "application/pdf",
+            "jpg" => "image/jpeg",
+            "jpeg" => "image/jpeg",
+            "png" => "image/png",
+            "webp" => "image/webp",
+        ];
+        $extension = strtolower(pathinfo($application->resume_path, PATHINFO_EXTENSION));
+        if (!isset($inlineTypes[$extension])) {
+            return response()->download($path, $name);
+        }
+
+        return response()->file($path, [
+            "Content-Type" => $inlineTypes[$extension],
+            "Content-Disposition" => 'inline; filename="' . addslashes($name) . '"',
+            "X-Content-Type-Options" => "nosniff",
+            "Content-Security-Policy" => "default-src 'none'; img-src 'self'; object-src 'none'; sandbox",
+            "Cache-Control" => "no-store, private",
+            "X-Robots-Tag" => "noindex",
+        ]);
     }
 
     public function DeleteCareerApplication(Request $request)

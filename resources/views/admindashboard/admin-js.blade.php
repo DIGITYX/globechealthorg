@@ -14917,7 +14917,10 @@ function dsFormatDisplay(dateStr) {
                         (a.experience ? '<div class="text-muted">Experience: ' + adminInfoEsc(a.experience) + '</div>' : '') +
                         (a.note ? '<div class="text-muted" style="white-space:pre-wrap;max-width:260px;">' + adminInfoEsc(a.note) + '</div>' : '') +
                         '</td>' +
-                        '<td class="fze"><a class="btn btn-sm btn-outline-primary shadow-none fze" href="' + adminInfoEsc(a.resume_url) + '"><i class="bi bi-download me-1"></i>Resume</a><div class="text-muted text-truncate" style="max-width:150px;" title="' + adminInfoEsc(a.resume_name) + '">' + adminInfoEsc(a.resume_name) + '</div></td>' +
+                        '<td class="fze">' +
+                        (a.resume_viewable ? '<a class="btn btn-sm btn-primary shadow-none fze mb-1" href="' + adminInfoEsc(a.resume_view_url) + '" target="_blank" rel="noopener"><i class="bi bi-eye me-1"></i>View</a> ' : '') +
+                        '<a class="btn btn-sm btn-outline-primary shadow-none fze mb-1" href="' + adminInfoEsc(a.resume_url) + '"><i class="bi bi-download me-1"></i>Download</a>' +
+                        '<div class="text-muted text-truncate" style="max-width:150px;" title="' + adminInfoEsc(a.resume_name) + '">' + adminInfoEsc(a.resume_name) + '</div></td>' +
                         '<td class="text-center fze">' + (a.is_read ? '<span class="badge bg-success">read</span>' : '<span class="badge bg-warning text-dark">unread</span>') + '</td>' +
                         '<td class="text-center text-nowrap">' +
                         '<button type="button" class="btn btn-sm ' + (a.is_read ? 'btn-outline-secondary' : 'btn-outline-success') + ' shadow-none fze career-application-toggle me-1" data-id="' + a.id + '" title="Mark as ' + (a.is_read ? 'unread' : 'read') + '"><i class="bi ' + (a.is_read ? 'bi-envelope' : 'bi-envelope-open') + '"></i></button>' +

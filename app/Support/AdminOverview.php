@@ -14,22 +14,28 @@ use Throwable;
  */
 class AdminOverview
 {
-    /** Tables whose rows wait for an approve / reject decision. */
+    /**
+     * Tables whose rows wait for an approve / reject decision, with the
+     * dashboard menu entry that opens each list. The card is clickable only
+     * when a target is given; the overview script triggers a click on it, so
+     * the selector must match a menu item the dashboard already binds.
+     */
     private const PENDING = [
-        'online_applications'      => 'Online admissions',
-        'enrollment_verifications' => 'Enrollment verifications',
-        'pledges'                  => 'Pledges',
-        'membership_submissions'   => 'Membership & awards',
-        'affiliation_applications' => 'Affiliation applications',
-        'employer_registrations'   => 'Employer registrations',
-        'exam_form_applications'   => 'Examination forms',
-        'portal_activations'       => 'Portal activation requests',
+        'online_applications'      => ['Online admissions', '.nav-online-admission-pending'],
+        'enrollment_verifications' => ['Enrollment verifications', '.nav-verification-pending'],
+        'pledges'                  => ['Pledges', '.nav-pledge-pending'],
+        'membership_submissions'   => ['Membership & awards', '.nav-membership-form'],
+        'affiliation_applications' => ['Affiliation applications', '.nav-affiliation-applications'],
+        'employer_registrations'   => ['Employer registrations', '.nav-employer-registrations'],
+        'exam_form_applications'   => ['Examination forms', '.nav-exam-form-applications'],
+        // Portal activation opens embedded, through the shared data-oe-url item.
+        'portal_activations'       => ['Portal activation requests', '.nav-online-exam[data-oe-url*="activation"]'],
     ];
 
     /** Messages that are only "read / unread". */
     private const UNREAD = [
-        'contact_messages'    => 'Unread enquiries',
-        'career_applications' => 'Unread job applications',
+        'contact_messages'    => ['Unread enquiries', '.nav-contact-messages'],
+        'career_applications' => ['Unread job applications', '.nav-career-applications'],
     ];
 
     private const APPLICATIONS = ['online_applications', 'enrollment_verifications', 'pledges', 'membership_submissions', 'affiliation_applications', 'employer_registrations', 'exam_form_applications'];
@@ -37,19 +43,19 @@ class AdminOverview
 
     public static function data(): array
     {
-        return Cache::remember('admin-overview', now()->addMinutes(5), function () {
+        return Cache::remember('admin-overview-v2', now()->addMinutes(5), function () {
             $pending = [];
-            foreach (self::PENDING as $table => $label) {
+            foreach (self::PENDING as $table => [$label, $target]) {
                 // "expired" belongs with the decided ones: FreePendingSeatsAfterExpiry
                 // auto-rejects an unpaid application after 30 days and frees the seat,
                 // so there is nothing left for the office to decide. Counting it here
                 // showed 2 online admissions waiting when only 1 actually was.
-                $pending[] = ['label' => $label, 'count' => self::safe(fn () => DB::table($table)
+                $pending[] = ['label' => $label, 'target' => $target, 'count' => self::safe(fn () => DB::table($table)
                     ->where(fn ($q) => $q->whereNull('status')->orWhereNotIn('status', ['approved', 'reject', 'rejected', 'expired']))
                     ->count(), $table)];
             }
-            foreach (self::UNREAD as $table => $label) {
-                $pending[] = ['label' => $label, 'count' => self::safe(fn () => DB::table($table)->where('is_read', false)->count(), $table)];
+            foreach (self::UNREAD as $table => [$label, $target]) {
+                $pending[] = ['label' => $label, 'target' => $target, 'count' => self::safe(fn () => DB::table($table)->where('is_read', false)->count(), $table)];
             }
 
             $months = collect(range(11, 0))->map(fn ($i) => Carbon::now()->startOfMonth()->subMonths($i));

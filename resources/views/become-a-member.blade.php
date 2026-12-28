@@ -109,7 +109,19 @@ const IMG="image/jpeg,image/png",DOC=".pdf,.jpg,.jpeg,.png";
    step at all, so the form behaves exactly as it did before any fee existed. */
 const FEES=@json($fees ?? []);
 const PAY_NOTE=@json($payNote ?? '');
-const BANK=@json($bank ? ['holder'=>$bank->holder_name,'bank'=>$bank->bank_name,'ifsc'=>$bank->ifsc_code,'account'=>$bank->account_number,'qr'=>$bank->qr_image ? asset('storage/'.$bank->qr_image) : ''] : null);
+@php
+    // Built here rather than inline in @json: Blade's directive parser truncates an
+    // argument that mixes nested arrays with a ternary, which silently produced
+    // broken JavaScript.
+    $bankJs = $bank ? [
+        'holder' => $bank->holder_name,
+        'bank' => $bank->bank_name,
+        'ifsc' => $bank->ifsc_code,
+        'account' => $bank->account_number,
+        'qr' => $bank->qr_image ? asset('storage/' . $bank->qr_image) : '',
+    ] : null;
+@endphp
+const BANK=@json($bankJs);
 const feeNow=()=>{const c=document.querySelector('[name=category]');const f=c?FEES[c.value]:null;return (f===null||f===undefined||f==="")?null:Number(f)};
 const feeDue=()=>{const f=feeNow();return (f!==null&&f>0)?f:null};
 

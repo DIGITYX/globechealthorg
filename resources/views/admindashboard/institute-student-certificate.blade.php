@@ -108,10 +108,10 @@
                             <img src="data:image/png;base64,{{ $documentQr }}"
                                  alt="qr code" style="height: 100px; margin-left: 20px; margin-right: 10px; mix-blend-mode: multiply;">
                         @elseif (!empty($document->qr_token))
-                            <img src="https://quickchart.io/qr?text={{ urlencode(route('document-verify', $document->qr_token)) }}"
+                            <img src="/qr?text={{ urlencode(route('document-verify', $document->qr_token)) }}"
                                  alt="qr code" style="height: 100px; margin-left: 20px; margin-right: 10px; mix-blend-mode: multiply;">
                         @else
-                            <img src="https://quickchart.io/qr?text={{ urlencode('NAME: ' . $student->applicant_first_name . ' ' . $student->applicant_last_name . ', ENROLLMENT NO: ' . $student->applicant_enrollment_no . ', COURSE NAME: ' . $student->applicant_course) }}"
+                            <img src="/qr?text={{ urlencode('NAME: ' . $student->applicant_first_name . ' ' . $student->applicant_last_name . ', ENROLLMENT NO: ' . $student->applicant_enrollment_no . ', COURSE NAME: ' . $student->applicant_course) }}"
                                  alt="qr code" style="height: 100px; margin-left: 20px; margin-right: 10px; mix-blend-mode: multiply;">
                         @endif
 
@@ -198,7 +198,7 @@
                 </div>
                 <div style="display: flex; justify-content: space-between; padding: 0px 150px 0px 80px; margin-top: 15px; position: relative;">
                     <div>
-                        <img src="https://quickchart.io/barcode?type=code39&text={{ $document->barcode_value ?? $student->applicant_enrollment_no }}" alt="barcode" style="height: 40px; width: 100%;">
+                        <img src="/barcode?type=code39&text={{ $document->barcode_value ?? $student->applicant_enrollment_no }}" alt="barcode" style="height: 40px; width: 100%;">
                     </div>
                     {{-- Accreditation marks: absolutely placed in the empty gap between the
                          barcode (ends x≈460) and the Director block (starts x≈663), so

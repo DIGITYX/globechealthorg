@@ -380,7 +380,7 @@
                                                         ]
                                                     ) ?: 'Name : ' . ($studentsprofile->old_name ?? '') . ', DATE OF ISSUE : ' . ($studentissueDate ?? '') . ', COURSE : ' . ($studentsprofile->old_course ?? '');
                                                 @endphp
-                                                <img style="height: 100px; mix-blend-mode: multiply; margin-left: 30px;" src="https://quickchart.io/qr?text={{ urlencode($__qrText) }}" alt="qr-code" />
+                                                <img style="height: 100px; mix-blend-mode: multiply; margin-left: 30px;" src="/qr?text={{ urlencode($__qrText) }}" alt="qr-code" />
                                             </td>
                                             <td style="margin: 0;padding:0;vertical-align: top; text-align: center; width:25%;">
 
@@ -395,7 +395,7 @@
                                     <table width="100%" cellpadding="0" cellspacing="0" text-align="center">
                                         <tr>
                                             <td>
-                                                <img src="https://quickchart.io/barcode?type=code39&text={{ $studentsprofile->bar_code }}" alt="bar_code" style="width: 170px; height: 50px; margin-bottom: 10px;">
+                                                <img src="/barcode?type=code39&text={{ $studentsprofile->bar_code }}" alt="bar_code" style="width: 170px; height: 50px; margin-bottom: 10px;">
                                             </td>
                                         </tr>
                                         <tr>

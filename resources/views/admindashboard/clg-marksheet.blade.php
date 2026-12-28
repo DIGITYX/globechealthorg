@@ -774,7 +774,7 @@
                         {{-- Inline raster PNG: renders in browser, print AND the html2canvas JPG. --}}
                         <img src="data:image/png;base64,{{ $qrImg }}" alt="QR Code">
                     @else
-                        <img src="https://quickchart.io/qr?text={{ urlencode($qrText) }}" alt="QR Code">
+                        <img src="/qr?text={{ urlencode($qrText) }}" alt="QR Code">
                     @endif
                 </div>
 

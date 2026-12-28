@@ -519,6 +519,30 @@ html.translated-ltr .btn { white-space: normal !important; }
     #aboutus img[style*="height:50vh"] { width: 100% !important; height: 280px !important; }
 }
 
+/* Phones: the action bar carries four buttons on the left and three on the
+   right. Once the row stacks, both halves get the same width, so the left four
+   have to fit where the right fits two labels plus the 42px login icon.
+   Measured on the live site, the left group overflowed its column by 79px at
+   360px, 64px at 375px, 49px at 390px and 43px at 320px, while the right group
+   overflowed by 0px at every width.
+
+   Fix: let the left four wrap onto two lines and give the bar the height for
+   it, instead of shrinking the text. Labels stay at 11.5px with their icons,
+   and the buttons become ~30x152-232px, well over the WCAG 2.2 AA 24x24
+   target-size minimum (they were 32x70-128px and clipped before).
+   The bar grows 78px -> 104px, which header.is-scrolled hides on scroll, and
+   --site-header-h keeps #main-content clear of it.
+   !important is needed on both lines: the max-width:767.98px block sets the
+   same custom property and the max-width:1199.98px block sets height:100%. */
+@media screen and (max-width: 575.98px) {
+    :root { --site-bar-actions: 104px !important; }
+    #functional-area > .row > .col-md-6:first-child { flex: 2 1 0; }
+    #functional-area > .row > .col-md-6:last-child { flex: 1 1 0; }
+    #functional-area > .row > .col-md-6:first-child .d-flex { flex-wrap: wrap; align-content: center; }
+    #functional-area .btn { height: 30px !important; }
+    #functional-area > .row > .col-md-6:first-child .btn { flex: 1 1 calc(50% - 2px); min-width: 0; }
+}
+
 @media screen and (max-width: 359.98px) {
     #functional-area .btn:not([data-bs-toggle="modal"]) i { display: none; }
     #functional-area .btn { font-size: 11px; }

@@ -74,6 +74,12 @@ Route::controller(\App\Http\Controllers\FellowshipApplyController::class)->group
 });
 Route::get("fellowship/verify", [\App\Http\Controllers\FellowshipController::class, 'verify'])->middleware('throttle:30,1')->name("fellowship-verify");
 Route::get("fellowship/verify/{token}", [\App\Http\Controllers\FellowshipController::class, 'verifyShow'])->where('token', '[a-z0-9]{24}')->middleware('throttle:60,1')->name("fellowship-verify-show");
+// QR codes and barcodes for certificates, marksheets, transcripts and ID cards, drawn on
+// this server. These replace quickchart.io, which was being sent each student's name,
+// enrollment number and course, and which every one of those documents depended on.
+// Generous throttle: one printed document can ask for several of these at once.
+Route::get("qr", [\App\Http\Controllers\CodeImageController::class, 'qr'])->middleware('throttle:240,1')->name("code-qr");
+Route::get("barcode", [\App\Http\Controllers\CodeImageController::class, 'barcode'])->middleware('throttle:240,1')->name("code-barcode");
 // Other institutes on the platform: their own plan, renewal and payment proof.
 Route::middleware("auth:admin")->controller(\App\Http\Controllers\TenantBillingController::class)->group(function () {
     Route::get("admin/plan", "show")->name("admin-plan");

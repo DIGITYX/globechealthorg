@@ -37,17 +37,12 @@
     <link rel="stylesheet" href="/lib/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     {{--fontawesome css cdn--}}
 
-    {{--google font cdn--}}
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    {{-- Fonts are self-hosted. The two preconnect hints to fonts.googleapis.com and
+         fonts.gstatic.com were left behind when the fonts moved local: nothing is ever
+         fetched from either host now, so they only cost two handshakes. The stylesheet
+         was also linked twice. --}}
     <link href="/lib/fonts/fonts.css" rel="stylesheet">
-    {{--google font cdn--}}
 
-    {{--google font cdn 2--}}
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="/lib/fonts/fonts.css" rel="stylesheet">
-    {{--google font cdn 2--}}
 
     {{--bootstrap icons cdn--}}
     <link rel="stylesheet" href="/lib/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">

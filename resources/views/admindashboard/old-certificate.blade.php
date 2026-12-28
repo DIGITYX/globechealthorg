@@ -114,7 +114,7 @@
       {{-- Inline raster PNG: renders in browser, print AND the html2canvas JPG --}}
       <img src="data:image/png;base64,{{ $barcodeImg }}" alt="Barcode">
     @elseif(!empty($barcodeValue))
-      <img src="https://quickchart.io/barcode?type=code128&text={{ urlencode($barcodeValue) }}" alt="Barcode">
+      <img src="/barcode?type=code128&text={{ urlencode($barcodeValue) }}" alt="Barcode">
     @endif
   </div>
 
@@ -286,7 +286,7 @@
             !empty($dupDoc)
         ) ?: 'NAME: ' . ($studentData->student_name ?? '') . ', ENROLLMENT NO: ' . ($studentData->enrollment_no ?? '') . ', COURSE: ' . ($studentData->course ?? '') . ', SR.NO: ' . ($studentData->serial_no ?? '') . ', DOB: ' . ($studentData->dob ?? '') . ', DATE OF ISSUE: ' . ($studentData->date_of_issue ? \Carbon\Carbon::parse($studentData->date_of_issue)->format('d-m-Y') : '');
     @endphp
-    <img src="https://quickchart.io/qr?text={{ urlencode($qrText) }}" alt="QR Code">
+    <img src="/qr?text={{ urlencode($qrText) }}" alt="QR Code">
   </div>
   <div class="abs date-issue">Date of Issue - {{ $studentData->date_of_issue ? \Carbon\Carbon::parse($studentData->date_of_issue)->format('d-m-Y') : '' }}</div>
 

@@ -656,7 +656,7 @@
                     @elseif ($qrSvg)
                         <img src="data:image/svg+xml;base64,{{ $qrSvg }}" alt="QR {{ $verifyUrl }}">
                     @elseif ($qrUrl)
-                        <img src="https://quickchart.io/qr?size=150&text={{ urlencode($qrUrl) }}" alt="QR {{ $qrUrl }}">
+                        <img src="/qr?size=150&text={{ urlencode($qrUrl) }}" alt="QR {{ $qrUrl }}">
                     @endif
                     <span class="qr-cap">Scan to verify</span>
                 </div>

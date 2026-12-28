@@ -187,7 +187,7 @@
         ) ?: 'NAME: ' . ($consolidated->student_name ?? '') . ', ENROLLMENT NO: ' . ($consolidated->enrollment_no ?? '') .
             ', COURSE: ' . ($consolidated->course ?? '') .
             ', DATE OF ISSUE: ' . $shownDate;
-        $qrSrc = 'https://quickchart.io/qr?text=' . urlencode($qrText);
+        $qrSrc = '/qr?text=' . urlencode($qrText);
     @endphp
 
     <div class="sheet" id="consolidatedSheet">

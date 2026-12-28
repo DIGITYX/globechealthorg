@@ -66,7 +66,7 @@
                         $studentName = strtoupper($StudentDetails->applicant_first_name . ' ' . $StudentDetails->applicant_last_name);
                         @endphp
                         <div class="me-2">
-                            <img class="qr-code" src="https://quickchart.io/qr?text=NAME: {{ $studentName }}, ENROLLMENT NO: {{ $StudentDetails->applicant_enrollment_no ?? $StudentDetails->online_applicant_enrollment_no  }}, DOB: {{ $dob }}, ISSUE DATE: {{ $issue_date }}, VALID UPTO: DUE" alt="QR">
+                            <img class="qr-code" src="/qr?text=NAME: {{ $studentName }}, ENROLLMENT NO: {{ $StudentDetails->applicant_enrollment_no ?? $StudentDetails->online_applicant_enrollment_no  }}, DOB: {{ $dob }}, ISSUE DATE: {{ $issue_date }}, VALID UPTO: DUE" alt="QR">
                         </div>
                         <div class="d-flex align-items-center">
                             <div class="me-2">

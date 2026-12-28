@@ -127,7 +127,7 @@
                     <div style="margin-right: 15px;">
                         <p class="col fw-bold mb-1" style="margin-top: 20px; color: {{ brand('primary', '#7A0202') }};  font-family: serif;">SL NO. {{ $studentPersonalDetails->serial_no ?? '' }}</p>
 
-                        <img src="https://quickchart.io/qr?text=NAME: {{ $studentPersonalDetails->applicant_full_name ?? $studentPersonalDetails->online_applicant_name }}, ENROLLMENT NO: {{ $studentPersonalDetails->applicant_enrollment_no ?? $studentPersonalDetails->online_applicant_enrollment_no }}, COURSE NAME: {{ $studentPersonalDetails->applicant_course ?? $studentPersonalDetails->online_applicant_chcourse }}" alt="qr code" style="height: 100px; margin-left: 20px; margin-right: 10px; mix-blend-mode: multiply;">
+                        <img src="/qr?text=NAME: {{ $studentPersonalDetails->applicant_full_name ?? $studentPersonalDetails->online_applicant_name }}, ENROLLMENT NO: {{ $studentPersonalDetails->applicant_enrollment_no ?? $studentPersonalDetails->online_applicant_enrollment_no }}, COURSE NAME: {{ $studentPersonalDetails->applicant_course ?? $studentPersonalDetails->online_applicant_chcourse }}" alt="qr code" style="height: 100px; margin-left: 20px; margin-right: 10px; mix-blend-mode: multiply;">
 
                     </div>
                 </div>
@@ -171,7 +171,7 @@
                 </div>
                 <div style="display: flex; justify-content: space-between; padding: 0px 150px 0px 120px; margin-top: 15px;">
                     <div>
-                        <img src="https://quickchart.io/barcode?type=code39&text={{ $studentPersonalDetails->barcode_no ?? '' }}" alt="barcode" style="height: 40px; width: 100%;">
+                        <img src="/barcode?type=code39&text={{ $studentPersonalDetails->barcode_no ?? '' }}" alt="barcode" style="height: 40px; width: 100%;">
                     </div>
                     <div>
                         <img src="{{ url('storage'). '/' . $sign->examination_controller }}" alt="name" style="height: 30px; text-align: center; margin-right: 100px;">

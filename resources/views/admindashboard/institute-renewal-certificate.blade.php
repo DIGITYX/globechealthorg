@@ -238,7 +238,7 @@ function printCertificate() {
         $qrText = url('verify/institute-document/' . ($document->qr_token ?? $institute->institute_code));
     @endphp
     <div class="qr-wrap">
-      <img src="https://quickchart.io/qr?text={{ urlencode($qrText) }}&size=150" alt="QR">
+      <img src="/qr?text={{ urlencode($qrText) }}&size=150" alt="QR">
       <span>Scan to Verify</span>
     </div>
   </div>
@@ -292,7 +292,7 @@ function printCertificate() {
   <div class="abs details-divider"></div>
 
   <div class="abs barcode-wrap">
-    <img src="https://quickchart.io/barcode?type=code39&text={{ $document->barcode_value ?? $institute->institute_code }}" alt="barcode">
+    <img src="/barcode?type=code39&text={{ $document->barcode_value ?? $institute->institute_code }}" alt="barcode">
   </div>
 
   @php

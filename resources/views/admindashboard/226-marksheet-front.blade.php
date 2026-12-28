@@ -559,7 +559,7 @@
                     @else
                         <div class="barcode" style="height:60px;"></div>
                     @endif
-                    <img class="qr-code" src="https://quickchart.io/qr?text={{ urlencode($qrText) }}" alt="QR Code">
+                    <img class="qr-code" src="/qr?text={{ urlencode($qrText) }}" alt="QR Code">
                 </div>
             </div>
 

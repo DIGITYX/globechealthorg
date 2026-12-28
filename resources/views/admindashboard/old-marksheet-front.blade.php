@@ -798,7 +798,7 @@
                                 !empty($dupDoc)
                             ) ?: 'NAME: ' . ($studentData->student_name ?? '') . ', ENROLLMENT NO: ' . ($semSem->enrollment_no ?? '') . ', COURSE: ' . ($studentData->course ?? '') . ', SR.NO: ' . ($serialNo ?? '') . ', DOB: ' . ($studentData->dob ?? '') . ', DATE OF ISSUE: ' . ($issueDate ?? '');
                         @endphp
-                        <img src="https://quickchart.io/qr?text={{ urlencode($qrText) }}" alt="QR Code">
+                        <img src="/qr?text={{ urlencode($qrText) }}" alt="QR Code">
                     @endif
                 </div>
 

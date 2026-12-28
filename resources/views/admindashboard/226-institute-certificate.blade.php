@@ -112,7 +112,7 @@
                         @else
                             {{-- $qrText carries the verify link for documents dated on/after
                                  the legacy cutover, and the old inline details otherwise. --}}
-                            <img src="https://quickchart.io/qr?text={{ urlencode($qrText ?? ('NAME: ' . $student->applicant_first_name . ' ' . $student->applicant_last_name . ', ENROLLMENT NO: ' . $student->applicant_enrollment_no . ', COURSE NAME: ' . $student->applicant_course)) }}"
+                            <img src="/qr?text={{ urlencode($qrText ?? ('NAME: ' . $student->applicant_first_name . ' ' . $student->applicant_last_name . ', ENROLLMENT NO: ' . $student->applicant_enrollment_no . ', COURSE NAME: ' . $student->applicant_course)) }}"
                                  alt="qr code" style="height: 100px; margin-left: 20px; margin-right: 10px; mix-blend-mode: multiply;">
                         @endif
 
@@ -162,7 +162,7 @@
                             {{-- Inline raster PNG: renders in browser, print AND the html2canvas JPG. --}}
                             <img src="data:image/png;base64,{{ $barcodeImg }}" alt="barcode" style="height: 60px; width: 220px;">
                         @else
-                            <img src="https://quickchart.io/barcode?type=code39&text={{ $barcodeValue ?? $student->applicant_enrollment_no }}" alt="barcode" style="height: 60px; width: 220px;">
+                            <img src="/barcode?type=code39&text={{ $barcodeValue ?? $student->applicant_enrollment_no }}" alt="barcode" style="height: 60px; width: 220px;">
                         @endif
                     </div>
                     <div>

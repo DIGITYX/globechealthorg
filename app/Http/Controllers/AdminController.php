@@ -2671,6 +2671,17 @@ class AdminController extends Controller
                 "files" => $files,
                 "decided_at" => ($row->approved_at ?? $row->rejected_at)?->timezone("Asia/Kolkata")->format("d M Y, h:i A"),
                 "received_at" => $row->created_at?->timezone("Asia/Kolkata")->format("d M Y, h:i A"),
+                // What the applicant says they paid, for the office to check against
+                // the bank before approving. The amount comes from the fee settings,
+                // never from the form.
+                "payment_required" => (bool) $row->payment_required,
+                "payment_amount" => $row->payment_required ? (float) $row->payment_amount : null,
+                "payment_mode" => $row->payment_mode === "qr" ? "UPI / QR" : ($row->payment_mode ? "Bank transfer" : null),
+                "payment_reference" => $row->payment_reference,
+                "payment_bank" => $row->payment_bank,
+                "payment_date" => $row->payment_date?->format("d M Y"),
+                "payment_proof" => $row->payment_screenshot ? route("download-membership-payment", $row->id) : null,
+                "payment_verified_at" => $row->payment_verified_at?->timezone("Asia/Kolkata")->format("d M Y, h:i A"),
             ];
         });
 
@@ -2770,6 +2781,21 @@ class AdminController extends Controller
         }
 
         return response()->download($disk->path($file["path"]), $file["name"] ?? basename($file["path"]));
+    }
+
+    /** The payment screenshot or receipt an applicant uploaded. Admin only. */
+    public function DownloadMembershipPayment($id)
+    {
+        $submission = \App\Models\MembershipSubmission::findOrFail($id);
+        $disk = \Illuminate\Support\Facades\Storage::disk("public");
+        if (!$submission->payment_screenshot || !$disk->exists($submission->payment_screenshot)) {
+            abort(404, "Payment proof not found.");
+        }
+
+        return response()->download(
+            $disk->path($submission->payment_screenshot),
+            $submission->reference . "-payment." . pathinfo($submission->payment_screenshot, PATHINFO_EXTENSION)
+        );
     }
 
     public function UpdateAhaEdgeImage(Request $request)

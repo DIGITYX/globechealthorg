@@ -596,6 +596,7 @@ Route::middleware("auth:admin")->group(function () {
     Route::post("toggle-membership-submission-read", "ToggleMembershipSubmissionRead")->name("toggle-membership-submission-read");
     Route::post("update-membership-submission-status", "UpdateMembershipSubmissionStatus")->name("update-membership-submission-status");
     Route::get("download-membership-file/{id}/{field}", "DownloadMembershipFile")->name("download-membership-file");
+    Route::get("download-membership-payment/{id}", "DownloadMembershipPayment")->name("download-membership-payment");
 
     // Institute Zone → online affiliation: the applications pane and its review
     // actions (approving one creates the institute, so it appears in View

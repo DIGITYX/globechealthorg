@@ -15559,10 +15559,31 @@ function dsFormatDisplay(dateStr) {
                 membershipDetailRow('Mobile', '<a href="tel:' + esc(r.mobile) + '">' + esc(r.mobile) + '</a>') +
                 '<h6 class="fw-bold text-capitalize mt-3 mb-2" style="color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-list-check me-2"></i>Submitted details</h6>' +
                 (fields || '<p class="text-muted fze mb-0">No additional details were submitted.</p>') +
+                membershipPaymentHtml(r) +
                 '<h6 class="fw-bold text-capitalize mt-3 mb-2" style="color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-paperclip me-2"></i>Documents</h6>' + docs +
                 '<small class="text-muted fze d-block mt-2">Submitted ' + esc(r.received_at) + ' (IST)' +
                 (r.decided_at ? ' · Decided ' + esc(r.decided_at) + ' (IST)' : '') + '</small>' +
                 (r.admin_note ? '<div class="alert alert-secondary fze mt-3 mb-0"><b>Admin note:</b><br>' + esc(r.admin_note).replace(/\n/g, '<br>') + '</div>' : '');
+        }
+
+        // What the applicant says they paid. The office checks this against the bank
+        // before approving; nothing here is taken on trust. Categories with no fee
+        // set show nothing at all.
+        function membershipPaymentHtml(r) {
+            if (!r.payment_required) return '';
+            const money = Number(r.payment_amount || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            return '<h6 class="fw-bold text-capitalize mt-3 mb-2" style="color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-cash-coin me-2"></i>Fee &amp; payment</h6>' +
+                membershipDetailRow('Fee for this category', '<span class="fw-bold">&#8377;' + esc(money) + '</span>') +
+                membershipDetailRow('Paid by', r.payment_mode ? esc(r.payment_mode) : '<span class="text-muted">not stated</span>') +
+                membershipDetailRow('Reference number', r.payment_reference ? esc(r.payment_reference) : '<span class="text-muted">not stated</span>') +
+                membershipDetailRow('Bank / UPI app', r.payment_bank ? esc(r.payment_bank) : '<span class="text-muted">not stated</span>') +
+                membershipDetailRow('Date of payment', r.payment_date ? esc(r.payment_date) : '<span class="text-muted">not stated</span>') +
+                membershipDetailRow('Proof', r.payment_proof
+                    ? '<a href="' + esc(r.payment_proof) + '" class="btn btn-sm btn-outline-secondary py-0"><i class="bi bi-download me-1"></i>Download</a>'
+                    : '<span class="text-danger">not uploaded</span>') +
+                membershipDetailRow('Checked against the bank', r.payment_verified_at
+                    ? '<span class="text-success">' + esc(r.payment_verified_at) + '</span>'
+                    : '<span class="text-muted">not yet</span>');
         }
 
         function applyMembershipLock(sub) {

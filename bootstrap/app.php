@@ -94,9 +94,17 @@ return Application::configure(basePath: dirname(__DIR__))
                 ], 419);
             }
 
+            // The forms here name their fields admin-password, center-password
+            // and so on, so an exact list would miss them and flash a password
+            // into the session. Drop anything whose name looks like a secret.
+            $secret = array_values(array_filter(
+                array_keys($request->all()),
+                fn ($key) => (bool) preg_match('/password|secret|token|otp|cvv|captcha/i', (string) $key)
+            ));
+
             return redirect()
                 ->back()
-                ->withInput($request->except(['password', 'password_confirmation', '_token']))
+                ->withInput($request->except($secret))
                 ->with('failed', $message)
                 ->with('error', $message);
         });

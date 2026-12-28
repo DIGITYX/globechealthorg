@@ -513,6 +513,12 @@ class HomeController extends Controller
     {
         return view('become-a-member', [
             'content' => MembershipContent::content(MembershipContent::PAGE_BECOME),
+            // Fees per category, so the form knows whether to ask for payment at all.
+            // Every category is blank until the office fills them in under
+            // Membership -> membership settings, and the form then behaves as before.
+            'fees' => \App\Support\Membership::feeTable(),
+            'payNote' => \App\Support\Membership::paymentNote(),
+            'bank' => \App\Models\BankDetail::first(),
         ]);
     }
 
@@ -698,6 +704,19 @@ class HomeController extends Controller
             $requirements[$key] = 'nullable|file|mimes:pdf,jpg,jpeg,png|max:5120';
         }
 
+        // Payment is asked for only when the office has set a fee for the chosen
+        // category (Membership -> membership settings). The amount itself is never
+        // taken from the form; it is read from the settings when the row is written.
+        $feeDue = \App\Support\Membership::fee((string) $request->input('category'));
+        $feeDue = ($feeDue !== null && $feeDue > 0) ? $feeDue : null;
+        if ($feeDue !== null) {
+            $requirements['payment_mode'] = 'required|in:qr,bank_transfer';
+            $requirements['payment_reference'] = 'required|string|max:100';
+            $requirements['payment_date'] = 'required|date|before_or_equal:today';
+            $requirements['payment_bank'] = 'nullable|string|max:255';
+            $requirements['payment_screenshot'] = 'required|file|mimes:pdf,jpg,jpeg,png|max:5120';
+        }
+
         $data = $request->validate($requirements, [
             'name.required' => 'Please enter your full name.',
             'email.required' => 'Please enter your email address.',
@@ -715,6 +734,13 @@ class HomeController extends Controller
             'idFile.required' => 'Please upload your identity proof document.',
             'idFile.mimes' => 'Uploaded documents must be PDF, JPG, JPEG or PNG files.',
             'idFile.max' => 'Each document must not be larger than 5 MB.',
+            'payment_mode.required' => 'Please choose how you paid the membership fee.',
+            'payment_reference.required' => 'Please enter the UPI / transaction reference number.',
+            'payment_date.required' => 'Please enter the date you paid.',
+            'payment_date.before_or_equal' => 'The payment date cannot be in the future.',
+            'payment_screenshot.required' => 'Please upload the payment screenshot or receipt.',
+            'payment_screenshot.mimes' => 'The payment proof must be a PDF, JPG, JPEG or PNG file.',
+            'payment_screenshot.max' => 'The payment proof must not be larger than 5 MB.',
         ]);
 
         $files = [];
@@ -730,7 +756,15 @@ class HomeController extends Controller
             ];
         }
 
-        $payload = $this->membershipPayload($request->except(array_merge($fileKeys, ['_token'])));
+        // The payment proof goes to its own column, not into the documents bundle,
+        // and the payment fields are not repeated in the payload JSON.
+        $proofPath = ($feeDue !== null && $request->hasFile('payment_screenshot'))
+            ? $request->file('payment_screenshot')->store('membership/payments', 'public')
+            : null;
+
+        $payload = $this->membershipPayload($request->except(array_merge($fileKeys, [
+            '_token', 'payment_mode', 'payment_reference', 'payment_date', 'payment_bank', 'payment_screenshot',
+        ])));
 
         $submission = MembershipSubmission::create([
             'type' => MembershipSubmission::TYPE_MEMBERSHIP,
@@ -745,6 +779,13 @@ class HomeController extends Controller
             'is_read' => false,
             'payload' => $payload,
             'files' => $files ?: null,
+            'payment_required' => $feeDue !== null,
+            'payment_amount' => $feeDue,
+            'payment_mode' => $data['payment_mode'] ?? null,
+            'payment_reference' => isset($data['payment_reference']) ? trim($data['payment_reference']) : null,
+            'payment_bank' => isset($data['payment_bank']) ? trim((string) $data['payment_bank']) : null,
+            'payment_date' => $data['payment_date'] ?? null,
+            'payment_screenshot' => $proofPath,
         ]);
 
         \App\Support\FormNotifier::submitted('membership application', [
@@ -754,6 +795,9 @@ class HomeController extends Controller
             'City / state' => trim(($submission->city ?? '') . ', ' . ($submission->state ?? ''), ', '),
             'Mobile' => $submission->mobile,
             'Email' => $submission->email,
+            'Fee claimed paid' => $submission->payment_required
+                ? (number_format((float) $submission->payment_amount, 2) . ' by ' . ($submission->payment_mode === 'qr' ? 'UPI / QR' : 'bank transfer') . ', ref ' . $submission->payment_reference)
+                : 'no fee set for this category',
         ], $submission->email, $submission->name, $submission->reference);
 
         return response()->json([

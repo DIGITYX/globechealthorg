@@ -105,6 +105,14 @@ const FLOW=[]; /* process steps are server-rendered */
    r: required, o: options, w: grid width ("full"), show: [fieldName, value] (conditional)  */
 const L=s=>s.split("|");
 const IMG="image/jpeg,image/png",DOC=".pdf,.jpg,.jpeg,.png";
+/* Fees per category, set by the office. A category with no fee shows no payment
+   step at all, so the form behaves exactly as it did before any fee existed. */
+const FEES=@json($fees ?? []);
+const PAY_NOTE=@json($payNote ?? '');
+const BANK=@json($bank ? ['holder'=>$bank->holder_name,'bank'=>$bank->bank_name,'ifsc'=>$bank->ifsc_code,'account'=>$bank->account_number,'qr'=>$bank->qr_image ? asset('storage/'.$bank->qr_image) : ''] : null);
+const feeNow=()=>{const c=document.querySelector('[name=category]');const f=c?FEES[c.value]:null;return (f===null||f===undefined||f==="")?null:Number(f)};
+const feeDue=()=>{const f=feeNow();return (f!==null&&f>0)?f:null};
+
 const STEPS=[
 {n:"Applicant & Category",d:"Tell us who you are and which membership suits you.",f:[
  {k:"applicantType",l:"Applicant Type",t:"select",r:1,o:L("Individual|Student|Professional|Faculty / Educator|Trainer|Consultant|Researcher|Entrepreneur|Volunteer / Community Contributor|Organisation / Institution|Corporate / Industry|Other")},
@@ -163,7 +171,15 @@ const STEPS=[
  {k:"consultAreas",l:"Area of Consultancy",t:"check",w:"full",show:["consultant","Yes"],o:L("Academic|Healthcare|Allied Healthcare|Skill Development|Training|Career|Industry|Research|Digital / Technology|Marketing|International Career / Education|Legal / Compliance|Other")},
  {k:"consultProfile",l:"Consultant Profile / Experience",t:"area",w:"full",show:["consultant","Yes"]},
  {note:"Detailed consultant application should be submitted through the separate Join as a Consultant form.",show:["consultant","Yes"]}]},
-{n:"Declaration & Consent",d:"Almost done. Please confirm and submit.",f:[
+{n:"Payment & Declaration",d:"Almost done. Please confirm and submit.",f:[
+ {sec:"Membership Fee"},
+ {payinfo:1},
+ {k:"payment_mode",l:"How did you pay?",t:"radio",r:1,w:"full",showFee:1,ov:[["qr","UPI / QR"],["bank_transfer","Bank transfer"]]},
+ {k:"payment_reference",l:"UPI / Transaction reference number",t:"text",r:1,showFee:1},
+ {k:"payment_date",l:"Date of payment",t:"date",r:1,showFee:1},
+ {k:"payment_bank",l:"Bank / UPI app used",t:"text",showFee:1},
+ {k:"payment_screenshot",l:"Payment screenshot or receipt",h:"PDF / JPG / JPEG / PNG, max 5 MB.",t:"file",r:1,showFee:1,acc:DOC,max:5},
+ {sec:"Declaration & Consent"},
  {k:"commPref",l:"Preferred Communication Method",t:"radio",o:L("Email|Phone|WhatsApp|Any of the above")},
  {k:"prefLang",l:"Preferred Language",t:"radio",o:L("English|Bengali|Hindi|Other")},
  {k:"decl",t:"consent",r:1,w:"full",l:"I hereby declare that the information provided by me in this membership application is true, accurate, and complete to the best of my knowledge. I understand that {{ org_short('GAHSC') }} may request supporting documents or clarification for verification purposes.",m:"Please accept the declaration"},
@@ -179,13 +195,14 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 function field(f){
   if(f.sec)return`<div class="sec">${f.sec}</div>`;
   if(f.note)return`<div class="note full cond-wrap" ${f.show?`data-show="${f.show[0]}|${f.show[1]}"`:""}>${f.note}</div>`;
-  const cond=f.show?` cond" data-show="${f.show[0]}|${f.show[1]}`:"";
+  if(f.payinfo)return`<div class="note full cond-wrap" data-show-fee="1" id="payinfo"></div>`;
+  const cond=f.show?` cond" data-show="${f.show[0]}|${f.show[1]}`:(f.showFee?` cond" data-show-fee="1`:"");
   const lab=`<label class="lb" for="${f.k}">${f.l||""}${f.r?' <span class="rq">*</span>':""}${f.h?`<span class="hint">${f.h}</span>`:""}</label>`;
   let c="";
   switch(f.t){
    case"select":c=`<select id="${f.k}" name="${f.k}"><option value="">Select…</option>${f.o.map(o=>`<option>${o}</option>`).join("")}</select>`;break;
    case"area":c=`<textarea id="${f.k}" name="${f.k}"></textarea>`;break;
-   case"radio":c=`<div class="opts">${f.o.map(o=>`<label class="opt"><input type="radio" name="${f.k}" value="${o}"><span>${o}</span></label>`).join("")}</div>`;break;
+   case"radio":c=`<div class="opts">${(f.ov||f.o.map(o=>[o,o])).map(([v,lb])=>`<label class="opt"><input type="radio" name="${f.k}" value="${v}"><span>${lb}</span></label>`).join("")}</div>`;break;
    case"check":c=`<div class="opts">${f.o.map(o=>`<label class="opt"><input type="checkbox" name="${f.k}" value="${o}"><span>${o}</span></label>`).join("")}</div>`;break;
    case"file":c=`<div class="upl" data-max="${f.max}" data-img="${f.img||""}"><b>Click to upload</b> or drag &amp; drop<span class="fn"></span><input type="file" name="${f.k}" id="${f.k}" accept="${f.acc}"></div>`;break;
    case"tags":c=`<div class="tagbox" id="tb_${f.k}"><input type="text" id="${f.k}" placeholder="Add a skill and press Enter"></div><div class="sugg">${f.o.map(o=>`<button type="button" data-tag="${o}">+ ${o}</button>`).join("")}</div><input type="hidden" name="${f.k}">`;break;
@@ -206,7 +223,24 @@ function show(i,sc=true){cur=i;$$(".step").forEach((s,j)=>s.classList.toggle("on
   $("#pb").style.width=(i/(STEPS.length)*100)+"%";$("#pct").textContent=`Step ${i+1} of ${STEPS.length}`;
   if(sc)$(".formcard").scrollIntoView({behavior:"smooth",block:"start"})}
 function cond(){$$("[data-show]").forEach(el=>{const[k,v]=el.dataset.show.split("|"),ch=document.querySelector(`[name=${k}]:checked`);const on=ch&&ch.value===v;el.classList.toggle("show",!!on);if(el.classList.contains("cond-wrap"))el.style.display=on?"block":"none";el.querySelectorAll("input,select,textarea").forEach(x=>x.disabled=!on)});
-  $$(".cond-wrap").forEach(el=>{if(!el.dataset.show)el.style.display="block"})}
+  // Payment fields follow the fee for the chosen category, not a radio button.
+  const due=feeDue();
+  $$("[data-show-fee]").forEach(el=>{
+    el.classList.toggle("show",due!==null);
+    if(el.classList.contains("cond-wrap"))el.style.display=due!==null?"block":"none";
+    el.querySelectorAll("input,select,textarea").forEach(x=>x.disabled=due===null);
+  });
+  const pi=$("#payinfo");
+  if(pi&&due!==null){
+    const amt=due.toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
+    pi.innerHTML=`<b>Membership fee for this category: &#8377;${amt}</b>`
+      +(BANK?`<div style="margin-top:8px">Pay by UPI / QR or bank transfer, then fill in the details below and upload the receipt.</div>`
+        +`<div style="margin-top:8px">${BANK.qr?`<img src="${esc(BANK.qr)}" alt="Payment QR code" style="max-height:200px;border:1px solid #e6d8c2;border-radius:12px;padding:6px;background:#fff">`:""}</div>`
+        +`<div style="margin-top:8px"><b>Account holder:</b> ${esc(BANK.holder||"—")}<br><b>Bank:</b> ${esc(BANK.bank||"—")}<br><b>IFSC:</b> ${esc(BANK.ifsc||"—")}<br><b>Account no:</b> ${esc(BANK.account||"—")}</div>`
+        :`<div style="margin-top:8px">Payment details are not published yet. Please contact the Council office before paying.</div>`)
+      +(PAY_NOTE?`<div style="margin-top:8px">${esc(PAY_NOTE)}</div>`:"");
+  }
+  $$(".cond-wrap").forEach(el=>{if(!el.dataset.show&&!el.dataset.showFee)el.style.display="block"})}
 $("#mf").addEventListener("change",e=>{cond();save()});$("#mf").addEventListener("input",save);cond();
 $("#mf").addEventListener("click",e=>{
   if(e.target.closest("[data-next]")){if(validate(cur))show(cur+1)}

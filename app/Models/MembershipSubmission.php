@@ -72,6 +72,14 @@ class MembershipSubmission extends Model
         'files',
         'approved_at',
         'rejected_at',
+        'payment_required',
+        'payment_amount',
+        'payment_mode',
+        'payment_reference',
+        'payment_bank',
+        'payment_date',
+        'payment_screenshot',
+        'payment_verified_at',
     ];
 
     protected $casts = [
@@ -80,6 +88,10 @@ class MembershipSubmission extends Model
         'is_read' => 'boolean',
         'approved_at' => 'datetime',
         'rejected_at' => 'datetime',
+        'payment_required' => 'boolean',
+        'payment_amount' => 'decimal:2',
+        'payment_date' => 'date',
+        'payment_verified_at' => 'datetime',
     ];
 
     public function statusLabel(): string
@@ -181,6 +193,10 @@ class MembershipSubmission extends Model
             'membership_no' => $this->membership_no,
             'review_note' => $this->review_note,
             'decided_at' => $decided ? $decided->timezone('Asia/Kolkata')->format('d M Y, h:i A') : null,
+            'payment_required' => (bool) $this->payment_required,
+            'payment_amount' => $this->payment_required ? (float) $this->payment_amount : null,
+            'payment_recorded' => (bool) $this->payment_screenshot,
+            'payment_verified' => (bool) $this->payment_verified_at,
         ];
     }
 }

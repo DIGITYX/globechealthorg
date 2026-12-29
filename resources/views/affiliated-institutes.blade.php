@@ -156,6 +156,25 @@
         #affiliated-institutes .row.g-4 .card:hover {
             transform: translateY(-4px);
         }
+        /* A finger needs 44px. The site's .btn / .form-select come out around
+           38px, so this page sets its own floor rather than inheriting one. */
+        #affiliated-institutes .form-select,
+        #affiliated-institutes .form-control,
+        #affiliated-institutes .btn {
+            min-height: 44px;
+        }
+        #affiliated-institutes a[href^="tel:"] {
+            display: inline-block;
+            min-height: 44px;
+            line-height: 44px;
+        }
+        @media (max-width: 575.98px) {
+            /* p-5 leaves only 264px of content on a 360px phone. */
+            #affiliated-institutes > .container-fluid {
+                padding-left: 1rem !important;
+                padding-right: 1rem !important;
+            }
+        }
     </style>
     @endsection
     <x-Footer />

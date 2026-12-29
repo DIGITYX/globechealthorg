@@ -32,7 +32,12 @@
                             <div class="row g-3 align-items-end">
                                 <div class="col-md-3">
                                     <label for="locator-state" class="form-label text-capitalize fze main-font font-500">state</label>
-                                    <select class="form-select shadow-none fze main-font" id="locator-state" name="state" onchange="this.form.submit()">
+                                    {{-- No auto-submit on change: in Firefox a
+                                         <select> fires change on every arrow
+                                         key, so a keyboard user would reload
+                                         the page state by state. The Search
+                                         button is the only submit. --}}
+                                    <select class="form-select shadow-none fze main-font" id="locator-state" name="state">
                                         <option value="">All states</option>
                                         @foreach($states as $stateOption)
                                             <option value="{{ $stateOption }}" @selected($state === $stateOption)>{{ $stateOption }}</option>
@@ -41,8 +46,8 @@
                                 </div>
                                 <div class="col-md-3">
                                     <label for="locator-district" class="form-label text-capitalize fze main-font font-500">district</label>
-                                    <select class="form-select shadow-none fze main-font" id="locator-district" name="district" @disabled(empty($districts)) onchange="this.form.submit()">
-                                        <option value="">{{ $state === null ? 'Choose a state first' : (empty($districts) ? 'No district recorded' : 'All districts') }}</option>
+                                    <select class="form-select shadow-none fze main-font" id="locator-district" name="district" @disabled(empty($districts))>
+                                        <option value="">{{ $state === null ? 'Pick a state, then Search' : (empty($districts) ? 'No district recorded' : 'All districts') }}</option>
                                         @foreach($districts as $districtOption)
                                             <option value="{{ $districtOption }}" @selected($district === $districtOption)>{{ $districtOption }}</option>
                                         @endforeach

@@ -89,6 +89,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 
 class AdminController extends Controller
@@ -6072,6 +6073,19 @@ class AdminController extends Controller
         return AddInstitute::nextInstituteCode();
     }
 
+    /**
+     * An empty text box means "not recorded", not an empty string.
+     *
+     * The locator builds its dropdowns from DISTINCT values, so a stored "" and
+     * a stored NULL would otherwise be two different "no district" entries.
+     */
+    private function blankToNull($value): ?string
+    {
+        $value = trim((string) $value);
+
+        return $value === '' ? null : $value;
+    }
+
     public function Addinstitute(Request $request)
     {
         $request->validate(
@@ -6081,6 +6095,13 @@ class AdminController extends Controller
                 "institute-date" => "required|date_format:d/m/Y",
                 "institute-phone" => "nullable|unique:add_institute,institute_phone",
                 "institute-address" => "nullable|string",
+                // Searchable parts of the address, used by the public
+                // Affiliated Institutes locator. The state must be a real
+                // state/UT so the locator's dropdown cannot grow a misspelling.
+                "institute-state" => ["nullable", "string", Rule::in(\App\Support\IndiaGeo::states())],
+                "institute-district" => "nullable|string|max:120",
+                "institute-city" => "nullable|string|max:120",
+                "institute-pin" => "nullable|digits:6",
                 "institute-logo" => "nullable|mimes:jpg,png,jpeg|max:1024",
                 "institute-years" => "nullable|integer|in:1,2,3,5,10",
                 "institute-password" => "required|min:8|regex:/[a-z]/|regex:/[A-Z]/|regex:/[0-9]/",
@@ -6157,6 +6178,10 @@ class AdminController extends Controller
             "institute_logo" => $logoPath,
             "institute_phone" => $request["institute-phone"] ?? null,
             "institute_address" => $request["institute-address"] ?? null,
+            "institute_state" => \App\Support\IndiaGeo::normaliseState($request["institute-state"] ?? null),
+            "institute_district" => $this->blankToNull($request["institute-district"] ?? null),
+            "institute_city" => $this->blankToNull($request["institute-city"] ?? null),
+            "institute_pin" => $this->blankToNull($request["institute-pin"] ?? null),
             "institute_years" => $request->filled('institute-years') ? $request['institute-years'] : null,
             "institute_status" => 'active',
             "center_fee_type" => $request["center-fee-type"] ?? null,
@@ -6204,6 +6229,11 @@ class AdminController extends Controller
             "institute-date" => "required|date",
             "institute-years" => "nullable|integer|in:1,2,3,5,10",
             "password" => "nullable|min:8|regex:/[a-z]/|regex:/[A-Z]/|regex:/[0-9]/",
+            // Searchable parts of the address — see Addinstitute().
+            "institute-state" => ["nullable", "string", Rule::in(\App\Support\IndiaGeo::states())],
+            "institute-district" => "nullable|string|max:120",
+            "institute-city" => "nullable|string|max:120",
+            "institute-pin" => "nullable|digits:6",
             "institute-logo" => "nullable|mimes:jpg,png,jpeg|max:1024",
             "center-fee-type" => "nullable|in:center1,center2,center3",
             "new-old-fee-type" => "nullable|in:old_fee1,old_fee2,old_fee3",
@@ -6268,6 +6298,10 @@ class AdminController extends Controller
             "institute_logo" => $logoPath,
             "institute_phone" => $request["institute-phone"] ?? null,
             "institute_address" => $request["institute-address"] ?? null,
+            "institute_state" => \App\Support\IndiaGeo::normaliseState($request["institute-state"] ?? null),
+            "institute_district" => $this->blankToNull($request["institute-district"] ?? null),
+            "institute_city" => $this->blankToNull($request["institute-city"] ?? null),
+            "institute_pin" => $this->blankToNull($request["institute-pin"] ?? null),
             "institute_years" => $request->filled('institute-years') ? $request['institute-years'] : $institute->institute_years,
             "center_fee_type" => $request["center-fee-type"] ?? null,
             "old_fee_type" => $request["new-old-fee-type"] ?? null,

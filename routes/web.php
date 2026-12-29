@@ -1413,6 +1413,8 @@ Route::get("study-notes", [\App\Http\Controllers\StudyNotesController::class, "i
 Route::get("study-notes/{slug}", [\App\Http\Controllers\StudyNotesController::class, "show"])->where('slug', '[a-z0-9-]+')->name("study-notes.show");
 Route::get("department-courses/{department}", [HomeController::class, "DepartmentCourses"])->name("department-courses");
 Route::get("partners", [HomeController::class, "AllPartners"])->name("all-partners");
+// Public centre locator (navbar: Institute Zone -> affiliated institutes).
+Route::get("affiliated-institutes", [HomeController::class, "AffiliatedInstitutes"])->name("affiliated-institutes");
 Route::get("videos", [HomeController::class, "videos"])->name("youtube-videos");
 Route::get("contact-us", [HomeController::class, "ContactUs"])->name("contact-us");
 Route::post("contact-message", [HomeController::class, "StoreContactMessage"])->name("save-contact-message")->middleware("throttle:10,1");

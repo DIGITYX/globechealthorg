@@ -156,12 +156,16 @@
                             // AboutUsContent::instituteZonePages() so every
                             // link targets its admin-editable content page
                             // (same pattern as the Academics / Student Support
-                            // / Media dropdowns). "online affiliation" is now
-                            // its own page (instituteZonePages()), so only
-                            // "affiliated institutes" stays a placeholder, kept
-                            // at its original position in the list.
-                            $instituteZonePlaceholders = [
-                                'affiliation-process' => 'affiliated institutes',
+                            // / Media dropdowns). "affiliated institutes" is
+                            // the public centre locator and keeps its original
+                            // position in the list, after "affiliation
+                            // process"; nothing in this dropdown is a dead
+                            // placeholder any more.
+                            $instituteZoneExtras = [
+                                'affiliation-process' => [
+                                    'linkName' => 'affiliated institutes',
+                                    'linkAddress' => route('affiliated-institutes'),
+                                ],
                             ];
                             $instituteZoneItems = [];
                             foreach (\App\Models\AboutUsContent::instituteZonePages() as $zonePageKey => $zonePageCfg) {
@@ -172,11 +176,8 @@
                                 ];
 
                                 $zoneSlug = preg_replace('/^institute-zone-/', '', $zonePageKey);
-                                if (isset($instituteZonePlaceholders[$zoneSlug])) {
-                                    $instituteZoneItems[] = [
-                                        'linkName' => $instituteZonePlaceholders[$zoneSlug],
-                                        'linkAddress' => 'javascript:void(0)',
-                                    ];
+                                if (isset($instituteZoneExtras[$zoneSlug])) {
+                                    $instituteZoneItems[] = $instituteZoneExtras[$zoneSlug];
                                 }
                             }
                         @endphp

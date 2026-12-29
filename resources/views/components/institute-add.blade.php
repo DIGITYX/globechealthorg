@@ -40,6 +40,36 @@
                                 <textarea class="form-control shadow-none fze main-font" id="institute-address" name="institute-address" rows="2"></textarea>
                             </div>
                         </div>
+                        {{-- State / district / city / PIN are what the public
+                             "Affiliated Institutes" locator filters on. The
+                             address textarea above stays the full postal
+                             address; these four are the searchable parts of
+                             it. Leaving them blank only keeps the centre out
+                             of the locator's dropdowns — it is still listed
+                             and still found by the search box. --}}
+                        <div class="row">
+                            <div class="col-md-3 mb-3">
+                                <label for="institute-state" class="form-label text-capitalize fze main-font">state / UT</label>
+                                <select class="form-select shadow-none fze main-font" id="institute-state" name="institute-state">
+                                    <option value="">Not set</option>
+                                    @foreach(\App\Support\IndiaGeo::states() as $stateOption)
+                                        <option value="{{ $stateOption }}">{{ $stateOption }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label for="institute-district" class="form-label text-capitalize fze main-font">district</label>
+                                <input type="text" class="form-control shadow-none fze main-font" id="institute-district" name="institute-district" maxlength="120">
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label for="institute-city" class="form-label text-capitalize fze main-font">city / town</label>
+                                <input type="text" class="form-control shadow-none fze main-font" id="institute-city" name="institute-city" maxlength="120">
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label for="institute-pin" class="form-label text-capitalize fze main-font">PIN code</label>
+                                <input type="text" class="form-control shadow-none fze main-font" id="institute-pin" name="institute-pin" inputmode="numeric" maxlength="6" placeholder="6 digits">
+                            </div>
+                        </div>
                         <div class="row">
                             <div class="col-md-4 mb-3">
                                 <label for="institute-date" class="form-label text-capitalize fze main-font">start date <span class="text-danger">*</span></label>

@@ -249,6 +249,124 @@ class HomeController extends Controller
     }
 
     /**
+     * Affiliated Institutes — the public centre locator.
+     *
+     * Replaces the navbar's dead "affiliated institutes" placeholder. Filters
+     * in three ways, all optional and combinable:
+     *   state    — only states that actually have a listed centre are offered,
+     *              so the dropdown can never promise an empty result
+     *   district — districts recorded inside the chosen state
+     *   q        — free text over name, centre code, city, district, state, PIN
+     *              and the free-text address, so the search still works for
+     *              centres whose structured columns the office has not filled
+     *              in yet
+     *
+     * Only `institute_status = 'active'` centres are listed, and only the
+     * fields a prospective student needs: name, centre code, place, address,
+     * phone, logo. Nothing about the head of the institute (name, photo,
+     * Aadhaar, PAN) goes anywhere near this page, and neither does the
+     * institute's login email.
+     */
+    public function AffiliatedInstitutes(Request $request)
+    {
+        $listed = \App\Models\AddInstitute::query()->publiclyListed();
+
+        // Dropdown options come from the listed centres themselves.
+        $states = (clone $listed)
+            ->whereNotNull('institute_state')
+            ->where('institute_state', '<>', '')
+            ->distinct()
+            ->orderBy('institute_state')
+            ->pluck('institute_state')
+            ->all();
+
+        $state = \App\Support\IndiaGeo::normaliseState($request->query('state'));
+        $district = trim((string) $request->query('district'));
+        $q = trim((string) $request->query('q'));
+
+        // A state that has no listed centre is treated as "not chosen" rather
+        // than returning an empty page for a value the dropdown never offered.
+        if ($state !== null && !in_array($state, $states, true)) {
+            $state = null;
+        }
+
+        $districts = [];
+        if ($state !== null) {
+            $districts = (clone $listed)
+                ->where('institute_state', $state)
+                ->whereNotNull('institute_district')
+                ->where('institute_district', '<>', '')
+                ->distinct()
+                ->orderBy('institute_district')
+                ->pluck('institute_district')
+                ->all();
+
+            if ($district !== '' && !in_array($district, $districts, true)) {
+                $district = '';
+            }
+        } else {
+            $district = '';
+        }
+
+        $query = (clone $listed);
+
+        if ($state !== null) {
+            $query->where('institute_state', $state);
+        }
+
+        if ($district !== '') {
+            $query->where('institute_district', $district);
+        }
+
+        if ($q !== '') {
+            // escapeLike keeps a typed % or _ from turning into a wildcard.
+            $like = '%' . addcslashes($q, '%_\\') . '%';
+            $query->where(function ($inner) use ($like) {
+                foreach ([
+                    'institute_name',
+                    'institute_code',
+                    'institute_city',
+                    'institute_district',
+                    'institute_state',
+                    'institute_pin',
+                    'institute_address',
+                ] as $column) {
+                    $inner->orWhere($column, 'like', $like);
+                }
+            });
+        }
+
+        $institutes = $query
+            ->orderBy('institute_state')
+            ->orderBy('institute_district')
+            ->orderBy('institute_name')
+            ->get([
+                'id',
+                'institute_name',
+                'institute_code',
+                'institute_logo',
+                'institute_phone',
+                'institute_address',
+                'institute_state',
+                'institute_district',
+                'institute_city',
+                'institute_pin',
+            ]);
+
+        $totalListed = (clone $listed)->count();
+
+        return view('affiliated-institutes', compact(
+            'institutes',
+            'states',
+            'districts',
+            'state',
+            'district',
+            'q',
+            'totalListed'
+        ));
+    }
+
+    /**
      * Contact Us page.
      *
      * Everything it shows comes from Admin Info (Home menu → Admin Info):

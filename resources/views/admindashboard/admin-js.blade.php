@@ -7922,6 +7922,13 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
                     $('#edit-institute-email').val(inst.institute_email);
                     $('#edit-institute-phone').val(inst.institute_phone || '');
                     $('#edit-institute-address').val(inst.institute_address || '');
+                    // Searchable location — drives the public Affiliated
+                    // Institutes locator. A missing value leaves "Not set"
+                    // selected / the box empty, never the previous institute's.
+                    $('#edit-institute-state').val(inst.institute_state || '');
+                    $('#edit-institute-district').val(inst.institute_district || '');
+                    $('#edit-institute-city').val(inst.institute_city || '');
+                    $('#edit-institute-pin').val(inst.institute_pin || '');
                     var editDate = (displayStart || '');
                     if (editDate) {
                         var d = new Date(editDate);

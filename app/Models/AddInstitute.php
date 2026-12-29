@@ -13,6 +13,7 @@ class AddInstitute extends Authenticatable
         'institute_name', 'institute_email', 'institute_date',
         'institute_end_date', 'password', 'password_show', 'institute_code',
         'institute_logo', 'institute_phone', 'institute_address',
+        'institute_state', 'institute_district', 'institute_city', 'institute_pin',
         'institute_years', 'institute_status', 'center_fee_type',
         'old_fee_type', 'old_center_fee_type', 'fee_226_type',
         'head_name', 'head_aadhaar', 'head_pan', 'head_document', 'head_pic', 'head_position',
@@ -39,6 +40,37 @@ class AddInstitute extends Authenticatable
             : 10101;
 
         return sprintf('SDI%05d', $nextNumber);
+    }
+
+    /**
+     * Centres the public may be shown.
+     *
+     * `institute_status` is a string ('active' / 'inactive'), not a flag, so
+     * this is the one place that spelling lives. An expired affiliation is NOT
+     * filtered here: whether a lapsed centre should disappear from the public
+     * locator is the office's call, made by setting its status.
+     */
+    public function scopePubliclyListed($query)
+    {
+        return $query->where('institute_status', 'active');
+    }
+
+    /**
+     * Place of the centre for a public listing: the structured columns when
+     * the office has filled them in, otherwise nothing. Never falls back to the
+     * free-text address — that is printed separately and in full.
+     */
+    public function getLocationLineAttribute(): string
+    {
+        return collect([
+            $this->institute_city,
+            $this->institute_district,
+            $this->institute_state,
+            $this->institute_pin,
+        ])->map(fn ($part) => trim((string) $part))
+            ->filter()
+            ->unique()
+            ->implode(', ');
     }
 
     public function students()

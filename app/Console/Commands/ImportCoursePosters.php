@@ -55,8 +55,11 @@ class ImportCoursePosters extends Command
         $dryRun = (bool) $this->option('dry-run');
         $refresh = (bool) $this->option('refresh-images');
 
-        // Existing cards keep their place at the front of the row.
-        $baseOrder = (int) CourseContent::max('display_order');
+        // Cards not in the manifest (added by hand in the admin panel) keep
+        // whatever order they were given. Manifest entries normally carry an
+        // explicit rank; the fallback below only matters for an entry without
+        // one, and is stable across runs because it ignores imported rows.
+        $baseOrder = (int) CourseContent::whereNull('poster_key')->max('display_order');
 
         $created = $updated = $skipped = 0;
         $missingImages = [];
@@ -100,7 +103,9 @@ class ImportCoursePosters extends Command
                 'academic_course_id' => $course?->id,
                 'about_course' => $this->aboutLine($course, $poster),
                 'course_img_tags' => $this->imageTags($title, $course),
-                'display_order' => $baseOrder + $index + 1,
+                'display_order' => isset($poster['rank'])
+                    ? (int) $poster['rank']
+                    : $baseOrder + $index + 1,
             ];
 
             $needsImage = $refresh || !$card || !$card->course_img;

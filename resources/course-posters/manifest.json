@@ -4,51 +4,354 @@
         "",
         "file          the poster image, read from the --dir given to `php artisan courses:posters`",
         "key           stable id for the row, so re-running the import updates instead of duplicating",
+        "rank          position in the row; 2 is left free for the WBSCT&VE&SD poster, not supplied yet",
         "title         the card heading and the <h1> of its detail page",
         "course_id     create_courses.id this poster advertises; null when the course is not in the master yet",
         "poster_duration  the duration printed on the poster, kept only so a mismatch with the master is visible",
         "about         one-line summary; only used when course_id is null, otherwise it is built from the master row",
         "",
+        "Order: NIOS first by the owner's instruction, then by real admissions taken",
+        "(General Duty Assistant 3 months 1138, 6 months 350, Diploma in Nursing",
+        "Assistant 24, Nursing Assistant 16, then the ones with 1-3). Courses with no",
+        "admissions on record follow alphabetically, and the posters whose course is",
+        "not in the master come last because their pages carry the least detail.",
+        "",
         "Nothing here is invented: a linked card takes its duration, eligibility,",
         "overview, outcomes and careers from create_courses at render time."
     ],
     "posters": [
-        { "file": "22.jpg", "key": "bvoc-ott", "title": "Bachelor of Vocation in Operation Theatre Technology (B.Voc. OTT)", "course_id": null, "poster_duration": "3 Years + 6 months Internship", "about": "A three-year Bachelor of Vocation in Operation Theatre Technology with a six-month internship, as announced by the Council. This programme is not yet listed in the course master, so the syllabus and eligibility are not shown here." },
-        { "file": "23.jpg", "key": "gda-6m", "title": "General Duty Assistant (6 Months)", "course_id": 59, "poster_duration": "6 Months", "about": null },
-        { "file": "24.jpg", "key": "bvoc-mlt", "title": "Bachelor of Vocation in Medical Lab Technology (B.Voc. MLT)", "course_id": null, "poster_duration": "3 Years + 6 months Internship", "about": "A three-year Bachelor of Vocation in Medical Laboratory Technology with a six-month internship, as announced by the Council. This programme is not yet listed in the course master, so the syllabus and eligibility are not shown here." },
-        { "file": "25.jpg", "key": "bedside-assistant", "title": "Bedside Assistant", "course_id": 69, "poster_duration": "6 Months", "about": null },
-        { "file": "26.jpg", "key": "blood-bank-nursing", "title": "Blood Bank Nursing", "course_id": 98, "poster_duration": "12 Months", "about": null },
-        { "file": "27.jpg", "key": "blood-bank-technician", "title": "Blood Bank Technician", "course_id": 92, "poster_duration": "12 Months", "about": null },
-        { "file": "28.jpg", "key": "caretaker-training", "title": "Caretaker Training", "course_id": 2, "poster_duration": "3 Months", "about": null },
-        { "file": "29.jpg", "key": "ccct-critical-care", "title": "Certificate in Critical Care Technology (CCCT)", "course_id": null, "poster_duration": "1 Year + 3 months Internship", "about": "A one-year Certificate in Critical Care Technology with a three-month internship, as announced by the Council. This programme is not yet listed in the course master, so the syllabus and eligibility are not shown here." },
-        { "file": "30.jpg", "key": "cecgt-ecg-technician", "title": "Certified ECG Technician (CECGT)", "course_id": null, "poster_duration": "1 Year + 3 months Internship", "about": "A one-year Certified ECG Technician programme with a three-month internship, as announced by the Council. This programme is not yet listed in the course master, so the syllabus and eligibility are not shown here." },
-        { "file": "31.jpg", "key": "cmphw-certificate", "title": "Certificate in Multipurpose Health Worker", "course_id": 97, "poster_duration": "1 Year + 3 months Internship", "about": null },
-        { "file": "32.png", "key": "nios-session-admissions", "title": "NIOS Session Admissions — Community Health and Care of Elderly", "course_id": null, "poster_duration": "1 Year each", "about": "Admission announcement for two NIOS-accredited one-year programmes: Certificate in Community Health (CCH) and Certificate in Care of Elderly (CCE). Open the course catalogue for the full details of each." },
-        { "file": "33.jpg", "key": "cmlt-certificate", "title": "Certificate in Medical Laboratory Technology (CMLT)", "course_id": 100, "poster_duration": "1 Year + 3 months Internship", "about": null },
-        { "file": "34.jpg", "key": "cmsed-diploma", "title": "Diploma in Community Medical Services and Essential Drugs (CMS&ED)", "course_id": 142, "poster_duration": "2 Years + 6 months Internship", "about": null },
-        { "file": "35.jpg", "key": "cna-certificate", "title": "Certificate in Nursing Assistant (CNA)", "course_id": 93, "poster_duration": "1 Year + 3 months Internship", "about": null },
-        { "file": "36.jpg", "key": "cott-certificate", "title": "Certificate in Operation Theatre Technology (COTT)", "course_id": 122, "poster_duration": "1 Year + 3 months Internship", "about": null },
-        { "file": "37.jpg", "key": "crit-radiology-imaging", "title": "Certificate in Radiology & Imaging Technology (CRIT)", "course_id": null, "poster_duration": "1 Year + 3 months Internship", "about": "A one-year Certificate in Radiology and Imaging Technology with a three-month internship, as announced by the Council. This programme is not yet listed in the course master, so the syllabus and eligibility are not shown here." },
-        { "file": "38.jpg", "key": "dna-diploma", "title": "Diploma in Nursing Assistant (DNA)", "course_id": 160, "poster_duration": "2 Years + 6 months Internship", "about": null },
-        { "file": "39.jpg", "key": "early-child-care-education", "title": "Early Child Care & Education", "course_id": 90, "poster_duration": "12 Months", "about": null },
-        { "file": "40.jpg", "key": "gda-3m", "title": "General Duty Assistant (3 Months)", "course_id": 1, "poster_duration": "3 Months", "about": null },
-        { "file": "41.jpg", "key": "health-sanitary-inspector", "title": "Health & Sanitary Inspector", "course_id": 75, "poster_duration": "12 Months", "about": null },
-        { "file": "42.jpg", "key": "health-assistant", "title": "Health Assistant", "course_id": 96, "poster_duration": "12 Months", "about": null },
-        { "file": "43.jpg", "key": "health-information-management", "title": "Health Information Management", "course_id": 89, "poster_duration": "12 Months", "about": null },
-        { "file": "44.jpg", "key": "home-nursing", "title": "Home Nursing", "course_id": 65, "poster_duration": "6 Months", "about": null },
-        { "file": "45.jpg", "key": "homecare-nursing", "title": "Homecare Nursing", "course_id": 95, "poster_duration": "12 Months", "about": null },
-        { "file": "46.jpg", "key": "hospital-administration", "title": "Hospital Administration", "course_id": 88, "poster_duration": "12 Months", "about": null },
-        { "file": "47.jpg", "key": "hospital-equipment-management", "title": "Hospital Equipment Management", "course_id": 101, "poster_duration": "12 Months", "about": null },
-        { "file": "48.jpg", "key": "hospital-management", "title": "Hospital Management", "course_id": 99, "poster_duration": "12 Months", "about": null },
-        { "file": "49.jpg", "key": "hospital-nursing-midwifery", "title": "Hospital Nursing & Midwifery", "course_id": 94, "poster_duration": "12 Months", "about": null },
-        { "file": "50.jpg", "key": "medical-laboratory-technology", "title": "Medical Laboratory Technology", "course_id": 100, "poster_duration": "12 Months", "about": null },
-        { "file": "51.jpg", "key": "multi-purpose-health-worker", "title": "Multi-Purpose Health Worker", "course_id": 97, "poster_duration": "12 Months", "about": null },
-        { "file": "52.jpg", "key": "nursing-administration", "title": "Nursing Administration", "course_id": 91, "poster_duration": "12 Months", "about": null },
-        { "file": "53.jpg", "key": "nursing-assistant", "title": "Nursing Assistant", "course_id": 93, "poster_duration": "12 Months", "about": null },
-        { "file": "54.jpg", "key": "operation-theatre-technology", "title": "Operation Theatre Technology", "course_id": 122, "poster_duration": "12 Months", "about": null },
-        { "file": "55.jpg", "key": "ophthalmic-assistant", "title": "Ophthalmic Assistant", "course_id": null, "poster_duration": "12 Months", "about": "A twelve-month Ophthalmic Assistant programme, as announced by the Council. This programme is not yet listed in the course master, so the syllabus and eligibility are not shown here." },
-        { "file": "56.jpg", "key": "operation-theatre-technician", "title": "Operation Theatre Technician", "course_id": 122, "poster_duration": "6 Months", "about": null },
-        { "file": "57.jpg", "key": "pharmacy-assistant", "title": "Pharmacy Assistant", "course_id": 70, "poster_duration": "6 Months", "about": null },
-        { "file": "58.jpg", "key": "phlebotomy-technician", "title": "Phlebotomy Technician", "course_id": 68, "poster_duration": "6 Months", "about": null }
+        {
+            "file": "32.png",
+            "key": "nios-session-admissions",
+            "title": "NIOS Session Admissions — Community Health and Care of Elderly",
+            "course_id": null,
+            "poster_duration": "1 Year each",
+            "about": "Admission announcement for two NIOS-accredited one-year programmes: Certificate in Community Health (CCH) and Certificate in Care of Elderly (CCE). Open the course catalogue for the full details of each.",
+            "rank": 1
+        },
+        {
+            "file": "40.jpg",
+            "key": "gda-3m",
+            "title": "General Duty Assistant (3 Months)",
+            "course_id": 1,
+            "poster_duration": "3 Months",
+            "about": null,
+            "rank": 3
+        },
+        {
+            "file": "23.jpg",
+            "key": "gda-6m",
+            "title": "General Duty Assistant (6 Months)",
+            "course_id": 59,
+            "poster_duration": "6 Months",
+            "about": null,
+            "rank": 4
+        },
+        {
+            "file": "38.jpg",
+            "key": "dna-diploma",
+            "title": "Diploma in Nursing Assistant (DNA)",
+            "course_id": 160,
+            "poster_duration": "2 Years + 6 months Internship",
+            "about": null,
+            "rank": 5
+        },
+        {
+            "file": "35.jpg",
+            "key": "cna-certificate",
+            "title": "Certificate in Nursing Assistant (CNA)",
+            "course_id": 93,
+            "poster_duration": "1 Year + 3 months Internship",
+            "about": null,
+            "rank": 6
+        },
+        {
+            "file": "53.jpg",
+            "key": "nursing-assistant",
+            "title": "Nursing Assistant",
+            "course_id": 93,
+            "poster_duration": "12 Months",
+            "about": null,
+            "rank": 7
+        },
+        {
+            "file": "28.jpg",
+            "key": "caretaker-training",
+            "title": "Caretaker Training",
+            "course_id": 2,
+            "poster_duration": "3 Months",
+            "about": null,
+            "rank": 8
+        },
+        {
+            "file": "34.jpg",
+            "key": "cmsed-diploma",
+            "title": "Diploma in Community Medical Services and Essential Drugs (CMS&ED)",
+            "course_id": 142,
+            "poster_duration": "2 Years + 6 months Internship",
+            "about": null,
+            "rank": 9
+        },
+        {
+            "file": "37.jpg",
+            "key": "crit-radiology-imaging",
+            "title": "Certificate in Radiology & Imaging Technology (CRIT)",
+            "course_id": null,
+            "poster_duration": "1 Year + 3 months Internship",
+            "about": "A one-year Certificate in Radiology and Imaging Technology with a three-month internship, as announced by the Council. This programme is not yet listed in the course master, so the syllabus and eligibility are not shown here.",
+            "rank": 10
+        },
+        {
+            "file": "25.jpg",
+            "key": "bedside-assistant",
+            "title": "Bedside Assistant",
+            "course_id": 69,
+            "poster_duration": "6 Months",
+            "about": null,
+            "rank": 11
+        },
+        {
+            "file": "26.jpg",
+            "key": "blood-bank-nursing",
+            "title": "Blood Bank Nursing",
+            "course_id": 98,
+            "poster_duration": "12 Months",
+            "about": null,
+            "rank": 12
+        },
+        {
+            "file": "27.jpg",
+            "key": "blood-bank-technician",
+            "title": "Blood Bank Technician",
+            "course_id": 92,
+            "poster_duration": "12 Months",
+            "about": null,
+            "rank": 13
+        },
+        {
+            "file": "33.jpg",
+            "key": "cmlt-certificate",
+            "title": "Certificate in Medical Laboratory Technology (CMLT)",
+            "course_id": 100,
+            "poster_duration": "1 Year + 3 months Internship",
+            "about": null,
+            "rank": 14
+        },
+        {
+            "file": "31.jpg",
+            "key": "cmphw-certificate",
+            "title": "Certificate in Multipurpose Health Worker",
+            "course_id": 97,
+            "poster_duration": "1 Year + 3 months Internship",
+            "about": null,
+            "rank": 15
+        },
+        {
+            "file": "36.jpg",
+            "key": "cott-certificate",
+            "title": "Certificate in Operation Theatre Technology (COTT)",
+            "course_id": 122,
+            "poster_duration": "1 Year + 3 months Internship",
+            "about": null,
+            "rank": 16
+        },
+        {
+            "file": "39.jpg",
+            "key": "early-child-care-education",
+            "title": "Early Child Care & Education",
+            "course_id": 90,
+            "poster_duration": "12 Months",
+            "about": null,
+            "rank": 17
+        },
+        {
+            "file": "41.jpg",
+            "key": "health-sanitary-inspector",
+            "title": "Health & Sanitary Inspector",
+            "course_id": 75,
+            "poster_duration": "12 Months",
+            "about": null,
+            "rank": 18
+        },
+        {
+            "file": "42.jpg",
+            "key": "health-assistant",
+            "title": "Health Assistant",
+            "course_id": 96,
+            "poster_duration": "12 Months",
+            "about": null,
+            "rank": 19
+        },
+        {
+            "file": "43.jpg",
+            "key": "health-information-management",
+            "title": "Health Information Management",
+            "course_id": 89,
+            "poster_duration": "12 Months",
+            "about": null,
+            "rank": 20
+        },
+        {
+            "file": "44.jpg",
+            "key": "home-nursing",
+            "title": "Home Nursing",
+            "course_id": 65,
+            "poster_duration": "6 Months",
+            "about": null,
+            "rank": 21
+        },
+        {
+            "file": "45.jpg",
+            "key": "homecare-nursing",
+            "title": "Homecare Nursing",
+            "course_id": 95,
+            "poster_duration": "12 Months",
+            "about": null,
+            "rank": 22
+        },
+        {
+            "file": "46.jpg",
+            "key": "hospital-administration",
+            "title": "Hospital Administration",
+            "course_id": 88,
+            "poster_duration": "12 Months",
+            "about": null,
+            "rank": 23
+        },
+        {
+            "file": "47.jpg",
+            "key": "hospital-equipment-management",
+            "title": "Hospital Equipment Management",
+            "course_id": 101,
+            "poster_duration": "12 Months",
+            "about": null,
+            "rank": 24
+        },
+        {
+            "file": "48.jpg",
+            "key": "hospital-management",
+            "title": "Hospital Management",
+            "course_id": 99,
+            "poster_duration": "12 Months",
+            "about": null,
+            "rank": 25
+        },
+        {
+            "file": "49.jpg",
+            "key": "hospital-nursing-midwifery",
+            "title": "Hospital Nursing & Midwifery",
+            "course_id": 94,
+            "poster_duration": "12 Months",
+            "about": null,
+            "rank": 26
+        },
+        {
+            "file": "50.jpg",
+            "key": "medical-laboratory-technology",
+            "title": "Medical Laboratory Technology",
+            "course_id": 100,
+            "poster_duration": "12 Months",
+            "about": null,
+            "rank": 27
+        },
+        {
+            "file": "51.jpg",
+            "key": "multi-purpose-health-worker",
+            "title": "Multi-Purpose Health Worker",
+            "course_id": 97,
+            "poster_duration": "12 Months",
+            "about": null,
+            "rank": 28
+        },
+        {
+            "file": "52.jpg",
+            "key": "nursing-administration",
+            "title": "Nursing Administration",
+            "course_id": 91,
+            "poster_duration": "12 Months",
+            "about": null,
+            "rank": 29
+        },
+        {
+            "file": "56.jpg",
+            "key": "operation-theatre-technician",
+            "title": "Operation Theatre Technician",
+            "course_id": 122,
+            "poster_duration": "6 Months",
+            "about": null,
+            "rank": 30
+        },
+        {
+            "file": "54.jpg",
+            "key": "operation-theatre-technology",
+            "title": "Operation Theatre Technology",
+            "course_id": 122,
+            "poster_duration": "12 Months",
+            "about": null,
+            "rank": 31
+        },
+        {
+            "file": "57.jpg",
+            "key": "pharmacy-assistant",
+            "title": "Pharmacy Assistant",
+            "course_id": 70,
+            "poster_duration": "6 Months",
+            "about": null,
+            "rank": 32
+        },
+        {
+            "file": "58.jpg",
+            "key": "phlebotomy-technician",
+            "title": "Phlebotomy Technician",
+            "course_id": 68,
+            "poster_duration": "6 Months",
+            "about": null,
+            "rank": 33
+        },
+        {
+            "file": "24.jpg",
+            "key": "bvoc-mlt",
+            "title": "Bachelor of Vocation in Medical Lab Technology (B.Voc. MLT)",
+            "course_id": null,
+            "poster_duration": "3 Years + 6 months Internship",
+            "about": "A three-year Bachelor of Vocation in Medical Laboratory Technology with a six-month internship, as announced by the Council. This programme is not yet listed in the course master, so the syllabus and eligibility are not shown here.",
+            "rank": 34
+        },
+        {
+            "file": "22.jpg",
+            "key": "bvoc-ott",
+            "title": "Bachelor of Vocation in Operation Theatre Technology (B.Voc. OTT)",
+            "course_id": null,
+            "poster_duration": "3 Years + 6 months Internship",
+            "about": "A three-year Bachelor of Vocation in Operation Theatre Technology with a six-month internship, as announced by the Council. This programme is not yet listed in the course master, so the syllabus and eligibility are not shown here.",
+            "rank": 35
+        },
+        {
+            "file": "29.jpg",
+            "key": "ccct-critical-care",
+            "title": "Certificate in Critical Care Technology (CCCT)",
+            "course_id": null,
+            "poster_duration": "1 Year + 3 months Internship",
+            "about": "A one-year Certificate in Critical Care Technology with a three-month internship, as announced by the Council. This programme is not yet listed in the course master, so the syllabus and eligibility are not shown here.",
+            "rank": 36
+        },
+        {
+            "file": "30.jpg",
+            "key": "cecgt-ecg-technician",
+            "title": "Certified ECG Technician (CECGT)",
+            "course_id": null,
+            "poster_duration": "1 Year + 3 months Internship",
+            "about": "A one-year Certified ECG Technician programme with a three-month internship, as announced by the Council. This programme is not yet listed in the course master, so the syllabus and eligibility are not shown here.",
+            "rank": 37
+        },
+        {
+            "file": "55.jpg",
+            "key": "ophthalmic-assistant",
+            "title": "Ophthalmic Assistant",
+            "course_id": null,
+            "poster_duration": "12 Months",
+            "about": "A twelve-month Ophthalmic Assistant programme, as announced by the Council. This programme is not yet listed in the course master, so the syllabus and eligibility are not shown here.",
+            "rank": 38
+        }
     ]
 }

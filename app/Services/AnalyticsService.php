@@ -59,7 +59,20 @@ class AnalyticsService
     {
         $students = collect($this->students($centre));
         $end = Carbon::now('Asia/Kolkata')->startOfMonth();
-        $start = $end->copy()->subMonths($months - 1);
+        // $months = 0 asks for every month from the first admission on record,
+        // so an older intake is not simply missing from the chart.
+        if ($months < 1) {
+            $first = $students->pluck('month')->filter()->min();
+            $start = $first
+                ? Carbon::createFromFormat('Y-m-d', $first . '-01', 'Asia/Kolkata')->startOfMonth()
+                : $end->copy();
+            if ($start->gt($end)) {
+                $start = $end->copy();
+            }
+            $months = $start->diffInMonths($end) + 1;
+        } else {
+            $start = $end->copy()->subMonths($months - 1);
+        }
         $labels = [];
         for ($m = $start->copy(); $m->lte($end); $m->addMonth()) {
             $labels[$m->format('Y-m')] = $m->format('M y');

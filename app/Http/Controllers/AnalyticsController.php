@@ -10,7 +10,13 @@ use Illuminate\Support\Facades\Cache;
 /** Analytics dashboards: head office (everything) and study centre (own students only). */
 class AnalyticsController extends Controller
 {
-    public const PERIODS = [6 => 'Last 6 months', 12 => 'Last 12 months', 24 => 'Last 24 months', 36 => 'Last 36 months'];
+    /**
+     * 0 means every month from the first admission on record. Without it the
+     * chart could only reach back 36 months, so a centre's older intakes —
+     * and this council's first ones, from 2022 — were invisible at any
+     * setting.
+     */
+    public const PERIODS = [6 => 'Last 6 months', 12 => 'Last 12 months', 24 => 'Last 24 months', 36 => 'Last 36 months', 0 => 'All months'];
 
     public function admin(Request $request, AnalyticsService $svc)
     {

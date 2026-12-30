@@ -81,7 +81,7 @@
                     <div class="row g-4">
                         @forelse($institutes as $institute)
                             <div class="col-lg-4 col-md-6">
-                                <div class="card rounded-2 shadow-sm h-100 p-3" style="background-color: {{ brand('primary', '#7a0202') }}14; border: 1px solid {{ brand('primary', '#7a0202') }}40;">
+                                <div class="card rounded-2 shadow-sm h-100 p-3 d-flex flex-column" style="background-color: {{ brand('primary', '#7a0202') }}14; border: 1px solid {{ brand('primary', '#7a0202') }}40;">
                                     <div class="d-flex align-items-center mb-3">
                                         @if($institute->institute_logo)
                                             <img src="{{ asset('storage/' . $institute->institute_logo) }}"
@@ -107,9 +107,22 @@
                                     @endif
 
                                     @if($institute->institute_phone)
-                                        <p class="main-font fze mb-0">
+                                        <p class="main-font fze mb-2">
                                             <i class="bi bi-telephone-fill me-2" style="color: {{ brand('primary', '#7a0202') }};"></i>
                                             <a href="tel:{{ preg_replace('/[^0-9+]/', '', $institute->institute_phone) }}" class="text-decoration-none" style="color: inherit;">{{ $institute->institute_phone }}</a>
+                                        </p>
+                                    @endif
+
+                                    {{-- Affiliation period, straight from the centre's own record. --}}
+                                    @if($institute->institute_date || $institute->institute_end_date)
+                                        <p class="main-font fze text-muted mb-0 mt-auto pt-2">
+                                            <i class="bi bi-patch-check me-2" style="color: {{ brand('primary', '#7a0202') }};"></i>
+                                            @if($institute->institute_date)
+                                                Affiliated since {{ $institute->institute_date->format('M Y') }}
+                                            @endif
+                                            @if($institute->institute_end_date)
+                                                {{ $institute->institute_date ? '·' : '' }} valid to {{ $institute->institute_end_date->format('d M Y') }}
+                                            @endif
                                         </p>
                                     @endif
                                 </div>

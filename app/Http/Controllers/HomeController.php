@@ -406,6 +406,10 @@ class HomeController extends Controller
                 'institute_district',
                 'institute_city',
                 'institute_pin',
+                // Shown on the card: a prospective student can see the centre
+                // is affiliated now and until when.
+                'institute_date',
+                'institute_end_date',
             ]);
 
         $totalListed = (clone $listed)->count();

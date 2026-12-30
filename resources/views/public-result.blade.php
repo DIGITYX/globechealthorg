@@ -92,9 +92,9 @@
                                     <table class="table table-striped mb-0 main-font fze">
                                         <thead>
                                             <tr>
-                                                <th scope="col">Code</th>
+                                                <th scope="col" class="col-small">Code</th>
                                                 <th scope="col">Subject</th>
-                                                <th scope="col" class="text-end">Max</th>
+                                                <th scope="col" class="text-end col-small">Max</th>
                                                 <th scope="col" class="text-end col-secondary">Theory</th>
                                                 <th scope="col" class="text-end col-secondary">Practical</th>
                                                 <th scope="col" class="text-end">Total</th>
@@ -105,9 +105,9 @@
                                         <tbody>
                                             @foreach($semester['rows'] as $row)
                                                 <tr>
-                                                    <td>{{ $row->subject_code ?: '—' }}</td>
+                                                    <td class="col-small">{{ $row->subject_code ?: '—' }}</td>
                                                     <td>{{ $row->subject_name }}</td>
-                                                    <td class="text-end">{{ (int) $row->theory_max_marks + (int) $row->practical_max_marks }}</td>
+                                                    <td class="text-end col-small">{{ (int) $row->theory_max_marks + (int) $row->practical_max_marks }}</td>
                                                     <td class="text-end col-secondary">{{ $row->theory_marks }}</td>
                                                     <td class="text-end col-secondary">{{ $row->practical_marks }}</td>
                                                     <td class="text-end fw-semibold">{{ $row->total_marks }}</td>
@@ -118,8 +118,9 @@
                                         </tbody>
                                         <tfoot>
                                             <tr class="fw-bold">
-                                                <td colspan="2">Total</td>
-                                                <td class="text-end">{{ (int) $semester['max_total'] }}</td>
+                                                <td class="col-small">&nbsp;</td>
+                                                <td>Total</td>
+                                                <td class="text-end col-small">{{ (int) $semester['max_total'] }}</td>
                                                 <td class="col-secondary"></td>
                                                 <td class="col-secondary"></td>
                                                 <td class="text-end">{{ (int) $semester['obtained'] }}</td>
@@ -154,11 +155,15 @@
     <style>
         #public-result { background-color: {{ brand('soft', '#F9EFC8') }}; min-height: 100vh; }
         #public-result .form-control, #public-result .btn { min-height: 44px; }
+        /* On a phone the eight-column marksheet is cut back to what a student
+           actually reads: subject, total, grade and result. */
         @media (max-width: 767.98px) {
             #public-result .col-secondary { display: none; }
         }
         @media (max-width: 575.98px) {
             #public-result .container-fluid { padding: 1rem !important; }
+            #public-result .col-small { display: none; }
+            #public-result table { font-size: .82rem; }
         }
     </style>
     @endsection

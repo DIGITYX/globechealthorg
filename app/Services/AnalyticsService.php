@@ -134,6 +134,24 @@ class AnalyticsService
             return array_map(fn ($k) => round((float) ($m[$k] ?? 0), 2), $keys);
         };
 
+        // Documents issued: the ID cards and other files the document service
+        // logs, PLUS the marksheets the office actually approved in the old and
+        // 22-26 sections. Counting only student_documents showed 53 against
+        // 1,575 approved marksheets, which is why the figure looked wrong.
+        $documents = $monthly('student_documents', 'created_at');
+        foreach (['old_marksheet_semesters', 'old_marksheet_semesters_22_26', 'marksheet_semesters'] as $table) {
+            $rows = $monthly($table, 'approved_at', fn ($q) => $q->where('marksheet_status', 'approved'));
+            foreach ($rows as $i => $n) {
+                $documents[$i] += $n;
+            }
+        }
+        $marksheets = 0;
+        foreach (['old_marksheet_semesters', 'old_marksheet_semesters_22_26', 'marksheet_semesters'] as $table) {
+            if (Schema::hasTable($table)) {
+                $marksheets += DB::table($table)->where('marksheet_status', 'approved')->count();
+            }
+        }
+
         $days = [];
         $since = Carbon::now('Asia/Kolkata')->subDays(29)->startOfDay();
         $v = Schema::hasTable('visitor_logs')
@@ -148,10 +166,11 @@ class AnalyticsService
             'wallet_credit' => $monthly('wallet_transactions', 'created_at', fn ($q) => $q->where('type', 'credit'), 'SUM(amount)'),
             'wallet_debit' => $monthly('wallet_transactions', 'created_at', fn ($q) => $q->where('type', 'debit'), 'SUM(amount)'),
             'fees_collected' => $monthly('erp_receipts', 'paid_on', fn ($q) => $q->whereNull('cancelled_at'), 'SUM(amount)'),
-            'documents' => $monthly('student_documents', 'created_at'),
+            'documents' => $documents,
             'extra_kpi' => [
                 'wallet_balance' => Schema::hasTable('institute_wallets') ? (float) DB::table('institute_wallets')->sum('balance') : 0,
-                'documents_issued' => Schema::hasTable('student_documents') ? DB::table('student_documents')->count() : 0,
+                'documents_issued' => (Schema::hasTable('student_documents') ? DB::table('student_documents')->count() : 0) + $marksheets,
+                'marksheets_approved' => $marksheets,
                 'lms_learners_30d' => Schema::hasTable('lms_progress') ? DB::table('lms_progress')->where('last_opened_at', '>=', now('UTC')->subDays(30))->distinct()->count(DB::raw("CONCAT(student_source,'|',enrollment_no)")) : 0,
                 'class_joins_30d' => Schema::hasTable('online_class_attendance') ? DB::table('online_class_attendance')->where('first_joined_at', '>=', now('UTC')->subDays(30))->count() : 0,
                 'exam_attempts_30d' => Schema::hasTable('exam_attempts') ? DB::table('exam_attempts')->where('created_at', '>=', now('UTC')->subDays(30))->count() : 0,

@@ -455,10 +455,11 @@
                         @forelse($landingCourses as $course)
                         <div class="col p-2 pb-4">
                             <div class="card rounded-2 overflow-hidden shadow p-2" style="height: 55vh; background-color: {{ brand('primary', '#7a0202') }}24; border: 1px solid {{ brand('primary', '#7a0202') }}54;">
-                                <img loading="lazy" decoding="async" src="{{ asset('storage/' . $course->course_img) }}" class="courses-img mb-2 shadow-sm overflow-hidden rounded-2" alt="{{ $course->course_img_tags }}" onerror="this.onerror=null;this.src='{{ asset('assets/images/placeholder.jpg') }}';">
-                                <div class="card-body d-flex align-items-center rounded-2 w-100" style="background-color: {{ brand('primary', '#7a0202') }};">
+                                <img loading="lazy" decoding="async" src="{{ asset('storage/' . $course->cardImage) }}" class="courses-img mb-2 shadow-sm overflow-hidden rounded-2" alt="{{ $course->heading }}" onerror="this.onerror=null;this.src='{{ asset('assets/images/placeholder.jpg') }}';">
+                                <h3 class="fze font-500 main-font text-center mb-2 px-1" style="color: {{ brand('primary', '#7a0202') }};">{{ $course->heading }}</h3>
+                                <div class="card-body d-flex align-items-center rounded-2 w-100 mt-auto" style="background-color: {{ brand('primary', '#7a0202') }};">
                                     <a href="{{ route('course-detail', $course->id) }}" class="btn shadow-none web-btn-2 rounded-2 fze font-500 w-50 me-1">Explore</a>
-                                    <a href="{{ route('online-application') }}" class="btn shadow-none web-btn-2 rounded-2 fze font-500 w-50 ms-1">Apply Now</a>
+                                    <a href="{{ route('online-application', array_filter(['department' => $course->academicCourse->department ?? null, 'course' => $course->academicCourse->academic_course_name ?? null])) }}" class="btn shadow-none web-btn-2 rounded-2 fze font-500 w-50 ms-1">Apply Now</a>
                                 </div>
                             </div>
                         </div>

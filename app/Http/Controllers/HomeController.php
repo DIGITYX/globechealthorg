@@ -38,8 +38,11 @@ class HomeController extends Controller
                 $socialComponents[] = $socialComponent;
             }
         });
-        $landingCourses = CourseContent::orderBy("id", "desc")->take(4)->get();
-        $totalCourses = CourseContent::count();
+        // The same order as /courses: NIOS first, then WBSCT&VE&SD, then by how
+        // many students actually took the course. Newest-first showed whichever
+        // four posters happened to be imported last.
+        $landingCourses = CourseContent::listed()->with('academicCourse')->take(4)->get();
+        $totalCourses = CourseContent::where('is_visible', true)->count();
         $landingVideos = collect();   // old field, kept for views that still read it
         $landingStories = \App\Support\YoutubeChannel::stories(12);
         $landingTraingpartner = [];

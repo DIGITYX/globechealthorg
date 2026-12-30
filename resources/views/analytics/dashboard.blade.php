@@ -57,7 +57,8 @@
         <div class="col-lg-6"><div class="an-card"><h2>Centre wallet: top-ups and use (₹)</h2><div class="an-scroll"><div class="an-chart"><canvas id="an-wallet"></canvas></div></div></div></div>
         <div class="col-lg-6"><div class="an-card"><h2>Website visitors · last 30 days</h2><div class="an-chart"><canvas id="an-vis"></canvas></div></div></div>
         <div class="col-lg-6"><div class="an-card"><h2>Fees collected (ERP, ₹)</h2><div class="an-scroll"><div class="an-chart"><canvas id="an-fees"></canvas></div></div></div></div>
-        <div class="col-lg-6"><div class="an-card"><h2>Documents issued</h2><div class="an-scroll"><div class="an-chart"><canvas id="an-docs"></canvas></div></div></div></div>
+        <div class="col-lg-6"><div class="an-card"><h2>Documents issued</h2><div class="an-scroll"><div class="an-chart"><canvas id="an-docs"></canvas></div></div>
+            <p class="small text-muted mb-0 mt-2">ID cards and other files from the document service, plus every marksheet the office approved ({{ number_format($x['marksheets_approved'] ?? 0) }} so far).</p></div></div>
     @endunless
 </div>
 

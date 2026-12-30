@@ -16,7 +16,10 @@ class AnalyticsController extends Controller
      * and this council's first ones, from 2022 — were invisible at any
      * setting.
      */
-    public const PERIODS = [6 => 'Last 6 months', 12 => 'Last 12 months', 24 => 'Last 24 months', 36 => 'Last 36 months', 0 => 'All months'];
+    public const PERIODS = [0 => 'All months', 6 => 'Last 6 months', 12 => 'Last 12 months', 24 => 'Last 24 months', 36 => 'Last 36 months'];
+
+    /** All months, so every intake is on the chart without touching the filter. */
+    public const DEFAULT_PERIOD = 0;
 
     public function admin(Request $request, AnalyticsService $svc)
     {
@@ -33,8 +36,8 @@ class AnalyticsController extends Controller
 
     private function render(Request $request, AnalyticsService $svc, ?string $centre, string $back, string $backLabel)
     {
-        $months = (int) $request->query('months', 12);
-        $months = isset(self::PERIODS[$months]) ? $months : 12;
+        $months = (int) $request->query('months', self::DEFAULT_PERIOD);
+        $months = isset(self::PERIODS[$months]) ? $months : self::DEFAULT_PERIOD;
         $key = 'analytics:' . md5(($centre ?? '*') . '|' . $months);
         if ($request->boolean('refresh')) {
             Cache::forget($key);

@@ -62,6 +62,8 @@ class FellowshipController extends Controller
         $id = DB::table('fellows')->insertGetId($data + [
             'application_no' => Fellowship::newApplicationNo(), 'source' => 'admin',
             'photo' => $request->file('photo')->store('fellows', 'public'),
+            'signature' => $request->hasFile('signature') ? $request->file('signature')->store('fellows', 'public') : null,
+            'aadhaar_doc' => $request->hasFile('aadhaar_doc') ? $request->file('aadhaar_doc')->store('fellowship_docs', 'public') : null,
             'cv_document' => $request->hasFile('cv_document') ? $request->file('cv_document')->store('fellowship_docs', 'public') : null,
             'payment_mode' => 'none', 'status' => 'pending', 'created_by_type' => $actor[0], 'created_by' => $actor[1],
             'created_at' => now(), 'updated_at' => now(),
@@ -93,7 +95,7 @@ class FellowshipController extends Controller
     {
         $fellow = $this->find($id);
         $data = $this->validated($request, $fellow);
-        foreach (['photo' => 'fellows', 'cv_document' => 'fellowship_docs'] as $field => $dir) {
+        foreach (['photo' => 'fellows', 'signature' => 'fellows', 'aadhaar_doc' => 'fellowship_docs', 'cv_document' => 'fellowship_docs'] as $field => $dir) {
             if ($request->hasFile($field)) {
                 $data[$field] = $request->file($field)->store($dir, 'public');
                 if ($fellow->{$field} && str_starts_with($fellow->{$field}, $dir . '/')) {
@@ -264,7 +266,7 @@ class FellowshipController extends Controller
         ];
         $rules['mobile'] = ['nullable', 'regex:/^[0-9+\-\s]{10,15}$/'];   // the office may not have it
         $data = $request->validate($rules, [], Fellowship::applicantLabels() + ['conferred_on' => 'date of conferment']);
-        unset($data['photo'], $data['cv_document']);
+        $data = Fellowship::applicantColumns($data);
         $data['membership_no'] = trim((string) ($data['membership_no'] ?? ''));
         if (!$fellow) {
             $data['conferred_on'] = $data['conferred_on'] ?? now()->toDateString();

@@ -47,12 +47,14 @@ class FellowshipCentreController extends Controller
     {
         $inst = $this->institute();
         $data = $request->validate(Fellowship::applicantRules(true), [], Fellowship::applicantLabels());
-        unset($data['photo'], $data['cv_document']);
+        $data = Fellowship::applicantColumns($data);
         $fee = Fellowship::centreFee($inst, $data['fellowship_course'] ?? null);
         $id = DB::table('fellows')->insertGetId($data + [
             'application_no' => Fellowship::newApplicationNo(), 'source' => 'centre',
             'institute_id' => $inst->id, 'institute_name' => $inst->institute_name,
             'photo' => $request->file('photo')->store('fellows', 'public'),
+            'signature' => $request->hasFile('signature') ? $request->file('signature')->store('fellows', 'public') : null,
+            'aadhaar_doc' => $request->hasFile('aadhaar_doc') ? $request->file('aadhaar_doc')->store('fellowship_docs', 'public') : null,
             'cv_document' => $request->hasFile('cv_document') ? $request->file('cv_document')->store('fellowship_docs', 'public') : null,
             'fee_amount' => $fee, 'fellowship_type' => Fellowship::settings()['fellowship_type'],
             'status' => 'pending', 'created_by_type' => 'center', 'created_by' => $inst->id,

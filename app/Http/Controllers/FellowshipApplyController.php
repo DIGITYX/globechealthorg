@@ -30,7 +30,7 @@ class FellowshipApplyController extends Controller
         if (trim((string) $request->input('website')) !== '') {   // hidden field: only robots fill it
             abort(422);
         }
-        $rules = Fellowship::applicantRules(true) + [
+        $rules = Fellowship::applicantRules(true, true) + [
             'payment_mode' => 'required|in:qr,bank_transfer',
             'payment_ref' => 'required_if:payment_mode,bank_transfer|nullable|string|max:100',
             'payment_date' => 'required|date|before_or_equal:today|after_or_equal:' . now()->subMonths(3)->toDateString(),
@@ -47,12 +47,15 @@ class FellowshipApplyController extends Controller
             'declaration.accepted' => 'Please confirm that the details are true.',
             'cf-turnstile-response.required' => 'Please complete the "I am human" check.',
         ], Fellowship::applicantLabels() + ['payment_ref' => 'transaction ID / UTR', 'payment_date' => 'payment date', 'payment_proof' => 'payment screenshot']);
-        unset($data['photo'], $data['cv_document'], $data['payment_proof'], $data['declaration'], $data['cf-turnstile-response']);
+        unset($data['payment_proof']);
+        $data = Fellowship::applicantColumns($data);
 
         $appNo = Fellowship::newApplicationNo();
         $id = DB::table('fellows')->insertGetId($data + [
             'application_no' => $appNo, 'source' => 'online',
             'photo' => $request->file('photo')->store('fellows', 'public'),
+            'signature' => $request->hasFile('signature') ? $request->file('signature')->store('fellows', 'public') : null,
+            'aadhaar_doc' => $request->hasFile('aadhaar_doc') ? $request->file('aadhaar_doc')->store('fellowship_docs', 'public') : null,
             'cv_document' => $request->hasFile('cv_document') ? $request->file('cv_document')->store('fellowship_docs', 'public') : null,
             'payment_proof' => $request->file('payment_proof')->store('fellowship_docs', 'public'),
             'fee_amount' => Fellowship::courseFee($data['fellowship_course'] ?? null),

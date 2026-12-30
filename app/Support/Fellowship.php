@@ -258,19 +258,55 @@ class Fellowship
         return self::courseFee($course);
     }
 
-    /** Fields every application has (online, centre and admin forms). */
-    public static function applicantRules(bool $photoRequired): array
+    public const MARITAL_STATUSES = ['Unmarried', 'Married', 'Widowed', 'Divorced', 'Separated'];
+
+    public const CASTES = ['Unreserved' => 'General (GEN)', 'SC' => 'SC', 'ST' => 'ST', 'OBC' => 'OBC', 'EWS' => 'General – EWS'];
+
+    public const RELIGIONS = ['Hindu', 'Muslim', 'Christian', 'Sikh', 'Jain', 'Buddhist', 'Parsi', 'Jews', 'Others'];
+
+    public const NATIONALITIES = ['India' => 'Indian', 'Bangladesh' => 'Bangladeshi', 'Nepal' => 'Nepali', 'Others' => 'Others'];
+
+    public const BLOOD_GROUPS = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
+
+    /**
+     * Fields every application has (online, centre and admin forms).
+     *
+     * $strict is for the public website form, which asks for the same details as
+     * the New Student online admission form. The centre and admin forms share
+     * the same fields but leave them optional, so the office can still enter a
+     * fellow whose older record is incomplete.
+     */
+    public static function applicantRules(bool $photoRequired, bool $strict = false): array
     {
         $courses = self::courses()->all();
+        $need = fn (string $rest) => ($strict ? 'required|' : 'nullable|') . $rest;
 
         return [
             'name' => 'required|string|max:150',
-            'gender' => 'nullable|in:male,female,other',
-            'dob' => 'nullable|date|before:-18 years',
-            'email' => 'nullable|email|max:150',
+            'father_name' => $need('string|max:150'),
+            'mother_name' => $need('string|max:150'),
+            'gender' => ($strict ? 'required|' : 'nullable|') . 'in:male,female,other',
+            'dob' => ($strict ? 'required|' : 'nullable|') . 'date|before:-18 years',
+            'marital_status' => ($strict ? 'required|' : 'nullable|') . \Illuminate\Validation\Rule::in(self::MARITAL_STATUSES),
+            'caste' => ($strict ? 'required|' : 'nullable|') . \Illuminate\Validation\Rule::in(array_keys(self::CASTES)),
+            'religion' => ($strict ? 'required|' : 'nullable|') . \Illuminate\Validation\Rule::in(self::RELIGIONS),
+            'nationality' => ($strict ? 'required|' : 'nullable|') . \Illuminate\Validation\Rule::in(array_keys(self::NATIONALITIES)),
+            'physically_challenged' => ($strict ? 'required|' : 'nullable|') . 'in:YES,NO',
+            'blood_group' => ($strict ? 'required|' : 'nullable|') . \Illuminate\Validation\Rule::in(self::BLOOD_GROUPS),
+            'aadhaar_no' => [$strict ? 'required' : 'nullable', 'digits:12'],
+            'email' => ($strict ? 'required|' : 'nullable|') . 'email|max:150',
             'mobile' => ['required', 'regex:/^[0-9+\-\s]{10,15}$/'],
+            'whatsapp' => ['nullable', 'regex:/^[0-9+\-\s]{10,15}$/'],
+            'village' => $need('string|max:150'),
+            'post_office' => $need('string|max:150'),
+            'district' => $need('string|max:100'),
+            'city' => $need('string|max:100'),
+            'state' => $need('string|max:100'),
+            'pin_code' => [$strict ? 'required' : 'nullable', 'digits:6'],
             'address' => 'nullable|string|max:500',
             'photo' => [$photoRequired ? 'required' : 'nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'signature' => [$strict ? 'required' : 'nullable', 'image', 'mimes:jpg,jpeg,png', 'max:2048'],
+            'aadhaar_doc' => [$strict ? 'required' : 'nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:2048'],
             'cv_document' => 'nullable|file|mimes:pdf,jpg,jpeg,png|max:4096',
             'fellowship_course' => $courses ? ['required', \Illuminate\Validation\Rule::in($courses)] : 'nullable|string|max:200',
             'field' => 'required|string|max:200',
@@ -283,7 +319,33 @@ class Fellowship
 
     public static function applicantLabels(): array
     {
-        return ['field' => 'field of excellence', 'fellowship_course' => 'fellowship course', 'dob' => 'date of birth', 'cv_document' => 'CV / supporting document'];
+        return ['field' => 'field of excellence', 'fellowship_course' => 'fellowship course', 'dob' => 'date of birth',
+            'cv_document' => 'CV / supporting document', 'aadhaar_no' => 'Aadhaar number', 'aadhaar_doc' => 'Aadhaar card copy',
+            'father_name' => "father's name", 'mother_name' => "mother's name", 'pin_code' => 'PIN code',
+            'physically_challenged' => 'physically challenged', 'post_office' => 'post office'];
+    }
+
+    /**
+     * Turn the validated input into the columns of the fellows table: the file
+     * uploads and the raw Aadhaar number are taken out (only the last four
+     * digits are kept), and the postal parts are joined into one address line
+     * for the places that print it.
+     */
+    public static function applicantColumns(array $data): array
+    {
+        $aadhaar = preg_replace('/\D+/', '', (string) ($data['aadhaar_no'] ?? ''));
+        unset($data['photo'], $data['signature'], $data['aadhaar_doc'], $data['cv_document'], $data['aadhaar_no'],
+            $data['declaration'], $data['cf-turnstile-response'], $data['website']);
+        if ($aadhaar !== '') {
+            $data['aadhaar_last4'] = substr($aadhaar, -4);
+        }
+        $parts = array_filter([$data['village'] ?? null, $data['post_office'] ?? null, $data['city'] ?? null,
+            $data['district'] ?? null, $data['state'] ?? null, $data['pin_code'] ?? null], fn ($p) => trim((string) $p) !== '');
+        if ($parts && trim((string) ($data['address'] ?? '')) === '') {
+            $data['address'] = substr(implode(', ', $parts), 0, 500);
+        }
+
+        return $data;
     }
 
     /**

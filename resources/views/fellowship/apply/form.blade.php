@@ -18,7 +18,7 @@
                     <div class="card-body p-4">
                         @csrf
                         <div style="position:absolute;left:-9999px" aria-hidden="true"><label for="fw-website">Website</label><input id="fw-website" name="website" tabindex="-1" autocomplete="off"></div>
-                        @include('fellowship._fields', ['fellow' => null, 'fees' => $fees, 'feeNote' => 'Fellowship fee'])
+                        @include('fellowship._fields', ['fellow' => null, 'fees' => $fees, 'feeNote' => 'Fellowship fee', 'strict' => true])
 
                         <h3 class="h6 fw-bold mt-4 mb-3">Payment</h3>
                         <p class="small text-muted">Pay the fellowship fee shown above by UPI / QR or bank transfer, then give the details and upload the screenshot or receipt.</p>

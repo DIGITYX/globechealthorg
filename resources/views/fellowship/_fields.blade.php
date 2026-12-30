@@ -1,10 +1,15 @@
-{{-- Applicant details: the same on the online, centre and admin forms.
-     $fellow (object or null), $courses, optional $fees (course => fee), $feeNote. --}}
+{{-- Applicant details: the same on the online, centre and admin forms, and the
+     same set of details the New Student online admission form asks for.
+     $fellow (object or null), $courses, optional $fees (course => fee), $feeNote.
+     $strict marks the website form, where these details are required. --}}
 @php
     $v = fn ($k, $d = '') => old($k, $fellow->{$k} ?? $d);
     $dt = fn ($k) => old($k, !empty($fellow->{$k}) ? \Illuminate\Support\Carbon::parse($fellow->{$k})->format('Y-m-d') : '');
     $editing = !empty($fellow->id);
     $fees = $fees ?? null;
+    $strict = !empty($strict);
+    $req = $strict ? '<span class="text-danger">*</span>' : '';
+    $F = \App\Support\Fellowship::class;
 @endphp
 <h3 class="h6 fw-bold mt-1 mb-3">Personal details</h3>
 <div class="row g-3">
@@ -14,8 +19,16 @@
         <div class="form-text">Include the title (Dr., Prof.) if it should appear on the certificate.</div>
     </div>
     <div class="col-md-3">
-        <label for="fw-gender" class="form-label">Gender</label>
-        <select id="fw-gender" name="gender" class="form-select">
+        <label for="fw-father" class="form-label">Father's name {!! $req !!}</label>
+        <input id="fw-father" name="father_name" class="form-control" maxlength="150" value="{{ $v('father_name') }}" @if($strict) required @endif>
+    </div>
+    <div class="col-md-3">
+        <label for="fw-mother" class="form-label">Mother's name {!! $req !!}</label>
+        <input id="fw-mother" name="mother_name" class="form-control" maxlength="150" value="{{ $v('mother_name') }}" @if($strict) required @endif>
+    </div>
+    <div class="col-md-3">
+        <label for="fw-gender" class="form-label">Gender {!! $req !!}</label>
+        <select id="fw-gender" name="gender" class="form-select" @if($strict) required @endif>
             <option value="">— Select —</option>
             @foreach(['male' => 'Male', 'female' => 'Female', 'other' => 'Other'] as $gv => $gl)
                 <option value="{{ $gv }}" @selected($v('gender') === $gv)>{{ $gl }}</option>
@@ -23,26 +36,120 @@
         </select>
     </div>
     <div class="col-md-3">
-        <label for="fw-dob" class="form-label">Date of birth</label>
-        <input id="fw-dob" type="date" name="dob" class="form-control" value="{{ $dt('dob') }}" max="{{ now()->subYears(18)->format('Y-m-d') }}">
+        <label for="fw-dob" class="form-label">Date of birth {!! $req !!}</label>
+        <input id="fw-dob" type="date" name="dob" class="form-control" value="{{ $dt('dob') }}" max="{{ now()->subYears(18)->format('Y-m-d') }}" @if($strict) required @endif>
+    </div>
+    <div class="col-md-3">
+        <label for="fw-marital" class="form-label">Marital status {!! $req !!}</label>
+        <select id="fw-marital" name="marital_status" class="form-select" @if($strict) required @endif>
+            <option value="">— Select —</option>
+            @foreach($F::MARITAL_STATUSES as $ms)<option value="{{ $ms }}" @selected($v('marital_status') === $ms)>{{ $ms }}</option>@endforeach
+        </select>
+    </div>
+    <div class="col-md-3">
+        <label for="fw-caste" class="form-label">Community {!! $req !!}</label>
+        <select id="fw-caste" name="caste" class="form-select" @if($strict) required @endif>
+            <option value="">— Select —</option>
+            @foreach($F::CASTES as $cv => $cl)<option value="{{ $cv }}" @selected($v('caste') === $cv)>{{ $cl }}</option>@endforeach
+        </select>
+    </div>
+    <div class="col-md-3">
+        <label for="fw-religion" class="form-label">Religion {!! $req !!}</label>
+        <select id="fw-religion" name="religion" class="form-select" @if($strict) required @endif>
+            <option value="">— Select —</option>
+            @foreach($F::RELIGIONS as $rl)<option value="{{ $rl }}" @selected($v('religion') === $rl)>{{ $rl }}</option>@endforeach
+        </select>
+    </div>
+    <div class="col-md-3">
+        <label for="fw-nationality" class="form-label">Nationality {!! $req !!}</label>
+        <select id="fw-nationality" name="nationality" class="form-select" @if($strict) required @endif>
+            <option value="">— Select —</option>
+            @foreach($F::NATIONALITIES as $nv => $nl)<option value="{{ $nv }}" @selected($v('nationality', 'India') === $nv)>{{ $nl }}</option>@endforeach
+        </select>
+    </div>
+    <div class="col-md-3">
+        <label for="fw-pc" class="form-label">Physically challenged {!! $req !!}</label>
+        <select id="fw-pc" name="physically_challenged" class="form-select" @if($strict) required @endif>
+            <option value="">— Select —</option>
+            <option value="NO" @selected($v('physically_challenged') === 'NO')>No</option>
+            <option value="YES" @selected($v('physically_challenged') === 'YES')>Yes</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <label for="fw-bg" class="form-label">Blood group {!! $req !!}</label>
+        <select id="fw-bg" name="blood_group" class="form-select" @if($strict) required @endif>
+            <option value="">— Select —</option>
+            @foreach($F::BLOOD_GROUPS as $bg)<option value="{{ $bg }}" @selected($v('blood_group') === $bg)>{{ $bg }}</option>@endforeach
+        </select>
+    </div>
+    <div class="col-md-3">
+        <label for="fw-aadhaar" class="form-label">Aadhaar number {!! $req !!}</label>
+        <input id="fw-aadhaar" name="aadhaar_no" class="form-control" inputmode="numeric" maxlength="12" value="{{ old('aadhaar_no') }}" @if($strict) required @endif>
+        <div class="form-text">@if(!empty($fellow->aadhaar_last4))On record: XXXX XXXX {{ $fellow->aadhaar_last4 }}. @endif Only the last four digits are stored.</div>
     </div>
     <div class="col-md-4">
         <label for="fw-mobile" class="form-label">Mobile @if(empty($mobileOptional))<span class="text-danger">*</span>@endif</label>
         <input id="fw-mobile" type="tel" name="mobile" class="form-control" maxlength="15" value="{{ $v('mobile') }}" @if(empty($mobileOptional)) required @endif autocomplete="tel" inputmode="tel">
     </div>
     <div class="col-md-4">
-        <label for="fw-email" class="form-label">Email</label>
-        <input id="fw-email" type="email" name="email" class="form-control" maxlength="150" value="{{ $v('email') }}" autocomplete="email">
+        <label for="fw-whatsapp" class="form-label">WhatsApp</label>
+        <input id="fw-whatsapp" type="tel" name="whatsapp" class="form-control" maxlength="15" value="{{ $v('whatsapp') }}" placeholder="If different" inputmode="tel">
     </div>
+    <div class="col-md-4">
+        <label for="fw-email" class="form-label">Email {!! $req !!}</label>
+        <input id="fw-email" type="email" name="email" class="form-control" maxlength="150" value="{{ $v('email') }}" autocomplete="email" @if($strict) required @endif>
+    </div>
+</div>
+
+<h3 class="h6 fw-bold mt-4 mb-3">Complete address for correspondence</h3>
+<div class="row g-3">
+    <div class="col-md-4">
+        <label for="fw-village" class="form-label">Village / locality {!! $req !!}</label>
+        <input id="fw-village" name="village" class="form-control" maxlength="150" value="{{ $v('village') }}" @if($strict) required @endif>
+    </div>
+    <div class="col-md-4">
+        <label for="fw-po" class="form-label">Post office {!! $req !!}</label>
+        <input id="fw-po" name="post_office" class="form-control" maxlength="150" value="{{ $v('post_office') }}" @if($strict) required @endif>
+    </div>
+    <div class="col-md-4">
+        <label for="fw-district" class="form-label">District {!! $req !!}</label>
+        <input id="fw-district" name="district" class="form-control" maxlength="100" value="{{ $v('district') }}" @if($strict) required @endif>
+    </div>
+    <div class="col-md-4">
+        <label for="fw-city" class="form-label">Postal city {!! $req !!}</label>
+        <input id="fw-city" name="city" class="form-control" maxlength="100" value="{{ $v('city') }}" @if($strict) required @endif>
+    </div>
+    <div class="col-md-4">
+        <label for="fw-state" class="form-label">State {!! $req !!}</label>
+        <select id="fw-state" name="state" class="form-select" @if($strict) required @endif>
+            <option value="">— Select state —</option>
+            @foreach(\App\Support\IndiaGeo::states() as $st)<option value="{{ $st }}" @selected($v('state') === $st)>{{ $st }}</option>@endforeach
+        </select>
+    </div>
+    <div class="col-md-4">
+        <label for="fw-pin" class="form-label">PIN code {!! $req !!}</label>
+        <input id="fw-pin" name="pin_code" class="form-control" inputmode="numeric" maxlength="6" value="{{ $v('pin_code') }}" @if($strict) required @endif>
+    </div>
+</div>
+
+<h3 class="h6 fw-bold mt-4 mb-3">Photograph, signature &amp; Aadhaar</h3>
+<div class="row g-3">
     <div class="col-md-4">
         <label for="fw-photo" class="form-label">Passport photo @unless($editing)<span class="text-danger">*</span>@endunless</label>
         <input id="fw-photo" type="file" name="photo" class="form-control" accept="image/jpeg,image/png,image/webp" @unless($editing) required @endunless>
         <div class="form-text">JPG/PNG/WEBP, up to 2 MB.@if($editing) Leave empty to keep the current photo.@endif</div>
         @if(!empty($fellow->photo))<img src="{{ asset('storage/' . $fellow->photo) }}" alt="Current photo" width="64" height="78" class="mt-2 rounded border" style="object-fit:cover">@endif
     </div>
-    <div class="col-12">
-        <label for="fw-address" class="form-label">Address</label>
-        <textarea id="fw-address" name="address" class="form-control" rows="2" maxlength="500" autocomplete="street-address">{{ $v('address') }}</textarea>
+    <div class="col-md-4">
+        <label for="fw-sign" class="form-label">Signature of the applicant {!! $req !!}</label>
+        <input id="fw-sign" type="file" name="signature" class="form-control" accept="image/jpeg,image/png" @if($strict && !$editing) required @endif>
+        <div class="form-text">JPG/PNG, up to 2 MB.@if($editing) Leave empty to keep the current one.@endif</div>
+        @if(!empty($fellow->signature))<img src="{{ asset('storage/' . $fellow->signature) }}" alt="Current signature" height="40" class="mt-2 border rounded bg-white p-1">@endif
+    </div>
+    <div class="col-md-4">
+        <label for="fw-aadhaar-doc" class="form-label">Aadhaar card copy {!! $req !!}</label>
+        <input id="fw-aadhaar-doc" type="file" name="aadhaar_doc" class="form-control" accept="application/pdf,image/jpeg,image/png" @if($strict && !$editing) required @endif>
+        <div class="form-text">PDF/JPG/PNG, up to 2 MB.@if($editing) Leave empty to keep the current one.@endif</div>
     </div>
 </div>
 

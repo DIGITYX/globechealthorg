@@ -207,11 +207,53 @@ class BuildExamHeldFromMarksheets extends Command
         }
         if ($dry) {
             $this->line('  (dry run — marksheet rows not linked)');
+            $this->alignDates($cfg, true);
 
             return;
         }
 
         $this->linkSemesters($cfg, $groups, $ids, $students);
+        $this->alignDates($cfg, false);
+    }
+
+    /**
+     * The owner's rule for the Old and 22-26 sections: the date of publication
+     * and the date of issue are the same day. This brings the last rows into
+     * line — records no issued marksheet pointed at, and marksheet rows whose
+     * publication date was recorded before their record was corrected. The
+     * date of issue is the one that is printed, so it is the one kept; a row
+     * that only has a publication date keeps that instead.
+     */
+    private function alignDates(array $cfg, bool $dry): void
+    {
+        foreach (['exam_held' => 'records', 'semesters' => 'marksheet rows'] as $which => $label) {
+            $rows = DB::table($cfg[$which])
+                ->select('id', 'date_of_publication', 'date_of_issue')
+                ->where(function ($q) {
+                    $q->whereColumn('date_of_publication', '!=', 'date_of_issue')
+                        ->orWhere(fn ($w) => $w->whereNull('date_of_publication')->whereNotNull('date_of_issue'))
+                        ->orWhere(fn ($w) => $w->whereNotNull('date_of_publication')->whereNull('date_of_issue'));
+                })
+                ->get();
+
+            if ($rows->isEmpty()) {
+                continue;
+            }
+
+            if (!$dry) {
+                foreach ($rows as $row) {
+                    $day = $this->day($row->date_of_issue) ?: $this->day($row->date_of_publication);
+                    if ($day === null) {
+                        continue;
+                    }
+                    DB::table($cfg[$which])->where('id', $row->id)
+                        ->update(['date_of_publication' => $day, 'date_of_issue' => $day]);
+                }
+            }
+
+            $this->line(sprintf('  %s: %d had publication and issue on different days%s',
+                $label, $rows->count(), $dry ? ' (dry run — left as they are)' : ' — both set to the date of issue'));
+        }
     }
 
     /** enrollment_no => [department, course, session, batch] */

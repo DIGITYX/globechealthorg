@@ -814,6 +814,45 @@
                                 <p class="text-muted fze py-4 text-center"><span class="spinner-border spinner-border-sm me-2"></span>Loading analytics…</p>
                             </div>
                         </div>
+
+                        {{-- The centre's own review of working with the Council. It waits for
+                             the office to approve it before it shows on the website. --}}
+                        @php $centreReview = \App\Models\StudentReview::where('source', 'centre')->where('institute_id', Auth::guard('center')->id())->latest('id')->first(); @endphp
+                        <div class="container-fluid pb-4">
+                            <div class="card border-0 shadow-sm"><div class="card-body">
+                                <h3 class="fze main-font fw-bold mb-2" style="color:{{ brand('primary', '#7a0202') }};"><i class="bi bi-chat-quote me-1"></i>Write a review about the Council</h3>
+                                @if(session('success'))<div class="alert alert-success fze py-2">{{ session('success') }}</div>@endif
+                                @if(session('failed'))<div class="alert alert-warning fze py-2">{{ session('failed') }}</div>@endif
+                                @if($centreReview && in_array($centreReview->status, ['pending', 'approved'], true))
+                                    <p class="fze mb-0">
+                                        <i class="bi bi-check2-circle text-success me-1"></i>
+                                        {{ $centreReview->status === 'approved' ? 'Your review is on the website. Thank you.' : 'Your review has been sent and is waiting for approval.' }}
+                                    </p>
+                                @else
+                                    <p class="fze text-muted mb-2">Approved reviews appear on the website under Testimonials, with your centre's name.</p>
+                                    <form method="POST" action="{{ route('centre-review-store') }}" class="row g-2 align-items-start">
+                                        @csrf
+                                        <div class="col-md-2">
+                                            <label class="form-label fze" for="cr-rating">Rating</label>
+                                            <select class="form-select fze" id="cr-rating" name="rating" required>
+                                                @foreach([5 => '5', 4 => '4', 3 => '3', 2 => '2', 1 => '1'] as $v => $l)<option value="{{ $v }}">{{ $l }} &#9733;</option>@endforeach
+                                            </select>
+                                        </div>
+                                        <div class="col-md-10">
+                                            <label class="form-label fze" for="cr-review">Your review</label>
+                                            <textarea class="form-control fze" id="cr-review" name="review" rows="3" minlength="30" maxlength="600" required placeholder="How has working with the Council been for your centre?"></textarea>
+                                        </div>
+                                        <div class="col-12">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" value="1" id="cr-consent" name="consent" required>
+                                                <label class="form-check-label fze" for="cr-consent">The Council may show this review on its website with our centre's name.</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-12"><button type="submit" class="btn web-btn-2 px-3 py-2 fze"><i class="bi bi-send me-1"></i>Send review</button></div>
+                                    </form>
+                                @endif
+                            </div></div>
+                        </div>
                     </div>
                     {{-- Panel pages (security, attendance, performance, portal status …) open here, inside the dashboard. --}}
                     <div class="tab-pane fade" id="v-pills-embed-view" role="tabpanel" tabindex="0">

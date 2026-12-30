@@ -9108,6 +9108,74 @@ $('#admin-inst-pending-filter, #admin-inst-pending-session, #admin-inst-pending-
 
         $(document).on('click', '.nav-testimonials-content', function() {
             fetchTestimonialsContent();
+            fetchStudentReviews();
+        });
+
+        // ─── Reviews written by students and centres ────────────────
+        // A review only becomes a testimonial on the website when it is
+        // approved here; rejecting keeps the row with its reason.
+        function fetchStudentReviews() {
+            var status = $('#review-status-filter').val() || 'pending';
+            $.get('{{ route("admin-reviews") }}', { status: status, _t: Date.now() }, function (res) {
+                var c = res.counts || {};
+                $('#reviews-counts').text('Waiting: ' + (c.pending || 0) + ' · On the website: ' + (c.approved || 0) + ' · Not used: ' + (c.rejected || 0));
+                var rows = res.reviews || [];
+                if (!rows.length) {
+                    $('#reviews-tbody').html('<tr><td colspan="6" class="text-center text-muted py-3 fze">Nothing here. Students write a review from their own portal.</td></tr>');
+                    return;
+                }
+                var esc = function (v) { return $('<i>').text(v === null || v === undefined ? '' : v).html(); };
+                var html = '';
+                rows.forEach(function (r) {
+                    var stars = '';
+                    for (var i = 1; i <= 5; i++) { stars += '<i class="bi bi-star' + (i <= r.rating ? '-fill' : '') + '"></i>'; }
+                    html += '<tr>'
+                        + '<td class="fze">' + (r.source === 'centre' ? 'Study centre' : 'Student') + (r.enrollment_no ? '<br><small class="text-muted">' + esc(r.enrollment_no) + '</small>' : '') + '</td>'
+                        + '<td class="fze">' + esc(r.name) + '</td>'
+                        + '<td class="fze">' + esc(r.designation || r.course || '—') + '</td>'
+                        + '<td class="fze">' + esc(r.review) + (r.reject_reason ? '<br><small class="text-danger">' + esc(r.reject_reason) + '</small>' : '') + '</td>'
+                        + '<td class="fze text-center">' + stars + '</td>'
+                        + '<td class="fze text-center">'
+                        + (r.status === 'pending'
+                            ? '<button class="btn btn-sm btn-success fze me-1 review-approve" data-id="' + r.id + '"><i class="bi bi-check2"></i> Approve</button>'
+                              + '<button class="btn btn-sm btn-warning fze review-reject" data-id="' + r.id + '"><i class="bi bi-x"></i> Not used</button>'
+                            : '<span class="badge bg-secondary">' + esc(r.status) + '</span>')
+                        + '</td></tr>';
+                });
+                $('#reviews-tbody').html(html);
+            }).fail(function () {
+                $('#reviews-tbody').html('<tr><td colspan="6" class="text-center text-danger fze py-3">Failed to load.</td></tr>');
+            });
+        }
+        window.fetchStudentReviews = fetchStudentReviews;
+        $(document).on('change', '#review-status-filter', fetchStudentReviews);
+        $(document).on('click', '#reviews-reload', fetchStudentReviews);
+
+        $(document).on('click', '.review-approve', function () {
+            var id = $(this).data('id');
+            $.post('{{ url("admin/reviews") }}/' + id + '/approve', { _token: gahscCsrf() }, function (res) {
+                showLiveToast('success', 'Review', res.message);
+                fetchStudentReviews();
+                fetchTestimonialsContent();
+            }).fail(function (xhr) {
+                var m = 'Could not approve it.';
+                try { m = xhr.responseJSON.message || m; } catch (e) {}
+                showLiveToast('danger', 'Review', m);
+            });
+        });
+
+        $(document).on('click', '.review-reject', function () {
+            var id = $(this).data('id');
+            var reason = window.prompt('Why is this review not being used? The review itself is kept.');
+            if (!reason) { return; }
+            $.post('{{ url("admin/reviews") }}/' + id + '/reject', { reason: reason, _token: gahscCsrf() }, function (res) {
+                showLiveToast('success', 'Review', res.message);
+                fetchStudentReviews();
+            }).fail(function (xhr) {
+                var m = 'Could not save it.';
+                try { m = xhr.responseJSON.message || m; } catch (e) {}
+                showLiveToast('danger', 'Review', m);
+            });
         });
 
         $(document).on('click', '.nav-passout-apply, .nav-passout-pending, .nav-passout-approved, .nav-passout-rejected', function() {

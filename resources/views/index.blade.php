@@ -718,14 +718,15 @@
                                     <i class="fa-solid fa-user-circle fa-2x" style="color:{{ brand('primary', '#7a0202') }};"></i>
                                 </div>
                                 <div>
-                                    <h4 class="text-capitalize fze font-500 main-font mb-1">No testimonials yet</h4>
-                                    <h5 class="text-capitalize fze font-500 main-font">Be the first to share!</h5>
+                                    <h4 class="text-capitalize fze font-500 main-font mb-1">Reviews are on the way</h4>
+                                    <h5 class="text-capitalize fze font-500 main-font">From our own students</h5>
                                 </div>
                             </div>
+                            {{-- Nothing is written here on the students' behalf. Until real
+                                 reviews are approved, the council's own numbers stand in. --}}
                             <div class="card-body py-0 px-2">
-                                <i class="fa-solid fa-quote-left fze-3 third-font opacity-25"></i>
-                                <p class="card-text text-center fze main-font">Testimonials will appear here once added by the admin.</p>
-                                <i class="fa-solid fa-quote-right fze-3 third-font float-end opacity-25"></i>
+                                <p class="card-text text-center fze main-font mb-2">{{ $statsStudents }} students have trained with us across {{ $statsCourses }} courses and {{ $statsCenters }} study centres.</p>
+                                <p class="card-text text-center fze main-font mb-0"><a href="{{ route('Studentlogin') }}">Studied with us?</a> Sign in to your student portal and write a review &mdash; every review here is a real student's own words.</p>
                             </div>
                         </div>
                     </div>

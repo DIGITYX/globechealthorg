@@ -49,6 +49,7 @@
                     <a class="nav-link font-500 text-capitalize main-font fze" href="{{ route('my-progress') }}" data-embed><i class="bi bi-graph-up-arrow me-1"></i>my progress</a>
                     <a class="nav-link font-500 text-capitalize main-font fze" href="{{ route('doubts') }}" data-embed><i class="bi bi-question-circle me-1"></i>ask a doubt</a>
                     <a class="nav-link font-500 text-capitalize main-font fze" href="{{ route('refer') }}" data-embed><i class="bi bi-gift me-1"></i>refer a friend</a>
+                    <a class="nav-link font-500 text-capitalize main-font fze" href="{{ route('student-review') }}" data-embed><i class="bi bi-chat-quote me-1"></i>write a review</a>
                     <a class="nav-link font-500 text-capitalize main-font fze" href="{{ route('support') }}" data-embed><i class="bi bi-life-preserver me-1"></i>help &amp; support</a>
                     <button class="nav-link d-none" id="v-pills-embed-tab" data-bs-toggle="pill" data-bs-target="#v-pills-embed-view" type="button" role="tab" aria-controls="v-pills-embed-view" aria-selected="false"></button>
                     @if($profile->student_type === 'online' || $offlinePayment)
@@ -853,6 +854,9 @@
                                         <iframe id="idc-frame" title="Your ID card" data-src="{{ route('student-portal.id-card', ['embed' => 1]) }}" width="{{ $cardLayout === 'portrait' ? 455 : 1020 }}" height="{{ $cardLayout === 'portrait' ? 700 : 650 }}" style="border:0; display:block; transform-origin:0 0;"></iframe>
                                     </div>
                                     <p class="small text-muted text-center mt-2 mb-0">This is your official ID card. The QR code on it lets anyone verify it on our website.</p>
+                                    {{-- Asking right after the card is downloaded is when a student is most
+                                         likely to write something; the review still waits for the office. --}}
+                                    <p class="small text-center mt-2 mb-0"><i class="bi bi-chat-quote me-1"></i>Happy with your course? <a href="{{ route('student-review') }}" data-embed>Write a short review</a> &mdash; it helps other students choose.</p>
                                     <script>
                                     (function () {
                                         var wrap = document.getElementById('idc-wrap'), frame = document.getElementById('idc-frame');

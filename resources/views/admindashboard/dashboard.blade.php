@@ -739,6 +739,38 @@
                                     </div>
                                     <div class="testimonials-content-view-data">
                                         <div class="container-fluid">
+                                            {{-- Reviews students and centres wrote themselves. They only reach
+                                                 the website when the office approves one here. --}}
+                                            <div class="card shadow-sm bg-transparent mb-3">
+                                                <div class="card-body">
+                                                    <div class="d-flex flex-wrap gap-2 align-items-center mb-2">
+                                                        <h3 class="fze main-font fw-bold mb-0 me-auto" style="color:{{ brand('primary', '#7a0202') }};">Reviews from students &amp; centres</h3>
+                                                        <select id="review-status-filter" class="form-select form-select-sm w-auto fze">
+                                                            <option value="pending">Waiting for approval</option>
+                                                            <option value="approved">On the website</option>
+                                                            <option value="rejected">Not used</option>
+                                                        </select>
+                                                        <button type="button" id="reviews-reload" class="btn btn-sm btn-outline-secondary fze"><i class="bi bi-arrow-clockwise"></i></button>
+                                                    </div>
+                                                    <p class="fze text-muted mb-2" id="reviews-counts"></p>
+                                                    <div class="reviews-result"></div>
+                                                    <div class="table-responsive">
+                                                        <table class="table table-bordered table-striped table-hover mb-0 fze">
+                                                            <thead style="background-color:#ffcbc8;">
+                                                                <tr>
+                                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">From</th>
+                                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Name</th>
+                                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Course / Centre</th>
+                                                                    <th class="fze" style="color:{{ brand('primary', '#7a0202') }};">Review</th>
+                                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Rating</th>
+                                                                    <th class="fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Action</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody id="reviews-tbody"><tr><td colspan="6" class="text-center text-muted py-3 fze">Loading…</td></tr></tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
                                             <form id="testimonials-content-view-data-form" class="w-100 p-3 border shadow-sm rounded-2" enctype="multipart/form-data">
                                                 @csrf
                                                 <div class="testimonials-content-view-data-form-result"></div>

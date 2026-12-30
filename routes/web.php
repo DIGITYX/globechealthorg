@@ -1005,6 +1005,17 @@ Route::controller(\App\Http\Controllers\NotificationController::class)->group(fu
     Route::post("notifications/seen", "seen")->name("notifications-seen")->middleware('throttle:60,1');
 });
 
+// Reviews written by the council's own students and centres; the office approves
+// each one before it shows on the landing page as a testimonial.
+Route::get("my-review", [\App\Http\Controllers\ReviewController::class, "student"])->name("student-review")->middleware(\App\Http\Middleware\EnsurePortalActive::class);
+Route::post("my-review", [\App\Http\Controllers\ReviewController::class, "storeStudent"])->name("student-review-store")->middleware(['throttle:5,1', \App\Http\Middleware\EnsurePortalActive::class]);
+Route::post("institute/review", [\App\Http\Controllers\ReviewController::class, "storeCentre"])->name("centre-review-store")->middleware(['auth:center', 'throttle:5,1']);
+Route::middleware("auth:admin")->controller(\App\Http\Controllers\ReviewController::class)->group(function () {
+    Route::get("admin/reviews", "pending")->name("admin-reviews");
+    Route::post("admin/reviews/{id}/approve", "approve")->whereNumber('id')->name("admin-review-approve");
+    Route::post("admin/reviews/{id}/reject", "reject")->whereNumber('id')->name("admin-review-reject");
+});
+
 // Referral system: students refer new students; the office approves and pays the reward.
 Route::get("refer", [\App\Http\Controllers\ReferralController::class, "index"])->name("refer")->middleware(\App\Http\Middleware\EnsurePortalActive::class);
 Route::middleware(\App\Http\Middleware\EnsureAccounts::class)->prefix('erp/referrals')->controller(\App\Http\Controllers\ErpReferralController::class)->group(function () {

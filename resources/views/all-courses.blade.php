@@ -106,9 +106,9 @@
                             <thead>
                                 <tr style="background-color: {{ brand('primary', '#7a0202') }}1f;">
                                     <th scope="col" class="text-capitalize main-font fze">course name</th>
-                                    <th scope="col" class="text-capitalize main-font fze">department</th>
+                                    <th scope="col" class="text-capitalize main-font fze col-secondary">department</th>
                                     <th scope="col" class="text-capitalize main-font fze text-center">duration / level</th>
-                                    <th scope="col" class="text-capitalize main-font fze">eligibility</th>
+                                    <th scope="col" class="text-capitalize main-font fze col-secondary">eligibility</th>
                                     <th scope="col" class="text-capitalize main-font fze text-center">action</th>
                                 </tr>
                             </thead>
@@ -121,10 +121,11 @@
                                             @if($course->academic_course_short_name)
                                                 <div class="text-muted">{{ $course->academic_course_short_name }}</div>
                                             @endif
+                                            <div class="text-muted only-phone">{{ $course->department }}</div>
                                         </td>
-                                        <td class="main-font fze">{{ $course->department }}</td>
+                                        <td class="main-font fze col-secondary">{{ $course->department }}</td>
                                         <td class="main-font fze text-center">{{ $course->course_level ?: $course->choose_duration }}</td>
-                                        <td class="main-font fze">{{ $course->choose_eligibility }}</td>
+                                        <td class="main-font fze col-secondary">{{ $course->choose_eligibility }}</td>
                                         <td class="text-center">
                                             <a href="{{ route('programme-detail', [$course->id, $slug]) }}" class="btn btn-sm web-btn fze font-500 mb-1">Details</a>
                                             <a href="{{ route('online-application') }}?department={{ urlencode($course->department) }}&course={{ urlencode($course->academic_course_name) }}" class="btn btn-sm web-btn fze font-500 mb-1">Apply</a>
@@ -163,6 +164,24 @@
             #all-courses-listing .form-control,
             #all-courses-listing form .btn {
                 min-height: 44px;
+            }
+
+            /* The department is repeated under the course name on a phone,
+               where its own column is dropped. */
+            #all-courses-listing .only-phone {
+                display: none;
+            }
+
+            @media (max-width: 767.98px) {
+                /* Drop the two secondary columns so course name, length and
+                   the buttons fit a 360px screen without sideways scrolling. */
+                #all-courses-listing .col-secondary {
+                    display: none;
+                }
+
+                #all-courses-listing .only-phone {
+                    display: block;
+                }
             }
 
             @media (max-width: 575.98px) {

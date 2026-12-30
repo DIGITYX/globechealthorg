@@ -39,7 +39,9 @@ class SitemapController extends Controller
                 $urls[] = ['loc' => url($uri), 'priority' => $uri === '/' ? '1.0' : '0.6'];
             }
 
-            foreach (CourseContent::pluck('id') as $id) {
+            // Only cards the site actually shows — a card hidden in the admin
+            // panel should not be advertised to search engines.
+            foreach (CourseContent::listed()->pluck('id') as $id) {
                 $urls[] = ['loc' => route('course-detail', $id), 'priority' => '0.8'];
             }
             foreach (\App\Models\CreateCourse::get(['id', 'academic_course_name']) as $course) {

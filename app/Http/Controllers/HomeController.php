@@ -175,10 +175,81 @@ class HomeController extends Controller
         return view('blog-detail', compact('blog', 'relatedBlogs'));
     }
 
-    public function AllCourses()
+    /**
+     * All Courses — the public course catalogue.
+     *
+     * This page used to show only the handful of hand-picked "trending" cards
+     * in course_contents, while the real catalogue (create_courses, ~190
+     * courses) could be reached one department at a time from the navbar and
+     * could not be searched at all. The trending cards are still shown, as a
+     * Featured strip, and every course is now listed under them with:
+     *   q          — keyword over course name, short name and department
+     *   department — only departments that actually have a course
+     *   duration   — the duration/level facet the department pages already use
+     *
+     * No visibility rule is invented here: the navbar lists every department,
+     * so the catalogue does too.
+     */
+    public function AllCourses(Request $request)
     {
-        $courses = CourseContent::orderBy("id", "desc")->get();
-        return view('all-courses', compact('courses'));
+        $featured = CourseContent::orderBy('id', 'desc')->get();
+
+        $q = trim((string) $request->query('q'));
+        $department = trim((string) $request->query('department'));
+        $duration = trim((string) $request->query('duration'));
+
+        // Options come from the courses themselves, so a filter can never
+        // offer a choice that returns nothing.
+        $departments = CreateCourse::query()
+            ->whereNotNull('department')
+            ->where('department', '<>', '')
+            ->distinct()
+            ->orderBy('department')
+            ->pluck('department');
+
+        if ($department !== '' && !$departments->contains($department)) {
+            $department = '';
+        }
+
+        $durations = CreateCourse::durationFacets($department !== '' ? $department : null);
+
+        if ($duration !== '' && !$durations->contains($duration)) {
+            $duration = '';
+        }
+
+        $query = CreateCourse::query();
+
+        if ($department !== '') {
+            $query->where('department', $department);
+        }
+
+        if ($duration !== '') {
+            $query->onlyFacet($duration);
+        }
+
+        if ($q !== '') {
+            // escape % and _ so a typed wildcard stays a literal character
+            $like = '%' . addcslashes($q, '%_\\') . '%';
+            $query->where(function ($inner) use ($like) {
+                foreach (['academic_course_name', 'academic_course_short_name', 'department', 'choose_eligibility'] as $column) {
+                    $inner->orWhere($column, 'like', $like);
+                }
+            });
+        }
+
+        $courses = $query->orderByDuration()->get();
+        $totalCourses = CreateCourse::count();
+
+        return view('all-courses', compact(
+            'featured',
+            'courses',
+            'departments',
+            'durations',
+            'q',
+            'department',
+            'duration',
+            'totalCourses'
+        ));
     }
 
     /**
@@ -202,36 +273,15 @@ class HomeController extends Controller
         $duration = trim((string) request()->query('duration', ''));
         if ($duration !== '') {
             // Courses with a level are listed (and filtered) by that level.
-            $query->whereRaw("COALESCE(NULLIF(course_level, ''), choose_duration) = ?", [$duration]);
+            $query->onlyFacet($duration);
         }
 
         // Same duration-aware ordering as the admin view-course screen:
         // 1 Month → 3 Months → 6 Months → 1 Year → 2 Years …
-        $courses = $query->orderByRaw(
-            "CASE " .
-            "WHEN choose_duration LIKE '%year%' AND choose_duration LIKE '%month%' " .
-            "  THEN CAST(choose_duration AS UNSIGNED) * 12 + CAST(SUBSTRING_INDEX(SUBSTRING_INDEX(choose_duration, ' ', -2), ' ', 1) AS UNSIGNED) " .
-            "WHEN choose_duration LIKE '%year%' " .
-            "  THEN CAST(choose_duration AS UNSIGNED) * 12 " .
-            "WHEN choose_duration LIKE '%month%' " .
-            "  THEN CAST(choose_duration AS UNSIGNED) " .
-            "ELSE 999999 END ASC"
-        )->orderBy('academic_course_name')->get();
+        $courses = $query->orderByDuration()->get();
 
         // Filter dropdown options — every duration offered in this department.
-        $durations = CreateCourse::where('department', $departmentName)
-            ->selectRaw("COALESCE(NULLIF(course_level, ''), choose_duration) as choose_duration")->distinct()->orderByRaw(
-                "CASE " .
-                "WHEN choose_duration LIKE '%year%' AND choose_duration LIKE '%month%' " .
-                "  THEN CAST(choose_duration AS UNSIGNED) * 12 + CAST(SUBSTRING_INDEX(SUBSTRING_INDEX(choose_duration, ' ', -2), ' ', 1) AS UNSIGNED) " .
-                "WHEN choose_duration LIKE '%year%' " .
-                "  THEN CAST(choose_duration AS UNSIGNED) * 12 " .
-                "WHEN choose_duration LIKE '%month%' " .
-                "  THEN CAST(choose_duration AS UNSIGNED) " .
-                "ELSE 999999 END ASC"
-            )->pluck('choose_duration')
-            // levels (e.g. "Level 4.5") after the durations
-            ->sortBy(fn ($d) => str_starts_with((string) $d, 'Level') ? '1' . sprintf('%08.2f', (float) substr((string) $d, 6)) : '0', SORT_STRING)->values();
+        $durations = CreateCourse::durationFacets($departmentName);
 
         return view('department-courses', compact('departmentRow', 'courses', 'durations', 'duration'));
     }

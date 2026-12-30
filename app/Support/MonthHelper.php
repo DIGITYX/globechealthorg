@@ -183,4 +183,48 @@ class MonthHelper
 
         return $months;
     }
+
+    /**
+     * Drop batch months of $year that have not opened yet.
+     *
+     * An admission form offered every month inside the session window, so in
+     * December 2026 a student could be admitted to the July 2027 batch of
+     * session 2026-27 — a year that had not even started. A batch is offered
+     * only until $lookahead months ahead of today, which still lets a student
+     * book the next intake in advance but not one half a year away.
+     *
+     * Returns the list untouched when the year cannot be read, so a caller
+     * never loses its months to a bad parameter.
+     *
+     * @param  array<int, string>  $months
+     * @return array<int, string>
+     */
+    public static function openMonths(array $months, ?string $year, int $lookahead = 3): array
+    {
+        if (! $year || ! preg_match('/^\d{4}$/', (string) $year)) {
+            return $months;
+        }
+        $limit = Carbon::now('Asia/Kolkata')->startOfMonth()->addMonths(max(0, $lookahead));
+
+        return array_values(array_filter($months, function ($m) use ($year, $limit) {
+            $n = self::monthNumber($m);
+            if ($n === null) {
+                return true;                       // an unknown label is left alone
+            }
+
+            return Carbon::create((int) $year, $n, 1, 0, 0, 0, 'Asia/Kolkata')->lte($limit);
+        }));
+    }
+
+    /** 1-12 for a full or short month name, null when it is neither. */
+    public static function monthNumber(?string $month): ?int
+    {
+        $name = ucfirst(strtolower(trim((string) $month)));
+        $map = ['January' => 1, 'February' => 2, 'March' => 3, 'April' => 4, 'May' => 5, 'June' => 6,
+            'July' => 7, 'August' => 8, 'September' => 9, 'October' => 10, 'November' => 11, 'December' => 12,
+            'Jan' => 1, 'Feb' => 2, 'Mar' => 3, 'Apr' => 4, 'Jun' => 6, 'Jul' => 7, 'Aug' => 8,
+            'Sep' => 9, 'Sept' => 9, 'Oct' => 10, 'Nov' => 11, 'Dec' => 12];
+
+        return $map[$name] ?? null;
+    }
 }

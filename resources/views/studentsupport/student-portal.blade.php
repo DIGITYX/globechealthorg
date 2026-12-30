@@ -446,16 +446,10 @@
                             }
                         },
                         error: function() {
-                            let allMonths = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
-                                'August', 'September', 'October', 'November', 'December'
-                            ];
-                            let options = '<option value="">Choose Month</option>';
-                            allMonths.forEach(function(month) {
-                                options += '<option value="' + month +
-                                    '" class="main-font fze text-capitalize">' + month +
-                                    '</option>';
-                            });
-                            $(monthSelector).html(options);
+                            // Batch months are authoritative: never fall back to a
+                            // hard-coded 12-month list, or a month with no batch
+                            // schedule (and no seats) could be chosen.
+                            $(monthSelector).html('<option value="">No batch found</option>');
                         }
                     });
                 }

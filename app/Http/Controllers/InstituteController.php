@@ -3237,6 +3237,11 @@ class InstituteController extends Controller
             }
         }
 
+        // A batch that has not opened yet is not an admission option (the July
+        // 2027 batch was offered in December 2026). The old and 22-26 flows are
+        // left alone: those record admissions that already happened.
+        $months = \App\Support\MonthHelper::openMonths($months, $year);
+
         return response()->json([
             'success' => true,
             'status'  => 200,

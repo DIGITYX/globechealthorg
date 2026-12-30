@@ -286,7 +286,13 @@
           <div class="col-md-4"><p class="fze main-font mb-1"><strong>Institute:</strong> <span id="online-view-institute">—</span></p></div>
         </div>
         <hr>
-        <div class="d-flex gap-2">
+        {{-- Academic qualification and the certificates the applicant uploaded:
+             the office could not see these at all before, so an application was
+             approved without anybody looking at the marksheets. --}}
+        <h3 class="fze main-font fw-bold text-uppercase mb-2">Academic qualification &amp; documents</h3>
+        <div id="online-view-academic" class="fze main-font"><p class="text-muted mb-0">Loading…</p></div>
+        <hr>
+        <div class="d-flex gap-2 flex-wrap">
           <a id="online-view-aadhaar-link" href="" target="_blank" class="btn btn-sm btn-outline-primary fze" style="display:none;"><i class="bi bi-file-earmark me-1"></i>Aadhaar Doc</a>
           <a id="online-view-signature-link" href="" target="_blank" class="btn btn-sm btn-outline-primary fze" style="display:none;"><i class="bi bi-pencil me-1"></i>Signature</a>
         </div>

@@ -13884,6 +13884,7 @@ function dsFormatDisplay(dateStr) {
                 html += '<td class="fze">' + s.application_no + '</td>';
                 html += '<td class="fze text-capitalize">' + s.name
                      + (s.academic_submitted ? '' : ' <span class="badge bg-warning text-dark" title="The applicant filled the first step but never submitted the academic details.">Academic details not submitted</span>')
+                     + ((s.payment_mode || s.payment_status) ? '' : ' <span class="badge bg-warning text-dark" title="No payment has been recorded for this application.">Payment not submitted</span>')
                      + '</td>';
                 html += '<td class="fze text-capitalize">' + (s.institute_name || '<span class="badge bg-secondary">No Institute</span>') + '</td>';
                 html += '<td class="fze text-capitalize">' + (s.course || '') + '</td>';
@@ -14048,16 +14049,61 @@ function dsFormatDisplay(dateStr) {
         } else {
             $('#online-view-signature-link').hide();
         }
+        // Academic qualification and the uploaded certificates.
+        $('#online-view-academic').html(window.onlineAcademicHtml(row.academic));
         $('#onlineViewModal').modal('show');
     });
+
+    // The academic step of an online application, as a table with a link to each
+    // uploaded certificate. Returns a plain notice when the step was never done.
+    window.onlineAcademicHtml = function(a) {
+        var esc = function (v) { return $('<i>').text(v === null || v === undefined ? '' : v).html(); };
+        if (!a) {
+            return '<p class="mb-0 text-danger"><i class="bi bi-exclamation-triangle me-1"></i>The applicant never submitted the academic details step. No marksheet or certificate has been uploaded.</p>';
+        }
+        var rows = [
+            ['Class 10', a.class_tenth_board_council, a.class_tenth_school, a.class_tenth_passing, a.class_tenth_marks, a.class_tenth_percentage, a.class_tenth],
+            ['Class 12', a.class_twelveth_board_council, a.class_twelveth_school, a.class_twelveth_passing, a.class_twelveth_marks, a.class_twelveth_percentage, a.class_twelveth],
+            ['Diploma / Graduation', a.diploma_board_council, a.diploma_school, a.diploma_passing, a.diploma_marks, a.diploma_percentage, a.diploma],
+            ['Master', a.master_board_council, a.master_school, a.master_passing, a.master_marks, a.master_percentage, a.master],
+            [a.professional_name || 'Professional', a.professional_board_council, a.professional_school, a.professional_passing, a.professional_marks, a.professional_percentage, a.professional_document],
+            [a.others_name || 'Other', a.others_board_council, a.others_school, a.others_passing, a.others_marks, a.others_percentage, null]
+        ];
+        var html = '<p class="mb-2"><strong>Last qualification:</strong> ' + esc(a.last_qualification || '—') + '</p>';
+        html += '<div class="table-responsive"><table class="table table-sm table-bordered align-middle mb-2"><thead><tr>'
+             + '<th class="fze">Examination</th><th class="fze">Board / University</th><th class="fze">School / College</th>'
+             + '<th class="fze">Passed</th><th class="fze">Marks</th><th class="fze">%</th><th class="fze">Certificate</th></tr></thead><tbody>';
+        var any = false;
+        rows.forEach(function (r) {
+            if (!r[1] && !r[2] && !r[4] && !r[5] && !r[6]) { return; }
+            any = true;
+            html += '<tr><td class="fze">' + esc(r[0]) + '</td><td class="fze">' + esc(r[1] || '—') + '</td><td class="fze">' + esc(r[2] || '—') + '</td>'
+                 + '<td class="fze">' + esc(r[3] || '—') + '</td><td class="fze">' + esc(r[4] || '—') + '</td><td class="fze">' + esc(r[5] || '—') + '</td><td class="fze">'
+                 + (r[6] ? '<a href="/storage/' + encodeURI(r[6]) + '" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf me-1"></i>Open</a>'
+                         : '<span class="text-danger">Not uploaded</span>') + '</td></tr>';
+        });
+        html += '</tbody></table></div>';
+        if (!any) { html += '<p class="text-danger mb-2">No examination row was filled in.</p>'; }
+        if (a.experience_document) {
+            html += '<a href="/storage/' + encodeURI(a.experience_document) + '" target="_blank" rel="noopener" class="btn btn-sm btn-outline-primary fze"><i class="bi bi-briefcase me-1"></i>Experience document</a>';
+        }
+        return html;
+    };
 
     // Approve online student
     $(document).on('click', '.online-approved-btn', function() {
         var btn = $(this);
         var id = btn.data('id');
+        window.approveOnlineApplication(id, false);
+    });
+
+    // force = the office confirmed it will approve an unfinished application.
+    window.approveOnlineApplication = function(id, force) {
+        var data = { id: id, _token: gahscCsrf() };
+        if (force) { data.force = 1; }
         $.post({
             url: '{{ route("approved-online-admission") }}',
-            data: { id: id, _token: gahscCsrf() },
+            data: data,
             success: function(response) {
                 if (response.status == 200) {
                     $('.result-online-pending').html('<div class="alert alert-success fze alert-dismissible fade show"><strong>' + response.message + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
@@ -14074,12 +14120,19 @@ function dsFormatDisplay(dateStr) {
             },
             error: function(xhr) {
                 var msg = 'Something went wrong. Please try again.';
-                try { msg = xhr.responseJSON.message || msg; } catch(e) {}
+                var needsForce = false;
+                try { msg = xhr.responseJSON.message || msg; needsForce = !!xhr.responseJSON.needs_force; } catch(e) {}
+                if (needsForce && !force) {
+                    if (window.confirm(msg + '\n\nApprove it anyway? Do this only if you have the documents and the payment in the office.')) {
+                        window.approveOnlineApplication(id, true);
+                        return;
+                    }
+                }
                 showLiveToast('danger', 'Error', msg);
                 $('.result-online-pending').html('<div class="alert alert-danger fze alert-dismissible fade show"><strong>' + msg + '</strong><button type="button" class="btn-close shadow-none" data-bs-dismiss="alert"></button></div>');
             }
         });
-    });
+    };
 
     // Reject online student
     $(document).on('click', '.online-reject-btn', function() {

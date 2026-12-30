@@ -3687,6 +3687,56 @@ class AdminController extends Controller
             ->with("adminLogout", "Admin logout successfully!");
     }
 
+    /**
+     * What an online application is still missing before it can be approved.
+     *
+     * Step 1 of the website form creates the application row straight away, so
+     * an applicant who stopped there — no academic details, no certificates, no
+     * payment — still appeared in the office's pending list and could be
+     * approved with one click. These are the gaps the office is warned about.
+     *
+     * Which certificates are required follows the applicant's own last
+     * qualification, exactly as the website form decides it.
+     *
+     * @return array<int, string>
+     */
+    private function onlineApplicationGaps(object $application): array
+    {
+        $appNo = $application->online_applicant_applicstion_no ?? null;
+        if (!$appNo) {
+            return [];
+        }
+        $gaps = [];
+        $academic = \App\Models\AdmissionAcademicDetails::where('application_no', $appNo)->first();
+        if (!$academic) {
+            $gaps[] = 'the academic details step (no marksheet or certificate at all)';
+        } else {
+            $level = (int) (\App\Models\Eligibility::where('name', $academic->last_qualification)->value('qualification_level') ?? 0);
+            $needed = ['class_tenth' => 'the class 10 certificate'];
+            if (in_array($level, [2, 3, 5], true)) {
+                $needed['class_twelveth'] = 'the class 12 certificate';
+            }
+            if ($level >= 3) {
+                $needed['diploma'] = 'the diploma / graduation certificate';
+            }
+            if ($level === 5) {
+                $needed['master'] = 'the master’s certificate';
+            }
+            foreach ($needed as $col => $label) {
+                if (empty($academic->{$col})) {
+                    $gaps[] = $label;
+                }
+            }
+        }
+        $paid = !empty($application->payment_mode)
+            || in_array(strtolower((string) ($application->payment_status ?? '')), ['submitted', 'verified', 'approved', 'paid'], true);
+        if (!$paid) {
+            $gaps[] = 'the payment details';
+        }
+
+        return $gaps;
+    }
+
     public function ApproveonlineAdmission(Request $request)
     {
         $request->validate(
@@ -3729,6 +3779,21 @@ class AdminController extends Controller
                 return response()->json([
                     "status" => 422,
                     "message" => "Cannot approve: a student with this Aadhaar number already has an admission in this course, session and batch.",
+                ], 422);
+            }
+        }
+
+        // An incomplete online application is not approved on the first click.
+        // The office can still go ahead (it may hold the papers and the money in
+        // hand) by confirming, which sends force=1.
+        if ($status->getTable() === 'online_applications' && !$request->boolean('force')) {
+            $gaps = $this->onlineApplicationGaps($status);
+            if ($gaps) {
+                return response()->json([
+                    "status" => 422,
+                    "needs_force" => true,
+                    "gaps" => $gaps,
+                    "message" => 'This application is not finished. Missing: ' . implode('; ', $gaps) . '.',
                 ], 422);
             }
         }
@@ -4028,6 +4093,17 @@ class AdminController extends Controller
             ->limit(1)]);
 
         $results = $query->orderByDesc('id')->get();
+
+        // The academic step (qualification, marks and the uploaded certificates)
+        // was never sent to the office, so the View popup showed none of it.
+        $academic = \App\Models\AdmissionAcademicDetails::whereIn('application_no', $results->pluck('application_no'))
+            ->get()->keyBy('application_no');
+        $results->transform(function ($row) use ($academic) {
+            $row->academic = $academic[$row->application_no] ?? null;
+
+            return $row;
+        });
+
         return response()->json($results);
     }
 
@@ -9149,6 +9225,12 @@ class AdminController extends Controller
 
         try {
             $source = $request->input('source');
+            // The public online-admission form calls the same method on its own
+            // route without a source, and used to get the 12-month fallback —
+            // so a month with no batch schedule at all could be chosen.
+            if ($source === null && $request->route() && $request->route()->getName() === 'public-batch-months') {
+                $source = 'admission';
+            }
             $isAdmission = $source === 'admission';
             // Only the legacy datesheet / exam flows keep the "all months"
             // fallback. The new-student admission form and Seat Configuration
@@ -9287,6 +9369,14 @@ class AdminController extends Controller
                         return in_array($m, $allowedMonths, true);
                     }));
                 }
+            }
+
+            // A batch that has not opened yet is not an admission option: in
+            // December 2026 the July 2027 batch of session 2026-27 was still on
+            // the list. Only the admission forms are trimmed; Seat Configuration
+            // and the exam flows still need to see the whole session.
+            if ($isAdmission) {
+                $batches = \App\Support\MonthHelper::openMonths($batches, $calendarYear);
             }
 
             return response()->json([

@@ -212,7 +212,30 @@ public function onlineApplication(Request $request)
                 "applicant-CD" => "required",
                 "applicant-CHcourse" => "required",
                 "applicant-CSession" => "required",
-                "applicant-CHMonths" => "required",
+                // The batch month must be one the batch schedule actually offers
+                // for this course + session, and must have opened: a crafted post
+                // (or a stale dropdown) could otherwise book the July 2027 batch
+                // in December 2026.
+                "applicant-CHMonths" => ['required', function ($attribute, $value, $fail) use ($request) {
+                    $course = $request->input('applicant-CHcourse');
+                    $session = $request->input('applicant-CSession');
+                    if (!$course || !$session) {
+                        return;
+                    }
+                    $wanted = \App\Support\MonthHelper::monthNumber($value);
+                    $offered = \App\Models\CourseBatch::where('course', $course)->where('session', $session)
+                        ->where('status', 'active')->pluck('batch_month')
+                        ->map(fn ($m) => \App\Support\MonthHelper::monthNumber($m))->filter()->all();
+                    if (!$wanted || !in_array($wanted, $offered, true)) {
+                        $fail('That batch is not open for the course and session you chose. Please pick a batch month from the list.');
+
+                        return;
+                    }
+                    $year = $request->input('applicant-CYear');
+                    if (\App\Support\MonthHelper::openMonths([ucfirst(strtolower(trim((string) $value)))], $year) === []) {
+                        $fail('That batch has not started taking admissions yet. Please choose a batch that begins within the next three months.');
+                    }
+                }],
                 'applicant-CYear' => 'required',
                 "applicant-DOB" => "required",
                 "applicant-admission-type" => "required|in:" . implode(',', OnlineApplication::ADMISSION_TYPES),

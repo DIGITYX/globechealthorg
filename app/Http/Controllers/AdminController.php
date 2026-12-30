@@ -1303,9 +1303,9 @@ class AdminController extends Controller
 
         try {
             $matchData = [
-                "about_course" => $getData["update-course-modal-firstinput"],
-                "course_description" => $getData["update-course-modal-description"],
-                "course_img_tags" => $getData["update-course-modal-thirdinput"],
+                "about_course" => $getData["update-course-modal-firstinput"] ?? null,
+                "course_description" => $getData["update-course-modal-description"] ?? null,
+                "course_img_tags" => $getData["update-course-modal-thirdinput"] ?? null,
                 // Card title, the course it links to, its place in the row and
                 // whether it is shown. A blank link means "not linked".
                 "course_title" => $this->blankToNull($getData["update-course-modal-title"] ?? null),

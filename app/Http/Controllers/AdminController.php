@@ -15097,10 +15097,19 @@ class AdminController extends Controller
         return response()->json(['status' => 200, 'options' => $options]);
     }
 
+    /**
+     * Every Exam Held record for the Old section. It used to return only the
+     * first 20 with no way to reach the rest; the screen now pages the list
+     * itself, so the whole thing is sent, newest batch first.
+     */
     public function FetchOldExamHeld()
     {
-        $exams = ClgExamHeldOld::orderBy('id', 'desc')->paginate(20);
-        return response()->json($exams);
+        $rows = ClgExamHeldOld::orderBy('course')
+            ->orderBy('session')
+            ->orderBy('exam_held', 'desc')
+            ->get();
+
+        return response()->json(['data' => $rows, 'total' => $rows->count()]);
     }
 
     public function DeleteOldExamHeld($id)
@@ -16029,8 +16038,12 @@ class AdminController extends Controller
 
     public function Fetch226ExamHeld()
     {
-        $exams = ClgExamHeld226::orderBy('id', 'desc')->paginate(20);
-        return response()->json($exams);
+        $rows = ClgExamHeld226::orderBy('course')
+            ->orderBy('session')
+            ->orderBy('exam_held', 'desc')
+            ->get();
+
+        return response()->json(['data' => $rows, 'total' => $rows->count()]);
     }
 
     public function Delete226ExamHeld($id)

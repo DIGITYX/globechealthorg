@@ -14,6 +14,164 @@
         }
         return out;
     };
+
+    // ── Paging for the long academics tables ──────────────────────────────
+    // Batch Schedule and Seat Configuration list every course, session and
+    // month in one scroll — thousands of rows with nothing to navigate by.
+    // gahscPager keeps the rows in memory and shows one page at a time, with
+    // a search box, so the office can reach a batch instead of hunting for it.
+    window.gahscPager = (function () {
+        var store = {};
+
+        function keyOf($el) {
+            return String($el.closest('.gp-bar').attr('id') || '').replace(/^gp-bar-/, '');
+        }
+
+        function bar(key, label) {
+            return '<div class="row g-2 align-items-center mb-2 gp-bar" id="gp-bar-' + key + '">'
+                + '<div class="col-12 col-md-5"><input type="search" class="form-control form-control-sm shadow-none fze main-font gp-search"'
+                + ' placeholder="Search ' + label + '…" aria-label="Search ' + label + '"></div>'
+                + '<div class="col-6 col-md-3"><select class="form-select form-select-sm shadow-none fze main-font gp-size" aria-label="Rows per page">'
+                + '<option value="25">25 per page</option>'
+                + '<option value="50" selected>50 per page</option>'
+                + '<option value="100">100 per page</option>'
+                + '<option value="0">Show all</option></select></div>'
+                + '<div class="col-6 col-md-4 text-md-end"><span class="fze text-muted gp-count"></span></div>'
+                + '</div>';
+        }
+
+        function foot(key) {
+            return '<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-2 gp-foot" id="gp-foot-' + key + '">'
+                + '<span class="fze text-muted gp-range"></span>'
+                + '<div class="btn-group btn-group-sm gp-nav" role="group" aria-label="Pages"></div>'
+                + '</div>';
+        }
+
+        function pageBtn(key, page, text, disabled, active) {
+            return '<button type="button" class="btn ' + (active ? 'btn-danger' : 'btn-outline-secondary')
+                + ' shadow-none fze gp-page" data-gp-key="' + key + '" data-gp-page="' + page + '"'
+                + (disabled ? ' disabled' : '') + (active ? ' aria-current="page"' : '') + '>' + text + '</button>';
+        }
+
+        function render(key) {
+            var s = store[key];
+            if (!s) { return; }
+            var tbody = $(s.tbody);
+            if (!tbody.length) { return; }
+            var total = s.rows.length;
+            var size = s.size > 0 ? s.size : (total || 1);
+            var pages = Math.max(1, Math.ceil(total / size));
+            if (s.page > pages) { s.page = pages; }
+            if (s.page < 1) { s.page = 1; }
+            var from = (s.page - 1) * size;
+            if (total) {
+                tbody.html(s.rows.slice(from, from + size).join(''));
+            } else {
+                tbody.html('<tr><td colspan="' + s.colspan + '" class="text-center fze text-muted py-4">'
+                    + (s.all.length ? 'Nothing matches that search.' : s.empty) + '</td></tr>');
+            }
+            $('#gp-bar-' + key + ' .gp-count').text(!s.all.length ? ''
+                : (total === s.all.length ? (s.all.length + ' rows') : (total + ' of ' + s.all.length + ' rows')));
+            var $foot = $('#gp-foot-' + key);
+            $foot.find('.gp-range').text(total
+                ? ('Showing ' + (from + 1) + '–' + Math.min(from + size, total) + ' of ' + total) : '');
+            var nav = '';
+            if (pages > 1) {
+                nav += pageBtn(key, s.page - 1, '‹ Prev', s.page === 1);
+                var list = window.gahscPageList(s.page, pages);
+                for (var i = 0; i < list.length; i++) {
+                    nav += list[i] === null
+                        ? '<button type="button" class="btn btn-outline-secondary shadow-none fze" disabled>…</button>'
+                        : pageBtn(key, list[i], String(list[i]), false, list[i] === s.page);
+                }
+                nav += pageBtn(key, s.page + 1, 'Next ›', s.page === pages);
+            }
+            $foot.find('.gp-nav').html(nav);
+        }
+
+        function apply(key) {
+            var s = store[key];
+            if (!s) { return; }
+            var q = (s.q || '').trim().toLowerCase();
+            s.rows = q
+                ? s.all.filter(function (r) { return r.t.indexOf(q) > -1; }).map(function (r) { return r.h; })
+                : s.all.map(function (r) { return r.h; });
+            render(key);
+        }
+
+        // Builds the search bar and the pager around the table, once.
+        function attach(key, cfg) {
+            cfg = cfg || {};
+            var s = store[key];
+            if (!s) {
+                s = store[key] = { tbody: cfg.tbody, colspan: cfg.colspan || 8,
+                    empty: cfg.empty || 'No records found.', all: [], rows: [], page: 1, size: 50, q: '' };
+            }
+            if (cfg.tbody) { s.tbody = cfg.tbody; }
+            if (cfg.colspan) { s.colspan = cfg.colspan; }
+            if (cfg.empty) { s.empty = cfg.empty; }
+            var tbody = $(s.tbody);
+            if (!tbody.length) { return null; }
+            var anchor = tbody.closest('.table-responsive');
+            if (!anchor.length) { anchor = tbody.closest('table'); }
+            if (!$('#gp-bar-' + key).length) { anchor.before(bar(key, cfg.label || 'this list')); }
+            if (!$('#gp-foot-' + key).length) { anchor.after(foot(key)); }
+            return s;
+        }
+
+        $(document).on('click', '.gp-page', function () {
+            var key = $(this).attr('data-gp-key');
+            var s = store[key];
+            if (!s) { return; }
+            s.page = parseInt($(this).attr('data-gp-page'), 10) || 1;
+            render(key);
+            var top = $(s.tbody).closest('.table-responsive')[0] || $(s.tbody).closest('table')[0];
+            if (top && top.scrollIntoView) { top.scrollIntoView({ block: 'nearest' }); }
+        });
+
+        $(document).on('input', '.gp-bar .gp-search', function () {
+            var key = keyOf($(this));
+            if (!store[key]) { return; }
+            store[key].q = $(this).val();
+            store[key].page = 1;
+            apply(key);
+        });
+
+        $(document).on('change', '.gp-bar .gp-size', function () {
+            var key = keyOf($(this));
+            if (!store[key]) { return; }
+            store[key].size = parseInt($(this).val(), 10) || 0;
+            store[key].page = 1;
+            render(key);
+        });
+
+        return {
+            attach: attach,
+            // rows: an array of <tr>…</tr> strings the caller has already built.
+            set: function (key, rows, cfg) {
+                var s = attach(key, cfg);
+                if (!s) { return; }
+                s.all = (rows || []).map(function (h) {
+                    return { h: h, t: String(h).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').toLowerCase() };
+                });
+                s.page = 1;
+                apply(key);
+            },
+            // One row across the table: loading, empty or failed.
+            message: function (key, html, cfg) {
+                var s = attach(key, cfg);
+                if (!s) { return; }
+                s.all = []; s.rows = []; s.q = '';
+                var $bar = $('#gp-bar-' + key);
+                $bar.find('.gp-search').val('');
+                $bar.find('.gp-count').text('');
+                var $foot = $('#gp-foot-' + key);
+                $foot.find('.gp-range').text('');
+                $foot.find('.gp-nav').empty();
+                $(s.tbody).html('<tr><td colspan="' + s.colspan + '" class="text-center fze py-3">' + html + '</td></tr>');
+            }
+        };
+    })();
     // Global toast helper (declared at top-level scope so all blocks — inside and
     // outside $(document).ready — can use it)
     // Mobile & Aadhaar inputs — digits only, capped at 10 / 12 digits
@@ -10372,11 +10530,13 @@ $(document).on('change', '#occupied-course, #occupied-session, #occupied-month',
             loadOccupiedTable();
         });
 
+        var SEATS_NEW_PAGER = { tbody: '#occupied-table-body', colspan: 11, label: 'seat configuration', empty: 'No seat configurations found.' };
+
         // Load occupied table
         function loadOccupiedTable() {
             const dept    = $('#occupied-department-filter').val();
             const session = $('#occupied-session-filter').val();
-            $('#occupied-table-body').html('<tr><td colspan="6" class="text-center fze py-3">Loading...</td></tr>');
+            window.gahscPager.message('seats-new', '<div class="spinner-border spinner-border-sm text-primary me-2"></div>Loading…', SEATS_NEW_PAGER);
             $.get("{{ route('academics-fetch-occupied') }}", { department: dept, session: session }, function(r) {
                 if (r.status == 200 && r.data.length) {function occupiedCap(str) { return str ? str.charAt(0).toUpperCase() + str.slice(1) : '-'; }
 const rows = r.data.map((item, i) => {
@@ -10408,13 +10568,13 @@ const rows = r.data.map((item, i) => {
                                     </button>
                                 </td>
                             </tr>`;
-                    }).join('');
-                    $('#occupied-table-body').html(rows);
+                    });
+                    window.gahscPager.set('seats-new', rows, SEATS_NEW_PAGER);
                 } else {
-                    $('#occupied-table-body').html('<tr><td colspan="6" class="text-center fze main-font py-3">No seat configurations found.</td></tr>');
+                    window.gahscPager.set('seats-new', [], SEATS_NEW_PAGER);
                 }
             }).fail(function() {
-                $('#occupied-table-body').html('<tr><td colspan="6" class="text-center fze text-danger py-3">Failed to load data.</td></tr>');
+                window.gahscPager.message('seats-new', '<span class="text-danger"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load data.</span>', SEATS_NEW_PAGER);
             });
         }
 
@@ -11804,15 +11964,19 @@ function dsFormatDisplay(dateStr) {
             $('#batch-months-for-form').val(JSON.stringify(selectedMonths));
         }
 
+        var BATCH_NEW_PAGER = { tbody: '#batch-schedule-tbody', colspan: 8, label: 'batch schedule', empty: 'No records found.' };
+
         window.loadBatchScheduleTable = function() {
+            window.gahscPager.message('batch-new', '<div class="spinner-border spinner-border-sm text-primary me-2"></div>Loading…', BATCH_NEW_PAGER);
             $.ajax({
                 url: '/academics/batches/fetch',
                 type: 'GET',
                 success: function(response) {
                     if (response.success && Object.keys(response.data).length > 0) {
-                        let html = '';
+                        var rows = [];
                         let i = 1;
                         Object.values(response.data).forEach(function(batch) {
+                            let html = '';
                             html += '<tr>';
                             html += `<td class="text-center">${i++}</td>`;
                             html += `<td class="fze">${batch.department || '-'}</td>`;
@@ -11836,59 +12000,51 @@ function dsFormatDisplay(dateStr) {
                                 </button>
                             </td>`;
                             html += '</tr>';
+                            rows.push(html);
                         });
-                        $('#batch-schedule-tbody').html(html);
-
-                        $('.batch-delete').on('click', function() {
-                            const course = $(this).data('course');
-                            const session = $(this).data('session');
-                            if (confirm('Delete batch configuration for ' + course + ' (' + session + ')?')) {
-                                $.ajax({
-                                    url: '/academics/batches/delete-by-course-session',
-                                    type: 'DELETE',
-                                    data: {
-                                        _token: gahscCsrf(),
-                                        course: course,
-                                        session: session
-                                    },
-                                    success: function() {
-                                        loadBatchScheduleTable();
-                                    }
-                                });
-                            }
-                        });
-
-                        $('.batch-toggle-status').on('click', function() {
-                            const course = $(this).data('course');
-                            const session = $(this).data('session');
-                            const btn = $(this);
-                            btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm"></span>');
-                            $.ajax({
-                                url: '/academics/batches/toggle-status',
-                                type: 'PATCH',
-                                data: {
-                                    _token: gahscCsrf(),
-                                    course: course,
-                                    session: session
-                                },
-                                success: function(response) {
-                                    if (response.success) {
-                                        loadBatchScheduleTable();
-                                    }
-                                },
-                                error: function(xhr) {
-                                    btn.prop('disabled', false);
-                                    const msg = xhr.responseJSON?.message || 'Error toggling status';
-                                    alert(msg);
-                                }
-                            });
-                        });
+                        window.gahscPager.set('batch-new', rows, BATCH_NEW_PAGER);
                     } else {
-                        $('#batch-schedule-tbody').html('<tr><td colspan="8" class="text-center fze main-font">No records found</td></tr>');
+                        window.gahscPager.set('batch-new', [], BATCH_NEW_PAGER);
                     }
+                },
+                error: function() {
+                    window.gahscPager.message('batch-new', '<span class="text-danger"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load data.</span>', BATCH_NEW_PAGER);
                 }
             });
         }
+
+        // Delegated, so the buttons keep working when the pager redraws a page.
+        $(document).on('click', '.batch-delete', function() {
+            const course = $(this).data('course');
+            const session = $(this).data('session');
+            if (!confirm('Delete batch configuration for ' + course + ' (' + session + ')?')) { return; }
+            $.ajax({
+                url: '/academics/batches/delete-by-course-session',
+                type: 'DELETE',
+                data: { _token: gahscCsrf(), course: course, session: session },
+                success: function() { loadBatchScheduleTable(); }
+            });
+        });
+
+        $(document).on('click', '.batch-toggle-status', function() {
+            const course = $(this).data('course');
+            const session = $(this).data('session');
+            const btn = $(this);
+            btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm"></span>');
+            $.ajax({
+                url: '/academics/batches/toggle-status',
+                type: 'PATCH',
+                data: { _token: gahscCsrf(), course: course, session: session },
+                success: function(response) {
+                    if (response.success) { loadBatchScheduleTable(); }
+                },
+                error: function(xhr) {
+                    btn.prop('disabled', false).html('<i class="bi bi-toggle-on"></i>');
+                    const msg = xhr.responseJSON?.message || 'Error toggling status';
+                    alert(msg);
+                }
+            });
+        });
 
         initBatchMonthsSelector();
 
@@ -17446,16 +17602,17 @@ function dsFormatDisplay(dateStr) {
         }
 
         // ── Old Batch: Load table ──
+        var BATCH_OLD_PAGER = { tbody: '#academics-old-batch-tbody', colspan: 8, label: 'batch schedule', empty: 'No batches found.' };
+
         function loadAcademicsOldBatchSchedules() {
-            var tbody = $('#academics-old-batch-tbody');
             var empty = $('#academics-old-batch-empty');
-            tbody.html('<tr><td colspan="8" class="text-center fze py-3"><div class="spinner-border spinner-border-sm text-primary me-2"></div>Loading...</td></tr>');
+            window.gahscPager.message('batch-old', '<div class="spinner-border spinner-border-sm text-primary me-2"></div>Loading…', BATCH_OLD_PAGER);
             empty.hide();
             $.ajax({
                 url: '{{ route("academics-old-fetch-batches") }}',
                 type: 'GET',
                 success: function(res) {
-                    tbody.empty();
+                    var rows = [];
                     if (res.success && res.data && Object.keys(res.data).length > 0) {
                         var idx = 1;
                         $.each(res.data, function(key, item) {
@@ -17465,7 +17622,7 @@ function dsFormatDisplay(dateStr) {
                             var toggleBtn = '<button class="btn btn-sm ' + (statusActive ? 'btn-success' : 'btn-danger') + ' shadow-none fze batch-old-toggle-status me-1" data-course="' + item.course + '" data-session="' + item.session + '" title="Click to toggle status"><i class="bi bi-toggle-on"></i></button>';
                             var editBtn = '<button class="btn btn-sm btn-outline-primary shadow-none fze academics-old-batch-edit-btn me-1" data-id="' + (firstRec.id || '') + '" data-dept="' + (item.department || '') + '" data-course="' + item.course + '" data-session="' + item.session + '" data-month="' + (firstRec.month || '') + '" data-status="' + (statusActive ? 'active' : 'inactive') + '"><i class="bi bi-pencil"></i></button>';
                             var deleteBtn = '<button class="btn btn-sm btn-outline-danger shadow-none fze academics-old-batch-delete-btn" data-course="' + item.course + '" data-session="' + item.session + '" title="Delete"><i class="bi bi-trash"></i></button>';
-                            tbody.append(
+                            rows.push(
                                 '<tr>' +
                                 '<td class="fze main-font text-center">' + (idx++) + '</td>' +
                                 '<td class="fze main-font text-capitalize">' + (item.department || 'N/A') + '</td>' +
@@ -17478,13 +17635,11 @@ function dsFormatDisplay(dateStr) {
                                 '</tr>'
                             );
                         });
-                    } else {
-                        tbody.html('');
-                        empty.show();
                     }
+                    window.gahscPager.set('batch-old', rows, BATCH_OLD_PAGER);
                 },
                 error: function() {
-                    tbody.html('<tr><td colspan="8" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load data.</td></tr>');
+                    window.gahscPager.message('batch-old', '<span class="text-danger"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load data.</span>', BATCH_OLD_PAGER);
                 }
             });
         }
@@ -17693,22 +17848,21 @@ function dsFormatDisplay(dateStr) {
         }
 
         // ── Old Exam Held: Load All Records ──
+        var EXAM_HELD_EH_OLD_PAGER = { tbody: '#academics-old-eh-saved-tbody', colspan: 11, label: 'exam held', empty: 'No saved records.' };
+
         function loadAcademicsOldExamHeld() {
+            window.gahscPager.message('eh-old', '<div class="spinner-border spinner-border-sm text-primary me-2"></div>Loading…', EXAM_HELD_EH_OLD_PAGER);
             $.get('{{ route("academics-old-fetch-exam-held") }}', function(res) {
-                if (res.data && res.data.length > 0) {
-                    renderOldExamHeldRows(res.data);
-                } else {
-                    $('#academics-old-eh-saved-tbody').html('<tr><td colspan="11" class="text-center fze text-muted py-3">No saved records.</td></tr>');
-                }
+                renderOldExamHeldRows(res.data || []);
             }).fail(function() {
-                $('#academics-old-eh-saved-tbody').html('<tr><td colspan="11" class="text-center fze text-danger py-3">Failed to load records.</td></tr>');
+                window.gahscPager.message('eh-old', '<span class="text-danger"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load records.</span>', EXAM_HELD_EH_OLD_PAGER);
             });
         }
 
         function renderOldExamHeldRows(records) {
             var termNorm = { 'first year': '1st Year', '1st year': '1st Year', '1 year': '1st Year', '1st': '1st Year', '1': '1st Year', 'second year': '2nd Year', '2nd year': '2nd Year', '2 year': '2nd Year', '2nd': '2nd Year', '2': '2nd Year', 'third year': '3rd Year', '3rd year': '3rd Year', '3 year': '3rd Year', '3rd': '3rd Year', '3': '3rd Year' };
             var normTerm = function(t) { var s = String(t || '').trim(); return termNorm[s.toLowerCase()] || s; };
-            var rows = '';
+            var rows = [];
             $.each(records, function(i, row) {
                 var yearSem = '';
                 if (row.year || row.semester) {
@@ -17729,7 +17883,7 @@ function dsFormatDisplay(dateStr) {
                     var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
                     issueDate = parts[2] + ' ' + months[parseInt(parts[1])-1] + ' ' + parts[0];
                 }
-                rows += '<tr>' +
+                rows.push('<tr>' +
                     '<td class="fze main-font text-center">' + (i+1) + '</td>' +
                     '<td class="fze main-font">' + (row.department || '') + '</td>' +
                     '<td class="fze main-font">' + (row.course || '') + '</td>' +
@@ -17743,9 +17897,9 @@ function dsFormatDisplay(dateStr) {
                     '<td class="text-center" style="white-space:nowrap;">' +
                         '<button class="btn btn-sm btn-primary shadow-none fze me-1 academics-old-exam-edit-btn" data-id="' + row.id + '" data-exam-held="' + (row.exam_held || '') + '" data-pub="' + (row.date_of_publication || '') + '" data-issue="' + (row.date_of_issue || '') + '" title="Edit"><i class="bi bi-pencil"></i></button>' +
                         '<button class="btn btn-sm btn-danger shadow-none fze academics-old-exam-delete-btn" data-id="' + row.id + '" title="Delete"><i class="bi bi-trash"></i></button>' +
-                    '</td></tr>';
+                    '</td></tr>');
             });
-            $('#academics-old-eh-saved-tbody').html(rows);
+            window.gahscPager.set('eh-old', rows, EXAM_HELD_EH_OLD_PAGER);
         }
 
         $(document).on('click', '.nav-academics-old-exam-held', function() { refreshOldDepartmentDropdowns(); loadAcademicsOldExamHeld(); });
@@ -18144,15 +18298,16 @@ function dsFormatDisplay(dateStr) {
         });
 
         // ── Old Occupied: Load Table ──
+        var SEATS_OLD_PAGER = { tbody: '#academics-old-occ-tbody', colspan: 11, label: 'seat configuration', empty: 'No seat configurations found.' };
+
         function loadAcademicsOldOccupied() {
             var dept    = $('#academics-old-occ-dept-filter').val();
             var session = $('#academics-old-occ-session-filter').val();
-            var tbody = $('#academics-old-occ-tbody');
             var empty = $('#academics-old-occ-empty');
-            tbody.html('<tr><td colspan="11" class="text-center fze py-3">Loading...</td></tr>');
+            window.gahscPager.message('seats-old', '<div class="spinner-border spinner-border-sm text-primary me-2"></div>Loading…', SEATS_OLD_PAGER);
             empty.hide();
             $.get('{{ route("academics-old-fetch-occupied") }}', { department: dept, session: session }, function(r) {
-                tbody.empty();
+                var rows = [];
                 if (r.status == 200 && r.data.length) {
                     $.each(r.data, function(i, item) {
                         var statusBadge = item.unlimited
@@ -18164,7 +18319,7 @@ function dsFormatDisplay(dateStr) {
                                 : '<span class="badge bg-success fze">Available</span>'));
                         var editBtn = '<button class="btn btn-sm btn-primary shadow-none border-0 fze academics-old-occ-edit-btn me-1" data-id="' + item.id + '" data-dept="' + item.department + '" data-course="' + item.course + '" data-session="' + item.session + '" data-year="' + (item.year || '') + '" data-month="' + item.month + '" data-total="' + item.total_seats + '" data-filled="' + (item.filled_seats || 0) + '"><i class="bi bi-pencil"></i></button>';
                         var deleteBtn = '<button class="btn btn-sm btn-danger shadow-none border-0 fze academics-old-occ-delete-btn" data-id="' + item.id + '"><i class="bi bi-trash"></i></button>';
-                        tbody.append(
+                        rows.push(
                             '<tr>' +
                             '<td class="text-center fze">' + (i + 1) + '</td>' +
                             '<td class="text-capitalize fze">' + item.department + '</td>' +
@@ -18180,12 +18335,10 @@ function dsFormatDisplay(dateStr) {
                             '</tr>'
                         );
                     });
-                } else {
-                    tbody.html('');
-                    empty.show();
                 }
+                window.gahscPager.set('seats-old', rows, SEATS_OLD_PAGER);
             }).fail(function() {
-                tbody.html('<tr><td colspan="11" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load data.</td></tr>');
+                window.gahscPager.message('seats-old', '<span class="text-danger"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load data.</span>', SEATS_OLD_PAGER);
             });
         }
 
@@ -19591,16 +19744,17 @@ function dsFormatDisplay(dateStr) {
         }
 
         // ── Old Batch: Load table ──
+        var BATCH_226_PAGER = { tbody: '#academics-22-26-batch-tbody', colspan: 8, label: 'batch schedule', empty: 'No batches found.' };
+
         function loadAcademics226BatchSchedules() {
-            var tbody = $('#academics-22-26-batch-tbody');
             var empty = $('#academics-22-26-batch-empty');
-            tbody.html('<tr><td colspan="8" class="text-center fze py-3"><div class="spinner-border spinner-border-sm text-primary me-2"></div>Loading...</td></tr>');
+            window.gahscPager.message('batch-226', '<div class="spinner-border spinner-border-sm text-primary me-2"></div>Loading…', BATCH_226_PAGER);
             empty.hide();
             $.ajax({
                 url: '{{ route("academics-22-26-fetch-batches") }}',
                 type: 'GET',
                 success: function(res) {
-                    tbody.empty();
+                    var rows = [];
                     if (res.success && res.data && Object.keys(res.data).length > 0) {
                         var idx = 1;
                         $.each(res.data, function(key, item) {
@@ -19610,7 +19764,7 @@ function dsFormatDisplay(dateStr) {
                             var toggleBtn = '<button class="btn btn-sm ' + (statusActive ? 'btn-success' : 'btn-danger') + ' shadow-none fze batch-226-toggle-status me-1" data-course="' + item.course + '" data-session="' + item.session + '" title="Click to toggle status"><i class="bi bi-toggle-on"></i></button>';
                             var editBtn = '<button class="btn btn-sm btn-outline-primary shadow-none fze academics-22-26-batch-edit-btn me-1" data-id="' + (firstRec.id || '') + '" data-dept="' + (item.department || '') + '" data-course="' + item.course + '" data-session="' + item.session + '" data-month="' + (firstRec.month || '') + '" data-status="' + (statusActive ? 'active' : 'inactive') + '"><i class="bi bi-pencil"></i></button>';
                             var deleteBtn = '<button class="btn btn-sm btn-outline-danger shadow-none fze academics-22-26-batch-delete-btn" data-course="' + item.course + '" data-session="' + item.session + '" title="Delete"><i class="bi bi-trash"></i></button>';
-                            tbody.append(
+                            rows.push(
                                 '<tr>' +
                                 '<td class="fze main-font text-center">' + (idx++) + '</td>' +
                                 '<td class="fze main-font text-capitalize">' + (item.department || 'N/A') + '</td>' +
@@ -19623,13 +19777,11 @@ function dsFormatDisplay(dateStr) {
                                 '</tr>'
                             );
                         });
-                    } else {
-                        tbody.html('');
-                        empty.show();
                     }
+                    window.gahscPager.set('batch-226', rows, BATCH_226_PAGER);
                 },
                 error: function() {
-                    tbody.html('<tr><td colspan="8" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load data.</td></tr>');
+                    window.gahscPager.message('batch-226', '<span class="text-danger"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load data.</span>', BATCH_226_PAGER);
                 }
             });
         }
@@ -19836,22 +19988,21 @@ function dsFormatDisplay(dateStr) {
         }
 
         // ── Old Exam Held: Load All Records ──
+        var EXAM_HELD_EH_226_PAGER = { tbody: '#academics-22-26-eh-saved-tbody', colspan: 11, label: 'exam held', empty: 'No saved records.' };
+
         function loadAcademics226ExamHeld() {
+            window.gahscPager.message('eh-226', '<div class="spinner-border spinner-border-sm text-primary me-2"></div>Loading…', EXAM_HELD_EH_226_PAGER);
             $.get('{{ route("academics-22-26-fetch-exam-held") }}', function(res) {
-                if (res.data && res.data.length > 0) {
-                    render226ExamHeldRows(res.data);
-                } else {
-                    $('#academics-22-26-eh-saved-tbody').html('<tr><td colspan="11" class="text-center fze text-muted py-3">No saved records.</td></tr>');
-                }
+                render226ExamHeldRows(res.data || []);
             }).fail(function() {
-                $('#academics-22-26-eh-saved-tbody').html('<tr><td colspan="11" class="text-center fze text-danger py-3">Failed to load records.</td></tr>');
+                window.gahscPager.message('eh-226', '<span class="text-danger"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load records.</span>', EXAM_HELD_EH_226_PAGER);
             });
         }
 
         function render226ExamHeldRows(records) {
             var termNorm = { 'first year': '1st Year', '1st year': '1st Year', '1 year': '1st Year', '1st': '1st Year', '1': '1st Year', 'second year': '2nd Year', '2nd year': '2nd Year', '2 year': '2nd Year', '2nd': '2nd Year', '2': '2nd Year', 'third year': '3rd Year', '3rd year': '3rd Year', '3 year': '3rd Year', '3rd': '3rd Year', '3': '3rd Year' };
             var normTerm = function(t) { var s = String(t || '').trim(); return termNorm[s.toLowerCase()] || s; };
-            var rows = '';
+            var rows = [];
             $.each(records, function(i, row) {
                 var yearSem = '';
                 if (row.year || row.semester) {
@@ -19872,7 +20023,7 @@ function dsFormatDisplay(dateStr) {
                     var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
                     issueDate = parts[2] + ' ' + months[parseInt(parts[1])-1] + ' ' + parts[0];
                 }
-                rows += '<tr>' +
+                rows.push('<tr>' +
                     '<td class="fze main-font text-center">' + (i+1) + '</td>' +
                     '<td class="fze main-font">' + (row.department || '') + '</td>' +
                     '<td class="fze main-font">' + (row.course || '') + '</td>' +
@@ -19886,9 +20037,9 @@ function dsFormatDisplay(dateStr) {
                     '<td class="text-center" style="white-space:nowrap;">' +
                         '<button class="btn btn-sm btn-primary shadow-none fze me-1 academics-22-26-exam-edit-btn" data-id="' + row.id + '" data-exam-held="' + (row.exam_held || '') + '" data-pub="' + (row.date_of_publication || '') + '" data-issue="' + (row.date_of_issue || '') + '" title="Edit"><i class="bi bi-pencil"></i></button>' +
                         '<button class="btn btn-sm btn-danger shadow-none fze academics-22-26-exam-delete-btn" data-id="' + row.id + '" title="Delete"><i class="bi bi-trash"></i></button>' +
-                    '</td></tr>';
+                    '</td></tr>');
             });
-            $('#academics-22-26-eh-saved-tbody').html(rows);
+            window.gahscPager.set('eh-226', rows, EXAM_HELD_EH_226_PAGER);
         }
 
         $(document).on('click', '.nav-academics-22-26-exam-held', function() { refresh226DepartmentDropdowns(); loadAcademics226ExamHeld(); });
@@ -20294,15 +20445,16 @@ function dsFormatDisplay(dateStr) {
         });
 
         // ── Old Occupied: Load Table ──
+        var SEATS_226_PAGER = { tbody: '#academics-22-26-occ-tbody', colspan: 11, label: 'seat configuration', empty: 'No seat configurations found.' };
+
         function loadAcademics226Occupied() {
             var dept    = $('#academics-22-26-occ-dept-filter').val();
             var session = $('#academics-22-26-occ-session-filter').val();
-            var tbody = $('#academics-22-26-occ-tbody');
             var empty = $('#academics-22-26-occ-empty');
-            tbody.html('<tr><td colspan="11" class="text-center fze py-3">Loading...</td></tr>');
+            window.gahscPager.message('seats-226', '<div class="spinner-border spinner-border-sm text-primary me-2"></div>Loading…', SEATS_226_PAGER);
             empty.hide();
             $.get('{{ route("academics-22-26-fetch-occupied") }}', { department: dept, session: session }, function(r) {
-                tbody.empty();
+                var rows = [];
                 if (r.status == 200 && r.data.length) {
                     $.each(r.data, function(i, item) {
                         var statusBadge = item.unlimited
@@ -20314,7 +20466,7 @@ function dsFormatDisplay(dateStr) {
                                 : '<span class="badge bg-success fze">Available</span>'));
                         var editBtn = '<button class="btn btn-sm btn-primary shadow-none border-0 fze academics-22-26-occ-edit-btn me-1" data-id="' + item.id + '" data-dept="' + item.department + '" data-course="' + item.course + '" data-session="' + item.session + '" data-year="' + (item.year || '') + '" data-month="' + item.month + '" data-total="' + item.total_seats + '" data-filled="' + (item.filled_seats || 0) + '"><i class="bi bi-pencil"></i></button>';
                         var deleteBtn = '<button class="btn btn-sm btn-danger shadow-none border-0 fze academics-22-26-occ-delete-btn" data-id="' + item.id + '"><i class="bi bi-trash"></i></button>';
-                        tbody.append(
+                        rows.push(
                             '<tr>' +
                             '<td class="text-center fze">' + (i + 1) + '</td>' +
                             '<td class="text-capitalize fze">' + item.department + '</td>' +
@@ -20330,12 +20482,10 @@ function dsFormatDisplay(dateStr) {
                             '</tr>'
                         );
                     });
-                } else {
-                    tbody.html('');
-                    empty.show();
                 }
+                window.gahscPager.set('seats-226', rows, SEATS_226_PAGER);
             }).fail(function() {
-                tbody.html('<tr><td colspan="11" class="text-center fze text-danger py-4"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load data.</td></tr>');
+                window.gahscPager.message('seats-226', '<span class="text-danger"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load data.</span>', SEATS_226_PAGER);
             });
         }
 

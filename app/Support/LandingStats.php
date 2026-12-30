@@ -39,6 +39,18 @@ class LandingStats
     }
 
     /**
+     * The live DB counts, cached for five minutes — the same cache values()
+     * uses. For text that states a figure as fact rather than showing the
+     * office's own editorial number (which the admin panel can set by hand).
+     *
+     * @return array<string, int>
+     */
+    public static function realCounts(): array
+    {
+        return \Illuminate\Support\Facades\Cache::remember('landing-stats-dynamic', 300, fn () => self::dynamic());
+    }
+
+    /**
      * What each stat should display right now: the live DB count when the
      * admin enabled "Use Dynamic?", otherwise the stored static value (0 for
      * a stat that has never been configured).

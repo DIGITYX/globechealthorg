@@ -723,9 +723,12 @@
                                 </div>
                             </div>
                             {{-- Nothing is written here on the students' behalf. Until real
-                                 reviews are approved, the council's own numbers stand in. --}}
+                                 reviews are approved, the council's own numbers stand in —
+                                 and because this sentence states them as fact, it uses the
+                                 counted figures, not the editable ones in the stats strip. --}}
+                            @php $real = \App\Support\LandingStats::realCounts(); @endphp
                             <div class="card-body py-0 px-2">
-                                <p class="card-text text-center fze main-font mb-2">{{ $statsStudents }} students have trained with us across {{ $statsCourses }} courses and {{ $statsCenters }} study centres.</p>
+                                <p class="card-text text-center fze main-font mb-2">{{ number_format($real['students']) }} students are on our records across {{ number_format($real['courses']) }} courses and {{ number_format($real['study_centers']) }} study centres.</p>
                                 <p class="card-text text-center fze main-font mb-0"><a href="{{ route('Studentlogin') }}">Studied with us?</a> Sign in to your student portal and write a review &mdash; every review here is a real student's own words.</p>
                             </div>
                         </div>

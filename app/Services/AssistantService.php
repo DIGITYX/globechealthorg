@@ -30,11 +30,11 @@ class AssistantService
     private const TOPICS = [
         'admission' => [
             'admission', 'admissions', 'admit', 'apply', 'applying', 'application', 'enrol', 'enroll', 'enrolment', 'join', 'register', 'registration',
-            'bhorti', 'bharti', 'vorti', 'borti', 'korbo', 'kivabe', 'kibhabe', 'kaise', 'daakhila', 'pravesh', 'ভর্তি', 'আবেদন', 'প্রবেশ', 'दाखिला', 'प्रवेश', 'आवेदन',
+            'bhorti', 'bharti', 'vorti', 'borti', 'daakhila', 'pravesh', 'ভর্তি', 'আবেদন', 'প্রবেশ', 'दाखिला', 'प्रवेश', 'आवेदन',
         ],
         'fees' => [
             'fee', 'fees', 'cost', 'costs', 'price', 'charge', 'charges', 'payment', 'rupees',
-            'taka', 'kato', 'koto', 'kitna', 'kharcha', 'টাকা', 'ফি', 'খরচ', 'কত', 'फीस', 'शुल्क', 'कितना',
+            'taka', 'kharcha', 'টাকা', 'ফি', 'খরচ', 'फीस', 'शुल्क',
         ],
         'eligibility' => [
             'eligibility', 'eligible', 'qualification', 'qualifications', 'requirement', 'requirements', 'criteria', 'minimum',
@@ -42,14 +42,14 @@ class AssistantService
         ],
         'duration' => [
             'duration', 'long', 'month', 'months', 'year', 'years', 'semester', 'semesters', 'hours',
-            'somoy', 'koto', 'mas', 'bochor', 'bachar', 'সময়', 'মাস', 'বছর', 'अवधि', 'महीने', 'साल', 'कितने',
+            'somoy', 'mas', 'bochor', 'bachar', 'সময়', 'মাস', 'বছর', 'अवधि', 'महीने', 'साल',
         ],
         'result' => [
             'result', 'results', 'marks', 'marksheet', 'mark', 'grade', 'score', 'passed', 'fail',
             'fol', 'phol', 'ফলাফল', 'রেজাল্ট', 'মার্কশিট', 'परिणाम', 'रिजल्ट', 'अंक',
         ],
         'verify' => [
-            'verify', 'verification', 'genuine', 'authentic', 'fake', 'check', 'qr', 'barcode', 'serial',
+            'verify', 'verification', 'genuine', 'authentic', 'fake', 'qr', 'barcode', 'serial',
             'jachai', 'যাচাই', 'আসল', 'सत्यापन', 'जांच', 'असली',
         ],
         'certificate' => [
@@ -57,8 +57,8 @@ class AssistantService
             'sertificate', 'সার্টিফিকেট', 'শংসাপত্র', 'प्रमाणपत्र', 'प्रमाण',
         ],
         'centre' => [
-            'centre', 'center', 'centres', 'centers', 'institute', 'institutes', 'branch', 'nearest', 'near', 'address', 'location', 'where',
-            'kothay', 'kothai', 'thikana', 'কেন্দ্র', 'ঠিকানা', 'কোথায়', 'केंद्र', 'पता', 'कहाँ', 'kahan',
+            'centre', 'center', 'centres', 'centers', 'institute', 'institutes', 'branch', 'nearest', 'near', 'address', 'location',
+            'thikana', 'কেন্দ্র', 'ঠিকানা', 'केंद्र', 'पता',
         ],
         'affiliation' => [
             'affiliation', 'affiliate', 'affiliated', 'franchise', 'partner', 'open', 'start', 'tie',
@@ -80,7 +80,7 @@ class AssistantService
         ],
         'courses' => [
             'course', 'courses', 'programme', 'programmes', 'program', 'programs', 'list', 'offer', 'offered', 'available',
-            'কোর্স', 'কোর্সগুলো', 'কী', 'कोर्स', 'पाठ्यक्रम',
+            'কোর্স', 'কোর্সগুলো', 'कोर्स', 'पाठ्यक्रम',
         ],
         'recognition' => [
             'recognition', 'recognised', 'recognized', 'approval', 'approved', 'valid', 'validity', 'government', 'govt', 'nios', 'wbsct', 'council',
@@ -95,8 +95,14 @@ class AssistantService
     /** Words that carry no meaning for matching and only create false hits. */
     private const STOP_WORDS = [
         'a', 'an', 'the', 'is', 'are', 'am', 'was', 'were', 'be', 'to', 'of', 'in', 'on', 'for', 'and', 'or', 'my', 'me', 'i', 'you', 'it', 'this', 'that',
-        'can', 'do', 'does', 'did', 'how', 'what', 'when', 'who', 'which', 'please', 'tell', 'want', 'need', 'get', 'know', 'about',
-        'ki', 'kii', 'ke', 'ke', 'er', 'ar', 'o', 'e', 'na', 'hoy', 'hobe', 'ache', 'achhe', 'amar', 'ami', 'tumi', 'apni', 'hai', 'hain', 'kya', 'mein', 'se', 'ko', 'aur',
+        'can', 'do', 'does', 'did', 'how', 'what', 'when', 'who', 'which', 'where', 'why', 'please', 'tell', 'want', 'need', 'get', 'know', 'about',
+        'ki', 'kii', 'ke', 'er', 'ar', 'o', 'e', 'na', 'hoy', 'hobe', 'ache', 'achhe', 'amar', 'ami', 'tumi', 'apni', 'hai', 'hain', 'kya', 'mein', 'se', 'ko', 'aur',
+        // Question words. They say nothing about the topic, and while they sat
+        // in a trigger list "result kaise dekhe" was answered as an admission
+        // question, because "kaise" voted for admission and "result" only once.
+        'kivabe', 'kibhabe', 'kibhave', 'kemon', 'kaise', 'korbo', 'korbe', 'korte', 'kore', 'dekhbo', 'dekhe', 'dekhte',
+        'kato', 'koto', 'kotota', 'kitna', 'kitne', 'kothay', 'kothai', 'kahan', 'check',
+        'কীভাবে', 'কিভাবে', 'কত', 'কোথায়', 'কী', 'কি', 'আমার', 'कैसे', 'कितना', 'कितने', 'कहाँ', 'कहां', 'क्या', 'मेरा',
     ];
 
     /**
@@ -112,12 +118,14 @@ class AssistantService
             return $this->unknown();
         }
 
-        $course = $this->matchCourse($question, $words);
+        $courses = $this->matchCourses($words);
         $topic = $this->matchTopic($words);
 
         // A named course with no topic is a request for that course itself.
-        if ($course && ($topic === null || in_array($topic, ['courses', 'fees', 'eligibility', 'duration', 'syllabus', 'admission'], true))) {
-            return $this->courseAnswer($course, $topic);
+        if ($courses !== [] && ($topic === null || in_array($topic, ['courses', 'fees', 'eligibility', 'duration', 'syllabus', 'admission'], true))) {
+            return count($courses) === 1
+                ? $this->courseAnswer($courses[0], $topic)
+                : $this->chooseCourse($courses);
         }
 
         if ($topic !== null) {
@@ -127,10 +135,16 @@ class AssistantService
         return $this->unknown();
     }
 
-    /** Normalised, meaningful words of a question. */
+    /**
+     * Normalised, meaningful words of a question.
+     *
+     * \p{M} has to be kept, not only \p{L} and \p{N}: a Bengali or Devanagari
+     * word carries its vowel signs and virama as combining marks, so dropping
+     * them split "ভর্তি" into "ভর" and "ত" and no Bengali question ever matched.
+     */
     private function words(string $question): array
     {
-        $clean = preg_replace('/[^\p{L}\p{N}\s]+/u', ' ', mb_strtolower(trim($question)));
+        $clean = preg_replace('/[^\p{L}\p{N}\p{M}\s]+/u', ' ', mb_strtolower(trim($question)));
         $words = preg_split('/\s+/u', (string) $clean, -1, PREG_SPLIT_NO_EMPTY) ?: [];
 
         return array_values(array_diff($words, self::STOP_WORDS));
@@ -155,28 +169,30 @@ class AssistantService
     }
 
     /**
-     * The course the question names, matched on its own words. A course only
-     * counts when enough of its distinctive words are present, so "course"
-     * alone never picks one at random.
+     * The course or courses the question names, matched on their own words.
+     *
+     * The type word matters and is counted like any other: somebody who types
+     * "Diploma in Nursing Assistant" must not be read the Certificate course's
+     * fees. When two courses match equally well — the Council runs several
+     * pairs that differ only by duration — both are returned and the visitor
+     * is asked which one, rather than one being picked for them.
+     *
+     * @return array<int, CreateCourse>
      */
-    private function matchCourse(string $question, array $words): ?CreateCourse
+    private function matchCourses(array $words): array
     {
         $asked = array_flip($words);
-        $best = null;
-        $bestScore = 0.0;
+        $scored = [];
 
         foreach ($this->courses() as $course) {
-            $name = mb_strtolower((string) $course->academic_course_name);
-            $short = mb_strtolower((string) $course->academic_course_short_name);
-
-            // An exact short name ("GDA", "DNA") is unambiguous on its own.
+            $short = mb_strtolower(trim((string) $course->academic_course_short_name));
             if ($short !== '' && isset($asked[$short])) {
-                return $course;
+                return [$course];
             }
 
             $nameWords = array_values(array_diff(
-                preg_split('/[^\p{L}\p{N}]+/u', $name, -1, PREG_SPLIT_NO_EMPTY) ?: [],
-                array_merge(self::STOP_WORDS, ['certificate', 'diploma', 'advance', 'advanced', 'course', 'master'])
+                preg_split('/[^\p{L}\p{N}]+/u', mb_strtolower((string) $course->academic_course_name), -1, PREG_SPLIT_NO_EMPTY) ?: [],
+                array_merge(self::STOP_WORDS, ['course', 'courses', 'programme', 'program'])
             ));
             if ($nameWords === []) {
                 continue;
@@ -188,27 +204,28 @@ class AssistantService
                     $hits++;
                 }
             }
-            if ($hits === 0) {
+            // At least two of the course's own words, and two thirds of them,
+            // so "assistant" or "diploma" alone never picks a course.
+            if ($hits < 2 || ($hits / count($nameWords)) < 0.66) {
                 continue;
             }
 
-            // Every distinctive word of a short name must be there; for a long
-            // name two thirds is enough ("general duty assistant" out of
-            // "Certificate in General Duty Assistant").
-            $share = $hits / count($nameWords);
-            if ($hits < 2 && count($nameWords) > 1) {
-                continue;
-            }
-            if ($share < 0.66) {
-                continue;
-            }
-            if ($share > $bestScore || ($share === $bestScore && $best && mb_strlen($name) > mb_strlen((string) $best->academic_course_name))) {
-                $best = $course;
-                $bestScore = $share;
-            }
+            $scored[] = ['course' => $course, 'hits' => $hits, 'share' => $hits / count($nameWords)];
         }
 
-        return $best;
+        if ($scored === []) {
+            return [];
+        }
+
+        usort($scored, function ($a, $b) {
+            return [$b['hits'], $b['share'], mb_strlen((string) $a['course']->academic_course_name)]
+                <=> [$a['hits'], $a['share'], mb_strlen((string) $b['course']->academic_course_name)];
+        });
+
+        $top = $scored[0];
+        $tied = array_values(array_filter($scored, fn ($r) => $r['hits'] === $top['hits'] && abs($r['share'] - $top['share']) < 0.0001));
+
+        return array_map(fn ($r) => $r['course'], $tied);
     }
 
     /** The course list, cached — it changes rarely and is read on every question. */
@@ -270,6 +287,32 @@ class AssistantService
             'topic' => $topic,
             'course' => $name,
             'answered' => $points !== [],
+        ];
+    }
+
+    /**
+     * Two or more courses fit the name equally well, so the visitor is asked
+     * which. Guessing here would quote one course's fees for another's.
+     */
+    private function chooseCourse(array $courses): array
+    {
+        $points = [];
+        $links = [];
+        foreach ($courses as $course) {
+            $name = (string) $course->academic_course_name;
+            $points[] = $name
+                . (trim((string) $course->choose_duration) !== '' ? ' — ' . trim((string) $course->choose_duration) : '')
+                . ((float) $course->academic_total_fees > 0 ? ', ₹' . number_format((float) $course->academic_total_fees, 2) : '');
+            $links[] = ['label' => $name, 'url' => route('programme-detail', ['id' => $course->id, 'slug' => \Illuminate\Support\Str::slug($name)])];
+        }
+
+        return [
+            'answer' => 'The Council runs more than one course by that name. Which one do you mean?',
+            'points' => $points,
+            'links' => array_slice($links, 0, 4),
+            'topic' => 'courses',
+            'course' => null,
+            'answered' => true,
         ];
     }
 

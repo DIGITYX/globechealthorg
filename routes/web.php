@@ -1007,8 +1007,11 @@ Route::controller(\App\Http\Controllers\NotificationController::class)->group(fu
 
 // Reviews written by the council's own students and centres; the office approves
 // each one before it shows on the landing page as a testimonial.
-Route::get("my-review", [\App\Http\Controllers\ReviewController::class, "student"])->name("student-review")->middleware(\App\Http\Middleware\EnsurePortalActive::class);
-Route::post("my-review", [\App\Http\Controllers\ReviewController::class, "storeStudent"])->name("student-review-store")->middleware(['throttle:5,1', \App\Http\Middleware\EnsurePortalActive::class]);
+// No EnsurePortalActive here on purpose: a student who finished the course years
+// ago is exactly who a review should come from, and writing one must not sit
+// behind the portal activation fee. Signing in is still required.
+Route::get("my-review", [\App\Http\Controllers\ReviewController::class, "student"])->name("student-review");
+Route::post("my-review", [\App\Http\Controllers\ReviewController::class, "storeStudent"])->name("student-review-store")->middleware('throttle:5,1');
 Route::post("institute/review", [\App\Http\Controllers\ReviewController::class, "storeCentre"])->name("centre-review-store")->middleware(['auth:center', 'throttle:5,1']);
 Route::middleware("auth:admin")->controller(\App\Http\Controllers\ReviewController::class)->group(function () {
     Route::get("admin/reviews", "pending")->name("admin-reviews");

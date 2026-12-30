@@ -463,17 +463,7 @@
                                 </div>
                             </div>
                         </div>
-                        @empty
-                        <div class="col p-2 pb-4">
-                            <div class="card rounded-2 overflow-hidden shadow p-2" style="height: 55vh; background-color: {{ brand('primary', '#7a0202') }}24; border: 1px solid {{ brand('primary', '#7a0202') }}54;">
-                                <img loading="lazy" decoding="async" src="{{ asset('assets/images/566.jpg') }}" class="courses-img mb-2 shadow-sm overflow-hidden rounded-2" alt="courses-1">
-                                <div class="card-body d-flex align-items-center rounded-2 w-100" style="background-color: {{ brand('primary', '#7a0202') }};">
-                                    <a href="javascript:void(0)" class="btn shadow-none web-btn-2 rounded-2 fze font-500 w-50 me-1">Explore</a>
-                                    <a href="{{ route('online-application') }}" class="btn shadow-none web-btn-2 rounded-2 fze font-500 w-50 ms-1">Apply Now</a>
-                                </div>
-                            </div>
-                        </div>
-                        @endforelse
+                        @endforeach
                     </div>
                     @if($totalCourses > 4)
                     <div class="text-center mt-4">
@@ -679,11 +669,29 @@
         <div class="container-fluid p-5 pt-3">
             <h2 class="fw-bold fze-4 main-font text-capitalize text-center mb-2">testimonials</h2>
             <div class="d-flex justify-content-center align-items-center">
-                <p class="font-500 fze-3 main-font w-50 text-center">Our lovely students feedback</p>
+                <p class="font-500 fze-3 main-font w-50 text-center">What our students say</p>
             </div>
+            @if($landingTestimonials->isEmpty())
+                {{-- No review has been approved yet. A carousel holding one card,
+                     with arrows and a pager for nothing, is what made this part of
+                     the page look broken; so until a student's own words are here,
+                     the section says plainly how a review gets here. Nothing is
+                     written on a student's behalf. --}}
+                <div class="card border-0 shadow-sm mt-4 mx-auto" style="max-width:720px;background-color:{{ brand('primary', '#7a0202') }}0f;">
+                    <div class="card-body p-4 text-center">
+                        <i class="fa-solid fa-quote-left fze-4 third-font opacity-25"></i>
+                        <p class="main-font fze-2 font-500 mb-2 mt-2">The first reviews are on their way</p>
+                        <p class="main-font fze mb-3">Every review in this section is a student's own words. The Council checks each one before it appears here, and writes none of them itself.</p>
+                        <div class="d-flex justify-content-center align-items-center flex-wrap gap-2">
+                            <a href="{{ route('Studentlogin') }}" class="btn web-btn fze font-500 px-4 py-2">Studied with us? Write a review</a>
+                            <a href="{{ route('affiliated-institutes') }}" class="btn web-btn-2 fze font-500 px-4 py-2">Find your study centre</a>
+                        </div>
+                    </div>
+                </div>
+            @else
             <div class="swiper testimonials mt-4">
                 <div class="swiper-wrapper">
-                    @forelse($landingTestimonials as $testimonial)
+                    @foreach($landingTestimonials as $testimonial)
                     <div class="swiper-slide">
                         <div class="card border-0 shadow-sm p-3 pt-4">
                             <div class="d-flex justify-content-center align-items-center mb-3">
@@ -739,6 +747,7 @@
                 <div class="swiper-button-prev"></div>
                 <div class="swiper-pagination"></div>
             </div>
+            @endif
         </div>
     </section>
     {{--testimonials end--}}

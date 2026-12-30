@@ -14902,6 +14902,38 @@ function dsFormatDisplay(dateStr) {
         $(document).on('click', '.nav-contact-messages', loadContactMessages);
         $(document).on('click', '#contact-messages-refresh', loadContactMessages);
 
+        // ── Questions put to the site assistant ──
+        var ASSISTANT_PAGER = { tbody: '#assistant-tbody', colspan: 6, label: 'questions', empty: 'No question yet.' };
+
+        function loadAssistantQuestions() {
+            window.gahscPager.message('assistant', '<div class="spinner-border spinner-border-sm text-primary me-2"></div>Loading…', ASSISTANT_PAGER);
+            $.get('{{ route("admin-assistant-questions") }}', { status: $('#assistant-status-filter').val() }, function (res) {
+                var c = res.counts || {};
+                $('#assistant-counts').text((c.unanswered || 0) + ' of ' + (c.all || 0) + ' questions had no answer on the site.');
+                var rows = [];
+                $.each(res.data || [], function (i, q) {
+                    var when = q.created_at ? String(q.created_at).replace('T', ' ').substring(0, 16) : '';
+                    rows.push('<tr>'
+                        + '<td class="fze text-center">' + (i + 1) + '</td>'
+                        + '<td class="fze">' + when + '<br><span class="badge bg-secondary fze">' + (q.audience || '') + '</span></td>'
+                        + '<td class="fze">' + escapeHtml(q.question) + '</td>'
+                        + '<td class="fze">' + escapeHtml(q.topic || '—') + '</td>'
+                        + '<td class="fze">' + escapeHtml(q.course || '—') + '</td>'
+                        + '<td class="fze text-center">' + (q.answered
+                            ? '<span class="badge bg-success fze">Yes</span>'
+                            : '<span class="badge bg-danger fze">No</span>') + '</td>'
+                        + '</tr>');
+                });
+                window.gahscPager.set('assistant', rows, ASSISTANT_PAGER);
+            }).fail(function () {
+                window.gahscPager.message('assistant', '<span class="text-danger"><i class="bi bi-exclamation-triangle me-2"></i>Failed to load questions.</span>', ASSISTANT_PAGER);
+            });
+        }
+
+        $(document).on('click', '.nav-contact-messages', loadAssistantQuestions);
+        $(document).on('click', '#assistant-reload', loadAssistantQuestions);
+        $(document).on('change', '#assistant-status-filter', loadAssistantQuestions);
+
         $(document).on('click', '.contact-message-toggle', function() {
             const id = $(this).data('id');
             $.post('{{ route("toggle-contact-message-read") }}', { id: id, _token: gahscCsrf() })

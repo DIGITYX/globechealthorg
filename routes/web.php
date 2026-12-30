@@ -1443,6 +1443,14 @@ Route::post("employer-registration", [HomeController::class, "StoreEmployerRegis
 Route::get("employer-registration/status", [HomeController::class, "EmployerRegistrationStatus"])->name("employer-registration-status")->middleware("throttle:20,1");
 // Membership pages (navbar → Membership)
 Route::get("membership", [HomeController::class, "Membership"])->name("membership");
+
+// Site assistant. Public and unauthenticated: it only ever reads the Council's
+// own published records, never a student's. Throttled because it writes a row
+// per question.
+Route::post("assistant", [\App\Http\Controllers\AssistantController::class, "ask"])
+    ->middleware("throttle:20,1")->name("assistant-ask");
+Route::get("admin/assistant-questions", [\App\Http\Controllers\AssistantController::class, "log"])
+    ->middleware("auth:admin")->name("admin-assistant-questions");
 Route::get("become-a-member", [HomeController::class, "BecomeAMember"])->name("become-a-member");
 Route::get("membership-benefits", [HomeController::class, "MembershipBenefits"])->name("membership-benefits");
 Route::get("member-engagement", [HomeController::class, "MemberEngagement"])->name("member-engagement");

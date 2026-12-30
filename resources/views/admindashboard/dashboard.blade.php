@@ -1192,6 +1192,46 @@
                                                     </tbody>
                                                 </table>
                                             </div>
+
+                                            {{-- What people asked the site assistant. The unanswered ones
+                                                 are the point: they are what the site keeps failing to
+                                                 explain. No name, email or enrollment number is kept. --}}
+                                            <div class="card border-0 shadow-sm mt-4">
+                                                <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2" style="background-color:#ffcbc8;">
+                                                    <div>
+                                                        <h5 class="main-font fw-bold mb-0 fze text-capitalize"><i class="bi bi-chat-dots me-2"></i>Questions asked on the site</h5>
+                                                        <small class="text-muted fze">Put to the assistant at the bottom of every public page.</small>
+                                                    </div>
+                                                    <div class="d-flex align-items-center gap-2">
+                                                        <select id="assistant-status-filter" class="form-select form-select-sm shadow-none fze" style="width:auto;">
+                                                            <option value="unanswered">Not answered</option>
+                                                            <option value="">All questions</option>
+                                                            <option value="answered">Answered</option>
+                                                        </select>
+                                                        <button type="button" class="btn web-btn-2 shadow-none btn-sm fze px-3" id="assistant-reload"><i class="bi bi-arrow-clockwise me-1"></i>Refresh</button>
+                                                    </div>
+                                                </div>
+                                                <div class="card-body">
+                                                    <p class="fze text-muted mb-2" id="assistant-counts"></p>
+                                                    <div class="table-responsive">
+                                                        <table class="table table-bordered table-striped table-hover align-middle mb-0">
+                                                            <thead style="background-color:#ffcbc8;">
+                                                                <tr>
+                                                                    <th class="text-capitalize fze text-center" style="color:{{ brand('primary', '#7a0202') }};">#</th>
+                                                                    <th class="text-capitalize fze" style="color:{{ brand('primary', '#7a0202') }};">Asked</th>
+                                                                    <th class="text-capitalize fze" style="color:{{ brand('primary', '#7a0202') }};">Question</th>
+                                                                    <th class="text-capitalize fze" style="color:{{ brand('primary', '#7a0202') }};">Topic</th>
+                                                                    <th class="text-capitalize fze" style="color:{{ brand('primary', '#7a0202') }};">Course</th>
+                                                                    <th class="text-capitalize fze text-center" style="color:{{ brand('primary', '#7a0202') }};">Answered</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody id="assistant-tbody">
+                                                                <tr><td colspan="6" class="text-center fze text-muted py-3">Loading…</td></tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                     <div class="careers-content-view-data">

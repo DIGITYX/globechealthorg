@@ -3967,9 +3967,12 @@ $(document).on('submit', '#academic-basic-details-form-view', function(e) {
         var rows = instCfFilteredRows(type);
         if (!rows.length) {
             var term = instCfSearchTerm(type);
+            // "No fee records" on its own reads like a broken panel. The fees
+            // are entered by the head office, so say that: a centre can then
+            // ask for them instead of wondering what it did wrong.
             var emptyMsg = (instCfData[type] || []).length
                 ? 'No courses match your search.'
-                : 'No fee records found for this student type.';
+                : 'The Council has not set these fees for this department yet. They are entered at the head office — please ask for them.';
             $tbody.html('<tr><td colspan="' + colspan + '" class="text-center fze text-muted py-3">' + emptyMsg + '</td></tr>');
             $('#inst-cf-' + type + '-pagination').empty();
             return;

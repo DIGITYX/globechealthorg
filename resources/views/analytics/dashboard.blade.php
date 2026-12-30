@@ -13,6 +13,10 @@
     .an-card { background:#fff; border-radius:14px; box-shadow:0 6px 18px rgba(0,0,0,.06); padding:16px; height:100%; }
     .an-card h2 { font-size:1rem; font-weight:700; margin-bottom:.75rem; }
     .an-chart { position:relative; height:280px; }
+    /* A long period (All months) makes the bars too thin to read, so the
+       month charts scroll sideways instead of squeezing. */
+    .an-scroll { overflow-x:auto; overflow-y:hidden; }
+    .an-scroll .an-chart { min-width:100%; }
 </style>
 
 <form method="GET" action="{{ url()->current() }}" class="d-flex flex-wrap gap-2 align-items-center mb-3">
@@ -44,16 +48,16 @@
 </div>
 
 <div class="row g-3">
-    <div class="col-lg-8"><div class="an-card"><h2>Admissions by month</h2><div class="an-chart"><canvas id="an-adm"></canvas></div>
+    <div class="col-lg-8"><div class="an-card"><h2>Admissions by month</h2><div class="an-scroll"><div class="an-chart"><canvas id="an-adm"></canvas></div></div>
         <p class="small text-muted mb-0 mt-2">Month = the student's batch month and session.</p></div></div>
     <div class="col-lg-4"><div class="an-card"><h2>Admission channel</h2><div class="an-chart"><canvas id="an-ch"></canvas></div></div></div>
     <div class="col-lg-6"><div class="an-card"><h2>Top courses{{ $k['admitted_in_period'] ? ' (period)' : '' }}</h2><div class="an-chart" style="height:340px"><canvas id="an-course"></canvas></div></div></div>
     @unless($centre)
         <div class="col-lg-6"><div class="an-card"><h2>Top study centres{{ $k['admitted_in_period'] ? ' (period)' : '' }}</h2><div class="an-chart" style="height:340px"><canvas id="an-centre"></canvas></div></div></div>
-        <div class="col-lg-6"><div class="an-card"><h2>Centre wallet: top-ups and use (₹)</h2><div class="an-chart"><canvas id="an-wallet"></canvas></div></div></div>
+        <div class="col-lg-6"><div class="an-card"><h2>Centre wallet: top-ups and use (₹)</h2><div class="an-scroll"><div class="an-chart"><canvas id="an-wallet"></canvas></div></div></div></div>
         <div class="col-lg-6"><div class="an-card"><h2>Website visitors · last 30 days</h2><div class="an-chart"><canvas id="an-vis"></canvas></div></div></div>
-        <div class="col-lg-6"><div class="an-card"><h2>Fees collected (ERP, ₹)</h2><div class="an-chart"><canvas id="an-fees"></canvas></div></div></div>
-        <div class="col-lg-6"><div class="an-card"><h2>Documents issued</h2><div class="an-chart"><canvas id="an-docs"></canvas></div></div></div>
+        <div class="col-lg-6"><div class="an-card"><h2>Fees collected (ERP, ₹)</h2><div class="an-scroll"><div class="an-chart"><canvas id="an-fees"></canvas></div></div></div></div>
+        <div class="col-lg-6"><div class="an-card"><h2>Documents issued</h2><div class="an-scroll"><div class="an-chart"><canvas id="an-docs"></canvas></div></div></div></div>
     @endunless
 </div>
 
@@ -71,6 +75,13 @@
         if (!el) return;
         cfg.options = Object.assign({ responsive: true, maintainAspectRatio: false }, cfg.options || {});
         made.push(new Chart(el, cfg));
+    }
+    // One bar per month gets unreadable past ~2 years, so give each month a
+    // fixed slice of width and let the card scroll.
+    if (D.labels.length > 24) {
+        document.querySelectorAll('.an-scroll .an-chart').forEach(function (w) {
+            w.style.width = (D.labels.length * 26) + 'px';
+        });
     }
     var money = { ticks: { precision: 0, callback: function (v) { return '₹' + Number(v).toLocaleString('en-IN'); } } };
     make('an-adm', { type: 'bar', data: { labels: D.labels, datasets: [{ label: 'Admissions', data: D.admissions, backgroundColor: brand, borderRadius: 6 }] },

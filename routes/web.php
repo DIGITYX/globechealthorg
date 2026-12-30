@@ -1481,7 +1481,7 @@ Route::controller(AdminController::class)->group(function () {
         "PassoutCertificate",
     )->name("passout-certificate");
     Route::post("course-fetch", "CourseFetch")->name("course-fetch");
-    Route::get("batch-months", "GetCourseBatchMonths")->name("public-batch-months");
+    Route::get("batch-months", "PublicBatchMonths")->name("public-batch-months");
 });
 // A fresh CSRF token for a public form that has been open a long time, so the
 // submit does not fail with "Page Expired". Returns nothing but the token.

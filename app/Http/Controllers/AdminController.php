@@ -108,6 +108,11 @@ class AdminController extends Controller
                 "CourseFetch",
                 "GetCourseDetails",
                 "AddStudentAcademicBasicDetails",
+                // The public online-admission form needs the batch months of the
+                // course it is applying for. Without this the AJAX call was
+                // answered with a redirect to the login page, so the form fell
+                // back to a hard-coded list of all twelve months.
+                "PublicBatchMonths",
             ],
         ]);
     }
@@ -9199,6 +9204,19 @@ class AdminController extends Controller
         ]);
     }
 
+    /**
+     * The batch months of a course + session for the public online-admission
+     * form. Same answer as the admin endpoint, but reachable without a login
+     * and always treated as an admission list (schedule only, no month that has
+     * not opened).
+     */
+    public function PublicBatchMonths(Request $request)
+    {
+        $request->merge(['source' => 'admission']);
+
+        return $this->GetCourseBatchMonths($request);
+    }
+
     public function GetCourseBatchMonths(Request $request)
     {
         $course = $request->input('course');
@@ -9225,12 +9243,6 @@ class AdminController extends Controller
 
         try {
             $source = $request->input('source');
-            // The public online-admission form calls the same method on its own
-            // route without a source, and used to get the 12-month fallback —
-            // so a month with no batch schedule at all could be chosen.
-            if ($source === null && $request->route() && $request->route()->getName() === 'public-batch-months') {
-                $source = 'admission';
-            }
             $isAdmission = $source === 'admission';
             // Only the legacy datesheet / exam flows keep the "all months"
             // fallback. The new-student admission form and Seat Configuration

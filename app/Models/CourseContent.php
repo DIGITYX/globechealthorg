@@ -18,7 +18,8 @@ class CourseContent extends Model
         'display_order',
         'is_visible',
         'course_img_tags',
-        'course_img'
+        'course_img',
+        'course_img_thumb'
     ];
 
     protected $casts = [
@@ -47,6 +48,12 @@ class CourseContent extends Model
     public function getHeadingAttribute(): string
     {
         return trim((string) $this->course_title) ?: (string) $this->course_img_tags;
+    }
+
+    /** The small copy for the card; the full poster when there is none. */
+    public function getCardImageAttribute(): string
+    {
+        return (string) ($this->course_img_thumb ?: $this->course_img);
     }
 
     /** Cards the public site shows, in the order the admin set. */

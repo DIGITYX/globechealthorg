@@ -28,12 +28,17 @@ class ImportCoursePosters extends Command
         {--dir= : Folder holding the poster image files named in the manifest}
         {--manifest= : Manifest path (default resources/course-posters/manifest.json)}
         {--refresh-images : Replace the stored image even when the card already has one}
+        {--thumbs : Only make the missing card thumbnails, then stop}
         {--dry-run : Report what would change without writing anything}';
 
     protected $description = 'Import course posters into the trending-courses cards';
 
     public function handle(): int
     {
+        if ($this->option('thumbs')) {
+            return $this->backfillThumbnails((bool) $this->option('dry-run'));
+        }
+
         $manifestPath = $this->option('manifest') ?: resource_path('course-posters/manifest.json');
         if (!is_file($manifestPath)) {
             $this->error("Manifest not found: {$manifestPath}");
@@ -109,10 +114,14 @@ class ImportCoursePosters extends Command
                         continue;
                     }
                 } elseif (!$dryRun) {
-                    $data['course_img'] = ImageCompressor::storePublic(
+                    $stored = ImageCompressor::storePublic(
                         new UploadedFile($imagePath, $file, null, null, true),
                         'landingcourse',
                     );
+                    $data['course_img'] = $stored;
+                    // Small copy for the card, so /courses does not make a
+                    // phone download 38 full-size posters.
+                    $data['course_img_thumb'] = ImageCompressor::thumbnail($stored);
                 }
             }
 
@@ -146,6 +155,44 @@ class ImportCoursePosters extends Command
                 $this->warn('  ' . $line);
             }
         }
+
+        return self::SUCCESS;
+    }
+
+    /**
+     * Makes the small card copy for any card that has a poster but no
+     * thumbnail yet — cards added before thumbnails existed, or through the
+     * admin form. A card whose thumbnail cannot be made keeps using the full
+     * image, so this can be run as often as you like.
+     */
+    private function backfillThumbnails(bool $dryRun): int
+    {
+        $cards = CourseContent::whereNotNull('course_img')
+            ->where('course_img', '<>', '')
+            ->where(function ($q) {
+                $q->whereNull('course_img_thumb')->orWhere('course_img_thumb', '');
+            })
+            ->get();
+
+        $made = $failed = 0;
+        foreach ($cards as $card) {
+            if ($dryRun) {
+                $this->line('would thumbnail #' . $card->id . '  ' . $card->heading);
+                $made++;
+                continue;
+            }
+
+            $thumb = ImageCompressor::thumbnail((string) $card->course_img);
+            if ($thumb === null) {
+                $this->warn('could not thumbnail #' . $card->id . ' (' . $card->course_img . ') — the card keeps the full image');
+                $failed++;
+                continue;
+            }
+            $card->forceFill(['course_img_thumb' => $thumb])->save();
+            $made++;
+        }
+
+        $this->info(sprintf('%s: %d thumbnail(s), %d could not be made.', $dryRun ? 'Dry run' : 'Done', $made, $failed));
 
         return self::SUCCESS;
     }

@@ -1209,6 +1209,10 @@ class AdminController extends Controller
                     $request->file("website-course-image"),
                     "landingcourse",
                 );
+                // Small copy for the card on /courses.
+                $matchData["course_img_thumb"] = \App\Support\ImageCompressor::thumbnail(
+                    $matchData["course_img"],
+                );
             }
 
             CourseContent::create($matchData);
@@ -1316,10 +1320,19 @@ class AdminController extends Controller
                         $updateCourseContent->course_img,
                     );
                 }
+                if ($updateCourseContent->course_img_thumb) {
+                    Storage::disk("public")->delete(
+                        $updateCourseContent->course_img_thumb,
+                    );
+                }
                 // Saved at a web-friendly size (see App\Support\ImageCompressor).
                 $matchData["course_img"] = \App\Support\ImageCompressor::storePublic(
                     request()->file("update-course-modal-secondinput"),
                     "landingcourse",
+                );
+                // Small copy for the card on /courses.
+                $matchData["course_img_thumb"] = \App\Support\ImageCompressor::thumbnail(
+                    $matchData["course_img"],
                 );
             }
 

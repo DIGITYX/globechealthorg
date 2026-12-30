@@ -36,6 +36,37 @@ class ImageCompressor
         return $path;
     }
 
+    /**
+     * A small copy of an image already on the public disk, for use in a card
+     * or list where the full-size file would be wasted bandwidth. Returns the
+     * stored path, or null when the thumbnail could not be made — the caller
+     * then falls back to the full-size image, so a failure costs nothing.
+     */
+    public static function thumbnail(string $storedPath, int $maxSide = 420, int $jpegQuality = 72): ?string
+    {
+        $disk = Storage::disk('public');
+        if (!$disk->exists($storedPath)) {
+            return null;
+        }
+
+        try {
+            $compressed = self::compress($disk->path($storedPath), $maxSide, $jpegQuality);
+        } catch (Throwable $e) {
+            report($e);
+            return null;
+        }
+
+        if ($compressed === null) {
+            return null;
+        }
+
+        $directory = trim(dirname($storedPath), './');
+        $path = ($directory !== '' ? $directory . '/' : '') . 'thumb-' . Str::random(40) . '.' . $compressed['ext'];
+        $disk->put($path, $compressed['data']);
+
+        return $path;
+    }
+
     /** @return array{data: string, ext: string}|null */
     private static function compress(string $source, int $maxSide, int $jpegQuality): ?array
     {

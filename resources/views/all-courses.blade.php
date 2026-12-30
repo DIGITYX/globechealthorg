@@ -31,7 +31,7 @@
                                 <div class="col-lg-3 col-md-6 mb-3">
                                     <div class="card rounded-2 overflow-hidden shadow p-2 h-100"
                                         style="background-color: {{ brand('primary', '#7a0202') }}24; border: 1px solid {{ brand('primary', '#7a0202') }}54;">
-                                        <img src="{{ asset('storage/' . $course->course_img) }}"
+                                        <img src="{{ asset('storage/' . $course->cardImage) }}"
                                             class="courses-img mb-2 shadow-sm overflow-hidden rounded-2"
                                             alt="{{ $course->heading }}"
                                             loading="lazy"

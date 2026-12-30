@@ -46,7 +46,7 @@
 
         <form id="ga-form" class="ga-form" autocomplete="off">
             <label for="ga-input" class="visually-hidden">Your question</label>
-            <input type="text" id="ga-input" class="ga-input" maxlength="500" placeholder="Type your question…" required>
+            <input type="text" id="ga-input" class="ga-input" minlength="2" maxlength="500" placeholder="Type your question…" required>
             <button type="submit" id="ga-send" class="ga-send" aria-label="Send">
                 <i class="bi bi-send-fill" aria-hidden="true"></i>
             </button>
@@ -176,9 +176,16 @@
                 },
                 error: function (xhr) {
                     $log.find('.ga-thinking').closest('.ga-msg').remove();
-                    var msg = (xhr.status === 429)
-                        ? 'That is a lot of questions at once — please wait a moment and ask again.'
-                        : 'Something went wrong at our end. Please use the contact page and the office will answer you.';
+                    var msg;
+                    if (xhr.status === 429) {
+                        msg = 'That is a lot of questions at once — please wait a moment and ask again.';
+                    } else if (xhr.status === 419) {
+                        msg = 'This page has been open a long time. Please reload it and ask again.';
+                    } else if (xhr.status === 422) {
+                        msg = (xhr.responseJSON && xhr.responseJSON.message) || 'Please write your question out a little more fully.';
+                    } else {
+                        msg = 'Something went wrong at our end. Please use the contact page and the office will answer you.';
+                    }
                     say('bot', '<p class="mb-0">' + esc(msg) + '</p>');
                 },
                 complete: function () {

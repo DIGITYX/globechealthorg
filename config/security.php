@@ -20,5 +20,16 @@ return [
         // Comma-separated panels that need the code: admin, center
         'guards'      => env('TWO_FACTOR_GUARDS', 'admin'),
         'ttl_minutes' => env('TWO_FACTOR_TTL_MINUTES', 10),
+        /*
+         * May a login code be sent by email?
+         *
+         * When the mailbox stops authenticating, every emailed code fails and
+         * nobody can sign in — the panel goes down because of something
+         * outside it. Set TWO_FACTOR_EMAIL=false and the email step is skipped
+         * entirely: an account with an authenticator app still has to enter
+         * its app code (that needs no mail, so it cannot cause an outage), and
+         * every other account signs in on the password alone.
+         */
+        'email'       => env('TWO_FACTOR_EMAIL', true),
     ],
 ];

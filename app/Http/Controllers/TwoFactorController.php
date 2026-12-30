@@ -62,6 +62,18 @@ class TwoFactorController extends Controller
             return redirect()->route('two-factor');
         }
 
+        // Email codes switched off (TWO_FACTOR_EMAIL=false): this account has
+        // no authenticator app, so there is no second step left to ask for.
+        // Sign in on the password alone rather than emailing a code that the
+        // mail server may not be able to deliver — a mailbox problem must
+        // never take the panel down.
+        if (!self::emailCodes()) {
+            session()->regenerate();
+            Auth::guard($guard)->login($user);
+
+            return self::finish($guard, $user, $email, 'password_only', null);
+        }
+
         $code = self::newCode();
         session()->regenerate();
         session([self::SESSION_KEY => [
@@ -191,6 +203,10 @@ class TwoFactorController extends Controller
         if (($pending['method'] ?? 'email') === 'app') {
             return back()->with('failed', 'This account uses an authenticator app. Use a recovery code, or ask the administrator to turn the app off for you.');
         }
+        // Email codes were switched off while this page was open.
+        if (!self::emailCodes()) {
+            return back()->with('failed', 'Emailed codes are switched off. Please sign in again.');
+        }
         $wait = self::RESEND_SECONDS - (now()->timestamp - $pending['sent_at']);
         if ($wait > 0) {
             return back()->with('failed', "Please wait $wait seconds before asking for a new code.");
@@ -213,6 +229,12 @@ class TwoFactorController extends Controller
         self::audit($pending['guard'] . '.login.otp_sent', $pending['email'], $pending['user_id'], $pending['guard'], ['resend' => true]);
 
         return back()->with('success', 'A new code has been sent to your email.');
+    }
+
+    /** May a login code be emailed at all? See config/security.php. */
+    public static function emailCodes(): bool
+    {
+        return (bool) config('security.two_factor.email', true);
     }
 
     private static function newCode(): string

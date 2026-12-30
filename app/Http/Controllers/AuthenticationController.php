@@ -126,6 +126,19 @@ class AuthenticationController extends Controller
             return back()->withInput($request->only('employee-email'))->with('failed', 'Invalid email or password.');
         }
 
+        // Two-step must be honoured here too. This line used to call start()
+        // unconditionally, so with two-step switched off the staff portal
+        // still emailed a code — and while the mailbox was failing to
+        // authenticate, that locked staff out of a panel whose second step
+        // was supposed to be off.
+        if (!TwoFactorController::enabled('staff')) {
+            session()->regenerate();
+            Auth::guard('staff')->login($staff);
+            $staff->forceFill(['last_login_at' => now()])->save();
+
+            return redirect()->route('staff-dashboard')->with('success', 'Signed in.');
+        }
+
         return TwoFactorController::start('staff', $staff, $staff->email);
     }
 

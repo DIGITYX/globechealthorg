@@ -247,9 +247,14 @@ class AssistantService
 
         $duration = trim((string) $course->choose_duration);
         if ($duration !== '') {
+            // The semester count is only worth adding when the course is run in
+            // semesters. Several rows hold "3 Months" with a year count of 1,
+            // and printing "3 Months (1 year)" made the Council look careless.
+            $unit = strtolower(trim((string) $course->choose_sem_or_year));
+            $count = (int) $course->choose_sem_or_year_count;
             $points[] = 'Duration: ' . $duration
-                . ($course->choose_sem_or_year_count
-                    ? ' (' . $course->choose_sem_or_year_count . ' ' . strtolower((string) $course->choose_sem_or_year) . ')'
+                . ($count > 0 && str_starts_with($unit, 'sem')
+                    ? ' (' . $count . ' semester' . ($count === 1 ? '' : 's') . ')'
                     : '');
         }
         if (trim((string) $course->choose_eligibility) !== '') {

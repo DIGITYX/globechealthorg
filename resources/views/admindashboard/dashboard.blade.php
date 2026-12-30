@@ -560,6 +560,32 @@
                                                 @csrf
                                                 <div class="courses-content-view-data-form-result"></div>
                                                 <div class="mb-3">
+                                                    <label for="website-course-title" class="form-label fze main-font font-500">Card Title <small class="text-muted">(shown on the card and the detail page)</small></label>
+                                                    <input type="text" class="form-control shadow-none fze main-font" id="website-course-title" name="website-course-title" maxlength="255">
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-md-6 mb-3">
+                                                        <label for="website-course-link" class="form-label fze main-font font-500">Link to Course <small class="text-muted">(fills duration, eligibility, syllabus)</small></label>
+                                                        <select class="form-select shadow-none fze main-font" id="website-course-link" name="website-course-link">
+                                                            <option value="">Not linked</option>
+                                                            @foreach($courseView->sortBy('academic_course_name') as $linkableCourse)
+                                                                <option value="{{ $linkableCourse->id }}">{{ $linkableCourse->academic_course_name }}@if($linkableCourse->academic_course_short_name) ({{ $linkableCourse->academic_course_short_name }})@endif</option>
+                                                            @endforeach
+                                                        </select>
+                                                    </div>
+                                                    <div class="col-md-3 mb-3">
+                                                        <label for="website-course-order" class="form-label fze main-font font-500">Order</label>
+                                                        <input type="number" class="form-control shadow-none fze main-font" id="website-course-order" name="website-course-order" value="0" min="0" max="9999">
+                                                    </div>
+                                                    <div class="col-md-3 mb-3">
+                                                        <label for="website-course-visible" class="form-label fze main-font font-500">Show on site</label>
+                                                        <select class="form-select shadow-none fze main-font" id="website-course-visible" name="website-course-visible">
+                                                            <option value="1">Yes</option>
+                                                            <option value="0">No</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="mb-3">
                                                     <label for="website-course-about" class="form-label fze main-font font-500">About Course <small class="text-muted">(Header)</small></label>
                                                     <textarea class="form-control shadow-none fze main-font" id="website-course-about" rows="2" name="website-course-about"></textarea>
                                                 </div>
@@ -587,7 +613,7 @@
                                                             <thead style="background-color:#ffcbc8;">
                                                                 <tr>
                                                                     <th class="text-capitalize fze col-md-1 text-center" style="color:{{ brand('primary', '#7a0202') }};">Sr. No.</th>
-                                                                    <th class="text-capitalize fze text-center col-md-4" style="color:{{ brand('primary', '#7a0202') }};">about course</th>
+                                                                    <th class="text-capitalize fze text-center col-md-4" style="color:{{ brand('primary', '#7a0202') }};">card title</th>
                                                                     <th class="text-capitalize fze text-center col-md-3" style="color:{{ brand('primary', '#7a0202') }};">course image</th>
                                                                     <th class="text-capitalize fze text-center col-md-2" style="color:{{ brand('primary', '#7a0202') }};">course image tags</th>
                                                                     <th class="text-capitalize fze text-center col-md-2" style="color:{{ brand('primary', '#7a0202') }};">action</th>

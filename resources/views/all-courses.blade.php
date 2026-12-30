@@ -33,18 +33,26 @@
                                         style="background-color: {{ brand('primary', '#7a0202') }}24; border: 1px solid {{ brand('primary', '#7a0202') }}54;">
                                         <img src="{{ asset('storage/' . $course->course_img) }}"
                                             class="courses-img mb-2 shadow-sm overflow-hidden rounded-2"
-                                            alt="{{ $course->course_img_tags }}"
+                                            alt="{{ $course->heading }}"
                                             loading="lazy"
                                             onerror="this.onerror=null;this.src='{{ asset('assets/images/placeholder.jpg') }}';">
-                                        <div class="card-body px-2 py-1 text-center" style="background-color: #fff3e3;">
+                                        <div class="card-body px-2 py-2 text-center flex-grow-1" style="background-color: #fff3e3;">
                                             <h3 class="main-font fw-bold fze text-capitalize mb-1" style="color: {{ brand('primary', '#7a0202') }};">
-                                                {{ $course->course_img_tags }}</h3>
+                                                {{ $course->heading }}</h3>
+                                            @if($course->academicCourse)
+                                                <p class="main-font mb-0 text-muted" style="font-size: .8rem;">
+                                                    {{ $course->academicCourse->course_level ?: $course->academicCourse->choose_duration }}
+                                                    @if($course->academicCourse->choose_eligibility)
+                                                        &middot; {{ $course->academicCourse->choose_eligibility }}
+                                                    @endif
+                                                </p>
+                                            @endif
                                         </div>
                                         <div class="card-body d-flex align-items-center rounded-2 w-100"
                                             style="background-color: {{ brand('primary', '#7a0202') }};">
                                             <a href="{{ route('course-detail', $course->id) }}"
                                                 class="btn shadow-none web-btn-2 rounded-2 fze font-500 w-50 me-1">Explore</a>
-                                            <a href="{{ route('online-application') }}"
+                                            <a href="{{ route('online-application') }}@if($course->academicCourse)?department={{ urlencode((string) $course->academicCourse->department) }}&course={{ urlencode((string) $course->academicCourse->academic_course_name) }}@endif"
                                                 class="btn shadow-none web-btn-2 rounded-2 fze font-500 w-50 ms-1">Apply Now</a>
                                         </div>
                                     </div>

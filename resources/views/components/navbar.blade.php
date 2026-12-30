@@ -142,6 +142,7 @@
                                     'linkAddress' => trim((string) ($supportLink['body'] ?? '')) !== '' ? $supportLink['body'] : 'javascript:void(0)',
                                 ];
                             }
+                            $studentSupport[] = ['linkName' => 'check your result', 'linkAddress' => route('public-result')];
                             $studentSupport[] = ['linkName' => 'online exam form fill up', 'linkAddress' => route('exam-form')];
                             $studentSupport[] = ['linkName' => 'enrollment verification', 'linkAddress' => route('enrollment-verification')];
                         @endphp

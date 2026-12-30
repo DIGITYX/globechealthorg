@@ -27,6 +27,32 @@
                     @method('POST')
                     <div class="update-course-modal-result"></div>
                     <div class="mb-3">
+                        <label for="update-course-modal-title" class="form-label main-font fze text-capitalize">card title <small class="text-muted">(shown on the card and the detail page)</small></label>
+                        <input type="text" class="form-control shadow-none main-font" id="update-course-modal-title" name="update-course-modal-title" maxlength="255">
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="update-course-modal-link" class="form-label main-font fze text-capitalize">link to course <small class="text-muted">(fills duration, eligibility, syllabus)</small></label>
+                            <select class="form-select shadow-none main-font" id="update-course-modal-link" name="update-course-modal-link">
+                                <option value="">Not linked</option>
+                                @foreach(($courseView ?? collect())->sortBy('academic_course_name') as $linkableCourse)
+                                    <option value="{{ $linkableCourse->id }}">{{ $linkableCourse->academic_course_name }}@if($linkableCourse->academic_course_short_name) ({{ $linkableCourse->academic_course_short_name }})@endif</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label for="update-course-modal-order" class="form-label main-font fze text-capitalize">order</label>
+                            <input type="number" class="form-control shadow-none main-font" id="update-course-modal-order" name="update-course-modal-order" min="0" max="9999">
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label for="update-course-modal-visible" class="form-label main-font fze text-capitalize">show on site</label>
+                            <select class="form-select shadow-none main-font" id="update-course-modal-visible" name="update-course-modal-visible">
+                                <option value="1">Yes</option>
+                                <option value="0">No</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-3">
                         <label for="update-course-modal-firstinput" class="form-label main-font fze text-capitalize">about course <small class="text-muted">(Header)</small></label>
                         <input type="text" class="form-control shadow-none main-font" id="update-course-modal-firstinput" name="update-course-modal-firstinput">
                     </div>

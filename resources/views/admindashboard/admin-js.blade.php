@@ -3387,10 +3387,16 @@
                     response.map((item, index) => {
                         const CourseImg = '{{ asset("storage") }}/' + item.course_img;
                         const deleteUrl = '{{ route("delete-course-content", ":id") }}'.replace(':id', item.id);
+                        const ccEsc = (v) => $('<div>').text(v == null ? '' : String(v)).html();
+                        const ccTitle = ccEsc(item.course_title || item.about_course);
+                        const ccHidden = (item.is_visible === 0 || item.is_visible === false)
+                            ? ' <span class="badge text-bg-secondary">hidden</span>' : '';
+                        const ccLinked = item.academic_course_id
+                            ? ' <span class="badge text-bg-success">linked</span>' : '';
                         return `
                                 <tr>
                                     <th scope="row" class="text-capitalize fze col-md-1 text-center" style="color: {{ brand('primary', '#7a0202') }} !important;">${index + 1}</th>
-                                    <td class="fze col-md-4" style="color: {{ brand('primary', '#7a0202') }} !important;">${item.about_course}</td>
+                                    <td class="fze col-md-4" style="color: {{ brand('primary', '#7a0202') }} !important;">${ccTitle}${ccLinked}${ccHidden}</td>
                                     <td class="fze col-md-3 text-center" style="color: {{ brand('primary', '#7a0202') }} !important;">
                                         <img src="${CourseImg}" alt="${item.course_img_tags}" class="img-fluid rounded-2 shadow-sm" style="height: 8vh; width: 100%; object-fit: cover;" onerror="this.style.display='none'">
                                     </td>
@@ -4052,6 +4058,10 @@
                 const list = Array.isArray(response) ? response : (response && response.data) || [];
                 const course = list.find(c => c.id == courseId);
                 if (!course) return; // cleared form remains; no stale data
+                $('#update-course-modal-title').val(course.course_title || '');
+                $('#update-course-modal-link').val(course.academic_course_id || '');
+                $('#update-course-modal-order').val(course.display_order == null ? 0 : course.display_order);
+                $('#update-course-modal-visible').val((course.is_visible === 0 || course.is_visible === false) ? '0' : '1');
                 $('#update-course-modal-firstinput').val(course.about_course || '');
                 // Decode escaped entities (e.g. &lt;p&gt;) so the editor shows real HTML
                 const decodeHtmlEntities = (text) => {

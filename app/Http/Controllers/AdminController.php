@@ -1148,6 +1148,10 @@ class AdminController extends Controller
                 "website-course-about" => "required|min:2",
                 "website-course-description" => "nullable|string",
                 "website-course-image-tags" => "required|min:2",
+                "website-course-title" => "nullable|string|max:255",
+                "website-course-link" => "nullable|integer|exists:create_courses,id",
+                "website-course-order" => "nullable|integer|min:0|max:9999",
+                "website-course-visible" => "nullable|in:0,1",
                 "website-course-image" => "required|mimes:png,jpg,jpeg|max:2048",
             ], [
                 "website-course-about.required" => "The course content is required!",
@@ -1181,12 +1185,22 @@ class AdminController extends Controller
                 "website-course-about",
                 "website-course-description",
                 "website-course-image-tags",
+                "website-course-title",
+                "website-course-link",
+                "website-course-order",
+                "website-course-visible",
             ]);
 
             $matchData = [
                 "about_course" => $getData["website-course-about"],
                 "course_description" => $getData["website-course-description"] ?? null,
                 "course_img_tags" => $getData["website-course-image-tags"],
+                // Card title, the course it links to, its place in the row and
+                // whether it is shown. A blank link means "not linked".
+                "course_title" => $this->blankToNull($getData["website-course-title"] ?? null),
+                "academic_course_id" => $this->blankToNull($getData["website-course-link"] ?? null),
+                "display_order" => (int) ($getData["website-course-order"] ?? 0),
+                "is_visible" => (string) ($getData["website-course-visible"] ?? "1") === "1",
             ];
 
             if ($request->hasFile("website-course-image")) {
@@ -1253,6 +1267,10 @@ class AdminController extends Controller
                 "update-course-modal-firstinput" => "nullable|min:2",
                 "update-course-modal-thirdinput" => "nullable|min:2",
                 "update-course-modal-description" => "nullable",
+                "update-course-modal-title" => "nullable|string|max:255",
+                "update-course-modal-link" => "nullable|integer|exists:create_courses,id",
+                "update-course-modal-order" => "nullable|integer|min:0|max:9999",
+                "update-course-modal-visible" => "nullable|in:0,1",
                 "update-course-modal-secondinput" =>
                     "nullable|mimes:png,jpg,jpeg|max:2048",
             ],
@@ -1284,6 +1302,12 @@ class AdminController extends Controller
                 "about_course" => $getData["update-course-modal-firstinput"],
                 "course_description" => $getData["update-course-modal-description"],
                 "course_img_tags" => $getData["update-course-modal-thirdinput"],
+                // Card title, the course it links to, its place in the row and
+                // whether it is shown. A blank link means "not linked".
+                "course_title" => $this->blankToNull($getData["update-course-modal-title"] ?? null),
+                "academic_course_id" => $this->blankToNull($getData["update-course-modal-link"] ?? null),
+                "display_order" => (int) ($getData["update-course-modal-order"] ?? 0),
+                "is_visible" => (string) ($getData["update-course-modal-visible"] ?? "1") === "1",
             ];
 
             if (request()->hasFile("update-course-modal-secondinput")) {

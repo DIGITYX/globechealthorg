@@ -192,7 +192,9 @@ class HomeController extends Controller
      */
     public function AllCourses(Request $request)
     {
-        $featured = CourseContent::orderBy('id', 'desc')->get();
+        // Trending cards: only the ones the office has left visible, in the
+        // order it set. with() keeps one query for the duration badges.
+        $featured = CourseContent::listed()->with('academicCourse')->get();
 
         $q = trim((string) $request->query('q'));
         $department = trim((string) $request->query('department'));
@@ -1427,10 +1429,23 @@ class HomeController extends Controller
         ]);
     }
 
+    /**
+     * Public page for one "trending course" poster. When the card is linked to
+     * a course master row, the page shows that row's real duration,
+     * eligibility, overview, objectives, outcomes and careers, plus a link to
+     * the full syllabus. An unlinked poster shows only what the poster states.
+     */
     public function CourseDetail($id)
     {
-        $course = CourseContent::findOrFail($id);
-        return view('course-detail', compact('course'));
+        $course = CourseContent::with('academicCourse')->findOrFail($id);
+        $programme = $course->academicCourse;
+
+        $subjectCount = 0;
+        if ($programme) {
+            $subjectCount = \App\Models\Syllabus::where('course', $programme->academic_course_name)->count();
+        }
+
+        return view('course-detail', compact('course', 'programme', 'subjectCount'));
     }
 
     /**

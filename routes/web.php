@@ -1415,6 +1415,10 @@ Route::get("department-courses/{department}", [HomeController::class, "Departmen
 Route::get("partners", [HomeController::class, "AllPartners"])->name("all-partners");
 // Public centre locator (navbar: Institute Zone -> affiliated institutes).
 Route::get("affiliated-institutes", [HomeController::class, "AffiliatedInstitutes"])->name("affiliated-institutes");
+// Public result check (navbar: Student Support -> check your result). The POST
+// is throttled because enrollment number + date of birth is the only gate.
+Route::get("result", [\App\Http\Controllers\PublicResultController::class, "index"])->name("public-result");
+Route::post("result", [\App\Http\Controllers\PublicResultController::class, "check"])->middleware("throttle:10,1")->name("public-result-check");
 Route::get("videos", [HomeController::class, "videos"])->name("youtube-videos");
 Route::get("contact-us", [HomeController::class, "ContactUs"])->name("contact-us");
 Route::post("contact-message", [HomeController::class, "StoreContactMessage"])->name("save-contact-message")->middleware("throttle:10,1");

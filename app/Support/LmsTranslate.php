@@ -222,7 +222,9 @@ class LmsTranslate
         [$prefix, $suffix, $digits] = self::TOKEN_SHAPE[$lang];
         $back = 0;
         $text = (string) preg_replace_callback(
-            '/' . preg_quote($prefix, '/') . '([' . $digits . ']+)' . preg_quote($suffix, '/') . '/u',
+            // The model sometimes puts a space inside what it wrote out
+            // ("জিএক্স ১৬২জেড"), so spaces are stepped over here.
+            '/' . preg_quote($prefix, '/') . '\s*([' . $digits . ']+)\s*' . preg_quote($suffix, '/') . '/u',
             function ($m) use ($map, $digits, &$back) {
                 $n = strtr($m[1], array_combine(preg_split('//u', $digits, -1, PREG_SPLIT_NO_EMPTY), str_split('0123456789')));
                 $term = $map['GX' . $n . 'Z'] ?? null;

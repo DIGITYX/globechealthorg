@@ -51,7 +51,9 @@ return [
     'lms_translate' => [
         'python' => env('LMS_TRANSLATE_PYTHON', '/opt/gahsc-translate/venv/bin/python'),
         'packages' => env('LMS_TRANSLATE_PACKAGES', '/opt/gahsc-translate/packages'),
-        'home' => env('LMS_TRANSLATE_HOME', '/opt/gahsc-translate'),
+        // The model store is read-only to the web user, but Argos insists on a
+        // writable HOME, so it gets one inside the app rather than in /opt.
+        'home' => env('LMS_TRANSLATE_HOME', storage_path('app/lms-translate')),
         'threads' => env('LMS_TRANSLATE_THREADS', '2'),
     ],
 

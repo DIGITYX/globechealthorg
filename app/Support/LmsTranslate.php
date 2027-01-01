@@ -267,10 +267,14 @@ class LmsTranslate
     /** @return array{ok: bool, proc?: resource, pipes?: array, error?: string} */
     private static function start(): array
     {
+        $home = (string) config('services.lms_translate.home');
+        if (!is_dir($home)) {
+            @mkdir($home, 0775, true);
+        }
         $cmd = ['nice', '-n', '15', self::python(), base_path('scripts/translate_md.py')];
         $spec = [['pipe', 'r'], ['pipe', 'w'], ['pipe', 'w']];
         $env = ['ARGOS_PACKAGES_DIR' => (string) config('services.lms_translate.packages'),
-            'HOME' => (string) config('services.lms_translate.home'),
+            'HOME' => $home,
             'OMP_NUM_THREADS' => (string) config('services.lms_translate.threads'),
             'PATH' => '/usr/local/bin:/usr/bin:/bin'];
         $proc = @proc_open($cmd, $spec, $pipes, null, $env);

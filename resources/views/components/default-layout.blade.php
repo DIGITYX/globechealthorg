@@ -398,6 +398,11 @@
     {{--site assistant: hidden on the login chooser and inside a dashboard--}}
     @unless($panel)
     <x-site-assistant />
+    {{--copying, printing and player downloads: every page of the site, not only the
+        ones that happen to include the footer. @once in the component means a page
+        that already asked for it does not get it twice. Dashboards are left out:
+        the office has to be able to copy.--}}
+    <x-copy-guard />
     @endunless
 
     {{--jquery js cdn--}}

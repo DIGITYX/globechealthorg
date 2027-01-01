@@ -144,6 +144,11 @@ class StudyMaterialController extends Controller
         abort_unless($material, 404);
 
         $publish = $request->input('action') !== 'withdraw';
+        // Publishing a translation that a newer translator is about to replace
+        // would only have to be checked again, so it is refused.
+        if ($publish && !LmsTranslate::isCurrent(LmsTranslate::row((int) $material->id, $lang))) {
+            return back()->with('failed', 'This version was made by an older translator and is being replaced. Check the new one when it arrives.');
+        }
         $by = 'Admin · ' . (Auth::guard('admin')->user()->name ?? 'Head office');
         if (!LmsTranslate::approve((int) $material->id, $lang, $by, $publish)) {
             return back()->with('failed', 'That translation has not been made yet.');

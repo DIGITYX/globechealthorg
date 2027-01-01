@@ -14,6 +14,7 @@
             border: 1px solid rgba({{ brand_rgb('primary', '122,2,2') }},.25); color: {{ brand('primary', '#7A0202') }}; }
         .sm-langs a[aria-current="page"] { background: {{ brand('primary', '#7A0202') }}; color: #fff; border-color: transparent; }
         .sm-langs .sm-unchecked::after { content: " • not checked"; font-weight: 500; opacity: .75; }
+        .sm-langs .sm-stale::after { content: " • being replaced"; font-weight: 500; opacity: .6; }
         @media (max-width: 991.98px) { .sm-wrap { grid-template-columns: 1fr; } .sm-nav { position: static; max-height: 300px; } }
     </style>
     <div class="sm-wrap">
@@ -45,30 +46,37 @@
                     <nav class="sm-langs" aria-label="Language">
                         <a href="{{ route('study-material-lesson', [$course->id, $current->id]) }}" @if(!$lang) aria-current="page" @endif>English</a>
                         @foreach($translations as $code => $row)
-                            <a class="{{ $row->is_published ? '' : 'sm-unchecked' }}"
+                            @php($row_current = \App\Support\LmsTranslate::isCurrent($row))
+                            <a class="{{ $row->is_published ? '' : ($row_current ? 'sm-unchecked' : 'sm-stale') }}"
                                href="{{ route('study-material-lesson', [$course->id, $current->id]) }}?lang={{ $code }}"
                                @if($lang === $code) aria-current="page" @endif>{{ \App\Support\LmsTranslate::LANGS[$code] }}</a>
                         @endforeach
                     </nav>
                 @endif
                 @if($translation)
+                    @php($current_engine = \App\Support\LmsTranslate::isCurrent($translation))
                     @if($actor['type'] === 'admin')
-                        <div class="alert {{ $translation->is_published ? 'alert-success' : 'alert-warning' }} small py-2">
+                        <div class="alert {{ $translation->is_published ? 'alert-success' : ($current_engine ? 'alert-warning' : 'alert-secondary') }} small py-2">
                             <div class="d-flex flex-wrap align-items-center gap-2 justify-content-between">
                                 <div>
                                     @if($translation->is_published)
                                         <i class="bi bi-check-circle me-1" aria-hidden="true"></i>
                                         <strong>Students can read this.</strong>
                                         Checked by {{ $translation->checked_by }}@if($translation->checked_at) on {{ \Illuminate\Support\Carbon::parse($translation->checked_at)->timezone('Asia/Kolkata')->format('d M Y') }}@endif.
-                                    @else
+                                    @elseif($current_engine)
                                         <i class="bi bi-exclamation-triangle me-1" aria-hidden="true"></i>
                                         <strong>Not checked yet — students cannot see this.</strong>
                                         Made by the offline translator, so read it before publishing.
+                                    @else
+                                        <i class="bi bi-hourglass-split me-1" aria-hidden="true"></i>
+                                        <strong>An older translation, being replaced.</strong>
+                                        A better translator is working through the units; wait for the new version rather than check this one.
                                     @endif
                                     @if($translation->terms_lost)
                                         <br><i class="bi bi-dot" aria-hidden="true"></i>{{ $translation->terms_lost }} healthcare term{{ $translation->terms_lost == 1 ? '' : 's' }} came back in the wrong letters somewhere in this unit — look for odd words such as "জিএক্স".
                                     @endif
                                 </div>
+                                @if($current_engine || $translation->is_published)
                                 <form method="POST" action="{{ route('study-material-translation-publish', [$course->id, $current->id, $lang]) }}"
                                       onsubmit="return confirm('{{ $translation->is_published ? 'Withdraw this translation from students?' : 'You have read this translation and it is fit for students?' }}')">
                                     @csrf
@@ -77,6 +85,7 @@
                                         {{ $translation->is_published ? 'Withdraw' : 'Publish for students' }}
                                     </button>
                                 </form>
+                                @endif
                             </div>
                         </div>
                     @endif

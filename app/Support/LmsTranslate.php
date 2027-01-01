@@ -451,6 +451,16 @@ class LmsTranslate
     }
 
     /**
+     * Whether a row was made by the translator this language now uses. An older
+     * row is still a real translation, but it is about to be replaced, so there
+     * is no point in anybody reading it yet.
+     */
+    public static function isCurrent(?object $row): bool
+    {
+        return $row && $row->engine === (self::ENGINES[self::engineFor($row->lang)] ?? null);
+    }
+
+    /**
      * Publish a checked translation, or withdraw one. Who checked it and when is
      * recorded, because a machine translation of medical notes is only as good as
      * the person who read it.

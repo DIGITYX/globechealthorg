@@ -243,3 +243,24 @@ tracheostomy,ট্র্যাকিওস্টোমি,ट्रेकिय
 stridor,স্ট্রাইডর,स्ट्राइडर
 cyanosis,সায়ানোসিস,सायनोसिस
 confusion,বিভ্রান্তি,भ्रम
+# Found by reading Unit 4 - Catheters, Tubes and Stomas in Bengali, where
+# meatal hygiene had become "meat hygiene", a kink in the tube had become
+# zinc, and "below the pubis" had become "below the breast".
+meatal hygiene,মূত্রনালির মুখের পরিচ্ছন্নতা,मूत्रमार्ग के मुख की सफाई
+meatus,মূত্রনালির মুখ,मूत्रमार्ग का मुख
+kink,মোচড়,मोड़
+kinks,মোচড়,मोड़
+suppository,সাপোজিটরি,सपोसिटरी
+suppositories,সাপোজিটরি,सपोसिटरी
+enema,এনিমা,एनिमा
+urinary tract,মূত্রনালি,मूत्र मार्ग
+pubis,,
+abdomen,পেট,पेट
+irritate,জ্বালা ধরানো,जलन पैदा करना
+porridge-like,পায়েসের মতো,दलिया जैसा
+retraction,ভেতরে ঢুকে যাওয়া,अंदर धँसना
+sputum,কফ,बलगम
+swab,সোয়াব,स्वैब
+swabs,সোয়াব,स्वैब
+cloudy,ঘোলাটে,धुंधला
+smelly,দুর্গন্ধযুক্ত,बदबूदार

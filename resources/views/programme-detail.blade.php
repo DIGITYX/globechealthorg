@@ -35,7 +35,9 @@
                             <div class="col-6 col-lg-2"><div class="pd-fact"><span>Subjects</span><strong>{{ $subjects->count() ?: '—' }}</strong></div></div>
                         @endif
                         <div class="col-12 col-lg-3"><div class="pd-fact"><span>Total fees</span><strong>₹{{ number_format((float) $course->academic_total_fees, 2) }}</strong></div></div>
-                        @php($pdIntl = \App\Support\IntlFee::amount($course->academic_total_fees))
+                        @php
+                            $pdIntl = \App\Support\IntlFee::amount($course->academic_total_fees);
+                        @endphp
                         @if($pdIntl)
                             <div class="col-12 col-lg-3"><div class="pd-fact"><span>Total fees &mdash; international students</span><strong>{{ $pdIntl }}</strong></div></div>
                         @endif

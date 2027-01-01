@@ -94,8 +94,19 @@ class AnalyticsService
         if ($chartStart->gt($end)) {
             $chartStart = $end->copy();
         }
+        // ...and they run to the last admission on record, not to this month. A
+        // batch that starts later in the year is already entered, and stopping
+        // the axis at today would hide it exactly the way the missing intake was
+        // hidden. The period figures beside the charts still end at this month.
+        $last = $students->pluck('month')->filter()->max();
+        $chartEnd = $last
+            ? Carbon::createFromFormat('Y-m-d', $last . '-01', 'Asia/Kolkata')->startOfMonth()
+            : $end->copy();
+        if ($chartEnd->lt($end)) {
+            $chartEnd = $end->copy();
+        }
         $chartLabels = [];
-        for ($m = $chartStart->copy(); $m->lte($end); $m->addMonth()) {
+        for ($m = $chartStart->copy(); $m->lte($chartEnd); $m->addMonth()) {
             $chartLabels[$m->format('Y-m')] = $m->format('M y');
         }
 

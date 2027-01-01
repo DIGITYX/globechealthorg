@@ -1,3 +1,8 @@
+@php
+    // NIOS courses keep NIOS's own fee, so the international column is not just
+    // blank for them - it is not there at all. See App\Support\IntlFee.
+    $intlApplies = \App\Support\IntlFee::appliesTo($departmentRow->academic_department_name);
+@endphp
 @section('pagemeta')
     {{-- SEO meta tags — never rendered as page copy --}}
     <meta name="description" content="Courses offered by the {{ $departmentRow->academic_department_name }} department — durations, eligibility, fees and online admission.">
@@ -56,7 +61,9 @@
                                     <th scope="col" class="text-capitalize main-font fze text-center">semester/year</th>
                                     <th scope="col" class="text-capitalize main-font fze text-center">semester/year count</th>
                                     <th scope="col" class="text-capitalize main-font fze text-center">total fees</th>
+                                    @if($intlApplies)
                                     <th scope="col" class="text-capitalize main-font fze text-center">total fees<br><span class="text-lowercase fw-normal">(international students)</span></th>
+                                    @endif
                                     <th scope="col" class="text-capitalize main-font fze text-center">action</th>
                                 </tr>
                             </thead>
@@ -72,7 +79,9 @@
                                         <td class="text-capitalize main-font fze text-center">{{ $course->choose_sem_or_year }}</td>
                                         <td class="text-capitalize main-font fze text-center">{{ $course->choose_sem_or_year_count }}</td>
                                         <td class="text-capitalize main-font fze text-center">₹{{ number_format((float) $course->academic_total_fees, 2) }}</td>
-                                        <td class="text-capitalize main-font fze text-center">{{ \App\Support\IntlFee::amount($course->academic_total_fees) ?: '—' }}</td>
+                                        @if($intlApplies)
+                                        <td class="text-capitalize main-font fze text-center">{{ \App\Support\IntlFee::forCourse($course) ?: '—' }}</td>
+                                        @endif
                                         <td class="text-capitalize main-font fze text-center text-nowrap">
                                             <a href="{{ route('programme-detail', [$course->id, \Illuminate\Support\Str::slug($course->academic_course_name) ?: 'course']) }}"
                                                 class="btn btn-outline-secondary shadow-none fze font-500 me-1">Details</a>
@@ -82,7 +91,7 @@
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="11" class="text-capitalize main-font fze text-center">
+                                        <td colspan="{{ $intlApplies ? 11 : 10 }}" class="text-capitalize main-font fze text-center">
                                             {{ $duration ? 'No courses found for the selected duration.' : 'No courses available for this department.' }}
                                         </td>
                                     </tr>
@@ -90,7 +99,9 @@
                             </tbody>
                         </table>
                     </div>
-                    <p class="small text-muted main-font mt-3 mb-0">{{ \App\Support\IntlFee::note() }}</p>
+                    @if($intlApplies)
+                        <p class="small text-muted main-font mt-3 mb-0">{{ \App\Support\IntlFee::note() }}</p>
+                    @endif
                 </div>
             </div>
         </div>

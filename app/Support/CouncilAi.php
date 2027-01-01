@@ -68,35 +68,101 @@ final class CouncilAi
      * left, "lite" is preferred over "flash", and the highest version wins -
      * a newer lite model is both cheaper and better than an older one.
      */
+    /**
+     * The model to use when the office has not picked one.
+     *
+     * Picked from what the provider actually reports about each model, not from
+     * a name written into this file - a hard-coded name rots the day the
+     * provider retires it. Groq describes every model fully (what it takes in
+     * and puts out, whether it can return JSON, its context window, its price),
+     * so the choice there is made on that evidence: the cheapest model that can
+     * do the job. Gemini reports almost nothing, so for Gemini the name is all
+     * there is and the small/fast tier is read off it.
+     */
     public static function recommended(): ?string
     {
-        $usable = array_values(array_filter(self::models(), function ($m) {
-            $m = strtolower($m);
-            if (!str_contains($m, 'flash') && !str_contains($m, 'lite') && !str_contains($m, 'instant')) {
-                return false;
-            }
+        $catalogue = self::catalogue();
+        if ($catalogue === []) {
+            return null;
+        }
 
-            return !preg_match('/image|audio|tts|vision|embed|guard|live|realtime|preview|exp|thinking|search/', $m);
-        }));
+        if (self::provider() === 'gemini') {
+            $usable = array_values(array_filter(array_keys($catalogue), function ($m) {
+                $m = strtolower($m);
+                if (!str_contains($m, 'flash') && !str_contains($m, 'lite') && !str_contains($m, 'instant')) {
+                    return false;
+                }
+
+                return !preg_match('/image|audio|tts|vision|embed|guard|live|realtime|preview|exp|thinking|search/', $m);
+            }));
+            if ($usable === []) {
+                return null;
+            }
+            usort($usable, function ($a, $b) {
+                $rank = fn ($m) => str_contains(strtolower($m), 'lite') ? 0 : 1;
+                if ($rank($a) !== $rank($b)) {
+                    return $rank($a) <=> $rank($b);
+                }
+                // Highest version number first: "3.5" beats "2.5".
+                $ver = function ($m) {
+                    preg_match('/(\d+(?:\.\d+)?)/', $m, $x);
+
+                    return (float) ($x[1] ?? 0);
+                };
+
+                return $ver($b) <=> $ver($a);
+            });
+
+            return $usable[0];
+        }
+
+        $usable = array_filter($catalogue, fn ($meta, $name) => self::canAnswer($name, (array) $meta), ARRAY_FILTER_USE_BOTH);
         if ($usable === []) {
             return null;
         }
-        usort($usable, function ($a, $b) {
-            $rank = fn ($m) => str_contains(strtolower($m), 'lite') ? 0 : 1;
-            if ($rank($a) !== $rank($b)) {
-                return $rank($a) <=> $rank($b);
+        uasort($usable, function ($a, $b) {
+            // Cheapest first; where the price is the same or unstated, the
+            // roomier context window wins.
+            $cost = fn ($m) => (float) (($m['pricing']['prompt'] ?? null) ?? 1);
+            if ($cost($a) !== $cost($b)) {
+                return $cost($a) <=> $cost($b);
             }
-            // Highest version number first: "3.5" beats "2.5".
-            $ver = function ($m) {
-                preg_match('/(\d+(?:\.\d+)?)/', $m, $x);
 
-                return (float) ($x[1] ?? 0);
-            };
-
-            return $ver($b) <=> $ver($a);
+            return (int) ($b['context_window'] ?? 0) <=> (int) ($a['context_window'] ?? 0);
         });
 
-        return $usable[0];
+        return (string) array_key_first($usable);
+    }
+
+    /**
+     * Can this model do the assistant's one job - read the Council's records and
+     * write back a short JSON answer?
+     *
+     * Everything here is checked against what the provider said, except the last
+     * line. No provider marks a model as "a classifier, not a writer", yet a
+     * safety or moderation model passes every other test and then returns a
+     * verdict instead of an answer, so those are ruled out by name.
+     */
+    private static function canAnswer(string $name, array $meta): bool
+    {
+        if (($meta['active'] ?? true) !== true) {
+            return false;
+        }
+        $in = (array) ($meta['input_modalities'] ?? ['text']);
+        $out = (array) ($meta['output_modalities'] ?? ['text']);
+        if (!in_array('text', $in, true) || $out !== ['text']) {
+            return false;
+        }
+        $features = (array) ($meta['supported_features'] ?? []);
+        if ($features !== [] && !in_array('json_mode', $features, true)) {
+            return false;
+        }
+        // A records sheet plus the question; anything smaller cannot hold them.
+        if ((int) ($meta['context_window'] ?? 0) < 8192) {
+            return false;
+        }
+
+        return !preg_match('/guard|safety|moderat|embed|rerank|whisper|transcri|speech|\btts\b/i', $name . ' ' . (string) ($meta['name'] ?? ''));
     }
 
     private static function key(): ?string
@@ -122,39 +188,69 @@ final class CouncilAi
      * The models this account may actually call, straight from the provider.
      * Empty when the key is wrong or the provider cannot be reached.
      */
-    public static function models(bool $fresh = false): array
+    /**
+     * The provider's own model list: name => everything the provider says about
+     * that model.
+     *
+     * Kept whole instead of flattened to names, because recommended() decides on
+     * those details. The cache key carries a ":2" because an earlier version
+     * stored a plain list of names here and the two shapes must not be mixed up.
+     */
+    private static function catalogue(bool $fresh = false): array
     {
         $provider = self::provider();
         $key = self::key();
         if (!$provider || !$key) {
             return [];
         }
-        $cacheKey = 'council-ai-models:' . $provider . ':' . sha1($key);
+        $cacheKey = 'council-ai-models:2:' . $provider . ':' . sha1($key);
         if ($fresh) {
             Cache::forget($cacheKey);
         }
 
         return Cache::remember($cacheKey, 3600, function () use ($provider, $key) {
             try {
+                $out = [];
                 if ($provider === 'gemini') {
-                    $res = Http::timeout(10)->get('https://generativelanguage.googleapis.com/v1beta/models', ['key' => $key, 'pageSize' => 200]);
-                    $names = collect($res->json('models') ?? [])
+                    $rows = (array) (Http::timeout(10)
+                        ->get('https://generativelanguage.googleapis.com/v1beta/models', ['key' => $key, 'pageSize' => 200])
+                        ->json('models') ?? []);
+                    foreach ($rows as $m) {
                         // Only the ones that can answer a question at all.
-                        ->filter(fn ($m) => in_array('generateContent', (array) ($m['supportedGenerationMethods'] ?? []), true))
-                        ->pluck('name')
-                        ->map(fn ($n) => preg_replace('#^models/#', '', (string) $n));
+                        if (!in_array('generateContent', (array) ($m['supportedGenerationMethods'] ?? []), true)) {
+                            continue;
+                        }
+                        $name = (string) preg_replace('#^models/#', '', (string) ($m['name'] ?? ''));
+                        if ($name !== '') {
+                            $out[$name] = (array) $m;
+                        }
+                    }
                 } else {
-                    $res = Http::timeout(10)->withToken($key)->get('https://api.groq.com/openai/v1/models');
-                    $names = collect($res->json('data') ?? [])->pluck('id');
+                    $rows = (array) (Http::timeout(10)->withToken($key)
+                        ->get('https://api.groq.com/openai/v1/models')
+                        ->json('data') ?? []);
+                    foreach ($rows as $m) {
+                        $id = (string) ($m['id'] ?? '');
+                        if ($id !== '') {
+                            $out[$id] = (array) $m;
+                        }
+                    }
                 }
+                ksort($out);
 
-                return $names->filter()->unique()->sort()->values()->all();
+                return $out;
             } catch (Throwable $e) {
                 report($e);
 
                 return [];
             }
         });
+    }
+
+    /** Model names for the panel's dropdown, in alphabetical order. */
+    public static function models(bool $fresh = false): array
+    {
+        return array_keys(self::catalogue($fresh));
     }
 
     /** Why the panel cannot list models, in words the office can act on. */

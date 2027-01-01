@@ -167,7 +167,7 @@ class AssistantService
                 . ($c->course_hours ? '; learning hours: ' . $c->course_hours : '');
             $lines[] = '- Who can join: ' . ($c->choose_eligibility ?: 'not recorded');
             $lines[] = '- Total fees: ' . ((float) $c->academic_total_fees > 0 ? "\u{20B9}" . number_format((float) $c->academic_total_fees, 2) : 'not recorded');
-            if ($intl = \App\Support\IntlFee::amount($c->academic_total_fees)) {
+            if ($intl = \App\Support\IntlFee::forCourse($c)) {
                 $lines[] = '- Fees for students outside India (twice the Indian fee): ' . $intl;
             }
             if ((float) $c->academic_admission_fees > 0) {
@@ -316,7 +316,7 @@ class AssistantService
         }
         if ((float) $course->academic_total_fees > 0) {
             $points[] = 'Total fees: ₹' . number_format((float) $course->academic_total_fees, 2);
-            if ($intl = \App\Support\IntlFee::amount($course->academic_total_fees)) {
+            if ($intl = \App\Support\IntlFee::forCourse($course)) {
                 $points[] = 'Total fees for students outside India: ' . $intl . ' (twice the Indian fee)';
             }
         }

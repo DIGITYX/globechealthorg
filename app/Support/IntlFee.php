@@ -94,6 +94,36 @@ final class IntlFee
         return $amount === null ? null : 'International students: ' . $amount;
     }
 
+    /**
+     * Does the doubled international fee apply to courses of this department?
+     *
+     * NIOS Vocational courses are run to the National Institute of Open
+     * Schooling's own published fee. That fee is NIOS's to set, not the
+     * Council's, so it cannot be doubled and no dollar figure is shown for those
+     * courses at all - the Indian fee is the only fee there is.
+     *
+     * Anything else - Skill Development & Self Employment, Fellowship, the
+     * awards and every membership category - carries the international fee.
+     */
+    public static function appliesTo(?string $department): bool
+    {
+        return !preg_match('/\bNIOS\b/i', (string) $department);
+    }
+
+    /**
+     * The amount for one course row, or null when that course is exempt.
+     * Pages that show a course fee should call this and not amount(), so the
+     * exemption cannot be forgotten on one page and honoured on another.
+     */
+    public static function forCourse(?object $course): ?string
+    {
+        if ($course === null || !self::appliesTo($course->department ?? null)) {
+            return null;
+        }
+
+        return self::amount($course->academic_total_fees ?? null);
+    }
+
     /** The standing explanation, shown wherever the international amount appears. */
     public static function note(): string
     {

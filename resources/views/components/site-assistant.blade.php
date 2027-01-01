@@ -129,7 +129,13 @@
 </style>
 
 <script>
+    // jQuery is loaded further DOWN this page, so nothing here may touch $ while
+    // the page is still being parsed: it threw "$ is not defined", the whole block
+    // died, and the Ask us button was left with no click handler at all - pressing
+    // it did nothing. DOMContentLoaded fires only after every parser-blocking
+    // <script src> in the body has run, so jQuery is certainly there by then.
     (function () {
+      function boot() {
         var $root = $('#gahsc-assistant');
         if (!$root.length) { return; }
         var $panel = $('#ga-panel'), $fab = $('#ga-open'), $log = $('#ga-log'), $input = $('#ga-input'), $send = $('#ga-send');
@@ -212,5 +218,11 @@
         $root.on('keydown', function (e) { if (e.key === 'Escape' && !$panel.prop('hidden')) { close(); } });
         $('#ga-form').on('submit', function (e) { e.preventDefault(); ask($input.val()); });
         $root.on('click', '.ga-chip', function () { ask($(this).data('q')); });
+      }
+      if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', boot);
+      } else {
+          boot();
+      }
     })();
 </script>

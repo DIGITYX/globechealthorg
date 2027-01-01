@@ -7,49 +7,74 @@ use Throwable;
 
 /**
  * Regional-language copies of the LMS study material, made offline on our own
- * server with free models (Argos Translate) — no paid API, nothing sent out.
+ * server with free models — no paid API, nothing sent out.
  *
  * Three things make this safe enough to store:
  *  - scripts/translate_md.py never shows the model a line of Markdown, so
  *    headings, bullets and tables survive;
  *  - healthcare terms come out of the sentence first (resources/lms-glossary.csv)
- *    and go back afterwards, because the model gets them badly wrong;
+ *    and go back afterwards, because the models get them badly wrong on their
+ *    own: Argos turned "fungi" into the Bengali word for epilepsy, and NLLB
+ *    turned "blood transfusion" into the Bengali for blood urine;
  *  - nothing is published. A row lands with is_published = false and is shown
  *    to a student only after a person who reads the language has checked it.
  *
- * source_hash + engine record what a row was made from, so an edited unit or a
- * better engine is re-done by itself.
+ * source_hash records the English text and the engine a row was made from, so an
+ * edited unit or a better engine is re-done by itself.
  */
 class LmsTranslate
 {
-    /** Bump after a change to the engine, the worker or the glossary handling: every unit is then re-done. */
-    public const ENGINE = 'argos-1.10-v1';
+    /**
+     * The engines, and the version of each. Bump a version after a change to
+     * that engine, the worker or the glossary handling: its units are re-done.
+     *
+     *  argos  Argos Translate. About five times faster, and the only choice if
+     *         the bigger model is not installed. Usable for Hindi only.
+     *  nllb   Meta's NLLB-200 distilled 600M, converted to CTranslate2 int8
+     *         (621 MB). The default, because it is the one that can hold the
+     *         healthcare terms in Bengali as well as Hindi.
+     */
+    public const ENGINES = ['argos' => 'argos-1.10-v1', 'nllb' => 'nllb-600m-int8-v1'];
 
     /** Languages we can make. Value = what a student would see the language called. */
     public const LANGS = ['bn' => 'বাংলা (Bengali)', 'hi' => 'हिन्दी (Hindi)'];
 
     /**
-     * Whether a Latin placeholder survives translation into this language.
-     * Measured, not guessed: Hindi hands "GX7" back untouched, Bengali writes
-     * every Latin token out in Bengali letters ("জিএক্স৭") and degenerates when
-     * Bengali words are fed to it, so glossary terms cannot be protected there.
+     * Whether a Latin placeholder survives translation, per engine and language.
+     * Measured, not guessed. Argos hands Hindi "GX7" back untouched but writes
+     * every Latin token out in Bengali letters ("জিএক্স৭"), so terms cannot be
+     * held in Bengali there at all; NLLB leaves them alone in both languages,
+     * which is the reason it is the default.
      */
-    public const KEEPS_TOKENS = ['hi' => true, 'bn' => false];
+    public const KEEPS_TOKENS = ['argos' => ['hi' => true, 'bn' => false], 'nllb' => ['hi' => true, 'bn' => true]];
 
-    public static function python(): string
+    /** The engine a language is made with (config, so it can be changed without a deploy). */
+    public static function engineFor(string $lang): string
     {
-        return (string) config('services.lms_translate.python');
+        $per = (array) config('services.lms_translate.engine_for', []);
+        $engine = (string) ($per[$lang] ?? config('services.lms_translate.engine', 'nllb'));
+
+        return isset(self::ENGINES[$engine]) ? $engine : 'nllb';
     }
 
-    public static function enabled(): bool
+    public static function python(string $engine = 'argos'): string
     {
+        return (string) config('services.lms_translate.' . ($engine === 'nllb' ? 'nllb_python' : 'python'));
+    }
+
+    public static function enabled(string $engine = 'argos'): bool
+    {
+        if ($engine === 'nllb') {
+            return is_file(self::python('nllb')) && is_dir((string) config('services.lms_translate.nllb_model'));
+        }
+
         return is_file(self::python()) && is_dir((string) config('services.lms_translate.packages'));
     }
 
-    /** The English text a copy is made from; a change here re-does the copy. */
-    public static function hash(object $m): string
+    /** The English text and engine a copy is made from; a change here re-does the copy. */
+    public static function hash(object $m, string $engine = 'nllb'): string
     {
-        return sha1(self::ENGINE . "\n" . $m->title . "\n" . $m->body);
+        return sha1((self::ENGINES[$engine] ?? $engine) . "\n" . $m->title . "\n" . $m->body);
     }
 
     /** term => translation, longest term first. Terms with no translation are dropped. */
@@ -144,8 +169,8 @@ class LmsTranslate
     public static function pending(array $langs, bool $force = false, array $ids = [])
     {
         $have = DB::table('lms_material_translations')
-            ->whereIn('lang', $langs)->where('status', 'ready')->where('engine', self::ENGINE)
-            ->get(['material_id', 'lang', 'source_hash'])
+            ->whereIn('lang', $langs)->where('status', 'ready')
+            ->get(['material_id', 'lang', 'source_hash', 'engine'])
             ->keyBy(fn ($r) => $r->material_id . '|' . $r->lang);
 
         $jobs = collect();
@@ -155,11 +180,12 @@ class LmsTranslate
             ->select(['id', 'subject_title', 'subject_key', 'position', 'title', 'body', 'words'])
             ->chunk(200, function ($rows) use (&$jobs, $langs, $have, $force) {
                 foreach ($rows as $m) {
-                    $hash = self::hash($m);
                     foreach ($langs as $lang) {
+                        $engine = self::engineFor($lang);
+                        $hash = self::hash($m, $engine);
                         $row = $have->get($m->id . '|' . $lang);
-                        if ($force || !$row || $row->source_hash !== $hash) {
-                            $jobs->push(['material' => $m, 'lang' => $lang, 'hash' => $hash]);
+                        if ($force || !$row || $row->source_hash !== $hash || $row->engine !== self::ENGINES[$engine]) {
+                            $jobs->push(['material' => $m, 'lang' => $lang, 'hash' => $hash, 'engine' => $engine]);
                         }
                     }
                 }
@@ -180,8 +206,10 @@ class LmsTranslate
         if (!$langs) {
             return ['done' => 0, 'failed' => 0, 'left' => 0, 'skipped' => 'no language asked for'];
         }
-        if (!self::enabled()) {
-            return ['done' => 0, 'failed' => 0, 'left' => 0, 'skipped' => 'the translator is not installed on this server'];
+        foreach (array_unique(array_map(fn ($l) => self::engineFor($l), $langs)) as $engine) {
+            if (!self::enabled($engine)) {
+                return ['done' => 0, 'failed' => 0, 'left' => 0, 'skipped' => "the $engine translator is not installed on this server"];
+            }
         }
         $pending = self::pending($langs, $force || $ids !== [], $ids);
         $jobs = $limit > 0 ? $pending->take($limit) : $pending;
@@ -189,21 +217,31 @@ class LmsTranslate
             return ['done' => 0, 'failed' => 0, 'left' => 0, 'skipped' => 'nothing to translate'];
         }
 
-        $w = self::start();
-        if (!$w['ok']) {
-            return ['done' => 0, 'failed' => 0, 'left' => $pending->count(), 'skipped' => $w['error']];
-        }
+        // One worker per engine, started when its first unit comes up and kept
+        // open to the end: loading a model costs seconds, so it is loaded once.
+        $workers = [];
         $done = $failed = 0;
         try {
             foreach ($jobs as $job) {
-                $r = self::one($w, $job);
+                $engine = $job['engine'];
+                if (!isset($workers[$engine])) {
+                    $w = self::start($engine);
+                    if (!$w['ok']) {
+                        return ['done' => $done, 'failed' => $failed,
+                            'left' => max(0, $pending->count() - $done - $failed), 'skipped' => $w['error']];
+                    }
+                    $workers[$engine] = $w;
+                }
+                $r = self::one($workers[$engine], $job);
                 $r['ok'] ? $done++ : $failed++;
                 if ($report) {
                     $report($job, $r);
                 }
             }
         } finally {
-            self::stop($w);
+            foreach ($workers as $w) {
+                self::stop($w);
+            }
         }
 
         return ['done' => $done, 'failed' => $failed, 'left' => max(0, $pending->count() - $done - $failed)];
@@ -215,7 +253,8 @@ class LmsTranslate
         /** @var object $m */
         $m = $job['material'];
         $lang = $job['lang'];
-        $gloss = (self::KEEPS_TOKENS[$lang] ?? false) ? self::glossary($lang) : [];
+        $engine = $job['engine'];
+        $gloss = (self::KEEPS_TOKENS[$engine][$lang] ?? false) ? self::glossary($lang) : [];
         $started = microtime(true);
 
         try {
@@ -226,7 +265,7 @@ class LmsTranslate
             $titleText = self::restore((string) $titleOut['text'], $map)[0];
         } catch (Throwable $e) {
             self::store($m->id, $lang, [
-                'source_hash' => $job['hash'], 'engine' => self::ENGINE, 'status' => 'failed',
+                'source_hash' => $job['hash'], 'engine' => self::ENGINES[$engine], 'status' => 'failed',
                 'error' => mb_substr($e->getMessage(), -1000), 'translated_at' => now(),
             ]);
 
@@ -239,7 +278,7 @@ class LmsTranslate
             'words' => self::words($bodyText),
             'chars' => mb_strlen($bodyText),
             'segments' => (int) ($bodyOut['segments'] ?? 0),
-            'source_hash' => $job['hash'], 'engine' => self::ENGINE, 'status' => 'ready', 'error' => null,
+            'source_hash' => $job['hash'], 'engine' => self::ENGINES[$engine], 'status' => 'ready', 'error' => null,
             'terms_kept' => min(65535, $kept), 'terms_lost' => min(65535, $lost),
             'translated_at' => now(),
         ]);
@@ -269,18 +308,25 @@ class LmsTranslate
     }
 
     /** @return array{ok: bool, proc?: resource, pipes?: array, error?: string} */
-    private static function start(): array
+    private static function start(string $engine = 'nllb'): array
     {
         $home = (string) config('services.lms_translate.home');
         if (!is_dir($home)) {
             @mkdir($home, 0775, true);
         }
-        $cmd = ['nice', '-n', '15', self::python(), base_path('scripts/translate_md.py')];
+        $threads = (string) config('services.lms_translate.threads');
+        $cmd = ['nice', '-n', '15', self::python($engine), base_path('scripts/translate_md.py'), '--engine=' . $engine];
+        $env = ['HOME' => $home, 'OMP_NUM_THREADS' => $threads, 'PATH' => '/usr/local/bin:/usr/bin:/bin'];
+        if ($engine === 'nllb') {
+            $cmd[] = '--model=' . config('services.lms_translate.nllb_model');
+            $cmd[] = '--beam=' . (int) config('services.lms_translate.nllb_beam');
+            $cmd[] = '--threads=' . (int) $threads;
+            $env['HF_HUB_OFFLINE'] = '1';         // never reach out for a model at run time
+            $env['TRANSFORMERS_OFFLINE'] = '1';
+        } else {
+            $env['ARGOS_PACKAGES_DIR'] = (string) config('services.lms_translate.packages');
+        }
         $spec = [['pipe', 'r'], ['pipe', 'w'], ['pipe', 'w']];
-        $env = ['ARGOS_PACKAGES_DIR' => (string) config('services.lms_translate.packages'),
-            'HOME' => $home,
-            'OMP_NUM_THREADS' => (string) config('services.lms_translate.threads'),
-            'PATH' => '/usr/local/bin:/usr/bin:/bin'];
         $proc = @proc_open($cmd, $spec, $pipes, null, $env);
         if (!is_resource($proc)) {
             return ['ok' => false, 'error' => 'could not start the translation worker'];
@@ -372,13 +418,15 @@ class LmsTranslate
     {
         $units = (int) DB::table('lms_materials')->where('is_published', true)->count();
         $rows = DB::table('lms_material_translations')
-            ->selectRaw('lang, status, is_published, COUNT(*) as n, SUM(terms_lost) as lost')
-            ->where('engine', self::ENGINE)->groupBy('lang', 'status', 'is_published')->get();
+            ->selectRaw('lang, engine, status, is_published, COUNT(*) as n, SUM(terms_lost) as lost')
+            ->groupBy('lang', 'engine', 'status', 'is_published')->get();
         $out = [];
         foreach (self::LANGS as $lang => $label) {
-            $mine = $rows->where('lang', $lang);
+            $engine = self::engineFor($lang);
+            $mine = $rows->where('lang', $lang)->where('engine', self::ENGINES[$engine]);
             $out[$lang] = [
                 'label' => $label,
+                'engine' => $engine,
                 'units' => $units,
                 'ready' => (int) $mine->where('status', 'ready')->sum('n'),
                 'published' => (int) $mine->where('status', 'ready')->where('is_published', 1)->sum('n'),

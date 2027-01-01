@@ -55,6 +55,13 @@ return [
         // writable HOME, so it gets one inside the app rather than in /opt.
         'home' => env('LMS_TRANSLATE_HOME', storage_path('app/lms-translate')),
         'threads' => env('LMS_TRANSLATE_THREADS', '2'),
+        // Which translator makes each language. NLLB is the default because it
+        // is the one that leaves the healthcare terms alone in Bengali too.
+        'engine' => env('LMS_TRANSLATE_ENGINE', 'nllb'),
+        'engine_for' => ['bn' => env('LMS_TRANSLATE_ENGINE_BN', 'nllb'), 'hi' => env('LMS_TRANSLATE_ENGINE_HI', 'nllb')],
+        'nllb_python' => env('LMS_TRANSLATE_NLLB_PYTHON', '/opt/gahsc-nllb/venv/bin/python'),
+        'nllb_model' => env('LMS_TRANSLATE_NLLB_MODEL', '/opt/gahsc-nllb/nllb-600m-int8'),
+        'nllb_beam' => env('LMS_TRANSLATE_NLLB_BEAM', '4'),
     ],
 
     'google_places' => [

@@ -120,3 +120,17 @@ ANM,ANM,ANM
 ASHA,ASHA,ASHA
 WHO,WHO,WHO
 VIP,VIP,VIP
+# Terms the bigger model got wrong on its own: it rendered "blood transfusion"
+# as the Bengali for blood urine, so these are held too.
+blood transfusion,রক্ত সঞ্চালন,रक्त आधान
+transfusion,রক্ত সঞ্চালন,रक्त आधान
+intravenous,শিরাপথে,अंतःशिरा
+infusion,ইনফিউশন,इन्फ्यूजन
+phlebitis,ফ্লেবাইটিস,फ्लेबाइटिस
+catheter,ক্যাথিটার,कैथेटर
+stoma,স্টোমা,स्टोमा
+specimen,নমুনা,नमूना
+dressing,ড্রেসিং,ड्रेसिंग
+sterile,জীবাণুমুক্ত,रोगाणुरहित
+intake,গ্রহণ,ग्रहण
+output,নির্গমন,निर्गम

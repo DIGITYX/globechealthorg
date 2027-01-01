@@ -13,14 +13,35 @@ Protocol — one JSON object per line on stdin, one per line on stdout:
     out  {"id": 12, "ok": false, "error": "..."}
 A line reading "PING" answers {"ok":true,"ready":true}; EOF ends the worker.
 
-The models load once, so the ~9 s startup is paid a single time however many
-materials are sent. Run it with ARGOS_PACKAGES_DIR pointing at the model store.
+The models load once, so the startup is paid a single time however many
+materials are sent.
+
+Two engines, chosen with --engine:
+  argos  Argos Translate. Fast, but it writes every Latin word out in Bengali
+         letters, so healthcare terms cannot be held in place there.
+  nllb   Meta's NLLB-200, run through CTranslate2 (int8). Four times slower and
+         markedly better: it leaves "IV" and the glossary placeholders alone in
+         both languages, which is what lets the terms be held. --model points at
+         the converted model folder. It translates a sentence at a time, so the
+         prose is split into sentences here and joined back afterwards.
 """
 
+import argparse
 import json
 import os
 import re
 import sys
+
+# NLLB names languages its own way.
+NLLB_CODE = {'bn': 'ben_Beng', 'hi': 'hin_Deva', 'ta': 'tam_Taml', 'te': 'tel_Telu',
+             'mr': 'mar_Deva', 'gu': 'guj_Gujr', 'pa': 'pan_Guru', 'or': 'ory_Orya',
+             'as': 'asm_Beng', 'kn': 'kan_Knda', 'ml': 'mal_Mlym', 'ur': 'urd_Arab',
+             'ne': 'npi_Deva', 'sd': 'snd_Arab', 'mai': 'mai_Deva', 'sa': 'san_Deva'}
+
+# NLLB was trained on single sentences and wanders off on a long paragraph, so
+# the prose is cut at sentence ends first. The cut keeps the mark with the
+# sentence and never splits "Dr." or "e.g." because the next character is lower.
+RE_SENTENCE = re.compile(r'(?<=[.!?:;])\s+(?=[\"\'"“‘(\[]?[A-Z0-9])')
 
 # Markdown we must hold on to rather than translate.
 RE_FENCE = re.compile(r'^\s*(```|~~~)')
@@ -136,40 +157,111 @@ def rebuild(slots, out):
     return '\n'.join(lines)
 
 
-def main():
-    import argostranslate.translate as t
+class ArgosBackend:
+    """Argos Translate: one piece at a time, each language loaded on first use."""
 
-    langs = {l.code: l for l in t.get_installed_languages()}
-    if 'en' not in langs:
-        print(json.dumps({'ok': False, 'error': 'no English model installed'}), flush=True)
-        return 1
-    english = langs['en']
-    cache = {}
+    name = 'argos'
 
-    def translator(code):
-        if code not in cache:
-            if code not in langs:
+    def __init__(self, _args):
+        import argostranslate.translate as t
+
+        self.langs = {l.code: l for l in t.get_installed_languages()}
+        if 'en' not in self.langs:
+            raise RuntimeError('no English model installed')
+        self.cache = {}
+
+    def _translator(self, code):
+        if code not in self.cache:
+            if code not in self.langs:
                 raise RuntimeError('no model installed for language: ' + code)
-            cache[code] = english.get_translation(langs[code])
-        return cache[code]
+            self.cache[code] = self.langs['en'].get_translation(self.langs[code])
+        return self.cache[code]
+
+    def translate(self, pieces, lang):
+        tr = self._translator(lang)
+        out = []
+        for piece in pieces:
+            try:
+                out.append(tr.translate(piece) if piece else piece)
+            except Exception:
+                out.append(piece)           # one bad segment keeps its English
+        return out
+
+
+class NllbBackend:
+    """NLLB-200 through CTranslate2: sentence by sentence, in one batch."""
+
+    name = 'nllb'
+
+    def __init__(self, args):
+        import ctranslate2
+        import transformers
+
+        if not args.model:
+            raise RuntimeError('--model is needed for the nllb engine')
+        self.tok = transformers.AutoTokenizer.from_pretrained(args.model)
+        self.tr = ctranslate2.Translator(args.model, device='cpu', intra_threads=args.threads,
+                                         inter_threads=1, compute_type='int8')
+        self.beam = args.beam
+
+    def translate(self, pieces, lang):
+        code = NLLB_CODE.get(lang)
+        if not code:
+            raise RuntimeError('no NLLB code for language: ' + lang)
+
+        # Every sentence of every piece goes in one batch; they are put back after.
+        flat, where = [], []
+        for i, piece in enumerate(pieces):
+            parts = [x for x in RE_SENTENCE.split(piece) if x.strip()] if piece else []
+            where.append((len(flat), len(parts)))
+            flat.extend(parts)
+        if not flat:
+            return list(pieces)
+
+        tokens = [self.tok.convert_ids_to_tokens(self.tok.encode(x)) for x in flat]
+        try:
+            res = self.tr.translate_batch(tokens, target_prefix=[[code]] * len(tokens),
+                                          beam_size=self.beam, max_batch_size=16,
+                                          max_decoding_length=512)
+        except Exception:
+            return list(pieces)             # a failed batch keeps the English
+        done = []
+        for r in res:
+            ids = self.tok.convert_tokens_to_ids(r.hypotheses[0][1:])
+            done.append(self.tok.decode(ids, skip_special_tokens=True))
+
+        out = []
+        for i, piece in enumerate(pieces):
+            start, n = where[i]
+            out.append(' '.join(done[start:start + n]) if n else piece)
+        return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--engine', default='argos', choices=['argos', 'nllb'])
+    ap.add_argument('--model', default=os.environ.get('NLLB_MODEL', ''))
+    ap.add_argument('--beam', type=int, default=int(os.environ.get('NLLB_BEAM', '4')))
+    ap.add_argument('--threads', type=int, default=int(os.environ.get('OMP_NUM_THREADS', '2')))
+    args = ap.parse_args()
+
+    try:
+        backend = (NllbBackend if args.engine == 'nllb' else ArgosBackend)(args)
+    except Exception as e:
+        print(json.dumps({'ok': False, 'error': str(e)}), flush=True)
+        return 1
 
     for raw in sys.stdin:
         raw = raw.strip()
         if not raw:
             continue
         if raw == 'PING':
-            print(json.dumps({'ok': True, 'ready': True}), flush=True)
+            print(json.dumps({'ok': True, 'ready': True, 'engine': backend.name}), flush=True)
             continue
         try:
             job = json.loads(raw)
-            tr = translator(job['lang'])
             slots, pieces = plan(job.get('text') or '')
-            done = []
-            for piece in pieces:
-                try:
-                    done.append(tr.translate(piece) if piece else piece)
-                except Exception:
-                    done.append(piece)      # one bad segment keeps its English
+            done = backend.translate(pieces, job['lang'])
             print(json.dumps({'id': job.get('id'), 'ok': True,
                               'text': rebuild(slots, done),
                               'segments': len(pieces)}, ensure_ascii=False), flush=True)

@@ -88,16 +88,19 @@ Schedule::command('lms:media --limit=2')->everyFiveMinutes()->name('lms-media')-
 Artisan::command('lms:translate {--limit=0} {--lang=*} {--id=*} {--force} {--status}', function () {
     $T = \App\Support\LmsTranslate::class;
     if ($this->option('status')) {
-        $this->table(['Language', 'Units', 'Translated', 'Published', 'Failed', 'Terms lost'],
-            collect($T::progress())->map(fn ($r) => [$r['label'], $r['units'], $r['ready'], $r['published'], $r['failed'], $r['terms_lost']]));
-        $this->line('Engine: ' . $T::ENGINE . ($T::enabled() ? '' : ' — NOT installed on this server'));
+        $this->table(['Language', 'Engine', 'Units', 'Translated', 'Published', 'Failed', 'Terms lost'],
+            collect($T::progress())->map(fn ($r) => [$r['label'], $r['engine'], $r['units'], $r['ready'], $r['published'], $r['failed'], $r['terms_lost']]));
+        foreach ($T::ENGINES as $name => $version) {
+            $this->line("Engine $name ($version): " . ($T::enabled($name) ? 'installed' : 'NOT installed on this server'));
+        }
 
         return;
     }
     $langs = $this->option('lang') ?: array_keys($T::LANGS);
     foreach ($langs as $l) {
-        if (!($T::KEEPS_TOKENS[$l] ?? false)) {
-            $this->warn("Note: the offline model cannot hold the healthcare terms in '$l'. Those units need a person to read them before anything is published.");
+        $engine = $T::engineFor($l);
+        if (!($T::KEEPS_TOKENS[$engine][$l] ?? false)) {
+            $this->warn("Note: the $engine model cannot hold the healthcare terms in '$l'. Those units need a person to read them before anything is published.");
         }
     }
     $report = function ($job, $res) {

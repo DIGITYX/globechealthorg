@@ -114,4 +114,61 @@
     <form method="POST" action="{{ route('admin-integrations-turnstile') }}" class="mt-2" onsubmit="return confirm('Remove your Turnstile keys?')">@csrf<input type="hidden" name="remove" value="1"><button class="btn btn-sm btn-outline-danger">Remove my keys</button></form>
     @endif
 </div>
+
+<div class="ig-card" id="assistant-ai">
+    <h2><i class="bi bi-chat-dots me-1"></i>Ask the Council &mdash; how the answers are written</h2>
+    <p class="small text-muted">
+        The little chat button on the public pages answers from the Council&rsquo;s own records. On its own it
+        matches keywords, so a question like &ldquo;what is the difference between two courses?&rdquo; gets a flat reply.
+        Give it a <b>free</b> key from Google Gemini or Groq and the same records are written out as a proper answer.
+        It is still <b>only</b> allowed the Council&rsquo;s records &mdash; it is told never to invent a fee, a date, an
+        eligibility rule or a recognition, and every question stays in <b>Assistant questions</b> for you to read.
+    </p>
+    <p class="small text-muted mb-2">
+        What the visitor types is sent to the provider you choose. Nothing else is: no student name, enrollment
+        number, email or phone number is ever included. Leave this off and nothing leaves the server.
+    </p>
+    <p class="mb-2">Status:
+        @if($ai['on'])<span class="badge bg-success-subtle text-success">On &middot; {{ \App\Support\CouncilAi::PROVIDERS[$ai['provider']] }} &middot; model {{ $ai['model'] }} &middot; key {{ $ai['key'] }}</span>
+        @elseif($ai['provider'] && $ai['key'])<span class="badge bg-warning text-dark">Key saved &mdash; choose a model below</span>
+        @else<span class="badge bg-secondary-subtle text-secondary">Off &mdash; answering from the records alone</span>@endif
+    </p>
+    @if($ai['problem'])<div class="alert alert-warning py-2 small mb-3">{{ $ai['problem'] }}</div>@endif
+    <details class="mb-3" @if(!$ai['on']) open @endif>
+        <summary class="fw-semibold">How to get a free key (5 minutes, no card)</summary>
+        <ol class="small mt-2">
+            <li><b>Google Gemini:</b> open <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>, sign in with the institute&rsquo;s Google account, and press <b>Create API key</b>. Copy it.</li>
+            <li><b>Or Groq:</b> open <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a>, sign up free, and press <b>Create API Key</b>. Copy it.</li>
+            <li>Choose that provider below, paste the key and save. The Council&rsquo;s own account should own the key &mdash; a key borrowed from someone else stops working the day they delete it.</li>
+            <li>The model list is then read from the provider itself, so it is always the models your account may use. Pick a <b>flash</b> or <b>lite</b> one: those are the free, fast ones. Save again.</li>
+        </ol>
+        <p class="small text-muted mb-0">Both providers cap how much is free. The assistant answers at most {{ \App\Support\CouncilAi::PER_HOUR }} new questions an hour and remembers each answer for {{ \App\Support\CouncilAi::CACHE_HOURS }} hours, so a busy day cannot run up a bill. Past the cap it quietly goes back to answering from the records.</p>
+    </details>
+    <form method="POST" action="{{ route('admin-integrations-assistant-ai') }}" class="row g-2" autocomplete="off">@csrf
+        <div class="col-md-4"><label class="form-label small mb-0">Provider</label>
+            <select name="provider" class="form-select" required>
+                @foreach(\App\Support\CouncilAi::PROVIDERS as $pv => $label)
+                    <option value="{{ $pv }}" @selected(old('provider', $ai['provider']) === $pv)>{{ $label }}</option>
+                @endforeach
+            </select></div>
+        <div class="col-md-4"><label class="form-label small mb-0">API key {{ $ai['key'] ? '(empty = keep saved)' : '' }}</label>
+            <input type="password" name="api_key" class="form-control" autocomplete="new-password" spellcheck="false" placeholder="{{ $ai['key'] ?: 'Paste the key' }}"></div>
+        <div class="col-md-4"><label class="form-label small mb-0">Model</label>
+            @if($ai['models'])
+                <select name="model" class="form-select">
+                    <option value="">&mdash; Choose a model &mdash;</option>
+                    @foreach($ai['models'] as $m)
+                        <option value="{{ $m }}" @selected(old('model', $ai['model']) === $m)>{{ $m }}</option>
+                    @endforeach
+                </select>
+            @else
+                <input type="text" name="model" class="form-control" value="{{ old('model', $ai['model']) }}" placeholder="Save the key first" spellcheck="false">
+            @endif
+        </div>
+        <div class="col-12 mt-2"><button class="btn" style="background:{{ brand('primary', '#7A0202') }};color:{{ brand('accent', '#FBD13A') }};font-weight:600">Save</button></div>
+    </form>
+    @if($ai['provider'] || $ai['key'])
+    <form method="POST" action="{{ route('admin-integrations-assistant-ai') }}" class="mt-2" onsubmit="return confirm('Switch this off? The assistant will answer from the Council records alone.')">@csrf<input type="hidden" name="remove" value="1"><button class="btn btn-sm btn-outline-danger">Switch off and remove the key</button></form>
+    @endif
+</div>
 </x-panel-page>

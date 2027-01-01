@@ -35,6 +35,9 @@
             <div class="ga-msg ga-bot">
                 <p class="mb-2">Ask me about a course, admission, fees, results, certificates, study centres, the Fellowship or membership. Bengali, Hindi or English — whichever is easier.</p>
                 <p class="mb-0 ga-small">If the Council has not recorded something, I will say so rather than guess.</p>
+                @if(\App\Support\CouncilAi::enabled())
+                    <p class="mb-0 mt-2 ga-small">Your question is sent to an outside service to be written up, so please do not type your enrollment number, Aadhaar number or bank details here.</p>
+                @endif
             </div>
             <div class="ga-chips">
                 <button type="button" class="ga-chip" data-q="How do I take admission?">How do I take admission?</button>

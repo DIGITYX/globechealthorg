@@ -60,6 +60,29 @@
         </div>
 
         <div class="pp-card mb-3">
+            <h2>International applicants</h2>
+            <p class="small text-muted">
+                An applicant outside India pays <b>twice</b> the Indian fee, quoted in US dollars.
+                That rule is fixed; only the rate below is yours to set, and it applies everywhere
+                a fee is shown - courses, Fellowship, Honorary Awards and every membership category.
+                Leave it <b>blank</b> and the doubled amount is shown in rupees instead of dollars.
+                Amounts are rounded up to the whole dollar.
+            </p>
+            <div class="row g-3">
+                <div class="col-md-6 col-lg-4">
+                    <label for="ms-intl-rate" class="form-label">Rupees to one US dollar</label>
+                    <div class="input-group">
+                        <span class="input-group-text">&#8377;</span>
+                        <input id="ms-intl-rate" name="{{ \App\Support\IntlFee::RATE_KEY }}" class="form-control"
+                               type="number" step="0.01" min="0" max="9999999.99" placeholder="Not set"
+                               value="{{ old(\App\Support\IntlFee::RATE_KEY, $intlRate) }}">
+                        <span class="input-group-text">= US$ 1</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="pp-card mb-3">
             <h2>Note shown with the payment details</h2>
             <label for="ms-note" class="form-label visually-hidden">Payment note</label>
             <textarea id="ms-note" name="payment_note" class="form-control" rows="3" maxlength="500"

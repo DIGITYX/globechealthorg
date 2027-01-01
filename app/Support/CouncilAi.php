@@ -1,0 +1,249 @@
+<?php
+
+namespace App\Support;
+
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Http;
+use Throwable;
+
+/**
+ * The site assistant's optional writer: a free hosted model (Google Gemini or
+ * Groq) that puts the Council's own records into a proper answer.
+ *
+ * It never adds knowledge. AssistantService finds the records; this class is
+ * given those records and the visitor's question, and may use nothing else. When
+ * the records do not cover the question it is told to say so, which is the same
+ * thing the rule-based answer does. If the key is missing, the quota is spent,
+ * the call fails or the reply is not usable, the rule-based answer stands - so
+ * the assistant is never worse off for having this turned on.
+ *
+ * The provider, key and model are set by the office under Admin -> Integrations
+ * and stored encrypted (AppSecrets). No model name is hard-coded: both providers
+ * rename their models often, so the panel lists what the account can actually
+ * use and the office picks one.
+ */
+final class CouncilAi
+{
+    /** Questions a visitor asks go to the provider, so the free quota is protected. */
+    public const PER_HOUR = 150;
+
+    /** The same question is answered from cache for this long. */
+    public const CACHE_HOURS = 12;
+
+    public const PROVIDERS = ['gemini' => 'Google Gemini (free tier)', 'groq' => 'Groq (free tier)'];
+
+    public static function provider(): ?string
+    {
+        $p = AppSecrets::get('council_ai_provider');
+
+        return isset(self::PROVIDERS[(string) $p]) ? (string) $p : null;
+    }
+
+    public static function model(): ?string
+    {
+        $m = trim((string) AppSecrets::get('council_ai_model'));
+
+        return $m === '' ? null : $m;
+    }
+
+    private static function key(): ?string
+    {
+        $k = trim((string) AppSecrets::get('council_ai_key'));
+
+        return $k === '' ? null : $k;
+    }
+
+    public static function configured(): bool
+    {
+        return self::provider() !== null && self::key() !== null;
+    }
+
+    public static function enabled(): bool
+    {
+        return self::configured() && self::model() !== null;
+    }
+
+    /* ------------------------------- Models -------------------------------- */
+
+    /**
+     * The models this account may actually call, straight from the provider.
+     * Empty when the key is wrong or the provider cannot be reached.
+     */
+    public static function models(bool $fresh = false): array
+    {
+        $provider = self::provider();
+        $key = self::key();
+        if (!$provider || !$key) {
+            return [];
+        }
+        $cacheKey = 'council-ai-models:' . $provider . ':' . sha1($key);
+        if ($fresh) {
+            Cache::forget($cacheKey);
+        }
+
+        return Cache::remember($cacheKey, 3600, function () use ($provider, $key) {
+            try {
+                if ($provider === 'gemini') {
+                    $res = Http::timeout(10)->get('https://generativelanguage.googleapis.com/v1beta/models', ['key' => $key, 'pageSize' => 200]);
+                    $names = collect($res->json('models') ?? [])
+                        // Only the ones that can answer a question at all.
+                        ->filter(fn ($m) => in_array('generateContent', (array) ($m['supportedGenerationMethods'] ?? []), true))
+                        ->pluck('name')
+                        ->map(fn ($n) => preg_replace('#^models/#', '', (string) $n));
+                } else {
+                    $res = Http::timeout(10)->withToken($key)->get('https://api.groq.com/openai/v1/models');
+                    $names = collect($res->json('data') ?? [])->pluck('id');
+                }
+
+                return $names->filter()->unique()->sort()->values()->all();
+            } catch (Throwable $e) {
+                report($e);
+
+                return [];
+            }
+        });
+    }
+
+    /** Why the panel cannot list models, in words the office can act on. */
+    public static function modelProblem(): ?string
+    {
+        if (!self::configured()) {
+            return 'Choose a provider and save its key first.';
+        }
+
+        return self::models() === [] ? 'The provider did not accept that key, or could not be reached. Check the key and try again.' : null;
+    }
+
+    /* ------------------------------- Answering ------------------------------ */
+
+    /**
+     * An answer built only from $records, or null to leave the rule-based answer alone.
+     *
+     * @param  string  $records  The Council's own facts, already gathered.
+     * @return array{answer:string, points:array}|null
+     */
+    public static function answer(string $question, string $records): ?array
+    {
+        if (!self::enabled() || trim($records) === '') {
+            return null;
+        }
+        $model = (string) self::model();
+        $cacheKey = 'council-ai:' . sha1(self::provider() . '|' . $model . '|' . $question . '|' . $records);
+        $hit = Cache::get($cacheKey);
+        if (is_array($hit)) {
+            return $hit;
+        }
+        if (!self::withinQuota()) {
+            return null;
+        }
+
+        try {
+            $text = self::call($model, self::system(), self::user($question, $records));
+            $out = self::parse($text);
+            if ($out !== null) {
+                Cache::put($cacheKey, $out, now()->addHours(self::CACHE_HOURS));
+            }
+
+            return $out;
+        } catch (Throwable $e) {
+            report($e);
+
+            return null;
+        }
+    }
+
+    /** One hour's worth of calls, counted so a free quota is not burned through. */
+    private static function withinQuota(): bool
+    {
+        $key = 'council-ai-calls:' . now()->format('YmdH');
+        $used = (int) Cache::get($key, 0);
+        if ($used >= self::PER_HOUR) {
+            return false;
+        }
+        Cache::put($key, $used + 1, now()->addHours(2));
+
+        return true;
+    }
+
+    private static function system(): string
+    {
+        return 'You answer questions from visitors to the website of ' . org_name('Globe Allied Healthcare Skill Council')
+            . ', a healthcare skill education council in India.'
+            . "\n\nYou may use ONLY the COUNCIL RECORDS given in the next message. They are the whole of what you know."
+            . ' If the records do not answer the question, say plainly that the Council\'s records do not cover it and that the office will answer.'
+            . ' Never invent or estimate a fee, date, duration, eligibility rule, recognition, approval, accreditation, name, address or phone number.'
+            . ' Never say a qualification is accepted by any government, employer or university unless the records say so in those words.'
+            . "\n\nAnswer in the language the question is written in: Bengali in Bengali script, Hindi in Devanagari, otherwise English."
+            . ' Write plainly, for someone who may be the first in their family to study further. No greetings, no sign-off, no flattery.'
+            . "\n\nReply with JSON only, in this shape:"
+            . ' {"answer": "one short paragraph, at most 60 words", "points": ["at most 4 short lines, each under 20 words"]}'
+            . ' Put figures and conditions in points, not in the paragraph. Use [] when there is nothing to list.';
+    }
+
+    private static function user(string $question, string $records): string
+    {
+        return "COUNCIL RECORDS\n" . $records . "\n\nVISITOR'S QUESTION\n" . $question;
+    }
+
+    /** One request to whichever provider is configured. Returns the raw reply text. */
+    private static function call(string $model, string $system, string $user): string
+    {
+        $key = (string) self::key();
+
+        if (self::provider() === 'gemini') {
+            $res = Http::timeout(12)->asJson()->post(
+                'https://generativelanguage.googleapis.com/v1beta/models/' . rawurlencode($model) . ':generateContent?key=' . urlencode($key),
+                [
+                    'systemInstruction' => ['parts' => [['text' => $system]]],
+                    'contents' => [['role' => 'user', 'parts' => [['text' => $user]]]],
+                    'generationConfig' => ['temperature' => 0.2, 'maxOutputTokens' => 500, 'responseMimeType' => 'application/json'],
+                ]
+            );
+            if (!$res->successful()) {
+                throw new \RuntimeException('Gemini answered ' . $res->status() . ': ' . mb_substr((string) $res->body(), 0, 200));
+            }
+
+            return (string) $res->json('candidates.0.content.parts.0.text');
+        }
+
+        $res = Http::timeout(12)->withToken($key)->asJson()->post('https://api.groq.com/openai/v1/chat/completions', [
+            'model' => $model,
+            'temperature' => 0.2,
+            'max_tokens' => 500,
+            'response_format' => ['type' => 'json_object'],
+            'messages' => [['role' => 'system', 'content' => $system], ['role' => 'user', 'content' => $user]],
+        ]);
+        if (!$res->successful()) {
+            throw new \RuntimeException('Groq answered ' . $res->status() . ': ' . mb_substr((string) $res->body(), 0, 200));
+        }
+
+        return (string) $res->json('choices.0.message.content');
+    }
+
+    /** Usable JSON, or null so the rule-based answer is kept. */
+    private static function parse(string $text): ?array
+    {
+        $text = trim($text);
+        if ($text === '') {
+            return null;
+        }
+        // Some models wrap the JSON in a fenced block however firmly they are told not to.
+        if (preg_match('/\{.*\}/s', $text, $m)) {
+            $text = $m[0];
+        }
+        $data = json_decode($text, true);
+        $answer = trim((string) ($data['answer'] ?? ''));
+        if (!is_array($data) || $answer === '' || mb_strlen($answer) > 900) {
+            return null;
+        }
+        $points = [];
+        foreach ((array) ($data['points'] ?? []) as $p) {
+            $p = trim((string) (is_array($p) ? reset($p) : $p));
+            if ($p !== '' && mb_strlen($p) <= 220) {
+                $points[] = $p;
+            }
+        }
+
+        return ['answer' => $answer, 'points' => array_slice($points, 0, 4)];
+    }
+}

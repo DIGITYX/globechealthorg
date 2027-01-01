@@ -108,6 +108,16 @@ const IMG="image/jpeg,image/png",DOC=".pdf,.jpg,.jpeg,.png";
 /* Fees per category, set by the office. A category with no fee shows no payment
    step at all, so the form behaves exactly as it did before any fee existed. */
 const FEES=@json($fees ?? []);
+@php
+    // The same fees doubled and quoted in dollars, worked out on the server so
+    // the Council's rate stays in one place (Membership -> membership settings).
+    $intlFees = [];
+    foreach (($fees ?? []) as $cat => $amt) {
+        $intlFees[$cat] = \App\Support\IntlFee::amount($amt);
+    }
+@endphp
+const FEES_INTL=@json($intlFees);
+const INTL_NOTE=@json(\App\Support\IntlFee::note());
 const PAY_NOTE=@json($payNote ?? '');
 @php
     // Built here rather than inline in @json: Blade's directive parser truncates an
@@ -245,7 +255,9 @@ function cond(){$$("[data-show]").forEach(el=>{const[k,v]=el.dataset.show.split(
   const pi=$("#payinfo");
   if(pi&&due!==null){
     const amt=due.toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
+    const c=document.querySelector('[name=category]'),intl=c?FEES_INTL[c.value]:null;
     pi.innerHTML=`<b>Membership fee for this category: &#8377;${amt}</b>`
+      +(intl?`<div style="margin-top:8px"><b>Applicants outside India: ${esc(intl)}</b><br><span style="opacity:.75">${esc(INTL_NOTE)}</span></div>`:"")
       +(BANK?`<div style="margin-top:8px">Pay by UPI / QR or bank transfer, then fill in the details below and upload the receipt.</div>`
         +`<div style="margin-top:8px">${BANK.qr?`<img src="${esc(BANK.qr)}" alt="Payment QR code" style="max-height:200px;border:1px solid #e6d8c2;border-radius:12px;padding:6px;background:#fff">`:""}</div>`
         +`<div style="margin-top:8px"><b>Account holder:</b> ${esc(BANK.holder||"—")}<br><b>Bank:</b> ${esc(BANK.bank||"—")}<br><b>IFSC:</b> ${esc(BANK.ifsc||"—")}<br><b>Account no:</b> ${esc(BANK.account||"—")}</div>`

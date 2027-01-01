@@ -136,6 +136,60 @@ class AssistantService
     }
 
     /**
+     * Everything the Council itself records that bears on one question, as plain
+     * text for CouncilAi to write from. Nothing is added here that the rules
+     * would not already have shown the visitor; it is the same facts, laid out
+     * in full so a sentence can be built from them.
+     *
+     * $given is the rule-based answer, so its wording (which the office has
+     * approved) travels with the facts rather than being worked out twice.
+     */
+    public function records(string $question, array $given): string
+    {
+        $lines = [];
+        if (trim((string) ($given['answer'] ?? '')) !== '') {
+            $lines[] = 'What the site would normally reply: ' . $given['answer'];
+        }
+        foreach ((array) ($given['points'] ?? []) as $p) {
+            $lines[] = '- ' . $p;
+        }
+
+        // Every course the question could be about, in full. Four is enough to
+        // compare two courses without sending the whole catalogue each time.
+        $courses = $this->matchCourses($this->words($question));
+        foreach (array_slice($courses, 0, 4) as $c) {
+            $lines[] = '';
+            $lines[] = 'COURSE: ' . $c->academic_course_name
+                . ($c->academic_course_short_name ? ' (' . $c->academic_course_short_name . ')' : '');
+            $lines[] = '- Department: ' . ($c->department ?: 'not recorded');
+            $lines[] = '- Duration: ' . ($c->choose_duration ?: 'not recorded')
+                . ($c->course_level ? '; level: ' . $c->course_level : '')
+                . ($c->course_hours ? '; learning hours: ' . $c->course_hours : '');
+            $lines[] = '- Who can join: ' . ($c->choose_eligibility ?: 'not recorded');
+            $lines[] = '- Total fees: ' . ((float) $c->academic_total_fees > 0 ? "\u{20B9}" . number_format((float) $c->academic_total_fees, 2) : 'not recorded');
+            if ($intl = \App\Support\IntlFee::amount($c->academic_total_fees)) {
+                $lines[] = '- Fees for students outside India (twice the Indian fee): ' . $intl;
+            }
+            if ((float) $c->academic_admission_fees > 0) {
+                $lines[] = '- Admission fees: ' . "\u{20B9}" . number_format((float) $c->academic_admission_fees, 2);
+            }
+            $lines[] = '- Course page: ' . route('programme-detail', ['id' => $c->id, 'slug' => \Illuminate\Support\Str::slug((string) $c->academic_course_name)]);
+        }
+
+        if ($courses === []) {
+            $lines[] = '';
+            $lines[] = 'The question names no course the Council runs. Do not guess at one.';
+        }
+
+        $lines[] = '';
+        $lines[] = 'ALWAYS TRUE: the office answers anything these records do not cover, through the contact page '
+            . route('contact-us') . '. Certificates, marksheets and results are applied for in the student portal. '
+            . 'The Council publishes a recognition only where the issuing body is named on the page; never claim any other approval.';
+
+        return implode("\n", $lines);
+    }
+
+    /**
      * Normalised, meaningful words of a question.
      *
      * \p{M} has to be kept, not only \p{L} and \p{N}: a Bengali or Devanagari
@@ -262,6 +316,9 @@ class AssistantService
         }
         if ((float) $course->academic_total_fees > 0) {
             $points[] = 'Total fees: ₹' . number_format((float) $course->academic_total_fees, 2);
+            if ($intl = \App\Support\IntlFee::amount($course->academic_total_fees)) {
+                $points[] = 'Total fees for students outside India: ' . $intl . ' (twice the Indian fee)';
+            }
         }
         if ((float) $course->academic_admission_fees > 0) {
             $points[] = 'Admission fees: ₹' . number_format((float) $course->academic_admission_fees, 2);

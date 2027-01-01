@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Support\AppSecrets;
+use App\Support\CouncilAi;
 use App\Support\GoogleReviews;
 use App\Support\PanelSecurity;
 use Illuminate\Http\Request;
@@ -21,8 +22,59 @@ class IntegrationsController extends Controller
                 'test' => \App\Support\Razorpay::testMode(), 'url' => route('rzp-webhook'), 'result' => session('rzp_test')],
             'ts' => ['site' => \App\Support\Turnstile::siteKey(), 'own' => \App\Support\Turnstile::ownKeys(), 'active' => \App\Support\Turnstile::active(),
                 'broken' => \App\Support\Turnstile::brokenReason(), 'secret' => AppSecrets::hint('turnstile_secret_key'), 'result' => session('ts_test')],
+            'ai' => ['provider' => CouncilAi::provider(), 'key' => AppSecrets::hint('council_ai_key'), 'model' => CouncilAi::model(),
+                'models' => CouncilAi::models(), 'problem' => CouncilAi::modelProblem(), 'on' => CouncilAi::enabled()],
             'tenant' => (bool) brand_tenant(),
         ]);
+    }
+
+    /**
+     * The free writing model for the site assistant (Ask the Council).
+     *
+     * The key is saved first and the model second, because the list of models an
+     * account may use comes from the provider itself - no model name is assumed.
+     */
+    public function saveAi(Request $request)
+    {
+        $by = Auth::guard('admin')->id();
+
+        if ($request->input('remove') === '1') {
+            AppSecrets::put('council_ai_provider', null);
+            AppSecrets::put('council_ai_key', null);
+            AppSecrets::put('council_ai_model', null);
+            $this->audit('admin.integrations.assistant_ai_removed');
+
+            return redirect()->route('admin-integrations')->withFragment('assistant-ai')
+                ->with('success', 'The assistant is back to answering from the Council\'s records alone.');
+        }
+
+        $data = $request->validate([
+            'provider' => ['required', 'in:' . implode(',', array_keys(CouncilAi::PROVIDERS))],
+            'api_key' => ['nullable', 'string', 'max:300', 'regex:/^[A-Za-z0-9_\-\.]+$/'],
+            'model' => ['nullable', 'string', 'max:120', 'regex:/^[A-Za-z0-9_\-\.\/:]+$/'],
+        ], [
+            'api_key.regex' => 'That does not look like an API key.',
+            'model.regex' => 'That does not look like a model name.',
+        ]);
+
+        AppSecrets::put('council_ai_provider', $data['provider'], $by);
+        if (!empty($data['api_key'])) {
+            AppSecrets::put('council_ai_key', $data['api_key'], $by);
+            AppSecrets::put('council_ai_model', null);     // a new key may allow a different set
+        }
+        if (array_key_exists('model', $data)) {
+            AppSecrets::put('council_ai_model', $data['model'] ?: null, $by);
+        }
+        $this->audit('admin.integrations.assistant_ai_saved', ['provider' => $data['provider']]);
+
+        $models = CouncilAi::models(true);
+        $msg = $models === []
+            ? 'Saved, but the provider did not accept that key - the assistant keeps answering from the Council\'s records alone until it does.'
+            : (CouncilAi::enabled()
+                ? 'Saved. The assistant now writes its answers with ' . CouncilAi::PROVIDERS[$data['provider']] . ', using only the Council\'s records.'
+                : 'Key accepted. Now choose a model below and save again.');
+
+        return redirect()->route('admin-integrations')->withFragment('assistant-ai')->with('success', $msg);
     }
 
     public function saveGoogle(Request $request)

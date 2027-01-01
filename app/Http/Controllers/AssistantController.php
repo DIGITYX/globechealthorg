@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\AssistantQuestion;
 use App\Services\AssistantService;
+use App\Support\CouncilAi;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -25,6 +26,20 @@ class AssistantController extends Controller
 
         $result = $assistant->answer($data['question']);
 
+        // A free hosted model may put the same records into a proper sentence.
+        // It is given nothing but those records, and if it returns nothing
+        // usable the rule-based answer below is what the visitor sees.
+        $written = CouncilAi::answer($data['question'], $assistant->records($data['question'], $result));
+        if ($written) {
+            $result['answer'] = $written['answer'];
+            $result['points'] = $written['points'] ?: $result['points'];
+            $result['written_by_ai'] = true;
+            // 'answered' is deliberately left as the rules found it. It records
+            // whether the Council's own records covered the question, which is
+            // what the office's gap list is for - a well-written "we do not hold
+            // that" must still show up there as a gap.
+        }
+
         AssistantQuestion::create([
             'question' => mb_substr(trim($data['question']), 0, 500),
             'topic' => $result['topic'],
@@ -40,6 +55,7 @@ class AssistantController extends Controller
             'points' => $result['points'],
             'links' => $result['links'],
             'answered' => $result['answered'],
+            'written_by_ai' => !empty($result['written_by_ai']),
         ]);
     }
 

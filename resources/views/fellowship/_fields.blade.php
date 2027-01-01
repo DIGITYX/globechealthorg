@@ -167,10 +167,11 @@
         <select id="fw-course" name="fellowship_course" class="form-select" required>
             <option value="">— Select a fellowship —</option>
             @foreach($courses as $c)
-                <option value="{{ $c }}" @selected($v('fellowship_course') === $c) @if($fees) data-fee="{{ number_format((float) ($fees[$c] ?? 0), 2, '.', '') }}" @endif>{{ $c }}</option>
+                <option value="{{ $c }}" @selected($v('fellowship_course') === $c) @if($fees) data-fee="{{ number_format((float) ($fees[$c] ?? 0), 2, '.', '') }}" data-fee-intl="{{ \App\Support\IntlFee::amount($fees[$c] ?? 0) }}" @endif>{{ $c }}</option>
             @endforeach
         </select>
-        @if($fees)<div class="form-text" id="fw-fee-note" aria-live="polite">{{ $feeNote ?? 'Fee' }}: <strong id="fw-fee">—</strong></div>@endif
+        @if($fees)<div class="form-text" id="fw-fee-note" aria-live="polite">{{ $feeNote ?? 'Fee' }}: <strong id="fw-fee">—</strong></div>
+        <div class="form-text" id="fw-fee-intl-note" aria-live="polite" hidden>International applicants: <strong id="fw-fee-intl">—</strong><br><span class="text-muted">{{ \App\Support\IntlFee::note() }}</span></div>@endif
     </div>
     <div class="col-md-6">
         <label for="fw-field" class="form-label">“In the field of” (prints on the certificate) <span class="text-danger req">*</span></label>
@@ -202,10 +203,17 @@
 <script>
     (function () {
         var c = document.getElementById('fw-course'), f = document.getElementById('fw-field'), fee = document.getElementById('fw-fee');
+        var feeIntl = document.getElementById('fw-fee-intl'), feeIntlNote = document.getElementById('fw-fee-intl-note');
         if (!c) return;
         function sync() {
             var o = c.options[c.selectedIndex];
             if (fee) fee.textContent = o && o.getAttribute('data-fee') !== null ? '₹' + Number(o.getAttribute('data-fee')).toLocaleString('en-IN', { minimumFractionDigits: 2 }) : '—';
+            // Twice the Indian fee, worked out on the server so the rate lives in one place.
+            if (feeIntl && feeIntlNote) {
+                var intl = o ? o.getAttribute('data-fee-intl') : null;
+                feeIntl.textContent = intl || '—';
+                feeIntlNote.hidden = !intl;
+            }
             if (f && f.value.trim() === '' && c.value) f.value = c.value.replace(/^\s*fellowship\s+(in|of)\s+/i, '').trim();
         }
         c.addEventListener('change', sync);

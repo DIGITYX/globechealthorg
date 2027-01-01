@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\BankDetail;
 use App\Models\MembershipSubmission;
+use App\Support\IntlFee;
 use App\Support\Membership;
 use Illuminate\Http\Request;
 
@@ -26,13 +27,18 @@ class MembershipSettingsController extends Controller
             'fees' => Membership::feeTable(),
             'typeFees' => Membership::typeFeeTable(),
             'note' => Membership::paymentNote(),
+            'intlRate' => IntlFee::rate(),
             'bank' => BankDetail::first(),
         ]);
     }
 
     public function save(Request $request)
     {
-        $rules = ['payment_note' => 'nullable|string|max:500'];
+        $rules = [
+            'payment_note' => 'nullable|string|max:500',
+            // Rupees to one US dollar. Blank means no dollar figure is quoted.
+            IntlFee::RATE_KEY => 'nullable|numeric|min:0|max:9999999.99',
+        ];
         foreach (MembershipSubmission::CATEGORIES as $category) {
             // Blank clears the fee, which turns the payment step off again.
             $rules[Membership::feeKey($category)] = 'nullable|numeric|min:0|max:9999999.99';
@@ -55,6 +61,7 @@ class MembershipSettingsController extends Controller
         foreach (array_keys(MembershipSubmission::TYPES) as $type) {
             $store(Membership::typeFeeKey($type));
         }
+        $store(IntlFee::RATE_KEY);
         Membership::put('payment_note', $data['payment_note'] ?? null);
 
         return back()->with('success', 'Membership fees saved.');

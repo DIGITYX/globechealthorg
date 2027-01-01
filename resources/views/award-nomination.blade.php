@@ -223,6 +223,10 @@ const STEPS=[
     // Payment step, added only once the office sets a fee for this form under
     // Membership -> membership settings. With no fee the form is unchanged.
     $payLines = ['<b>Amount payable: &#8377;' . number_format($fee, 2) . '</b>'];
+    if ($intlAmount = \App\Support\IntlFee::amount($fee)) {
+        $payLines[] = '<b>Applicants outside India: ' . e($intlAmount) . '</b>';
+        $payLines[] = e(\App\Support\IntlFee::note());
+    }
     if ($bank) {
         $payLines[] = 'Pay to ' . e($bank->holder_name) . ' (' . e($bank->bank_name) . '), A/c '
             . e($bank->account_number) . ', IFSC ' . e($bank->ifsc_code);

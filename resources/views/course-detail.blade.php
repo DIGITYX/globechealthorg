@@ -58,6 +58,11 @@
                                         <div class="col-6 col-xl-4"><div class="cd-fact"><span>Subjects</span><strong>{{ $subjectCount }}</strong></div></div>
                                     @endif
                                     <div class="col-6 col-xl-4"><div class="cd-fact"><span>Total fees</span><strong>&#8377;{{ number_format((float) $programme->academic_total_fees, 2) }}</strong></div></div>
+                                    @php($cdIntl = \App\Support\IntlFee::amount($programme->academic_total_fees))
+                                    @if($cdIntl)
+                                        <div class="col-6 col-xl-4"><div class="cd-fact"><span>Total fees &mdash; international</span><strong>{{ $cdIntl }}</strong></div></div>
+                                        <div class="col-12"><p class="small text-muted main-font mt-3 mb-0">{{ \App\Support\IntlFee::note() }}</p></div>
+                                    @endif
                                 </div>
                             @endif
 

@@ -35,7 +35,14 @@
                             <div class="col-6 col-lg-2"><div class="pd-fact"><span>Subjects</span><strong>{{ $subjects->count() ?: '—' }}</strong></div></div>
                         @endif
                         <div class="col-12 col-lg-3"><div class="pd-fact"><span>Total fees</span><strong>₹{{ number_format((float) $course->academic_total_fees, 2) }}</strong></div></div>
+                        @php($pdIntl = \App\Support\IntlFee::amount($course->academic_total_fees))
+                        @if($pdIntl)
+                            <div class="col-12 col-lg-3"><div class="pd-fact"><span>Total fees &mdash; international students</span><strong>{{ $pdIntl }}</strong></div></div>
+                        @endif
                     </div>
+                    @if($pdIntl)
+                        <p class="small text-muted main-font mt-3 mb-0">{{ \App\Support\IntlFee::note() }}</p>
+                    @endif
                     <div class="d-flex flex-wrap gap-2 mt-4 no-print">
                         <a href="{{ route('online-application') }}?department={{ urlencode($course->department) }}&course={{ urlencode($course->academic_course_name) }}" class="btn web-btn-3 fze-1 font-500 rounded-2 shadow-sm px-4"><i class="bi bi-pencil-square me-1"></i>Apply Now</a>
                     </div>

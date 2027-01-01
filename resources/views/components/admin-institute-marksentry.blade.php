@@ -57,9 +57,18 @@
                             @endif
                         </td>
                         <td class="text-capitalize fze main-font text-center">
-                            <a href="{{ route('admin-institute-marksheet-edit', $student->applicant_enrollment_no) }}" class="btn btn-outline-info shadow-none fze" target="_blank" rel="noopener noreferrer" title="Enter Marks (Auto-Approved)">
-                                <i class="fa-solid fa-file-invoice me-1"></i>Enter Marks
-                            </a>
+                            {{-- An approved student with no enrollment number threw
+                                 "Missing required parameter" out of route() and took the
+                                 whole admin dashboard down with a 500. One bad row must
+                                 not cost the office every other page, so the row says
+                                 what is wrong instead. --}}
+                            @if(trim((string) $student->applicant_enrollment_no) !== '')
+                                <a href="{{ route('admin-institute-marksheet-edit', $student->applicant_enrollment_no) }}" class="btn btn-outline-info shadow-none fze" target="_blank" rel="noopener noreferrer" title="Enter Marks (Auto-Approved)">
+                                    <i class="fa-solid fa-file-invoice me-1"></i>Enter Marks
+                                </a>
+                            @else
+                                <span class="badge bg-warning text-dark fze" title="Approved but no enrollment number — give one in Admission Approved before marks can be entered.">No enrollment number</span>
+                            @endif
                         </td>
                     </tr>
                     @endif

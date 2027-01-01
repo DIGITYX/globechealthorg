@@ -1,0 +1,87 @@
+﻿# Healthcare terms for `php artisan lms:translate`. The translator gets these
+# terms wrong on its own (it turned "fungi" into the Bengali word for epilepsy),
+# so each one is taken out of the sentence before translation and put back
+# afterwards. A blank cell means "leave the English word".
+#
+# The office should read and extend this file: a term added here is applied the
+# next time the unit is translated (use --force to redo units already done).
+# Longest terms are matched first, so "blood pressure" wins over "blood".
+term,bn,hi
+first aid,প্রাথমিক চিকিৎসা,प्राथमिक चिकित्सा
+blood pressure,রক্তচাপ,रक्तचाप
+microorganism,অণুজীব,सूक्ष्मजीव
+microorganisms,অণুজীব,सूक्ष्मजीव
+micro-organism,অণুজীব,सूक्ष्मजीव
+pathogen,রোগজীবাণু,रोगजनक
+pathogens,রোগজীবাণু,रोगजनक
+microbe,জীবাণু,सूक्ष्मजीव
+microbes,জীবাণু,सूक्ष्मजीव
+fungi,ছত্রাক,कवक
+fungus,ছত্রাক,कवक
+bacteria,ব্যাকটেরিয়া,जीवाणु
+bacterium,ব্যাকটেরিয়া,जीवाणु
+virus,ভাইরাস,विषाणु
+viruses,ভাইরাস,विषाणु
+parasite,পরজীবী,परजीवी
+parasites,পরজীবী,परजीवी
+infection,সংক্রমণ,संक्रमण
+infections,সংক্রমণ,संक्रमण
+inflammation,প্রদাহ,प्रदाह
+immunity,রোগ প্রতিরোধ ক্ষমতা,रोग प्रतिरोधक क्षमता
+vaccine,টিকা,टीका
+antibiotic,অ্যান্টিবায়োটিক,एंटीबायोटिक
+antibiotics,অ্যান্টিবায়োটিক,एंटीबायोटिक
+disinfection,জীবাণুনাশন,विसंक्रमण
+hygiene,স্বাস্থ্যবিধি,स्वच्छता
+pulse,নাড়ি,नाड़ी
+temperature,তাপমাত্রা,तापमान
+respiration,শ্বসন,श्वसन
+heart,হৃৎপিণ্ড,हृदय
+lung,ফুসফুস,फेफड़ा
+lungs,ফুসফুস,फेफड़े
+liver,যকৃত,यकृत
+kidney,বৃক্ক,गुर्दा
+kidneys,বৃক্ক,गुर्दे
+stomach,পাকস্থলী,आमाशय
+intestine,অন্ত্র,आंत
+bone,অস্থি,हड्डी
+bones,অস্থি,हड्डियाँ
+muscle,পেশি,मांसपेशी
+muscles,পেশি,मांसपेशियाँ
+nerve,স্নায়ু,तंत्रिका
+nerves,স্নায়ু,तंत्रिकाएँ
+skin,ত্বক,त्वचा
+blood,রক্ত,रक्त
+cell,কোষ,कोशिका
+cells,কোষ,कोशिकाएँ
+tissue,কলা,ऊतक
+tissues,কলা,ऊतक
+organ,অঙ্গ,अंग
+organs,অঙ্গ,अंग
+artery,ধমনী,धमनी
+arteries,ধমনী,धमनियाँ
+vein,শিরা,शिरा
+veins,শিরা,शिराएँ
+wound,ক্ষত,घाव
+wounds,ক্ষত,घाव
+bandage,ব্যান্ডেজ,पट्टी
+injection,ইনজেকশন,इंजेक्शन
+syringe,সিরিঞ্জ,सिरिंज
+dose,মাত্রা,खुराक
+symptom,উপসর্গ,लक्षण
+symptoms,উপসর্গ,लक्षण
+diagnosis,রোগনির্ণয়,निदान
+treatment,চিকিৎসা,उपचार
+patient,রোগী,रोगी
+patients,রোগী,रोगी
+nurse,নার্স,नर्स
+ward,ওয়ার্ড,वार्ड
+hospital,হাসপাতাল,अस्पताल
+oxygen,অক্সিজেন,ऑक्सीजन
+pregnancy,গর্ভাবস্থা,गर्भावस्था
+nutrition,পুষ্টি,पोषण
+digestion,পরিপাক,पाचन
+urine,মূত্র,मूत्र
+stool,মল,मल
+fever,জ্বর,बुखार
+swelling,ফোলা,सूजन

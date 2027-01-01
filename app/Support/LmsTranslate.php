@@ -1,0 +1,368 @@
+<?php
+
+namespace App\Support;
+
+use Illuminate\Support\Facades\DB;
+use Throwable;
+
+/**
+ * Regional-language copies of the LMS study material, made offline on our own
+ * server with free models (Argos Translate) — no paid API, nothing sent out.
+ *
+ * Three things make this safe enough to store:
+ *  - scripts/translate_md.py never shows the model a line of Markdown, so
+ *    headings, bullets and tables survive;
+ *  - healthcare terms come out of the sentence first (resources/lms-glossary.csv)
+ *    and go back afterwards, because the model gets them badly wrong;
+ *  - nothing is published. A row lands with is_published = false and is shown
+ *    to a student only after a person who reads the language has checked it.
+ *
+ * source_hash + engine record what a row was made from, so an edited unit or a
+ * better engine is re-done by itself.
+ */
+class LmsTranslate
+{
+    /** Bump after a change to the engine, the worker or the glossary handling: every unit is then re-done. */
+    public const ENGINE = 'argos-1.10-v1';
+
+    /** Languages we can make. Value = what a student would see the language called. */
+    public const LANGS = ['bn' => 'বাংলা (Bengali)', 'hi' => 'हिन्दी (Hindi)'];
+
+    /**
+     * Whether a Latin placeholder survives translation into this language.
+     * Measured, not guessed: Hindi hands "GX7" back untouched, Bengali writes
+     * every Latin token out in Bengali letters ("জিএক্স৭") and degenerates when
+     * Bengali words are fed to it, so glossary terms cannot be protected there.
+     */
+    public const KEEPS_TOKENS = ['hi' => true, 'bn' => false];
+
+    public static function python(): string
+    {
+        return (string) config('services.lms_translate.python');
+    }
+
+    public static function enabled(): bool
+    {
+        return is_file(self::python()) && is_dir((string) config('services.lms_translate.packages'));
+    }
+
+    /** The English text a copy is made from; a change here re-does the copy. */
+    public static function hash(object $m): string
+    {
+        return sha1(self::ENGINE . "\n" . $m->title . "\n" . $m->body);
+    }
+
+    /** term => translation, longest term first. Terms with no translation are dropped. */
+    public static function glossary(string $lang): array
+    {
+        static $cache = [];
+        if (isset($cache[$lang])) {
+            return $cache[$lang];
+        }
+        $path = resource_path('lms-glossary.csv');
+        $out = [];
+        if (is_file($path) && ($fh = fopen($path, 'r')) !== false) {
+            $cols = null;
+            while (($row = fgetcsv($fh, 0, ',', '"', '')) !== false) {
+                $first = trim((string) ($row[0] ?? ''));
+                if ($first === '' || str_starts_with(ltrim($first, "\xEF\xBB\xBF"), '#')) {
+                    continue;
+                }
+                if ($cols === null) {
+                    $cols = array_flip(array_map(fn ($c) => trim(ltrim((string) $c, "\xEF\xBB\xBF")), $row));
+                    continue;
+                }
+                $term = ltrim($first, "\xEF\xBB\xBF");
+                $to = trim((string) ($row[$cols[$lang] ?? -1] ?? ''));
+                if ($to !== '') {
+                    $out[$term] = $to;
+                }
+            }
+            fclose($fh);
+        }
+        uksort($out, fn ($a, $b) => mb_strlen($b) <=> mb_strlen($a));
+
+        return $cache[$lang] = $out;
+    }
+
+    /**
+     * Takes the glossary terms out of the English text, leaving a placeholder.
+     * Code fences are left alone — the worker does not translate them either.
+     *
+     * @return array{0: string, 1: array<string, string>} [text, placeholder => translation]
+     */
+    public static function protect(string $text, array $glossary): array
+    {
+        if (!$glossary) {
+            return [$text, []];
+        }
+        $map = [];
+        $n = 0;
+        foreach ($glossary as $term => $to) {
+            $token = 'GX' . (++$n) . 'Z';
+            $hit = false;
+            $text = (string) preg_replace_callback(
+                '/(?<![\p{L}\p{N}])' . preg_quote($term, '/') . '(?![\p{L}\p{N}])/iu',
+                function () use (&$hit, $token) {
+                    $hit = true;
+
+                    return $token;
+                },
+                $text
+            );
+            if ($hit) {
+                $map[$token] = $to;
+            }
+        }
+
+        return [$text, $map];
+    }
+
+    /**
+     * Puts the terms back. A placeholder the model dropped is counted, never
+     * guessed at: the count goes on the row so a bad language is visible.
+     *
+     * @return array{0: string, 1: int, 2: int} [text, kept, lost]
+     */
+    public static function restore(string $text, array $map): array
+    {
+        $kept = $lost = 0;
+        foreach ($map as $token => $to) {
+            $n = 0;
+            $text = str_replace($token, $to, $text, $n);
+            $n > 0 ? $kept += $n : $lost++;
+        }
+
+        return [$text, $kept, $lost];
+    }
+
+    /** Units with no fresh copy in one of $langs; $ids limits it to those units. */
+    public static function pending(array $langs, bool $force = false, array $ids = [])
+    {
+        $have = DB::table('lms_material_translations')
+            ->whereIn('lang', $langs)->where('status', 'ready')->where('engine', self::ENGINE)
+            ->get(['material_id', 'lang', 'source_hash'])
+            ->keyBy(fn ($r) => $r->material_id . '|' . $r->lang);
+
+        $jobs = collect();
+        DB::table('lms_materials')->where('is_published', true)
+            ->when($ids, fn ($q) => $q->whereIn('id', $ids))
+            ->orderBy('subject_key')->orderBy('position')
+            ->select(['id', 'subject_title', 'subject_key', 'position', 'title', 'body', 'words'])
+            ->chunk(200, function ($rows) use (&$jobs, $langs, $have, $force) {
+                foreach ($rows as $m) {
+                    $hash = self::hash($m);
+                    foreach ($langs as $lang) {
+                        $row = $have->get($m->id . '|' . $lang);
+                        if ($force || !$row || $row->source_hash !== $hash) {
+                            $jobs->push(['material' => $m, 'lang' => $lang, 'hash' => $hash]);
+                        }
+                    }
+                }
+            });
+
+        return $jobs;
+    }
+
+    /**
+     * Translates up to $limit units. One worker process handles them all, so the
+     * model is loaded once (it takes about 9 seconds) however many are sent.
+     *
+     * @param  callable|null  $report  fn(array $job, array $result)
+     */
+    public static function run(int $limit, array $langs, bool $force = false, ?callable $report = null, array $ids = []): array
+    {
+        $langs = array_values(array_intersect($langs ?: array_keys(self::LANGS), array_keys(self::LANGS)));
+        if (!$langs) {
+            return ['done' => 0, 'failed' => 0, 'left' => 0, 'skipped' => 'no language asked for'];
+        }
+        if (!self::enabled()) {
+            return ['done' => 0, 'failed' => 0, 'left' => 0, 'skipped' => 'the translator is not installed on this server'];
+        }
+        $pending = self::pending($langs, $force || $ids !== [], $ids);
+        $jobs = $limit > 0 ? $pending->take($limit) : $pending;
+        if ($jobs->isEmpty()) {
+            return ['done' => 0, 'failed' => 0, 'left' => 0, 'skipped' => 'nothing to translate'];
+        }
+
+        $w = self::start();
+        if (!$w['ok']) {
+            return ['done' => 0, 'failed' => 0, 'left' => $pending->count(), 'skipped' => $w['error']];
+        }
+        $done = $failed = 0;
+        try {
+            foreach ($jobs as $job) {
+                $r = self::one($w, $job);
+                $r['ok'] ? $done++ : $failed++;
+                if ($report) {
+                    $report($job, $r);
+                }
+            }
+        } finally {
+            self::stop($w);
+        }
+
+        return ['done' => $done, 'failed' => $failed, 'left' => max(0, $pending->count() - $done - $failed)];
+    }
+
+    /** One unit: title and body in one worker round trip each, then the row. */
+    private static function one(array $w, array $job): array
+    {
+        /** @var object $m */
+        $m = $job['material'];
+        $lang = $job['lang'];
+        $gloss = (self::KEEPS_TOKENS[$lang] ?? false) ? self::glossary($lang) : [];
+        $started = microtime(true);
+
+        try {
+            [$body, $map] = self::protect((string) $m->body, $gloss);
+            $bodyOut = self::ask($w, ['id' => $m->id, 'lang' => $lang, 'text' => $body]);
+            $titleOut = self::ask($w, ['id' => $m->id, 'lang' => $lang, 'text' => (string) $m->title]);
+            [$bodyText, $kept, $lost] = self::restore((string) $bodyOut['text'], $map);
+            $titleText = self::restore((string) $titleOut['text'], $map)[0];
+        } catch (Throwable $e) {
+            self::store($m->id, $lang, [
+                'source_hash' => $job['hash'], 'engine' => self::ENGINE, 'status' => 'failed',
+                'error' => mb_substr($e->getMessage(), -1000), 'translated_at' => now(),
+            ]);
+
+            return ['ok' => false, 'error' => $e->getMessage()];
+        }
+
+        self::store($m->id, $lang, [
+            'title' => mb_substr($titleText, 0, 250),
+            'body' => $bodyText,
+            'words' => self::words($bodyText),
+            'chars' => mb_strlen($bodyText),
+            'segments' => (int) ($bodyOut['segments'] ?? 0),
+            'source_hash' => $job['hash'], 'engine' => self::ENGINE, 'status' => 'ready', 'error' => null,
+            'terms_kept' => min(65535, $kept), 'terms_lost' => min(65535, $lost),
+            'translated_at' => now(),
+        ]);
+
+        return ['ok' => true, 'chars' => mb_strlen($bodyText), 'segments' => (int) ($bodyOut['segments'] ?? 0),
+            'terms_kept' => $kept, 'terms_lost' => $lost, 'seconds' => round(microtime(true) - $started, 1)];
+    }
+
+    /** Words in any script (str_word_count only counts Latin letters). */
+    private static function words(string $text): int
+    {
+        return (int) preg_match_all('/[\p{L}\p{N}]+/u', $text);
+    }
+
+    /** A re-made translation is unchecked again, so is_published and the checker are cleared. */
+    private static function store(int $materialId, string $lang, array $values): void
+    {
+        $key = ['material_id' => $materialId, 'lang' => $lang];
+        $values += ['is_published' => false, 'checked_by' => null, 'checked_at' => null, 'updated_at' => now()];
+        $table = DB::table('lms_material_translations');
+        if ((clone $table)->where($key)->exists()) {
+            (clone $table)->where($key)->update($values);
+
+            return;
+        }
+        $table->insert($values + $key + ['created_at' => now()]);
+    }
+
+    /** @return array{ok: bool, proc?: resource, pipes?: array, error?: string} */
+    private static function start(): array
+    {
+        $cmd = ['nice', '-n', '15', self::python(), base_path('scripts/translate_md.py')];
+        $spec = [['pipe', 'r'], ['pipe', 'w'], ['pipe', 'w']];
+        $env = ['ARGOS_PACKAGES_DIR' => (string) config('services.lms_translate.packages'),
+            'HOME' => (string) config('services.lms_translate.home'),
+            'OMP_NUM_THREADS' => (string) config('services.lms_translate.threads'),
+            'PATH' => '/usr/local/bin:/usr/bin:/bin'];
+        $proc = @proc_open($cmd, $spec, $pipes, null, $env);
+        if (!is_resource($proc)) {
+            return ['ok' => false, 'error' => 'could not start the translation worker'];
+        }
+        stream_set_blocking($pipes[2], false);
+        $w = ['ok' => true, 'proc' => $proc, 'pipes' => $pipes];
+        try {
+            $hello = self::ask($w, 'PING', 900);
+            if (empty($hello['ready'])) {
+                throw new \RuntimeException('worker did not come up');
+            }
+        } catch (Throwable $e) {
+            self::stop($w);
+
+            return ['ok' => false, 'error' => $e->getMessage()];
+        }
+
+        return $w;
+    }
+
+    private static function stop(array $w): void
+    {
+        if (!isset($w['proc']) || !is_resource($w['proc'])) {
+            return;
+        }
+        @fclose($w['pipes'][0]);
+        @stream_get_contents($w['pipes'][1]);
+        @fclose($w['pipes'][1]);
+        @fclose($w['pipes'][2]);
+        @proc_close($w['proc']);
+    }
+
+    /** Sends one job (or PING) and waits for its line back. */
+    private static function ask(array $w, array|string $job, int $timeout = 1800): array
+    {
+        $line = is_string($job) ? $job : json_encode($job, JSON_UNESCAPED_UNICODE);
+        if (@fwrite($w['pipes'][0], $line . "\n") === false) {
+            throw new \RuntimeException('the translation worker closed: ' . self::stderr($w));
+        }
+        fflush($w['pipes'][0]);
+        stream_set_timeout($w['pipes'][1], $timeout);
+        $out = fgets($w['pipes'][1]);
+        if ($out === false || trim((string) $out) === '') {
+            throw new \RuntimeException('no answer from the translation worker: ' . self::stderr($w));
+        }
+        $r = json_decode(trim((string) $out), true);
+        if (!is_array($r) || empty($r['ok'])) {
+            throw new \RuntimeException((string) ($r['error'] ?? 'the translation worker failed') . ' ' . self::stderr($w));
+        }
+
+        return $r;
+    }
+
+    private static function stderr(array $w): string
+    {
+        return mb_substr(trim((string) @stream_get_contents($w['pipes'][2])), -500);
+    }
+
+    /** A checked, published copy of a unit, or null. Never returns an unchecked one. */
+    public static function text(int $materialId, string $lang): ?object
+    {
+        if (!isset(self::LANGS[$lang])) {
+            return null;
+        }
+
+        return DB::table('lms_material_translations')
+            ->where(['material_id' => $materialId, 'lang' => $lang, 'status' => 'ready', 'is_published' => true])
+            ->first(['title', 'body', 'lang', 'translated_at', 'checked_by']);
+    }
+
+    /** What is done, per language: for the command's --status and the panel. */
+    public static function progress(): array
+    {
+        $units = (int) DB::table('lms_materials')->where('is_published', true)->count();
+        $rows = DB::table('lms_material_translations')
+            ->selectRaw('lang, status, is_published, COUNT(*) as n, SUM(terms_lost) as lost')
+            ->where('engine', self::ENGINE)->groupBy('lang', 'status', 'is_published')->get();
+        $out = [];
+        foreach (self::LANGS as $lang => $label) {
+            $mine = $rows->where('lang', $lang);
+            $out[$lang] = [
+                'label' => $label,
+                'units' => $units,
+                'ready' => (int) $mine->where('status', 'ready')->sum('n'),
+                'published' => (int) $mine->where('status', 'ready')->where('is_published', 1)->sum('n'),
+                'failed' => (int) $mine->where('status', 'failed')->sum('n'),
+                'terms_lost' => (int) $mine->sum('lost'),
+            ];
+        }
+
+        return $out;
+    }
+}

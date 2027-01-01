@@ -83,6 +83,33 @@ Artisan::command('lms:media {--limit=2} {--id=*} {--force}', function () {
 })->purpose('Make AI video and audio lectures for the study material');
 Schedule::command('lms:media --limit=2')->everyFiveMinutes()->name('lms-media')->withoutOverlapping(120)->runInBackground();
 
+// Regional-language copies of the study material, made offline on our own server.
+// Nothing is published by this: each unit waits for a person who reads the language.
+Artisan::command('lms:translate {--limit=0} {--lang=*} {--id=*} {--force} {--status}', function () {
+    $T = \App\Support\LmsTranslate::class;
+    if ($this->option('status')) {
+        $this->table(['Language', 'Units', 'Translated', 'Published', 'Failed', 'Terms lost'],
+            collect($T::progress())->map(fn ($r) => [$r['label'], $r['units'], $r['ready'], $r['published'], $r['failed'], $r['terms_lost']]));
+        $this->line('Engine: ' . $T::ENGINE . ($T::enabled() ? '' : ' — NOT installed on this server'));
+
+        return;
+    }
+    $langs = $this->option('lang') ?: array_keys($T::LANGS);
+    foreach ($langs as $l) {
+        if (!($T::KEEPS_TOKENS[$l] ?? false)) {
+            $this->warn("Note: the offline model cannot hold the healthcare terms in '$l'. Those units need a person to read them before anything is published.");
+        }
+    }
+    $report = function ($job, $res) {
+        $m = $job['material'];
+        $this->line("#{$m->id} [{$job['lang']}] {$m->title}: " . ($res['ok']
+            ? "{$res['chars']} chars, {$res['segments']} segments, terms kept {$res['terms_kept']}/lost {$res['terms_lost']}, {$res['seconds']}s"
+            : 'FAILED — ' . mb_substr($res['error'], -300)));
+    };
+    $r = $T::run((int) $this->option('limit'), $langs, (bool) $this->option('force'), $report, $this->option('id'));
+    $this->info(isset($r['skipped']) ? 'Skipped: ' . $r['skipped'] : "translated {$r['done']}, failed {$r['failed']}, still to do {$r['left']}");
+})->purpose('Translate the LMS study material into the regional languages (offline)');
+
 // GAHSC's own YouTube channel: primary site only.
 Schedule::call(fn () => \App\Support\YoutubeChannel::sync())->dailyAt('04:30')->name('youtube-sync')->withoutOverlapping();
 

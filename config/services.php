@@ -48,6 +48,13 @@ return [
         'voice' => env('LMS_MEDIA_VOICE', '/opt/gahsc-media/voices/en_US-lessac-medium.onnx'),
     ],
 
+    'lms_translate' => [
+        'python' => env('LMS_TRANSLATE_PYTHON', '/opt/gahsc-translate/venv/bin/python'),
+        'packages' => env('LMS_TRANSLATE_PACKAGES', '/opt/gahsc-translate/packages'),
+        'home' => env('LMS_TRANSLATE_HOME', '/opt/gahsc-translate'),
+        'threads' => env('LMS_TRANSLATE_THREADS', '2'),
+    ],
+
     'google_places' => [
         'key' => env('GOOGLE_PLACES_KEY'),
         'place_id' => env('GOOGLE_PLACE_ID'),

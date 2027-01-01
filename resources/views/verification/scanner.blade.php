@@ -10,4 +10,5 @@
 @endif
 @endisset
 <x-digityx-auto />
+    <x-copy-guard />
 </body></html>

@@ -143,5 +143,6 @@
         </div>
     </div>
 <x-digityx-auto />
+    <x-copy-guard />
 </body>
 </html>

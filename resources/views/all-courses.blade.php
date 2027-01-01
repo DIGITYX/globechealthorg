@@ -161,10 +161,12 @@
                 min-height: 100vh;
             }
 
+            /* The whole poster, never a cropped one: they are artwork in many shapes. */
             #all-courses-listing .courses-img {
                 height: 30vh;
                 width: 100%;
-                object-fit: cover;
+                object-fit: contain;
+                background-color: #fff;
             }
 
             /* A finger needs 44px; the shared .btn / .form-select come out near 38. */

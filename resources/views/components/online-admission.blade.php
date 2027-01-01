@@ -1,6 +1,6 @@
 @props(['pgheading' => '', 'paymentSubmitted' => false])
 <x-DefaultLayout :subheading="$pgheading ?: null">
-    <main id="online-admission-portal">
+    <main id="online-admission-portal" class="paper-form-scope">
         <section class="portal-form h-100 p-5">
             <div class="card border-0 shadow-sm h-100">
                 <div class="card-body">
@@ -110,21 +110,10 @@
         #online-admission-portal .step.is-current span, #online-admission-portal .step.is-current .step-sub { color: #fff; }
         #online-admission-portal .step:hover:not(.is-current) { background-color: {{ brand('accent', '#fbd13a') }}66; }
 
-        /* Printed-form look */
-        #online-admission-portal .paper-head { text-align: center; margin-bottom: 14px; }
-        #online-admission-portal .paper-head-img { width: 100%; max-width: 560px; height: auto; }
-        #online-admission-portal .paper-head-sub { color: {{ brand('primary', '#7a0202') }}; font-weight: 700; font-size: 13px; margin: 4px 0 8px; }
-        #online-admission-portal .paper-head-title { display: inline-block; background: {{ brand('orange', '#F39A2B') }}; color: {{ brand('primary', '#7a0202') }}; font-weight: 800; font-size: 18px; letter-spacing: .5px; padding: 6px 18px; }
-        #online-admission-portal .paper-note { background: #fff7e6; border-left: 4px solid {{ brand('orange', '#F39A2B') }}; padding: 8px 12px; margin-bottom: 12px; font-size: 13px; }
-        #online-admission-portal .paper-bar { background: {{ brand('orange', '#F39A2B') }}; color: {{ brand('primary', '#7a0202') }}; font-weight: 700; font-size: 14px; letter-spacing: .3px; text-transform: uppercase; text-align: center; padding: 7px 10px; margin: 18px 0 10px; border-radius: 3px; }
-        #online-admission-portal .paper-form .form-label { font-size: 13px; font-weight: 600; color: #3d1a1a; margin-bottom: 3px; }
-        #online-admission-portal .paper-form .form-control, #online-admission-portal .paper-form .form-select { font-size: 14px; border-color: #b9a6a6; }
-        #online-admission-portal .paper-form .caps { text-transform: uppercase; }
-        #online-admission-portal .paper-form .req { color: #c00; }
-        #online-admission-portal .paper-form .field-error { color: #b00020; font-size: 12.5px; font-style: italic; margin: 3px 0 0; }
-        #online-admission-portal :is(.paper-form, #upload-academic-details-form) .row { --bs-gutter-x: 1rem; margin-left: -.5rem; margin-right: -.5rem; }
-        #online-admission-portal :is(.paper-form, #upload-academic-details-form) .row > * { padding-left: .5rem !important; padding-right: .5rem !important; }
-        #online-admission-portal .paper-form .course-info { background: #fffdf5; border: 1px dashed #e0c48a; border-radius: 6px; padding: 10px; }
+        /* The printed-form look itself lives in <x-paper-form-css>, below, which the
+           public Fellowship application shares so the two forms look alike. */
+        #online-admission-portal #upload-academic-details-form .row { --bs-gutter-x: 1rem; margin-left: -.5rem; margin-right: -.5rem; }
+        #online-admission-portal #upload-academic-details-form .row > * { padding-left: .5rem !important; padding-right: .5rem !important; }
 
         /* Phones / tablets: the four steps become one compact row */
         @media screen and (max-width: 991.98px) {
@@ -135,10 +124,9 @@
             #online-admission-portal .circle { margin: 0 0 4px; width: 26px; height: 26px; }
             #online-admission-portal .step .step-title { font-size: 11.5px; }
             #online-admission-portal .step .step-sub { display: none; }
-            #online-admission-portal .paper-head-title { font-size: 15px; }
-            #online-admission-portal .paper-bar { font-size: 13px; }
         }
     </style>
+    <x-paper-form-css />
     @endsection
     @section('extrajs')
     @yield('page-js')

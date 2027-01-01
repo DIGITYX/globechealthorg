@@ -8,13 +8,20 @@
     $editing = !empty($fellow->id);
     $fees = $fees ?? null;
     $strict = !empty($strict);
-    $req = $strict ? '<span class="text-danger">*</span>' : '';
+    $req = $strict ? '<span class="text-danger req">*</span>' : '';
     $F = \App\Support\Fellowship::class;
+    // $paper: the public application form, which wears the same printed-form look
+    // as Online Admission (see <x-paper-form-css>). The admin and centre forms
+    // keep the plain panel headings.
+    $paper = !empty($paper);
+    $bar = fn ($t) => $paper
+        ? '<h2 class="paper-bar">' . $t . '</h2>'
+        : '<h3 class="h6 fw-bold mt-4 mb-3">' . $t . '</h3>';
 @endphp
-<h3 class="h6 fw-bold mt-1 mb-3">Personal details</h3>
+{!! $bar('Personal details') !!}
 <div class="row g-3">
     <div class="col-md-6">
-        <label for="fw-name" class="form-label">Full name as it should print <span class="text-danger">*</span></label>
+        <label for="fw-name" class="form-label">Full name as it should print <span class="text-danger req">*</span></label>
         <input id="fw-name" name="name" class="form-control" required maxlength="150" value="{{ $v('name') }}" placeholder="Dr. Full Name" autocomplete="name">
         <div class="form-text">Include the title (Dr., Prof.) if it should appear on the certificate.</div>
     </div>
@@ -88,7 +95,7 @@
         <div class="form-text">@if(!empty($fellow->aadhaar_last4))On record: XXXX XXXX {{ $fellow->aadhaar_last4 }}. @endif Only the last four digits are stored.</div>
     </div>
     <div class="col-md-4">
-        <label for="fw-mobile" class="form-label">Mobile @if(empty($mobileOptional))<span class="text-danger">*</span>@endif</label>
+        <label for="fw-mobile" class="form-label">Mobile @if(empty($mobileOptional))<span class="text-danger req">*</span>@endif</label>
         <input id="fw-mobile" type="tel" name="mobile" class="form-control" maxlength="15" value="{{ $v('mobile') }}" @if(empty($mobileOptional)) required @endif autocomplete="tel" inputmode="tel">
     </div>
     <div class="col-md-4">
@@ -101,7 +108,7 @@
     </div>
 </div>
 
-<h3 class="h6 fw-bold mt-4 mb-3">Complete address for correspondence</h3>
+{!! $bar('Complete address for correspondence') !!}
 <div class="row g-3">
     <div class="col-md-4">
         <label for="fw-village" class="form-label">Village / locality {!! $req !!}</label>
@@ -132,10 +139,10 @@
     </div>
 </div>
 
-<h3 class="h6 fw-bold mt-4 mb-3">Photograph, signature &amp; Aadhaar</h3>
+{!! $bar('Photograph, signature &amp; Aadhaar') !!}
 <div class="row g-3">
     <div class="col-md-4">
-        <label for="fw-photo" class="form-label">Passport photo @unless($editing)<span class="text-danger">*</span>@endunless</label>
+        <label for="fw-photo" class="form-label">Passport photo @unless($editing)<span class="text-danger req">*</span>@endunless</label>
         <input id="fw-photo" type="file" name="photo" class="form-control" accept="image/jpeg,image/png,image/webp" @unless($editing) required @endunless>
         <div class="form-text">JPG/PNG/WEBP, up to 2 MB.@if($editing) Leave empty to keep the current photo.@endif</div>
         @if(!empty($fellow->photo))<img src="{{ asset('storage/' . $fellow->photo) }}" alt="Current photo" width="64" height="78" class="mt-2 rounded border" style="object-fit:cover">@endif
@@ -153,10 +160,10 @@
     </div>
 </div>
 
-<h3 class="h6 fw-bold mt-4 mb-3">Fellowship &amp; professional details</h3>
+{!! $bar('Fellowship &amp; professional details') !!}
 <div class="row g-3">
     <div class="col-md-6">
-        <label for="fw-course" class="form-label">Fellowship course <span class="text-danger">*</span></label>
+        <label for="fw-course" class="form-label">Fellowship course <span class="text-danger req">*</span></label>
         <select id="fw-course" name="fellowship_course" class="form-select" required>
             <option value="">— Select a fellowship —</option>
             @foreach($courses as $c)
@@ -166,7 +173,7 @@
         @if($fees)<div class="form-text" id="fw-fee-note" aria-live="polite">{{ $feeNote ?? 'Fee' }}: <strong id="fw-fee">—</strong></div>@endif
     </div>
     <div class="col-md-6">
-        <label for="fw-field" class="form-label">“In the field of” (prints on the certificate) <span class="text-danger">*</span></label>
+        <label for="fw-field" class="form-label">“In the field of” (prints on the certificate) <span class="text-danger req">*</span></label>
         <input id="fw-field" name="field" class="form-control" required maxlength="200" value="{{ $v('field') }}" placeholder="e.g. Clinical Cardiology">
     </div>
     <div class="col-md-6">

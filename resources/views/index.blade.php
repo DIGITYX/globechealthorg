@@ -81,10 +81,14 @@
             width: 100%;
         }
 
+        /* Course posters are artwork, not photos: they come in different shapes and
+           every one of them must be readable, so the whole poster is fitted inside
+           the box instead of being cropped to fill it. */
         #trending-courses .courses-img {
             height: 50vh;
             width: 100%;
-            object-fit: cover;
+            object-fit: contain;
+            background-color: #fff;
         }
 
         /* tranding-courses end */
@@ -1095,9 +1099,13 @@
     <section id="latest-blogs">
         <div class="container-fluid p-5 pt-3">
             <h2 class="fw-bold fze-4 main-font text-center text-capitalize">latest blogs</h2>
-            <div class="card-group mt-5 px-5">
+            {{-- A card-group stretches its cards to fill the row, so one or two posts
+                 came out as a single enormous card. A grid keeps every post the same
+                 readable width however many there are. --}}
+            <div class="row g-3 justify-content-center mt-4 px-lg-5">
                 @forelse($landingblogs as $blog)
-                <div class="card border-0 shadow-sm mx-2 rounded-2 overflow-hidden" style="background-color: #fff3e3;">
+                <div class="col-12 col-md-6 col-lg-4 d-flex">
+                <div class="card border-0 shadow-sm rounded-2 overflow-hidden w-100" style="background-color: #fff3e3;">
                     <a href="{{ route('blog-detail', $blog->id) }}" class="text-decoration-none">
                         <img loading="lazy" decoding="async" src="{{ asset('storage/' . $blog->blog_image) }}" class="card-img-top blogs-img" alt="{{ $blog->blog_title }}" title="{{ $blog->blog_content }}" onerror="this.onerror=null;this.src='{{ asset('assets/images/placeholder.jpg') }}';" style="height: 25vh; object-fit: cover;">
                         <div class="card-body">
@@ -1109,15 +1117,17 @@
                         </div>
                     </a>
                 </div>
+                </div>
                 @empty
-                <div class="card border-0 shadow-sm mx-2 rounded-2 overflow-hidden" style="background-color: #fff3e3;">
-                    <img loading="lazy" decoding="async" src="https://cdn-front.freepik.com/images/ai/image-generator/gallery/magnific-cat.webp" class="card-img-top blogs-img" alt="" style="height: 25vh; object-fit: cover;">
-                    <div class="card-body">
-                        <h5 class="card-title font-500 main-font">Card title</h5>
-                        <p class="card-text main-font">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-                    </div>
-                    <div class="card-footer">
-                        <small class="opacity-75 main-font">Last updated 3 mins ago</small>
+                {{-- Was a Bootstrap sample card with stock artwork and "Card title"
+                     placeholder text, sitting on the live home page. Nothing
+                     invented goes here: if there is no post yet, the section says so. --}}
+                <div class="col-12 col-lg-8">
+                    <div class="card border-0 shadow-sm rounded-2 text-center" style="background-color: #fff3e3;">
+                        <div class="card-body p-4">
+                            <p class="main-font fze-2 font-500 mb-2">No post yet</p>
+                            <p class="main-font fze mb-0">Council news and guidance for students will appear here.</p>
+                        </div>
                     </div>
                 </div>
                 @endforelse

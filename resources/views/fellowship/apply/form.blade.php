@@ -3,24 +3,31 @@
     @if(\App\Support\Turnstile::active())
         <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
     @endif
-    <section class="container py-5">
+    <x-paper-form-css />
+    <section class="container py-5 paper-form-scope">
         <div class="row justify-content-center">
             <div class="col-xl-9">
-                <h1 class="main-font fw-bold text-center h3 mb-1">Fellowship Application</h1>
-                <p class="main-font fze text-center text-muted mb-4">Apply for the Fellowship of {{ org_name('Globe Allied Healthcare Skill Council') }}. Approved fellows receive a Fellowship Certificate and a Fellowship ID Card.
-                    Already applied? <a href="{{ route('fellowship-status-check') }}">Check your status</a>.</p>
+                {{-- The same masthead, section bars and field styling as the New
+                     Student Online Admission form: one council, one application form. --}}
+                <div class="paper-head">
+                    <img src="{{ brand_asset('assets/images/logo-web.png') }}" alt="{{ org_name('Globe Allied Healthcare Skill Council') }}" class="paper-head-img">
+                    <p class="paper-head-sub mb-1">Approved fellows receive a Fellowship Certificate and a Fellowship ID Card</p>
+                    <h1 class="paper-head-title">Fellowship Application Form</h1>
+                </div>
+                <p class="main-font fze text-center text-muted mb-4">Already applied? <a href="{{ route('fellowship-status-check') }}">Check your status</a>.</p>
 
                 @if($errors->any())
                     <div class="alert alert-danger" role="alert"><strong>Please correct these:</strong><ul class="mb-0">@foreach($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul></div>
                 @endif
 
-                <form method="POST" action="{{ route('fellowship-apply-submit') }}" enctype="multipart/form-data" class="card border-0 shadow-sm">
+                <form method="POST" action="{{ route('fellowship-apply-submit') }}" enctype="multipart/form-data" class="card border-0 shadow-sm paper-form">
                     <div class="card-body p-4">
                         @csrf
+                        <p class="paper-note fze main-font">Fill in the form exactly as on your certificates. The name you give here is the name printed on the Fellowship Certificate and ID card.</p>
                         <div style="position:absolute;left:-9999px" aria-hidden="true"><label for="fw-website">Website</label><input id="fw-website" name="website" tabindex="-1" autocomplete="off"></div>
-                        @include('fellowship._fields', ['fellow' => null, 'fees' => $fees, 'feeNote' => 'Fellowship fee', 'strict' => true])
+                        @include('fellowship._fields', ['fellow' => null, 'fees' => $fees, 'feeNote' => 'Fellowship fee', 'strict' => true, 'paper' => true])
 
-                        <h3 class="h6 fw-bold mt-4 mb-3">Payment</h3>
+                        <h2 class="paper-bar">Payment</h2>
                         <p class="small text-muted">Pay the fellowship fee shown above by UPI / QR or bank transfer, then give the details and upload the screenshot or receipt.</p>
                         <div class="row g-3">
                             @if($bank && $bank->qr_image)
@@ -40,7 +47,7 @@
                                 </div>
                             @endif
                             <div class="col-md-4">
-                                <label for="fw-pm" class="form-label">Paid by <span class="text-danger">*</span></label>
+                                <label for="fw-pm" class="form-label">Paid by <span class="text-danger req">*</span></label>
                                 <select id="fw-pm" name="payment_mode" class="form-select" required>
                                     <option value="">— Select —</option>
                                     <option value="qr" @selected(old('payment_mode') === 'qr')>QR / UPI</option>
@@ -53,7 +60,7 @@
                                 <div class="form-text">Needed for bank transfer.</div>
                             </div>
                             <div class="col-md-4">
-                                <label for="fw-pd" class="form-label">Date of payment <span class="text-danger">*</span></label>
+                                <label for="fw-pd" class="form-label">Date of payment <span class="text-danger req">*</span></label>
                                 <input id="fw-pd" type="date" name="payment_date" class="form-control" required value="{{ old('payment_date') }}" max="{{ now()->format('Y-m-d') }}">
                             </div>
                             <div class="col-md-6">
@@ -61,7 +68,7 @@
                                 <input id="fw-pb" name="payment_bank" class="form-control" maxlength="255" value="{{ old('payment_bank') }}">
                             </div>
                             <div class="col-md-6">
-                                <label for="fw-pp" class="form-label">Payment screenshot / receipt <span class="text-danger">*</span></label>
+                                <label for="fw-pp" class="form-label">Payment screenshot / receipt <span class="text-danger req">*</span></label>
                                 <input id="fw-pp" type="file" name="payment_proof" class="form-control" required accept="image/png,image/jpeg,application/pdf">
                                 <div class="form-text">PNG/JPG/PDF, up to 2 MB.</div>
                             </div>

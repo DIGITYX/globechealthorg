@@ -12195,11 +12195,13 @@ function dsFormatDisplay(dateStr) {
                 renderCfAddPage(dept, page, search);
             };
 
-            if (cfAddFeesCache[dept]) {
-                renderCfAddPage(dept, page, search);
-            } else {
-                $.get("{{ route('admin-center-fees-fetch') }}", { department: dept }, fetchFees);
-            }
+            // Always re-read the saved fees. Add Center Fee and View Center Fee
+            // each kept their own copy per department and only fetched it once, so
+            // a fee changed on one screen stayed stale on the other and the two
+            // screens showed different amounts for the same course. The cache is
+            // still what re-renders and paging read from; only the shortcut is gone.
+            $.get("{{ route('admin-center-fees-fetch') }}", { department: dept }, fetchFees)
+                .fail(function () { if (cfAddFeesCache[dept]) renderCfAddPage(dept, page, search); });
         }
 
         function renderCfAddPage(dept, page, search) {
@@ -12489,16 +12491,17 @@ function dsFormatDisplay(dateStr) {
                 renderCfViewPage(dept, page, search);
             };
 
-            if (cfViewFeesCache[dept]) {
-                renderCfViewPage(dept, page, search);
-            } else {
-                $.get("{{ route('admin-center-fees-fetch') }}", { department: dept }, fetchFees)
-                    .fail(function () {
-                        $('#cf-view-table-wrapper').hide();
-                        $('#cf-view-empty').show();
-                        $('#cf-view-pagination').empty();
-                    });
-            }
+            // Always re-read the saved fees. Add Center Fee and View Center Fee
+            // each kept their own copy per department and only fetched it once, so
+            // a fee changed on one screen stayed stale on the other and the two
+            // screens showed different amounts for the same course. The cache is
+            // still what re-renders and paging read from; only the shortcut is gone.
+            $.get("{{ route('admin-center-fees-fetch') }}", { department: dept }, fetchFees)
+                .fail(function () {
+                    $('#cf-view-table-wrapper').hide();
+                    $('#cf-view-empty').show();
+                    $('#cf-view-pagination').empty();
+                });
         }
 
         function renderCfViewPage(dept, page, search) {
@@ -12856,11 +12859,13 @@ function dsFormatDisplay(dateStr) {
                 fetchOcfAddCourses(dept);
             };
 
-            if (ocfAddFeesCache[dept]) {
-                fetchOcfAddCourses(dept);
-            } else {
-                $.get("{{ route('academics-old-center-fees-fetch') }}", { department: dept }, fetchFees);
-            }
+            // Always re-read the saved fees. Add Center Fee and View Center Fee
+            // each kept their own copy per department and only fetched it once, so
+            // a fee changed on one screen stayed stale on the other and the two
+            // screens showed different amounts for the same course. The cache is
+            // still what re-renders and paging read from; only the shortcut is gone.
+            $.get("{{ route('academics-old-center-fees-fetch') }}", { department: dept }, fetchFees)
+                .fail(function () { if (ocfAddFeesCache[dept]) fetchOcfAddCourses(dept); });
         }
 
         // Render only the current page (OCF_PAGE_SIZE rows) of the dept's course
@@ -13161,15 +13166,16 @@ function dsFormatDisplay(dateStr) {
                 fetchOcfViewCourses(dept);
             };
 
-            if (ocfViewFeesCache[dept]) {
-                fetchOcfViewCourses(dept);
-            } else {
-                $.get("{{ route('academics-old-center-fees-fetch') }}", { department: dept }, fetchFees)
-                    .fail(function () {
-                        $('#ocf-view-table-wrapper').hide();
-                        $('#ocf-view-empty').show();
-                    });
-            }
+            // Always re-read the saved fees. Add Center Fee and View Center Fee
+            // each kept their own copy per department and only fetched it once, so
+            // a fee changed on one screen stayed stale on the other and the two
+            // screens showed different amounts for the same course. The cache is
+            // still what re-renders and paging read from; only the shortcut is gone.
+            $.get("{{ route('academics-old-center-fees-fetch') }}", { department: dept }, fetchFees)
+                .fail(function () {
+                    $('#ocf-view-table-wrapper').hide();
+                    $('#ocf-view-empty').show();
+                });
         }
 
         // Render only the current page (OCF_PAGE_SIZE rows) of the dept's course
@@ -18536,11 +18542,13 @@ function dsFormatDisplay(dateStr) {
                 fetchOcf226AddCourses(dept);
             };
 
-            if (ocf226AddFeesCache[dept]) {
-                fetchOcf226AddCourses(dept);
-            } else {
-                $.get("{{ route('academics-22-26-center-fees-fetch') }}", { department: dept }, fetchFees);
-            }
+            // Always re-read the saved fees. Add Center Fee and View Center Fee
+            // each kept their own copy per department and only fetched it once, so
+            // a fee changed on one screen stayed stale on the other and the two
+            // screens showed different amounts for the same course. The cache is
+            // still what re-renders and paging read from; only the shortcut is gone.
+            $.get("{{ route('academics-22-26-center-fees-fetch') }}", { department: dept }, fetchFees)
+                .fail(function () { if (ocf226AddFeesCache[dept]) fetchOcf226AddCourses(dept); });
         }
 
         // Render only the current page (OCF226_PAGE_SIZE rows) of the dept's course
@@ -18847,15 +18855,16 @@ function dsFormatDisplay(dateStr) {
                 fetchOcf226ViewCourses(dept);
             };
 
-            if (ocf226ViewFeesCache[dept]) {
-                fetchOcf226ViewCourses(dept);
-            } else {
-                $.get("{{ route('academics-22-26-center-fees-fetch') }}", { department: dept }, fetchFees)
-                    .fail(function () {
-                        $('#ocf226-view-table-wrapper').hide();
-                        $('#ocf226-view-empty').show();
-                    });
-            }
+            // Always re-read the saved fees. Add Center Fee and View Center Fee
+            // each kept their own copy per department and only fetched it once, so
+            // a fee changed on one screen stayed stale on the other and the two
+            // screens showed different amounts for the same course. The cache is
+            // still what re-renders and paging read from; only the shortcut is gone.
+            $.get("{{ route('academics-22-26-center-fees-fetch') }}", { department: dept }, fetchFees)
+                .fail(function () {
+                    $('#ocf226-view-table-wrapper').hide();
+                    $('#ocf226-view-empty').show();
+                });
         }
 
         // Render only the current page (OCF226_PAGE_SIZE rows) of the dept's course

@@ -54,21 +54,30 @@ class AnalyticsService
         return $rows;
     }
 
-    /** Everything the dashboard draws, for the last $months months. */
+    /** Everything the dashboard draws. The month charts always cover every month
+     *  on record; $months narrows only the "in period" figures beside them. */
     public function dashboard(int $months, ?string $centre = null): array
     {
         $students = collect($this->students($centre));
         $end = Carbon::now('Asia/Kolkata')->startOfMonth();
-        // $months = 0 asks for every month from the first admission on record,
-        // so an older intake is not simply missing from the chart.
+
+        // The month charts start at the first admission on record, whatever the
+        // period filter says, so no intake is ever simply missing from them.
+        $first = $students->pluck('month')->filter()->min();
+        $chartStart = $first
+            ? Carbon::createFromFormat('Y-m-d', $first . '-01', 'Asia/Kolkata')->startOfMonth()
+            : $end->copy();
+        if ($chartStart->gt($end)) {
+            $chartStart = $end->copy();
+        }
+        $chartLabels = [];
+        for ($m = $chartStart->copy(); $m->lte($end); $m->addMonth()) {
+            $chartLabels[$m->format('Y-m')] = $m->format('M y');
+        }
+
+        // The period window, for the figures only.
         if ($months < 1) {
-            $first = $students->pluck('month')->filter()->min();
-            $start = $first
-                ? Carbon::createFromFormat('Y-m-d', $first . '-01', 'Asia/Kolkata')->startOfMonth()
-                : $end->copy();
-            if ($start->gt($end)) {
-                $start = $end->copy();
-            }
+            $start = $chartStart->copy();
             $months = $start->diffInMonths($end) + 1;
         } else {
             $start = $end->copy()->subMonths($months - 1);
@@ -83,8 +92,8 @@ class AnalyticsService
         $prev = $students->filter(fn ($s) => $s['month'] && $s['month'] >= $prevStart && $s['month'] < $start->format('Y-m'))->count();
 
         $out = [
-            'labels' => array_values($labels),
-            'admissions' => array_map(fn ($k) => (int) ($byMonth[$k] ?? 0), array_keys($labels)),
+            'labels' => array_values($chartLabels),
+            'admissions' => array_map(fn ($k) => (int) ($byMonth[$k] ?? 0), array_keys($chartLabels)),
             'kpi' => [
                 'students' => $students->count(),
                 'admitted_in_period' => $inRange->count(),
@@ -98,7 +107,7 @@ class AnalyticsService
         ];
 
         if ($centre === null) {
-            $out += $this->adminExtras($labels, $start);
+            $out += $this->adminExtras($chartLabels, $chartStart);
         }
 
         return $out;

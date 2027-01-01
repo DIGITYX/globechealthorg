@@ -20,7 +20,7 @@
 </style>
 
 <form method="GET" action="{{ url()->current() }}" class="d-flex flex-wrap gap-2 align-items-center mb-3">
-    <label class="small text-muted" for="an-months">Period</label>
+    <label class="small text-muted" for="an-months">Period <span class="d-none d-sm-inline">(figures only)</span></label>
     <select class="form-select form-select-sm w-auto" id="an-months" name="months" onchange="this.form.requestSubmit ? this.form.requestSubmit() : this.form.submit()">
         @foreach($periods as $m => $label)<option value="{{ $m }}" @selected($m === $months)>{{ $label }}</option>@endforeach
     </select>
@@ -49,7 +49,7 @@
 
 <div class="row g-3">
     <div class="col-lg-8"><div class="an-card"><h2>Admissions by month</h2><div class="an-scroll"><div class="an-chart"><canvas id="an-adm"></canvas></div></div>
-        <p class="small text-muted mb-0 mt-2">Month = the student's batch month and session.</p></div></div>
+        <p class="small text-muted mb-0 mt-2">Every month on record, whatever the period above says — scroll sideways for the earlier years. Month = the student's batch month and session.</p></div></div>
     <div class="col-lg-4"><div class="an-card"><h2>Admission channel</h2><div class="an-chart"><canvas id="an-ch"></canvas></div></div></div>
     <div class="col-lg-6"><div class="an-card"><h2>Top courses{{ $k['admitted_in_period'] ? ' (period)' : '' }}</h2><div class="an-chart" style="height:340px"><canvas id="an-course"></canvas></div></div></div>
     @unless($centre)
@@ -83,6 +83,10 @@
         document.querySelectorAll('.an-scroll .an-chart').forEach(function (w) {
             w.style.width = (D.labels.length * 26) + 'px';
         });
+        // Open on the newest months; the older years are a scroll to the left.
+        setTimeout(function () {
+            document.querySelectorAll('.an-scroll').forEach(function (b) { b.scrollLeft = b.scrollWidth; });
+        }, 0);
     }
     var money = { ticks: { precision: 0, callback: function (v) { return '₹' + Number(v).toLocaleString('en-IN'); } } };
     make('an-adm', { type: 'bar', data: { labels: D.labels, datasets: [{ label: 'Admissions', data: D.admissions, backgroundColor: brand, borderRadius: 6 }] },

@@ -110,8 +110,9 @@
         #online-admission-portal .step.is-current span, #online-admission-portal .step.is-current .step-sub { color: #fff; }
         #online-admission-portal .step:hover:not(.is-current) { background-color: {{ brand('accent', '#fbd13a') }}66; }
 
-        /* The printed-form look itself lives in <x-paper-form-css>, below, which the
-           public Fellowship application shares so the two forms look alike. */
+        /* The printed-form look itself lives in the paper-form-css component,
+           included below, which the public Fellowship application shares so the
+           two forms look alike. */
         #online-admission-portal #upload-academic-details-form .row { --bs-gutter-x: 1rem; margin-left: -.5rem; margin-right: -.5rem; }
         #online-admission-portal #upload-academic-details-form .row > * { padding-left: .5rem !important; padding-right: .5rem !important; }
 

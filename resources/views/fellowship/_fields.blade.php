@@ -11,7 +11,7 @@
     $req = $strict ? '<span class="text-danger req">*</span>' : '';
     $F = \App\Support\Fellowship::class;
     // $paper: the public application form, which wears the same printed-form look
-    // as Online Admission (see <x-paper-form-css>). The admin and centre forms
+    // as Online Admission (see the paper-form-css component). The admin and centre forms
     // keep the plain panel headings.
     $paper = !empty($paper);
     $bar = fn ($t) => $paper

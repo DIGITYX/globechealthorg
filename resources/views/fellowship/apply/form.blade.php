@@ -1,4 +1,5 @@
-{{-- Public: online Fellowship application (like New Student online admission). --}}
+{{-- Public: online Fellowship application. Wears the same printed-form look as
+     the New Student online admission form (paper-form-css component). --}}
 <x-DefaultLayout subheading="Fellowship Application">
     @if(\App\Support\Turnstile::active())
         <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>

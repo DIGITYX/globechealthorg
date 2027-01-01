@@ -172,10 +172,26 @@ class AnalyticsService
         // logs, PLUS the marksheets the office actually approved in the old and
         // 22-26 sections. Counting only student_documents showed 53 against
         // 1,575 approved marksheets, which is why the figure looked wrong.
+        //
+        // A marksheet counts in the month it was ISSUED to the student, which is
+        // what date_of_issue records, not the month the office happened to key it
+        // in. Those two are far apart here: 1,400 marksheets going back to 2015
+        // were entered on one day in September 2026, so approved_at put the whole
+        // history into a single bar and left every earlier month empty.
+        // approved_at is the fallback for the few rows with no issue date.
+        $marksheetMonthly = function (string $table) use ($keys) {
+            if (!Schema::hasTable($table)) {
+                return array_fill(0, count($keys), 0);
+            }
+            $ym = "LEFT(COALESCE(NULLIF(`date_of_issue`, ''), DATE_FORMAT(`approved_at`, '%Y-%m-%d')), 7)";
+            $m = DB::table($table)->where('marksheet_status', 'approved')
+                ->selectRaw("$ym as ym, COUNT(*) as v")->groupBy('ym')->pluck('v', 'ym');
+
+            return array_map(fn ($k) => (int) ($m[$k] ?? 0), $keys);
+        };
         $documents = $monthly('student_documents', 'created_at');
         foreach (['old_marksheet_semesters', 'old_marksheet_semesters_22_26', 'marksheet_semesters'] as $table) {
-            $rows = $monthly($table, 'approved_at', fn ($q) => $q->where('marksheet_status', 'approved'));
-            foreach ($rows as $i => $n) {
+            foreach ($marksheetMonthly($table) as $i => $n) {
                 $documents[$i] += $n;
             }
         }

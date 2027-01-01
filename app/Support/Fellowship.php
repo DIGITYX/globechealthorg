@@ -269,6 +269,25 @@ class Fellowship
     public const BLOOD_GROUPS = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
 
     /**
+     * Academic qualifications asked for on the application, in the order they
+     * are shown. A fellowship applicant is a working professional, so the rows
+     * run from school to doctorate and every one of them is optional: the
+     * applicant fills in what applies. The key is what is stored in the
+     * `academics` JSON column.
+     */
+    public const QUALIFICATIONS = [
+        'tenth'        => 'Std. 10th (Secondary)',
+        'twelfth'      => 'Std. 12th (Higher Secondary)',
+        'graduation'   => 'Graduation / Diploma',
+        'post'         => 'Post Graduation',
+        'doctorate'    => 'Doctorate / Fellowship',
+        'professional' => 'Professional qualification',
+    ];
+
+    /** The fields each qualification row holds. */
+    public const QUALIFICATION_FIELDS = ['degree', 'institution', 'board', 'year', 'marks_obtained', 'marks_total', 'percentage', 'document'];
+
+    /**
      * Fields every application has (online, centre and admin forms).
      *
      * $strict is for the public website form, which asks for the same details as
@@ -314,7 +333,73 @@ class Fellowship
             'qualification' => 'nullable|string|max:200',
             'organisation' => 'nullable|string|max:200',
             'experience_years' => 'nullable|integer|min:0|max:70',
+            // Academic qualifications: every row optional, but a row that has
+            // any detail in it must have a readable year and sane marks.
+            'academics' => 'nullable|array',
+            'academics.*.degree' => 'nullable|string|max:200',
+            'academics.*.institution' => 'nullable|string|max:200',
+            'academics.*.board' => 'nullable|string|max:200',
+            'academics.*.year' => 'nullable|digits:4|integer|min:1950|max:' . (int) date('Y'),
+            'academics.*.marks_obtained' => 'nullable|numeric|min:0|max:100000',
+            'academics.*.marks_total' => 'nullable|numeric|min:1|max:100000',
+            'academics.*.document' => 'nullable|file|mimes:pdf,jpg,jpeg,png|max:2048',
+            'registration_no' => 'nullable|string|max:80',
+            'registration_council' => 'nullable|string|max:150',
+            'experience_document' => 'nullable|file|mimes:pdf,jpg,jpeg,png|max:2048',
+            'professional_document' => 'nullable|file|mimes:pdf,jpg,jpeg,png|max:2048',
+            'reference_through' => 'nullable|string|max:150',
+            'reference_contact' => ['nullable', 'regex:/^[0-9+\-\s]{10,15}$/'],
         ];
+    }
+
+    /**
+     * Store each qualification row's certificate and return the rows as JSON,
+     * ready for the `academics` column. Rows with nothing in them are dropped,
+     * so an applicant who fills in two rows does not get six empty ones.
+     *
+     * $existing (an earlier academics JSON) keeps a certificate already on file
+     * when the form is re-submitted without re-uploading it.
+     */
+    public static function academicsJson(\Illuminate\Http\Request $request, ?string $existing = null): ?string
+    {
+        $old = $existing ? (json_decode($existing, true) ?: []) : [];
+        $rows = (array) $request->input('academics', []);
+        $out = [];
+
+        foreach (self::QUALIFICATIONS as $key => $label) {
+            $row = (array) ($rows[$key] ?? []);
+            $kept = [];
+            foreach (self::QUALIFICATION_FIELDS as $f) {
+                if ($f === 'document') {
+                    continue;
+                }
+                $v = trim((string) ($row[$f] ?? ''));
+                if ($v !== '') {
+                    $kept[$f] = $v;
+                }
+            }
+
+            $file = $request->file("academics.$key.document");
+            if ($file) {
+                $kept['document'] = $file->store('fellowship_docs', 'public');
+            } elseif (!empty($old[$key]['document'])) {
+                $kept['document'] = $old[$key]['document'];
+            }
+
+            if ($kept) {
+                // Percentage is worked out when both marks are given, so the
+                // number on the record always agrees with the marks beside it.
+                $got = isset($kept['marks_obtained']) ? (float) $kept['marks_obtained'] : null;
+                $tot = isset($kept['marks_total']) ? (float) $kept['marks_total'] : null;
+                if ($got !== null && $tot !== null && $tot > 0) {
+                    $kept['percentage'] = round($got / $tot * 100, 2);
+                }
+                $kept['label'] = $label;
+                $out[$key] = $kept;
+            }
+        }
+
+        return $out ? json_encode($out, JSON_UNESCAPED_UNICODE) : null;
     }
 
     public static function applicantLabels(): array
@@ -335,7 +420,10 @@ class Fellowship
     {
         $aadhaar = preg_replace('/\D+/', '', (string) ($data['aadhaar_no'] ?? ''));
         unset($data['photo'], $data['signature'], $data['aadhaar_doc'], $data['cv_document'], $data['aadhaar_no'],
-            $data['declaration'], $data['cf-turnstile-response'], $data['website']);
+            $data['declaration'], $data['cf-turnstile-response'], $data['website'],
+            // Handled separately: the rows become the academics JSON, and these
+            // two are files whose stored paths are set by the controller.
+            $data['academics'], $data['experience_document'], $data['professional_document']);
         if ($aadhaar !== '') {
             $data['aadhaar_last4'] = substr($aadhaar, -4);
         }

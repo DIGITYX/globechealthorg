@@ -53,6 +53,11 @@ class FellowshipApplyController extends Controller
         $appNo = Fellowship::newApplicationNo();
         $id = DB::table('fellows')->insertGetId($data + [
             'application_no' => $appNo, 'source' => 'online',
+            // Academic qualifications and their certificates (the same ground the
+            // New Student admission form's Academic Qualification step covers).
+            'academics' => Fellowship::academicsJson($request),
+            'experience_document' => $request->hasFile('experience_document') ? $request->file('experience_document')->store('fellowship_docs', 'public') : null,
+            'professional_document' => $request->hasFile('professional_document') ? $request->file('professional_document')->store('fellowship_docs', 'public') : null,
             'photo' => $request->file('photo')->store('fellows', 'public'),
             'signature' => $request->hasFile('signature') ? $request->file('signature')->store('fellows', 'public') : null,
             'aadhaar_doc' => $request->hasFile('aadhaar_doc') ? $request->file('aadhaar_doc')->store('fellowship_docs', 'public') : null,

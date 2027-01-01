@@ -11,8 +11,8 @@
                 {{-- The same masthead, section bars and field styling as the New
                      Student Online Admission form: one council, one application form. --}}
                 <div class="paper-head">
-                    <img src="{{ brand_asset('assets/images/logo-web.png') }}" alt="{{ org_name('Globe Allied Healthcare Skill Council') }}" class="paper-head-img">
-                    <p class="paper-head-sub mb-1">Approved fellows receive a Fellowship Certificate and a Fellowship ID Card</p>
+                    <img src="{{ brand_asset('assets/images/admission-form-header.png') }}" alt="{{ org_name('Globe Allied Healthcare Skill Council') }}" class="paper-head-img" width="1800" height="360">
+                    <p class="paper-head-sub mb-1">{{ org_tagline('An Autonomous Council Registered by Government of India') }}</p>
                     <h1 class="paper-head-title">Fellowship Application Form</h1>
                 </div>
                 <p class="main-font fze text-center text-muted mb-4">Already applied? <a href="{{ route('fellowship-status-check') }}">Check your status</a>.</p>
@@ -27,6 +27,7 @@
                         <p class="paper-note fze main-font">Fill in the form exactly as on your certificates. The name you give here is the name printed on the Fellowship Certificate and ID card.</p>
                         <div style="position:absolute;left:-9999px" aria-hidden="true"><label for="fw-website">Website</label><input id="fw-website" name="website" tabindex="-1" autocomplete="off"></div>
                         @include('fellowship._fields', ['fellow' => null, 'fees' => $fees, 'feeNote' => 'Fellowship fee', 'strict' => true, 'paper' => true])
+                        @include('fellowship._academics', ['fellow' => null, 'paper' => true])
 
                         <h2 class="paper-bar">Payment</h2>
                         <p class="small text-muted">Pay the fellowship fee shown above by UPI / QR or bank transfer, then give the details and upload the screenshot or receipt.</p>

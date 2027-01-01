@@ -55,7 +55,15 @@
 </div>
 
 <style>
-    #gahsc-assistant { position: fixed; right: 16px; bottom: 16px; z-index: 1045; }
+    /* Bottom LEFT. The WhatsApp button (whatsapp-button component) is fixed at
+       bottom right, and when both sat on the right this one covered it and made
+       it unclickable — on a phone they overlapped completely. */
+    #gahsc-assistant { position: fixed; left: 16px; bottom: 16px; z-index: 1045; }
+    @media screen and (max-width: 767.98px) {
+        #gahsc-assistant { left: 12px; bottom: 12px; }
+        /* Side by side on a narrow screen: the panel must not run off the edge. */
+        #gahsc-assistant .ga-panel { width: min(368px, calc(100vw - 24px)); }
+    }
     #gahsc-assistant .ga-fab {
         display: flex; align-items: center; gap: .5rem;
         min-height: 48px; padding: 0 1rem; border: 0; border-radius: 999px;

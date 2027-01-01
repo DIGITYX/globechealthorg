@@ -49,7 +49,16 @@
 
 <div class="row g-3">
     <div class="col-lg-8"><div class="an-card"><h2>Admissions by month</h2><div class="an-scroll"><div class="an-chart"><canvas id="an-adm"></canvas></div></div>
-        <p class="small text-muted mb-0 mt-2">Every month on record, whatever the period above says — scroll sideways for the earlier years. Month = the student's batch month and session.</p></div></div>
+        <p class="small text-muted mb-0 mt-2">Every month on record, whatever the period above says — scroll sideways for the earlier years. Month = the student's batch month and session, not the day the record was entered. A student with no enrollment number yet is not counted here.</p>
+        @if(!empty($d['awaiting_enrollment']))
+            <div class="alert alert-warning small mb-0 mt-2 py-2">
+                <i class="bi bi-exclamation-triangle me-1"></i>
+                <strong>{{ number_format($d['awaiting_enrollment']) }}</strong>
+                student{{ $d['awaiting_enrollment'] == 1 ? '' : 's' }} entered but not yet given an enrollment number, so
+                {{ $d['awaiting_enrollment'] == 1 ? 'it is' : 'they are' }} missing from this chart and from every figure above.
+                Give the enrollment numbers and the month fills in.
+            </div>
+        @endif</div></div>
     <div class="col-lg-4"><div class="an-card"><h2>Admission channel</h2><div class="an-chart"><canvas id="an-ch"></canvas></div></div></div>
     <div class="col-lg-6"><div class="an-card"><h2>Top courses{{ $k['admitted_in_period'] ? ' (period)' : '' }}</h2><div class="an-chart" style="height:340px"><canvas id="an-course"></canvas></div></div></div>
     @unless($centre)
@@ -76,6 +85,15 @@
         if (!el) return;
         cfg.options = Object.assign({ responsive: true, maintainAspectRatio: false }, cfg.options || {});
         made.push(new Chart(el, cfg));
+        // Remember the last point with a value, so the card can open on it.
+        var box = el.closest('.an-scroll');
+        if (box) {
+            var last = -1;
+            (cfg.data.datasets || []).forEach(function (ds) {
+                (ds.data || []).forEach(function (v, i) { if (Number(v) > 0 && i > last) last = i; });
+            });
+            box.setAttribute('data-last-used', last);
+        }
     }
     // One bar per month gets unreadable past ~2 years, so give each month a
     // fixed slice of width and let the card scroll.
@@ -83,9 +101,16 @@
         document.querySelectorAll('.an-scroll .an-chart').forEach(function (w) {
             w.style.width = (D.labels.length * 26) + 'px';
         });
-        // Open on the newest months; the older years are a scroll to the left.
+        // Open where the data actually ends, not where the calendar does. Scrolling
+        // flat to the right edge showed only the trailing empty months and made a
+        // full chart look empty.
         setTimeout(function () {
-            document.querySelectorAll('.an-scroll').forEach(function (b) { b.scrollLeft = b.scrollWidth; });
+            document.querySelectorAll('.an-scroll').forEach(function (b) {
+                var last = parseInt(b.getAttribute('data-last-used') || '-1', 10);
+                if (last < 0) { b.scrollLeft = b.scrollWidth; return; }
+                var per = b.scrollWidth / D.labels.length;
+                b.scrollLeft = Math.max(0, (last + 1) * per - b.clientWidth);
+            });
         }, 0);
     }
     var money = { ticks: { precision: 0, callback: function (v) { return '₹' + Number(v).toLocaleString('en-IN'); } } };

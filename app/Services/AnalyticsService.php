@@ -18,10 +18,22 @@ class AnalyticsService
 {
     public const CHANNEL_LABELS = ['centre' => 'Study centres', 'head_office' => 'Head office', 'online' => 'Online admission'];
 
+    /**
+     * Students entered but not yet given an enrollment number. They are left
+     * out of every count below (no enrollment number, not yet enrolled), which
+     * once made a whole intake look like it never happened: in December 2026
+     * fourteen July-batch students sat here and July showed as an empty month.
+     * So the number is carried to the dashboard and shown, never just dropped.
+     *
+     * @var array<string, int> source => rows skipped
+     */
+    private array $awaitingEnrollment = [];
+
     /** One row per student: source, course, centre, channel, admission (Y-m). */
     public function students(?string $centre = null): array
     {
         $rows = [];
+        $this->awaitingEnrollment = [];
         foreach (ExamModeService::SOURCES as $source => [$table, $enrollCol, , $instCol, $channel]) {
             if (!Schema::hasTable($table)) {
                 continue;
@@ -31,6 +43,17 @@ class AnalyticsService
             $q = DB::table($table)->whereNotNull($enrollCol)->where($enrollCol, '!=', '');
             if ($centre !== null) {
                 $q->where($instCol, $centre);
+            }
+            try {
+                $waiting = DB::table($table)
+                    ->where(fn ($w) => $w->whereNull($enrollCol)->orWhere($enrollCol, ''))
+                    ->when($centre !== null, fn ($w) => $w->where($instCol, $centre))
+                    ->count();
+                if ($waiting > 0) {
+                    $this->awaitingEnrollment[$source] = $waiting;
+                }
+            } catch (Throwable $e) {
+                report($e);
             }
             try {
                 foreach ($q->get($cols) as $r) {
@@ -104,6 +127,8 @@ class AnalyticsService
             'by_course' => $this->top($inRange->isEmpty() ? $students : $inRange, 'course', 10),
             'by_centre' => $this->top($inRange->isEmpty() ? $students : $inRange, 'centre', 10),
             'by_channel' => $students->countBy('channel')->mapWithKeys(fn ($n, $k) => [self::CHANNEL_LABELS[$k] ?? $k => $n])->all(),
+            'awaiting_enrollment' => array_sum($this->awaitingEnrollment),
+            'awaiting_enrollment_by_source' => $this->awaitingEnrollment,
         ];
 
         if ($centre === null) {

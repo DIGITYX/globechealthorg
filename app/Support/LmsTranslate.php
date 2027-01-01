@@ -71,10 +71,26 @@ class LmsTranslate
         return is_file(self::python()) && is_dir((string) config('services.lms_translate.packages'));
     }
 
-    /** The English text and engine a copy is made from; a change here re-does the copy. */
+    /**
+     * The English text, the engine and the glossary a copy is made from. The
+     * glossary is in here on purpose: adding a term that this unit uses is a
+     * change to what the unit should say, so the unit is translated again.
+     */
     public static function hash(object $m, string $engine = 'nllb'): string
     {
-        return sha1((self::ENGINES[$engine] ?? $engine) . "\n" . $m->title . "\n" . $m->body);
+        return sha1((self::ENGINES[$engine] ?? $engine) . "\n" . self::glossaryFingerprint() . "\n" . $m->title . "\n" . $m->body);
+    }
+
+    /** Changes whenever resources/lms-glossary.csv changes. */
+    public static function glossaryFingerprint(): string
+    {
+        static $fp = null;
+        if ($fp === null) {
+            $path = resource_path('lms-glossary.csv');
+            $fp = is_file($path) ? substr(sha1_file($path), 0, 12) : 'none';
+        }
+
+        return $fp;
     }
 
     /** term => translation, longest term first. Terms with no translation are dropped. */
@@ -99,9 +115,10 @@ class LmsTranslate
                 }
                 $term = ltrim($first, "\xEF\xBB\xBF");
                 $to = trim((string) ($row[$cols[$lang] ?? -1] ?? ''));
-                if ($to !== '') {
-                    $out[$term] = $to;
-                }
+                // An empty cell means "there is no good word for this in that
+                // language": hold the term anyway and put the English back, which
+                // a student can look up. Better than the model's invention.
+                $out[$term] = $to !== '' ? $to : $term;
             }
             fclose($fh);
         }

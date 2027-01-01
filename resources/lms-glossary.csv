@@ -134,3 +134,62 @@ dressing,ড্রেসিং,ड्रेसिंग
 sterile,জীবাণুমুক্ত,रोगाणुरहित
 intake,গ্রহণ,ग्रहण
 output,নির্গমন,निर्गम
+# Found by reading the Bengali of Unit 5 - Perioperative Care, where the model
+# rendered nausea as the word for sadness, dentures as the word for a meadow
+# and "empty bladder" as nonsense. An empty cell holds the term and puts the
+# English back, for the ones with no settled word in that language.
+nausea,বমিভাব,मतली
+vomiting,বমি,उल्टी
+dentures,নকল দাঁত,नकली दाँत
+bladder,মূত্রথলি,मूत्राशय
+blood clot,রক্ত জমাট বাঁধা,रक्त का थक्का
+blood clots,রক্ত জমাট বাঁধা,रक्त के थक्के
+clot,জমাট,थक्का
+contact lens,কন্টাক্ট লেন্স,कॉन्टैक्ट लेंस
+contact lenses,কন্টাক্ট লেন্স,कॉन्टैक्ट लेंस
+anaesthesia,অ্যানেস্থেশিয়া,एनेस्थीसिया
+anaesthetic room,অবেদন কক্ষ,निश्चेतना कक्ष
+anaesthetist,,
+vital signs,ভাইটাল সাইন,वाइटल साइन
+Time out,,
+blood thinner,রক্ত পাতলা করার ওষুধ,खून पतला करने वाली दवा
+blood thinners,রক্ত পাতলা করার ওষুধ,खून पतला करने वाली दवाएँ
+anticoagulant,অ্যান্টিকোয়াগুল্যান্ট,एंटीकोआगुलंट
+incision,ছেদ,चीरा
+razor,ক্ষুর,रेज़र
+razors,ক্ষুর,रेज़र
+clippers,ক্লিপার,क्लिपर
+anti-embolism stockings,,
+consent,সম্মতি,सहमति
+surgeon,শল্যচিকিৎসক,शल्य चिकित्सक
+surgery,অস্ত্রোপচার,शल्य चिकित्सा
+pre-operative,অস্ত্রোপচারের আগের,शल्यक्रिया से पहले का
+post-operative,অস্ত্রোপচারের পরের,शल्यक्रिया के बाद का
+perioperative,,
+deep vein thrombosis,ডিপ ভেইন থ্রম্বোসিস,डीप वेन थ्रोम्बोसिस
+pressure injury,শয্যাক্ষত,बेडसोर
+pressure injuries,শয্যাক্ষত,बेडसोर
+pressure ulcer,শয্যাক্ষত,बेडसोर
+bedsore,শয্যাক্ষত,बेडसोर
+pulse oximeter,পালস অক্সিমিটার,पल्स ऑक्सीमीटर
+oximeter,অক্সিমিটার,ऑक्सीमीटर
+airway,শ্বাসনালি,वायुमार्ग
+ventilation,ভেন্টিলেশন,वेंटिलेशन
+suction,সাকশন,सक्शन
+cannula,ক্যানুলা,कैनुला
+drain,ড্রেন,ड्रेन
+glucose,গ্লুকোজ,ग्लूकोज
+diabetes,ডায়াবেটিস,मधुमेह
+diabetic,ডায়াবেটিক,मधुमेह रोगी
+allergy,অ্যালার্জি,एलर्जी
+dehydration,পানিশূন্যতা,निर्जलीकरण
+unconscious,অচেতন,अचेत
+critically ill,সংকটাপন্ন,गंभीर रूप से बीमार
+ageing,বার্ধক্য,वृद्धावस्था
+mammography,ম্যামোগ্রাফি,मैमोग्राफी
+fluoroscopy,ফ্লুরোস্কোপি,फ्लोरोस्कोपी
+screening,স্ক্রিনিং,स्क्रीनिंग
+checklist,চেকলিস্ট,चेकलिस्ट
+ward round,ওয়ার্ড রাউন্ড,वार्ड राउंड
+shift,শিফট,शिफ्ट
+chart,চার্ট,चार्ट

@@ -140,9 +140,10 @@ class LmsTranslate
         }
         $map = [];
         $n = 0;
+        $seen = [];
         foreach ($glossary as $term => $to) {
             $token = 'GX' . (++$n) . 'Z';
-            $hit = false;
+            $hit = 0;
             // A term written with a capital is an abbreviation and is matched as
             // written: case-insensitive, WHO also swallowed the "who" in "the one
             // who notices", and the sentence came back with WHO standing in it.
@@ -150,7 +151,7 @@ class LmsTranslate
             $text = (string) preg_replace_callback(
                 '/(?<![\p{L}\p{N}])' . preg_quote($term, '/') . '(?![\p{L}\p{N}])/' . $flags,
                 function () use (&$hit, $token) {
-                    $hit = true;
+                    $hit++;
 
                     return $token;
                 },
@@ -158,8 +159,14 @@ class LmsTranslate
             );
             if ($hit) {
                 $map[$token] = $to;
+                $seen[$token] = $hit;
             }
         }
+
+        // How many times each placeholder went in, so restore() can tell how many
+        // came back. Counting terms instead of occurrences hid the real trouble:
+        // a term used forty times with one occurrence mangled counted as kept.
+        $map['#'] = $seen;
 
         return [$text, $map];
     }
@@ -172,11 +179,17 @@ class LmsTranslate
      */
     public static function restore(string $text, array $map): array
     {
+        $seen = $map['#'] ?? [];
+        unset($map['#']);
         $kept = $lost = 0;
         foreach ($map as $token => $to) {
             $n = 0;
             $text = str_replace($token, $to, $text, $n);
-            $n > 0 ? $kept += $n : $lost++;
+            $kept += $n;
+            // Every occurrence that did not come back was written out in the
+            // target language's letters instead ("GX90Z" -> "জিএক্স৯০জেড"), and
+            // that is gibberish on the page, so the reader is told how many.
+            $lost += max(0, (int) ($seen[$token] ?? $n) - $n);
         }
 
         return [$text, $kept, $lost];

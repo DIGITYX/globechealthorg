@@ -65,7 +65,17 @@ RE_HAS_WORD = re.compile(r'[A-Za-z]{2,}')
 def strip_inline(text):
     """Drop inline markers the model cannot carry; keep link text, drop the URL."""
     text = RE_LINK.sub(r'\1', text)
-    return RE_EMPHASIS.sub('', text)
+    return plain_dashes(RE_EMPHASIS.sub('', text))
+
+
+# "25–30 ml/kg/day" comes back as "2530" and "every 4–6 hours" as "46 hours":
+# the model drops an en dash between digits but keeps a plain hyphen. Measured
+# on the real model; a wrong dose is not a typo, so the dash is swapped first.
+RE_NUM_DASH = re.compile(r'(?<=\d)\s*[\u2010-\u2015]\s*(?=\d)')
+
+
+def plain_dashes(text):
+    return RE_NUM_DASH.sub('-', text)
 
 
 def translatable(text):

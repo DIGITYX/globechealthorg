@@ -193,3 +193,30 @@ checklist,চেকলিস্ট,चेकलिस्ट
 ward round,ওয়ার্ড রাউন্ড,वार्ड राउंड
 shift,শিফট,शिफ्ट
 chart,চার্ট,चार्ट
+# Found by reading Unit 1 - Intravenous Therapy in Bengali: "solution" had
+# become the word for solving a problem, "redness" the word for nurturing,
+# "mobilising" the word for struggling, and "in date" its own opposite.
+solution,দ্রবণ,घोल
+solutions,দ্রবণ,घोल
+normal saline,নরমাল স্যালাইন,नॉर्मल सेलाइन
+saline,স্যালাইন,सेलाइन
+redness,লালচে ভাব,लालिमा
+mobilise,চলাফেরা করানো,चलना-फिरना कराना
+mobilising,চলাফেরা করানো,चलना-फिरना कराना
+mobilisation,চলাফেরা করানো,चलना-फिरना कराना
+mobilization,চলাফেরা করানো,चलना-फिरना कराना
+in date,মেয়াদের মধ্যে,तारीख के भीतर
+blood sugar,রক্তে শর্করা,रक्त शर्करा
+blood products,রক্তজাত উপাদান,रक्त उत्पाद
+sodium,সোডিয়াম,सोडियम
+potassium,পটাসিয়াম,पोटैशियम
+chloride,ক্লোরাইড,क्लोराइड
+dextrose,ডেক্সট্রোজ,डेक्सट्रोज
+albumin,অ্যালবুমিন,एल्ब्यूमिन
+colloid,কলয়েড,कोलॉइड
+colloids,কলয়েড,कोलॉइड
+crystalloid,ক্রিস্টালয়েড,क्रिस्टलॉइड
+plasma,প্লাজমা,प्लाज्मा
+drip,ড্রিপ,ड्रिप
+infusion pump,ইনফিউশন পাম্প,इन्फ्यूजन पंप
+clamp,ক্ল্যাম্প,क्लैंप

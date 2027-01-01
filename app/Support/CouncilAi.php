@@ -181,7 +181,10 @@ final class CouncilAi
             return null;
         }
         $model = (string) self::model();
-        $cacheKey = 'council-ai:' . sha1(self::provider() . '|' . $model . '|' . $question . '|' . $records);
+        $system = self::system();
+        // The instructions are part of the key: change them and yesterday's
+        // answers must not be served for the next twelve hours.
+        $cacheKey = 'council-ai:' . sha1(self::provider() . '|' . $model . '|' . sha1($system) . '|' . $question . '|' . $records);
         $hit = Cache::get($cacheKey);
         if (is_array($hit)) {
             return $hit;
@@ -191,7 +194,7 @@ final class CouncilAi
         }
 
         try {
-            $text = self::call($model, self::system(), self::user($question, $records));
+            $text = self::call($model, $system, self::user($question, $records));
             $out = self::parse($text);
             if ($out !== null) {
                 Cache::put($cacheKey, $out, now()->addHours(self::CACHE_HOURS));

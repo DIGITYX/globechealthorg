@@ -158,7 +158,7 @@
                 <select name="model" class="form-select">
                     <option value="">@if($ai['recommended']){{ 'Pick for me (now: ' . $ai['recommended'] . ')' }}@else&mdash; Choose a model &mdash;@endif</option>
                     @foreach($ai['models'] as $m)
-                        <option value="{{ $m }}" @selected(old('model', $ai['chosen']) === $m)>{{ $m }}@if($m === $ai['recommended']) &mdash; recommended@endif</option>
+                        <option value="{{ $m }}" @selected(old('model', $ai['chosen']) === $m)>{{ $m }}@if($m === $ai['recommended']) &mdash; recommended @endif</option>
                     @endforeach
                 </select>
             @else

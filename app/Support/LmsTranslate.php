@@ -177,7 +177,16 @@ class LmsTranslate
      *
      * @return array{0: string, 1: int, 2: int} [text, kept, lost]
      */
-    public static function restore(string $text, array $map): array
+    /**
+     * How each language writes a placeholder out when it does not keep it:
+     * "GX90Z" comes back from Bengali as "জিএক্স৯০জেড". [prefix, suffix, digits]
+     */
+    private const TOKEN_SHAPE = [
+        'bn' => ['জিএক্স', 'জেড', '০১২৩৪৫৬৭৮৯'],
+        'hi' => ['जीएक्स', 'जेड', '०१२३४५६७८९'],
+    ];
+
+    public static function restore(string $text, array $map, string $lang = ''): array
     {
         $seen = $map['#'] ?? [];
         unset($map['#']);
@@ -191,8 +200,43 @@ class LmsTranslate
             // that is gibberish on the page, so the reader is told how many.
             $lost += max(0, (int) ($seen[$token] ?? $n) - $n);
         }
+        if ($lost > 0 && isset(self::TOKEN_SHAPE[$lang])) {
+            [$text, $back] = self::unmangle($text, $map, $lang);
+            $kept += $back;
+            $lost = max(0, $lost - $back);
+        }
 
         return [$text, $kept, $lost];
+    }
+
+    /**
+     * Puts back the placeholders the model wrote out in its own letters. The
+     * number inside survives the transliteration, so each one can be matched to
+     * its own term instead of being left as gibberish on a student's page. Any
+     * case ending the language added after it ("রোগী" + "কে") is kept.
+     *
+     * @return array{0: string, 1: int} [text, how many were put back]
+     */
+    private static function unmangle(string $text, array $map, string $lang): array
+    {
+        [$prefix, $suffix, $digits] = self::TOKEN_SHAPE[$lang];
+        $back = 0;
+        $text = (string) preg_replace_callback(
+            '/' . preg_quote($prefix, '/') . '([' . $digits . ']+)' . preg_quote($suffix, '/') . '/u',
+            function ($m) use ($map, $digits, &$back) {
+                $n = strtr($m[1], array_combine(preg_split('//u', $digits, -1, PREG_SPLIT_NO_EMPTY), str_split('0123456789')));
+                $term = $map['GX' . $n . 'Z'] ?? null;
+                if ($term === null) {
+                    return $m[0];
+                }
+                $back++;
+
+                return $term;
+            },
+            $text
+        );
+
+        return [$text, $back];
     }
 
     /** Units with no fresh copy in one of $langs; $ids limits it to those units. */
@@ -291,8 +335,8 @@ class LmsTranslate
             [$body, $map] = self::protect((string) $m->body, $gloss);
             $bodyOut = self::ask($w, ['id' => $m->id, 'lang' => $lang, 'text' => $body]);
             $titleOut = self::ask($w, ['id' => $m->id, 'lang' => $lang, 'text' => (string) $m->title]);
-            [$bodyText, $kept, $lost] = self::restore((string) $bodyOut['text'], $map);
-            $titleText = self::restore((string) $titleOut['text'], $map)[0];
+            [$bodyText, $kept, $lost] = self::restore((string) $bodyOut['text'], $map, $lang);
+            $titleText = self::restore((string) $titleOut['text'], $map, $lang)[0];
         } catch (Throwable $e) {
             self::store($m->id, $lang, [
                 'source_hash' => $job['hash'], 'engine' => self::ENGINES[$engine], 'status' => 'failed',

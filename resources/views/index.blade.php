@@ -378,11 +378,16 @@
             <div class="path-card">
                 <div class="pc-icon"><i class="bi bi-shield-check"></i></div>
                 <h3>Verify</h3>
-                <p>Check that a certificate, mark sheet or enrollment is genuine.</p>
+                <p>Check that a certificate, mark sheet, result, enrollment, Fellowship or study centre is genuine.</p>
                 <ul>
-                    <li><a href="{{ route('verify-landing') }}">Verify a document <i class="bi bi-arrow-right"></i></a></li>
-                    <li><a href="{{ route('enrollment-verification') }}">Enrollment verification <i class="bi bi-arrow-right"></i></a></li>
-                    <li><a href="{{ route('become-a-member') }}">Become a member <i class="bi bi-arrow-right"></i></a></li>
+                    {{-- Every check the Council publishes, gathered in one place. An
+                         employer or an embassy should not have to hunt through the menu. --}}
+                    <li><a href="{{ route('verify-landing') }}">Certificate or mark sheet <i class="bi bi-arrow-right"></i></a></li>
+                    <li><a href="{{ route('enrollment-verification') }}">Enrollment number <i class="bi bi-arrow-right"></i></a></li>
+                    <li><a href="{{ route('public-result') }}">Examination result <i class="bi bi-arrow-right"></i></a></li>
+                    <li><a href="{{ route('fellowship-verify') }}">Fellowship <i class="bi bi-arrow-right"></i></a></li>
+                    <li><a href="{{ route('membership-verify') }}">Membership <i class="bi bi-arrow-right"></i></a></li>
+                    <li><a href="{{ route('affiliated-institutes') }}">Study centre <i class="bi bi-arrow-right"></i></a></li>
                 </ul>
             </div>
         </div>

@@ -40,21 +40,17 @@ class AnalyticsService
             }
             [$courseCol] = ExamModeService::COURSE_COLS[$source];
             $cols = array_unique(array_merge([$courseCol . ' as _course', $instCol . ' as _centre'], PortalAccess::columns($source)));
-            $q = DB::table($table)->whereNotNull($enrollCol)->where($enrollCol, '!=', '');
+            // Students with no enrollment number yet are NOT dropped. A centre's
+            // admission is an admission the day it is entered; leaving those rows
+            // out made a whole intake disappear from "Admissions by month"
+            // (fourteen July-2026 students showed the month as empty). They are
+            // counted separately instead, and drawn as their own bar, so the month
+            // is visible without the enrolled figures overstating anything.
+            $q = DB::table($table);
             if ($centre !== null) {
                 $q->where($instCol, $centre);
             }
-            try {
-                $waiting = DB::table($table)
-                    ->where(fn ($w) => $w->whereNull($enrollCol)->orWhere($enrollCol, ''))
-                    ->when($centre !== null, fn ($w) => $w->where($instCol, $centre))
-                    ->count();
-                if ($waiting > 0) {
-                    $this->awaitingEnrollment[$source] = $waiting;
-                }
-            } catch (Throwable $e) {
-                report($e);
-            }
+            $cols[] = $enrollCol . ' as _enroll';
             try {
                 foreach ($q->get($cols) as $r) {
                     $adm = null;
@@ -62,8 +58,13 @@ class AnalyticsService
                         $adm = PortalAccess::admissionFromRow($source, $r);
                     } catch (Throwable $e) {
                     }
+                    $enrolled = trim((string) ($r->_enroll ?? '')) !== '';
+                    if (!$enrolled) {
+                        $this->awaitingEnrollment[$source] = ($this->awaitingEnrollment[$source] ?? 0) + 1;
+                    }
                     $rows[] = [
                         'source' => $source, 'channel' => $channel,
+                        'enrolled' => $enrolled,
                         'course' => trim((string) $r->_course) ?: 'Unknown',
                         'centre' => trim((string) $r->_centre) ?: 'Head office',
                         'month' => $adm ? $adm->format('Y-m') : null,
@@ -109,24 +110,31 @@ class AnalyticsService
         for ($m = $start->copy(); $m->lte($end); $m->addMonth()) {
             $labels[$m->format('Y-m')] = $m->format('M y');
         }
-        $byMonth = $students->whereNotNull('month')->countBy('month');
-        $inRange = $students->filter(fn ($s) => $s['month'] && isset($labels[$s['month']]));
+        // Enrolled students drive every figure that existed before, so no number
+        // on the dashboard changes. The ones still waiting for an enrollment
+        // number get their own series beside them.
+        $enrolled = $students->where('enrolled', true);
+        $waiting = $students->where('enrolled', false);
+        $byMonth = $enrolled->whereNotNull('month')->countBy('month');
+        $byMonthWaiting = $waiting->whereNotNull('month')->countBy('month');
+        $inRange = $enrolled->filter(fn ($s) => $s['month'] && isset($labels[$s['month']]));
         $prevStart = $start->copy()->subMonths($months)->format('Y-m');
-        $prev = $students->filter(fn ($s) => $s['month'] && $s['month'] >= $prevStart && $s['month'] < $start->format('Y-m'))->count();
+        $prev = $enrolled->filter(fn ($s) => $s['month'] && $s['month'] >= $prevStart && $s['month'] < $start->format('Y-m'))->count();
 
         $out = [
             'labels' => array_values($chartLabels),
             'admissions' => array_map(fn ($k) => (int) ($byMonth[$k] ?? 0), array_keys($chartLabels)),
+            'admissions_waiting' => array_map(fn ($k) => (int) ($byMonthWaiting[$k] ?? 0), array_keys($chartLabels)),
             'kpi' => [
-                'students' => $students->count(),
+                'students' => $enrolled->count(),
                 'admitted_in_period' => $inRange->count(),
                 'admitted_prev_period' => $prev,
-                'courses_running' => $students->pluck('course')->unique()->count(),
-                'centres_active' => $students->where('channel', 'centre')->pluck('centre')->unique()->count(),
+                'courses_running' => $enrolled->pluck('course')->unique()->count(),
+                'centres_active' => $enrolled->where('channel', 'centre')->pluck('centre')->unique()->count(),
             ],
-            'by_course' => $this->top($inRange->isEmpty() ? $students : $inRange, 'course', 10),
-            'by_centre' => $this->top($inRange->isEmpty() ? $students : $inRange, 'centre', 10),
-            'by_channel' => $students->countBy('channel')->mapWithKeys(fn ($n, $k) => [self::CHANNEL_LABELS[$k] ?? $k => $n])->all(),
+            'by_course' => $this->top($inRange->isEmpty() ? $enrolled : $inRange, 'course', 10),
+            'by_centre' => $this->top($inRange->isEmpty() ? $enrolled : $inRange, 'centre', 10),
+            'by_channel' => $enrolled->countBy('channel')->mapWithKeys(fn ($n, $k) => [self::CHANNEL_LABELS[$k] ?? $k => $n])->all(),
             'awaiting_enrollment' => array_sum($this->awaitingEnrollment),
             'awaiting_enrollment_by_source' => $this->awaitingEnrollment,
         ];

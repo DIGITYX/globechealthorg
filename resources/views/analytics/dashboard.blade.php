@@ -49,14 +49,15 @@
 
 <div class="row g-3">
     <div class="col-lg-8"><div class="an-card"><h2>Admissions by month</h2><div class="an-scroll"><div class="an-chart"><canvas id="an-adm"></canvas></div></div>
-        <p class="small text-muted mb-0 mt-2">Every month on record, whatever the period above says — scroll sideways for the earlier years. Month = the student's batch month and session, not the day the record was entered. A student with no enrollment number yet is not counted here.</p>
+        <p class="small text-muted mb-0 mt-2">Every month on record, whatever the period above says — scroll sideways for the earlier years. Month = the student's batch month and session, not the day the record was entered.</p>
         @if(!empty($d['awaiting_enrollment']))
             <div class="alert alert-warning small mb-0 mt-2 py-2">
                 <i class="bi bi-exclamation-triangle me-1"></i>
-                <strong>{{ number_format($d['awaiting_enrollment']) }}</strong>
-                student{{ $d['awaiting_enrollment'] == 1 ? '' : 's' }} entered but not yet given an enrollment number, so
-                {{ $d['awaiting_enrollment'] == 1 ? 'it is' : 'they are' }} missing from this chart and from every figure above.
-                Give the enrollment numbers and the month fills in.
+                The orange part of each bar is <strong>{{ number_format($d['awaiting_enrollment']) }}</strong>
+                student{{ $d['awaiting_enrollment'] == 1 ? '' : 's' }} a study centre has entered who
+                {{ $d['awaiting_enrollment'] == 1 ? 'has' : 'have' }} not been given an enrollment number yet.
+                {{ $d['awaiting_enrollment'] == 1 ? 'It is' : 'They are' }} on the chart but not in the figures above.
+                Give the enrollment numbers and they move across.
             </div>
         @endif</div></div>
     <div class="col-lg-4"><div class="an-card"><h2>Admission channel</h2><div class="an-chart"><canvas id="an-ch"></canvas></div></div></div>
@@ -114,8 +115,18 @@
         }, 0);
     }
     var money = { ticks: { precision: 0, callback: function (v) { return '₹' + Number(v).toLocaleString('en-IN'); } } };
-    make('an-adm', { type: 'bar', data: { labels: D.labels, datasets: [{ label: 'Admissions', data: D.admissions, backgroundColor: brand, borderRadius: 6 }] },
-        options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } } });
+    // Two bars a month, stacked: students who have an enrollment number, and
+    // students a centre has entered who are still waiting for one. The second
+    // bar exists because leaving those students out made whole months read zero.
+    var admWaiting = D.admissions_waiting || [];
+    var hasWaiting = admWaiting.some(function (v) { return Number(v) > 0; });
+    var admSets = [{ label: 'Admissions', data: D.admissions, backgroundColor: brand, borderRadius: 4 }];
+    if (hasWaiting) {
+        admSets.push({ label: 'Entered, awaiting enrollment number', data: admWaiting, backgroundColor: '#F39A2B', borderRadius: 4 });
+    }
+    make('an-adm', { type: 'bar', data: { labels: D.labels, datasets: admSets },
+        options: { plugins: { legend: { display: hasWaiting, position: 'bottom' } },
+            scales: { x: { stacked: true }, y: { stacked: true, beginAtZero: true, ticks: { precision: 0 } } } } });
     make('an-ch', { type: 'doughnut', data: { labels: Object.keys(D.by_channel), datasets: [{ data: Object.values(D.by_channel), backgroundColor: palette }] },
         options: { plugins: { legend: { position: 'bottom' } }, cutout: '62%' } });
     function hbar(id, obj) {

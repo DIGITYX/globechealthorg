@@ -10423,8 +10423,16 @@ class AdminController extends Controller
                 $query->whereYear('updated_at', $monthParts[0])
                       ->whereMonth('updated_at', $monthParts[1]);
             }
-        } elseif (!$request->filled('month') || $request->month === '') {
-            // Default: show current month only
+        } elseif ((!$request->filled('month') || $request->month === '')
+                  && strtolower((string) $request->status) !== 'pending') {
+            // Default: show the current month only.
+            //
+            // NEVER for pending. A pending queue that hides anything not touched
+            // this month empties itself at midnight on the 1st: fourteen students
+            // a centre entered in December 2026 vanished from Admission Pending
+            // on 1 January 2027 and looked deleted. Work still waiting to be
+            // approved must stay on screen however old it is; "which month" is a
+            // question about approved and rejected records, not about pending ones.
             $query->whereYear('updated_at', now()->year)
                   ->whereMonth('updated_at', now()->month);
         }

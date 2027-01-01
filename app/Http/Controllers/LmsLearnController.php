@@ -30,7 +30,7 @@ class LmsLearnController extends Controller
         return view('lms.learn.index', compact('student', 'courses'));
     }
 
-    public function course(int $id, ?int $lessonId = null)
+    public function course(Request $request, int $id, ?int $lessonId = null)
     {
         $student = $this->student();
         if (!$student) {
@@ -68,10 +68,17 @@ class LmsLearnController extends Controller
             ? DB::table('lms_submissions')->where('lms_lesson_id', $current->id)->where('student_source', $student['source'])->where('enrollment_no', $student['enrollment_no'])->first()
             : null;
 
+        // Read it in your own language, where the council has checked and published
+        // one. Unchecked translations are never offered here.
+        $translations = $current->material_id ? \App\Support\LmsTranslate::available((int) $current->material_id) : [];
+        $lang = (string) $request->query('lang', '');
+        $translation = $translations[$lang] ?? null;
+
         return view('lms.learn.course', [
             'student' => $student, 'course' => $course, 'modules' => $modules, 'byModule' => $byModule, 'done' => $done,
             'current' => $current, 'prev' => $ordered[$i - 1] ?? null, 'next' => $ordered[$i + 1] ?? null,
             'total' => $ordered->count(), 'completed' => $done->count(), 'quiz' => $quiz, 'submission' => $submission,
+            'translations' => $translations, 'lang' => $translation ? $lang : '', 'translation' => $translation,
         ]);
     }
 

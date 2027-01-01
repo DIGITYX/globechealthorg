@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Services\ExamModeService;
 use App\Support\FeeAutoOpen;
+use App\Support\LmsTranslate;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -72,7 +74,11 @@ class StudyMaterialController extends Controller
         $counts = DB::table('lms_lessons as l')->join('lms_modules as m', 'm.id', '=', 'l.lms_module_id')->whereIn('m.lms_course_id', $ids)->where('l.is_published', true)
             ->groupBy('m.lms_course_id')->selectRaw('m.lms_course_id id, COUNT(*) lessons, SUM(l.material_id IS NOT NULL) material')->get()->keyBy('id');
 
-        return view('lms.study.index', ['actor' => $actor, 'courses' => $courses, 'counts' => $counts]);
+        // Regional languages: only the admin decides what students may read, so
+        // only the admin is shown how far the checking has got.
+        $languages = $actor['type'] === 'admin' ? LmsTranslate::progress() : [];
+
+        return view('lms.study.index', ['actor' => $actor, 'courses' => $courses, 'counts' => $counts, 'languages' => $languages]);
     }
 
     /** The lesson's material and the reader's name, after checking the admin / centre may open this course. */
@@ -99,7 +105,7 @@ class StudyMaterialController extends Controller
         return \App\Support\LmsMedia::pdf($m, $reader);
     }
 
-    public function course(int $id, ?int $lessonId = null)
+    public function course(Request $request, int $id, ?int $lessonId = null)
     {
         $actor = $this->actor();
         $course = $this->courses($actor)->firstWhere('id', $id);
@@ -113,7 +119,39 @@ class StudyMaterialController extends Controller
         abort_unless($current, 404);
         $i = $ordered->search(fn ($l) => $l->id === $current->id);
 
+        // The admin sees every finished translation, checked or not, because the
+        // admin is the one who checks them. A centre sees only what students see.
+        $translations = $current->material_id
+            ? LmsTranslate::available((int) $current->material_id, $actor['type'] !== 'admin')
+            : [];
+        $lang = (string) $request->query('lang', '');
+        $translation = $translations[$lang] ?? null;
+
         return view('lms.study.course', ['actor' => $actor, 'course' => $course, 'modules' => $modules, 'byModule' => $byModule,
-            'current' => $current, 'prev' => $ordered[$i - 1] ?? null, 'next' => $ordered[$i + 1] ?? null]);
+            'current' => $current, 'prev' => $ordered[$i - 1] ?? null, 'next' => $ordered[$i + 1] ?? null,
+            'translations' => $translations, 'lang' => $translation ? $lang : '', 'translation' => $translation]);
+    }
+
+    /**
+     * Publish a translation for students, or withdraw it. Admin only: a centre
+     * may read the material but does not decide what the whole council shows.
+     */
+    public function translationPublish(Request $request, int $id, int $lessonId, string $lang)
+    {
+        abort_unless(Auth::guard('admin')->check(), 403);
+        abort_unless(isset(LmsTranslate::LANGS[$lang]), 404);
+        [$material] = $this->lessonFor($id, $lessonId);
+        abort_unless($material, 404);
+
+        $publish = $request->input('action') !== 'withdraw';
+        $by = 'Admin · ' . (Auth::guard('admin')->user()->name ?? 'Head office');
+        if (!LmsTranslate::approve((int) $material->id, $lang, $by, $publish)) {
+            return back()->with('failed', 'That translation has not been made yet.');
+        }
+        $name = LmsTranslate::LANGS[$lang];
+
+        return back()->with('success', $publish
+            ? "Published. Students of this course can now read this unit in $name."
+            : "Withdrawn. Students no longer see the $name version of this unit.");
     }
 }

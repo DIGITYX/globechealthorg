@@ -1204,6 +1204,8 @@ Route::controller(\App\Http\Controllers\StudyMaterialController::class)->group(f
     Route::get("study-material/{id}/lesson/{lessonId}", "course")->whereNumber(['id', 'lessonId'])->name("study-material-lesson");
     Route::get("study-material/{id}/lesson/{lessonId}/lecture/{kind}", "lecture")->whereNumber(['id', 'lessonId'])->whereIn('kind', ['audio', 'video', 'poster'])->name("study-material-lecture");
     Route::get("study-material/{id}/lesson/{lessonId}/notes.pdf", "notesPdf")->whereNumber(['id', 'lessonId'])->name("study-material-pdf")->middleware('throttle:30,1');
+    // Regional-language copies: the admin reads one and decides whether students may.
+    Route::post("study-material/{id}/lesson/{lessonId}/translation/{lang}", "translationPublish")->whereNumber(['id', 'lessonId'])->whereAlpha('lang')->name("study-material-translation-publish");
 });
 // LMS — students ("My Learning").
 Route::middleware(\App\Http\Middleware\EnsurePortalActive::class)->controller(\App\Http\Controllers\LmsLearnController::class)->group(function () {

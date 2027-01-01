@@ -413,6 +413,64 @@ class LmsTranslate
             ->first(['title', 'body', 'lang', 'translated_at', 'checked_by']);
     }
 
+    /**
+     * One row whether or not it has been checked — for the panel, which is where
+     * a person reads it and decides. Students go through text() instead.
+     */
+    public static function row(int $materialId, string $lang): ?object
+    {
+        if (!isset(self::LANGS[$lang])) {
+            return null;
+        }
+
+        return DB::table('lms_material_translations')
+            ->where(['material_id' => $materialId, 'lang' => $lang, 'status' => 'ready'])
+            ->first();
+    }
+
+    /**
+     * The languages a unit can be read in, in LANGS order.
+     * $published only = what a student would be offered.
+     *
+     * @return array<string, object> lang => row
+     */
+    public static function available(int $materialId, bool $publishedOnly = true): array
+    {
+        $rows = DB::table('lms_material_translations')
+            ->where('material_id', $materialId)->where('status', 'ready')
+            ->when($publishedOnly, fn ($q) => $q->where('is_published', true))
+            ->get()->keyBy('lang');
+        $out = [];
+        foreach (array_keys(self::LANGS) as $lang) {
+            if ($rows->has($lang)) {
+                $out[$lang] = $rows->get($lang);
+            }
+        }
+
+        return $out;
+    }
+
+    /**
+     * Publish a checked translation, or withdraw one. Who checked it and when is
+     * recorded, because a machine translation of medical notes is only as good as
+     * the person who read it.
+     */
+    public static function approve(int $materialId, string $lang, string $by, bool $publish): bool
+    {
+        $row = self::row($materialId, $lang);
+        if (!$row) {
+            return false;
+        }
+        DB::table('lms_material_translations')->where('id', $row->id)->update([
+            'is_published' => $publish,
+            'checked_by' => $publish ? mb_substr($by, 0, 190) : null,
+            'checked_at' => $publish ? now() : null,
+            'updated_at' => now(),
+        ]);
+
+        return true;
+    }
+
     /** What is done, per language: for the command's --status and the panel. */
     public static function progress(): array
     {

@@ -95,8 +95,25 @@
                             </div>
                         @elseif($current->material_id)
                             <x-lms-material-style />
+                            @if($translations)
+                                {{-- Read this unit in your own language. Only versions the
+                                     council has read and published appear here. --}}
+                                <nav class="lp-langs" aria-label="Language">
+                                    <a href="{{ route('learn-lesson', [$course['id'], $current->id]) }}" @if(!$lang) aria-current="page" @endif>English</a>
+                                    @foreach($translations as $code => $row)
+                                        <a href="{{ route('learn-lesson', [$course['id'], $current->id]) }}?lang={{ $code }}" @if($lang === $code) aria-current="page" @endif>{{ \App\Support\LmsTranslate::LANGS[$code] }}</a>
+                                    @endforeach
+                                </nav>
+                            @endif
+                            @if($translation)
+                                <div class="lp-text lp-material" lang="{{ $lang }}">
+                                    <p class="lp-trans-note"><i class="bi bi-translate me-1" aria-hidden="true"></i>Translated for the council and read by a person before it was published. Your exam is set from the English version — open the English tab to check a term.</p>
+                                    {!! \App\Support\LmsMaterials::html($translation->body) !!}
+                                </div>
+                            @else
                             <x-lms-lecture :lesson="$current" :course-id="$course['id']" route="learn" />
                             <div class="lp-text lp-material">{!! \App\Support\LmsMaterials::html($current->body) !!}</div>
+                            @endif
                         @else
                             <div class="lp-text">@foreach(preg_split("/\R{2,}/", trim((string) $current->body)) as $para)<p>{!! nl2br(e($para)) !!}</p>@endforeach</div>
                         @endif
@@ -166,6 +183,12 @@
         #lms-player .lp-pdf { height: min(78vh, 900px); background: #f4f4f4; }
         #lms-player .lp-video iframe, #lms-player .lp-pdf iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
         #lms-player .lp-text { font-size: 16px; line-height: 1.75; color: #2b1a1a; max-width: 75ch; }
+        #lms-player .lp-langs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+        #lms-player .lp-langs a { font-size: 13px; font-weight: 700; padding: 5px 14px; border-radius: 999px; text-decoration: none;
+            border: 1px solid rgba({{ brand_rgb('primary', '122,2,2') }},.25); color: {{ brand('primary', '#7A0202') }}; }
+        #lms-player .lp-langs a:hover, #lms-player .lp-langs a:focus-visible { background: rgba({{ brand_rgb('primary', '122,2,2') }},.07); }
+        #lms-player .lp-langs a[aria-current="page"] { background: {{ brand('primary', '#7A0202') }}; color: #fff; border-color: transparent; }
+        #lms-player .lp-trans-note { font-size: 13px; color: #6b5b5b; background: {{ brand('soft', '#F9EFC8') }}; border-radius: 8px; padding: 8px 12px; margin-bottom: 14px; }
         #lms-player .lp-link { display: flex; gap: 14px; align-items: center; padding: 18px; border: 1px dashed #d9c48f; border-radius: 12px; background: #fffdf6; }
         #lms-player .lp-link > i { font-size: 34px; color: {{ brand('primary', '#7a0202') }}; }
         #lms-player .lp-actions { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 18px; padding-top: 14px; border-top: 1px solid #f0e3c4; }

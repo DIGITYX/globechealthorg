@@ -28,6 +28,34 @@
             </div>
         @endif
     </div>
+    @if($languages)
+        {{-- Regional languages. The count that matters is "checked": a translation
+             nobody has read is not shown to a student, however many are made. --}}
+        <div class="pp-card mt-3">
+            <h2>Regional languages</h2>
+            <p class="small text-muted">
+                The study notes are translated on this server, offline and free. <strong>Nothing reaches a student until somebody who reads
+                the language has read the unit and published it</strong> — open a unit, pick the language at the top of it, read it, then press
+                "Publish for students". Machine translation of medical notes is a draft, not a finished book.
+            </p>
+            <div class="table-responsive">
+                <table class="table table-sm align-middle mb-0">
+                    <thead><tr><th>Language</th><th class="text-end">Translated</th><th class="text-end">Checked &amp; published</th><th class="text-end">Still to check</th><th class="text-end">Units with a term to fix</th></tr></thead>
+                    <tbody>
+                        @foreach($languages as $code => $l)
+                            <tr>
+                                <td>{{ $l['label'] }}</td>
+                                <td class="text-end">{{ number_format($l['ready']) }} <span class="text-muted">/ {{ number_format($l['units']) }}</span></td>
+                                <td class="text-end">{{ number_format($l['published']) }}</td>
+                                <td class="text-end">{{ number_format(max(0, $l['ready'] - $l['published'])) }}</td>
+                                <td class="text-end">{{ number_format($l['terms_lost']) }}</td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    @endif
     <script>
         (function () {
             var f = document.getElementById('sm-filter');

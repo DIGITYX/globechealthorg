@@ -9,6 +9,11 @@
         .sm-nav a[aria-current="page"] { background: {{ brand('primary', '#7A0202') }}; color: #fff; }
         .sm-plain { font-size: 16px; line-height: 1.75; max-width: 80ch; }
         .sm-body { user-select: none; -webkit-user-select: none; }
+        .sm-langs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+        .sm-langs a { font-size: 13px; font-weight: 700; padding: 4px 12px; border-radius: 999px; text-decoration: none;
+            border: 1px solid rgba({{ brand_rgb('primary', '122,2,2') }},.25); color: {{ brand('primary', '#7A0202') }}; }
+        .sm-langs a[aria-current="page"] { background: {{ brand('primary', '#7A0202') }}; color: #fff; border-color: transparent; }
+        .sm-langs .sm-unchecked::after { content: " • not checked"; font-weight: 500; opacity: .75; }
         @media (max-width: 991.98px) { .sm-wrap { grid-template-columns: 1fr; } .sm-nav { position: static; max-height: 300px; } }
     </style>
     <div class="sm-wrap">
@@ -34,8 +39,53 @@
                 <p><a href="{{ $current->url }}" target="_blank" rel="noopener">Open the link <i class="bi bi-box-arrow-up-right"></i></a></p>
             @endif
             @if($current->material_id)
+                @if($translations)
+                    {{-- Which language this unit can be read in. The admin sees the
+                         ones still to be checked too, marked as such. --}}
+                    <nav class="sm-langs" aria-label="Language">
+                        <a href="{{ route('study-material-lesson', [$course->id, $current->id]) }}" @if(!$lang) aria-current="page" @endif>English</a>
+                        @foreach($translations as $code => $row)
+                            <a class="{{ $row->is_published ? '' : 'sm-unchecked' }}"
+                               href="{{ route('study-material-lesson', [$course->id, $current->id]) }}?lang={{ $code }}"
+                               @if($lang === $code) aria-current="page" @endif>{{ \App\Support\LmsTranslate::LANGS[$code] }}</a>
+                        @endforeach
+                    </nav>
+                @endif
+                @if($translation)
+                    @if($actor['type'] === 'admin')
+                        <div class="alert {{ $translation->is_published ? 'alert-success' : 'alert-warning' }} small py-2">
+                            <div class="d-flex flex-wrap align-items-center gap-2 justify-content-between">
+                                <div>
+                                    @if($translation->is_published)
+                                        <i class="bi bi-check-circle me-1" aria-hidden="true"></i>
+                                        <strong>Students can read this.</strong>
+                                        Checked by {{ $translation->checked_by }}@if($translation->checked_at) on {{ \Illuminate\Support\Carbon::parse($translation->checked_at)->timezone('Asia/Kolkata')->format('d M Y') }}@endif.
+                                    @else
+                                        <i class="bi bi-exclamation-triangle me-1" aria-hidden="true"></i>
+                                        <strong>Not checked yet — students cannot see this.</strong>
+                                        Made by the offline translator, so read it before publishing.
+                                    @endif
+                                    @if($translation->terms_lost)
+                                        <br><i class="bi bi-dot" aria-hidden="true"></i>{{ $translation->terms_lost }} healthcare term{{ $translation->terms_lost == 1 ? '' : 's' }} came back in the wrong letters somewhere in this unit — look for odd words such as "জিএক্স".
+                                    @endif
+                                </div>
+                                <form method="POST" action="{{ route('study-material-translation-publish', [$course->id, $current->id, $lang]) }}"
+                                      onsubmit="return confirm('{{ $translation->is_published ? 'Withdraw this translation from students?' : 'You have read this translation and it is fit for students?' }}')">
+                                    @csrf
+                                    <input type="hidden" name="action" value="{{ $translation->is_published ? 'withdraw' : 'publish' }}">
+                                    <button class="btn btn-sm {{ $translation->is_published ? 'btn-outline-secondary' : 'btn-brand' }}" type="submit">
+                                        {{ $translation->is_published ? 'Withdraw' : 'Publish for students' }}
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    @endif
+                    <h3 class="h5 mb-3">{{ $translation->title }}</h3>
+                    {!! \App\Support\LmsMaterials::html($translation->body) !!}
+                @else
                 <x-lms-lecture :lesson="$current" :course-id="$course->id" route="study-material" />
                 {!! \App\Support\LmsMaterials::html($current->body) !!}
+                @endif
             @elseif(trim((string) $current->body) !== '')
                 <div class="sm-plain">@foreach(preg_split("/\R{2,}/", trim((string) $current->body)) as $para)<p>{!! nl2br(e($para)) !!}</p>@endforeach</div>
             @endif

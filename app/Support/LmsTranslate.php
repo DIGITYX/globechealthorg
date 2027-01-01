@@ -101,8 +101,12 @@ class LmsTranslate
         foreach ($glossary as $term => $to) {
             $token = 'GX' . (++$n) . 'Z';
             $hit = false;
+            // A term written with a capital is an abbreviation and is matched as
+            // written: case-insensitive, WHO also swallowed the "who" in "the one
+            // who notices", and the sentence came back with WHO standing in it.
+            $flags = preg_match('/\p{Lu}/u', $term) ? 'u' : 'iu';
             $text = (string) preg_replace_callback(
-                '/(?<![\p{L}\p{N}])' . preg_quote($term, '/') . '(?![\p{L}\p{N}])/iu',
+                '/(?<![\p{L}\p{N}])' . preg_quote($term, '/') . '(?![\p{L}\p{N}])/' . $flags,
                 function () use (&$hit, $token) {
                     $hit = true;
 
@@ -286,7 +290,7 @@ class LmsTranslate
         try {
             $hello = self::ask($w, 'PING', 900);
             if (empty($hello['ready'])) {
-                throw new \RuntimeException('worker did not come up');
+                throw new \RuntimeException('worker did not come up: ' . self::stderr($w));
             }
         } catch (Throwable $e) {
             self::stop($w);
@@ -324,7 +328,7 @@ class LmsTranslate
         }
         $r = json_decode(trim((string) $out), true);
         if (!is_array($r) || empty($r['ok'])) {
-            throw new \RuntimeException((string) ($r['error'] ?? 'the translation worker failed') . ' ' . self::stderr($w));
+            throw new \RuntimeException(trim((string) ($r['error'] ?? 'the translation worker failed') . ' ' . self::stderr($w)));
         }
 
         return $r;

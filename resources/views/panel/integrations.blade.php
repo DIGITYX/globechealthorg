@@ -129,7 +129,7 @@
         number, email or phone number is ever included. Leave this off and nothing leaves the server.
     </p>
     <p class="mb-2">Status:
-        @if($ai['on'])<span class="badge bg-success-subtle text-success">On &middot; {{ \App\Support\CouncilAi::PROVIDERS[$ai['provider']] }} &middot; model {{ $ai['model'] }} &middot; key {{ $ai['key'] }}</span>
+        @if($ai['on'])<span class="badge bg-success-subtle text-success">On &middot; {{ \App\Support\CouncilAi::PROVIDERS[$ai['provider']] }} &middot; model {{ $ai['model'] }}@unless($ai['chosen']) (picked for you){{-- --}}@endunless &middot; key {{ $ai['key'] }}</span>
         @elseif($ai['provider'] && $ai['key'])<span class="badge bg-warning text-dark">Key saved &mdash; choose a model below</span>
         @else<span class="badge bg-secondary-subtle text-secondary">Off &mdash; answering from the records alone</span>@endif
     </p>
@@ -140,7 +140,7 @@
             <li><b>Google Gemini:</b> open <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>, sign in with the institute&rsquo;s Google account, and press <b>Create API key</b>. Copy it.</li>
             <li><b>Or Groq:</b> open <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a>, sign up free, and press <b>Create API Key</b>. Copy it.</li>
             <li>Choose that provider below, paste the key and save. The Council&rsquo;s own account should own the key &mdash; a key borrowed from someone else stops working the day they delete it.</li>
-            <li>The model list is then read from the provider itself, so it is always the models your account may use. Pick a <b>flash</b> or <b>lite</b> one: those are the free, fast ones. Save again.</li>
+            <li>That is enough &mdash; the assistant starts working at once, on the cheapest suitable model your account has. To choose a different one, use the dropdown: the list is read from the provider itself, so it is always what your account may actually use. A <b>flash</b> or <b>lite</b> model is the free, fast choice; the image, audio and tts ones in the list cannot answer a question.</li>
         </ol>
         <p class="small text-muted mb-0">Both providers cap how much is free. The assistant answers at most {{ \App\Support\CouncilAi::PER_HOUR }} new questions an hour and remembers each answer for {{ \App\Support\CouncilAi::CACHE_HOURS }} hours, so a busy day cannot run up a bill. Past the cap it quietly goes back to answering from the records.</p>
     </details>
@@ -156,13 +156,13 @@
         <div class="col-md-4"><label class="form-label small mb-0">Model</label>
             @if($ai['models'])
                 <select name="model" class="form-select">
-                    <option value="">&mdash; Choose a model &mdash;</option>
+                    <option value="">@if($ai['recommended']){{ 'Pick for me (now: ' . $ai['recommended'] . ')' }}@else&mdash; Choose a model &mdash;@endif</option>
                     @foreach($ai['models'] as $m)
-                        <option value="{{ $m }}" @selected(old('model', $ai['model']) === $m)>{{ $m }}</option>
+                        <option value="{{ $m }}" @selected(old('model', $ai['chosen']) === $m)>{{ $m }}@if($m === $ai['recommended']) &mdash; recommended@endif</option>
                     @endforeach
                 </select>
             @else
-                <input type="text" name="model" class="form-control" value="{{ old('model', $ai['model']) }}" placeholder="Save the key first" spellcheck="false">
+                <input type="text" name="model" class="form-control" value="{{ old('model', $ai['chosen']) }}" placeholder="Save the key first" spellcheck="false">
             @endif
         </div>
         <div class="col-12 mt-2"><button class="btn" style="background:{{ brand('primary', '#7A0202') }};color:{{ brand('accent', '#FBD13A') }};font-weight:600">Save</button></div>

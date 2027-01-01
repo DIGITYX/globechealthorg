@@ -22,7 +22,8 @@ class IntegrationsController extends Controller
                 'test' => \App\Support\Razorpay::testMode(), 'url' => route('rzp-webhook'), 'result' => session('rzp_test')],
             'ts' => ['site' => \App\Support\Turnstile::siteKey(), 'own' => \App\Support\Turnstile::ownKeys(), 'active' => \App\Support\Turnstile::active(),
                 'broken' => \App\Support\Turnstile::brokenReason(), 'secret' => AppSecrets::hint('turnstile_secret_key'), 'result' => session('ts_test')],
-            'ai' => ['provider' => CouncilAi::provider(), 'key' => AppSecrets::hint('council_ai_key'), 'model' => CouncilAi::model(),
+            'ai' => ['provider' => CouncilAi::provider(), 'key' => AppSecrets::hint('council_ai_key'),
+                'model' => CouncilAi::model(), 'chosen' => CouncilAi::chosenModel(), 'recommended' => CouncilAi::recommended(),
                 'models' => CouncilAi::models(), 'problem' => CouncilAi::modelProblem(), 'on' => CouncilAi::enabled()],
             'tenant' => (bool) brand_tenant(),
         ]);
@@ -68,11 +69,16 @@ class IntegrationsController extends Controller
         $this->audit('admin.integrations.assistant_ai_saved', ['provider' => $data['provider']]);
 
         $models = CouncilAi::models(true);
-        $msg = $models === []
-            ? 'Saved, but the provider did not accept that key - the assistant keeps answering from the Council\'s records alone until it does.'
-            : (CouncilAi::enabled()
-                ? 'Saved. The assistant now writes its answers with ' . CouncilAi::PROVIDERS[$data['provider']] . ', using only the Council\'s records.'
-                : 'Key accepted. Now choose a model below and save again.');
+        if ($models === []) {
+            $msg = 'Saved, but the provider did not accept that key - the assistant keeps answering from the Council\'s records alone until it does.';
+        } elseif (!CouncilAi::enabled()) {
+            $msg = 'Key accepted, but none of the models this account can use is suitable. Choose one below and save again.';
+        } else {
+            $msg = 'Saved. The assistant now writes its answers with ' . CouncilAi::PROVIDERS[$data['provider']]
+                . ', using only the Council\'s records'
+                . (CouncilAi::chosenModel() ? '' : ', on ' . CouncilAi::model() . ' - the cheapest suitable model on this account')
+                . '.';
+        }
 
         return redirect()->route('admin-integrations')->withFragment('assistant-ai')->with('success', $msg);
     }

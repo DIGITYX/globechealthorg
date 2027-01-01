@@ -39,11 +39,64 @@ final class CouncilAi
         return isset(self::PROVIDERS[(string) $p]) ? (string) $p : null;
     }
 
+    /**
+     * The model to use: the office's choice, or a sensible free one from the
+     * provider's own list when they have saved a key but not yet picked.
+     * Without this, a saved key sits there doing nothing.
+     */
     public static function model(): ?string
     {
         $m = trim((string) AppSecrets::get('council_ai_model'));
 
+        return $m === '' ? self::recommended() : $m;
+    }
+
+    /** What the office actually chose, or null. Used by the panel's dropdown. */
+    public static function chosenModel(): ?string
+    {
+        $m = trim((string) AppSecrets::get('council_ai_model'));
+
         return $m === '' ? null : $m;
+    }
+
+    /**
+     * The cheapest capable text model the account can use.
+     *
+     * Names are read from the provider, never assumed. Preview, image, audio,
+     * tts and embedding variants are dropped: several of them accept the same
+     * call and then answer with something that is not an answer. Among what is
+     * left, "lite" is preferred over "flash", and the highest version wins -
+     * a newer lite model is both cheaper and better than an older one.
+     */
+    public static function recommended(): ?string
+    {
+        $usable = array_values(array_filter(self::models(), function ($m) {
+            $m = strtolower($m);
+            if (!str_contains($m, 'flash') && !str_contains($m, 'lite') && !str_contains($m, 'instant')) {
+                return false;
+            }
+
+            return !preg_match('/image|audio|tts|vision|embed|guard|live|realtime|preview|exp|thinking|search/', $m);
+        }));
+        if ($usable === []) {
+            return null;
+        }
+        usort($usable, function ($a, $b) {
+            $rank = fn ($m) => str_contains(strtolower($m), 'lite') ? 0 : 1;
+            if ($rank($a) !== $rank($b)) {
+                return $rank($a) <=> $rank($b);
+            }
+            // Highest version number first: "3.5" beats "2.5".
+            $ver = function ($m) {
+                preg_match('/(\d+(?:\.\d+)?)/', $m, $x);
+
+                return (float) ($x[1] ?? 0);
+            };
+
+            return $ver($b) <=> $ver($a);
+        });
+
+        return $usable[0];
     }
 
     private static function key(): ?string

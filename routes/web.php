@@ -1460,6 +1460,9 @@ Route::get("downloads", [\App\Http\Controllers\DownloadsController::class, "inde
 Route::get("downloads/{id}/file", [\App\Http\Controllers\DownloadsController::class, "file"])
     ->whereNumber("id")->middleware("throttle:60,1")->name("download-file");
 
+// How to pay: the Council's own channels and bank details, in one public place.
+Route::get("pay-online", [\App\Http\Controllers\PaymentInfoController::class, "index"])->name("pay-online");
+
 // Reporting a fake centre, a fake document or money the Council never asked for.
 Route::get("report-fraud", [\App\Http\Controllers\FraudReportController::class, "form"])->name("report-fraud");
 Route::post("report-fraud", [\App\Http\Controllers\FraudReportController::class, "store"])

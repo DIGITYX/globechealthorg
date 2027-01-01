@@ -169,6 +169,10 @@ class AssistantService
             $lines[] = '- Total fees: ' . ((float) $c->academic_total_fees > 0 ? "\u{20B9}" . number_format((float) $c->academic_total_fees, 2) : 'not recorded');
             if ($intl = \App\Support\IntlFee::forCourse($c)) {
                 $lines[] = '- Fees for students outside India (twice the Indian fee): ' . $intl;
+            } elseif (!\App\Support\IntlFee::appliesTo($c->department)) {
+                // Without this the sheet is simply silent about it, and a student
+                // outside India is left thinking a figure is being withheld.
+                $lines[] = '- There is no separate fee for students outside India on this course. The fee above is the only fee.';
             }
             if ((float) $c->academic_admission_fees > 0) {
                 $lines[] = '- Admission fees: ' . "\u{20B9}" . number_format((float) $c->academic_admission_fees, 2);
@@ -318,6 +322,8 @@ class AssistantService
             $points[] = 'Total fees: ₹' . number_format((float) $course->academic_total_fees, 2);
             if ($intl = \App\Support\IntlFee::forCourse($course)) {
                 $points[] = 'Total fees for students outside India: ' . $intl . ' (twice the Indian fee)';
+            } elseif (!\App\Support\IntlFee::appliesTo($course->department)) {
+                $points[] = 'Students outside India pay the same fee for this course - there is no separate international fee';
             }
         }
         if ((float) $course->academic_admission_fees > 0) {

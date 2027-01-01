@@ -245,7 +245,7 @@ cyanosis,সায়ানোসিস,सायनोसिस
 confusion,বিভ্রান্তি,भ्रम
 # Found by reading Unit 4 - Catheters, Tubes and Stomas in Bengali, where
 # meatal hygiene had become "meat hygiene", a kink in the tube had become
-# zinc, and "below the pubis" had become "below the breast".
+# zinc, and "lower abdominal pain" had become "pain below the breast".
 meatal hygiene,মূত্রনালির মুখের পরিচ্ছন্নতা,मूत्रमार्ग के मुख की सफाई
 meatus,মূত্রনালির মুখ,मूत्रमार्ग का मुख
 kink,মোচড়,मोड़
@@ -254,7 +254,9 @@ suppository,সাপোজিটরি,सपोसिटरी
 suppositories,সাপোজিটরি,सपोसिटरी
 enema,এনিমা,एनिमा
 urinary tract,মূত্রনালি,मूत्र मार्ग
-pubis,,
+lower abdominal,তলপেটের,निचले पेट का
+lower abdomen,তলপেট,निचला पेट
+abdominal,পেটের,पेट का
 abdomen,পেট,पेट
 irritate,জ্বালা ধরানো,जलन पैदा करना
 porridge-like,পায়েসের মতো,दलिया जैसा

@@ -239,6 +239,36 @@ class LmsTranslate
         return [$text, $back];
     }
 
+    /**
+     * Two tidy-ups on the finished text, per language.
+     *
+     * 1. Bengali writes no vowel before this case ending: when a term ending in
+     *    a vowel is put back, "রোগী" + "ের" joins as "রোগীের", which should be
+     *    "রোগীর". The combination is ungrammatical in Bengali, so the repair is
+     *    safe anywhere in the text, not only where a term went back.
+     * 2. Numbers are written in the language's own digits, because the model
+     *    mixes them: "১-৪ লিটার/মিনিট" on one row and "5-10" on the next. A run
+     *    of digits touching a Latin letter is left alone, so SpO2, NEWS2 and
+     *    COVID-19 keep their own spelling.
+     */
+    public static function tidy(string $text, string $lang): string
+    {
+        if (!isset(self::TOKEN_SHAPE[$lang])) {
+            return $text;
+        }
+        if ($lang === 'bn') {
+            // vowel + "ের" (U+09C7 U+09B0) -> vowel + "র"
+            $text = (string) preg_replace('/([\x{09BE}-\x{09CC}\x{0985}-\x{0994}\x{09DF}])\x{09C7}\x{09B0}/u', '${1}র', $text);
+        }
+        $digits = self::TOKEN_SHAPE[$lang][2];
+
+        return (string) preg_replace_callback(
+            '/(?<![A-Za-z0-9])(?<![A-Za-z]-)[0-9]+(?![A-Za-z])/u',
+            fn ($m) => strtr($m[0], array_combine(str_split('0123456789'), preg_split('//u', $digits, -1, PREG_SPLIT_NO_EMPTY))),
+            $text
+        );
+    }
+
     /** Units with no fresh copy in one of $langs; $ids limits it to those units. */
     public static function pending(array $langs, bool $force = false, array $ids = [])
     {
@@ -336,7 +366,8 @@ class LmsTranslate
             $bodyOut = self::ask($w, ['id' => $m->id, 'lang' => $lang, 'text' => $body]);
             $titleOut = self::ask($w, ['id' => $m->id, 'lang' => $lang, 'text' => (string) $m->title]);
             [$bodyText, $kept, $lost] = self::restore((string) $bodyOut['text'], $map, $lang);
-            $titleText = self::restore((string) $titleOut['text'], $map, $lang)[0];
+            $bodyText = self::tidy($bodyText, $lang);
+            $titleText = self::tidy(self::restore((string) $titleOut['text'], $map, $lang)[0], $lang);
         } catch (Throwable $e) {
             self::store($m->id, $lang, [
                 'source_hash' => $job['hash'], 'engine' => self::ENGINES[$engine], 'status' => 'failed',

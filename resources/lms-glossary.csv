@@ -220,3 +220,24 @@ plasma,প্লাজমা,प्लाज्मा
 drip,ড্রিপ,ड्रिप
 infusion pump,ইনফিউশন পাম্প,इन्फ्यूजन पंप
 clamp,ক্ল্যাম্প,क्लैंप
+# Found by reading Unit 3 - Respiratory Care in Bengali, where cardiac arrest
+# had become "heart disease", secretions "a river current", and a mask the
+# kind worn as a disguise.
+cardiac arrest,হৃদস্পন্দন বন্ধ হওয়া,हृदय गति रुकना
+incentive spirometry,ইনসেনটিভ স্পাইরোমেট্রি,इंसेंटिव स्पाइरोमेट्री
+spirometry,স্পাইরোমেট্রি,स्पाइरोमेट्री
+pursed lips,কুঁচকানো ঠোঁট,सिकुड़े होंठ
+wheeze,সাঁই সাঁই শব্দ,घरघराहट
+wheezing,সাঁই সাঁই শব্দ,घरघराहट
+secretions,শ্লেষ্মা,स्राव
+secretion,ক্ষরণ,स्राव
+drowsy,ঝিমুনি ভাব,उनींदा
+drowsiness,ঝিমুনি,उनींदापन
+saturation,স্যাচুরেশন,सैचुरेशन
+work of breathing,শ্বাস নিতে পরিশ্রম,साँस लेने का प्रयास
+mask,মাস্ক,मास्क
+nebuliser,নেবুলাইজার,नेबुलाइज़र
+tracheostomy,ট্র্যাকিওস্টোমি,ट्रेकियोस्टोमी
+stridor,স্ট্রাইডর,स्ट्राइडर
+cyanosis,সায়ানোসিস,सायनोसिस
+confusion,বিভ্রান্তি,भ्रम

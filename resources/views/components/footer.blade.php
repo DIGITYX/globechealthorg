@@ -77,6 +77,10 @@
                                     <a href="{{ trim((string) ($footerLink['body'] ?? '')) !== '' ? $footerLink['body'] : 'javascript:void(0)' }}" @if(trim((string) ($footerLink['body'] ?? '')) !== '') target="_blank" @endif class="text-light">{{ $footerLink['title'] ?? $footerCfg['nav'] }}</a>
                                 </li>
                                 @endforeach
+                                {{-- Fixed, not office-managed: these two are services of the
+                                     Council, not pages whose wording changes. --}}
+                                <li class="fze text-capitalize mt-2"><a href="{{ route('downloads') }}" class="text-light">Downloads</a></li>
+                                <li class="fze text-capitalize"><a href="{{ route('report-fraud') }}" class="text-light">Report fraud</a></li>
                             </ul>
                         </div>
                     </div>

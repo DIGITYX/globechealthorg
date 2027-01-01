@@ -910,6 +910,21 @@ Route::controller(\App\Http\Controllers\IntegrationsController::class)->prefix("
     Route::post("assistant-ai", "saveAi")->middleware("throttle:10,1")->name("admin-integrations-assistant-ai");
 });
 
+// Office: the downloads library and the fraud reports. Nothing is deleted in
+// either - a file is switched off and a report is closed with a finding.
+Route::controller(\App\Http\Controllers\DownloadsController::class)->prefix("admin/downloads")->middleware("auth:admin")->group(function () {
+    Route::get("/", "manage")->name("admin-downloads");
+    Route::post("/", "save")->name("admin-downloads-save");
+    Route::post("{id}", "save")->whereNumber("id")->name("admin-downloads-save-one");
+    Route::post("{id}/toggle", "toggle")->whereNumber("id")->name("admin-downloads-toggle");
+});
+
+Route::controller(\App\Http\Controllers\FraudReportController::class)->prefix("admin/fraud-reports")->middleware("auth:admin")->group(function () {
+    Route::get("/", "manage")->name("admin-fraud-reports");
+    Route::post("{id}/status", "setStatus")->whereNumber("id")->name("admin-fraud-report-status");
+    Route::get("{id}/evidence", "evidence")->whereNumber("id")->name("admin-fraud-report-evidence");
+});
+
 // Online payments (Razorpay): centre wallet top-up, student portal activation.
 Route::controller(\App\Http\Controllers\RazorpayController::class)->group(function () {
     Route::post("pay/wallet/order", "walletOrder")->middleware(["auth:center", "throttle:10,1"])->name("rzp-wallet-order");
@@ -1438,6 +1453,17 @@ Route::get("result", [\App\Http\Controllers\PublicResultController::class, "inde
 Route::post("result", [\App\Http\Controllers\PublicResultController::class, "check"])->middleware("throttle:10,1")->name("public-result-check");
 Route::get("videos", [HomeController::class, "videos"])->name("youtube-videos");
 Route::get("contact-us", [HomeController::class, "ContactUs"])->name("contact-us");
+
+// Downloads library. The file is served by the controller, not by its storage URL,
+// so a withdrawn file stops being reachable and each download is counted.
+Route::get("downloads", [\App\Http\Controllers\DownloadsController::class, "index"])->name("downloads");
+Route::get("downloads/{id}/file", [\App\Http\Controllers\DownloadsController::class, "file"])
+    ->whereNumber("id")->middleware("throttle:60,1")->name("download-file");
+
+// Reporting a fake centre, a fake document or money the Council never asked for.
+Route::get("report-fraud", [\App\Http\Controllers\FraudReportController::class, "form"])->name("report-fraud");
+Route::post("report-fraud", [\App\Http\Controllers\FraudReportController::class, "store"])
+    ->middleware("throttle:5,10")->name("report-fraud-store");
 Route::post("contact-message", [HomeController::class, "StoreContactMessage"])->name("save-contact-message")->middleware("throttle:10,1");
 Route::get("careers", [HomeController::class, "Careers"])->name("careers");
 Route::post("career-application", [HomeController::class, "StoreCareerApplication"])->name("save-career-application")->middleware("throttle:10,1");

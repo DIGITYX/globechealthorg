@@ -152,6 +152,8 @@
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-aha-edge-content"><i class="bi bi-stars me-2"></i>aha edge</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-landing-statistics"><i class="bi bi-bar-chart me-2"></i>landing statistics</li>
             <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-bank-details-content"><i class="bi bi-bank me-2"></i>bank details</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-exam" data-oe-url="{{ route('admin-downloads') }}"><i class="bi bi-download me-2"></i>downloads (brochures, forms, circulars)</li>
+            <li class="list-group-item bg-transparent fze main-font font-500 text-capitalize nav-online-exam" data-oe-url="{{ route('admin-fraud-reports') }}"><i class="bi bi-exclamation-octagon me-2"></i>fraud reports</li>
         </ul>
     </div>
 

@@ -322,16 +322,32 @@ class LmsTranslate
         }
         fflush($w['pipes'][0]);
         stream_set_timeout($w['pipes'][1], $timeout);
-        $out = fgets($w['pipes'][1]);
-        if ($out === false || trim((string) $out) === '') {
-            throw new \RuntimeException('no answer from the translation worker: ' . self::stderr($w));
-        }
-        $r = json_decode(trim((string) $out), true);
-        if (!is_array($r) || empty($r['ok'])) {
-            throw new \RuntimeException(trim((string) ($r['error'] ?? 'the translation worker failed') . ' ' . self::stderr($w)));
+        // The libraries write the odd line of their own to stdout - on the very
+        // first run, while they set their folders up - so anything that is not
+        // one of our JSON answers is stepped over rather than read as the answer.
+        $noise = [];
+        for ($i = 0; $i < 200; $i++) {
+            $out = fgets($w['pipes'][1]);
+            if ($out === false) {
+                break;
+            }
+            $out = trim((string) $out);
+            if ($out === '') {
+                continue;
+            }
+            $r = json_decode($out, true);
+            if (is_array($r) && array_key_exists('ok', $r)) {
+                if (empty($r['ok'])) {
+                    throw new \RuntimeException(trim((string) ($r['error'] ?? 'the translation worker failed') . ' ' . self::stderr($w)));
+                }
+
+                return $r;
+            }
+            $noise[] = $out;
         }
 
-        return $r;
+        throw new \RuntimeException(trim('no answer from the translation worker: '
+            . implode(' / ', array_slice($noise, -3)) . ' ' . self::stderr($w)));
     }
 
     private static function stderr(array $w): string

@@ -49,7 +49,7 @@
                         <div class="mt-lg-5">
                             <div class="card border-0">
                                 <div class="card-body">
-                                    <img loading="lazy" decoding="async" src="/assets/images/stock/decision-concepts-with-businessman-holding-notrpaper-b-table.jpg" alt="" class="four-img">
+                                    <img loading="lazy" decoding="async" src="/assets/images/stock/people-with-laptops-office_23-2147656717.jpg" alt="" class="four-img">
                                 </div>
                             </div>
                             <div class="card border-0">

@@ -107,7 +107,7 @@
         }
 
         #student-success-story .container-fluid {
-            background-image: url('/assets/images/stock/business-success-gesture-people-concept-silhouette-happy-bus.jpg');
+            background-image: url('/assets/images/stock/students-working-study-group_23-2149281141.jpg');
             background-repeat: no-repeat;
             background-size: cover;
         }

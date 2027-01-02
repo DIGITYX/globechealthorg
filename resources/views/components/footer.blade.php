@@ -132,6 +132,17 @@
                 <x-digityx-credit variant="dark" />
                 <h6 class="fze text-capitalize text-light">copyright @ 2017-{{ date('Y') }}, {{ org_name('globe allied healthcare skill council') }}, all rights reserved</h6>
             </div>
+            {{-- Freepik's Free Licence asks for a credit wherever its images are
+                 used. The stock photographs on the About-us pages are ours to
+                 serve but not ours to own, so the credit belongs here, on every
+                 page, rather than on one page a reader may never open. No
+                 text-capitalize: the name is Freepik, not FreePik. --}}
+            <div class="col-md-12 text-center pb-3 px-3">
+                <small class="text-light opacity-75" style="font-size: .72rem;">
+                    Some photographs on this site are stock images from
+                    <a href="https://www.freepik.com" class="text-light" rel="noopener nofollow" target="_blank">Freepik</a>.
+                </small>
+            </div>
         </div>
     </div>
 </footer>

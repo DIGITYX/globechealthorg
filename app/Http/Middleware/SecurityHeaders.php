@@ -43,17 +43,27 @@ class SecurityHeaders
             }
         }
 
-        // Point reading agents at /llms.txt (RFC 8288). Only on public HTML
-        // pages: an asset, a JSON endpoint or a panel page has no use for it,
-        // and a header on every response is noise on the wire.
+        // Point reading agents at /llms.txt (RFC 8288). Only on a public page:
+        // an asset, a JSON endpoint or a panel page has no use for it, and a
+        // header on every response is noise on the wire.
+        //
+        // Markdown counts as a public page too. This middleware is global, so on
+        // the way out it runs AFTER the web group - by then MarkdownRepresentation
+        // may already have swapped the body, and a text/html-only test would drop
+        // the header from exactly the answer an agent is reading.
+        $type = (string) $response->headers->get('Content-Type');
+        $isHtml = str_contains($type, 'text/html');
+        $isMarkdown = str_contains($type, 'text/markdown');
         if (!$response->headers->has('Link')
-            && str_contains((string) $response->headers->get('Content-Type'), 'text/html')
+            && ($isHtml || $isMarkdown)
             && !$request->is('admin', 'admin/*', 'institute', 'institute/*', 'panel/*', 'platform', 'platform/*', 'api/*')) {
             $response->headers->set('Link', implode(', ', [
                 '<' . url('llms.txt') . '>; rel="alternate"; type="text/plain"; title="llms.txt"',
-                // The same URL also answers with Markdown when asked for it, so
-                // an agent does not have to guess (see MarkdownRepresentation).
-                '<' . $request->url() . '>; rel="alternate"; type="text/markdown"; title="Markdown"',
+                // The other representation of this very URL, so an agent (or a
+                // browser coming the other way) does not have to guess it exists.
+                $isMarkdown
+                    ? '<' . $request->url() . '>; rel="alternate"; type="text/html"; title="HTML"'
+                    : '<' . $request->url() . '>; rel="alternate"; type="text/markdown"; title="Markdown"',
             ]));
         }
 

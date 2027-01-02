@@ -246,16 +246,25 @@ class MarkdownRepresentation
 
                 case 'strong': case 'b':
                     $text = $this->inlineTrim($child->textContent);
+                    if ($text !== '') {
+                        $this->gap($out);
+                    }
                     $out .= $text === '' ? '' : '**' . $text . '**';
                     break;
 
                 case 'em': case 'i':
                     $text = $this->inlineTrim($child->textContent);
+                    if ($text !== '') {
+                        $this->gap($out);
+                    }
                     $out .= $text === '' ? '' : '*' . $text . '*';
                     break;
 
                 case 'code': case 'kbd': case 'samp':
                     $text = $this->inlineTrim($child->textContent);
+                    if ($text !== '') {
+                        $this->gap($out);
+                    }
                     $out .= $text === '' ? '' : '`' . $text . '`';
                     break;
 
@@ -276,13 +285,18 @@ class MarkdownRepresentation
                     break;
 
                 case 'a':
-                    $out .= $this->link($child, $request);
+                    $rendered = $this->link($child, $request);
+                    if ($rendered !== '') {
+                        $this->gap($out);
+                        $out .= $rendered;
+                    }
                     break;
 
                 case 'img':
                     $src = $this->absolute($child->getAttribute('src'), $request);
                     $alt = $this->inlineTrim($child->getAttribute('alt'));
                     if ($src !== '') {
+                        $this->gap($out);
                         $out .= '![' . $alt . '](' . $src . ')';
                     }
                     break;
@@ -317,6 +331,20 @@ class MarkdownRepresentation
                 default:
                     $this->walk($child, $out, $request);
             }
+        }
+    }
+
+    /**
+     * A space before inline syntax glued to the previous word.
+     *
+     * The fact strips on a course page are <span>Total fees</span><strong>
+     * 10,000</strong> with no whitespace between them, which would come out as
+     * "Total fees**10,000**" - one run-on word to a reader.
+     */
+    private function gap(string &$out): void
+    {
+        if ($out !== '' && preg_match('/[^\s]$/u', $out)) {
+            $out .= ' ';
         }
     }
 

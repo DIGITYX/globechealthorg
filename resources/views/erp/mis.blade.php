@@ -106,7 +106,7 @@
         }
         if (window.Chart) { draw(); return; }
         var s = document.createElement('script');
-        s.src = 'https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js';
+        s.src = '/lib/chart/4.4.1/chart.umd.min.js';
         s.onload = draw;
         document.head.appendChild(s);
     })();

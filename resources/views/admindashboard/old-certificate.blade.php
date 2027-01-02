@@ -307,7 +307,6 @@
   <button onclick="downloadImage()" class="btn btn-success">⬇️ Download</button>
 </div>
 
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
 <script src="https://html2canvas.hertzen.com/dist/html2canvas.js"></script>
 <script>
 function printCertificate() {

@@ -8348,20 +8348,17 @@ class AdminController extends Controller
         }
         $status->save();
 
-        // Auto-generate ID card (non-blocking - won't fail approval).
-        // Skipped for no-syllabus departments — they have no id card flow.
-        if ($centerDeptHasSyllabus) {
-            try {
-                $idCardService = new \App\Services\IdCardService();
-                $idCardPath = $idCardService->generateForStudent($status);
-                if ($idCardPath) {
-                    $status->id_card_path = $idCardPath;
-                    $status->save();
-                }
-            } catch (\Exception $e) {
-                \Log::warning('Auto ID card generation failed: ' . $e->getMessage());
-            }
-        }
+        // There used to be an "auto-generate ID card" step here. It screenshotted
+        // the idcard.student-id-card view with Browsershot into a JPEG at
+        // id_card_path - using a hard-coded Windows Chrome path, on a Linux
+        // server with no browser installed. So it failed on every approval,
+        // swallowed the error, and left id_card_path empty: 0 of 14 rows have
+        // one. Nothing ever read the column either. The real ID card is the same
+        // view rendered live by StudentPortalController::idCard() and the
+        // admin-id-card routes, through StudentDocumentService::issueIdCard(),
+        // which is called just below. Removed rather than repaired: installing a
+        // browser to make a picture of a page the site already serves buys
+        // nothing.
 
         // Freeze the current sign/stamp for the student's ID card at approval time.
         if (!empty($status->applicant_enrollment_no)) {

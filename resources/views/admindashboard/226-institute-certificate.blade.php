@@ -9,8 +9,6 @@
 
     <link href="/lib/bootstrap/5.3.3/bootstrap.min.css" rel="stylesheet">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="/lib/fonts/fonts.css" rel="stylesheet">
     <style type="text/css">
         @media print {

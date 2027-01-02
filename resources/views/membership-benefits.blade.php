@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Membership Benefits | {{ org_name('Globe Allied Healthcare Skill Council') }}</title>
 <meta name="description" content="Explore the benefits of {{ org_short('GAHSC') }} membership: networking, knowledge sharing, skill development, community engagement and recognition.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="/lib/fonts/fonts.css" rel="stylesheet">
 <link rel="stylesheet" href="{{ asset('assets/css/membership.css') }}">
 </head>

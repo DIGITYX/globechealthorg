@@ -24,7 +24,7 @@
         <div class="container-fluid">
             <div class="row m-5 align-items-center">
                 <div class="col-md-6">
-                    <img loading="lazy" decoding="async" src="https://img.freepik.com/free-photo/standard-quality-control-collage_23-2149631009.jpg?t=st=1743505299~exp=1743508899~hmac=4e72ae65a2167ce30e6035c55ae731807650bf3aebba28d23b5d976b0ff4d900&w=900" alt="" class="single-img px-3">
+                    <img loading="lazy" decoding="async" src="/assets/images/stock/standard-quality-control-collage_23-2149631009.jpg" alt="" class="single-img px-3">
                 </div>
                 <div class="col-md-6 px-3">
                     <h1 class="main-font fw-bold text-uppercase fze-4 pb-3">{{ $qp['intro']['title'] ?? ('Quality Policy of ' . org_name('Globe Allied Healthcare Skill Council') . '') }}</h1>
@@ -46,7 +46,7 @@
                     <div class="card border-0 h-100" style="background-color: #fff;">
                         <div class="card-body">
                             <div class="d-flex justify-content-center align-items-center">
-                                <img loading="lazy" decoding="async" src="https://img.freepik.com/free-photo/standard-quality-control-collage-concept_23-2149595838.jpg?t=st=1743505098~exp=1743508698~hmac=708b4abe435b6397ffb4937f8e9f1fd0a417fec28ab5570a171755b839cb1989&w=996" alt="" class="three-img rounded-circle">
+                                <img loading="lazy" decoding="async" src="/assets/images/stock/standard-quality-control-collage-concept_23-2149595838.jpg" alt="" class="three-img rounded-circle">
                             </div>
                             <h1 class="main-font fw-bold text-center fze-1 pb-3">{{ $qp['points']['items'][0]['title'] ?? 'Skill-Based Learning' }}</h1>
                             <p class="main-font fze pb-3">{{ $qp['points']['items'][0]['text'] ?? 'Ensure industry-aligned curriculum that focuses on practical, hands-on training. Regular updates to course content based on advancements in medical science and technology.' }}</p>
@@ -57,7 +57,7 @@
                     <div class="card border-0 h-100" style="background-color: #fff;">
                         <div class="card-body">
                             <div class="d-flex justify-content-center align-items-center">
-                                <img loading="lazy" decoding="async" src="https://img.freepik.com/free-photo/front-view-business-man-looking-charts_23-2148763828.jpg?t=st=1743505273~exp=1743508873~hmac=9455fbae601ec67c37abe9a59fa474dbd870115f6422f584460129f37d9c30f5&w=996" alt="" class="three-img rounded-circle">
+                                <img loading="lazy" decoding="async" src="/assets/images/stock/front-view-business-man-looking-charts_23-2148763828.jpg" alt="" class="three-img rounded-circle">
                             </div>
                             <h1 class="main-font fw-bold text-uppercase fze-1 pb-3 text-center">{{ $qp['points']['items'][1]['title'] ?? 'Expert Faculty' }}</h1>
                             <p class="main-font fze pb-3">{{ $qp['points']['items'][1]['text'] ?? 'Engage highly qualified medical educators and industry experts. Continuous professional development for trainers to maintain teaching excellence.' }}</p>
@@ -68,7 +68,7 @@
                     <div class="card border-0 h-100" style="background-color: #fff;">
                         <div class="card-body">
                             <div class="d-flex justify-content-center align-items-center">
-                                <img loading="lazy" decoding="async" src="https://img.freepik.com/free-photo/standard-quality-control-collage_23-2149631009.jpg?t=st=1743505299~exp=1743508899~hmac=4e72ae65a2167ce30e6035c55ae731807650bf3aebba28d23b5d976b0ff4d900&w=900" alt="" class="three-img rounded-circle">
+                                <img loading="lazy" decoding="async" src="/assets/images/stock/standard-quality-control-collage_23-2149631009.jpg" alt="" class="three-img rounded-circle">
                             </div>
                             <h1 class="main-font fw-bold text-uppercase fze-1 pb-3 text-center">{{ $qp['points']['items'][2]['title'] ?? 'Modern Training Facilities' }}</h1>
                             <p class="main-font fze pb-3">{{ $qp['points']['items'][2]['text'] ?? 'Provide modern training facilities, including simulation labs, medical equipment, and e-learning platforms. Maintain hygienic, safe, and well-equipped learning environments.' }}</p>
@@ -79,7 +79,7 @@
                     <div class="card border-0 h-100" style="background-color: #fff;">
                         <div class="card-body">
                             <div class="d-flex justify-content-center align-items-center">
-                                <img loading="lazy" decoding="async" src="https://img.freepik.com/free-photo/standard-quality-control-collage-concept_23-2149595838.jpg?t=st=1743505098~exp=1743508698~hmac=708b4abe435b6397ffb4937f8e9f1fd0a417fec28ab5570a171755b839cb1989&w=996" alt="" class="three-img rounded-circle">
+                                <img loading="lazy" decoding="async" src="/assets/images/stock/standard-quality-control-collage-concept_23-2149595838.jpg" alt="" class="three-img rounded-circle">
                             </div>
                             <h1 class="main-font fw-bold text-center fze-1 pb-3">{{ $qp['points']['items'][3]['title'] ?? 'Continuous Improvement' }}</h1>
                             <p class="main-font fze pb-3">{{ $qp['points']['items'][3]['text'] ?? 'Implement a quality management system (QMS) for regular audits and improvements. Gather student feedback and employer insights to enhance training effectiveness.' }}</p>
@@ -90,7 +90,7 @@
                     <div class="card border-0 h-100" style="background-color: #fff;">
                         <div class="card-body">
                             <div class="d-flex justify-content-center align-items-center">
-                                <img loading="lazy" decoding="async" src="https://img.freepik.com/free-photo/front-view-business-man-looking-charts_23-2148763828.jpg?t=st=1743505273~exp=1743508873~hmac=9455fbae601ec67c37abe9a59fa474dbd870115f6422f584460129f37d9c30f5&w=996" alt="" class="three-img rounded-circle">
+                                <img loading="lazy" decoding="async" src="/assets/images/stock/front-view-business-man-looking-charts_23-2148763828.jpg" alt="" class="three-img rounded-circle">
                             </div>
                             <h1 class="main-font fw-bold text-uppercase fze-1 pb-3 text-center">{{ $qp['points']['items'][4]['title'] ?? 'Regulatory Compliance' }}</h1>
                             <p class="main-font fze pb-3">{{ $qp['points']['items'][4]['text'] ?? 'Adhere to national healthcare education standards and regulatory requirements. Maintain compliance with health and safety protocols for practical training.' }}</p>
@@ -101,7 +101,7 @@
                     <div class="card border-0 h-100" style="background-color: #fff;">
                         <div class="card-body">
                             <div class="d-flex justify-content-center align-items-center">
-                                <img loading="lazy" decoding="async" src="https://img.freepik.com/free-photo/standard-quality-control-collage_23-2149631009.jpg?t=st=1743505299~exp=1743508899~hmac=4e72ae65a2167ce30e6035c55ae731807650bf3aebba28d23b5d976b0ff4d900&w=900" alt="" class="three-img rounded-circle">
+                                <img loading="lazy" decoding="async" src="/assets/images/stock/standard-quality-control-collage_23-2149631009.jpg" alt="" class="three-img rounded-circle">
                             </div>
                             <h1 class="main-font fw-bold text-uppercase fze-1 pb-3 text-center">{{ $qp['points']['items'][5]['title'] ?? 'Ethical & Professional Values' }}</h1>
                             <p class="main-font fze pb-3">{{ $qp['points']['items'][5]['text'] ?? 'Promote a culture of integrity, responsibility, and patient safety. Emphasize professional ethics and compassionate healthcare practices.' }}</p>
@@ -149,7 +149,7 @@
         }
 
         #quality-policy .container-fluid {
-            background-image: url("https://img.freepik.com/free-photo/front-view-business-man-looking-charts_23-2148763828.jpg?t=st=1743505273~exp=1743508873~hmac=9455fbae601ec67c37abe9a59fa474dbd870115f6422f584460129f37d9c30f5&w=996");
+            background-image: url("/assets/images/stock/front-view-business-man-looking-charts_23-2148763828.jpg");
             background-size: cover;
             background-repeat: no-repeat;
         }

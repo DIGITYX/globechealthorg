@@ -6,7 +6,6 @@
 <title>Employer Registration | {{ org_name('Globe Allied Healthcare Skill Council') }}</title>
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <meta name="description" content="Register your organisation with {{ org_short('GAHSC') }} for recruitment, internships, industry interaction, skill development and professional networking.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="/lib/fonts/fonts.css" rel="stylesheet">
 <style>
 :root{--maroon:#7a0000;--maroon-d:#4d0000;--green:#4cb54c;--green-d:#2f7d32;--orange:#f59e2c;--gold:#d9a441;--cream:#fffdee;--ink:#2a1d1d;--muted:#6f5f5f;--line:#f0e3cf;--r:22px;--shadow:0 16px 44px rgba(122,0,0,.12)}

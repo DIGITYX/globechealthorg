@@ -9,7 +9,7 @@
     <title>{{ $title ?? 'Platform' }} · Institute Platform</title>
     <link href="/lib/bootstrap/5.3.3/bootstrap.min.css" rel="stylesheet">
     <link href="/lib/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="/lib/fonts/fonts-extra.css" rel="stylesheet">
     <style>
         :root { --pf-ink: #0f172a; --pf-muted: #64748b; --pf-line: #e2e8f0; --pf-bg: #f6f7fb; --pf-brand: #4338ca; --pf-brand-2: #6366f1; }
         body { font-family: Inter, system-ui, sans-serif; background: var(--pf-bg); color: var(--pf-ink); }

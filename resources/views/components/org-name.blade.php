@@ -7,7 +7,7 @@
 @php($org = config('organization.name'))
 @once
     {{-- Only the glyphs of the name are downloaded (Google Fonts text= subset). --}}
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@600&family=Noto+Sans+Bengali:wght@600&display=swap&text={{ rawurlencode($org['hi'] . $org['bn']) }}">
+    <link href="/lib/fonts/fonts-extra.css" rel="stylesheet">
     <style>
         .org-name { display: inline-flex; flex-direction: column; line-height: 1.15; text-align: left; white-space: nowrap; }
         .org-name .on-en { font-family: Montserrat, sans-serif; font-weight: 800; letter-spacing: .2px; }

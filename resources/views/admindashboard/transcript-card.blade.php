@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Transcript - {{ $student->applicant_first_name ?? $student->online_applicant_name }} {{ $student->applicant_last_name ?? '' }}</title>
     <link href="/lib/bootstrap/5.3.3/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="/lib/fonts/fonts.css" rel="stylesheet">
     <script src="/lib/html2canvas/1.4.1/html2canvas.min.js"></script>
     <style>
         @media print {

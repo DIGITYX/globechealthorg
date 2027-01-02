@@ -4,9 +4,8 @@
 <meta charset="UTF-8">
 <title>Renewal Certificate - {{ $institute->institute_name }}</title>
 <link href="/lib/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+<link href="/lib/fonts/fonts.css" rel="stylesheet">
+<link href="/lib/fonts/fonts-extra.css" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin:0; padding:0; }
   body { background:#ddd; display:flex; flex-direction:column; justify-content:center; align-items:center; min-height:100vh; font-family:'Montserrat',sans-serif; padding:20px; }

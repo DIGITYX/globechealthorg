@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Certificate — {{ $meta['course_title'] ?? $course['title'] }}</title>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Great+Vibes&display=swap" rel="stylesheet">
+<link href="/lib/fonts/fonts.css" rel="stylesheet">
+<link href="/lib/fonts/fonts-extra.css" rel="stylesheet">
 <style>
     @page { size: A4 landscape; margin: 0; }
     * { box-sizing: border-box; }

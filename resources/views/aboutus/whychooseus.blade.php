@@ -42,10 +42,10 @@
                 </div>
                 <div class="col-md-8 position-relative ps-lg-5 d-lg-flex justify-content-center align-items-center">
                     <div>
-                        <img loading="lazy" decoding="async" src="https://img.freepik.com/free-photo/workgroup-three-reporting-serious-young-team-leader_1262-16654.jpg?t=st=1742631736~exp=1742635336~hmac=517985345466817f27fa397faf580831f227f94e53da691693340d337a84a91c&w=996" alt="Why Choose Us" class="img1 rounded-2 mb-lg-4 mb-3">
+                        <img loading="lazy" decoding="async" src="/assets/images/stock/workgroup-three-reporting-serious-young-team-leader_1262-166.jpg" alt="Why Choose Us" class="img1 rounded-2 mb-lg-4 mb-3">
                     </div>
                     <div class="position-absolute z-1">
-                        <img loading="lazy" decoding="async" src="https://img.freepik.com/free-photo/boss-with-employees_1098-767.jpg?t=st=1742631769~exp=1742635369~hmac=e45e607a1707257d3cced3e92a08f8368e37fbde519fea72c7c61e81f0986879&w=740" alt="Why Choose Us" class="img2 rounded-2 mb-lg-4 mb-3">
+                        <img loading="lazy" decoding="async" src="/assets/images/stock/boss-with-employees_1098-767.jpg" alt="Why Choose Us" class="img2 rounded-2 mb-lg-4 mb-3">
                     </div>
                         <div class="card position-absolute z-2 border-0 shadow">
                         <div class="card-body">
@@ -66,7 +66,7 @@
                 <div class="col-md-4 px-2 mb-lg-0 mb-3">
                     @php($wcuFeature = $wcu['features']['items'][$loop->index ?? 0] ?? null)
                     <div class="card border-0 shadow p-4">
-                        <img loading="lazy" decoding="async" src="https://img.freepik.com/free-photo/serious-business-team-gathering-office-hall_1262-1085.jpg?t=st=1742647792~exp=1742651392~hmac=e2e66e1958f503ea89b05de5e28eef4145054595b86aab198c70d43cf961b1da&w=996" class="card-img-top rounded-circle" alt="...">
+                        <img loading="lazy" decoding="async" src="/assets/images/stock/serious-business-team-gathering-office-hall_1262-1085.jpg" class="card-img-top rounded-circle" alt="...">
                         <div class="card-body">
                             <h3 class="main-font">{{ $wcuFeature['title'] ?? 'Experience & Expertise' }}</h3>
                             <p class="main-font">{{ $wcuFeature['text'] ?? '' }}</p>
@@ -76,7 +76,7 @@
                 <div class="col-md-4 px-2 mb-lg-0 mb-3">
                     @php($wcuFeature = $wcu['features']['items'][1] ?? null)
                     <div class="card border-0 shadow p-4">
-                        <img loading="lazy" decoding="async" src="https://img.freepik.com/free-photo/portrait-smiling-male-female-businesspeople_23-2147826615.jpg?t=st=1742647831~exp=1742651431~hmac=5e3f3802b618ecfa52969e71fd3b26de495a9ef692b9db7665a8e506e9f032f3&w=996" class="card-img-top rounded-circle" alt="...">
+                        <img loading="lazy" decoding="async" src="/assets/images/stock/portrait-smiling-male-female-businesspeople_23-2147826615.jpg" class="card-img-top rounded-circle" alt="...">
                         <div class="card-body">
                             <h3 class="main-font">{{ $wcuFeature['title'] ?? 'Experience & Expertise' }}</h3>
                             <p class="main-font">{{ $wcuFeature['text'] ?? '' }}</p>
@@ -86,7 +86,7 @@
                 <div class="col-md-4 px-2">
                     @php($wcuFeature = $wcu['features']['items'][2] ?? null)
                     <div class="card border-0 shadow p-4 mb-lg-0 mb-3">
-                        <img loading="lazy" decoding="async" src="https://img.freepik.com/free-photo/portrait-young-business-people-looking-big-blank-placard-standing-against-grey-wall_23-2148087478.jpg?t=st=1742648035~exp=1742651635~hmac=1f92d4520663c3794b864c43bc7d4c704eeece0e08f8040bbb2013c544a50428&w=996" class="card-img-top rounded-circle" alt="...">
+                        <img loading="lazy" decoding="async" src="/assets/images/stock/portrait-young-business-people-looking-big-blank-placard-sta.jpg" class="card-img-top rounded-circle" alt="...">
                         <div class="card-body">
                             <h3 class="main-font">{{ $wcuFeature['title'] ?? 'Experience & Expertise' }}</h3>
                             <p class="main-font">{{ $wcuFeature['text'] ?? '' }}</p>
@@ -102,7 +102,7 @@
         <div class="container-fluid">
             <div class="row py-5 align-items-center">
                 <div class="col-md-6 pe-lg-5">
-                    <img loading="lazy" decoding="async" src="https://img.freepik.com/free-photo/people-with-laptops-office_23-2147656717.jpg?t=st=1742793974~exp=1742797574~hmac=e5ea0e9f72ececb23cac3035b33fe7c6d6e78769af749e043d4df0575681a8fc&w=996" alt="" class="float-end rounded-4 product-img">
+                    <img loading="lazy" decoding="async" src="/assets/images/stock/people-with-laptops-office_23-2147656717.jpg" alt="" class="float-end rounded-4 product-img">
                 </div>
                 <div class="col-md-6 mt-lg-0 mt-3">
                     <h2 class="main-font fw-bold fze-6 mb-3">{{ $wcu['product']['title'] ?? org_name('Globe Allied Healthcare Skill Council') }}</h2>
@@ -140,7 +140,7 @@
         }
 
         #why-choose-us .container-fluid {
-            background-image: url('https://img.freepik.com/free-photo/young-handsome-business-man-choosing-car-car-showroom_1303-17902.jpg?t=st=1742625402~exp=1742629002~hmac=f94d4c00ed675cd1fbebc818dabc2b2e2f4fe88109d0bbd46f5bac48a480b37d&w=996');
+            background-image: url('/assets/images/stock/young-handsome-business-man-choosing-car-car-showroom_1303-1.jpg');
             background-size: cover;
             background-repeat: no-repeat;
         }

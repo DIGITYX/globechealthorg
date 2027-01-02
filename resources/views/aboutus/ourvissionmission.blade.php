@@ -35,7 +35,7 @@
         <div class="col-md-4 ps-lg-5">
             <div class="card main-font border-0 bg-transparent">
                 <center>
-                    <img loading="lazy" decoding="async" src="https://img.freepik.com/free-vector/red-dart-arrow-hitting-target-center-dartboard_91128-1576.jpg?ga=GA1.1.1981373594.1716794213&semt=ais_hybrid" class="card-img-top" alt="mission-vision-image">
+                    <img loading="lazy" decoding="async" src="/assets/images/stock/red-dart-arrow-hitting-target-center-dartboard_91128-1576.jpg" class="card-img-top" alt="mission-vision-image">
                 </center>
                 <div class="card-body">
                     <h2 class="text-center fze-1 font-600">{{ $ovm['top_cards']['items'][0]['title'] ?? 'Our Mission' }}</h2>
@@ -49,7 +49,7 @@
         <div class="col-md-4">
             <div class="card main-font border-0 shadow-lg rounded" style="background-color: {{ brand('soft', '#F9EFC8') }};">
                 <center>
-                    <img loading="lazy" decoding="async" src="https://img.freepik.com/free-vector/red-dart-arrow-hitting-target-center-dartboard_91128-1576.jpg?ga=GA1.1.1981373594.1716794213&semt=ais_hybrid" class="card-img-top" alt="mission-vision-image">
+                    <img loading="lazy" decoding="async" src="/assets/images/stock/red-dart-arrow-hitting-target-center-dartboard_91128-1576.jpg" class="card-img-top" alt="mission-vision-image">
                 </center>
                 <div class="card-body">
                     <h2 class="fze-1 text-center font-600">{{ $ovm['top_cards']['items'][1]['title'] ?? 'Our Mission Goals' }}</h2>
@@ -63,7 +63,7 @@
         <div class="col-md-4 pe-lg-5">
             <div class="card main-font border-0 bg-transparent">
                 <center>
-                    <img loading="lazy" decoding="async" src="https://img.freepik.com/free-vector/red-dart-arrow-hitting-target-center-dartboard_91128-1576.jpg?ga=GA1.1.1981373594.1716794213&semt=ais_hybrid" class="card-img-top" alt="mission-vision-image">
+                    <img loading="lazy" decoding="async" src="/assets/images/stock/red-dart-arrow-hitting-target-center-dartboard_91128-1576.jpg" class="card-img-top" alt="mission-vision-image">
                 </center>
                 <div class="card-body">
                     <h2 class="fze-1 text-center font-600">{{ $ovm['top_cards']['items'][2]['title'] ?? 'Our Vision' }}</h2>
@@ -148,7 +148,7 @@
     @section('extracss')
     <style>
         #our-vision-mision .step-1 {
-            background-image: url('https://img.freepik.com/free-photo/business-strategy-success-target-goals_1421-33.jpg?ga=GA1.1.1981373594.1716794213&semt=ais_hybrid');
+            background-image: url('/assets/images/stock/business-strategy-success-target-goals_1421-33.jpg');
             background-repeat: no-repeat;
             background-size: cover;
         }

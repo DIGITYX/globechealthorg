@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <title>ID Card - {{ $student->applicant_enrollment_no ?? 'STUDENT' }}</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800;900&family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<link href="/lib/fonts/fonts.css" rel="stylesheet">
+<link href="/lib/fonts/fonts-extra.css" rel="stylesheet">
 <style>
   :root{
     --maroon:#7A0C12;

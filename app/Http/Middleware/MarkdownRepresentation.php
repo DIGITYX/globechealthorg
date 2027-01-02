@@ -52,8 +52,11 @@ class MarkdownRepresentation
     private const SKIP_TAGS = [
         'script', 'style', 'noscript', 'svg', 'canvas', 'iframe', 'template',
         'nav', 'header', 'footer', 'button', 'input', 'select', 'textarea',
-        'form', 'map', 'audio', 'video', 'object', 'embed',
+        'map', 'audio', 'video', 'object', 'embed',
     ];
+    // NOT 'form': on /verify the whole explanation of how to check a document
+    // sits inside the form, and dropping it left a 306-byte page. The controls
+    // inside it are skipped above; the words around them are the content.
 
     /** A class or id containing any of these marks an element as chrome. */
     private const SKIP_MARKERS = [
@@ -74,6 +77,15 @@ class MarkdownRepresentation
         $this->addVary($response);
 
         if (!$this->wantsMarkdown($request)) {
+            return $response;
+        }
+
+        // Laravel empties the body of a HEAD response before middleware unwinds,
+        // so there is nothing to convert - but the headers must still describe
+        // what a GET of this URL would return, or HEAD would be a lie.
+        if ($request->getMethod() === 'HEAD') {
+            $response->headers->set('Content-Type', 'text/markdown; charset=UTF-8');
+
             return $response;
         }
 
@@ -101,7 +113,15 @@ class MarkdownRepresentation
 
     private function addVary(Response $response): void
     {
-        $vary = array_filter(array_map('trim', explode(',', (string) $response->headers->get('Vary'))));
+        $vary = [];
+        foreach ($response->headers->all('Vary') as $line) {
+            foreach (explode(',', (string) $line) as $token) {
+                $token = trim($token);
+                if ($token !== '') {
+                    $vary[] = $token;
+                }
+            }
+        }
         if (!in_array('Accept', $vary, true)) {
             $vary[] = 'Accept';
             $response->headers->set('Vary', implode(', ', $vary));

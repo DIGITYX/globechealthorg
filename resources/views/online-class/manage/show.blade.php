@@ -33,7 +33,9 @@
     <div class="row g-3">
         <div class="col-lg-5">
             <div class="pp-card mb-3">
-                @php($own = \App\Support\OwnJitsi::isOwn($class->meet_url))
+                @php
+                    $own = \App\Support\OwnJitsi::isOwn($class->meet_url);
+                @endphp
                 <h2>Class link <span class="badge {{ $class->link_source === 'jitsi' ? 'text-bg-success' : 'text-bg-light border' }} align-middle" style="font-size:11px">{{ $own ? 'OUR VIDEO SERVER (FREE)' : ($class->link_source === 'jitsi' ? 'JITSI (AUTO, FREE)' : 'GOOGLE MEET') }}</span></h2>
                 @if($own)
                     <p class="mb-2"><a class="btn btn-success" href="{{ route('class-start', $class->id) }}" target="_blank" rel="noopener"><i class="bi bi-camera-video-fill me-1"></i>Start the class (as teacher)</a></p>

@@ -1,4 +1,6 @@
-@php($canonical = route('study-notes'))
+@php
+    $canonical = route('study-notes');
+@endphp
 @section('pagemeta')
     <meta name="description" content="Self-study notes for allied healthcare and paramedical subjects – {{ $subjects->count() }} subjects written to international standards, with AI video and audio lectures and PDF notes for admitted students.">
     <meta property="og:title" content="Study notes | {{ config('app.name') }}">

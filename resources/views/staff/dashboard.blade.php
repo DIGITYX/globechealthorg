@@ -23,7 +23,9 @@
                     @endif
                     @if(in_array($staff->role, ['exam_controller', 'examiner'], true))
                         <a href="{{ route('exam-eval') }}" class="list-group-item list-group-item-action d-flex justify-content-between"><span><i class="bi bi-pencil-square me-2"></i>Written answer evaluation</span><i class="bi bi-arrow-right"></i></a>
-                        @php($reevalWaiting = \App\Http\Controllers\ExamReevalController::pendingCount(\App\Support\ExamActor::evaluator()))
+                        @php
+                            $reevalWaiting = \App\Http\Controllers\ExamReevalController::pendingCount(\App\Support\ExamActor::evaluator());
+                        @endphp
                         <a href="{{ route('exam-reeval') }}" class="list-group-item list-group-item-action d-flex justify-content-between"><span><i class="bi bi-arrow-repeat me-2"></i>Re-evaluation @if($reevalWaiting)<span class="badge text-bg-danger ms-1">{{ $reevalWaiting }} waiting</span>@endif</span><i class="bi bi-arrow-right"></i></a>
                     @endif
                     @if(in_array($staff->role, ['exam_controller', 'invigilator'], true))

@@ -56,7 +56,9 @@
             @endif
             <td>
                 <div class="council">{{ org_name('Globe Allied Healthcare Skill Council') }} ({{ org_short('GAHSC') }})</div>
-                @php($__orgHiBn = public_path('assets/images/org-name-hi-bn.png'))
+                @php
+                    $__orgHiBn = public_path('assets/images/org-name-hi-bn.png');
+                @endphp
                 @if(is_file($__orgHiBn))<div style="margin:1px 0 2px;"><img src="data:image/png;base64,{{ base64_encode(file_get_contents($__orgHiBn)) }}" alt="" style="height:26px;"></div>@endif
                 <div class="doc">Application for Affiliation — Acknowledgement</div>
             </td>

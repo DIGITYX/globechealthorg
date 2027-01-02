@@ -1,0 +1,607 @@
+SUBJECT: Pain Assessment & Management
+
+=== Unit 1 – Understanding Pain: Study Notes
+## What you will learn in this unit
+- What pain actually is, and why it is always what the patient says it is
+- How a pain signal travels, and why that matters at the bedside
+- Nociceptive, neuropathic and nociplastic pain, and how to tell them apart
+- Acute versus chronic pain
+- "Total pain" – why the body is only part of the story
+- Why untreated pain harms the patient
+
+> Why this matters to you: pain is the commonest reason people come to a health service, and it is one of the most under-treated problems in the world. The World Health Organization estimates that tens of millions of people die every year in unrelieved pain that could have been controlled with medicines costing very little. You do not need to be a prescriber to change this. Most of the difference comes from someone noticing, asking, measuring, recording and reporting – and that someone is usually the allied health worker closest to the patient.
+
+## 1. What pain is
+The International Association for the Study of Pain (IASP) revised its definition in 2020:
+
+> **Pain** is "an unpleasant sensory and emotional experience associated with, or resembling that associated with, actual or potential tissue damage."
+
+Four points in that sentence carry real weight on the ward:
+
+- **"Sensory and emotional."** Pain is never purely physical. Fear, loneliness and bad news genuinely increase it; reassurance and company genuinely reduce it. This is not the patient "imagining" anything.
+- **"Or resembling that associated with."** Pain can be real and severe with **no tissue damage at all** – for example in fibromyalgia or phantom limb pain. A normal X-ray does not mean a normal patient.
+- **Pain is always subjective.** It cannot be measured from the outside the way blood pressure can.
+- **Inability to communicate does not mean absence of pain.** A newborn, an unconscious patient, a person with advanced dementia or a patient who does not speak your language can all be in severe pain.
+
+**The single most important rule in this subject:** pain is **what the patient says it is, existing whenever the patient says it does** (McCaffery). Your job is not to judge whether the pain is justified. Your job is to measure it, record it and report it.
+
+## 2. How a pain signal travels
+| Step | What happens | Where you can intervene |
+|---|---|---|
+| **1. Transduction** | Tissue damage releases prostaglandins, bradykinin, substance P and histamine, which trigger nerve endings called **nociceptors** | NSAIDs and paracetamol act here; so does ice, which reduces the chemical soup |
+| **2. Transmission** | The signal travels up the peripheral nerve to the spinal cord, then to the brain | Local anaesthetics and nerve blocks act here |
+| **3. Modulation** | The spinal cord either amplifies or damps the signal; the body releases its own **endorphins** | Opioids act strongly here; so do TENS, massage and distraction |
+| **4. Perception** | The brain interprets the signal as "pain" – influenced by mood, memory, culture and meaning | Reassurance, counselling, relaxation and treating anxiety act here |
+
+Two nerve fibre types explain something patients describe often:
+
+- **A-delta fibres** – thinly insulated, fast. Produce the **sharp, well-localised, immediate** pain of a cut or needle.
+- **C fibres** – uninsulated, slow. Produce the **dull, burning, aching, poorly-localised** pain that follows a second or two later and lasts.
+
+This is why a patient will say "first it was sharp, then it became a deep ache." Both are real; they are simply different fibres.
+
+## 3. Types of pain by mechanism
+Getting this right matters, because **the mechanism decides the medicine.** Neuropathic pain responds poorly to ordinary painkillers, and a patient given only paracetamol for it will suffer needlessly.
+
+| Type | Cause | How the patient describes it | Typical examples |
+|---|---|---|---|
+| **Nociceptive – somatic** | Damage to skin, muscle, bone, joint | **Sharp, aching, throbbing; easy to point to** | Fracture, wound, arthritis, bone metastasis |
+| **Nociceptive – visceral** | Damage or stretching of internal organs | **Deep, cramping, squeezing, hard to localise**; often with nausea and sweating; may be **referred** | Bowel obstruction, liver capsule stretch, renal colic, myocardial infarction |
+| **Neuropathic** | Damage to the nerve itself | **Burning, shooting, electric shock, pins and needles, numbness**; skin may hurt to light touch | Diabetic neuropathy, sciatica, post-herpetic neuralgia, chemotherapy neuropathy, phantom limb |
+| **Nociplastic** | Altered pain processing with no clear damage | Widespread, persistent, with fatigue and poor sleep | Fibromyalgia, some chronic low back pain |
+
+**Referred pain** is worth memorising, because staff miss it:
+- Heart → left arm, jaw, neck
+- Diaphragm → shoulder tip
+- Gallbladder → right shoulder blade
+- Kidney/ureter → groin
+- Appendix → starts around the umbilicus, then moves to the right iliac fossa
+
+Two warning signs in neuropathic pain that you should be able to name:
+- **Allodynia** – pain from something that should not hurt at all (a bedsheet, a breeze, light touch).
+- **Hyperalgesia** – far more pain than the stimulus deserves.
+
+If a patient flinches when you lay a sheet over a limb, record "allodynia present" – it tells the doctor the pain is neuropathic.
+
+## 4. Acute versus chronic pain
+| | Acute pain | Chronic (persistent) pain |
+|---|---|---|
+| **Duration** | Hours to days; settles as tissue heals | Beyond normal healing – usually defined as **more than 3 months** |
+| **Purpose** | Protective – a useful warning | No useful purpose; it has become the disease itself |
+| **Body signs** | Fast pulse, raised BP, sweating, dilated pupils, guarding | **Often completely absent** – the body adapts |
+| **Mood** | Anxiety | Depression, hopelessness, withdrawal, poor sleep |
+| **Goal of care** | Remove the pain | Reduce it to a bearable level and **restore function** |
+
+**The trap:** staff are taught to look for fast pulse and sweating as "proof" of pain. In chronic pain these are gone. A patient with long-standing cancer pain may sit quietly, watching television, with a pain score of 8/10. Believing the score, not the appearance, is the mark of a competent worker.
+
+## 5. "Total pain"
+Dame Cicely Saunders, who founded the modern hospice movement, described **total pain** – the idea that suffering has four parts that feed each other:
+
+| Component | Examples |
+|---|---|
+| **Physical** | The tumour, the wound, the contracture, constipation |
+| **Psychological** | Fear of dying, fear of the pain returning, anger, depression |
+| **Social** | Loss of earnings, who will care for the children, being a "burden", hospital costs |
+| **Spiritual** | "Why me?", loss of meaning, guilt, unfinished business |
+
+This is not theory. A patient whose pain score will not fall below 7 despite increasing morphine may be suffering mainly from fear or from worry about money. Raising the dose again will sedate them without helping. **If pain does not respond as expected, ask what else is wrong.**
+
+## 6. Why untreated pain is dangerous
+Pain relief is not a kindness you offer if there is time. Unrelieved pain causes measurable harm:
+
+- **Breathing** – the patient will not take a deep breath or cough after surgery → sputum retention → **chest infection and collapse of lung segments**.
+- **Movement** – the patient stays still → **deep vein thrombosis, pressure sores, muscle wasting, stiff joints**.
+- **Heart** – raised pulse and blood pressure increase the heart's oxygen demand; dangerous in cardiac patients.
+- **Gut** – reduced movement and appetite; delayed recovery.
+- **Wound healing** – stress hormones slow it.
+- **Mind** – sleeplessness, delirium in the elderly, depression.
+- **Long term** – severe, poorly-controlled **acute** pain is a known risk factor for developing **chronic** pain later.
+
+## Summary
+- Pain is an unpleasant sensory **and emotional** experience, and it is whatever the patient says it is.
+- The mechanism – nociceptive, neuropathic or nociplastic – decides which treatment will work.
+- Chronic pain usually shows **no** pulse or blood pressure changes; believe the patient, not the monitor.
+- Total pain reminds you to look beyond the body when pain will not settle.
+- Untreated pain damages the lungs, circulation, gut, mind and healing.
+
+=== Unit 2 – Assessing and Measuring Pain: Study Notes
+## What you will learn in this unit
+- A structured way to take a pain history
+- The standard pain scales and when each one is used
+- How to assess pain in people who cannot tell you
+- How often to reassess, and what to record
+- Red flags that must be escalated immediately
+
+> Why this matters to you: pain that is not measured is not treated. Services that introduced routine pain scoring – recording pain alongside pulse, blood pressure and temperature – found large falls in the number of patients left in severe pain, without any new medicine being bought. The measuring itself changed the care. This unit is the most practically useful one in the subject.
+
+## 1. Taking a pain history – SOCRATES
+A memory aid used worldwide. Work through it in order and you will not miss anything important.
+
+| Letter | Question to ask | Why it matters |
+|---|---|---|
+| **S – Site** | "Show me exactly where." (Ask them to point) | Localisation suggests somatic vs visceral |
+| **O – Onset** | "When did it start? Sudden or gradual? What were you doing?" | Sudden severe onset is a red flag |
+| **C – Character** | "What is it like?" Offer words: sharp, dull, burning, shooting, cramping, heavy | **Burning/shooting → neuropathic** |
+| **R – Radiation** | "Does it travel anywhere?" | Reveals referred pain and nerve root pain |
+| **A – Associations** | Nausea, vomiting, fever, numbness, weakness, breathlessness | Points to the cause |
+| **T – Time course** | "Is it there all the time? Worse at any time of day?" | Constant vs intermittent changes the drug schedule |
+| **E – Exacerbating / relieving** | "What makes it worse? What helps?" | Movement-related pain needs pre-emptive dosing |
+| **S – Severity** | A pain score, at rest **and** on movement | The number you will act on and track |
+
+An alternative aid you may see is **OPQRST** (Onset, Provocation, Quality, Region/Radiation, Severity, Time) – the same content in a different order.
+
+**Two extra questions that change management and are often forgotten:**
+1. "How is the pain affecting your **sleep, eating, walking and mood**?" – function matters more than the number in chronic pain.
+2. "What do **you** think is causing it?" – patients are often right, and their fear may be the bigger problem.
+
+## 2. Pain scales for patients who can tell you
+| Scale | How it works | Best for |
+|---|---|---|
+| **Numerical Rating Scale (NRS)** | "On a scale of 0 to 10, where 0 is no pain and 10 is the worst pain you can imagine" | **The standard for adults.** Works spoken or written, easy to chart |
+| **Verbal Rating Scale** | None / mild / moderate / severe | Adults who struggle with numbers; elderly |
+| **Visual Analogue Scale (VAS)** | A 10 cm line; the patient marks a point; you measure in mm | Research and audit; needs good vision and a steady hand |
+| **Wong-Baker FACES** | Six faces from smiling to crying, scored 0–10 | **Children from about 3 years**, and adults with language or literacy barriers |
+
+Interpreting the NRS:
+
+| Score | Meaning | Usual action |
+|---|---|---|
+| 0 | No pain | Continue monitoring |
+| 1–3 | **Mild** | Non-drug measures; simple analgesia |
+| 4–6 | **Moderate** | Analgesia needed; report if already prescribed and not working |
+| 7–10 | **Severe** | **Report now.** Treat as urgent |
+
+**Important caution on the FACES scale:** teach it as *how much your pain hurts*, not *how happy or sad you feel*. A frightened child with little pain may point to the crying face. Say: "This face has no hurt, this face has the most hurt you can imagine – which one is like your hurt?"
+
+## 3. Assessing pain in people who cannot tell you
+This is where most pain is missed. Use an **observational** tool and accept that you are estimating.
+
+| Tool | For whom | What it scores |
+|---|---|---|
+| **FLACC** | Infants and children roughly **2 months to 7 years**, and older patients who cannot communicate | **F**ace, **L**egs, **A**ctivity, **C**ry, **C**onsolability – each 0–2, total 0–10 |
+| **PAINAD** | **Advanced dementia** | Breathing, negative vocalisation, facial expression, body language, consolability – each 0–2, total 0–10 |
+| **Abbey Pain Scale** | Dementia, especially in residential care | Vocalisation, facial expression, body language, behaviour change, physiological change, physical change |
+| **CPOT / BPS** | **Intubated, sedated patients** in critical care | Facial expression, body movements, ventilator compliance, muscle tension |
+| **NIPS / PIPP** | **Newborns** | Facial expression, cry, breathing, arms, legs, arousal; PIPP adds heart rate and oxygen saturation |
+
+**Behaviours that commonly mean pain in a person with dementia:**
+- Grimacing, frowning, a frightened face, closed eyes, rapid blinking
+- Groaning, calling out, noisy breathing, moaning when moved
+- Restlessness, rocking, pacing, guarding a body part, resisting care
+- **New** aggression, shouting or refusing food – a change in behaviour is the key
+
+**The rule for all these patients:** if a condition is present that would hurt you – a fracture, a pressure sore, a recent operation, a contracture, severe constipation, a full bladder – then **assume pain is present and treat it**, even if the observational score is low. Then watch whether the behaviour improves. A trial of analgesia is a legitimate diagnostic test.
+
+## 4. The special groups people get wrong
+| Group | The myth | The truth |
+|---|---|---|
+| **Newborns and infants** | "They don't feel pain / won't remember it" | They have fully working pain pathways. Untreated procedural pain in neonates alters how they process pain for years |
+| **Older people** | "Pain is part of getting old" | Ageing does **not** cause pain; disease does. Under-treatment is severe in this group |
+| **People with dementia** | "They can't feel it properly" | They feel it fully; they simply cannot report it. They receive far less analgesia than others with the same conditions |
+| **People with intellectual disability** | "They over-react" | Their expression of pain is different, not exaggerated. Ask the regular carer what this person looks like when in pain |
+| **Patients with a history of drug use** | "They're just seeking drugs" | They feel pain too, and often need **higher** doses because of tolerance. Denying analgesia is both cruel and clinically wrong |
+| **Men / "strong" patients** | "He'd say if it hurt" | Many cultures teach people not to complain. **Ask directly.** Do not wait to be told |
+
+## 5. How often to reassess
+Record pain as the **fifth vital sign** – with pulse, blood pressure, temperature and respiration. In addition:
+
+| Situation | Reassess after |
+|---|---|
+| **Intravenous** analgesia | **15 minutes** |
+| **Subcutaneous or intramuscular** | **30 minutes** |
+| **Oral** analgesia | **60 minutes** |
+| Any non-drug measure | 30–60 minutes |
+| Ongoing severe pain | At least every 4 hours, and before and after any movement or procedure |
+
+Always score pain **at rest and on movement**. A patient comfortable in bed at 2/10 may be at 9/10 when they try to stand – and that is the score that decides whether they will walk, cough and recover.
+
+## 6. What to write down
+Poor recording: *"Patient c/o pain. Analgesia given."* This tells the next shift nothing.
+
+Good recording: *"08:10 – Reports constant burning pain, right foot, NRS 8/10 at rest, 9/10 on weight-bearing. Allodynia present – cannot tolerate bedsheet. Slept 2 hours. Paracetamol 1 g given 06:00 with no benefit. Dr Sen informed 08:15."*
+
+A complete entry contains: **time, site, character, score at rest, score on movement, effect on sleep and function, what has already been given and whether it worked, and who you informed.**
+
+## 7. Red flags – escalate immediately
+Report these at once, whatever the pain score:
+
+- **Sudden, severe pain** in a patient who was comfortable – think perforation, bleeding, clot, fracture
+- **Chest pain** with sweating, breathlessness or nausea
+- **Pain with new weakness, numbness, or loss of bladder or bowel control** – possible spinal cord compression; this is an emergency and delay causes permanent paralysis
+- **Pain with fever, a hot swollen joint, or a spreading red area**
+- **The worst headache of the patient's life**, of sudden onset
+- **Abdominal pain with a rigid, board-like abdomen**
+- Pain **not controlled** by the prescribed medicine, or a score that keeps rising
+- A patient who becomes **drowsy with a slow respiratory rate** after opioids – see Unit 5
+
+## Summary
+- Use SOCRATES for the history; always ask about sleep and function as well as the number.
+- NRS for most adults, FACES for children and language barriers, FLACC / PAINAD / Abbey / CPOT when the patient cannot tell you.
+- If a painful condition is present, assume pain and trial analgesia.
+- Reassess at 15 / 30 / 60 minutes for IV / injected / oral routes.
+- Score at rest **and** on movement; record what you gave, whether it worked and who you told.
+
+=== Unit 3 – Non-Drug Pain Management: Study Notes
+## What you will learn in this unit
+- Why non-drug methods are not "extras"
+- Physical methods: heat, cold, positioning, movement, massage, TENS
+- Psychological methods: distraction, relaxation, breathing, imagery
+- Comfort measures that are entirely in your hands
+- What to do and what to avoid
+
+> Why this matters to you: every method in this unit is something an allied health worker can start without a prescription. They reduce the dose of medicine needed, which means fewer side effects. In low-resource settings, and in homes where strong analgesics are not available, they may be all there is. A trained worker who repositions a patient well, applies a warm pack correctly and teaches one breathing technique has genuinely relieved suffering.
+
+## 1. The place of non-drug methods
+They work best **alongside** medicine, not instead of it. The combined approach is called **multimodal analgesia**: attack the pain by several routes at once, so no single drug has to be pushed to a high dose.
+
+Non-drug methods work through:
+- **Modulation** – closing the "gate" in the spinal cord with competing sensation (rubbing, heat, TENS)
+- **Perception** – changing how the brain interprets the signal (distraction, relaxation, company, explanation)
+- **Removing the cause** – the most powerful of all, and the most overlooked
+
+**Never skip the obvious.** Before reaching for anything else, check:
+- Is the bladder full? Is the patient constipated?
+- Is a tube, catheter, drain, splint or plaster pressing or pulling?
+- Is the dressing too tight? Is the limb in an awkward position?
+- Is the patient lying on a wrinkled sheet or a crumb?
+- Is the room too cold, too hot, too noisy, too bright?
+
+A surprising amount of reported "pain" in hospital is a full bladder, constipation or a badly applied bandage.
+
+## 2. Heat and cold
+| | Cold (cryotherapy) | Heat (thermotherapy) |
+|---|---|---|
+| **Effect** | Narrows blood vessels, reduces swelling, slows nerve conduction, numbs | Widens blood vessels, relaxes muscle spasm, increases tissue flexibility |
+| **Use for** | **Acute** injury (first 24–48 h), sprains, bruises, after joint surgery, bee stings, acute inflamed joint | **Chronic** muscle ache, stiffness, spasm, menstrual cramps, before gentle exercise |
+| **How long** | 15–20 minutes, then a break of at least 1 hour | 15–20 minutes |
+| **Never use on** | Poor circulation, peripheral vascular disease, Raynaud's, numb skin, directly on open wounds | **Acute** injury or active bleeding, numb skin, acutely inflamed joint, over a tumour, directly after surgery |
+
+**Safety rules for both – memorise these:**
+- **Always wrap** in a cloth; never place ice or a hot pack directly on skin.
+- **Never use on skin that cannot feel** – diabetic neuropathy, paralysis, sedation, dementia. The patient will not tell you it is burning. Burns from hot water bottles and warm packs on neuropathic feet are a common, entirely preventable injury.
+- **Check the skin every 5 minutes** for the first application.
+- Never let a patient lie or sleep on a heat source.
+
+## 3. Positioning, movement and rest
+- **Support the painful part.** A pillow under a painful arm, a rolled towel under the knees for low back pain, a pillow hugged against the abdomen when a post-operative patient coughs ("splinting") – this last one is one of the most effective single things you can teach.
+- **Change position at least every 2 hours** for anyone who cannot move themselves. Prevents pressure pain and stiffness.
+- **Move painful joints through their range** gently and regularly unless told otherwise. Immobility causes more pain than it prevents.
+- **Time the movement.** Give the prescribed analgesia and **wait for it to work** before physiotherapy, dressing changes or walking. Moving a patient at the end of a dose interval, when the drug has worn off, is needless cruelty and teaches the patient to refuse mobilisation.
+- **Log-roll** patients with spinal pain; never twist the spine.
+
+## 4. Touch, massage and TENS
+- **Massage** of the back, hands or feet reduces pain and anxiety and helps sleep. Use a light oil, firm steady strokes, 10–20 minutes. **Avoid** over a tumour, a clot (DVT), broken skin, fractures or areas of recent radiotherapy.
+- **Simple rubbing** near (not on) a painful site works by the same gate mechanism and costs nothing.
+- **TENS (Transcutaneous Electrical Nerve Stimulation)** – a small battery device sending a mild current through skin electrodes, felt as a tingle.
+  - Useful in musculoskeletal pain, labour, neuropathic pain, some chronic pain.
+  - Place electrodes either side of the painful area on **intact, sensate skin**.
+  - **Do not** place over the front of the neck, over the eyes, on broken or numb skin, over a pregnant uterus, or in a patient with a **pacemaker or implanted defibrillator** without specialist advice.
+  - It is safe to use for long periods and the patient can control it – which itself helps.
+
+## 5. Psychological and comfort methods
+- **Explanation.** Telling a patient what will happen, how long it will last and what it will feel like measurably reduces pain. Fear of the unknown amplifies every sensation.
+- **Distraction** – conversation, music, television, counting, a phone, a child's toy, a relative's presence. Best for **short, predictable** pain such as an injection or a dressing change.
+- **Slow breathing** – in through the nose for a count of 4, out slowly through the mouth for a count of 6, shoulders dropped. Easy to teach in one minute and usable by almost anyone.
+- **Progressive muscle relaxation** – tense and release each muscle group from feet to face.
+- **Guided imagery** – invite the patient to describe a place where they feel safe, in detail.
+- **Company.** Loneliness and fear make pain worse. Sitting with a frightened patient is treatment, not idleness.
+- **Sleep.** Poor sleep lowers pain tolerance the next day, which worsens sleep again. Protect sleep: cluster your night-time checks, dim lights, reduce noise.
+
+## 6. What to avoid
+- Do **not** offer non-drug methods **instead of** prescribed analgesia for moderate or severe pain. Offering a back rub to a patient at 8/10 and nothing else is a failure of care.
+- Do **not** promise that a technique will remove the pain. Say it "often helps some of the pain."
+- Do **not** apply heat, cold or massage without checking the contraindications above.
+- Do **not** use a method the patient dislikes or that conflicts with their beliefs or comfort about touch. Ask first, and respect a refusal.
+
+## Summary
+- Non-drug methods work with medicine, not instead of it.
+- Always remove the simple causes first: bladder, bowels, tubes, position, bedding.
+- Cold for new injury, heat for old ache; both wrapped, both time-limited, **never on skin that cannot feel**.
+- Give analgesia and wait for it to work **before** moving, dressing or exercising a patient.
+- Explanation, breathing, distraction and company are real treatment.
+
+=== Unit 4 – Medicines for Pain: Study Notes
+## What you will learn in this unit
+- The WHO analgesic ladder and multimodal analgesia
+- Paracetamol and NSAIDs – uses and the dangers
+- Opioids – what they do, how they are started and titrated
+- Adjuvant medicines for neuropathic pain
+- Routes of administration
+- Morphine availability in India
+
+> Why this matters to you: you are not prescribing. But you will be the one who gives the dose, watches the effect, spots the side effect and tells the prescriber the drug is not working. Knowing why a medicine was chosen, what it should do and what to watch for is the difference between safely administering a drug and simply handing it over. **Everything in this unit is given on a prescriber's order, within your scope of practice and your institution's policy.**
+
+## 1. The WHO analgesic ladder
+Published by the World Health Organization in 1986 for cancer pain, and still the clearest teaching framework:
+
+| Step | Pain | Medicines | Plus |
+|---|---|---|---|
+| **Step 1** | Mild (1–3) | Paracetamol, NSAIDs | ± adjuvant |
+| **Step 2** | Moderate (4–6) | Weak opioid – codeine, tramadol | ± Step 1 drug, ± adjuvant |
+| **Step 3** | Severe (7–10) | Strong opioid – **morphine**, fentanyl, oxycodone, buprenorphine | ± Step 1 drug, ± adjuvant |
+
+Four principles go with it, and they matter more than the steps themselves:
+
+- **By the mouth** – use the oral route whenever possible.
+- **By the clock** – for constant pain, give **regularly at fixed times**, not "as required". Waiting for pain to return before the next dose means the patient spends part of every cycle in pain, and needs more drug overall.
+- **By the ladder** – step up if the pain is not controlled; step **down** as it improves.
+- **For the individual** – there is no standard dose of morphine. The right dose is the one that controls the pain with acceptable side effects.
+
+**A modern caution:** for severe pain, current practice often moves **straight to a low dose of a strong opioid** rather than spending time on Step 2. Do not treat the ladder as a rule that a patient in agony must first fail codeine.
+
+**Multimodal analgesia** is the other key idea: paracetamol + an NSAID + a local anaesthetic technique + a low opioid dose usually gives better relief with fewer side effects than a large dose of any one drug.
+
+## 2. Paracetamol (acetaminophen)
+- Good for mild pain and fever; very useful **added to** stronger drugs, where it reduces the opioid dose needed.
+- Typical adult dose **500 mg–1 g every 4–6 hours**, maximum **4 g in 24 hours**. A lower ceiling (often 3 g, or less) is used in people who are frail, underweight, malnourished, who drink alcohol heavily, or who have liver disease.
+- **The danger is the liver.** Overdose causes liver failure that may be fatal, and the patient often feels well for the first day or two.
+- **The commonest cause of accidental overdose is duplication.** Paracetamol hides inside many combination products – cold and flu powders, some codeine tablets, many branded painkillers. **Always check every other medicine the patient is taking, including anything bought over the counter.** Ask specifically; patients do not think of these as "medicines".
+
+## 3. NSAIDs – ibuprofen, diclofenac, naproxen, ketorolac
+- Excellent for **inflammatory, bone and musculoskeletal** pain – arthritis, fracture, dental pain, period pain, bone metastases – where they often outperform opioids.
+- They block prostaglandins, which is how they work **and** how they cause harm, because prostaglandins also protect the stomach lining and maintain kidney blood flow.
+
+**Watch for and report:**
+
+| System | Risk | Signs to report |
+|---|---|---|
+| **Stomach** | Ulcer, bleeding | Indigestion, black tarry stool, vomiting blood |
+| **Kidney** | Acute kidney injury | Falling urine output, swelling, rising creatinine |
+| **Heart** | Raised risk of heart attack and stroke with long use | – |
+| **Lungs** | Can trigger severe **asthma** attacks | Wheeze after a dose |
+| **Blood** | Reduced clotting | Increased bruising or bleeding |
+
+**Use with great care, or avoid, in:** the elderly, dehydrated patients, kidney disease, heart failure, a history of peptic ulcer, asthma, and anyone on anticoagulants or steroids. Give **with or after food**. A stomach-protecting drug is often prescribed alongside.
+
+## 4. Opioids
+Opioids act on receptors in the brain and spinal cord. They are the most effective treatment for severe pain, and with correct use they are safe.
+
+**Common preparations**
+
+| Drug | Notes |
+|---|---|
+| **Morphine** | The standard against which others are measured; on the WHO Essential Medicines List; cheap. Available as immediate-release liquid and tablets, and as modified-release 12-hourly tablets |
+| **Codeine, tramadol** | Weaker; codeine is converted to morphine in the body, and a proportion of people cannot do this, so it simply does not work for them |
+| **Fentanyl** | Strong; skin patches last 72 hours. **Patches are only for stable, continuous pain in a patient already on opioids** – never for acute pain and never in an opioid-naive patient |
+| **Buprenorphine** | Patch or sublingual; useful in kidney impairment |
+
+**Starting and titrating – the usual pattern for an opioid-naive adult with severe pain:**
+1. Start **immediate-release morphine, about 5 mg orally every 4 hours** (lower – around 2.5 mg – in the elderly, the frail or those with kidney impairment).
+2. Allow the **same dose as required** for breakthrough pain, as often as hourly if needed.
+3. After 24 hours, add up everything given, and use that total as the new regular daily dose.
+4. Once stable, the 24-hour total may be converted to a **12-hourly modified-release** tablet.
+5. **Breakthrough ("rescue") dose = one sixth of the total 24-hour dose.** This is the single most useful number in palliative pain care. If a patient takes 60 mg of morphine over 24 hours, the breakthrough dose is 10 mg.
+6. Three or more breakthrough doses a day means the **regular** dose is too low – report it.
+
+**Route conversion (approximate – always follow your institution's chart):** oral morphine to subcutaneous or intramuscular is roughly **2:1 to 3:1**; that is, 30 mg orally ≈ 10–15 mg by injection. **Never assume the same number of milligrams by a different route.** Conversion errors are a recognised cause of death.
+
+**Side effects to expect and manage**
+
+| Side effect | What to do |
+|---|---|
+| **Constipation** | **Happens to almost everyone and does not wear off.** A laxative should be started **at the same time as the opioid**, routinely, not when constipation appears |
+| **Nausea / vomiting** | Common in the first few days, then settles. An anti-emetic is often prescribed for the first week |
+| **Drowsiness** | Common for the first 2–3 days, then settles. Warn the patient and family so they do not stop the drug |
+| **Dry mouth** | Mouth care, sips, ice chips |
+| **Itching, sweating** | Report; may need a different opioid |
+| **Confusion, vivid dreams, twitching (myoclonus)** | Report – may mean the dose is too high or the drug is accumulating |
+| **Respiratory depression** | **The serious one.** See Unit 5 |
+
+**Three words that are constantly confused – know the difference:**
+
+| Term | Meaning |
+|---|---|
+| **Tolerance** | The body needs more of the drug for the same effect. A normal physical adaptation |
+| **Physical dependence** | Stopping suddenly causes withdrawal. Also normal; the drug is reduced gradually instead |
+| **Addiction** | Compulsive use, craving and continued use despite harm. A disease, and **rare** when opioids are used to treat genuine pain under supervision |
+
+Fear of addiction is the main reason patients are left in pain. A patient in severe pain who needs a higher dose is showing **tolerance or worsening disease**, not addiction.
+
+## 5. Adjuvant medicines
+Drugs whose main purpose is something else, but which relieve particular kinds of pain. **Essential for neuropathic pain**, which responds poorly to paracetamol, NSAIDs and even opioids.
+
+| Group | Examples | Used for |
+|---|---|---|
+| **Antidepressants** | Amitriptyline, nortriptyline, duloxetine | Burning neuropathic pain; also helps sleep. Works at lower doses than for depression – **explain this to the patient**, or they will think you believe the pain is in their mind |
+| **Anticonvulsants** | Gabapentin, pregabalin, carbamazepine | Shooting, stabbing neuropathic pain; carbamazepine for trigeminal neuralgia |
+| **Corticosteroids** | Dexamethasone | Pain from swelling – raised pressure in the skull, nerve compression, liver capsule stretch, spinal cord compression |
+| **Antispasmodics** | Hyoscine butylbromide | Colicky visceral pain |
+| **Muscle relaxants** | Baclofen, diazepam | Muscle spasm, cramp |
+| **Bisphosphonates** | Zoledronic acid, pamidronate | Bone pain from metastases |
+| **Local anaesthetics** | Lidocaine patch, nerve blocks, epidural | Localised neuropathic pain; regional blocks after surgery |
+
+These drugs take **days to weeks** to work, and are started low and increased slowly. Patients often stop them after two days saying "it didn't help". Warning them in advance is part of your job.
+
+## 6. Routes of administration
+| Route | Notes |
+|---|---|
+| **Oral** | First choice: simple, safe, cheap, keeps the patient independent |
+| **Sublingual / buccal** | Fast; useful when swallowing is difficult |
+| **Rectal** | Useful in vomiting patients and at home; needs consent and privacy |
+| **Subcutaneous** | Widely used in palliative care; a **syringe driver** gives a steady dose over 24 hours when the patient cannot swallow |
+| **Intramuscular** | Painful and absorption is unreliable – **largely abandoned** for repeated analgesia |
+| **Intravenous** | Fastest; for acute severe pain and in theatre. Requires close monitoring |
+| **Transdermal patch** | 72-hour fentanyl or 7-day buprenorphine. **Only for stable pain.** Takes 12–24 h to start working and keeps working for many hours after removal. Heat – fever, hot water bottle, hot bath – increases absorption and can cause overdose |
+| **Epidural / intrathecal / nerve block** | Specialist; excellent for severe localised or post-operative pain |
+| **PCA (Patient-Controlled Analgesia)** | The patient presses a button for a preset dose, with a lockout interval. Safe, and patients typically use **less** drug overall. **Only the patient presses the button** – never a relative or a member of staff |
+
+## 7. Morphine availability in India
+Students working in India should understand why morphine is sometimes unavailable even when it is prescribed.
+
+- India is one of the world's largest legal producers of opium, yet for decades very few of its patients in pain could obtain morphine.
+- The **Narcotic Drugs and Psychotropic Substances (NDPS) Act, 1985** imposed multiple state licences with severe penalties for clerical error. Hospitals stopped stocking morphine rather than risk prosecution, and medical morphine use fell sharply.
+- The **NDPS (Amendment) Act, 2014** created a class of **Essential Narcotic Drugs** – including morphine – and moved licensing to a single, uniform national framework, with state governments recognising institutions as **Recognised Medical Institutions (RMIs)** able to stock and dispense them.
+- Progress since has been real but uneven: availability still depends heavily on whether a given hospital has completed RMI recognition and trained its staff.
+
+**What this means for you:** if a patient needs morphine and your institution does not stock it, that is an administrative problem with a known solution, not a law of nature. Palliative care services and state health departments can advise on RMI recognition.
+
+## Summary
+- By the mouth, by the clock, by the ladder, for the individual.
+- Paracetamol is safe until it is duplicated – always check every other product the patient takes.
+- NSAIDs are excellent for bone and inflammatory pain and dangerous for the stomach, kidney, heart and asthmatic lungs.
+- Start morphine low, titrate to effect; **breakthrough dose = 1/6 of the 24-hour total**; **start a laxative at the same time**.
+- Neuropathic pain needs adjuvants, which take days to weeks to work.
+- Never assume the same dose when the route changes.
+
+=== Unit 5 – Safety, Special Situations and the Patient's Rights: Study Notes
+## What you will learn in this unit
+- Opioid safety: recognising and responding to respiratory depression
+- Pain in particular settings – after surgery, during procedures, in cancer and palliative care
+- Pain in children, older people and patients with organ failure
+- Barriers that keep patients in pain, and the myths behind them
+- Pain relief as a human right, and your part in it
+
+> Why this matters to you: this unit covers the situations where getting it wrong causes harm – and the attitudes that cause far more suffering than any drug error. Most of the world's untreated pain is not caused by a shortage of medicine. It is caused by beliefs held by health workers.
+
+## 1. Opioid safety – the one emergency you must know
+**Respiratory depression is the dangerous side effect.** It is uncommon when opioids are titrated properly against pain, because pain itself stimulates breathing. It becomes a risk when the dose rises faster than the pain, or when the cause of the pain is suddenly removed (for example after a successful nerve block).
+
+**Sedation comes before respiratory depression.** This is the single most useful fact in opioid safety: a patient does not usually stop breathing without first becoming abnormally sleepy. **Monitor sedation, and you will catch it in time.**
+
+A typical sedation scale:
+
+| Level | Patient | Action |
+|---|---|---|
+| **S** | Normal sleep, easy to rouse | Acceptable |
+| **1** | Awake and alert | Acceptable |
+| **2** | Occasionally drowsy, easy to rouse | Acceptable – continue to monitor |
+| **3** | **Frequently drowsy, drifts off during conversation** | **Withhold the next dose and report now** |
+| **4** | **Cannot be roused** | **Emergency** |
+
+**Warning signs:** respiratory rate below about 8–10 per minute, shallow or snoring breathing, falling oxygen saturation, pinpoint pupils, increasing drowsiness, confusion.
+
+**If you suspect opioid overdose:**
+1. **Stop** the opioid – remove the patch, stop the infusion or syringe driver.
+2. **Call for help** / summon the emergency team.
+3. **Stimulate** the patient – call their name, shake the shoulder, encourage them to breathe.
+4. **Open the airway**, give oxygen, support ventilation if trained to do so.
+5. **Naloxone** reverses opioids, given by an authorised practitioner. It is titrated in small increments to restore adequate breathing – the aim is to restore respiration, **not** to wake the patient fully, because a large dose produces sudden agonising pain and acute withdrawal. In palliative care, very dilute increments are used.
+6. **Stay with the patient.** Naloxone wears off in roughly 30–90 minutes – **much sooner than most opioids**, and far sooner than a patch or a modified-release tablet. The patient can relapse into respiratory depression after apparently recovering. Repeated doses or an infusion are often needed.
+
+Higher-risk patients: the elderly, the very frail, sleep apnoea, obesity, kidney or liver impairment, lung disease, opioid-naive patients, and anyone also receiving sedatives such as benzodiazepines or alcohol.
+
+## 2. Pain after surgery
+- Expect it, prescribe ahead of it, and give analgesia **regularly** for the first days rather than waiting for the patient to ask.
+- Good post-operative analgesia is not comfort alone – it is what allows the patient to **breathe deeply, cough, sit out and walk**, which is what prevents chest infection, clots and pressure sores.
+- Teach **splinting** – hugging a pillow firmly against the wound when coughing or moving.
+- Use multimodal analgesia: regular paracetamol, an NSAID if not contraindicated, local anaesthetic infiltration or a block, and an opioid for the remainder.
+- Score pain **on movement**, not only at rest. A patient comfortable lying still is not adequately treated if they cannot sit up.
+
+## 3. Procedural pain
+Dressing changes, drain removal, injections, cannulation, catheterisation, physiotherapy, wound packing.
+
+- **Give analgesia and wait for it to take effect** – a full 30–60 minutes for oral medicine. This single habit transforms a patient's experience.
+- Explain what you are about to do, in plain words, and agree a signal to pause.
+- Use distraction, and let the patient choose it.
+- Topical local anaesthetic cream before cannulation in children, applied long enough in advance to work.
+- Be efficient – plan and lay out everything before you start, so the painful part is as short as possible.
+- In newborns, **breastfeeding, skin-to-skin contact or oral sucrose** before a heel prick are proven to reduce pain, and cost nothing.
+
+## 4. Cancer and palliative pain
+- Cancer pain is frequently **mixed** – nociceptive and neuropathic together – so it needs both an opioid and an adjuvant.
+- Give **regularly by the clock**, with a breakthrough dose always available.
+- Anticipate: constipation, nausea, dry mouth, and the family's fear of morphine.
+- **Address the family's fears directly.** Relatives commonly believe morphine means death is near, that it will cause addiction, or that starting it "too early" means nothing will work later. None of these is true, and an unconvinced family will quietly withhold doses at home.
+- **Bone pain** responds especially well to NSAIDs, radiotherapy and bisphosphonates – not to opioids alone.
+- Remember **total pain** from Unit 1. Pain that will not settle despite rising doses is often fear, grief or money worry.
+
+## 5. Particular patient groups
+| Group | What changes |
+|---|---|
+| **Children** | Doses are by **weight**. Use age-appropriate tools (FLACC, FACES). Involve the parent. Never threaten an injection as punishment. Sucrose, breastfeeding and skin-to-skin work in neonates |
+| **Older people** | **Start low, go slow.** More sensitive to opioids, more likely to be on other drugs, more at risk from NSAIDs. Watch for confusion and falls. Do not accept "pain is just old age" |
+| **Kidney impairment** | Morphine's active breakdown products **accumulate**, causing drowsiness and twitching. Smaller doses, longer intervals; alternatives such as fentanyl or buprenorphine may be chosen. Avoid NSAIDs |
+| **Liver impairment** | Reduce paracetamol. Opioids are cleared more slowly |
+| **Pregnancy and breastfeeding** | Paracetamol is generally preferred; **NSAIDs are avoided, especially in the third trimester**; opioids only on specialist advice |
+| **Patients with substance use disorder** | They feel pain, and tolerance means they often need **higher** doses. Treat the pain; involve specialists; never use analgesia as a bargaining tool |
+| **Unconscious or ventilated patients** | Use CPOT or BPS. If a painful condition exists, treat it. Paralysing agents hide every outward sign of pain but do nothing for the pain itself |
+
+## 6. Barriers to good pain relief
+| Barrier | Reality |
+|---|---|
+| "Strong painkillers are addictive" | Addiction is rare when opioids treat genuine pain under supervision |
+| "If we use morphine now, it won't work later" | There is **no ceiling dose** for morphine; it is increased as needed |
+| "Morphine means the patient is dying" | Morphine is used for severe pain at any stage, including after surgery and in non-cancer disease |
+| "The patient isn't complaining, so there's no pain" | Many people will not complain – through stoicism, fear of being a burden, fear of injections, or because they believe pain is inevitable. **Ask** |
+| "He doesn't look like he's in pain" | Chronic pain shows no outward signs. Believe the score |
+| "Pain is part of ageing / part of cancer" | Neither is true, and both beliefs cause enormous avoidable suffering |
+| "She might become dependent" | Dependence is managed by gradual reduction; it is not a reason to withhold relief |
+| "It's only a small procedure" | Small for you; not for the patient |
+
+Notice that almost every barrier is a **belief held by a health worker**, not a shortage of a drug. That is why this unit exists.
+
+## 7. Pain relief and rights
+- Access to pain relief is recognised internationally as a component of the **right to health**; major human-rights bodies have stated that failing to provide available pain relief can amount to cruel, inhuman or degrading treatment.
+- **Palliative care and essential pain medicines** are part of WHO's framework for universal health coverage, and morphine is on the **WHO Model List of Essential Medicines**.
+- Within your own role this translates into plain duties: **believe the patient; assess and record; give what is prescribed, on time; report when it is not working; never leave someone in severe pain without escalating.**
+- **Document refusals and escalations.** If you reported severe pain and nothing changed, write down who you told and when. This protects the patient first and you second.
+
+## Summary
+- Sedation precedes respiratory depression – monitor sedation and you will catch trouble early.
+- Naloxone is shorter-acting than the opioid; the patient must be watched after it.
+- Post-operative analgesia exists so that the patient can breathe, cough and walk.
+- Medicate **before** procedures and wait for it to work.
+- Start low and go slow in the elderly; morphine accumulates in kidney failure.
+- Most untreated pain comes from beliefs, not from drug shortages.
+
+=== Practical Guide – Pain Assessment & Management
+Items marked ★ are the core competencies you must be able to perform and be assessed on. The rest you should be able to explain or demonstrate when asked.
+
+## 1. Assessment
+- ★ Takes a full pain history using **SOCRATES**, including effect on sleep, appetite, movement and mood.
+- ★ Obtains and records an **NRS score at rest and on movement**.
+- ★ Selects the correct tool for the patient: NRS, Verbal Rating Scale, Wong-Baker FACES, FLACC, PAINAD, Abbey, CPOT.
+- ★ Assesses pain in a patient who cannot speak, using observed behaviour, and justifies a trial of analgesia where a painful condition is present.
+- Distinguishes nociceptive from neuropathic pain from the patient's own words, and identifies allodynia.
+- Identifies referred pain patterns (cardiac, diaphragmatic, biliary, renal, appendiceal).
+
+## 2. Recording and communication
+- ★ Writes a complete pain entry: time, site, character, score at rest and on movement, effect on function, what was given and its effect, and who was informed.
+- ★ Charts pain as the fifth vital sign on the observation chart.
+- ★ Escalates a red flag correctly and records the escalation – sudden severe pain, chest pain with sweating, new weakness or loss of bladder/bowel control, fever with a hot joint, uncontrolled or rising pain.
+- Hands over pain information accurately at shift change.
+- Explains a pain score and a treatment plan to a patient and a relative in plain language.
+
+## 3. Non-drug measures
+- ★ Checks and removes simple causes first: full bladder, constipation, tight dressing, pressing tube, poor position, creased bedding.
+- ★ Positions and supports a patient to reduce pain, and teaches **splinting** for coughing after abdominal or chest surgery.
+- ★ Applies heat or cold safely: correct indication, wrapped, 15–20 minutes, skin checked, **never on insensate skin**.
+- ★ Teaches a patient one slow-breathing or relaxation technique and confirms they can do it.
+- Demonstrates safe placement of TENS electrodes and states the contraindications.
+- Gives a simple hand, foot or back massage and states when not to.
+
+## 4. Medicines – within scope of practice
+- ★ Administers prescribed analgesia accurately, on time, by the correct route, with the correct checks.
+- ★ Gives analgesia and **waits for it to take effect** before a dressing change, physiotherapy or mobilisation.
+- ★ Calculates a breakthrough dose as **one sixth of the 24-hour total** and recognises when three or more breakthrough doses a day means the regular dose is too low.
+- ★ Checks for **duplicate paracetamol** in combination products before giving a dose.
+- ★ Ensures a **laxative has been started with the opioid**, and reports if it has not.
+- Explains the WHO ladder and the four principles to a colleague or student.
+- States the common side effects of opioids and NSAIDs and what to do about each.
+- Explains to a patient why an antidepressant or anticonvulsant has been prescribed for nerve pain, and that it takes days to weeks to work.
+- States that oral-to-injected morphine is **not** a one-to-one conversion and that the chart must be followed.
+- Applies and removes a transdermal patch correctly, records the site, and states the effect of heat on absorption.
+
+## 5. Safety
+- ★ Monitors and records **sedation level** alongside respiratory rate in any patient receiving opioids.
+- ★ Recognises opioid-induced respiratory depression and carries out the immediate response: stop the opioid, call for help, stimulate, airway and oxygen, summon the practitioner authorised to give naloxone.
+- ★ States that **naloxone wears off sooner than the opioid** and that the patient must be observed for relapse.
+- Identifies higher-risk patients: elderly, frail, sleep apnoea, renal or hepatic impairment, lung disease, opioid-naive, on sedatives.
+- States that only the patient presses a PCA button.
+- States which analgesics to avoid or reduce in kidney impairment, liver impairment and pregnancy.
+
+## 6. Attitudes
+- ★ Accepts and acts on the patient's own report of pain without requiring outward signs.
+- ★ Challenges, politely and with evidence, the common myths – "it's just old age", "he's drug-seeking", "morphine means dying", "she'd say if it hurt".
+- Assesses pain in groups who are routinely under-treated: infants, people with dementia, people with intellectual disability, people with a history of substance use.
+- Addresses a family's fear of morphine directly and factually.
+- Recognises **total pain** and involves counselling, social work or spiritual support when physical measures are not enough.
+
+## Self-check: am I ready?
+- I can take a full pain history and produce a score at rest and on movement for any patient, including one who cannot speak to me.
+- I write pain notes that tell the next shift exactly what is happening and what has been tried.
+- I remove the simple causes of pain before reaching for anything else.
+- I give analgesia before I move, wash, dress or exercise a patient – and I wait for it to work.
+- I can calculate a breakthrough dose, and I know that a laxative goes with every opioid.
+- I monitor sedation, not just respiratory rate, in every patient on opioids, and I know exactly what to do if a patient becomes difficult to rouse.
+- I believe my patients when they tell me they are in pain, and I keep reporting until something changes.

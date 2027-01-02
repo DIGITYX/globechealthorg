@@ -5,7 +5,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ $canonical }}">
     <link rel="canonical" href="{{ $canonical }}">
-    {{-- Built in @php, not in the echo: Laravel's own @context directive eats a
+    {{-- Built in a raw PHP block, not in the echo: Laravel's own @context directive eats a
          literal '@context' written inside {!! !!} and the key comes out as
          compiled PHP. See the blade-traps note. --}}
     @php

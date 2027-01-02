@@ -79,14 +79,17 @@
     @endunless
     @if(request()->is('/'))
     {{--
-        The whole graph is built inside @php ... @endphp ON PURPOSE. Written in a
+        The whole graph is built in a raw PHP block below ON PURPOSE. Written in a
         {!! !!} echo, the literal '@context' was eaten by Laravel's own @context
         Blade directive - the quote before @ satisfies Blade's \B@ - and the key
         came out as compiled PHP source:
             "<?php $__contextArgs = []; if (context()->has(...)) ... ?>": "https://schema.org"
         Valid JSON, but with no @context at all, so every schema.org reader saw
-        no Organization on this site. @php blocks are stored uncompiled before
-        directives run, which is why the literal is safe in here.
+        no Organization on this site. Raw PHP blocks are stored uncompiled before
+        directives run, which is why the literal is safe in there.
+        NEVER write the raw-block directive name with its @ inside a Blade
+        comment: storeUncompiledBlocks() scans the file before comments are
+        stripped, so the word in here opens a block that swallows real code.
         See the blade-traps note.
     --}}
     @php

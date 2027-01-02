@@ -1,5 +1,5 @@
 {{-- Responsive layer for the public site (phones, tablets, laptops). Bump ?v= after editing the file. --}}
-<link rel="stylesheet" href="{{ asset('assets/css/responsive.css') }}?v=20261228a">
+<link rel="stylesheet" href="{{ asset('assets/css/responsive.css') }}?v=20270102a">
 <a href="#page-content" class="skip-link">Skip to content</a>
 <header class="shadow fixed-top bg-light">
     <div id="notification-area">

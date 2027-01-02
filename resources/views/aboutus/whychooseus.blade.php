@@ -35,7 +35,7 @@
                                 <p class="second-font fze font-500">Contact With Us</p>
 @php($useInfo = (isset($adminInfo) && $adminInfo && $adminInfo->is_active) ? $adminInfo : null)
                                 @php($wcuPhone = $useInfo && $useInfo->phone ? $useInfo->phone : org_contact('phone', '+91 9432 719 713'))
-                                <a class="main-font fze">{{ $wcuPhone }}</a>
+                                <a href="tel:{{ preg_replace('/[^0-9+]/', '', $wcuPhone) }}" class="main-font fze">{{ $wcuPhone }}</a>
                             </div>
                         </div>
                     </div>

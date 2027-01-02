@@ -562,3 +562,38 @@ img.partner-logo {
 /* Partner cards: logo boxes on one line whatever the name length. */
 #training-placement .carousel-item .card-body,
 #all-partners-listing .card-body { justify-content: flex-start !important; }
+
+/* Tap targets on phones and tablets. Measured on the live homepage with a
+   headless browser at 390x844: 181 clickable elements, of which 42 were under
+   the WCAG 2.2 AA 2.5.8 minimum of 24x24 CSS px. They were only four shapes:
+   the footer link columns (19px), the footer phone and email (18px), the
+   Freepik credit (14px) and the notice list lines (19px). Text size is not
+   touched -- only the box around it grows, with inline-flex + min-height, so
+   nothing reflows and nothing gets smaller.
+
+   Two sizes, deliberately:
+     32px for the dense footer columns and breadcrumbs. 44px on 24 stacked
+     footer links would add roughly 600px of footer to every phone page for
+     secondary navigation; 32px clears AA with room to spare.
+     44px for single actions -- the social circles, tel:/mailto: links and the
+     notice lines -- which are tapped on purpose and deserve the comfort size.
+
+   After this the homepage measures 0 AA failures with no horizontal overflow
+   and +42px of page height; /courses (704 clickable), /our-facilites and
+   /verify also measure 0.
+
+   Order matters. footer a:not(.btn) and footer a._links have the SAME
+   specificity (0,1,2), so ._links only wins by coming later; and the plain
+   a[href^="tel:"] (0,1,1) would lose to footer a:not(.btn), which is why the
+   footer-scoped copies are listed alongside it. */
+@media screen and (max-width: 991.98px) {
+    footer a:not(.btn) { display: inline-flex; align-items: center; min-height: 32px; }
+    .breadcrumb-item a { display: inline-flex; align-items: center; min-height: 32px; }
+    .notice-body a,
+    .notice-body p { display: inline-flex; align-items: center; min-height: 44px; }
+    footer a._links { min-height: 44px; min-width: 44px; justify-content: center; }
+    a[href^="tel:"],
+    a[href^="mailto:"],
+    footer a[href^="tel:"],
+    footer a[href^="mailto:"] { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
+}

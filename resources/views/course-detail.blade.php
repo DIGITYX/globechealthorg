@@ -49,7 +49,7 @@
 
                             @if($programme)
                                 <div class="row g-3 cd-facts mb-4">
-                                    <div class="col-6 col-xl-4"><div class="cd-fact"><span>Duration / Level</span><strong>{{ $programme->course_level ?: $programme->choose_duration }}</strong></div></div>
+                                    <div class="col-6 col-xl-4"><div class="cd-fact"><span>Duration / Level</span><strong>{{ $programme->durationLabel }}</strong></div></div>
                                     <div class="col-6 col-xl-8"><div class="cd-fact"><span>Eligibility</span><strong>{{ $programme->choose_eligibility ?: '—' }}</strong></div></div>
                                     @if($programme->course_hours)
                                         <div class="col-6 col-xl-4"><div class="cd-fact"><span>Learning hours</span><strong>{{ $programme->course_hours }}</strong></div></div>

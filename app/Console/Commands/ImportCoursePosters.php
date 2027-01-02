@@ -215,7 +215,7 @@ class ImportCoursePosters extends Command
         }
 
         $parts = [];
-        $length = trim((string) ($course->course_level ?: $course->choose_duration));
+        $length = trim((string) $course->choose_duration);
         if ($length !== '') {
             $parts[] = "{$course->academic_course_name} is a {$length} programme";
         } else {

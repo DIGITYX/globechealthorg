@@ -3,10 +3,15 @@
 
     Top: the hand-picked "trending" cards from course_contents, unchanged.
     Below: every course in create_courses, searchable by keyword and
-    filterable by department and duration/level. The filter options are built
-    from the courses themselves, so a dropdown can never offer a choice that
-    returns nothing, and the duration/level facet is the same one the
-    department pages use (CreateCourse::DURATION_FACET).
+    filterable by department and duration. The filter options are built from
+    the courses themselves, so a dropdown can never offer a choice that
+    returns nothing, and the duration facet is the same one the department
+    pages use (CreateCourse::DURATION_FACET).
+
+    The filter is on duration ALONE. It used to fall back to the NSQF level,
+    which quietly dropped the 28 levelled courses out of their own bucket -
+    "6 Months" returned 26 of 45. The level is still printed beside the
+    duration (CreateCourse::durationLabel), just not filtered on.
 --}}
 <x-DefaultLayout>
     <x-Navbar />
@@ -41,7 +46,7 @@
                                                 {{ $course->heading }}</h3>
                                             @if($course->academicCourse)
                                                 <p class="main-font mb-0 text-muted" style="font-size: .8rem;">
-                                                    {{ $course->academicCourse->course_level ?: $course->academicCourse->choose_duration }}
+                                                    {{ $course->academicCourse->durationLabel }}
                                                     @if($course->academicCourse->choose_eligibility)
                                                         &middot; {{ $course->academicCourse->choose_eligibility }}
                                                     @endif
@@ -81,7 +86,7 @@
                                     </select>
                                 </div>
                                 <div class="col-md-2">
-                                    <label for="course-duration" class="form-label text-capitalize fze main-font font-500">duration / level</label>
+                                    <label for="course-duration" class="form-label text-capitalize fze main-font font-500">duration</label>
                                     <select class="form-select shadow-none fze main-font" id="course-duration" name="duration">
                                         <option value="">Any length</option>
                                         @foreach($durations as $durationOption)
@@ -132,7 +137,7 @@
                                             <div class="text-muted only-phone">{{ $course->department }}</div>
                                         </td>
                                         <td class="main-font fze col-secondary">{{ $course->department }}</td>
-                                        <td class="main-font fze text-center">{{ $course->course_level ?: $course->choose_duration }}</td>
+                                        <td class="main-font fze text-center">{{ $course->durationLabel }}</td>
                                         <td class="main-font fze col-secondary">{{ $course->choose_eligibility }}</td>
                                         <td class="text-center">
                                             <a href="{{ route('programme-detail', [$course->id, $slug]) }}" class="btn btn-sm web-btn fze font-500 mb-1">Details</a>

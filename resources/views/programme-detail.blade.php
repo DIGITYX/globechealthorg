@@ -85,7 +85,7 @@
                     <h1 class="main-font fw-bold fze-3 mb-1">{{ $course->academic_course_name }}@if($course->academic_course_short_name) <span class="text-muted fw-normal">({{ $course->academic_course_short_name }})</span>@endif</h1>
                     <div class="mb-3" style="height: 4px; width: 80px; background-color: {{ brand('primary', '#7a0202') }};"></div>
                     <div class="row g-3 pd-facts">
-                        <div class="col-6 col-lg-2"><div class="pd-fact"><span>Duration / Level</span><strong>{{ $course->course_level ?: $course->choose_duration }}</strong></div></div>
+                        <div class="col-6 col-lg-2"><div class="pd-fact"><span>Duration / Level</span><strong>{{ $course->durationLabel }}</strong></div></div>
                         <div class="col-6 col-lg-3"><div class="pd-fact"><span>Eligibility</span><strong>{{ $course->choose_eligibility ?: '—' }}</strong></div></div>
                         <div class="col-6 col-lg-2"><div class="pd-fact"><span>Learning hours</span><strong>{{ $hours ?: ($course->course_hours ?: '—') }}</strong></div></div>
                         @if(stripos((string) $course->choose_sem_or_year, 'sem') !== false && (int) $course->choose_sem_or_year_count > 0)

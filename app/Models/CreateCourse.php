@@ -19,14 +19,37 @@ class CreateCourse extends Model
     ];
 
     /**
-     * How a course's length is shown and filtered.
+     * How a course's length is filtered.
      *
-     * A course that carries an NSQF level is listed by that level ("Level
-     * 4.5"); everything else by its duration ("6 Months"). One expression for
-     * the department page and the all-courses catalogue, so the two can never
+     * Duration only. This used to be COALESCE(NULLIF(course_level, ''),
+     * choose_duration), which listed a course by its NSQF level whenever it
+     * had one. That was self-consistent but it broke the filter: 28 of the
+     * 192 courses carry a level, so they vanished from their own duration
+     * bucket. Picking "6 Months" returned 26 of the 45 courses that really
+     * are six months long, "1 Year" 83 of 88, "3 Months" 37 of 41, and the
+     * dropdown offered "Level 4.5" (27) and "Level 5" (1) as if those were
+     * lengths of time. The level is still shown - see durationLabel() - it
+     * is just no longer what a course is filed under.
+     */
+    public const DURATION_FACET = "choose_duration";
+
+    /**
+     * How a course's length is shown: the duration, and the NSQF level after
+     * it when the course has one ("6 Months - Level 4.5", with a middle dot).
+     * Both facts, so nothing is lost by filing courses under the duration
+     * alone. Every public page that prints this reads it from here, so the
+     * catalogue, the department tables and the two detail pages cannot
      * drift apart.
      */
-    public const DURATION_FACET = "COALESCE(NULLIF(course_level, ''), choose_duration)";
+    public function getDurationLabelAttribute(): string
+    {
+        $parts = array_filter([
+            trim((string) $this->choose_duration),
+            trim((string) $this->course_level),
+        ], fn ($p) => $p !== '');
+
+        return implode(" \u{B7} ", $parts);
+    }
 
     /** 1 Month -> 3 Months -> 6 Months -> 1 Year -> 2 Years, then anything else. */
     private const DURATION_ORDER = "CASE "
@@ -44,15 +67,16 @@ class CreateCourse extends Model
         return $query->orderByRaw(self::DURATION_ORDER)->orderBy('academic_course_name');
     }
 
-    /** Only the duration/level values that courses actually have, in reading order. */
+    /** Only the duration values that courses actually have, in reading order. */
     public function scopeOnlyFacet($query, string $value)
     {
         return $query->whereRaw(self::DURATION_FACET . ' = ?', [$value]);
     }
 
     /**
-     * The duration/level values offered, optionally within one department.
-     * Durations first (shortest first), then levels (lowest first).
+     * The duration values offered, optionally within one department, shortest
+     * first. Built from the courses themselves, so a dropdown can never offer
+     * a choice that returns nothing - and now, never hide one that should.
      *
      * @return \Illuminate\Support\Collection<int, string>
      */
@@ -65,12 +89,6 @@ class CreateCourse extends Model
             ->orderByRaw(self::DURATION_ORDER)
             ->pluck('choose_duration')
             ->filter(fn ($d) => trim((string) $d) !== '')
-            ->sortBy(
-                fn ($d) => str_starts_with((string) $d, 'Level')
-                    ? '1' . sprintf('%08.2f', (float) substr((string) $d, 6))
-                    : '0',
-                SORT_STRING
-            )
             ->values();
     }
 

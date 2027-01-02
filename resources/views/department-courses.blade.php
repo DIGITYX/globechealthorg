@@ -74,7 +74,7 @@
                                         <td class="text-capitalize main-font fze text-center"><a href="{{ route('programme-detail', [$course->id, \Illuminate\Support\Str::slug($course->academic_course_name) ?: 'course']) }}" class="text-reset">{{ $course->academic_course_name }}</a></td>
                                         <td class="text-capitalize main-font fze text-center">{{ $course->academic_course_short_name }}</td>
                                         <td class="text-capitalize main-font fze text-center">{{ $course->choose_eligibility }}</td>
-                                        <td class="text-capitalize main-font fze text-center">{{ $course->course_level ?: $course->choose_duration }}</td>
+                                        <td class="text-capitalize main-font fze text-center">{{ $course->durationLabel }}</td>
                                         <td class="text-capitalize main-font fze text-center">{{ $course->course_hours ?: '—' }}</td>
                                         <td class="text-capitalize main-font fze text-center">{{ $course->choose_sem_or_year }}</td>
                                         <td class="text-capitalize main-font fze text-center">{{ $course->choose_sem_or_year_count }}</td>

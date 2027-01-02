@@ -1,0 +1,1033 @@
+SUBJECT: Principles of Nutrition Science
+
+=== Unit 1 – Energy: Study Notes
+## What you will learn in this unit
+- Units of energy, and the fuel value of each nutrient
+- Basal metabolic rate and what changes it
+- The thermic effect of food
+- Physical activity level
+- Calculating total energy requirement, step by step
+- Energy balance, and why the simple weight-change arithmetic overstates the result
+
+> Why this matters to you: energy is the first number you will calculate for every patient you ever plan a diet for, and every other calculation sits on top of it. Get the energy figure wrong and the protein, the fat and the exchanges built on it are all wrong too.
+
+## 1. Units and fuel value
+Energy in food is measured in **kilocalories (kcal)** or **kilojoules (kJ)**.
+
+- **1 kcal = 4.184 kJ** (4.2 in routine work)
+- **1 kJ = 0.239 kcal**
+- 1,000 kcal = 4,184 kJ ≈ 4.2 MJ
+
+A kilocalorie is the heat needed to raise 1 kg of water by 1 °C. Food labels in India carry kcal; international papers often carry kJ, so be able to convert both ways.
+
+**Physiological fuel values** (the Atwater factors) — the energy the body actually extracts, after allowing for digestion and excretion losses:
+
+| Nutrient | kcal per gram | kJ per gram |
+|---|---|---|
+| **Carbohydrate** | 4 | 17 |
+| **Protein** | 4 | 17 |
+| **Fat** | 9 | 37 |
+| **Alcohol** | 7 | 29 |
+| **Dietary fibre** | about 2 | about 8 |
+| Water, vitamins, minerals | 0 | 0 |
+
+Two things follow immediately and are worth fixing in your mind:
+- **Fat carries more than twice the energy of carbohydrate or protein per gram.** A teaspoon of oil (about 5 g) is 45 kcal; a teaspoon of sugar (about 5 g) is 20 kcal. This single fact explains most of what you will later say about portion control.
+- **Alcohol supplies energy with almost no nutrients** — "empty calories" in the literal sense.
+
+## 2. Basal metabolic rate
+**BMR** is the energy spent to keep the body alive at complete rest: heartbeat, breathing, kidney and liver work, nerve activity, maintaining body temperature and cell turnover. It is measured lying down, awake, relaxed, 12 hours after the last meal, in a comfortable temperature.
+
+**BMR is 60–75% of total energy expenditure in most people.** That is why it dominates the calculation — activity usually matters less than people assume.
+
+*(Strictly, resting energy expenditure or RMR is measured under slightly less rigid conditions and runs a few per cent above BMR. In practice the two are used interchangeably and the prediction equations below are applied to both.)*
+
+### Factors affecting BMR
+| Factor | Effect |
+|---|---|
+| **Lean body mass** | **The main determinant.** Muscle is metabolically active; fat is much less so. Two people of the same weight differ if their muscle differs |
+| **Body size and surface area** | Larger surface area loses more heat, so BMR rises |
+| **Age** | Highest in infancy, falls through childhood, then declines gradually in adult life, mostly because lean mass is lost |
+| **Sex** | Lower in women at the same weight, because of a higher fat-to-lean ratio |
+| **Thyroid hormones** | The strongest hormonal influence. Hyperthyroidism raises BMR substantially; hypothyroidism lowers it |
+| **Fever** | Raises BMR by roughly 10–13% for each 1 °C rise in body temperature |
+| **Infection, trauma, burns, surgery** | Raise it, sometimes greatly |
+| **Starvation and prolonged low intake** | **Lower** it — an adaptive fall that makes continued weight loss harder |
+| **Climate** | Extreme cold raises it; prolonged heat lowers it slightly |
+| **Pregnancy and lactation** | Raised |
+| **Stress hormones** | Adrenaline and cortisol raise it |
+| **Caffeine, nicotine, some drugs** | Raise it a little and briefly |
+| **Sleep** | About 5–10% below waking BMR |
+
+The starvation row is the one to remember when you later counsel somebody about weight: **very low intake reduces the very figure you are trying to work against**, which is part of why crash diets stop working.
+
+### Estimating BMR
+Indirect calorimetry measures it; in practice you predict it from an equation. Learn one properly.
+
+**Mifflin-St Jeor** — the equation most used in clinical practice today:
+- **Men: BMR = (10 × weight in kg) + (6.25 × height in cm) − (5 × age in years) + 5**
+- **Women: BMR = (10 × weight in kg) + (6.25 × height in cm) − (5 × age in years) − 161**
+
+Others you will meet:
+- **Harris-Benedict** (and its revision) — older, tends to overestimate slightly
+- **FAO/WHO/UNU (Schofield) equations** — weight-based, given in age and sex bands, used in international requirement-setting
+- **ICMR-NIN equations** — used in *Nutrient Requirements for Indians*
+
+**Which weight?** Use actual body weight for people in the healthy BMI range. For obesity, equations based on actual weight overestimate, and an adjusted weight is commonly used; for underweight, actual weight is used and intake built up gradually. Follow your institution's protocol — and state in your record which weight you used, or nobody can check your figure.
+
+## 3. Thermic effect of food
+Digesting, absorbing, transporting and storing nutrients itself costs energy. This is the **thermic effect of food (TEF)**, also called diet-induced thermogenesis or specific dynamic action.
+
+| | Share of the energy in that nutrient |
+|---|---|
+| **Protein** | 20–30% — much the highest |
+| **Carbohydrate** | 5–10% |
+| **Fat** | 0–3% |
+| **Mixed ordinary diet** | **about 10% of total intake** |
+
+In routine calculation TEF is taken as **about 10%** of intake, and in most practical methods it is already absorbed into the activity factor rather than added separately. Do not add it twice — that is a common error that inflates a diet by 200 kcal.
+
+## 4. Physical activity level
+**PAL** expresses total energy expenditure as a multiple of BMR. It covers occupational activity, household work, travel, exercise and the fidgeting and moving about that is not formal exercise.
+
+| Activity class | Who | PAL used by ICMR-NIN |
+|---|---|---|
+| **Sedentary** | Office and desk work, teacher, shopkeeper, most students, retired people, light housework with help | about **1.53** |
+| **Moderate** | Housework without help, nurses on the ward, salespeople on their feet, light industry, driver | about **1.80** |
+| **Heavy** | Agricultural labour, construction, mining, rickshaw pulling, stone breaking, athletes in training | about **2.30** |
+
+The FAO/WHO/UNU bands are similar: sedentary 1.40–1.69, moderately active 1.70–1.99, vigorous 2.00–2.40.
+
+**Classify by the whole day, not by the job title.** A nurse who walks a ward for eight hours and then cooks and cleans at home is not sedentary. An "agricultural labourer" in an off-season month may be. Ask what the person actually did yesterday.
+
+> In India: the activity classes, the PAL multipliers and the reference body weights are set out in ICMR-NIN's *Nutrient Requirements for Indians*, which has been revised more than once — the 2020 edition changed both the reference weights and several requirement figures from the 2010 edition. Use the current edition for any figure you put in a patient's record, and say in the record which edition you used.
+
+## 5. Total energy requirement
+- **Total energy expenditure (TEE) = BMR × PAL**
+
+Then adjust for:
+- **Growth** — children, adolescents
+- **Pregnancy** — an addition in the second and third trimesters
+- **Lactation** — the largest addition of all, highest in the first six months
+- **Illness, fever, trauma, burns** — a stress factor
+- **Intended weight change** — a planned deficit or surplus
+
+### Worked example
+A **woman, 32 years, 62 kg, 158 cm**, office worker, no exercise, not pregnant.
+
+**Step 1 — BMR (Mifflin-St Jeor, women):**
+- (10 × 62) = 620
+- (6.25 × 158) = 987.5
+- (5 × 32) = 160
+- BMR = 620 + 987.5 − 160 − 161 = **1,286.5 ≈ 1,287 kcal/day**
+
+**Step 2 — apply PAL (sedentary, 1.53):**
+- TEE = 1,287 × 1.53 = **1,969 ≈ 1,970 kcal/day**
+
+**Step 3 — distribute the energy** using accepted macronutrient ranges (carbohydrate 55–60%, protein 10–15%, fat 20–30%):
+
+| Nutrient | Share | kcal | Grams |
+|---|---|---|---|
+| Carbohydrate | 57% | 1,123 | 1,123 ÷ 4 = **281 g** |
+| Protein | 13% | 256 | 256 ÷ 4 = **64 g** |
+| Fat | 30% | 591 | 591 ÷ 9 = **66 g** |
+| **Total** | **100%** | **1,970** | |
+
+**Always check the protein figure against body weight as well.** 64 g for 62 kg is about 1.03 g/kg — comfortably above the adult requirement, so the percentage split is safe here. When energy is low, the percentage method can leave protein below requirement, and then **requirement wins over percentage**.
+
+## 6. Energy balance and weight change
+- **Intake = expenditure** → weight stable
+- **Intake > expenditure** → weight gain
+- **Intake < expenditure** → weight loss
+
+The standard teaching figure is that **1 kg of body fat stores roughly 7,700 kcal**. So:
+- A deficit of about **550 kcal a day** ≈ 3,850 kcal a week ≈ **0.5 kg a week**
+- A surplus of 500 kcal a day ≈ 0.45 kg a week of gain
+
+### The honest caveat
+**This arithmetic overstates long-term loss, and you should say so to patients rather than let them be disappointed.** As weight falls:
+- BMR falls, because there is less body mass to maintain — including some loss of lean mass
+- The energy cost of moving the (now lighter) body falls
+- Adaptive changes reduce expenditure a little further
+- Adherence to the deficit drifts
+
+So a 550 kcal deficit that predicts 26 kg in a year reliably delivers far less. Weight loss is not linear; it plateaus. Promising the arithmetic figure destroys trust; explaining the plateau in advance keeps it.
+
+### Safe practice
+- A loss of **0.5–1 kg a week** is the usual target.
+- Do not take an adult woman below about **1,200 kcal** or an adult man below about **1,500 kcal** without specialist supervision — below that, meeting micronutrient requirements becomes very difficult and the diet needs supplementation.
+- Combine the deficit with activity: activity preserves lean mass, and lean mass is what protects BMR.
+- **Weight gain** for the underweight is built the same way in reverse, with energy-dense additions — nuts, oilseeds, milk, oil — and frequent small meals, not larger ones.
+
+## Summary
+- 1 kcal = 4.184 kJ; carbohydrate 4, protein 4, fat 9, alcohol 7 kcal per gram.
+- BMR is 60–75% of expenditure, and lean body mass is its main determinant.
+- Fever raises BMR about 10–13% per °C; prolonged low intake lowers it.
+- TEF is about 10% of intake on a mixed diet, protein highest — do not add it twice.
+- TEE = BMR × PAL; ICMR-NIN uses about 1.53, 1.80 and 2.30 for sedentary, moderate and heavy.
+- Worked case: 1,287 kcal BMR × 1.53 = 1,970 kcal/day.
+- 1 kg fat ≈ 7,700 kcal, so ~550 kcal/day ≈ 0.5 kg/week — but say plainly that the real curve plateaus.
+
+=== Unit 2 – Carbohydrates & Fibre: Study Notes
+## What you will learn in this unit
+- How carbohydrates are classified
+- What they do, and the minimum the brain needs
+- Glycaemic index and glycaemic load, with the arithmetic
+- Soluble and insoluble fibre, and resistant starch
+- Added sugars and the limits
+- Where carbohydrates come from in an Indian diet
+
+> Why this matters to you: carbohydrate supplies most of the energy in almost every Indian diet you will plan. Knowing the difference between the amount of carbohydrate and the kind of carbohydrate is the whole of practical diet counselling for diabetes, weight and heart disease.
+
+## 1. Classification
+| Class | Members | Examples in food |
+|---|---|---|
+| **Monosaccharides** | Glucose, fructose, galactose | Fruit, honey, glucose powder |
+| **Disaccharides** | Sucrose (glucose + fructose), lactose (glucose + galactose), maltose (glucose + glucose) | Table sugar, milk, malted foods |
+| **Oligosaccharides** | Raffinose, stachyose, fructo-oligosaccharides | Pulses, onion, garlic, banana — the cause of pulse-related flatulence, and also a prebiotic |
+| **Polysaccharides – starch** | Amylose, amylopectin | Cereals, millets, roots and tubers, pulses |
+| **Polysaccharides – glycogen** | Animal storage form | Liver, muscle (negligible in food as eaten) |
+| **Polysaccharides – non-starch** | Cellulose, hemicellulose, pectin, gums, mucilage | All plant foods — this is **dietary fibre** |
+
+The practical division is into **available carbohydrate** (digested and absorbed as glucose — sugars and starch) and **unavailable carbohydrate** (fibre and resistant starch, fermented in the colon). Only the available part raises blood glucose, and only the available part is counted when you calculate glycaemic load or carbohydrate exchanges.
+
+## 2. Functions
+1. **Energy** — 4 kcal/g, the cheapest and most available energy in every population.
+2. **Protein sparing.** With enough carbohydrate, dietary protein is used for building and repair. Without it, protein is burned for fuel, which is wasteful and, in illness, harmful.
+3. **Preventing ketosis.** The brain normally runs on glucose and needs a continuous supply. **About 100–130 g of carbohydrate a day** is needed to prevent the body turning to ketone bodies; the adult requirement is commonly set at **130 g a day** on this basis.
+4. **Fibre functions** — bulk, transit, satiety, the gut microbiota, cholesterol and glucose handling (below).
+5. **Sweetness, texture and palatability** — which is not a trivial function. A diet nobody will eat has no nutritional value at all.
+6. **Lactose** additionally aids calcium absorption and supports the infant gut flora.
+
+## 3. Glycaemic index and glycaemic load
+**Glycaemic index (GI)** ranks a food by how much it raises blood glucose over two hours, compared with a reference (glucose = 100), **for an equal amount of available carbohydrate**.
+
+| GI band | Value |
+|---|---|
+| **Low** | 55 or less |
+| **Medium** | 56–69 |
+| **High** | 70 or more |
+
+**GI has one serious limitation: it says nothing about how much carbohydrate is in a normal portion.** Glycaemic load fixes that.
+
+- **Glycaemic load (GL) = (GI × available carbohydrate in grams per serving) ÷ 100**
+
+| GL band | Per serving |
+|---|---|
+| **Low** | 10 or less |
+| **Medium** | 11–19 |
+| **High** | 20 or more |
+
+### Worked example — why both are needed
+**Watermelon:** GI about 72 (high). A 120 g serving has about 6 g of available carbohydrate.
+- GL = (72 × 6) ÷ 100 = **4.3 → low**
+
+**Cooked white rice:** GI about 73 (high, almost the same as watermelon). One cup has about 45 g of available carbohydrate.
+- GL = (73 × 45) ÷ 100 = **33 → high**
+
+Same GI, utterly different effect on the day. **This is the single most useful calculation in diabetes counselling**, and it is why "avoid watermelon, it has a high GI" is bad advice while "watch the rice portion" is good advice.
+
+### What changes a food's GI
+| Raises it | Lowers it |
+|---|---|
+| Fine grinding, refining, puffing | Whole or coarsely broken grain |
+| Long cooking, overcooking, gelatinised starch | Al dente, less cooking |
+| Ripeness (banana, mango) | Less ripe |
+| Liquid form (juice) | Whole fruit with its fibre |
+| Low amylose varieties | High amylose varieties |
+| | **Soluble fibre** in the meal |
+| | **Fat and protein** in the meal, which slow gastric emptying |
+| | **Acidity** — lemon, curd, vinegar, tamarind |
+| | **Cooling cooked rice or potato**, which forms resistant starch (retrogradation) |
+
+Two practical consequences worth teaching any patient: **eat the whole fruit rather than the juice**, and **never eat a carbohydrate alone** — dal with the rice, curd with the paratha, vegetables with the roti.
+
+## 4. Dietary fibre
+**Dietary fibre** is the edible plant material not digested by human enzymes in the small intestine.
+
+| | Soluble | Insoluble |
+|---|---|---|
+| **Components** | Pectin, gums, mucilage, beta-glucan, psyllium, inulin | Cellulose, hemicellulose, lignin |
+| **Behaviour** | Dissolves, forms a gel, fermented by colonic bacteria | Does not dissolve, largely unfermented, holds water |
+| **Effects** | Slows gastric emptying and glucose absorption; **lowers LDL cholesterol** by binding bile acids; feeds the microbiota and produces short-chain fatty acids; improves satiety | **Increases faecal bulk**, shortens transit time, prevents constipation and diverticular disease |
+| **Sources** | Oats and barley, pulses, guava, apple, citrus, isabgol, flaxseed, ladies' finger | Wheat bran, whole grains and millets, vegetable skins and stalks, green leafy vegetables |
+
+**Resistant starch** behaves like soluble fibre: starch that escapes digestion in the small intestine. It occurs in cooked-and-cooled rice and potato, slightly unripe banana, whole pulses and intact grains.
+
+**Benefits of adequate fibre:** better glycaemic control, lower LDL cholesterol, healthy bowel habit, satiety and weight control, lower risk of colorectal cancer, a healthier microbiota.
+
+**Cautions that matter in practice:**
+- **Increase fibre gradually and with plenty of fluid.** A sudden jump causes bloating, flatulence and, without fluid, can worsen constipation or cause obstruction.
+- **Excessive fibre carries phytate**, which binds iron, zinc and calcium. This matters in children, pregnancy and anaemia — soak, sprout or ferment rather than simply adding bran.
+- In acute diarrhoea, stricture, obstruction or an acute flare of inflammatory bowel disease, fibre is **reduced**, not increased.
+
+> In India: WHO recommends at least 25 g a day of naturally occurring dietary fibre for adults, and emphasises that it should come from whole foods rather than supplements. ICMR-NIN expresses the recommendation per 2,000 kcal of intake, and the figure has changed between editions — look it up in the current *Nutrient Requirements for Indians* rather than quoting a remembered number. In practice, an Indian diet built on whole grains and millets, whole pulses with their skins, and plenty of vegetables reaches the target without anything being added to it.
+
+## 5. Added sugars
+**Free sugars** are sugars added to food by the manufacturer, cook or consumer, plus the sugars naturally present in honey, syrups and fruit juices. The sugars intrinsic to whole fruit, vegetables and milk are **not** counted.
+
+**WHO recommendation:**
+- Free sugars **below 10% of total energy** — a strong recommendation
+- A further reduction to **below 5%** — a conditional recommendation, for additional benefit
+
+### What that means in grams
+On a **2,000 kcal** diet:
+- 10% = 200 kcal = 200 ÷ 4 = **50 g of free sugar a day** (about 12 teaspoons)
+- 5% = 100 kcal = **25 g a day** (about 6 teaspoons)
+
+For the 1,970 kcal case in Unit 1, the 10% limit is about 49 g and the 5% target about 25 g.
+
+**Put that beside real foods.** One 300 ml bottle of a sweetened soft drink can carry 30–40 g of sugar — most of the day's 10% allowance, with no other nutrient attached. A cup of tea with two teaspoons is 10 g; four cups a day is 40 g before anything is eaten.
+
+**Harms of high free-sugar intake:** dental caries (the best-established), excess energy and weight gain, raised triglycerides, fatty liver, displacement of nutrient-rich foods, and poor glycaemic control.
+
+**Practical counselling that works better than "stop sugar":**
+- Count the tea and coffee sugar first — it is usually the largest single source and the easiest to taper.
+- Read labels for sugar under its other names: sucrose, glucose syrup, high-fructose corn syrup, invert sugar, maltodextrin, dextrose, honey, jaggery, fruit juice concentrate. **Jaggery and honey are free sugars too**, with a trivially small mineral content that does not change the arithmetic.
+- Whole fruit in place of juice and sweets.
+- Taper gradually — taste for sweetness adapts in a few weeks.
+
+## 6. Food sources
+| Source | Notes |
+|---|---|
+| **Cereals** — rice, wheat | The bulk of Indian carbohydrate intake; whole forms retain fibre, B vitamins and minerals |
+| **Millets** — ragi, jowar, bajra, foxtail, little millet | Higher fibre and minerals, generally lower GI, drought-hardy; ragi is notable for calcium |
+| **Pulses and legumes** | Carbohydrate plus protein plus fibre — the lowest-GI staple group |
+| **Roots and tubers** — potato, sweet potato, tapioca, yam | Mostly starch; potato has a high GI, sweet potato lower |
+| **Fruits** | Fructose and sucrose, with fibre, vitamins and potassium |
+| **Milk** | Lactose |
+| **Sugar, jaggery, honey, confectionery, sweetened drinks** | Free sugars, little else |
+
+**A note for Indian diet planning:** carbohydrate commonly supplies **60–70% or more** of the energy in Indian diets, against an accepted range of 55–60%. The remedy is rarely a low-carbohydrate diet. It is to **shift the kind and rebalance the plate** — part of the refined cereal replaced with whole grains and millets, the pulse and vegetable portions increased, and the cereal portion reduced to make room. That is achievable, affordable and culturally acceptable, which a low-carbohydrate prescription in most Indian households is not.
+
+## Summary
+- Available carbohydrate raises blood glucose; fibre and resistant starch do not.
+- About 130 g of carbohydrate a day prevents ketosis and feeds the brain.
+- **GL = (GI × available carbohydrate per serving) ÷ 100** — watermelon GL 4, a cup of rice GL 33, at almost the same GI.
+- Soluble fibre lowers LDL and slows glucose; insoluble fibre adds bulk and moves the bowel.
+- Increase fibre gradually, with fluid; reduce it in diarrhoea, stricture and obstruction.
+- Free sugars below 10% of energy (50 g on 2,000 kcal), ideally below 5% (25 g). Jaggery and honey count.
+- For Indian diets the fix is the kind of carbohydrate and the size of the cereal portion, not cutting carbohydrate out.
+
+=== Unit 3 – Proteins & Fats: Study Notes
+## What you will learn in this unit
+- Amino acids, protein quality and complementation
+- How much protein, and for whom
+- The types of fat, and what each does
+- Essential fatty acids and the n-6 to n-3 balance
+- Trans fat and cholesterol in proper proportion
+- Visible and invisible fat, and cooking-oil practice
+
+> Why this matters to you: protein adequacy in a largely vegetarian population and fat quality in a population with very high cardiovascular risk are the two nutrient issues where an Indian dietitian makes the most difference. Both are about quality and combination, not just quantity.
+
+## 1. Amino acids and protein quality
+Proteins are chains of **amino acids**. Of the twenty in human protein:
+
+| Group | Amino acids |
+|---|---|
+| **Indispensable (essential)** — must come from food | Histidine, isoleucine, leucine, lysine, methionine, phenylalanine, threonine, tryptophan, valine |
+| **Conditionally indispensable** — needed from food in illness, prematurity or stress | Arginine, cysteine, glutamine, glycine, proline, tyrosine |
+| **Dispensable** | The remainder, synthesised by the body |
+
+**Protein quality** means how well a food's amino acid pattern matches human need, and how well it is digested. Measures you will meet:
+
+| Measure | What it is |
+|---|---|
+| **Biological value (BV)** | Nitrogen retained ÷ nitrogen absorbed. Egg is the reference, close to 100 |
+| **Net protein utilisation (NPU)** | Nitrogen retained ÷ nitrogen **intake** — so it includes digestibility |
+| **Protein efficiency ratio (PER)** | Weight gain per gram of protein eaten, in growing animals |
+| **Chemical (amino acid) score** | The food's limiting amino acid compared with a reference pattern |
+| **PDCAAS** | Amino acid score corrected for digestibility — long the standard |
+| **DIAAS** | The current preferred measure, using true ileal digestibility of each amino acid |
+
+### The limiting amino acid and complementation
+The **limiting amino acid** is the indispensable one in shortest supply relative to need; it caps how much of the protein can be used, however much total protein is eaten.
+
+- **Cereals are limiting in lysine** (and often threonine)
+- **Pulses and legumes are limiting in methionine** (a sulphur amino acid)
+- Cereals are comparatively **rich in methionine**; pulses are comparatively **rich in lysine**
+
+So the two **complement** each other — each supplies what the other lacks. This is **mutual supplementation**, and the traditional Indian diet already does it:
+
+| Combination | Why it works |
+|---|---|
+| **Rice + dal**, **roti + dal** | The classic cereal-pulse pair |
+| **Khichdi**, **idli and dosa** (rice + black gram), **dhokla**, **pongal** | Cereal and pulse fermented or cooked together |
+| **Chapati + rajma**, **rice + sambar** | Same principle |
+| **Any cereal or pulse + milk, curd or egg** | A small amount of animal protein lifts the whole meal's quality |
+
+**The practical ratio is about 3 or 4 parts cereal to 1 part pulse by weight**, and the two must be eaten **in the same meal or at least the same day**, not a day apart. This is the most important single thing a diet assistant can teach an Indian vegetarian family, and it costs nothing.
+
+## 2. Functions of protein
+1. **Growth, repair and maintenance** of every tissue
+2. **Enzymes** — every metabolic reaction
+3. **Hormones** — insulin, growth hormone, thyroid hormone precursors
+4. **Immunoglobulins** — antibody defence
+5. **Transport** — haemoglobin, albumin, transferrin, lipoproteins
+6. **Oncotic pressure** — albumin holds fluid in the circulation; low albumin allows oedema
+7. **Acid-base and fluid-electrolyte balance**
+8. **Energy** — 4 kcal/g, but only when energy intake is inadequate, which is a waste of protein
+
+**Nitrogen balance** compares nitrogen intake with nitrogen loss. **6.25 g of protein contains 1 g of nitrogen.**
+- **Positive** — growth, pregnancy, recovery, training
+- **Equilibrium** — the healthy adult
+- **Negative** — starvation, burns, sepsis, trauma, immobility, uncontrolled illness
+
+## 3. Protein requirement
+- The **safe level of intake for a healthy adult is about 0.83 g per kg body weight per day** of good-quality, well-digested protein — the FAO/WHO/UNU figure, and the basis of the Indian recommendation.
+- As a share of energy, protein usually falls in the **10–15%** range.
+- Requirements rise in: **infancy and childhood, adolescence, pregnancy, lactation, infection, trauma, burns, surgery, and recovery from illness**. Many geriatric bodies now suggest 1.0–1.2 g/kg for healthy older adults, to protect muscle.
+- Requirements are **restricted** in some conditions — advanced kidney disease, liver failure with encephalopathy, certain inborn errors — and that is the next subject's territory, never a decision taken on general principles.
+
+**Two calculation traps:**
+- When the diet is poor in quality or heavily plant-based with a high phytate load, the **quantity** needed for the same effect is higher. Judge adequacy by quality and digestibility, not grams alone.
+- **Protein cannot be spared unless energy is adequate.** Prescribing protein on a deficient energy intake simply burns it. Fix the energy first.
+
+### Sources
+| Quality | Foods |
+|---|---|
+| **High** | Egg, milk and milk products, fish, meat, poultry |
+| **Good plant** | Soya and soya products, pulses and legumes, groundnut, other nuts and oilseeds |
+| **Moderate** | Cereals and millets — modest in concentration but eaten in bulk, so they supply a large share of total protein in Indian diets |
+| **Low** | Roots, tubers, most fruits and vegetables |
+
+**Protein-energy malnutrition** — marasmus (severe wasting from prolonged energy and protein deficit), kwashiorkor (oedema, with protein deficit more marked) and their overlap — is covered in the clinical and community subjects. What belongs here is the cause: **inadequate food, repeated infection and poor feeding practice**, not a single missing nutrient.
+
+## 4. Fats: functions and types
+### Functions
+1. **Concentrated energy** — 9 kcal/g, important where appetite or volume limits intake
+2. **Essential fatty acids**, which the body cannot make
+3. **Carrier of fat-soluble vitamins A, D, E and K**, and needed for their absorption — a fat-free diet causes fat-soluble vitamin deficiency
+4. **Structure** — every cell membrane, and the brain, which is largely lipid
+5. **Precursors** of prostaglandins, leukotrienes and other eicosanoids
+6. **Protection and insulation** of organs; thermal insulation
+7. **Satiety, flavour, texture and palatability**
+
+### Types
+| Type | Chemistry | Food sources | Effect |
+|---|---|---|---|
+| **Saturated (SFA)** | No double bonds | Ghee, butter, coconut oil, palm oil, red meat, full-fat milk, cheese | Raises LDL cholesterol; keep **below 10% of energy** |
+| **Monounsaturated (MUFA)** | One double bond — oleic acid | Mustard, groundnut, olive, sesame, rice bran oils; nuts | Neutral to favourable; the preferred base of cooking fat |
+| **Polyunsaturated (PUFA) n-6** | Linoleic acid | Safflower, sunflower, soyabean, corn oil | **Essential**; lowers LDL, but very high intakes are not better |
+| **Polyunsaturated (PUFA) n-3** | Alpha-linolenic acid (ALA); EPA and DHA | ALA — flaxseed, mustard, soyabean, walnut, fenugreek seed. EPA/DHA — fatty fish (mackerel, sardine, hilsa, rohu to a lesser extent) | **Essential**; anti-inflammatory, lowers triglycerides, supports brain and retina |
+| **Trans fat** | Unsaturated in the *trans* configuration | **Industrial** — partially hydrogenated vanaspati, some bakery and fried commercial foods. **Ruminant** — small amounts naturally in milk and meat | **Industrial trans fat raises LDL and lowers HDL — the worst fat in the diet.** Keep below 1% of energy |
+
+**WHO's fat guidance in one line:** total fat **below 30% of energy**, saturated **below 10%**, industrial trans fat **eliminated** and in any case below 1%, with the balance shifted towards unsaturated fats from plants and fish.
+
+> In India: FSSAI limits industrial trans fatty acids in oils, fats and food products to 2% by weight, a cap that came into force in January 2022 — a substantial public-health gain. ICMR-NIN sets a visible-fat allowance in grams per day that varies with age, sex and activity, and the figure has changed between editions. Look up the current allowance for the person in front of you rather than quoting one number for everybody.
+
+## 5. Essential fatty acids and the n-6 to n-3 balance
+Two fatty acids are truly essential:
+- **Linoleic acid (LA)**, an **n-6** (omega-6)
+- **Alpha-linolenic acid (ALA)**, an **n-3** (omega-3)
+
+From ALA the body makes **EPA and DHA**, but the conversion is inefficient — commonly quoted at only a few per cent — so people who eat no fish or eggs depend on that small conversion and should take ALA sources deliberately and generously.
+
+**Deficiency** of essential fatty acids causes dry scaly skin (phrynoderma), poor wound healing, hair loss and, in infants, impaired growth and visual development.
+
+**The balance matters as well as the amount.** Indian diets have drifted to a very high n-6 to n-3 ratio, because sunflower and safflower oils are rich in n-6 while n-3 sources are eaten little. **ICMR-NIN recommends bringing the ratio towards about 5–10 to 1.** Practical ways to do it, in order of usefulness:
+
+1. **Use mustard oil** (rich in ALA) as a cooking oil, or blend or rotate it with others.
+2. **Add flaxseed** — one teaspoon of coarsely ground seed a day — or walnuts.
+3. **Eat fish twice a week** where acceptable, choosing oily fish.
+4. **Use soyabean oil** among the n-6 oils, since it also carries some ALA.
+5. **Do not simply add more sunflower oil** believing that "PUFA is healthy". It widens the imbalance.
+
+## 6. Cholesterol
+- A **sterol**, not a fat in the energy sense — it supplies no calories.
+- Essential: cell membranes, bile acids, vitamin D, steroid hormones.
+- **The liver makes about 1 g a day — more than most people eat.** When dietary intake rises, synthesis falls, which is why dietary cholesterol has a far smaller effect on blood cholesterol than was once taught.
+- Found **only in animal foods**: egg yolk, organ meats, prawn, full-fat dairy, meat. **No plant food contains cholesterol**, so "cholesterol-free" on an oil bottle is true of every oil and tells you nothing.
+- **Saturated and industrial trans fats raise blood LDL far more than dietary cholesterol does.** Current guidance therefore targets those first, while still advising against raising cholesterol intake.
+- An egg a day is acceptable for most healthy people; where cardiovascular risk or diabetes is established, follow the clinical advice for that person.
+
+## 7. Visible and invisible fat
+A distinction that matters enormously in Indian diet calculation:
+
+- **Visible fat** — oil, ghee, butter, vanaspati, cream: added, and countable by the spoon.
+- **Invisible fat** — the fat already inside cereals, pulses, nuts, oilseeds, milk, egg, meat and fish.
+
+**A diet can exceed its fat target without a single extra spoon of oil**, through nuts, whole milk, fried snacks and bakery items. When you calculate a diet, **count both** — an estimate from the oil tin alone can understate total fat by a third or more.
+
+### Cooking-oil practice
+| Practice | Why |
+|---|---|
+| **Rotate or blend oils** | No single oil has a good fatty-acid profile on its own. Rotating mustard, groundnut, rice bran and sesame across the month gets closer than any one choice |
+| **Match the oil to the method** | Use an oil with a high smoke point for deep frying; cold-pressed and delicate oils for dressing and tempering |
+| **Never reuse frying oil repeatedly** | Repeated heating produces trans fats, polar compounds and oxidised products. Filter once, use soon, and discard — never top up old oil |
+| **Store away from heat, light and air** | Rancidity destroys the fatty acids and the vitamin E |
+| **Measure the oil** | A measured spoon per dish, not a free pour. This is the single most effective visible-fat intervention in a household |
+| **Prefer steaming, pressure cooking, roasting, grilling, shallow frying** | Method changes fat intake more than the choice of oil does |
+
+## Summary
+- Nine indispensable amino acids; cereals are limiting in lysine, pulses in methionine, so cereal + pulse in the same meal at about 3–4 : 1 complements both.
+- Safe adult protein intake about 0.83 g/kg/day, 10–15% of energy; higher in growth, pregnancy, lactation and illness.
+- Protein is spared only when energy is adequate — fix energy first.
+- Total fat below 30% of energy, saturated below 10%, industrial trans fat below 1%; FSSAI caps industrial trans fat at 2% by weight.
+- Linoleic (n-6) and alpha-linolenic (n-3) are essential; conversion of ALA to EPA/DHA is poor, so use mustard oil, flaxseed, walnuts and fish, and aim for an n-6 : n-3 ratio nearer 5–10 : 1.
+- Dietary cholesterol matters less than saturated and trans fat; no plant food contains cholesterol.
+- Count invisible fat as well as visible, or you will understate the diet's fat substantially.
+
+=== Unit 4 – Micronutrients: Study Notes
+## What you will learn in this unit
+- The fat-soluble vitamins A, D, E and K
+- The B-complex vitamins and vitamin C
+- Iron and anaemia, including what helps and blocks absorption
+- Calcium with vitamin D
+- Iodine and zinc
+- Sodium and potassium
+
+> Why this matters to you: micronutrient deficiency is the commonest nutritional problem you will meet, and it hides in diets that look adequate in calories. Anaemia, vitamin D deficiency and vitamin B12 deficiency are near-universal findings in Indian practice, and all three are preventable by food.
+
+## 1. Fat-soluble vitamins
+Stored in the body, absorbed with fat, and capable of causing **toxicity** in excess — unlike the water-soluble group.
+
+### Vitamin A (retinol; provitamin beta-carotene)
+| | |
+|---|---|
+| **Functions** | Rhodopsin for vision in dim light; integrity of epithelium and mucous membranes; immunity; growth; reproduction |
+| **Deficiency** | **Night blindness** first, then conjunctival xerosis, **Bitot's spots**, corneal xerosis and **keratomalacia** — which blinds irreversibly. Also dry rough skin, frequent infection, growth failure |
+| **Animal sources (retinol)** | Liver, fish liver oils, egg yolk, milk fat, butter, ghee |
+| **Plant sources (beta-carotene)** | **Dark green leafy vegetables**, carrot, pumpkin, sweet potato, mango, papaya. Absorption requires some fat in the meal |
+| **Toxicity** | Hypervitaminosis A from high-dose supplements — headache, vomiting, raised intracranial pressure, liver damage, and **teratogenic in pregnancy**. Beta-carotene is not toxic; excess only tints the palms and soles (carotenaemia) |
+
+> In India: the national programme gives high-dose vitamin A prophylaxis to children — the first dose with measles vaccination at nine months and further doses at six-monthly intervals up to five years, in the dose schedule current for the programme. Deficiency has fallen sharply but has not gone. The food answer is cheap and permanent: dark green leafy vegetables and yellow-orange fruit and vegetables, cooked with a little fat so the carotene is absorbed.
+
+### Vitamin D (calciferol)
+| | |
+|---|---|
+| **Made where** | **In the skin**, from 7-dehydrocholesterol under UVB sunlight — the major source for most people |
+| **Functions** | Calcium and phosphate absorption and bone mineralisation; muscle function; immune modulation |
+| **Deficiency** | **Rickets** in children — bowed legs, rickety rosary, delayed closure of fontanelle, delayed teeth. **Osteomalacia** in adults — bone pain, muscle weakness, fractures. Contributes to osteoporosis |
+| **Food sources** | Few: fatty fish, fish liver oil, egg yolk, fortified milk and oil. **Diet alone rarely meets the requirement** |
+| **Toxicity** | Hypercalcaemia, calcium deposition in kidneys, from high-dose supplements only — never from sunlight |
+
+**Deficiency is very common in India despite abundant sunshine.** The reasons are worth knowing, because they tell you what advice to give: darker skin pigmentation needs longer exposure, clothing that covers the limbs, indoor work and study, sunscreen, urban air pollution reducing UVB, and little exposure during the hours when UVB is actually present.
+
+**Practical advice:** expose the forearms, face and legs to sunlight for roughly 15–30 minutes on most days, mid-morning or mid-afternoon, without sunscreen on that area — adjusted for skin tone, with longer needed for darker skin. Add fortified foods. Supplementation is a clinical decision based on the serum level.
+
+### Vitamin E (tocopherols)
+- **Antioxidant** protecting membrane lipids and vitamin A from oxidation.
+- Sources: **vegetable oils** (especially wheat germ, sunflower, safflower), nuts, oilseeds, whole grains, green leafy vegetables.
+- Deficiency is rare in adults; seen in fat-malabsorption and in preterm infants (haemolytic anaemia).
+- **Requirement rises with PUFA intake**, since there is more to protect — which is another reason very high PUFA intakes are not automatically better.
+
+### Vitamin K
+- Required for **clotting factors II, VII, IX and X** and for proteins C and S, and for osteocalcin in bone.
+- Sources: **green leafy vegetables** (phylloquinone), and **synthesis by gut bacteria** (menaquinone).
+- Deficiency: bleeding and easy bruising, prolonged prothrombin time. Risk in fat malabsorption, prolonged broad-spectrum antibiotics, and liver disease.
+- **Newborns are given vitamin K at birth** to prevent haemorrhagic disease of the newborn — gut flora is not yet established and milk is a poor source.
+- **Interaction:** warfarin works by opposing vitamin K. Patients on warfarin need a *steady*, not a low, intake of green leafy vegetables — sudden large changes destabilise the INR. This is a counselling point dietitians are asked about constantly.
+
+## 2. Water-soluble vitamins
+Not stored in any quantity (with the exception of B12, stored in the liver for years), so a **regular supply is needed** and excess is largely excreted. They are the vitamins most lost in cooking.
+
+| Vitamin | Key role | Deficiency | Good sources |
+|---|---|---|---|
+| **B1 Thiamine** | Carbohydrate metabolism as thiamine pyrophosphate | **Beriberi** — *wet* (oedema, heart failure), *dry* (peripheral neuropathy, wrist and foot drop), *infantile*. **Wernicke's encephalopathy and Korsakoff's psychosis** in chronic alcohol use | Whole grains, **unpolished rice**, pulses, nuts, oilseeds, pork, yeast |
+| **B2 Riboflavin** | FAD and FMN in energy metabolism | **Angular stomatitis, cheilosis, glossitis** (magenta tongue), photophobia, seborrhoeic dermatitis around the nose | Milk and curd, egg, liver, green leafy vegetables, whole grains, pulses |
+| **B3 Niacin** | NAD and NADP in oxidation-reduction | **Pellagra** — the three D's: **dermatitis** (symmetrical, on sun-exposed skin, Casal's necklace), **diarrhoea**, **dementia**; death if untreated | Groundnut, whole grains, pulses, meat, fish, liver. Also made from tryptophan — **60 mg tryptophan yields 1 mg niacin** |
+| **B6 Pyridoxine** | Transamination, haem synthesis, neurotransmitters | Peripheral neuropathy, convulsions in infants, sideroblastic anaemia, dermatitis | Whole grains, pulses, nuts, banana, meat, fish |
+| **B9 Folate** | DNA synthesis and cell division | **Megaloblastic anaemia**; **neural tube defects** in the foetus; glossitis | **Green leafy vegetables**, pulses, liver, citrus, fortified flour. Very heat-labile |
+| **B12 Cobalamin** | DNA synthesis; myelin maintenance | **Megaloblastic anaemia** *and* **subacute combined degeneration of the cord** — tingling, numbness, unsteady gait, which can become irreversible | **Only animal foods** and fortified products: milk, curd, egg, fish, meat, liver |
+| **C Ascorbic acid** | Collagen hydroxylation; antioxidant; **enhances non-haem iron absorption** | **Scurvy** — bleeding spongy gums, perifollicular haemorrhages, poor wound healing, loose teeth, bone pain in children | **Amla** (outstanding), guava, citrus, capsicum, green leafy vegetables, sprouted pulses, tomato |
+
+**Three points of real practical weight:**
+
+1. **Pellagra follows maize- and jowar-dominant diets** because the niacin in maize is bound and unavailable, and maize is also low in tryptophan. Traditional treatment with lime (alkali) releases it. The answer is diet diversification, and groundnut is the cheapest fix.
+
+2. **Vitamin B12 deficiency is common in Indian vegetarians** — strict vegetarians have no dietary source at all, and lacto-vegetarians often take too little milk. Because the liver stores B12 for years, deficiency appears slowly and is easily missed. **Folate supplementation can correct the anaemia while the nerve damage continues**, so B12 status must be considered whenever a megaloblastic anaemia is treated. Metformin and long-term proton-pump inhibitors reduce absorption, which matters in a population with a great deal of diabetes.
+
+3. **Isoniazid causes pyridoxine deficiency**, which is why pyridoxine is given routinely with anti-tuberculosis treatment. If a patient on TB treatment reports tingling feet, ask whether they are taking the pyridoxine.
+
+## 3. Iron and anaemia
+### Two kinds of dietary iron
+| | Haem iron | Non-haem iron |
+|---|---|---|
+| **Found in** | Meat, fish, poultry, liver | Cereals, pulses, green leafy vegetables, jaggery, eggs, dairy |
+| **Absorption** | about **15–35%**, little affected by the rest of the meal | about **2–10%**, heavily affected by the rest of the meal |
+
+Since most Indian iron intake is **non-haem**, the absorbed amount depends almost entirely on what else is in the meal. That makes meal composition, not iron content, the thing to teach.
+
+### What changes absorption
+| Enhancers | Inhibitors |
+|---|---|
+| **Vitamin C** — lemon, amla, guava, tomato, capsicum. The strongest practical enhancer | **Phytate** — bran, whole unsoaked pulses and cereals |
+| **"Meat factor"** — any meat, fish or poultry in the meal | **Tannins and polyphenols** — **tea and coffee**, some spices |
+| **Germination and fermentation**, which cut phytate | **Calcium** — milk and calcium supplements taken with the meal |
+| **Soaking and sprouting** | **Oxalates** — spinach, amaranth |
+| Acidic cooking; **cooking in iron vessels** | Antacids and proton-pump inhibitors |
+
+**The two highest-yield counselling points in the whole of Indian nutrition work:**
+1. **No tea or coffee with meals or for an hour either side.** Tannins can cut non-haem iron absorption dramatically, and tea with or just after a meal is a widespread habit.
+2. **Put a vitamin C food in every iron-containing meal** — lemon over the dal, amla, a tomato salad, a guava after lunch. It is free and it multiplies absorption.
+
+### Anaemia
+**Iron deficiency anaemia** is the most common nutritional deficiency in India and worldwide, with the highest burden in young children, adolescent girls, pregnant women and women of reproductive age.
+
+**Causes** are rarely diet alone: inadequate intake and poor bioavailability, increased demand in growth and pregnancy, blood loss from menstruation, hookworm and malaria, and repeated infection.
+
+**Features:** fatigue, pallor of the conjunctiva, tongue and nail bed, breathlessness on exertion, palpitation, poor concentration and school performance, koilonychia (spoon nails), pica, reduced work capacity, and in pregnancy a higher risk of low birth weight, prematurity and maternal death.
+
+WHO haemoglobin thresholds used for diagnosis (at sea level):
+
+- Children 6–59 months: below 11.0 g/dL
+- Children 5–11 years: below 11.5 g/dL
+- Children 12–14 years and non-pregnant women 15 years and over: below 12.0 g/dL
+- **Pregnant women: below 11.0 g/dL**
+- Men 15 years and over: below 13.0 g/dL
+
+> In India: Anaemia Mukt Bharat is the national strategy, built on iron-folic acid supplementation across the life stages, deworming, behaviour change on diet and tea-with-meals, testing and treatment, and addressing non-nutritional causes such as malaria and fluorosis. Iron-folic acid in pregnancy, weekly supplementation for adolescents, and the fortification of rice, wheat flour and double-fortified salt are all part of it. Supplementation is a programme decision; your contribution is the meal composition, which decides how much of the iron — supplemented or dietary — is actually absorbed.
+
+## 4. Calcium and vitamin D
+| | |
+|---|---|
+| **Functions** | 99% in bone and teeth; the remaining 1% is essential for **blood clotting, muscle contraction, nerve conduction, enzyme activation and heart rhythm** |
+| **Deficiency** | Rickets and osteomalacia (with vitamin D), **osteoporosis**, tetany, poor peak bone mass |
+| **Best sources** | Milk, curd, paneer, cheese; **ragi (finger millet)**, sesame seeds, **small fish eaten with the bones**, green leafy vegetables, pulses, almonds, fortified foods |
+| **Absorption needs** | **Vitamin D.** Calcium without vitamin D is largely wasted — always consider them together |
+| **Blocked by** | Oxalate (spinach and amaranth have calcium that is poorly available), phytate, very high fibre, and excess sodium and caffeine, which raise urinary loss |
+
+**Peak bone mass is built in childhood and adolescence and cannot be rebuilt later.** Adequate calcium, vitamin D and weight-bearing activity in those years determine fracture risk fifty years on. That makes adolescent nutrition a bone intervention, which is not how most families see it.
+
+**For vegetarians and those who avoid dairy:** ragi is the standout — a traditional, cheap, locally grown grain with a very high calcium content — along with sesame, almonds, green leafy vegetables and fortified products.
+
+## 5. Iodine and zinc
+### Iodine
+- Required for **thyroxine (T4) and triiodothyronine (T3)** — the hormones that set metabolic rate and govern brain development.
+- Deficiency causes the spectrum of **Iodine Deficiency Disorders**: goitre, hypothyroidism, impaired mental function and reduced learning ability, and in pregnancy **stillbirth, miscarriage and cretinism** — irreversible mental and physical retardation in the child.
+- **Deficiency in pregnancy is the world's leading preventable cause of intellectual disability.**
+- Sources: **iodised salt**, seafood, and the iodine content of plant foods, which depends entirely on the soil. Himalayan and sub-Himalayan soils and flood-prone areas are iodine-poor.
+- **Goitrogens** in cabbage, cauliflower, mustard and tapioca interfere with uptake — an issue only with very high intakes of these foods and marginal iodine.
+
+**Practical handling of iodised salt, which families usually get wrong:**
+- Store in a **closed container, away from heat, light and moisture**.
+- **Add at the end of cooking**, or at the table — iodine is lost with prolonged heating.
+- Buy in a small quantity often rather than a sack that sits open for months.
+- Check the packet for the iodisation mark.
+
+> In India: the National Iodine Deficiency Disorders Control Programme works through universal salt iodisation, with a prescribed minimum iodine level at the point of manufacture and a lower prescribed minimum at the household level. Coverage is high but not complete, and handling at home is where much of the iodine is lost.
+
+### Zinc
+- Needed for **growth, immunity, wound healing, taste and smell, insulin storage** and over three hundred enzymes.
+- Deficiency: growth retardation and stunting, delayed wound healing, frequent and prolonged diarrhoea and respiratory infection, loss of taste, hair loss, delayed sexual maturation.
+- Sources: whole grains, pulses, nuts and oilseeds, milk, egg, meat, liver, shellfish.
+- **Phytate strongly inhibits zinc absorption**, so soaking, sprouting and fermenting raise availability from a plant-based diet.
+- **Zinc is part of the standard treatment of childhood diarrhoea** alongside ORS — 20 mg a day for 14 days (10 mg for infants under six months). It shortens the episode and reduces the next few months' episodes, and it should be given even though the child looks better once rehydrated.
+
+## 6. Sodium and potassium
+| | Sodium | Potassium |
+|---|---|---|
+| **Role** | Extracellular fluid volume, acid-base balance, nerve and muscle function | Intracellular fluid, nerve and muscle function, **heart rhythm**, blood-pressure regulation |
+| **Problem in practice** | **Far too much** | **Far too little** |
+| **WHO recommendation** | Less than **2 g of sodium a day = less than 5 g of salt** (about one level teaspoon) | At least **3.5 g a day** |
+| **Sources** | Table and cooking salt, **pickles, papad, chutney, sauces, processed and packaged food, bakery items, namkeen, preserved and cured foods, monosodium glutamate, some antacids and baking soda** | **Fruit** (banana, orange, musk melon), **vegetables**, **pulses**, coconut water, milk, nuts, potato with skin |
+| **Excess** | Raised blood pressure, stroke, heart and kidney disease, urinary calcium loss | Usually harmless in health — but **dangerous in kidney failure and with certain drugs**, where potassium is restricted |
+
+**Converting between salt and sodium, which every label-reader needs:**
+- **Salt (g) = sodium (g) × 2.5**
+- **Sodium (g) = salt (g) ÷ 2.5**
+
+So a label declaring 800 mg of sodium per 100 g is declaring **2 g of salt per 100 g** — 40% of the whole day's allowance in 100 g of product.
+
+**Reducing salt in practice:**
+- Most of the salt is **not** in the salt shaker on the table — it is in pickles, papad, namkeen, biscuits, bread, sauces and restaurant food. Address those first.
+- Taper gradually; taste for salt resets in a few weeks.
+- Build flavour with **lemon, tamarind, kokum, amchur, pepper, garlic, ginger, curry leaf, coriander, roasted cumin** instead.
+- Raise potassium at the same time by increasing fruit, vegetables and pulses. Sodium down and potassium up together move blood pressure much more than either alone.
+- **Salt substitutes are potassium-based** and are not safe for people with kidney disease or on potassium-sparing drugs. Never recommend one without knowing the kidney function.
+
+## Summary
+- Fat-soluble A, D, E, K are stored and can be toxic; water-soluble B-complex and C need a daily supply and are lost in cooking.
+- Vitamin A: night blindness to keratomalacia; green leafy and yellow-orange produce with some fat.
+- Vitamin D: mostly made in skin; deficiency is common in India despite sunshine, for reasons you can address.
+- Vitamin K: steady, not low, green leafy intake for patients on warfarin.
+- B12 comes only from animal and fortified foods; **folate can mask the anaemia while the nerve damage continues**.
+- Iron: non-haem dominates, so the meal decides. **No tea with meals; a vitamin C food in every meal.**
+- Calcium needs vitamin D; ragi, sesame and small fish with bones are the non-dairy stars; peak bone mass is built before 25.
+- Iodine: add iodised salt at the end of cooking, store it closed. Zinc: 20 mg for 14 days in childhood diarrhoea.
+- Salt below 5 g a day, potassium at least 3.5 g; **salt = sodium × 2.5**.
+
+=== Unit 5 – Food Groups & Composition: Study Notes
+## What you will learn in this unit
+- The ICMR-NIN food groups and how to use them
+- The Indian Food Composition Tables, and how to calculate a meal
+- Food exchange lists, and how to build one
+- What cooking does to nutrients — losses and gains
+- Fortified foods
+- How to read a food label
+
+> Why this matters to you: this unit is where nutrition stops being theory. Everything in it is a tool you will use on every working day — the food groups to plan, the composition tables to calculate, the exchange lists to substitute, and the label to check what a patient is actually eating.
+
+## 1. Food groups
+Foods are grouped by the nutrients they chiefly supply, so that a day's diet can be planned and checked quickly without calculating every nutrient.
+
+| Group | Chiefly supplies | Examples |
+|---|---|---|
+| **Cereals and millets** | Energy, carbohydrate, some protein, B vitamins, fibre (whole forms) | Rice, wheat, maize, ragi, jowar, bajra, foxtail and little millet |
+| **Pulses and legumes** | Protein, energy, fibre, iron, B vitamins | Bengal gram, red gram, green gram, black gram, lentil, peas, rajma, soya |
+| **Nuts and oilseeds** | Energy, good-quality fat, protein, minerals, vitamin E | Groundnut, almond, walnut, cashew, sesame, flaxseed, coconut |
+| **Milk and milk products** | **Calcium**, good-quality protein, vitamin B12, riboflavin, vitamin A | Milk, curd, paneer, cheese, buttermilk |
+| **Eggs, meat, poultry, fish** | High-quality protein, **haem iron**, vitamin B12, zinc, vitamin A (liver), n-3 fats (oily fish) | Egg, chicken, mutton, fish, liver |
+| **Vegetables — green leafy** | **Beta-carotene, folate, iron, calcium, fibre, vitamin C** | Spinach, amaranth, fenugreek leaves, drumstick leaves, colocasia leaves |
+| **Vegetables — other** | Vitamins, minerals, fibre, antioxidants | Brinjal, ladies' finger, gourds, beans, tomato, capsicum, cauliflower |
+| **Roots and tubers** | Energy, some vitamin C, fibre | Potato, sweet potato, carrot, beetroot, yam, tapioca |
+| **Fruits** | **Vitamin C**, beta-carotene, potassium, fibre, antioxidants | Amla, guava, citrus, mango, papaya, banana, seasonal local fruit |
+| **Fats and oils** | Energy, essential fatty acids, fat-soluble vitamin carriage | Cooking oils, ghee, butter |
+| **Sugars** | Energy only | Sugar, jaggery, honey |
+
+**Green leafy vegetables are listed separately from other vegetables for a reason** — nutritionally they are in a different class, and in planning they are the cheapest source of beta-carotene, folate, iron and calcium available to a poor household. Any diet plan you write should name them, not just say "vegetables".
+
+### My Plate for the Day
+ICMR-NIN's **"My Plate for the Day"** presents the day's food as a single plate divided among the food groups, in place of a list of grams. Its direction in the 2024 revision is clear and worth stating:
+- **More** vegetables, fruits, pulses, nuts and oilseeds, and millets
+- **Less** refined cereal, oil, sugar and salt
+- **Variety across the day**, with every group represented, rather than perfection in a single meal
+
+**Look up the current gram amounts for each group in the current *Dietary Guidelines for Indians* and My Plate document rather than quoting remembered figures** — the proportions were revised in 2024 and may be revised again. What does not change is the structure: the plate is the teaching tool, because a patient can see it and a list of grams means nothing to them.
+
+## 2. Food composition tables
+A **food composition table** gives the nutrient content of foods, conventionally **per 100 g of edible portion**.
+
+**The Indian Food Composition Tables (IFCT 2017)**, published by ICMR-NIN, superseded the long-used *Nutritive Value of Indian Foods*. They cover several hundred Indian foods analysed for a wide range of nutrients, including many — such as individual fatty acids, amino acids, carotenoids and polyphenols — that the earlier tables did not carry. Values are given with a measure of variability, and by region where it matters.
+
+### Using them correctly
+- Values are per **100 g edible portion** — after peeling, deseeding and deboning. Subtract the **refuse** before calculating, or you will overstate a meal.
+- Check whether the entry is **raw or cooked**. Cooked foods absorb or lose water, so a gram of cooked rice is not a gram of raw rice. **Calculate from the raw weight issued to the kitchen wherever you can.**
+- Values are **averages**, and vary with variety, soil, season and cooking.
+- Where a recipe rather than a single food is needed, calculate from the **raw ingredients of the recipe** and account for the fat absorbed in frying.
+
+**The formula:**
+- **Nutrient in the portion = (value per 100 g × weight of the portion in grams) ÷ 100**
+
+### Worked example — a meal
+A plain lunch: rice (raw 60 g), red gram dal (raw 30 g), mixed vegetable (100 g), curd (100 g), cooking oil (10 g).
+
+| Food | Amount | Energy (kcal) | Protein (g) |
+|---|---|---|---|
+| Rice, raw | 60 g | 207 | 4.1 |
+| Red gram dal, raw | 30 g | 100 | 6.6 |
+| Mixed vegetables | 100 g | 30 | 1.5 |
+| Curd | 100 g | 60 | 3.1 |
+| Cooking oil | 10 g | 90 | 0 |
+| **Total** | | **487 kcal** | **15.3 g** |
+
+*(The per-100 g figures used here are illustrative round values — about 345 kcal and 6.8 g protein per 100 g for raw rice, 335 kcal and 22 g for raw red gram, and 900 kcal for oil. **Always take the actual figure from the IFCT entry for the specific food**, and say in your record which table and edition you used.)*
+
+**Read the result critically, because that is the skill being taught.** This meal is 487 kcal and 15.3 g of protein — roughly a quarter of the day's energy for the woman in Unit 1, and nearly a quarter of her protein, so the protein density is good. But it contains **no vitamin C source**, which means the iron in the dal and the vegetables will be poorly absorbed. Add a lemon wedge or a guava and the meal changes substantially without a single calorie being recalculated. **A composition table tells you the numbers; only you can tell whether the meal works.**
+
+## 3. Food exchange lists
+An **exchange list** groups foods that, in the stated portion, supply **approximately the same energy and macronutrients**, so any one can be swapped for any other in the same list without recalculating the diet.
+
+This is what makes a prescribed diet liveable. Instead of "eat 281 g of carbohydrate", the patient is told "eight cereal exchanges a day", and chooses rice, roti, idli, upma or poha as the household cooks.
+
+A commonly used set of values:
+
+| Exchange | One exchange supplies (approximately) | One exchange is about |
+|---|---|---|
+| **Cereal / starch** | 15 g carbohydrate, 2–3 g protein, 70–80 kcal | 30 g raw rice or flour; 1 small chapati; 1 idli; 1 slice bread; ½ cup cooked rice |
+| **Pulse** | 15 g carbohydrate, 6–7 g protein, about 100 kcal | 30 g raw dal; ½ cup cooked dal |
+| **Vegetable A** (low carbohydrate) | Negligible energy — "free" in most diets | 100 g gourds, green leafy vegetables, brinjal, cucumber, tomato |
+| **Vegetable B** | 5 g carbohydrate, about 25 kcal | 100 g beans, carrot, beetroot, peas, onion |
+| **Roots and tubers** | Counted as a cereal exchange | 60–70 g potato |
+| **Fruit** | 15 g carbohydrate, about 60 kcal | 1 small apple or orange; 1 small banana; 100 g papaya or guava |
+| **Milk** | 12 g carbohydrate, 8 g protein; energy varies with the fat | 200 ml; toned 100–120 kcal, whole about 150 kcal |
+| **Flesh food / egg** | 7 g protein, fat varies, 55–100 kcal | 30 g cooked meat or fish; 1 egg |
+| **Fat** | 5 g fat, 45 kcal | 1 teaspoon oil, ghee or butter |
+| **Sugar** | 5 g carbohydrate, 20 kcal | 1 teaspoon |
+| **Nuts and oilseeds** | Counted as fat plus part protein | 5–6 almonds; 10 g groundnut |
+
+**These figures differ between institutions. Use your own hospital's list, and never mix two lists in one diet plan.**
+
+### Worked example — building a 1,800 kcal plan from exchanges
+| Exchange | Number | Carbohydrate (g) | Protein (g) | Fat (g) | kcal |
+|---|---|---|---|---|---|
+| Cereal | 9 | 135 | 22 | — | 675 |
+| Pulse | 2 | 30 | 13 | — | 200 |
+| Milk (toned) | 2 | 24 | 16 | 6 | 220 |
+| Flesh food or egg | 1 | — | 7 | 5 | 75 |
+| Vegetable A | 3 | — | — | — | free |
+| Vegetable B | 2 | 10 | 2 | — | 50 |
+| Fruit | 3 | 45 | — | — | 180 |
+| Fat | 6 | — | — | 30 | 270 |
+| Sugar | 4 | 20 | — | — | 80 |
+| **Total** | | **264 g** | **60 g** | **41 g** | **1,750 kcal** |
+
+That is close enough to 1,800 kcal to adjust with one more cereal exchange. Check the shares: carbohydrate 264 × 4 = 1,056 kcal (60%), protein 60 × 4 = 240 kcal (14%), fat 41 × 9 = 369 kcal (21%). All three sit inside the accepted ranges, so the plan is sound before it is ever written out as meals.
+
+**Then convert exchanges into meals** the household actually cooks — 2 cereal at breakfast, 3 at lunch, 1 at tea, 3 at dinner, and so on. The arithmetic is for you; the meal pattern is for the patient.
+
+## 4. Effect of cooking on nutrients
+Cooking both destroys and creates nutritional value. Know which is which.
+
+### Losses
+| Nutrient | Lost by |
+|---|---|
+| **Vitamin C** | Heat, oxygen, light, alkali, leaching into water, prolonged storage after cutting. **The most fragile nutrient of all** |
+| **Folate** | Heat and water — very large losses in prolonged boiling |
+| **Thiamine (B1)** | Heat, alkali (**cooking soda destroys it**), leaching, and milling — polishing rice removes most of it |
+| **Other B vitamins** | Leaching into cooking water that is then discarded |
+| **Vitamin A and carotene** | Oxidation, prolonged high heat, light |
+| **Minerals** | Leaching into discarded water; removal with peel and bran |
+| **Protein** | Over-browning makes lysine unavailable (Maillard reaction) |
+| **Fat quality** | Repeated heating creates trans and oxidised compounds |
+
+### Gains
+| Change | Benefit |
+|---|---|
+| **Starch gelatinisation** | Cooked starch is digestible; raw starch largely is not |
+| **Protein denaturation** | Improves digestibility of egg, pulses and meat |
+| **Antinutrients destroyed** | Trypsin inhibitors and lectins in pulses and soya, goitrogens, some oxalate |
+| **Germination (sprouting)** | Raises **vitamin C** and B vitamins, cuts phytate, improves iron and zinc availability, softens the pulse |
+| **Fermentation** (idli, dosa, dhokla, curd) | Cuts phytate, raises B vitamins, improves protein digestibility and mineral availability |
+| **Cooking with fat** | **Beta-carotene and lycopene need fat to be absorbed.** Tomato cooked in oil delivers far more lycopene than raw tomato |
+| **Safety** | Pathogens destroyed — the largest health gain of cooking, and easily forgotten in a nutrient discussion |
+
+### Practical rules worth teaching any cook
+1. **Cut large, cut late.** Fine cutting and long standing after cutting both increase vitamin C loss.
+2. **Cook covered, in the minimum water**, for the shortest time that is safe.
+3. **Do not discard the cooking water** — use it in dal, soup, gravy or the dough.
+4. **Never add cooking soda** to pulses or vegetables to soften or green them. It destroys thiamine and vitamin C.
+5. **Do not wash rice repeatedly** until the water runs clear — that is washing away the water-soluble vitamins, and in fortified rice it washes away the fortificant.
+6. **Steam or pressure-cook** rather than boil and drain.
+7. **Cook just before serving**; avoid repeated reheating and long holding.
+8. **Soak, sprout and ferment** routinely — it is free, traditional, and does more for iron and zinc availability than any supplement.
+9. **Add iodised salt and lemon at the end**, not at the beginning.
+10. **Keep the peel** where it is edible and clean.
+
+## 5. Fortified foods
+**Fortification** is the deliberate addition of a nutrient to a food to raise its content, whether or not the nutrient was originally present.
+
+Distinguish three things that are often confused:
+- **Fortification** — adding a nutrient to a processed food (iron to wheat flour)
+- **Enrichment** — restoring nutrients lost in processing back to roughly original levels
+- **Biofortification** — breeding or growing a crop to contain more of a nutrient (iron-rich pearl millet, zinc wheat). The nutrient is in the grain itself, not added.
+
+> In India: FSSAI sets standards for the fortification of staple foods and licenses the **+F logo** that marks them — iodised and double-fortified salt (iodine with iron), wheat flour and rice (iron, folic acid and vitamin B12), edible oil and milk (vitamins A and D). Fortified rice is distributed through public food programmes in much of the country. Fortification is voluntary for most products and mandatory only where the standard says so; check the current FSSAI position for any product you are advising on.
+
+**Why it works:** it needs no change in behaviour. People eat their usual staple and receive the nutrient. For nutrients where deficiency is widespread and the vehicle is universally eaten — iodine in salt above all — it is the most cost-effective nutrition intervention that exists.
+
+**Its limits, which an honest practitioner states:**
+- It delivers only the nutrients added, in the amounts set for an average intake. A person eating very little of the vehicle gets very little.
+- It does not correct a monotonous diet, and **it is not a substitute for dietary diversity**.
+- It cannot address the non-dietary causes of deficiency — infection, hookworm, blood loss, malabsorption.
+- The fortificant can be lost in handling: **repeatedly washing fortified rice removes it**.
+
+## 6. Reading food labels
+A packaged food label is a legal document, and reading one is a clinical skill. Under FSSAI labelling rules a pre-packaged food must carry:
+
+| On the label | What to do with it |
+|---|---|
+| **Name of the food** | Check it is the food, not a "beverage" or "drink" standing in for juice |
+| **List of ingredients, in descending order of weight** | The first three ingredients are most of the product. **If sugar, refined flour or palm oil is among them, you know the product** |
+| **Nutritional information per 100 g or 100 ml, and per serve** | **Use the per-100 g column to compare products**; use per serve to work out what the person actually eats |
+| **Declared serving size and servings per pack** | **Check it.** A "per serve" figure on an unrealistically small serve is the commonest way a label flatters a product. A 60 g packet declared as two 30 g serves doubles every figure you read |
+| **Allergen declaration** | Milk, egg, fish, nuts, soya, wheat and gluten, and others |
+| **Veg / non-veg mark** | Green or brown filled circle |
+| **FSSAI licence number and logo** | An unlicensed product should not be recommended at all |
+| **Date marking** | "Best before" is quality; **"use by" or "expiry" is safety** |
+| **Additives** | Declared by class with an INS number; colours and preservatives named |
+| **Net quantity, manufacturer, country of origin, lot number** | Traceability |
+| **Claims** | "Low fat", "high fibre", "no added sugar", "source of protein" are regulated terms with defined criteria — but **a true claim can still describe a poor product** |
+
+### Reading skills to teach and to use
+- **Sugar wears many names.** Sucrose, glucose, glucose syrup, high-fructose corn syrup, dextrose, invert sugar, maltodextrin, honey, jaggery, molasses, fruit juice concentrate, and anything ending in "-ose". Several small entries low on the list can add up to more than the one named "sugar".
+- **Convert sodium to salt**: salt = sodium × 2.5. Labels declare sodium; patients think in salt.
+- **"No added sugar" is not "sugar free"**, and neither means low in energy — a fruit-juice-concentrate product has plenty of free sugar.
+- **"Low fat" products are often high in sugar**, and the reverse.
+- **"Made with whole grain"** may mean a small fraction of whole grain. Check where it sits in the ingredient list.
+- **"Fortified" tells you a nutrient was added**, not that the product is good food.
+- Compare two real packets side by side per 100 g. **That comparison, done once with a patient, teaches more than any lecture.**
+
+India has also been moving towards a **front-of-pack nutrition labelling** system intended to summarise a product's nutritional quality at a glance. The design and the implementation timetable have been debated and revised — check the current FSSAI position rather than assuming what is on the pack.
+
+## Summary
+- Food groups let you plan and check a day quickly; **name green leafy vegetables separately**, because nutritionally they are a different class.
+- My Plate is the teaching tool; look up the current gram amounts in the current Dietary Guidelines.
+- IFCT values are per 100 g **edible portion** — subtract refuse, check raw or cooked, and state the edition in your record.
+- Nutrient in portion = (value per 100 g × portion in g) ÷ 100.
+- Exchange lists make a prescription liveable; never mix two institutions' lists in one plan.
+- Cooking destroys vitamin C, folate and thiamine, and improves digestibility, safety and carotene absorption. Soak, sprout, ferment; no cooking soda; keep the cooking water.
+- Fortification is the cheapest intervention there is, and no substitute for a varied diet.
+- On a label: ingredient order, per-100 g column, the declared serving size, and sodium × 2.5.
+
+=== Unit 6 – Requirements & Guidelines: Study Notes
+## What you will learn in this unit
+- EAR, RDA, AI and the tolerable upper limit, and which to use for what
+- Why energy is treated differently from every other nutrient
+- The Indian requirement framework
+- The Dietary Guidelines for Indians and WHO's healthy-diet advice
+- Nutrition through the life stages
+
+> Why this matters to you: these are the reference values every diet plan is measured against, and the single most common professional error in using them is applying the RDA to an individual and calling them deficient. Understanding what each value means is what separates a practitioner from a table-reader.
+
+## 1. The reference values
+| Value | Definition | Used for |
+|---|---|---|
+| **EAR** — Estimated Average Requirement | The intake that meets the requirement of **half** the healthy people in that group | **Assessing the adequacy of a group's intake**; the basis from which the RDA is derived |
+| **RDA** — Recommended Dietary Allowance | EAR **plus two standard deviations** — meets the requirement of about **97.5%** of healthy people in the group | **Planning** intakes for individuals and groups |
+| **AI** — Adequate Intake | An observed or experimentally set intake used **when the data are not good enough to set an EAR** | Planning, where no RDA exists |
+| **TUL** — Tolerable Upper Limit | The highest habitual intake unlikely to cause harm | **Safety** — the ceiling for supplements and fortification |
+| **EER** — Estimated Energy Requirement | The average energy intake predicted to maintain energy balance in a healthy person of defined age, sex, weight, height and activity | Planning energy |
+
+### The two things most often got wrong
+**1. The RDA is a planning figure, not a diagnostic one.** Because it is set two standard deviations above the average requirement, it exceeds what most individuals actually need. An intake below the RDA therefore does **not** mean an individual is deficient — most people are adequately nourished on less. To assess an individual you need intake compared against the EAR, together with clinical signs, anthropometry and biochemistry. Telling a patient they are deficient because their intake is below the RDA is wrong, and it is a very common mistake.
+
+**2. Energy is handled differently from every other nutrient.** For vitamins and minerals, a margin is added to cover variation, because a modest excess is harmless. **For energy no such margin is added** — the requirement is set at the *average*, because habitual excess energy causes overweight and obesity, which are themselves harmful. So there is an RDA for iron but not, in the same sense, for energy. Expect to be asked this.
+
+## 2. The Indian framework
+ICMR-NIN's ***Nutrient Requirements for Indians*** is the reference for Indian practice. Its 2020 revision set out EAR, RDA, AI and tolerable upper limits for Indians, superseding the 2010 edition, and changed a number of figures — including the reference body weights and several nutrient recommendations.
+
+The values are expressed for a **reference man and reference woman** — defined hypothetical adults with a stated age range, body weight, height and activity level — and then adjusted for age group, sex, physiological state (pregnancy, lactation) and activity. **The reference weights were revised upward in 2020**, which changes every weight-based calculation derived from them.
+
+**Practical discipline, and it matters more than knowing any single number:**
+- Use the **current edition**, and **write in the record which edition you used**. A diet plan calculated on 2010 values and filed beside one on 2020 values, with neither labelled, cannot be audited.
+- Apply the value for the **right age, sex, physiological state and activity class** — not the adult male figure for everybody.
+- Remember that a requirement is for a **healthy** person. Illness changes it, and that is the next subject.
+
+## 3. Dietary Guidelines for Indians
+ICMR-NIN's **Dietary Guidelines for Indians**, revised in 2024, sets out a series of practical guidelines — seventeen in the current edition — translating the nutrient science into food-based advice for Indian households, together with My Plate for the Day.
+
+Their consistent direction, which is what you will actually use in counselling:
+- **Eat a varied diet** drawn from every food group, every day.
+- **Increase vegetables, fruits, whole grains, millets, pulses, nuts and oilseeds.**
+- **Reduce refined cereals, oil, sugar and salt**, and **avoid ultra-processed foods**.
+- **Exclusive breastfeeding for six months**, then timely, adequate complementary feeding alongside continued breastfeeding.
+- **Extra care in pregnancy, lactation, childhood, adolescence and old age.**
+- **Achieve and keep a healthy body weight**, with regular physical activity.
+- **Read labels**, and make informed choices.
+- **Ensure food safety and hygiene**, and minimise nutrient loss in cooking.
+- **Drink adequate water.**
+- **Avoid alcohol**; do not use tobacco.
+- Be cautious about **health foods, protein powders and supplements**, which are widely marketed and rarely necessary.
+
+**Read the guidelines themselves rather than relying on a summary.** They are written for the public, in plain language, and handing the relevant page to a family is often more effective than anything you say.
+
+## 4. WHO healthy diet recommendations
+For adults, WHO advises:
+- **At least 400 g of fruit and vegetables a day**, not counting starchy roots and tubers
+- **Free sugars below 10% of total energy**, ideally below 5%
+- **Total fat below 30% of energy**, with saturated fat **below 10%** and industrial trans fat **below 1%**, shifting consumption towards unsaturated fats
+- **Less than 5 g of salt a day**, and that salt iodised
+- **At least 3.5 g of potassium a day**
+- **At least 25 g of dietary fibre a day** from whole foods
+
+For infants and young children:
+- **Early initiation of breastfeeding** within the first hour of life
+- **Exclusive breastfeeding for the first six months**
+- **Continued breastfeeding to two years and beyond**, with safe and adequate complementary foods from six months
+- No added salt or sugar in complementary foods
+
+**Note how closely the Indian and WHO recommendations agree.** Where they differ it is in the vehicles, not the direction — WHO speaks of whole grains, ICMR-NIN of whole grains and millets. There is no conflict to resolve for a practitioner; use the Indian figures for Indian patients.
+
+## 5. Nutrition through the life stages
+### Pregnancy
+- Additional energy in the **second and third trimesters**, not from conception — "eating for two" is wrong and causes excessive gain.
+- **Additional protein**, rising through pregnancy.
+- **Iron and folic acid**: folate before conception and in the first trimester to prevent neural tube defects; iron-folic acid throughout, per the programme schedule.
+- **Calcium** supplementation as advised; adequate **iodine** for the baby's brain development.
+- **Weight gain** monitored against the recommendation for the woman's pre-pregnancy BMI — underweight women need to gain more, obese women less.
+- Small frequent meals for nausea and heartburn; fibre and fluid for constipation.
+- **Avoid**: alcohol, tobacco, excess caffeine, unpasteurised milk, raw or undercooked egg, meat and fish, high-mercury fish, and unnecessary supplements and "tonics".
+- A pregnant adolescent carries the needs of her own growth **and** the pregnancy, and is the highest-risk nutritional case you will meet.
+
+### Lactation
+- **The highest energy and nutrient demand of any life stage**, greatest in the first six months of exclusive breastfeeding.
+- Extra protein, calcium, iron, iodine, vitamin A, B12 and fluid.
+- **Exclusive breastfeeding for six months**, on demand, with correct positioning and attachment.
+- A mother's intake affects the B vitamins, iodine and fat composition of her milk more than its protein and calcium, which are drawn from her own stores if intake is short — **at her expense**.
+
+### Infancy
+- **Exclusive breastfeeding to six months**: no water, honey, gripe water or animal milk.
+- **Complementary feeding from completed six months**, judged on four things: **frequency, amount, thickness (energy density) and variety**, with **responsive feeding** — feeding patiently and attentively rather than forcing or ignoring.
+- Begin with thick semi-solids, add a pulse, a vegetable and a fat source, and move to family food by about a year. Continue breastfeeding to two years and beyond.
+- A thin watery gruel is the classic failure: the infant's stomach fills before the energy need is met.
+
+### Childhood and adolescence
+- Energy and protein per kilogram are high; the stomach is small, so **frequent meals and snacks** are necessary rather than indulgent.
+- **Calcium and vitamin D for peak bone mass**; **iron for adolescent girls**, whose menstrual losses and growth spurt together make them the single most anaemic group in India.
+- The **adolescent growth spurt** is the last great opportunity to correct childhood undernutrition.
+- Food habits formed here persist. The two battlegrounds are sweetened drinks and ultra-processed snacks, and breakfast skipping.
+
+### Adulthood
+- The aim shifts from growth to **maintenance and prevention** — weight, blood pressure, glucose and lipids.
+- Requirements by activity class; a sedentary adult needs much less energy than they believe.
+
+### Older people
+- **Lower energy** requirement with age, but the **same or higher protein** need — so the diet must be more nutrient-dense, not simply smaller.
+- Particular attention to **protein, calcium, vitamin D, vitamin B12, iron and fibre**.
+- Practical obstacles that decide whether a plan works: **poor dentition, dry mouth, altered taste and smell, reduced appetite, constipation, reduced thirst sensation, difficulty shopping and cooking, loneliness and eating alone, and the number of medicines being taken**.
+- **Texture and hydration** often matter more than nutrient calculation. Soft, moist, flavoursome, frequent small meals, with fluid offered on a schedule rather than on demand, because thirst is an unreliable guide in the old.
+
+## Summary
+- EAR assesses groups; **RDA plans** and must never be used to call an individual deficient; AI stands in where data are thin; TUL is the safety ceiling.
+- **Energy carries no safety margin** — its requirement is the average, because excess is itself harmful.
+- Use the current ICMR-NIN edition, for the right age, sex, state and activity, and record which edition.
+- Dietary Guidelines for Indians 2024 and WHO's advice point the same way: more vegetables, fruit, whole grains, millets, pulses and nuts; less refined cereal, oil, sugar, salt and ultra-processed food.
+- WHO numbers to know: 400 g fruit and vegetables, sugar under 10%, fat under 30%, saturated under 10%, trans under 1%, salt under 5 g, potassium 3.5 g, fibre 25 g.
+- Lactation is the highest-demand life stage; adolescent girls are the most anaemic group; older people need fewer calories and the same or more protein.
+
+=== Practical Guide – Principles of Nutrition Science
+Items marked ★ are the core competencies you must be able to perform and be assessed on. The rest you should be able to explain or demonstrate when asked.
+
+## 1. Calculating BMR and daily energy needs
+- ★ Measures or records **weight, height and age** accurately, and calculates **BMI**.
+- ★ Calculates **BMR** with the Mifflin-St Jeor equation for a man and for a woman, showing every step.
+- ★ Assigns an **activity class** from what the person actually did yesterday, not from their job title, and applies the correct **PAL**.
+- ★ Calculates **total energy requirement = BMR × PAL**, and adds the correct allowance for pregnancy, lactation, growth or illness.
+- ★ Distributes the energy into **carbohydrate, protein and fat** in grams, and **cross-checks protein against g/kg body weight**.
+- ★ Calculates a planned deficit or surplus for weight change, and **explains the plateau honestly** instead of promising the linear figure.
+- States which body weight was used for an obese or underweight patient, and writes it in the record.
+- Converts between kcal and kJ in both directions.
+- Explains why the thermic effect of food must not be added twice.
+
+## 2. Using IFCT tables to calculate a meal's nutrients
+- ★ Finds the correct IFCT entry for a food, and checks whether it is **raw or cooked** and whether the weight is **edible portion**.
+- ★ Calculates **nutrient in portion = (value per 100 g × portion in g) ÷ 100** for several foods and totals a meal.
+- ★ Calculates a **full day's intake** from a 24-hour recall and compares it with the person's requirement.
+- ★ Deducts **refuse** (peel, bone, seed, shell) before calculating.
+- ★ Accounts for the **fat absorbed in frying** when calculating a cooked dish.
+- ★ Reads the result critically — identifies, for example, that a meal has adequate protein but **no vitamin C source to make its iron available**.
+- Records the table and edition used, and states that values are averages.
+- Calculates a recipe from its raw ingredients and divides it by the number of portions served.
+
+## 3. Preparing exchange lists
+- ★ States the energy and macronutrient value of a **cereal, pulse, milk, fruit, vegetable, flesh-food, fat and sugar** exchange in the list their institution uses.
+- ★ Converts a calculated diet into a **number of exchanges from each group**, and totals the exchanges back to energy, carbohydrate, protein and fat to check the plan.
+- ★ Prepares a **written exchange list of local foods** with household measures the family actually uses — katori, spoon, glass, number of chapatis.
+- ★ Substitutes one food for another within a list without recalculating the diet, and **refuses to substitute across lists**.
+- ★ Distributes the exchanges into a **meal pattern** the household can cook.
+- Explains to a patient, in plain language, how to use an exchange list.
+- States why two institutions' lists must never be mixed in one plan.
+
+## 4. Reading and comparing food labels
+- ★ Reads a real packet and reports: ingredient list in order, **nutrition per 100 g**, the declared **serving size and servings per pack**, allergens, veg/non-veg mark, FSSAI licence number, and the date marking.
+- ★ **Compares two competing products per 100 g** and states which is the better choice and why.
+- ★ Identifies **added sugar under all its names** in an ingredient list.
+- ★ Converts the declared **sodium to salt (× 2.5)** and expresses it as a share of the 5 g daily limit.
+- ★ Distinguishes "no added sugar", "sugar free", "low fat", "high fibre" and "fortified", and states what each does and does not promise.
+- ★ Spots a **manipulated serving size** that flatters the per-serve figures.
+- Explains "best before" against "use by".
+- Identifies the **+F fortification logo** and states what it does and does not tell you.
+- Teaches the comparison to a patient using two packets from their own kitchen.
+
+## 5. Planning a balanced day's menu
+- ★ Plans a **full day's menu** for a stated person — age, sex, weight, height, activity, physiological state — that meets the calculated energy and protein, and includes **every food group**.
+- ★ Includes a **cereal-pulse combination in the same meal** at roughly 3–4 : 1, and names it as the protein strategy.
+- ★ Includes a **green leafy vegetable** and a **vitamin C source with the iron-containing meals**.
+- ★ Keeps **visible fat measured** and counts **invisible fat** in the total.
+- ★ Keeps **free sugar under 10% of energy** and **salt under 5 g**, and says where the salt in the menu is.
+- ★ Plans within the household's **budget, season, region, religious and cultural practice and cooking facilities** — and states the cost.
+- ★ Writes the menu in **household measures**, not grams, for the family, while keeping the gram calculation for the record.
+- Adapts the same day for a vegetarian, for a pregnant woman, for an adolescent girl and for an older person with poor dentition.
+- Checks the finished menu against My Plate for the Day.
+- Advises on cooking method to preserve nutrients: minimum water, covered, no soda, cooking water used, salt and lemon at the end.
+
+## Self-check: am I ready?
+- I can calculate BMR, apply the right PAL, and produce a defensible energy and macronutrient prescription with the working shown.
+- I know why a low GI food can still be the wrong portion, and I can calculate the glycaemic load to prove it.
+- I can explain cereal-pulse complementation to a family in two sentences, without using the word "amino acid".
+- I never tell a patient they are deficient because their intake is below the RDA.
+- I check tea with meals and a vitamin C source before I discuss iron supplements.
+- I write in the record which table and which edition I used.
+- I can hand a patient two packets from their own kitchen and have them tell me which is better, and why.

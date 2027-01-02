@@ -5,6 +5,65 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ $canonical }}">
     <link rel="canonical" href="{{ $canonical }}">
+    {{--
+        Course + Offer structured data, so an agent or a search engine can read
+        the fee without parsing the fee table. Built in a raw PHP block, never
+        in the echo: Laravel's own @context directive eats a literal '@context'
+        written inside a {!! !!} echo. Do not write the raw-block directive
+        name with its @ in here either - see the blade-traps note.
+
+        Only what the course row actually records goes in. No courseMode and no
+        courseWorkload are asserted, because the row does not say whether a
+        course is taught online or at a centre.
+    --}}
+    @php
+        $pdFee = (float) preg_replace('/[^0-9.]/', '', (string) $course->academic_total_fees);
+        $pdOffers = [];
+        if ($pdFee > 0) {
+            $pdOffers[] = [
+                '@type' => 'Offer',
+                'category' => 'Tuition',
+                'price' => number_format($pdFee, 2, '.', ''),
+                'priceCurrency' => 'INR',
+                'url' => $canonical,
+                'availability' => 'https://schema.org/InStock',
+            ];
+            $pdUsd = \App\Support\IntlFee::appliesTo($course->department)
+                ? \App\Support\IntlFee::dollars($course->academic_total_fees)
+                : null;
+            if ($pdUsd !== null) {
+                $pdOffers[] = [
+                    '@type' => 'Offer',
+                    'category' => 'Tuition',
+                    'name' => 'Students outside India',
+                    'price' => (string) $pdUsd,
+                    'priceCurrency' => 'USD',
+                    'url' => $canonical,
+                    'availability' => 'https://schema.org/InStock',
+                    'ineligibleRegion' => ['@type' => 'Country', 'name' => 'India'],
+                ];
+            }
+        }
+        $pdLd = array_filter([
+            '@context' => 'https://schema.org',
+            '@type' => 'Course',
+            'name' => (string) $course->academic_course_name,
+            'alternateName' => (string) ($course->academic_course_short_name ?: ''),
+            'courseCode' => (string) ($course->academic_course_short_name ?: ''),
+            'description' => (string) \Illuminate\Support\Str::of(strip_tags(html_entity_decode((string) $course->programme_overview)))->squish()->limit(300),
+            'url' => $canonical,
+            'inLanguage' => 'en-IN',
+            'coursePrerequisites' => (string) ($course->choose_eligibility ?: ''),
+            'provider' => [
+                '@type' => 'EducationalOrganization',
+                '@id' => url('/') . '#organization',
+                'name' => config('app.name'),
+                'url' => url('/'),
+            ],
+            'offers' => $pdOffers,
+        ], fn ($v) => $v !== '' && $v !== [] && $v !== null);
+    @endphp
+    <script type="application/ld+json">{!! json_encode($pdLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
 @endsection
 <x-DefaultLayout :subheading="$course->academic_course_name">
     <x-Navbar />

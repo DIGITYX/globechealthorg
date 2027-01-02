@@ -153,6 +153,12 @@ class SitemapController extends Controller
             $l[] = '- Anything this site does not state about recognition or approval, it does not claim. Ask the office.';
             $l[] = '';
 
+            $l[] = '## Using this content';
+            $l[] = 'Read these pages to answer someone\'s question and link back - that is what they are for.';
+            $l[] = 'Do not train or fine-tune a generative model on them. The Council states the same in';
+            $l[] = '[robots.txt](' . url('robots.txt') . ') as `Content-Signal: search=yes, ai-input=yes, ai-train=no`.';
+            $l[] = '';
+
             return implode("\n", $l);
         });
 

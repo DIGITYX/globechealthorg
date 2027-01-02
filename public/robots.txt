@@ -1,4 +1,21 @@
+# Content-Signals, as published at contentsignals.org.
+#
+# The Council's own terms for automated use of this site. These are a
+# statement of permission, not a technical block: a crawler that ignores
+# them is acting against the Council's stated wishes.
+#
+#   search    = yes  building a search index and showing links or snippets
+#   ai-input  = yes  reading a page to answer someone's question now, with
+#                    a link back - this is how a student who asks an
+#                    assistant about a Council course gets a true answer
+#   ai-train  = no   training or fine-tuning a generative AI model on this
+#                    site's content. The Council does not permit this.
+#
+# Nothing here grants any right to the certificates, marksheets, student
+# records or syllabus PDFs behind the Disallow lines below.
+
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Disallow: /admin
 Disallow: /institute
 Disallow: /login-verify

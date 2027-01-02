@@ -1,0 +1,599 @@
+SUBJECT: Clinical Biochemistry
+
+=== Unit 1 – The Clinical Biochemistry Laboratory: Study Notes
+## What you will learn in this unit
+- What clinical biochemistry is and what the laboratory is for
+- Specimen types, collection tubes and the order of draw
+- Why most laboratory errors happen before the machine is switched on
+- Units, reference intervals and critical values
+- Quality control in plain language
+- Safety in the biochemistry laboratory
+
+> Why this matters to you: roughly seven out of ten medical decisions are influenced by a laboratory result, and studies of laboratory error consistently find that **60–70 % of all mistakes happen before analysis** – in collection, labelling, transport and storage. That part of the work belongs to you, not to the machine. A technician who draws the right tube, fills it properly, mixes it correctly and gets it to the laboratory on time prevents more wrong results than any analyser ever will.
+
+## 1. What clinical biochemistry does
+Clinical biochemistry (also called chemical pathology) measures chemical substances in blood, urine and other body fluids to:
+
+| Purpose | Example |
+|---|---|
+| **Diagnose** | Fasting glucose to confirm diabetes |
+| **Screen** | Lipid profile in an apparently well adult |
+| **Monitor disease** | HbA1c every 3 months in a diabetic patient |
+| **Monitor treatment** | Creatinine during a course of a kidney-toxic drug |
+| **Assess severity** | Bilirubin and enzymes in liver failure |
+| **Detect emergencies** | Potassium, troponin, blood gases |
+
+## 2. Specimens
+| Specimen | What it is | Notes |
+|---|---|---|
+| **Serum** | The fluid left after blood has **clotted** and been centrifuged | No fibrinogen. Used for most biochemistry. Needs 20–30 minutes to clot fully before spinning |
+| **Plasma** | The fluid from **anticoagulated** blood after centrifuging | Contains fibrinogen. Faster – no waiting for a clot. Used where speed matters |
+| **Whole blood** | Not separated | Blood gases, HbA1c, some point-of-care tests |
+| **Urine** | Random, first morning, or **24-hour** collection | 24-hour collections need the right preservative and careful patient instruction |
+| **CSF, pleural, ascitic fluid** | Collected by a clinician | Handle urgently; CSF glucose falls quickly |
+
+**Haemolysis** – the breaking of red cells, turning serum pink or red – is the commonest reason a sample is rejected, and you must be able to say why it matters. Red cells are full of potassium, LDH and certain enzymes. When they burst, those leak into the serum and the result is **falsely high**. Causes: too fine a needle, a difficult or prolonged draw, pulling too hard on the syringe, shaking the tube instead of gently inverting it, frothing, and forcing blood through a needle into a tube.
+
+## 3. Collection tubes and the order of draw
+Cap colours vary a little between manufacturers – **always follow your own laboratory's chart** – but this is the common pattern:
+
+| Cap | Additive | Gives | Mainly used for |
+|---|---|---|---|
+| **Red / gold (SST)** | None, or clot activator + gel | **Serum** | Most biochemistry: liver, kidney, lipids, enzymes, hormones |
+| **Light blue** | Sodium citrate (3.2 %) | Plasma | Coagulation – **must be filled exactly to the line** |
+| **Green** | Heparin | Plasma | Urgent biochemistry, ammonia, blood gases |
+| **Lavender / purple** | EDTA | Whole blood | Full blood count, **HbA1c** |
+| **Grey** | **Sodium fluoride** + potassium oxalate | Plasma | **Glucose** |
+
+**Two rules students are tested on and practitioners forget:**
+
+- **Glucose goes in the grey tube.** Red cells keep consuming glucose after the blood leaves the body – **glycolysis** – at roughly 5–7 % per hour at room temperature. Sodium fluoride poisons that pathway and preserves the glucose. Blood for glucose left in a plain tube for two hours can read several mg/dL too low and make a diabetic patient look normal.
+- **The citrate tube must be full.** The additive is a fixed volume calculated for a full tube. An underfilled blue tube has too much citrate for the blood in it and gives a **falsely prolonged** clotting time.
+
+**Order of draw** exists to stop additive from one tube carrying over into the next: blood culture → light blue (citrate) → red/gold (serum) → green (heparin) → lavender (EDTA) → grey (fluoride). The classic carry-over error is EDTA contaminating a later tube: EDTA binds calcium, so **calcium reads low and potassium reads very high** (EDTA salts are potassium salts). A potassium of 9 mmol/L in a patient who looks perfectly well is almost always contamination or haemolysis – **repeat before anyone acts on it**.
+
+## 4. Patient preparation
+| Factor | Effect |
+|---|---|
+| **Fasting** | Required for glucose (8–10 h) and traditionally for a lipid profile (9–12 h). Water is allowed |
+| **Time of day** | Cortisol is highest in the early morning; iron varies through the day |
+| **Posture** | Standing for a long time concentrates proteins, calcium and lipids by several per cent |
+| **Tourniquet** | More than **1 minute** falsely raises protein, calcium, potassium and cholesterol. Release it as soon as blood flows |
+| **Fist clenching** | Pumping the fist releases potassium from muscle – a common cause of a falsely high potassium |
+| **Recent exercise** | Raises CK, AST, LDH |
+| **Drugs** | Note what the patient is taking; many interfere chemically or physiologically |
+
+**Labelling.** Label **at the bedside, in front of the patient, after the draw** – never label tubes in advance. Check name, identification number and date of birth against the patient's own statement and their wristband. A correctly performed test on the wrong patient is more dangerous than no test at all.
+
+## 5. Units, reference intervals and critical values
+India commonly uses **conventional units** (mg/dL) for glucose, creatinine, urea, bilirubin and lipids, and **SI units** (mmol/L) for electrolytes. You must be able to read both, and you must always state the unit.
+
+Useful conversions:
+
+| Analyte | Conversion |
+|---|---|
+| Glucose | mg/dL ÷ 18 = mmol/L |
+| Creatinine | mg/dL × 88.4 = µmol/L |
+| Urea ↔ BUN | Urea (mg/dL) = BUN × 2.14 |
+| Cholesterol | mg/dL ÷ 38.67 = mmol/L |
+| Calcium | mg/dL ÷ 4 = mmol/L |
+
+**A reference interval is not "normal".** It is usually the range covering the middle **95 %** of a healthy reference population – which means **1 in 20 perfectly healthy people falls outside it**. Reference intervals differ with age, sex, pregnancy, ethnicity, altitude and the method the laboratory uses. **Every figure in this subject is a teaching guide; always report against your own laboratory's interval**, printed on the report.
+
+**Critical (panic) values** must be telephoned to the clinician immediately, read back, and the call recorded with time and name. Typical examples – again, follow your own list:
+
+| Analyte | Typical critical value |
+|---|---|
+| Glucose | < 40 or > 450 mg/dL |
+| Potassium | < 2.8 or > 6.2 mmol/L |
+| Sodium | < 120 or > 160 mmol/L |
+| Calcium | < 6 or > 13 mg/dL |
+| pH | < 7.2 or > 7.6 |
+
+## 6. Quality control in plain language
+| Term | Meaning |
+|---|---|
+| **Accuracy** | How close the result is to the true value |
+| **Precision** | How close repeat results are **to each other** (a method can be precise and consistently wrong) |
+| **Calibration** | Setting the instrument against material of known concentration |
+| **Internal quality control (IQC)** | Running known control material **with every batch**, every day |
+| **External quality assessment (EQA)** | A national or international scheme sends unknown samples; your result is compared with other laboratories |
+
+A **Levey-Jennings chart** plots each day's control result against the mean, with lines at ±1, ±2 and ±3 standard deviations. You are looking for more than a single point out of range:
+
+- **One point beyond 3 SD** – reject the run.
+- **Two consecutive points beyond 2 SD on the same side** – reject.
+- **A trend** – six or more points moving steadily in one direction – a reagent deteriorating or a lamp ageing.
+- **A shift** – seven or more points on one side of the mean – something changed: new reagent lot, new calibration, servicing.
+
+**When a control fails, you do not release patient results.** Stop, investigate, correct, re-run the control, and only then release. Recording "QC out of range, repeated after recalibration, within range at 10:40" is proper practice; quietly releasing results is not.
+
+## 7. Safety
+- Treat **every** specimen as infectious. Standard precautions always.
+- Gloves, laboratory coat, closed shoes; eye protection when splashing is possible.
+- **No eating, drinking, smoking, chewing or applying cosmetics** in the laboratory; no mouth pipetting, ever.
+- Sharps go straight into the puncture-proof container **at the point of use**. Never recap a needle by hand.
+- Handle acids, alkalis and organic solvents in a fume hood; **add acid to water, never water to acid**.
+- Know where the spill kit, eyewash, shower, fire extinguisher and first-aid box are before you need them.
+- Report every needlestick or splash **immediately** – post-exposure prophylaxis is time-critical.
+- Segregate waste correctly under the **Bio-Medical Waste Management Rules**; chemical waste is not general waste.
+
+## Summary
+- Most laboratory error happens before analysis; collection and labelling are your responsibility.
+- Glucose in the grey fluoride tube; citrate tubes filled to the line; observe the order of draw.
+- Haemolysis and EDTA carry-over both produce falsely high potassium – repeat before anyone treats it.
+- A reference interval excludes 1 in 20 healthy people; always use your own laboratory's figures.
+- Never release patient results when quality control has failed.
+
+=== Unit 2 – Carbohydrates and Diabetes: Study Notes
+## What you will learn in this unit
+- How the body controls blood glucose
+- The tests: fasting, post-prandial, random, OGTT, HbA1c
+- The diagnostic cut-offs and what "prediabetes" means
+- Hypoglycaemia and diabetic emergencies
+- Urine testing and its limits
+- The practical traps in glucose testing
+
+> Why this matters to you: India has one of the largest diabetic populations in the world, and a large proportion of people with diabetes do not know they have it. Most of them will be found not by a specialist but by a routine blood sugar done in a small laboratory or a health camp. Your accuracy in this one test changes lives.
+
+## 1. How glucose is controlled
+- Glucose is the body's main immediate fuel, and the brain depends on it almost entirely.
+- **Insulin**, from the beta cells of the pancreas, is the only hormone that **lowers** blood glucose. It moves glucose into muscle and fat and stores it in the liver as glycogen.
+- **Glucagon, adrenaline, cortisol and growth hormone** all **raise** blood glucose. Four mechanisms to raise it, only one to lower it – which is why glucose control fails in one direction far more easily.
+
+| Disease | Problem |
+|---|---|
+| **Type 1 diabetes** | The beta cells are destroyed – **little or no insulin**. Usually younger patients, often sudden onset, needs insulin from the start, prone to ketoacidosis |
+| **Type 2 diabetes** | The body **resists** insulin and later makes too little. Usually adults, gradual, linked to weight and inactivity; by far the commoner type |
+| **Gestational diabetes** | First appears in pregnancy; important to find, because it affects mother and baby |
+
+## 2. The tests
+| Test | How it is done | What it tells you |
+|---|---|---|
+| **Fasting plasma glucose (FPG)** | No food for 8–10 hours; water allowed | Baseline control |
+| **Post-prandial (PPBS)** | Exactly **2 hours** after a meal or a 75 g glucose load | How the body handles a load |
+| **Random plasma glucose (RBS)** | Any time | Only useful if clearly high, with symptoms |
+| **OGTT** | Fasting sample, then 75 g glucose in water, then a sample at 2 hours | The standard for gestational diabetes and for doubtful cases |
+| **HbA1c** | Any time, no fasting. **EDTA (lavender) tube** | The **average** glucose over the previous **2–3 months** |
+
+**HbA1c explained simply.** Glucose sticks to haemoglobin inside red cells, irreversibly. A red cell lives about 120 days, so the proportion of haemoglobin carrying glucose reflects the average glucose over roughly the last 8–12 weeks. The patient cannot improve it by fasting the day before – which is exactly why clinicians value it.
+
+**HbA1c is unreliable when red cell lifespan is abnormal:** anaemia, recent blood transfusion, haemolysis, **haemoglobinopathies such as thalassaemia and sickle cell trait** (common in parts of India), pregnancy, and advanced kidney disease. In those patients, the clinician must rely on glucose measurements instead. Knowing this is a mark of a well-trained technician.
+
+## 3. Diagnostic cut-offs
+Widely used criteria (ADA/WHO; your laboratory's report should state the criteria it uses):
+
+| Category | Fasting | 2-h OGTT | HbA1c |
+|---|---|---|---|
+| **Normal** | < 100 mg/dL | < 140 mg/dL | < 5.7 % |
+| **Prediabetes** | **100–125 mg/dL** | **140–199 mg/dL** | **5.7–6.4 %** |
+| **Diabetes** | **≥ 126 mg/dL** | **≥ 200 mg/dL** | **≥ 6.5 %** |
+
+Also diagnostic: a **random glucose ≥ 200 mg/dL** in a patient with the classic symptoms – passing a lot of urine, excessive thirst, unexplained weight loss.
+
+**One abnormal result is not a diagnosis.** Unless the patient has clear symptoms with a clearly high glucose, the test must be **repeated on a separate day** before diabetes is diagnosed. Two different tests agreeing (for example FPG and HbA1c) also confirm it.
+
+**Prediabetes matters.** These people are not diabetic, but a large proportion will become so within a few years – and diet, weight loss and exercise at this stage genuinely prevent it. A report that clearly flags prediabetes, rather than simply saying "not diabetic", can change a life.
+
+## 4. Hypoglycaemia – the emergency that cannot wait
+Low blood glucose kills faster than high blood glucose. Generally taken as **< 70 mg/dL**, and serious below 54 mg/dL.
+
+- **Causes:** too much insulin or sulfonylurea, a missed meal, unusual exercise, alcohol, liver failure, adrenal failure, severe infection.
+- **Early (adrenaline) signs:** sweating, shaking, fast pulse, hunger, anxiety, pallor.
+- **Later (brain) signs:** confusion, slurred speech, odd behaviour, drowsiness, fits, coma.
+- **Whipple's triad** confirms true hypoglycaemia: **low measured glucose + typical symptoms + symptoms relieved when glucose is given.**
+
+**In the laboratory:** a very low glucose must be telephoned **at once**. Before you do, consider whether the sample sat in a plain tube for hours – glycolysis produces exactly this picture in a well patient. Check the tube type and the collection time, note it, and still **report it urgently**: it is far safer to telephone a possibly artefactual low glucose than to sit on a real one.
+
+## 5. Diabetic emergencies
+| | Diabetic ketoacidosis (DKA) | Hyperosmolar hyperglycaemic state (HHS) |
+|---|---|---|
+| **Typically** | Type 1, younger | Type 2, older |
+| **Glucose** | Usually > 250 mg/dL | Very high, often > 600 mg/dL |
+| **Ketones** | **Strongly positive** | Absent or trace |
+| **Blood pH** | **Low (acidosis)** | Near normal |
+| **Onset** | Hours to a day or two | Days |
+| **Clues** | Deep sighing breathing, fruity breath, vomiting, abdominal pain | Profound dehydration, confusion, drowsiness |
+
+A practical warning: in DKA the measured **potassium is often normal or high at presentation even though the body is severely depleted**, because acidosis drives potassium out of the cells. It falls sharply once insulin is started. Serial potassium measurements in a DKA patient are urgent every time, not routine.
+
+## 6. Urine testing and its limits
+- **Glucose** appears in urine only once blood glucose passes the **renal threshold**, around 180 mg/dL – so a negative urine glucose does **not** exclude diabetes, and urine testing is useless for monitoring good control.
+- **Ketones** in urine support DKA, though blood ketone measurement is better where available.
+- **Protein / microalbuminuria** is the early warning of diabetic kidney damage and should be checked regularly in every diabetic patient.
+- Some drugs (the SGLT2 inhibitors, now widely prescribed) deliberately push glucose into the urine – so a strongly positive urine glucose in a well-controlled patient on those drugs is expected, not alarming.
+
+## 7. Practical traps
+- **Wrong tube** – the single commonest error. Glucose belongs in grey fluoride.
+- **Delayed separation** – even the right tube should reach the laboratory promptly.
+- **"Fasting" that was not** – ask the patient when they last ate, and write it on the form. Tea with sugar counts.
+- **Drip arm** – never draw from an arm with an intravenous infusion running, especially a glucose drip. The result will be wildly high and someone may act on it.
+- **Glucometer versus laboratory** – a glucometer is a screening and monitoring device. It typically reads whole blood and is permitted a wider margin of error. **Never diagnose diabetes on a glucometer reading.**
+
+## Summary
+- Insulin lowers glucose; four hormones raise it.
+- Fasting ≥ 126, 2-hour ≥ 200, HbA1c ≥ 6.5 % – confirmed on a second occasion unless symptoms plus a clearly high glucose.
+- HbA1c reflects 2–3 months, needs no fasting, and is unreliable in anaemia, haemoglobinopathy and recent transfusion.
+- Hypoglycaemia is the emergency – telephone it at once.
+- Urine glucose is negative until blood glucose is well above 180 mg/dL; never rely on it.
+
+=== Unit 3 – Proteins, Liver and Kidney: Study Notes
+## What you will learn in this unit
+- Plasma proteins and what albumin tells you
+- The liver function tests and how to read the pattern
+- The three kinds of jaundice
+- Kidney function: urea, creatinine and eGFR
+- Urine protein and the early detection of kidney disease
+
+> Why this matters to you: liver and kidney profiles are among the most frequently requested tests anywhere. A technician who understands the **pattern** – not just the individual numbers – can spot a transposed result, an impossible combination or a sample problem before the report leaves the laboratory.
+
+## 1. Plasma proteins
+| Protein | Where made | Meaning |
+|---|---|---|
+| **Albumin** | Liver | The largest fraction. Holds water inside the blood vessels (oncotic pressure) and carries calcium, bilirubin, hormones and many drugs |
+| **Globulins** | Liver and immune system | Antibodies, transport proteins, complement |
+| **Total protein** | – | Albumin + globulins |
+
+Typical adult guide values: total protein **6.0–8.3 g/dL**, albumin **3.5–5.0 g/dL**, A:G ratio about **1.2–2.2**.
+
+**Low albumin** has four main causes, and it is worth being able to list them:
+1. **Not made** – chronic liver disease
+2. **Lost in urine** – nephrotic syndrome
+3. **Lost from the gut or skin** – protein-losing enteropathy, extensive burns
+4. **Not eaten, or used up** – malnutrition, and any severe illness or inflammation
+
+Consequences you can see on the ward: swelling of the legs, ascites, and – important for this subject – a **falsely low total calcium**, because almost half of calcium travels bound to albumin (see Unit 5).
+
+A **reversed A:G ratio** (globulins exceeding albumin) points towards chronic liver disease, chronic infection, or a plasma cell disorder such as multiple myeloma.
+
+## 2. Liver function tests – reading the pattern
+"LFT" is a misleading name: most of it measures liver **damage**, not liver **function**.
+
+| Test | Guide range | Rises in |
+|---|---|---|
+| **Total bilirubin** | 0.3–1.2 mg/dL | Any jaundice |
+| **Direct (conjugated) bilirubin** | < 0.3 mg/dL | Liver cell disease, obstruction |
+| **ALT (SGPT)** | ~7–56 U/L | **Liver cell injury** – the more liver-specific enzyme |
+| **AST (SGOT)** | ~10–40 U/L | Liver, but also **heart, muscle, red cells** |
+| **ALP** | ~44–147 U/L | **Obstruction**; also **bone** disease, pregnancy, growing children |
+| **GGT** | ~9–48 U/L | Obstruction and alcohol; **tells you a raised ALP came from the liver, not bone** |
+| **Albumin** | 3.5–5.0 g/dL | Falls – a **true** measure of liver function |
+| **Prothrombin time / INR** | – | Prolonged – also a **true** measure of liver function |
+
+**The two patterns that matter:**
+
+| | Hepatocellular (liver cell) | Cholestatic (obstructive) |
+|---|---|---|
+| **ALT / AST** | **Markedly raised** | Mildly raised |
+| **ALP / GGT** | Mildly raised | **Markedly raised** |
+| **Typical cause** | Viral hepatitis, drugs, alcohol, fatty liver | Gallstone, tumour of the head of the pancreas, drug cholestasis |
+
+Two extra clues worth knowing:
+- **AST : ALT greater than 2** suggests **alcoholic** liver disease. In viral hepatitis ALT usually exceeds AST.
+- **ALP raised with a normal GGT** points to **bone**, not liver – a growing child, a healing fracture, Paget's disease, bone metastases, vitamin D deficiency.
+
+**Remember what a "normal LFT" does not mean.** A patient with long-standing cirrhosis can have near-normal enzymes, because there are few cells left to leak them. Look at albumin and INR for actual function.
+
+## 3. Bilirubin and the three jaundices
+Bilirubin comes from the breakdown of haemoglobin. It travels to the liver **unconjugated** (fat-soluble, bound to albumin, not excreted in urine), is **conjugated** in the liver cell (water-soluble), and is then excreted in bile into the gut.
+
+| | Pre-hepatic | Hepatic | Post-hepatic (obstructive) |
+|---|---|---|---|
+| **Cause** | Too much breakdown – **haemolysis** | Liver cells damaged – hepatitis, cirrhosis | Flow blocked – **gallstone, tumour** |
+| **Bilirubin raised** | **Unconjugated** | Both | **Conjugated** |
+| **Urine bilirubin** | **Absent** | Present | **Present – dark urine** |
+| **Urine urobilinogen** | Increased | Variable | **Absent or reduced** |
+| **Stool** | Normal or dark | Variable | **Pale, clay-coloured** |
+| **ALT / AST** | Normal | **High** | Mildly raised |
+| **ALP / GGT** | Normal | Mildly raised | **High** |
+
+The simple bedside rule: **dark urine with pale stools means obstruction.** Jaundice with normal-coloured urine points to haemolysis, because unconjugated bilirubin is bound to albumin and cannot pass into urine.
+
+**Neonatal jaundice** is a special case. A newborn's liver is immature, so unconjugated bilirubin rises. Very high levels can cross into the brain and cause permanent damage (**kernicterus**). Samples must be **protected from light** – bilirubin breaks down in daylight and you will report a falsely low result on a baby who needs treatment. Wrap the tube in foil and send it immediately.
+
+## 4. Kidney function
+| Test | Guide range | Notes |
+|---|---|---|
+| **Urea (BUN)** | Urea 15–45 mg/dL | Also rises with dehydration, a high-protein diet, gastrointestinal bleeding, steroids; falls in liver disease and pregnancy |
+| **Creatinine** | M 0.7–1.3, F 0.6–1.1 mg/dL | From muscle, produced at a steady rate – the **better** marker, but depends on muscle mass |
+| **eGFR** | – | Calculated from creatinine with age and sex; the number clinicians actually use |
+| **Uric acid** | M 3.4–7.0, F 2.4–6.0 mg/dL | Gout, high cell turnover, kidney impairment |
+
+**The urea-to-creatinine ratio is a useful clue:**
+- **Both raised, ratio normal** → kidney disease itself
+- **Urea raised out of proportion to creatinine** → **pre-renal**: dehydration, shock, heart failure, or a **gastrointestinal bleed** (digested blood is absorbed protein)
+
+**Creatinine's blind spot, which you should understand:** it only begins to rise once roughly half of kidney function is already lost. A frail, thin, elderly woman with little muscle can have a "normal" creatinine of 1.0 mg/dL and substantially reduced kidney function. **This is exactly why eGFR is reported** – it corrects for age and sex. Never reassure anyone on the basis of a creatinine alone.
+
+Chronic kidney disease is staged by eGFR (mL/min/1.73 m²): **G1** ≥ 90, **G2** 60–89, **G3a** 45–59, **G3b** 30–44, **G4** 15–29, **G5** < 15 (kidney failure).
+
+## 5. Urine protein
+- **Dipstick** detects mainly albumin, and only above roughly 300 mg/day. Useful, but it **misses early disease**.
+- **Microalbuminuria** – small amounts of albumin not seen on a dipstick – is the **earliest sign of diabetic and hypertensive kidney damage**, at a stage when treatment genuinely changes the outcome. Best measured as an **albumin-to-creatinine ratio (ACR)** on an early morning sample, which avoids the errors of a 24-hour collection.
+- **Heavy proteinuria** (over ~3.5 g/day) with low albumin and swelling is **nephrotic syndrome**.
+- Causes of a **falsely positive** dipstick: very concentrated urine, strongly alkaline urine, blood or pus in the sample, and some antiseptics.
+- **Orthostatic proteinuria** – protein present during the day but absent in the first morning sample – is harmless and common in young people. It is why a first morning sample is requested.
+
+## Summary
+- Albumin and INR measure liver **function**; the enzymes measure liver **damage**.
+- ALT/AST high = liver cell injury; ALP/GGT high = obstruction; ALP high with normal GGT = bone.
+- Dark urine with pale stools means obstruction; jaundice with normal urine suggests haemolysis.
+- Protect neonatal bilirubin samples from light.
+- Creatinine rises only after about half of kidney function is lost – read the eGFR.
+- Microalbuminuria (ACR) is the early warning in diabetes and hypertension.
+
+=== Unit 4 – Lipids, Cardiac Markers and Enzymes: Study Notes
+## What you will learn in this unit
+- The lipid profile, how LDL is calculated, and when that calculation fails
+- Cardiac markers and their timing
+- Pancreatic and muscle enzymes
+- Tumour markers and their proper, limited use
+
+> Why this matters to you: cardiovascular disease is the largest cause of death in India, and it strikes at a younger age here than in most of the world. The lipid profile and the cardiac markers are therefore two of the most consequential sets of numbers you will ever produce. Timing is part of the result – a troponin taken too early is not a negative result, it is an uninformative one.
+
+## 1. The lipid profile
+| Component | Guide (adults, mg/dL) | Meaning |
+|---|---|---|
+| **Total cholesterol** | Desirable < 200 | All cholesterol carried in blood |
+| **Triglycerides** | Normal < 150 | Energy fat; rises with alcohol, sugar, obesity, diabetes |
+| **HDL** | **Higher is better**: > 40 men, > 50 women | Carries cholesterol **away** from the arteries |
+| **LDL** | Optimal < 100; much lower targets in high-risk patients | Deposits cholesterol **in** artery walls |
+| **VLDL** | ~ triglycerides ÷ 5 | Mostly triglyceride |
+| **Non-HDL cholesterol** | Total − HDL | All the harmful fractions together; useful when triglycerides are high |
+
+**The Friedewald calculation.** Most laboratories do not measure LDL directly; they calculate it:
+
+> **LDL = Total cholesterol − HDL − (Triglycerides ÷ 5)**   (mg/dL)
+
+Three limits you must know, because reporting a calculated LDL outside them is a real error:
+- **Invalid when triglycerides exceed about 400 mg/dL.** Report "LDL cannot be calculated – triglycerides too high" and let the clinician request a direct LDL.
+- It becomes unreliable at **very low LDL** values.
+- It assumes the patient was **fasting**; the triglyceride term is the reason fasting was traditionally required.
+
+**Fasting or not?** Traditionally 9–12 hours. Current practice in many guidelines accepts a **non-fasting** sample for screening, because only triglycerides change much after a meal. A fasting sample is still preferred when triglycerides are high or the result will change treatment. **Whichever was done, record it on the report** – a non-fasting sample interpreted as fasting can mislead.
+
+Very high triglycerides (roughly above 500–1000 mg/dL) also carry a risk of **acute pancreatitis**, and may make the serum visibly milky (**lipaemic**), which interferes with several other assays on the same sample. Note lipaemia on the report.
+
+## 2. Cardiac markers
+| Marker | Starts to rise | Peaks | Returns to normal | Use |
+|---|---|---|---|---|
+| **Troponin I or T** | **3–4 hours** | 12–24 h | **7–14 days** | **The standard** for myocardial infarction. Highly specific to heart muscle |
+| **High-sensitivity troponin** | **1–3 hours** | – | – | Allows much earlier rule-in / rule-out protocols |
+| **CK-MB** | 4–6 h | 18–24 h | **2–3 days** | Largely superseded, but useful to detect a **second** infarct, because it returns to normal quickly |
+| **Myoglobin** | **1–3 h** | 6–9 h | 24 h | Earliest to rise but **not specific** – also from skeletal muscle |
+| **LDH** | 12–24 h | 2–3 days | 10–14 days | Obsolete for cardiac use |
+
+**The single most important point about troponin: a normal troponin taken within the first three hours of chest pain does not exclude a heart attack.** It must be repeated according to the hospital's protocol – typically at 3 and 6 hours, or on the hs-troponin pathway. Record the **time of collection** on every cardiac sample; without it, the number cannot be interpreted.
+
+**Troponin is raised by things other than a heart attack** – and this trips people up. Kidney failure, heart failure, fast arrhythmias, pulmonary embolism, sepsis, myocarditis, severe exercise and cardiac contusion all raise it. A raised troponin means **heart muscle injury**, not automatically a blocked coronary artery. The clinician decides; your job is an accurate number with an accurate time.
+
+**BNP / NT-proBNP** is a different marker, released by stretched heart muscle and used for **heart failure**, not infarction. A normal value is very good at ruling heart failure out.
+
+## 3. Pancreatic enzymes
+| Enzyme | Rises | Peaks | Normal again | Notes |
+|---|---|---|---|---|
+| **Amylase** | 2–12 h | 12–72 h | **3–5 days** | Also raised by salivary gland disease, a perforated ulcer, ectopic pregnancy, kidney failure |
+| **Lipase** | 4–8 h | 24 h | **8–14 days** | **More specific**, stays up longer – better when the patient presents late |
+
+In acute pancreatitis the enzymes are typically raised to **three or more times** the upper limit of normal. **The height of the rise does not indicate severity** – a common misunderstanding. Severity is judged clinically and by other markers.
+
+**Macroamylasaemia** is worth knowing: amylase bound to a large protein cannot be filtered by the kidney, so serum amylase is persistently high in a completely well person. Suspect it when amylase stays high with no illness and a normal lipase.
+
+## 4. Muscle and other enzymes
+| Enzyme | Mainly from | Raised in |
+|---|---|---|
+| **CK (total)** | Skeletal muscle, heart, brain | Heavy exercise, **intramuscular injections**, trauma, crush injury, fits, muscular dystrophy, **statin-related muscle injury**, rhabdomyolysis |
+| **ALP** | Liver, bone, placenta, intestine | See Unit 3; physiologically high in children and pregnancy |
+| **ACP / PSA** | Prostate | Prostate disease |
+| **Cholinesterase** | Liver | Falls in **organophosphate (pesticide) poisoning** – an important test in rural India |
+
+**Rhabdomyolysis** – massive muscle breakdown after crush injury, prolonged immobility, fits or severe exertion – releases enormous amounts of CK and myoglobin. Myoglobin blocks the kidney tubules and causes **acute kidney injury**. A CK in the tens of thousands with dark brown urine is an emergency; report it urgently.
+
+Remember also that an **intramuscular injection** raises CK and AST for a day or two, and is a frequent innocent explanation for a puzzling result.
+
+## 5. Tumour markers – use with care
+| Marker | Associated with |
+|---|---|
+| **PSA** | Prostate |
+| **AFP** | Liver cell cancer, germ cell tumours; also pregnancy |
+| **CA-125** | Ovary; also raised in endometriosis, pregnancy, liver disease, any peritoneal irritation |
+| **CEA** | Colorectal and others; raised in smokers |
+| **CA 19-9** | Pancreas, biliary tract |
+| **hCG** | Pregnancy; germ cell and trophoblastic tumours |
+
+**The rule:** tumour markers are mainly for **monitoring a known cancer** – is it responding to treatment, has it returned – and are poor screening tests in the general population, because benign conditions raise them and early cancers often do not. A single raised marker in a well person causes great anxiety and frequently means nothing. Report them factually and without comment; interpretation belongs to the clinician.
+
+## Summary
+- LDL is usually calculated: Total − HDL − TG/5, and is **invalid above triglycerides of about 400 mg/dL**.
+- State on the report whether the lipid sample was fasting.
+- Troponin rises at 3–4 hours – a single early normal value does not exclude infarction. Always record the collection time.
+- Raised troponin means heart muscle injury, not necessarily a blocked artery.
+- Lipase is more specific than amylase and stays raised longer; the height of the rise does not show severity.
+- Tumour markers monitor known disease; they are not screening tests.
+
+=== Unit 5 – Electrolytes, Blood Gases, Minerals and Hormones: Study Notes
+## What you will learn in this unit
+- Sodium, potassium, chloride and bicarbonate
+- The anion gap
+- Reading a blood gas in four steps
+- Calcium, phosphate and magnesium – and corrected calcium
+- Thyroid and other common hormone tests
+
+> Why this matters to you: electrolytes and blood gases are the tests most likely to produce a result that must be acted on within minutes. They are also the tests most easily ruined by poor collection. Everything in this unit is a genuine emergency skill.
+
+## 1. Sodium and water
+Guide range **135–145 mmol/L**. Sodium is really a measure of **water balance**, not salt intake – a point that confuses students until it clicks. A low sodium usually means too much water, not too little salt.
+
+| | Hyponatraemia (low) | Hypernatraemia (high) |
+|---|---|---|
+| **Causes** | Excess water, diuretics, heart/liver/kidney failure, SIADH, vomiting and diarrhoea, adrenal failure | Dehydration, inadequate water intake (elderly, unconscious), diabetes insipidus, severe burns |
+| **Signs** | Nausea, headache, confusion, fits, coma | Thirst, dry mouth, irritability, confusion, fits |
+
+**A warning that matters clinically:** sodium must be corrected **slowly**. Correcting a chronic low sodium too quickly can cause **osmotic demyelination**, a devastating and permanent brain injury. This is why serial measurements on these patients are urgent every time, and why the laboratory's speed and accuracy genuinely matter.
+
+**Pseudohyponatraemia** – a falsely low sodium caused by very high lipids or protein in the sample displacing plasma water, with older measurement methods. Suspect it when a milky sample gives an unexpectedly low sodium in a patient who seems well.
+
+## 2. Potassium – the dangerous one
+Guide range **3.5–5.0 mmol/L**. The range is narrow and both ends stop the heart.
+
+| | Hypokalaemia (low) | Hyperkalaemia (high) |
+|---|---|---|
+| **Causes** | Vomiting, diarrhoea, diuretics, insulin, steroids, poor intake | **Kidney failure**, potassium-sparing diuretics and ACE inhibitors, acidosis, tissue damage, massive transfusion |
+| **Effects** | Weakness, cramps, constipation, arrhythmias | **Arrhythmias, cardiac arrest**; often no symptoms until the heart stops |
+
+**Before reporting a high potassium, think about the sample.** The three artefactual causes are:
+1. **Haemolysis** – red cells are packed with potassium
+2. **EDTA contamination** from the order of draw – gives a very high potassium with a **low calcium**, a combination that should always make you suspicious
+3. **Delay in separating** the serum, or refrigerating whole blood – potassium leaks out of cells over time
+4. **Fist clenching** during the draw
+
+**Never simply suppress a high potassium as "probably haemolysed".** Report it, flag the haemolysis, telephone it if it is in the critical range, and request a fresh sample. Both errors – acting on a false result and ignoring a true one – have killed patients.
+
+## 3. Bicarbonate, chloride and the anion gap
+- **Bicarbonate (22–28 mmol/L)** is the body's main buffer. Low in acidosis, high in alkalosis or chronic carbon dioxide retention.
+- **Chloride (98–107 mmol/L)** moves with sodium and with acid-base changes.
+
+**Anion gap = Na − (Cl + HCO₃)**, normally about **8–16 mmol/L**. It estimates the unmeasured acids in the blood and splits metabolic acidosis into two useful groups:
+
+| Raised anion gap – extra acid present | Normal anion gap – bicarbonate lost |
+|---|---|
+| **M**ethanol | Diarrhoea |
+| **U**raemia (kidney failure) | Renal tubular acidosis |
+| **D**iabetic ketoacidosis | Excess saline infusion |
+| **P**ropylene glycol | Pancreatic or biliary fistula |
+| **I**ron, **I**soniazid | Acetazolamide |
+| **L**actic acidosis – shock, sepsis, severe hypoxia | |
+| **E**thylene glycol (antifreeze) | |
+| **S**alicylates (aspirin) | |
+
+(The memory aid is **MUDPILES**.) **Lactic acidosis from sepsis or shock is by far the commonest of these in a hospital**, and a rising lactate is one of the most useful warnings of a deteriorating patient.
+
+## 4. Reading a blood gas in four steps
+Guide values (arterial): **pH 7.35–7.45, pCO₂ 35–45 mmHg, HCO₃ 22–26 mmol/L, pO₂ 80–100 mmHg**.
+
+1. **Look at the pH.** Below 7.35 = acidaemia. Above 7.45 = alkalaemia.
+2. **Look at pCO₂ (the lung) and HCO₃ (the kidney).** Which one has moved in the direction that would explain the pH?
+3. **Name it.**
+
+| | pH | pCO₂ | HCO₃ | Typical cause |
+|---|---|---|---|---|
+| **Respiratory acidosis** | ↓ | **↑** | normal → ↑ | COPD, respiratory depression, airway obstruction |
+| **Respiratory alkalosis** | ↑ | **↓** | normal → ↓ | Anxiety, pain, fever, early sepsis, high altitude |
+| **Metabolic acidosis** | ↓ | normal → ↓ | **↓** | DKA, kidney failure, lactic acidosis, diarrhoea |
+| **Metabolic alkalosis** | ↑ | normal → ↑ | **↑** | Prolonged vomiting, diuretics, excess alkali |
+
+4. **Is there compensation?** The other system shifts to pull the pH back. Compensation is usually **partial** – the pH rarely returns fully to normal, and it never over-corrects past the midpoint. If the pH has fully normalised while both values are abnormal, suspect a **mixed** disorder.
+
+Then look at **oxygenation** separately: a low pO₂ is hypoxaemia, whatever the acid-base picture.
+
+**Collection matters enormously.** Arterial blood goes into a **heparinised syringe**, all **air bubbles must be expelled immediately** (air raises the measured pO₂ and lowers the pCO₂), the syringe is capped and mixed, and it is analysed **within minutes** – on ice if there will be any delay, because blood cells keep consuming oxygen and producing carbon dioxide in the syringe. Apply firm pressure to an arterial puncture site for at least 5 minutes, longer if the patient is on anticoagulants.
+
+## 5. Calcium, phosphate and magnesium
+**Calcium** (total guide **8.5–10.5 mg/dL**) travels in three forms: about **45 % bound to albumin**, about 45 % free (ionised – the active form), and a small fraction complexed.
+
+> **Corrected calcium (mg/dL) = measured calcium + 0.8 × (4.0 − albumin in g/dL)**
+
+This is one of the most useful calculations in the subject. A patient with albumin of 2.0 g/dL and calcium of 8.0 mg/dL appears to have a low calcium, but the corrected value is 8.0 + 0.8 × 2.0 = **9.6 mg/dL** – entirely normal. Without the correction, that patient may be given calcium they do not need. **Whenever calcium is reported, albumin should be reported with it.**
+
+| | Hypercalcaemia | Hypocalcaemia |
+|---|---|---|
+| **Causes** | Hyperparathyroidism, cancer with bone spread, excess vitamin D, prolonged immobility | Kidney failure, vitamin D deficiency, hypoparathyroidism (including after thyroid surgery), low magnesium, acute pancreatitis |
+| **Signs** | "Stones, bones, abdominal groans, psychic moans" – kidney stones, bone pain, constipation, thirst, confusion | Tingling around the mouth and fingers, cramps, **tetany**, carpopedal spasm, fits |
+
+**Magnesium is the one people forget.** A low calcium or a low potassium that refuses to correct despite replacement is very often caused by an **uncorrected low magnesium**. Suggesting a magnesium level in that situation is genuinely useful.
+
+**Phosphate** moves opposite to calcium in most situations. It is high in kidney failure and low in refeeding syndrome, where a severely malnourished patient given food suddenly drives phosphate into the cells – a recognised cause of death that is entirely preventable by monitoring.
+
+## 6. Thyroid and other hormones
+| Test | Meaning |
+|---|---|
+| **TSH** | From the pituitary. **The first-line test.** It moves in the **opposite** direction to thyroid activity |
+| **Free T4 / Free T3** | The active hormones |
+
+| Pattern | Interpretation |
+|---|---|
+| **TSH high, free T4 low** | **Primary hypothyroidism** – the commonest abnormality |
+| **TSH low, free T4 high** | **Hyperthyroidism** |
+| TSH high, free T4 normal | Subclinical hypothyroidism |
+| TSH low, free T4 normal | Subclinical hyperthyroidism |
+| TSH low **and** free T4 low | Pituitary (secondary) failure – uncommon, easily missed |
+
+**Why TSH goes the "wrong" way:** the pituitary is the thermostat. When thyroid hormone is low, the pituitary shouts louder – TSH rises. When thyroid hormone is high, the pituitary goes quiet – TSH falls. Students who grasp this never confuse the pattern again.
+
+Other common hormone tests:
+- **Cortisol** – strongly **time-dependent**; always record the time of collection. Highest early morning.
+- **Prolactin** – raised by stress, including the stress of the venepuncture itself, and by several drugs.
+- **Vitamin D** – deficiency is extremely common in India despite the sunshine, because of skin cover, air pollution and indoor work.
+- **Vitamin B12 and folate** – in anaemia and in unexplained neurological symptoms; B12 deficiency is common in vegetarian diets.
+- **Iron studies** – serum iron, ferritin, transferrin saturation. **Ferritin is also an acute-phase protein**, so it rises in any inflammation and can hide iron deficiency. A normal ferritin in a sick patient does not exclude it.
+
+## Summary
+- Sodium measures water balance; correct it slowly.
+- Potassium has a narrow range and both ends are lethal; always consider haemolysis, EDTA carry-over and delay – but never suppress the result.
+- Anion gap = Na − (Cl + HCO₃); MUDPILES for the raised-gap causes, with lactate the commonest in hospital.
+- Blood gas: pH, then pCO₂ and HCO₃, then name it, then check compensation. Expel air bubbles and analyse at once.
+- Always correct calcium for albumin; chase magnesium when calcium or potassium will not correct.
+- TSH moves opposite to thyroid activity; high TSH with low T4 is primary hypothyroidism.
+
+=== Practical Guide – Clinical Biochemistry
+Items marked ★ are the core competencies you must be able to perform and be assessed on. The rest you should be able to explain or demonstrate when asked.
+
+## 1. Pre-analytical – collection and handling
+- ★ Identifies the patient correctly using at least two identifiers and labels tubes **at the bedside after the draw**.
+- ★ Selects the correct tube for a given test list, and states why glucose goes in sodium fluoride and why a citrate tube must be filled to the line.
+- ★ Performs venepuncture with the tourniquet released within one minute, no fist pumping, and gentle inversion rather than shaking.
+- ★ Follows the **order of draw** and explains the consequence of EDTA carry-over (high potassium, low calcium).
+- ★ Recognises haemolysis, lipaemia and icterus in a sample, records them, and knows which analytes each affects.
+- ★ Separates serum promptly and stores specimens at the correct temperature; protects **bilirubin samples from light**.
+- Prepares a patient correctly for a fasting glucose, a lipid profile and an OGTT, and records the actual fasting state.
+- Refuses and documents an unlabelled, mislabelled, clotted, underfilled or wrong-tube specimen, and explains the rejection courteously.
+- States why blood must never be drawn from an arm with an infusion running.
+
+## 2. Analytical
+- ★ Runs internal quality control **before** patient samples and **withholds results when QC fails**.
+- ★ Reads a Levey-Jennings chart and recognises a shift, a trend, a 1-3s and a 2-2s violation.
+- ★ Calibrates and performs routine maintenance on a semi-auto or auto analyser per the manufacturer's instructions, and records it.
+- ★ Prepares reagents and standards accurately and records lot numbers and expiry dates.
+- Operates a colorimeter or photometer and explains the principle of Beer's law in plain terms.
+- Explains the difference between accuracy and precision with an example.
+- Participates in an external quality assessment round and explains what the report means.
+
+## 3. Calculations
+- ★ Calculates **LDL by the Friedewald formula** and states that it is invalid above triglycerides of about 400 mg/dL.
+- ★ Calculates **corrected calcium** for a patient with low albumin.
+- ★ Calculates the **anion gap** and classifies an acidosis as raised-gap or normal-gap.
+- ★ Converts between mg/dL and mmol/L for glucose, creatinine and cholesterol.
+- Calculates the urea-to-creatinine ratio and interprets a raised ratio.
+- States the CKD stage from an eGFR value.
+
+## 4. Interpretation and reporting
+- ★ Recognises a **hepatocellular** versus a **cholestatic** liver pattern and uses GGT to decide whether a raised ALP is liver or bone.
+- ★ Classifies jaundice as pre-hepatic, hepatic or post-hepatic from bilirubin fractions, urine and stool findings.
+- ★ Applies the diabetes cut-offs (FPG ≥ 126, 2-h ≥ 200, HbA1c ≥ 6.5 %) and states that confirmation on a second occasion is required.
+- ★ Reports every result against the **laboratory's own reference interval**, with the correct unit.
+- ★ Identifies a **critical value**, telephones it immediately, obtains a read-back, and records the time and the name of the person informed.
+- Interprets a thyroid profile, including the pituitary pattern of low TSH with low T4.
+- States the timing of troponin and explains why a single early sample cannot exclude infarction.
+- States the non-cardiac causes of a raised troponin and the non-pancreatic causes of a raised amylase.
+- Explains when HbA1c is unreliable (anaemia, haemoglobinopathy, recent transfusion, pregnancy, advanced kidney disease).
+
+## 5. Safety and waste
+- ★ Applies standard precautions to every specimen and uses the correct personal protective equipment.
+- ★ Disposes of sharps at the point of use and segregates bio-medical waste correctly.
+- ★ Manages a spill using the spill kit, and reports a needlestick or splash **immediately**.
+- Handles acids and solvents safely, including "acid to water, never water to acid".
+- Locates the eyewash, shower, fire extinguisher and first-aid box without being told.
+
+## 6. Records and conduct
+- ★ Maintains accurate registers: specimen receipt, rejection, QC, calibration, maintenance and critical-value calls.
+- ★ Maintains patient confidentiality and releases reports only to authorised persons.
+- Reports a result honestly even when it is inconvenient, and never alters a value to match clinical expectation.
+- Escalates to a senior when a result is implausible or does not fit the patient.
+
+## Self-check: am I ready?
+- I can choose the right tube for any test list, draw it correctly, and explain what goes wrong if I do not.
+- I recognise haemolysis and EDTA carry-over, and I know I must report a critical potassium rather than quietly dismiss it.
+- I will not release patient results when my quality control has failed, whatever the pressure.
+- I can calculate LDL, corrected calcium and the anion gap, and I know when each calculation cannot be used.
+- I can read a liver profile as a pattern and say whether it points to liver cells, obstruction or bone.
+- I know which of my results are critical values, and exactly what I must do within the next five minutes when I see one.

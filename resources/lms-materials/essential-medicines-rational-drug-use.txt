@@ -1,0 +1,554 @@
+SUBJECT: Essential Medicines & Rational Drug Use
+
+=== Unit 1 – Essential Medicines: the Idea and the List: Study Notes
+## What you will learn in this unit
+- What "essential medicines" means and why the idea was created
+- The WHO Model List and India's National List of Essential Medicines
+- How a medicine gets onto the list
+- Generic and brand names, and why the difference matters
+- Price control and what it does for your patients
+- Where essential medicines sit in India's health programmes
+
+> Why this matters to you: in community practice you will never have every medicine. You will have a limited kit, a limited budget and a family that cannot afford much. The essential medicines idea exists for exactly that situation. It is the single most useful organising principle in community pharmacy: a short list of well-chosen medicines, used well, treats the overwhelming majority of what walks through the door.
+
+## 1. What an essential medicine is
+The World Health Organization's definition, in plain words:
+
+> **Essential medicines** are those that satisfy the **priority health care needs of the population**. They are selected with due regard to disease prevalence, evidence of efficacy and safety, and comparative cost-effectiveness.
+
+And the practical half of the definition, which people forget:
+
+> Essential medicines should be **available at all times, in adequate amounts, in the appropriate dosage forms, with assured quality, and at a price the individual and the community can afford.**
+
+Read that again. A medicine on the list but out of stock, or on the shelf but unaffordable, is not serving its purpose. **Availability and affordability are part of the definition, not an afterthought** – and both are things a community health worker can influence by keeping stock properly and indenting on time.
+
+## 2. The WHO Model List
+- First published in **1977** – a landmark in public health. It began with about 200 medicines.
+- Updated roughly **every two years** by an expert committee.
+- It is a **model**: countries are expected to adapt it to their own disease pattern, not copy it.
+- It includes a separate **Model List for Children**.
+
+The idea was controversial when it appeared, because it implied that a small number of well-chosen medicines could do the work of thousands of marketed products. Decades of evidence have supported it, and most countries in the world now maintain a national list.
+
+## 3. India's National List of Essential Medicines (NLEM)
+- Maintained by the **Ministry of Health and Family Welfare**.
+- The current list, **NLEM 2022**, contains **384 medicines**, grouped by therapeutic category.
+- Earlier editions: 1996, 2003, 2011, 2015, 2022.
+- It specifies the **level of care** at which each medicine should be available – **P** (primary), **S** (secondary), **T** (tertiary). This matters to you directly: the P medicines are the ones a sub-centre or primary health centre is expected to stock.
+- The NLEM is the basis for **price control** (see section 6) and guides procurement for government facilities and programmes.
+
+**State lists and programme kits.** States maintain their own essential drug lists, and national programmes supply their own kits – the **ASHA drug kit**, sub-centre kits, and programme-specific supplies for tuberculosis, malaria, HIV and immunisation. In daily practice, **your kit list is the list that matters**; the NLEM is the reasoning behind it.
+
+## 4. How a medicine is selected
+A medicine earns a place on the list against criteria you should be able to recite:
+
+| Criterion | Question asked |
+|---|---|
+| **Relevance** | Is the disease it treats actually common or important here? |
+| **Efficacy** | Is there good evidence it works? |
+| **Safety** | Is the benefit-to-harm balance acceptable in routine use? |
+| **Cost-effectiveness** | Is the total cost of treatment justified – not just the price per tablet? |
+| **Practicality** | Can it be stored, dispensed and used correctly in the setting where it is needed? |
+
+Two consequences of these criteria:
+
+- **Single medicines are preferred over fixed-dose combinations.** A combination is only included when it has a clear advantage – better adherence, or preventing resistance, as in tuberculosis and malaria treatment. Most of the thousands of combinations sold in India are **not** on the list, and many have no good evidence behind them.
+- **Cost-effectiveness is not the same as cheapness.** A cheap medicine that needs three times the dose, causes more side effects and brings the patient back twice is not cost-effective.
+
+## 5. Generic and brand names
+Every medicine has three kinds of name:
+
+| Name type | Example | Notes |
+|---|---|---|
+| **Chemical** | N-(4-hydroxyphenyl)acetamide | Of no use at the bedside |
+| **Generic (INN)** | **Paracetamol** | **One name worldwide.** This is the name on the NLEM and in every guideline |
+| **Brand** | Many dozens in India | Chosen by the manufacturer. The same medicine may carry twenty brand names at twenty prices |
+
+**Always learn, think and record in generic names.** The reasons are practical, not academic:
+- A patient who moves to another district will not find your brand, but will find the generic.
+- **Duplication is the great danger.** A patient given one brand by you and another brand of the same medicine by someone else takes a double dose without knowing it. This is exactly how paracetamol overdose happens.
+- Generic prescribing is required of registered medical practitioners in India under the professional conduct regulations, and government facilities procure generically.
+- **Jan Aushadhi** (Pradhan Mantri Bhartiya Janaushadhi Pariyojana) stores sell quality generics at a fraction of brand prices. Knowing where the nearest one is, and telling families about it, is a genuine service – for a family on a daily wage the difference decides whether a course is completed.
+
+## 6. Price control
+- Medicines on the NLEM come under the **Drugs (Prices Control) Order**, administered by the **National Pharmaceutical Pricing Authority (NPPA)**, which fixes a ceiling price.
+- This is a direct, practical reason the list matters to a poor household.
+- **Out-of-pocket spending on medicines is one of the largest causes of catastrophic health expenditure in India**, pushing families below the poverty line every year. Choosing a listed generic over an expensive brand is not a small administrative preference; it is part of the treatment succeeding.
+
+## 7. Where this sits in practice
+| Setting | What you will see |
+|---|---|
+| **Sub-centre / ASHA kit** | A short list: paracetamol, ORS, zinc, iron and folic acid, a basic antibiotic, antiseptic, antimalarial where relevant, contraceptives |
+| **Primary Health Centre** | The P-level NLEM medicines |
+| **Programme supplies** | Anti-tuberculosis drugs, antimalarials, vaccines, antiretrovirals – supplied and recorded separately, under their own programme rules |
+
+## Summary
+- Essential medicines meet priority needs and must be **available, of assured quality and affordable** – all three are part of the definition.
+- The WHO Model List began in 1977; India's **NLEM 2022 has 384 medicines**, tagged P, S or T by level of care.
+- Selection rests on relevance, efficacy, safety, cost-effectiveness and practicality; single medicines are preferred to combinations.
+- Think and record in **generic names** – it prevents duplication and saves the family money.
+- NLEM medicines are price-controlled through the NPPA; Jan Aushadhi stores sell affordable generics.
+
+=== Unit 2 – Rational Drug Use: Study Notes
+## What you will learn in this unit
+- The WHO definition of rational use, clause by clause
+- What irrational use looks like in real practice
+- Antimicrobial resistance and your part in it
+- The "P-drug" method of choosing a treatment
+- Indicators used to measure prescribing
+- How to talk a patient out of an unnecessary injection
+
+> Why this matters to you: the WHO has estimated that **more than half of all medicines worldwide are prescribed, dispensed or sold inappropriately**, and that **half of all patients fail to take them correctly**. That is not a problem of rare, expensive drugs. It is paracetamol, antibiotics and injections, given in the wrong situation, in the wrong dose, to people who did not need them. It is fixed by the habits of ordinary health workers – which means it can be fixed by you.
+
+## 1. The definition
+> **Rational use of medicines** means that patients receive medications **appropriate to their clinical needs**, in **doses that meet their own individual requirements**, for an **adequate period of time**, and at the **lowest cost to them and their community**.
+
+Take it clause by clause, because each clause is a separate common failure:
+
+| Clause | The failure it describes |
+|---|---|
+| Appropriate to clinical needs | An antibiotic for a viral fever |
+| Doses meeting individual requirements | An adult dose for a 3-year-old; the same dose in kidney failure |
+| Adequate period | Five days of a seven-day course, stopped when the patient felt better |
+| Lowest cost | An expensive brand when an equivalent generic was on the shelf |
+
+## 2. What irrational use looks like
+| Pattern | Example | Harm |
+|---|---|---|
+| **Polypharmacy** | Five medicines where two would do | Interactions, cost, confusion, poor adherence |
+| **Antibiotics for viral illness** | Common cold, most sore throats, most diarrhoea | No benefit; resistance; side effects; cost |
+| **Unnecessary injections** | An injection where an oral dose works equally well | Infection risk, needlestick injury, pain, far higher cost |
+| **Irrational combinations** | Multi-ingredient cough syrups and "antibiotic plus" products | Unpredictable dosing; the patient takes drugs they do not need |
+| **Under-dosing / short courses** | Half a course of an antibiotic | Treatment failure and resistance |
+| **Self-medication** | Antibiotics bought without prescription | The main engine of resistance in the community |
+| **Ignoring non-drug treatment** | A tablet where rest, fluids, wound care or counselling was the answer | Medicalises a non-medical problem |
+
+**The injection problem deserves its own paragraph**, because in parts of South Asia a consultation is felt to have failed without one. Patients ask for injections believing they are stronger and faster. For almost every condition seen in community practice that is untrue: **an oral dose of the same medicine reaches the same blood level**, a little more slowly, with none of the risk. Unsafe injection practice has historically contributed to the spread of hepatitis B, hepatitis C and HIV. Refusing an unnecessary injection and explaining why is one of the most valuable things you will do, and it takes about thirty seconds.
+
+## 3. Antimicrobial resistance (AMR)
+Bacteria that survive an antibiotic multiply, and their offspring carry the survival trait. Every unnecessary or incomplete course selects for resistance.
+
+- India carries one of the world's heaviest burdens of drug-resistant infection, and there are few new antibiotics coming.
+- The consequences are not abstract: untreatable pneumonia, untreatable typhoid, untreatable newborn sepsis, surgery becoming unsafe.
+- India has a **National Action Plan on AMR** and runs surveillance through the Indian Council of Medical Research.
+- The **Red Line campaign** (2016) put a **red vertical line** on packs of antibiotics and certain other medicines, meaning: **do not use without a prescription, and complete the course**. Teach patients to look for it – it is a simple, visual message that works even with limited literacy.
+
+**What you can actually do:**
+1. Never supply an antibiotic for an obviously viral illness, and explain why clearly rather than just refusing.
+2. When an antibiotic is genuinely indicated, make sure the **full course** is supplied, understood and completed.
+3. Ask at every visit whether the patient has leftover antibiotics at home, and discourage sharing them with family members.
+4. Promote the things that prevent infection in the first place: **handwashing, safe water, sanitation, immunisation, wound care**.
+5. Never supply an antibiotic from your kit for an animal, a neighbour or "in case".
+
+## 4. Choosing a treatment – the P-drug method
+WHO's "Guide to Good Prescribing" teaches a method for building your own short list of **personal drugs** – the ones you know thoroughly for the conditions you see most.
+
+1. **Define the problem.** What exactly is wrong?
+2. **Define the therapeutic objective.** What do you want to achieve – cure, relieve a symptom, prevent a complication?
+3. **Decide whether a medicine is needed at all.** Very often it is not.
+4. **Choose your P-drug** for that problem, comparing candidates on **efficacy, safety, suitability and cost**.
+5. **Give it properly** – right dose, right route, right duration.
+6. **Give information, instructions and warnings** – the step most often skipped.
+7. **Monitor, and stop when it is no longer needed.**
+
+The discipline of step 3 is where most of the benefit lies. A community worker who is willing to say "this does not need a medicine; it needs rest, fluids and for you to come back if these danger signs appear" is practising better medicine than one who hands out a tablet for everything.
+
+**A note on your own scope of practice.** What you are permitted to supply, advise or administer depends on your qualification, your posting and the law and programme rules that apply to you. **Nothing in this subject authorises you to prescribe.** Learn the medicines so that you can supply accurately, counsel well, spot problems and refer at the right moment – and never act beyond what you are authorised to do. When in doubt, refer. That judgement, not a bigger drug list, is what marks a safe community health worker.
+
+## 5. Measuring prescribing – WHO/INRUD indicators
+These are used in audits, and you may be asked to collect them:
+
+| Indicator | What good looks like |
+|---|---|
+| Average number of drugs per encounter | **Low** – ideally below 2 |
+| Percentage prescribed by **generic** name | **High** – ideally 100 % |
+| Percentage of encounters with an **antibiotic** | **Low** |
+| Percentage of encounters with an **injection** | **Low** – ideally under 10 % |
+| Percentage prescribed from the **essential list** | **High** – ideally 100 % |
+| Average consultation and dispensing time | Long enough to explain |
+| Percentage of drugs actually dispensed | High |
+| Percentage of patients who **know their dose correctly** | High – this is the real test |
+
+The last one is the one that matters most and is measured least. A perfect prescription that the patient does not understand has achieved nothing.
+
+## 6. Talking to patients
+Most irrational use is driven by expectation, on both sides. Some sentences that work:
+
+- **Asked for an antibiotic for a cold:** "This is a virus. An antibiotic kills bacteria, and it cannot touch a virus – it will not make you better even by one day, and it may upset your stomach and make antibiotics stop working for you later, when you really need them. What will help is rest, plenty of fluids and paracetamol for the fever. Come back if the fever lasts more than three days, if breathing becomes difficult, or if you feel much worse."
+- **Asked for an injection:** "The tablet and the injection are the same medicine. The tablet reaches your blood almost as fast, and the injection carries a risk of infection and abscess. I would rather give you the safer one."
+- **Explaining a full course:** "You will feel better in two days. The germs will still be there. If you stop, they come back stronger and this medicine may not work next time. Finish all ten tablets even though you feel well."
+- **Ending a consultation:** "Tell me how you will take this." (Ask the patient to repeat it back – **teach-back**. It takes fifteen seconds and catches most misunderstandings.)
+
+## Summary
+- Rational use = right medicine, right dose, right duration, lowest cost.
+- The big four irrational habits: antibiotics for viral illness, unnecessary injections, irrational combinations, incomplete courses.
+- Every unnecessary antibiotic selects for resistance; the Red Line means "prescription only, complete the course".
+- The P-drug method's most valuable step is deciding whether a medicine is needed at all.
+- **Stay inside your authorised scope, and refer when in doubt.**
+- Finish every encounter with teach-back.
+
+=== Unit 3 – How Medicines Work in the Body: Study Notes
+## What you will learn in this unit
+- Routes of administration and dosage forms
+- What the body does to a drug, and what the drug does to the body
+- Dose, frequency and why timing instructions exist
+- Adverse reactions and interactions
+- Dosing in children, pregnancy, the elderly and organ failure
+
+> Why this matters to you: you do not need to be a pharmacologist. You do need to know why a tablet is taken after food, why a child's dose is by weight, why an elderly patient needs less, and which side effects mean "stop and refer today". That much pharmacology prevents most of the harm that happens in community practice.
+
+## 1. Routes and dosage forms
+| Route | Forms | Notes |
+|---|---|---|
+| **Oral** | Tablet, capsule, syrup, suspension, dispersible tablet | **First choice**: safe, cheap, no equipment. Slower onset. Useless in vomiting or unconsciousness |
+| **Sublingual** | Tablet under the tongue | Very fast; bypasses the liver |
+| **Rectal** | Suppository | Useful in vomiting and in small children |
+| **Topical** | Cream, ointment, drops | Acts locally; little enters the blood |
+| **Inhaled** | Inhaler, nebuliser | Straight to the lungs – small dose, fast, few body-wide effects |
+| **Intramuscular** | Injection into muscle | Painful; absorption varies |
+| **Intravenous** | Injection or drip | Immediate and complete; **highest risk**; trained staff only |
+| **Subcutaneous** | Under the skin | Insulin, some vaccines |
+
+**Dispersible tablets** deserve a mention: they dissolve in a spoonful of clean water, need no measuring device, do not need a cold chain like some syrups, and are far harder to mis-dose than a syrup measured with a random household spoon. For children they are usually the better choice, and programmes increasingly supply them.
+
+**Do not crush or open a tablet without checking.** Modified-release and enteric-coated tablets are designed to release slowly or to survive the stomach. Crushing one can deliver a whole day's dose at once, or destroy the medicine. Look for letters such as SR, CR, XR, ER, MR or EC in the name.
+
+## 2. What the body does to the drug
+Four steps, usually remembered as **ADME**:
+
+| Step | Meaning | Practical consequence |
+|---|---|---|
+| **Absorption** | Getting from the gut into the blood | Food, antacids, calcium, iron and milk can block absorption – hence "take on an empty stomach" |
+| **Distribution** | Travelling to the tissues | Some drugs cross the placenta or enter breast milk |
+| **Metabolism** | Mostly broken down by the **liver** | Liver disease means the drug lasts longer |
+| **Excretion** | Mostly removed by the **kidney** | Kidney disease means the drug accumulates |
+
+**Half-life** is the time for the blood level to fall by half. It is why dosing intervals are what they are. A short half-life means frequent doses; missing one matters more.
+
+**First-pass effect:** a swallowed drug goes from the gut straight to the liver, which may destroy much of it before it reaches the rest of the body. This is why the oral dose of some medicines is far larger than the injected dose – and why **you must never assume the same number of milligrams when the route changes**.
+
+## 3. What the drug does to the body
+- **Therapeutic effect** – what you wanted.
+- **Side effect** – a predictable extra effect at a normal dose. Often tolerable, sometimes useful.
+- **Adverse drug reaction (ADR)** – harmful and unintended.
+- **Toxic effect** – from too high a level: overdose, accumulation in organ failure, or an interaction.
+- **Allergy** – an immune reaction. **Different from a side effect, and the distinction matters enormously.** Nausea from an antibiotic is a side effect; a rash, swelling or wheeze is an allergy. A patient wrongly labelled "penicillin-allergic" loses access to the best treatment for several conditions for life, so record exactly **what happened** and not just the word "allergy".
+
+**Anaphylaxis** is the emergency: within minutes of a dose, the patient develops swelling of the lips, face or tongue, difficulty breathing, wheeze, a widespread rash, collapse. **Adrenaline intramuscularly into the outer thigh is the treatment, and it must be given immediately by whoever is authorised and trained to do so.** Antihistamines and steroids are secondary and slow. Every place where injections are given must have adrenaline, and everyone working there must know where it is.
+
+## 4. Interactions
+| Type | Example |
+|---|---|
+| **Drug–drug** | Antacids reducing absorption of antibiotics; two sedatives together |
+| **Drug–food** | Iron absorbed poorly with tea, milk or calcium; better with vitamin C |
+| **Drug–disease** | NSAIDs worsening kidney disease, asthma or peptic ulcer |
+| **Drug–alcohol** | Sedation, liver damage, dangerous reactions with metronidazole |
+| **Drug–traditional medicine** | Very common and very under-reported |
+
+**Always ask what else the patient is taking – and ask in the right way.** "Are you on any medicines?" usually gets "no". Ask instead: "What tablets, syrups, drops, injections, home remedies or ayurvedic, homoeopathic or unani medicines are you taking? Anything you bought from a shop? Anything from another doctor?" That question finds the interaction.
+
+## 5. Special groups
+| Group | Rule |
+|---|---|
+| **Children** | **Dose by body weight (mg/kg), never by guessing from age.** Weigh the child. Use a proper measuring device, never a kitchen spoon. Prefer dispersible tablets or a marked syringe |
+| **Pregnancy** | Avoid all but essential medicines, especially in the **first three months**. Never supply an unfamiliar medicine to a pregnant woman – refer. Iron, folic acid and calcium are routine and supervised |
+| **Breastfeeding** | Most medicines pass into milk in small amounts. Check before supplying |
+| **Elderly** | **Start low, go slow.** Smaller organs of clearance, more medicines already, higher risk of falls, confusion and bleeding |
+| **Kidney disease** | Drugs cleared by the kidney accumulate. **Avoid NSAIDs** |
+| **Liver disease** | Reduced metabolism; reduce paracetamol; great care with sedatives |
+
+**The paediatric dose is where community practice most often goes wrong.** A child is not a small adult. "Half an adult tablet" for a 4-year-old can be two or three times the correct dose. If the weight is unknown, weigh the child; if you cannot weigh the child, refer.
+
+## 6. Adherence
+Roughly half of all patients on long-term treatment do not take it as intended. Reasons are mostly practical:
+
+- Felt better and stopped
+- Side effects nobody warned them about
+- Too many tablets at too many times
+- Could not afford the next month's supply
+- Did not understand the instruction
+- Could not read the label
+- Ran out and the centre had no stock
+
+**What helps:** the simplest regimen available; clear, spoken instructions linked to daily routine ("with breakfast and with dinner") rather than clock times; warning the patient about common side effects in advance so they are not frightened into stopping; pictorial labels where literacy is limited; involving a family member; and **teach-back** at the end of every encounter.
+
+## Summary
+- Oral first; never assume the same dose when the route changes; never crush SR/CR/XR/EC tablets.
+- Liver metabolises, kidney excretes – disease in either makes drugs last longer.
+- A side effect is not an allergy; record what actually happened.
+- Anaphylaxis needs intramuscular adrenaline into the outer thigh, immediately.
+- Children are dosed by **weight**; the elderly start low and go slow; pregnancy means refer.
+- Half of long-term patients do not take treatment as intended, and most of the reasons are fixable by better explanation.
+
+=== Unit 4 – The Medicines You Will Meet Most: Study Notes
+## What you will learn in this unit
+- The common groups in a primary care or community kit
+- What each is for, and the warnings attached to it
+- ORS and zinc in detail
+- Emergency medicines and what you must recognise
+
+> Why this matters to you: a community kit holds perhaps twenty to thirty items. Knowing those thoroughly is worth far more than a vague acquaintance with hundreds. This unit is the working knowledge of that kit. **Doses are given so that you can recognise a correct or an obviously wrong one; the decision to treat belongs to the prescriber and to your authorised scope.**
+
+## 1. Pain and fever
+| Medicine | Notes |
+|---|---|
+| **Paracetamol** | First choice for fever and mild pain. Adults 500 mg–1 g up to four times daily, **maximum 4 g in 24 hours**; children **by weight**. Safe in pregnancy and asthma. **The danger is liver damage from duplication** – it hides inside many cold and pain combinations, so always ask what else is being taken |
+| **Ibuprofen** and other NSAIDs | Good for inflammation, injury, period pain, dental pain. **Give with food.** Avoid in peptic ulcer, asthma, kidney disease, dehydration, heart failure, and in the later part of pregnancy |
+| **Aspirin** | Mostly used in low dose for heart protection. **Never give to children under 16 with fever** – risk of Reye's syndrome |
+
+**Tepid sponging and fluids** reduce fever too, and are free. Fever itself is a defence, not the disease; treat the discomfort, find the cause.
+
+## 2. Diarrhoea – ORS and zinc
+This is the most important pair of medicines in child health, and the most commonly mishandled.
+
+**ORS (oral rehydration salts) – WHO low-osmolarity formula:** sodium 75 mmol/L, glucose 75 mmol/L, total osmolarity about **245 mOsm/L**. The glucose is there because sodium and water are absorbed **with** glucose across the gut wall – that coupling is why ORS works even while the gut is inflamed.
+
+| Point | Detail |
+|---|---|
+| **Mixing** | One sachet in the stated volume of **clean drinking water** – usually 1 litre. **Never** in milk, juice, soup or a soft drink. Never add sugar |
+| **Giving** | Small sips, frequently, by spoon or cup. Continue after every loose stool |
+| **If the child vomits** | Wait 10 minutes, then resume **more slowly**. Vomiting is not a reason to stop |
+| **Keeping** | Discard any made-up solution after **24 hours** |
+| **Feeding** | **Continue breastfeeding and feeding throughout.** Stopping food prolongs the illness |
+
+**Zinc** alongside ORS: **20 mg daily for 14 days** (10 mg daily for infants under 6 months). It shortens the episode, reduces its severity, and reduces diarrhoea over the following two to three months. **Give the full 14 days even though the diarrhoea stops in three** – this is the instruction families most often ignore, so explain the reason.
+
+**What not to do:** antibiotics for ordinary watery diarrhoea (most is viral), and anti-motility drugs such as loperamide in children – these are dangerous and are not recommended.
+
+**Danger signs needing immediate referral:** sunken eyes, very slow skin pinch, drinking poorly or unable to drink, lethargy or unconsciousness, blood in the stool, high fever, repeated vomiting, no urine for many hours, or a young infant with any diarrhoea at all.
+
+## 3. Antibiotics
+Common in primary care: **amoxicillin, co-trimoxazole, azithromycin, doxycycline, metronidazole, ciprofloxacin**, and cloxacillin or cephalexin for skin infection.
+
+Principles, not recipes:
+- **Only for bacterial infection.** Fever alone is not an indication.
+- **Right drug, adequate dose, full course.**
+- **Always ask about allergy**, and record what actually happened last time.
+- Warn about the common effects – nausea, diarrhoea, thrush – so the patient does not stop.
+- **Metronidazole and alcohol** together cause severe flushing, vomiting and palpitations. Warn every patient.
+- **Doxycycline and tetracyclines** are avoided in pregnancy and in young children (teeth and bone).
+- **Ciprofloxacin and the other fluoroquinolones** are reserved drugs – tendon problems and other serious effects – not first-line for simple illness.
+- Several antibiotics are under **Schedule H1** (Unit 5) and need a separate register.
+
+## 4. National programme medicines
+| Programme | Medicines | Key points |
+|---|---|---|
+| **Tuberculosis** | Fixed-dose combinations of isoniazid, rifampicin, pyrazinamide, ethambutol | Supplied free. **Rifampicin turns urine, tears and sweat orange-red** – harmless, but warn the patient or they will stop. Adherence support is the whole job; incomplete treatment creates drug-resistant TB |
+| **Malaria** | Artemisinin-based combination therapy (ACT); primaquine as directed | Treat only after a confirmed test – rapid diagnostic test or slide. **Primaquine is dangerous in G6PD deficiency and is avoided in pregnancy and young infants** |
+| **Anaemia** | Iron and folic acid | Warn that **stools turn black** – harmless. Take with vitamin C (lemon water); avoid with tea, milk or calcium. Nausea and constipation are common; taking it after food helps adherence even if absorption is a little lower |
+| **Immunisation** | Vaccines | Strict **cold chain 2–8 °C**; never freeze. See Unit 5 |
+| **Deworming** | Albendazole | Mass administration rounds; dose by age per programme instructions |
+| **Vitamin A** | High-dose capsules | Given in programme rounds by age; follow the schedule exactly |
+
+## 5. Long-term conditions
+| Condition | Common medicines | What you watch for |
+|---|---|---|
+| **Hypertension** | Amlodipine, telmisartan/enalapril, hydrochlorothiazide | Ankle swelling (amlodipine), dry cough (enalapril and similar), dizziness on standing. **Treatment is lifelong; patients stop when they feel well** – that is your main battle |
+| **Diabetes** | Metformin, glimepiride, insulin | Metformin with food. **Sulfonylureas and insulin cause hypoglycaemia** – teach the patient and family to recognise sweating, shaking, confusion, and to take sugar at once. Check feet at every visit |
+| **Asthma / COPD** | Salbutamol inhaler, inhaled steroid | **Inhaler technique is the commonest failure.** Watch the patient use it; teach a spacer. A reliever needed more than twice a week means control is poor – refer |
+| **Epilepsy** | Phenytoin, carbamazepine, valproate, phenobarbitone | Never stop suddenly. Valproate is avoided in women who may become pregnant |
+
+## 6. Emergency medicines
+You must recognise these and know when they are needed, even if administering them is outside your authorisation:
+
+| Medicine | For |
+|---|---|
+| **Adrenaline** | **Anaphylaxis** – intramuscular, outer thigh, immediately |
+| **Oral glucose / sugar** | Hypoglycaemia in a conscious patient |
+| **ORS** | Dehydration |
+| **Salbutamol** | Acute wheeze |
+| **Oxygen** | Breathlessness, shock, severe illness |
+| **Magnesium sulphate** | Eclampsia – a referral emergency in pregnancy |
+
+**Recognising and referring fast saves more lives at community level than any drug you will give.** Know the danger signs, know your nearest facility, know how to arrange transport, and do not delay while trying one more tablet.
+
+## Summary
+- Paracetamol first for fever; ask about duplication every time.
+- ORS low-osmolarity in clean water only, plus **zinc 20 mg for 14 days** – and keep feeding.
+- Antibiotics only for bacterial infection, full course, allergy asked and recorded.
+- Warn about harmless but alarming effects: orange urine on rifampicin, black stools on iron.
+- Hypertension, diabetes, asthma and epilepsy are lifelong; adherence is the treatment.
+- Know the danger signs and refer early – that is the community worker's strongest intervention.
+
+=== Unit 5 – Supply, Storage, Records and the Law: Study Notes
+## What you will learn in this unit
+- Storage, cold chain and expiry
+- Stock control, FEFO and the registers you must keep
+- Indenting and avoiding stock-outs
+- The legal framework: Drugs and Cosmetics Act, Schedules H, H1 and X, NDPS
+- Labelling, dispensing and counselling
+- Spurious medicines, disposal, and reporting side effects
+
+> Why this matters to you: medicines are only as good as their storage and their records. A correctly chosen antibiotic that spent the summer above 40 °C may do nothing. A kit that ran out three weeks ago treats nobody. And a register that is not kept can end a career. This unit is the part of the subject that an inspector will test and that your patients will feel.
+
+## 1. Storage
+| Requirement | Detail |
+|---|---|
+| **Temperature** | Most medicines: a cool, dry place, generally **below 25–30 °C**. "Store in a refrigerator" means **2–8 °C** |
+| **Light** | Keep light-sensitive products in their carton or amber container |
+| **Moisture** | Keep containers closed; do not remove the desiccant; never store on a damp floor |
+| **Off the floor, away from the wall** | Pallets or shelves; allows cleaning and prevents pests and damp |
+| **Security** | Lockable cupboard; Schedule X and narcotics under **double lock** with restricted keys |
+| **Separation** | Keep external-use items away from oral ones; keep look-alike and sound-alike products apart |
+
+**Cold chain** for vaccines and some other products: a continuous **2–8 °C** from manufacture to administration.
+- **Never freeze** a vaccine unless its schedule requires it. Freezing destroys some vaccines permanently, and a frozen vaccine looks exactly like a good one.
+- Record refrigerator temperature **twice daily** on a chart, and act on an out-of-range reading.
+- Use **vaccine vial monitors** (VVM) and discard according to the VVM stage.
+- Keep a **cold box with conditioned ice packs** ready for power failure, and know the plan before the power goes.
+- Ice packs must be "conditioned" – left until water droplets appear – before vaccines are packed against them.
+
+## 2. Expiry and stock rotation
+- **"Exp 06/2027" means usable to the last day of June 2027.**
+- **FEFO – First Expiry, First Out.** Issue the stock that expires soonest, regardless of when it arrived. FEFO, not FIFO, is the rule for medicines.
+- Check expiry dates at every stock check, and move short-dated stock to the front with a visible mark.
+- **Expired medicines must be physically separated at once**, clearly labelled "EXPIRED – NOT FOR USE", and recorded for disposal. Never leave them on the working shelf "until someone comes".
+- Never dispense a medicine from a damaged, unsealed or unlabelled container, or one whose appearance has changed – discoloured tablets, a cracked or swollen capsule, a cloudy or separated liquid, a crumbling tablet.
+
+## 3. Stock control
+| Record | Purpose |
+|---|---|
+| **Stock / bin register** | Running balance for each item: received, issued, balance |
+| **Indent register** | What was requested and when |
+| **Issue register / daily dispensing record** | What went to whom |
+| **Expiry and damage register** | Items withdrawn, with reason |
+| **Temperature chart** | Refrigerator, twice daily |
+| **Schedule H1 register** | Legally required – see section 4 |
+
+Concepts to know:
+- **Buffer (minimum) stock** – the level at which you must reorder so that you do not run out before supply arrives.
+- **Lead time** – how long the supply takes to come. Buffer must cover it.
+- **Consumption rate** – how much you use in a month; the basis of every calculation.
+- **Physical verification** – count the stock and reconcile with the register. A difference must be investigated, not simply written off.
+
+**Stock-outs are a clinical failure, not an administrative one.** A patient turned away because the iron tablets ran out is an untreated patient. Keeping the register accurately and indenting before you hit the buffer is direct patient care.
+
+## 4. The law you must know
+**Drugs and Cosmetics Act, 1940** and the **Drugs and Cosmetics Rules, 1945** govern the manufacture, sale, storage and distribution of medicines in India. Key schedules:
+
+| Schedule | Meaning | Practical effect |
+|---|---|---|
+| **Schedule G** | Drugs needing medical supervision | Label warns accordingly |
+| **Schedule H** | **Prescription-only** | **Red vertical line** on the left of the label with the **Rx** symbol and a warning that it is to be sold on the prescription of a registered medical practitioner |
+| **Schedule H1** | A stricter subset – most third-generation cephalosporins, several reserved antibiotics, anti-TB drugs and certain sedatives | Label carries an **"Rx" in red within a red box** and a warning. The supplier must record the patient's and prescriber's name and the quantity in a **separate register, retained for three years** |
+| **Schedule X** | Narcotic and psychotropic substances | Special licence; **double-locked** storage; prescription retained; records kept |
+| **Schedule K / P / J** | Exemptions, shelf life, diseases that may not be claimed to be curable | Background knowledge |
+
+**Schedule H1 exists because of antimicrobial resistance.** It was introduced in 2013 precisely to make it harder to buy reserved antibiotics across the counter. If you handle these medicines, **the register is not optional paperwork – it is the legal instrument behind the AMR policy**, and failing to keep it is an offence.
+
+**NDPS** – the Narcotic Drugs and Psychotropic Substances Act, 1985, as amended in 2014 – governs morphine and similar medicines. Institutions must be recognised to stock them, and records are strict.
+
+**Other points:** medicines may only be sold by or under the supervision of a registered pharmacist in a licensed premises; **no sample or free medicine may be sold**; and claiming to cure a disease listed in the **Drugs and Magic Remedies (Objectionable Advertisements) Act, 1954** is an offence.
+
+## 5. Dispensing, labelling and counselling
+**Check before you hand anything over:**
+1. Right **patient**
+2. Right **medicine** (read the label **three times**: taking it from the shelf, while counting, and when returning it)
+3. Right **strength**
+4. Right **dose and frequency**
+5. Right **route**
+6. Right **duration / quantity**
+7. **Expiry date**
+8. Right **documentation**
+
+**Look-alike, sound-alike errors** are a real and common danger. Consider how easily these are confused: *amlodipine* and *amiloride*; *metformin* and *metronidazole*; *chlorpromazine* and *chlorpropamide*; *losartan* and *lovastatin*. Store them apart and read the full label, not the first five letters.
+
+**Every label should carry:** the patient's name, the **generic name and strength**, how much to take, how often, for how long, the date, and special instructions ("after food", "complete the course", "may cause drowsiness – do not drive").
+
+**Counsel on every supply – a short, fixed routine:**
+- What it is for
+- How and when to take it, **linked to daily routine**
+- For how long, and that the course must be finished
+- The common side effects, and which ones mean come back at once
+- How to store it, and to keep it **out of reach of children**
+- **Teach-back:** "Tell me how you will take this."
+
+Use **pictorial labels** where literacy is limited – a sun and a moon, a plate to mean with food. They work.
+
+## 6. Spurious and substandard medicines
+Signs to notice: an unusually low price, poor printing or spelling mistakes on the pack, a missing or illegible batch number or expiry date, a broken seal, unusual colour, smell or texture, tablets that crumble. Buy only from authorised suppliers, keep the invoice, and **report suspicion to the drug inspector** rather than quietly returning the stock.
+
+## 7. Disposal
+- Never throw medicines into an open bin, a drain, a field or a water source. Antibiotics entering water contribute to resistance; discarded medicines are scavenged and resold.
+- Follow the **Bio-Medical Waste Management Rules** and your facility's policy.
+- Expired and damaged stock is recorded, separated, and disposed of through the authorised route with documentation.
+- Cytotoxic and narcotic medicines have their own disposal rules and require witnessed destruction.
+
+## 8. Reporting side effects – pharmacovigilance
+- India runs the **Pharmacovigilance Programme of India (PvPI)**, coordinated by the Indian Pharmacopoeia Commission at Ghaziabad, with ADR Monitoring Centres across the country.
+- Anyone – doctor, nurse, pharmacist, community health worker, or the patient – may report an adverse drug reaction, using the suspected ADR reporting form, the mobile app, or the national helpline.
+- **Report even when you are not sure** the medicine caused it. Certainty is not required, and the value of the system lies in the volume of honest reports.
+- Report especially: serious or unexpected reactions, reactions to a new medicine, suspected product quality problems, and lack of expected effect.
+- Under-reporting is the programme's main weakness. A worker who reports is doing something genuinely useful for patients they will never meet.
+
+## Summary
+- Cool, dry, dark, off the floor, locked; cold chain 2–8 °C with twice-daily recording and **never frozen**.
+- **FEFO**; expired stock separated and labelled immediately.
+- Keep the stock, indent, issue, expiry and temperature registers, and the **Schedule H1 register for three years**.
+- Schedule H = red line and Rx; H1 = red box and a register; X = double lock; NDPS for narcotics.
+- Eight checks before dispensing; label in generic names; finish with teach-back.
+- Dispose through the bio-medical waste route, and **report suspected adverse reactions to PvPI even when unsure**.
+
+=== Practical Guide – Essential Medicines & Rational Drug Use
+Items marked ★ are the core competencies you must be able to perform and be assessed on. The rest you should be able to explain or demonstrate when asked.
+
+## 1. Knowing the list
+- ★ States the definition of an essential medicine, including **availability, quality and affordability**.
+- ★ Locates a medicine in the NLEM and states its level of care (P / S / T).
+- ★ Gives the generic name for any medicine in the local kit, and explains why generic naming prevents duplication.
+- Lists the selection criteria and explains why single medicines are preferred to fixed-dose combinations.
+- Explains price control and tells a family where the nearest Jan Aushadhi store is.
+
+## 2. Rational use
+- ★ Explains to a patient, in their own language, why an antibiotic will not help a viral illness – and is not talked out of it.
+- ★ Declines an unnecessary injection and explains that the tablet is the same medicine.
+- ★ Works through the P-drug steps for a common complaint, **including deciding that no medicine is needed**.
+- ★ Identifies the danger signs for the common community presentations and **refers without delay**.
+- ★ States the limits of their own authorisation and does not exceed them.
+- Explains the Red Line and what it tells a patient.
+- Collects the WHO/INRUD prescribing indicators for an audit.
+
+## 3. Pharmacology in practice
+- ★ Calculates a **paediatric dose by body weight** and measures it with a proper device, never a household spoon.
+- ★ Distinguishes a side effect from an allergy and records **what actually happened**.
+- ★ Recognises **anaphylaxis** and initiates the emergency response, including summoning whoever may give intramuscular adrenaline.
+- ★ Takes a complete medicine history, asking specifically about shop-bought, traditional and other-doctor medicines.
+- States which medicines must not be crushed and why (SR, CR, XR, ER, MR, EC).
+- States the adjustments needed in pregnancy, the elderly, kidney disease and liver disease.
+
+## 4. The common medicines
+- ★ Prepares and demonstrates **ORS** correctly: one sachet, the stated volume of clean water, sips, continue feeding, discard after 24 hours.
+- ★ Explains **zinc 20 mg for 14 days** and why it continues after the diarrhoea stops.
+- ★ Counsels on paracetamol, checking for duplication in combination products.
+- ★ Demonstrates and teaches correct **inhaler technique**, with a spacer.
+- ★ Warns patients about the alarming but harmless effects: orange urine on rifampicin, black stools on iron.
+- Teaches a diabetic patient and family to recognise and treat hypoglycaemia.
+- Explains why a hypertensive patient must continue treatment while feeling well.
+- States the precautions for metronidazole and alcohol, doxycycline in pregnancy and children, and primaquine in G6PD deficiency.
+
+## 5. Storage and stock
+- ★ Stores medicines correctly: cool, dry, dark, off the floor, locked where required.
+- ★ Maintains the **cold chain**: 2–8 °C, twice-daily temperature recording, conditioned ice packs, never frozen, VVM read correctly.
+- ★ Applies **FEFO** and performs an expiry check, separating and labelling expired stock immediately.
+- ★ Maintains the stock, indent, issue, expiry and temperature registers accurately, and performs a physical verification against the register.
+- ★ Calculates consumption rate and buffer stock, and indents **before** the buffer is reached.
+- Recognises signs of a spurious or substandard product and knows whom to inform.
+- Disposes of expired medicines through the bio-medical waste route with documentation.
+
+## 6. Dispensing and the law
+- ★ Performs the eight dispensing checks and reads the label three times.
+- ★ Writes a complete label in the generic name, with special instructions, and adds pictorial cues where literacy is limited.
+- ★ Completes counselling and confirms understanding with **teach-back**.
+- ★ Identifies Schedule H, H1 and X from the label and states the record required for **H1 (separate register, three years)**.
+- ★ Completes a **PvPI adverse drug reaction report** and states that certainty is not required.
+- Names look-alike / sound-alike pairs in the local kit and describes how they are stored apart.
+- States the NDPS position on narcotic medicines and who may stock them.
+
+## Self-check: am I ready?
+- I think and write in generic names, and I check every patient for duplicate ingredients.
+- I can explain, convincingly and kindly, why this fever needs no antibiotic and this illness needs no injection.
+- I can calculate a child's dose from their weight, and I will weigh the child rather than guess.
+- I can make up ORS correctly, teach a mother to give it, and explain the fourteen days of zinc.
+- I know the danger signs that mean refer now, and I would rather refer early than try one more tablet.
+- My registers are accurate, my cold chain is recorded twice a day, and nothing expired sits on my working shelf.
+- I know exactly what I am and am not authorised to do, and I do not step outside it.

@@ -62,6 +62,10 @@
             <tr><td class="k">Result</td><td>INVALID</td></tr>
         </table>
         <p class="muted">No document is registered under this Authentication No. Check the code and try again.</p>
+        {{-- An Authentication No. is not the only number a student holds. The
+             access log shows people pasting their enrolment number in here,
+             so say where that one is checked instead of leaving them stuck. --}}
+        <p class="muted">Holding an <strong>enrolment number</strong> rather than an Authentication No.? Check it on the <a href="{{ route('verify-enrollment') }}">enrolment verification page</a>.</p>
     @endif
 
     <form method="get" action="{{ route('verify-landing') }}" style="margin-top:26px">

@@ -856,8 +856,20 @@ Route::get('verify/institute-document/{token}', [DocumentVerificationController:
 // registry driven, additive. Registered AFTER the legacy token routes above
 // (which use two path segments) so they remain untouched.
 Route::get('verify', [DocumentVerificationController::class, 'authLanding'])->name('verify-landing');
+// The pattern is deliberately loose. It used to be exactly [A-Za-z0-9]{12},
+// which meant the verification form on /verify sent anyone whose code was a
+// different length straight to a bare 404: the landing action redirects to
+// this route with whatever was typed, and route() does not check the where()
+// pattern. Real people hit it - the access log has /verify/G221001106 (a real
+// 22-26 enrolment number) and /verify/WNM3XR2C. The controller already
+// answers an unknown code with a proper INVALID page, so letting anything
+// code-shaped through is both kinder and more honest than a 404.
+// Single segment only - no slash in the class, or this would swallow paths
+// like verify/a/b. The throttle matches fellowship-verify-show: the lookup is
+// public and now accepts far more shapes, so cap the guessing rate.
 Route::get('verify/{authNo}', [DocumentVerificationController::class, 'verifyByAuthNo'])
-    ->where('authNo', '[A-Za-z0-9]{12}')
+    ->where('authNo', '[A-Za-z0-9][A-Za-z0-9-]{0,39}')
+    ->middleware('throttle:60,1')
     ->name('verify-auth');
 Route::controller(AuthenticationController::class)->group(function () {
     Route::get("admin-login", "Adminlogin")->name("Adminlogin");

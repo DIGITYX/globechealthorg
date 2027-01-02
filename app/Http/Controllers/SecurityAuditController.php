@@ -32,6 +32,10 @@ class SecurityAuditController extends Controller
             'apps' => PanelSecurity::ready() ? DB::table('panel_two_factor')->whereNotNull('confirmed_at')->orderBy('guard')->get() : collect(),
             'people' => $this->people(),
             'mySession' => PanelSecurity::ready() ? PanelSecurity::currentId('admin') : null,
+            // With TWO_FACTOR_EMAIL off nobody is sent a code, so a help code is
+            // only ever for someone whose authenticator phone is gone. The page
+            // said "email code not arriving", which names a path that is shut.
+            'emailCodes' => \App\Http\Controllers\TwoFactorController::emailCodes(),
         ]);
     }
 

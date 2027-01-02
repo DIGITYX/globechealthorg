@@ -43,6 +43,22 @@
     @endif
 </div>
 
+<div class="ig-card" id="mail">
+    <h2><i class="bi bi-envelope-check me-1"></i>Outgoing email</h2>
+    <p class="small text-muted">Every notice the site sends &mdash; an application decision, an exam notice, a sign-in alert &mdash; goes out through this mailbox. If its password changes at the mail provider and is not changed here, all of it stops silently.</p>
+    <p class="mb-2">Mailbox: <span class="badge bg-secondary-subtle text-secondary">{{ $mail['from'] ?: 'not set' }}</span>
+        <span class="badge bg-secondary-subtle text-secondary">{{ $mail['host'] ?: 'no server' }}{{ $mail['port'] ? ':' . $mail['port'] : '' }}</span>
+        @if(!$mail['password'])<span class="badge bg-danger-subtle text-danger">no password saved</span>@endif
+    </p>
+    @if($mail['result'])
+        <div class="alert {{ $mail['result']['ok'] ? 'alert-success' : 'alert-warning' }} py-2 small">{{ $mail['result']['text'] }}</div>
+    @endif
+    <form method="POST" action="{{ route('admin-integrations-mail-test') }}">@csrf
+        <button class="btn btn-outline-secondary btn-sm"><i class="bi bi-plug me-1"></i>Check email sending</button>
+    </form>
+    <p class="small text-muted mt-2 mb-0">The check signs in to the mailbox and hangs up. <b>No email is sent to anybody.</b> If it is refused, the password here no longer matches the one at the mail provider &mdash; change it at the provider first, then on the server.</p>
+</div>
+
 <div class="ig-card" id="razorpay">
     <h2><i class="bi bi-credit-card me-1"></i>Razorpay — online payments</h2>
     <p class="small text-muted">Study centres can top up their wallet and students can pay the portal activation fee online (UPI, cards, net banking). The money is credited or the portal opened at once, with no screenshot to check. <a href="{{ route('admin-online-payments') }}">See all online payments</a>.</p>

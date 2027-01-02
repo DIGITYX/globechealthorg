@@ -22,6 +22,14 @@ class IntegrationsController extends Controller
                 'test' => \App\Support\Razorpay::testMode(), 'url' => route('rzp-webhook'), 'result' => session('rzp_test')],
             'ts' => ['site' => \App\Support\Turnstile::siteKey(), 'own' => \App\Support\Turnstile::ownKeys(), 'active' => \App\Support\Turnstile::active(),
                 'broken' => \App\Support\Turnstile::brokenReason(), 'secret' => AppSecrets::hint('turnstile_secret_key'), 'result' => session('ts_test')],
+            'mail' => [
+                'from' => (string) config('mail.from.address'),
+                'host' => (string) config('mail.mailers.smtp.host'),
+                'port' => (int) config('mail.mailers.smtp.port'),
+                // Whether one is set, never the value.
+                'password' => (string) config('mail.mailers.smtp.password') !== '',
+                'result' => session('mail_test'),
+            ],
             'ai' => ['provider' => CouncilAi::provider(), 'key' => AppSecrets::hint('council_ai_key'),
                 'model' => CouncilAi::model(), 'chosen' => CouncilAi::chosenModel(), 'recommended' => CouncilAi::recommended(),
                 'models' => CouncilAi::models(), 'problem' => CouncilAi::modelProblem(), 'on' => CouncilAi::enabled()],
@@ -163,6 +171,50 @@ class IntegrationsController extends Controller
         }
 
         return redirect()->route('admin-integrations')->withFragment('razorpay')->with('rzp_test', $msg);
+    }
+
+    /**
+     * Does the mailbox still accept our login?
+     *
+     * Connects and authenticates and then hangs up - no message is sent, so this
+     * cannot reach a real person or be used to send anything. It exists because a
+     * wrong or expired mailbox password silently stops every notification the
+     * site sends (application decisions, exam notices, sign-in alerts) and the
+     * office had no way to see that, or to check their own fix.
+     */
+    public function testMail()
+    {
+        $cfg = (array) config('mail.mailers.smtp');
+        $host = (string) ($cfg['host'] ?? '');
+        $user = (string) ($cfg['username'] ?? '');
+        $pass = (string) ($cfg['password'] ?? '');
+        $port = (int) ($cfg['port'] ?? 465);
+
+        if ($host === '' || $user === '') {
+            $msg = ['ok' => false, 'text' => 'No mail server is configured for this site.'];
+        } elseif ($pass === '') {
+            $msg = ['ok' => false, 'text' => 'The mailbox password is empty, so nothing can be sent. Put it in the site settings on the server.'];
+        } else {
+            try {
+                $transport = new \Symfony\Component\Mailer\Transport\Smtp\EsmtpTransport(
+                    $host, $port, in_array($port, [465], true)
+                );
+                $transport->setUsername($user);
+                $transport->setPassword($pass);
+                $transport->getStream()->setTimeout(20);
+                $transport->start();
+                $transport->stop();
+                $msg = ['ok' => true, 'text' => $user . ' signed in to ' . $host . ' on port ' . $port . '. Outgoing email is working.'];
+            } catch (\Throwable $e) {
+                // The mailbox password must never reach the screen or the log.
+                $why = str_replace($pass, '********', $e->getMessage());
+                $msg = ['ok' => false, 'text' => $host . ' refused ' . $user . ': ' . mb_substr($why, 0, 300)];
+            }
+        }
+
+        $this->audit('admin.integrations.mail_tested', ['ok' => $msg['ok']]);
+
+        return redirect()->route('admin-integrations')->withFragment('mail')->with('mail_test', $msg);
     }
 
     /** Cloudflare Turnstile keys from the owner's own Cloudflare account. */

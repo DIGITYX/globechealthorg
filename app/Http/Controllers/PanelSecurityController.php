@@ -43,6 +43,10 @@ class PanelSecurityController extends Controller
         return view('panel.security', [
             'guard' => $a['guard'], 'panel' => PanelSecurity::PANEL[$a['guard']],
             'twoStepOn' => TwoFactorController::enabled($a['guard']),
+            // Whether a code is emailed at all (TWO_FACTOR_EMAIL). With it off and
+            // no authenticator app, the password IS the whole sign-in, and the page
+            // must say so rather than promise a code nobody is sent.
+            'emailCodes' => TwoFactorController::emailCodes(),
             'totp' => $totp, 'recoveryLeft' => $totp ? PanelSecurity::recoveryLeft($totp) : 0,
             'setup' => $setup && !$totp ? Totp::pretty($setup['secret']) : null, 'qr' => $qr,
             'sessions' => PanelSecurity::active($a['guard'], $a['id']), 'currentId' => PanelSecurity::currentId($a['guard']),

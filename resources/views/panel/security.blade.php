@@ -68,8 +68,15 @@
                 </div>
             </div>
         @else
-            <p class="mb-2">Now: a code is <strong>emailed</strong> to you at every sign-in.</p>
-            <p class="small text-muted">Safer: use an <strong>authenticator app</strong> on your phone. The code is made on your phone, works without internet or email, and changes every 30 seconds. Someone who gets into your email still cannot sign in.</p>
+            @if($emailCodes)
+                <p class="mb-2">Now: a code is <strong>emailed</strong> to you at every sign-in.</p>
+                <p class="small text-muted">Safer: use an <strong>authenticator app</strong> on your phone. The code is made on your phone, works without internet or email, and changes every 30 seconds. Someone who gets into your email still cannot sign in.</p>
+            @else
+                <div class="alert alert-warning small mb-3">
+                    <b>This account has no second step.</b> Emailed codes are switched off for this panel, and you have not set up an authenticator app &mdash; so right now your <strong>password alone</strong> signs you in. Anyone who learns it is in.
+                </div>
+                <p class="small text-muted">Set up an <strong>authenticator app</strong> on your phone to fix that. The code is made on your phone, needs no internet and no email, and changes every 30 seconds. You also get 10 recovery codes in case the phone is lost.</p>
+            @endif
             <form method="POST" action="{{ route('panel-security-app-start') }}">@csrf
                 <button class="btn" style="background:{{ brand('primary', '#7A0202') }};color:{{ brand('accent', '#FBD13A') }};font-weight:600"><i class="bi bi-qr-code me-1"></i>Set up authenticator app</button>
             </form>

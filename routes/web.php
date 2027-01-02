@@ -908,6 +908,7 @@ Route::controller(\App\Http\Controllers\IntegrationsController::class)->prefix("
     Route::post("razorpay/test", "testRazorpay")->middleware("throttle:10,1")->name("admin-integrations-razorpay-test");
     Route::post("turnstile", "saveTurnstile")->middleware("throttle:10,1")->name("admin-integrations-turnstile");
     Route::post("assistant-ai", "saveAi")->middleware("throttle:10,1")->name("admin-integrations-assistant-ai");
+    Route::post("mail/test", "testMail")->middleware("throttle:10,1")->name("admin-integrations-mail-test");
 });
 
 // Office: the downloads library and the fraud reports. Nothing is deleted in

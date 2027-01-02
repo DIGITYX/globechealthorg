@@ -79,8 +79,13 @@
 </div>
 @else
 <div class="al-card mb-3">
-    <h2 class="h6 fw-bold">Email code not arriving? Give a one-time help code</h2>
-    <p class="small text-muted mb-3">When an admin, study centre or staff member cannot get the emailed code (email blocked, in spam, mailbox full), make a help code here and tell it to them <b>by phone</b>. They sign in with their password as usual, then type the help code in the code box. It works <b>once</b>, for {{ \App\Support\PanelSecurity::helpMinutes() }} minutes, and only for that account. Every help code is written to the audit log.</p>
+    @if($emailCodes)
+        <h2 class="h6 fw-bold">Email code not arriving? Give a one-time help code</h2>
+        <p class="small text-muted mb-3">When an admin, study centre or staff member cannot get the emailed code (email blocked, in spam, mailbox full), make a help code here and tell it to them <b>by phone</b>. They sign in with their password as usual, then type the help code in the code box. It works <b>once</b>, for {{ \App\Support\PanelSecurity::helpMinutes() }} minutes, and only for that account. Every help code is written to the audit log.</p>
+    @else
+        <h2 class="h6 fw-bold">Phone lost? Give a one-time help code</h2>
+        <p class="small text-muted mb-3">Emailed codes are <b>switched off</b> on this site, so a help code is for someone whose <b>authenticator phone</b> is lost or broken and whose recovery codes are gone. Make one here and tell it to them <b>by phone</b>. They sign in with their password as usual, then type the help code in the code box. It works <b>once</b>, for {{ \App\Support\PanelSecurity::helpMinutes() }} minutes, and only for that account. Every help code is written to the audit log. Anyone with <b>no</b> authenticator app needs no help code &mdash; their password already signs them in on its own.</p>
+    @endif
     @if($h = session('help_code'))
     <div class="alert alert-success">
         <div class="small">Help code for <b>{{ $h['who'] }}</b> ({{ $h['panel'] }}, {{ $h['email'] }}) — valid once, until {{ $h['until'] }} IST:</div>
@@ -98,11 +103,14 @@
     </form>
 </div>
 <div class="al-card small text-muted">
-    <b>Other ways in when email fails:</b>
+    <b>{{ $emailCodes ? 'Other ways in when email fails:' : 'Other ways in:' }}</b>
     <ul class="mb-0 mt-1">
         <li><b>Authenticator app</b> (Google Authenticator / Microsoft Authenticator): each person turns it on from <a href="{{ route('panel-security') }}">My 2-step login</a>. Then no email is needed at all, and they also get 10 recovery codes.</li>
         <li><b>Trust this device</b>: on the code screen, tick "Trust this device for {{ \App\Support\PanelSecurity::TRUST_DAYS }} days" on your own computer — that browser then signs in without a code. "Sign out everywhere" or a password change cancels it.</li>
         <li>If the <b>main admin</b> is locked out, the server can make a help code too: <code>php artisan panel:help-code admin your@email</code>.</li>
+        @unless($emailCodes)
+        <li class="text-danger">Emailed codes are off, so an account with no authenticator app has <b>no second step at all</b> &mdash; its password is the only thing in the way. Ask each admin and centre to turn the app on from <a href="{{ route('panel-security') }}">My 2-step login</a>.</li>
+        @endunless
     </ul>
 </div>
 @endif

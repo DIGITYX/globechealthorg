@@ -1,0 +1,783 @@
+SUBJECT: Ward Management & Staffing
+
+=== Unit 1 – Ward Organisation: Study Notes
+## What you will learn in this unit
+- What a ward in-charge is actually responsible for
+- Ward layout, and why the geography decides the workload
+- Infection-control zoning and one-way flow
+- The ward routine as a 24-hour cycle
+- Admission, transfer and discharge flow
+- Bed management, with the four bed indicators and how to calculate them
+
+> Why this matters to you: a ward that runs badly is almost never staffed by bad nurses. It is usually a ward where the layout fights the work, the routine collides with the rounds, and nobody owns the bed. Those are management problems, and they are yours to fix.
+
+## 1. What the ward in-charge owns
+A ward sister, charge nurse or ward in-charge is accountable for five things at once:
+
+| Area | What it means |
+|---|---|
+| **People** | Roster, skill mix, supervision, orientation, discipline, welfare |
+| **Patients** | Safe care, the standard of nursing, complaints, satisfaction |
+| **Materials** | Drugs, consumables, linen, equipment, the emergency trolley |
+| **Environment** | Cleanliness, zoning, safety, infection control |
+| **Information** | Census, registers, handover, incidents, audits, reports |
+
+None of these can be delegated away. You may delegate the task of counting linen; you remain accountable for the linen. That rule runs through this whole subject and is the legal position as well as the managerial one.
+
+**The single best description of the job:** the in-charge does not give most of the care. The in-charge makes it possible for others to give it safely, and notices fast when they cannot.
+
+## 2. Ward layout
+Layout is not decoration. It sets how far a nurse walks, what they can see, and where infection travels.
+
+| Space | Purpose and requirement |
+|---|---|
+| **Nursing station** | Central, with **sight-lines to as many beds as possible**. Telephone, records, computer, drug keys |
+| **Patient bays / cubicles** | Adequate spacing between beds; clearance on both sides for lifting and resuscitation |
+| **Isolation room** | At least one, at the end of the ward, with its own toilet and a place to gown up |
+| **Treatment / procedure room** | Clean procedures away from the bedside |
+| **Clean utility** | Sterile stores, clean linen, drug cupboard |
+| **Dirty utility / sluice** | Soiled linen, bedpan washer, specimen handling, waste |
+| **Pantry** | Food handling, kept away from the sluice |
+| **Store** | Consumables and equipment, lockable |
+| **Duty room, changing room, toilets** | Staff facilities — a ward with nowhere to sit or change loses staff |
+
+**Bed spacing** matters more than it looks. Crowded beds raise cross-infection, make lifting unsafe, and make a resuscitation impossible to run. When occupancy forces extra beds into a bay, that is a patient-safety issue to be escalated in writing, not a problem to absorb silently.
+
+> In India: the Indian Public Health Standards lay down layout, space and facility requirements for each level of public facility — sub-centre, PHC, CHC, sub-district and district hospital. The Clinical Establishments (Registration and Regulation) Act machinery and NABH standards set comparable requirements for private facilities. Look up the standard that applies to your own facility rather than relying on a general figure, because the numbers differ by facility type and have been revised.
+
+## 3. Infection-control zoning and flow
+The principle is **one-way flow from clean to dirty, never the reverse**.
+
+- **Clean zone** – clean utility, sterile store, drug room, treatment room
+- **Patient-care zone** – the bays and beds
+- **Dirty zone** – sluice, soiled linen, waste storage, bedpan washer
+
+Rules that follow from this:
+1. Clean supplies never pass through or rest in the dirty zone.
+2. Soiled linen and waste leave by their own route, at their own time, not during meals or dressing rounds.
+3. Hand-hygiene points are placed where the flow crosses — at the bay entrance, not only at the sink in the corner.
+4. **Separate trolleys for clean and soiled**, visibly different, never interchanged.
+5. The isolation room is entered last on a round, not first.
+6. Cleaning moves clean-to-dirty too: the ward before the toilets, never the same mop.
+
+**Cohorting** – grouping patients with the same organism together when single rooms run out – is a recognised fallback, but it needs a written decision, clear signage and dedicated equipment, or it simply spreads the organism more efficiently.
+
+## 4. The ward routine
+A routine exists so that time-critical work has a protected slot and everything else fits around it. Build it around five fixed points:
+
+| Fixed point | Why it is fixed |
+|---|---|
+| **Handover** | Nothing else happens during it. No rounds, no indents, no phone |
+| **Medication rounds** | Time-critical drugs (insulin, antibiotics, anti-parkinsonian, anticonvulsants) must not drift |
+| **Meals** | Diabetic and pre-operative patients depend on the timing |
+| **Doctors' rounds** | A nurse who knows the patient must be present |
+| **Observations** | At the interval the patient's risk score demands, not at a fixed clock hour for everyone |
+
+Everything else — bed-making, bathing, dressings, stock checks, teaching — is scheduled into the gaps.
+
+**The commonest routine failure** is scheduling the drug round and the consultant's round on top of each other, so the nurse is pulled away mid-round. That is a direct cause of medication error, and it is fixed by a conversation, not by asking nurses to work faster.
+
+**A written ward routine, displayed**, is worth far more than one that lives in the in-charge's head: relievers, new staff and night staff can all follow it.
+
+## 5. Admission, transfer and discharge flow
+### Admission
+1. **Receive** the patient and attendant; do not leave them standing at the station.
+2. **Identify** – name, identification number, **identification band applied and checked**.
+3. **Orient** – bed, call bell, toilet, visiting hours, who is in charge, where to ask for help. Ten minutes here prevents a week of complaints.
+4. **Assess** – vital signs, weight, pain, **falls risk, pressure-injury risk**, nutrition, allergies, medicine history including traditional remedies.
+5. **Check consents and documents** – general consent, procedure consent where already taken, insurance or scheme papers.
+6. **Valuables and belongings** – recorded, returned to the family where possible, never left loose.
+7. **Care plan started**, and the doctor informed of arrival.
+8. **Entries made** in the admission register and the census.
+
+### Transfer
+Transfer is where information is most often lost. A transfer needs: a reason, a receiving person who has **accepted** the patient by name, a structured handover, the record travelling with the patient, drugs and devices accounted for, and the family told. A patient moved without a named receiving nurse is a patient nobody is watching.
+
+### Discharge
+**Discharge planning begins on the day of admission**, not on the day of discharge. By discharge the patient should leave with:
+- A **discharge summary** – diagnosis, what was done, what to watch for, when to return
+- **Medicines**, with each one explained: name, dose, time, how long, what it is for
+- A **follow-up date** and how to get it
+- **Warning signs** that mean "come back immediately"
+- Any appliance, dressing or device training already practised, not just described
+- Certificates, bills and documents settled
+
+Then: terminal cleaning, linen change, **bed declared ready** to whoever allocates beds. The gap between "patient left" and "bed available" is pure lost capacity and is directly measurable (see the turnover interval below).
+
+**Discharge against medical advice** and **absconding** both need a specific, careful record: what was explained, by whom, what the patient said, who was informed. These are the records most likely to be read later.
+
+## 6. Bed management
+Four indicators tell you almost everything about how a ward is running. Learn the formulas; they appear in every report you will ever sign.
+
+| Indicator | Formula |
+|---|---|
+| **Bed occupancy rate (%)** | (Inpatient days in the period ÷ (beds × days in the period)) × 100 |
+| **Average length of stay (days)** | Inpatient days ÷ discharges (including deaths) |
+| **Bed turnover rate** | Discharges (including deaths) ÷ number of beds |
+| **Turnover interval (days)** | ((beds × days) − inpatient days) ÷ discharges |
+
+### Worked example
+A **30-bed** ward over a **30-day** month. Inpatient days **765**. Discharges including deaths **170**.
+
+- Available bed-days = 30 × 30 = **900**
+- Occupancy = (765 ÷ 900) × 100 = **85%**
+- ALOS = 765 ÷ 170 = **4.5 days**
+- Turnover rate = 170 ÷ 30 = **5.7 discharges per bed per month**
+- Turnover interval = (900 − 765) ÷ 170 = 135 ÷ 170 = **0.79 days ≈ 19 hours**
+
+### Reading the numbers
+- **Occupancy above about 85–90%** leaves no slack: every admission becomes a scramble, infection control suffers, and staff burn out. Very high occupancy is not a success story.
+- **Occupancy below 60%** with staff complaining of overwork usually means an acuity problem, not a volume problem — look at Unit 2.
+- **A long turnover interval with high occupancy** is a cleaning and portering problem, not a bed shortage. It is the cheapest thing to fix on this list.
+- **ALOS rising** with the same case-mix points at delayed investigations, discharge paperwork or follow-up appointments — all fixable on the ward.
+- Always read the four **together**. Any one alone misleads.
+
+## Summary
+- The in-charge owns people, patients, materials, environment and information — and cannot delegate the accountability for any of them.
+- Layout decides walking distance, sight-lines and infection routes; crowding is a safety issue to escalate in writing.
+- Zoning runs one way, clean to dirty, including cleaning and trolleys.
+- Build the routine around handover, drug rounds, meals, doctors' rounds and observations; display it.
+- Discharge planning starts at admission; a ready bed is part of the discharge.
+- Occupancy, ALOS, turnover rate and turnover interval — learn the four formulas and read them together.
+
+=== Unit 2 – Staffing: Study Notes
+## What you will learn in this unit
+- How workload becomes a staff number
+- Patient classification and acuity
+- Calculating establishment, including the leave and relief factor
+- Staffing norms, and how to use them honestly
+- Preparing a duty roster that survives contact with reality
+- Leave planning, float and agency staff
+
+> Why this matters to you: staffing is the one management decision that shows up directly in patient outcomes, and the one most often settled by habit rather than calculation. A ward in-charge who can show the arithmetic is listened to. One who says "we need more staff" is not.
+
+## 1. From workload to staff number
+The chain has four links, and skipping any of them produces a number nobody believes:
+
+1. **How many patients**, on average (occupancy, not bed count)
+2. **How much nursing each one needs** (acuity)
+3. **Total nursing hours needed per day**
+4. **How many posts that takes**, once weekly offs, leave and holidays are allowed for
+
+Bed count alone is the wrong starting point. Thirty light-care beds and thirty high-dependency beds are not the same ward.
+
+## 2. Patient classification and acuity
+Patients are grouped by how much nursing time they need. A four-category scheme is the common teaching model:
+
+| Category | Description | Indicative nursing hours per patient per day |
+|---|---|---|
+| **I – Self-care** | Ambulant, independent, awaiting investigation or discharge | about 1.5–2 |
+| **II – Minimal / partial care** | Needs some help with hygiene and mobility; stable | about 3–4 |
+| **III – Intermediate / moderate care** | Dependent for most activities; frequent observation; several procedures | about 5–6 |
+| **IV – Intensive / total care** | Critically ill, unstable, continuous monitoring, one-to-one episodes | about 7–12 |
+
+**Treat these hours as a teaching guide and use your own institution's figures.** They vary with the skill mix, the layout, how much non-nursing work nurses absorb, and whether attendants are present. Two things make the local number higher than the textbook: long walking distances, and nurses doing clerical, portering or housekeeping work.
+
+**Classify daily**, at a fixed time, by the nurse who knows the patient. A classification done once a month by the in-charge from memory is worthless. The point is not the label; it is the **trend** — a ward whose Category III and IV share is climbing needs more staff before anything goes wrong, and you will only know if you have been counting.
+
+## 3. Calculating the establishment
+### Step 1 – nursing hours needed per day
+Take the average daily census by category and multiply.
+
+A 30-bed ward at 85% occupancy averages about **26 patients**. Suppose the classification shows:
+
+| Category | Patients | Hours each | Total hours |
+|---|---|---|---|
+| I | 6 | 2 | 12 |
+| II | 12 | 4 | 48 |
+| III | 6 | 6 | 36 |
+| IV | 2 | 8 | 16 |
+| **Total** | **26** | | **112 hours per day** |
+
+### Step 2 – nurses on duty per 24 hours
+112 ÷ 8 hours per shift = **14 nurses on duty across the 24 hours**.
+
+### Step 3 – distribute across shifts
+Work is not spread evenly. A common distribution is **morning 45%, evening 35%, night 20%**:
+
+| Shift | Share | Nurses |
+|---|---|---|
+| Morning | 45% | 6 |
+| Evening | 35% | 5 |
+| Night | 20% | 3 |
+| **Total** | | **14** |
+
+### Step 4 – the relief / leave factor
+Those 14 are needed **every** day. One nurse does not work 365 days. Count the days one nurse is actually available:
+
+- 365 days − 52 weekly offs − 30 days leave (casual, earned, sick) − 10 public holidays = **273 working days**
+- Relief factor = 365 ÷ 273 = **1.34**
+
+### Step 5 – posts required
+14 × 1.34 = 18.8 → **19 nursing posts** for this ward, plus the in-charge.
+
+**The relief factor is where establishments are quietly under-built.** A ward sanctioned for exactly the number on duty is a ward permanently short, because somebody is always on leave. When you present a staffing case, show the relief factor explicitly: it is the part managers most often have not seen.
+
+## 4. Staffing norms
+A **norm** is a published ratio used for sanctioning posts. Norms are a floor for planning, not a ceiling for safety, and they do not replace the calculation above — they cross-check it.
+
+How to use a norm properly:
+- Find **which** norm applies to your facility type (teaching or non-teaching, public or private, level of facility).
+- Check whether the ratio is **per shift** or **for the full 24 hours including relief** — this single ambiguity causes most arguments about staffing, because the two readings differ roughly threefold.
+- Check whether it counts **beds** or **patients**, and whether the in-charge is included.
+- Compare the norm with your acuity calculation. If the calculation is higher, document both and escalate the difference in writing.
+
+> In India: staffing ratios for nursing are commonly quoted from the nursing regulator's norms, with a much richer ratio for intensive care than for general wards, and a separate provision for a sister or in-charge per ward unit. The Indian Public Health Standards set staff numbers for each level of public facility, and NABH standards require a documented, acuity-based staffing plan for accredited hospitals. These figures have been revised more than once and differ between teaching and non-teaching institutions, so look up the current text that applies to your own facility rather than quoting a remembered ratio. Whatever the norm says, the safe number is the one your own acuity calculation and incident data support.
+
+## 5. Preparing the duty roster
+A roster is a safety document, not a convenience document.
+
+### Principles
+| Principle | Why |
+|---|---|
+| **Published in advance** | At least two to four weeks; staff have lives and will swap behind your back otherwise |
+| **Adequate rest between shifts** | A nurse coming off nights onto a morning is a hazard |
+| **Limited consecutive nights** | Fatigue accumulates; build in recovery days after a night block |
+| **A weekly off for everyone** | Non-negotiable, including in a crisis |
+| **Skill mix on every shift** | Never an all-new-staff shift, and never a night with no experienced nurse |
+| **A named person in charge of each shift** | Written on the roster, so there is never a doubt |
+| **Fair distribution** | Nights, weekends and festivals shared, visibly |
+| **Flexibility with a rule** | Swaps allowed, but only with the in-charge's written approval, so the skill mix is not destroyed |
+
+### Cyclic or variable?
+- A **cyclic roster** repeats a fixed pattern. It is predictable, fast to prepare, fair by construction, and easy to audit. It handles fluctuation badly.
+- A **variable roster** is written fresh each period to match expected workload and requests. It is responsive, and it is where favouritism, error and endless negotiation live.
+
+**Use a cyclic base and vary the margin.** Build the pattern, then adjust a few slots for known leave and known peaks. This is the single most useful practical habit in this unit.
+
+### Shift patterns
+| Pattern | For | Against |
+|---|---|---|
+| **Three 8-hour shifts** | Less fatigue; three handovers give three checks | More handovers, more staff-days, more travel |
+| **Two 12-hour shifts** | Fewer handovers, fewer travel days, staff often prefer it | Fatigue in the last hours; a sickness leaves a 12-hour hole; difficult with long commutes |
+
+Whichever is used, **the handover is where the risk sits** in the 8-hour pattern and **the eleventh hour** is where it sits in the 12-hour pattern. Manage the one you have.
+
+## 6. Leave planning
+- Know the **types** – casual, earned, sick, maternity, study, compensatory — and the rules and approving authority for each.
+- Keep a **leave register** and a **year plan**. Leave that is only ever granted reactively becomes a crisis every festival.
+- **Cap concurrent leave**: decide in advance how many may be away at once, and post the number.
+- **Cluster risk**: festivals, examinations and school holidays cluster requests. Ask for preferences early and publish the allocation.
+- **Sick leave is not a planning failure** — it is a planning input. Measure the actual absence rate and build it into the relief factor instead of pretending it is zero.
+- **Maternity leave is long and foreseeable.** A post should be covered from the start of it, not improvised in the last week.
+- Never let earned leave accumulate unusable. It looks like a saving and is a retention problem.
+
+## 7. Float and agency staff
+A float nurse moves between wards; an agency nurse comes from outside. Both carry a specific duty on you.
+
+**Before the shift starts:**
+1. **Verify registration** and the scope of what they may do.
+2. **Orient** them — layout, emergency trolley, fire exit, call bell, where drugs are kept, who is in charge, where the policies are. Fifteen minutes, every time, even if they came last week.
+3. **Allocate within competence.** Do not give the floating nurse the most complex patients because the regular staff know them — that is exactly backwards.
+4. **Never leave an agency or float nurse in charge of the shift.**
+5. **Name the regular nurse** who will supervise and be asked.
+6. **Record** who worked, in what role, under whose supervision.
+
+This is not bureaucracy. If an agency nurse harms a patient having been given an unsafe allocation with no orientation, **the allocation was the failure and the allocation was yours**. The five rights of delegation apply in full.
+
+**Reduce the need for them.** High agency use is a symptom: of an undersized establishment, a missing relief factor, or staff leaving. Track the spend and the hours and present them with the establishment case — managers who will not fund a post will often notice the agency bill.
+
+## Summary
+- Workload → acuity → nursing hours → posts. Never start from bed count.
+- Classify patients daily by the nurse who knows them, and watch the trend.
+- 112 hours ÷ 8 = 14 on duty; × a relief factor of about 1.34 = 19 posts. Show the relief factor explicitly.
+- Check whether a norm is per shift or for 24 hours before quoting it, and check the current text for your own facility type.
+- Publish the roster in advance, guarantee the weekly off, name the shift in-charge, and vary a cyclic base.
+- Orient, verify and supervise every float and agency nurse, and never put one in charge.
+
+=== Unit 3 – Materials & Equipment: Study Notes
+## What you will learn in this unit
+- Indent, consumption and reorder level, with the arithmetic
+- ABC and VED analysis, and the matrix that combines them
+- Linen management and loss control
+- Equipment inventory, maintenance and condemnation
+- Narcotics: the register, the count and the discrepancy
+- The emergency trolley check
+- Where wastage actually comes from
+
+> Why this matters to you: a ward that runs out of gloves at 2 a.m. did not run out at 2 a.m. It ran out three weeks earlier, when nobody looked at the consumption figure. Stock control is arithmetic done early, and it is one of the few parts of management where a ward in-charge gets the credit immediately.
+
+## 1. What the ward holds
+| Category | Examples | Control |
+|---|---|---|
+| **Drugs** | Ward stock, emergency drugs, narcotics | Register, expiry, storage, double-lock for narcotics |
+| **Consumables** | Gloves, syringes, cannulae, dressings, IV sets | Indent, bin card, stock register |
+| **Linen** | Sheets, draw sheets, gowns, pillow covers, blankets | Par level, exchange, condemnation |
+| **Equipment** | Monitors, pumps, suction, defibrillator, beds, wheelchairs | Inventory, maintenance, calibration |
+| **Stationery and forms** | Registers, charts, consent forms | Indent |
+| **Emergency trolley** | Drugs, airway, defibrillator | Sealed, checked, logged |
+
+## 2. Indent and reorder level
+**Average monthly consumption (AMC)** is the foundation. Take at least three months and average it; one month's figure is noise.
+
+- **Reorder level = (AMC ÷ 30 × lead time in days) + safety stock**
+
+### Worked example
+Gloves: AMC **3,000 pairs**. Lead time from indent to delivery **10 days**. Safety stock kept at **15 days** of consumption.
+
+- Daily consumption = 3,000 ÷ 30 = **100 pairs**
+- Lead-time need = 100 × 10 = **1,000**
+- Safety stock = 100 × 15 = **1,500**
+- **Reorder level = 1,000 + 1,500 = 2,500 pairs**
+
+So the indent goes up when stock falls to 2,500 — not when the last box is opened.
+
+**Safety stock is set by how badly the supply fails, not by how much you like to have.** If delivery has ever taken a month, 15 days of buffer is not enough, and the honest figure belongs in your stock policy.
+
+**Three habits that prevent almost every stock-out:**
+1. **Post the reorder level on the bin or shelf**, so any nurse can see it has been reached.
+2. **Indent on a fixed day**, every period, against consumption — not when somebody notices a gap.
+3. **Check consumption against the indent**. A line where consumption jumped 40% in a month is either a genuine change in case-mix or pilferage, and you want to know which.
+
+## 3. ABC and VED analysis
+Two different questions about the same store.
+
+**ABC – by annual money value**
+| Class | Roughly | Share of spend | Control |
+|---|---|---|---|
+| **A** | 10% of items | about 70% of value | Tight: frequent review, close count, senior approval |
+| **B** | 20% of items | about 20% of value | Moderate |
+| **C** | 70% of items | about 10% of value | Light: bulk order, simple bin control |
+
+**VED – by how badly it is needed**
+| Class | Meaning |
+|---|---|
+| **V – Vital** | Life is at risk without it: adrenaline, oxygen, suction, emergency drugs |
+| **E – Essential** | Care is seriously impaired without it: antibiotics, IV fluids, common consumables |
+| **D – Desirable** | Convenient; care continues without it |
+
+**The matrix matters more than either alone.** An item can be cheap and vital.
+
+| | V | E | D |
+|---|---|---|---|
+| **A** | Tightest control of all | Tight | Review the need at all |
+| **B** | Never allow a stock-out | Normal | Normal |
+| **C** | **Never allow a stock-out — and this is the box that gets forgotten** | Normal | Minimum effort |
+
+A CV item — cheap and vital, like adrenaline ampoules or an airway — costs almost nothing to over-stock and costs a life to run out of. Over-stock it deliberately.
+
+**Stock rotation is FEFO — first expiry, first out**, not first in first out. New stock goes behind, and the expiry date, not the delivery date, decides. Check expiries monthly and move anything within three months to the front with a marker.
+
+## 4. Linen management
+Linen is the item most often "lost" and least often counted.
+
+- **Par level** – the quantity a ward must hold to function. The working figure is usually about **three to five sets per bed**: one in use, one in the laundry, one in the ward store, plus a margin for soiling and for isolation cases. Set the number, write it down, and audit against it.
+- **Exchange** – clean issued against soiled returned, **counted by two people on both sides**, recorded and signed. Linen issued without a count will not be returned.
+- **Soiled linen** – handled minimally, never sorted at the bedside, never shaken, never placed on the floor. Bagged at the point of use, in the colour the policy specifies, with heavily soiled and infected linen in the designated bag.
+- **Condemnation** – torn and stained linen removed from circulation through a written condemnation procedure, not quietly discarded, or the loss looks like theft.
+- **Loss control** – the real routes are linen leaving with discharged patients, linen used as mop or cushion, and linen never returned from other departments. Count, record, and show the figure to staff. Published numbers change behaviour; lectures do not.
+
+## 5. Equipment
+### Inventory
+Every item: **name, make, model, serial number, date of purchase, warranty end, location, current status**. A ward without a serial-numbered inventory cannot prove what it has, cannot get anything repaired under warranty, and cannot account for a loss.
+
+### Maintenance
+| Type | What |
+|---|---|
+| **Preventive** | Scheduled servicing and calibration, whether or not anything is wrong |
+| **Breakdown** | Repair after failure, logged with the date reported and the date returned |
+| **Calibration** | Monitors, thermometers, glucometers, infusion pumps, weighing scales |
+| **User care** | Daily cleaning, charging, self-test, correct storage |
+
+Keep a **breakdown log** with date reported, date attended and date returned. This log is what wins the argument for replacement: "this pump has been out of service 62 days this year" is an argument; "the pumps are always breaking" is not.
+
+**The rule that matters most:** faulty equipment is **removed from service and labelled**, not left in place with a note or a piece of tape. Equipment left on the ward will be used by somebody who did not see the note — on a night shift, in a hurry, on the sickest patient.
+
+Also your responsibility: **nobody uses equipment they have not been trained on**, the training is recorded, and a new device does not enter the ward without training being arranged first.
+
+### Condemnation
+Obsolete, unrepairable or unsafe equipment goes through the written condemnation route — inspection, certificate, approval, removal from the inventory, disposal. Until then it stays on your inventory and you are answerable for it. Dead equipment stored on a ward also occupies space you need.
+
+## 6. Narcotics and controlled drugs
+These are separate, and the rules are not negotiable:
+
+1. **Double-locked cupboard**, in a secure place, with the key held by the nurse in charge of the shift and handed over by name.
+2. **A dedicated register** with a **running balance** for each drug, written in ink, not pencil, never overwritten.
+3. **Count at every shift change, by the outgoing and incoming nurse together**, both signing.
+4. **Every dose recorded** at the time of administration, with the patient, prescription, amount given and amount wasted.
+5. **Wastage witnessed and co-signed** by a second nurse, never disposed of alone.
+6. **Empty ampoules retained** for verification where the policy requires it.
+7. **Any discrepancy is reported immediately**, in writing, however small. A discrepancy held back overnight in the hope that it resolves becomes a far worse problem than the discrepancy.
+
+> In India: narcotic and psychotropic substances are governed by the Narcotic Drugs and Psychotropic Substances Act, 1985 and the rules made under it, including the Essential Narcotic Drugs provisions introduced by the 2014 amendment to ease medical access to morphine. Certain other medicines carry their own record-keeping duties under the Drugs and Cosmetics Act schedules, notably the Schedule H1 register and Schedule X requirements. Check your State's current rules and your hospital policy for the exact register format, retention period and who may hold the key.
+
+## 7. The emergency trolley
+A crash trolley is only as good as its last check.
+
+| Feature | Standard |
+|---|---|
+| **Contents list** | Fixed, displayed on the trolley, arranged the same way in every ward in the hospital |
+| **Seal** | Tamper-evident numbered seal, so an unbroken seal proves it is untouched |
+| **Check** | At a defined interval — commonly every shift or daily — **and immediately after every use** |
+| **Log** | Signed and dated, with the seal number recorded |
+| **Drugs** | Correct, in date, nothing missing, earliest expiry noted |
+| **Defibrillator** | Self-test passed, charged, **pads or gel present and in date**, cable intact |
+| **Airway** | Laryngoscope working with a spare bulb and battery, tubes of the full size range, bag-valve-mask, suction catheters |
+| **Oxygen and suction** | Cylinder level adequate, regulator present, suction working |
+| **Mobility** | Trolley not blocked, wheels work, path clear |
+
+**A trolley that has never been checked is worse than no trolley**, because people rely on it. The commonest failures found on audit are a flat defibrillator battery, missing or expired pads, and a laryngoscope bulb that does not light — all invisible unless somebody actually switches them on. **Check by operating, not by looking.**
+
+## 8. Wastage control
+Where it really comes from:
+
+| Source | Countermeasure |
+|---|---|
+| **Expiry** | FEFO, monthly expiry check, move near-expiry to the front, redistribute rather than discard |
+| **Over-indent and hoarding** | Indent against consumption; discourage private ward caches; audit cupboards |
+| **Poor storage** | Correct temperature, cold chain monitored, nothing on the floor, nothing in sunlight |
+| **Opening more than needed** | Open the sterile pack you need, not the largest one; teach it, do not assume it |
+| **Linen loss** | Count on both sides, publish the figure |
+| **Equipment misuse** | Training, user care, reporting small faults early |
+| **Untracked issue** | Everything issued is recorded, including to other wards |
+
+**Make cost visible.** Most staff have no idea what a dressing pack, a cannula or a set of linen costs. A small card on the shelf showing the unit cost of the items on it changes consumption more than any memo, and it does it without blaming anyone.
+
+Note the balance: waste control must never become rationing of things patients need. The target is **expiry, hoarding and loss** — not gloves, not hand rub, not analgesia.
+
+## Summary
+- Reorder level = (AMC ÷ 30 × lead time) + safety stock. Post it on the shelf.
+- ABC is money; VED is need. The matrix matters, and the cheap-but-vital box is the one that gets forgotten.
+- Rotate FEFO, by expiry, not by delivery date.
+- Linen: par level about three to five sets per bed, counted by two people on both sides, condemned in writing.
+- Equipment: serial-numbered inventory, preventive maintenance, a breakdown log — and faulty items **removed and labelled**, never left on the ward.
+- Narcotics: double lock, running-balance register, two-nurse count every shift, witnessed wastage, **immediate report of any discrepancy**.
+- The emergency trolley is checked by operating it, sealed, and logged.
+
+=== Unit 4 – Ward Records: Study Notes
+## What you will learn in this unit
+- Why ward records exist and who reads them
+- The daily census, and the formula that balances it
+- The registers a ward keeps
+- Incident reports, and where they must not go
+- Structured handover
+- Audit records and retention
+
+> Why this matters to you: your records are read by four different audiences — the next nurse, the management, the auditor and, eventually, sometimes a court. A record that satisfies the first three and fails the fourth is the one that will be read most carefully.
+
+## 1. Why records
+| Audience | What they need from it |
+|---|---|
+| **The next nurse** | Continuity — what was done, what is pending, what to watch |
+| **Management** | Census, workload, stock, staffing, incidents |
+| **The auditor and the accreditor** | Evidence that the process was followed |
+| **The court or the Council** | Proof of what happened, years later |
+
+The rule from the legal side of nursing applies in full here: **not recorded, not done.** Write contemporaneously, factually, legibly, signed, with the time in 24-hour format. Correct an error with a **single line through it so the original stays readable**, then the correction, signed and dated — never fluid, never erasure, never a torn-out page, never a back-dated entry.
+
+## 2. The daily census
+The census is the ward's basic statistic and the input to every other figure.
+
+- **Ending census = beginning census + admissions + transfers in − discharges − deaths − transfers out**
+
+Taken at a fixed hour — usually **midnight** — and it **must balance**. When it does not, something real is wrong: a transfer not recorded, a discharge not entered, or a patient nobody has accounted for. Never "adjust" a census to make it balance. Find the missing movement.
+
+### Worked example
+Beginning census 26; admissions 7; transfers in 1; discharges 6; deaths 1; transfers out 2.
+26 + 7 + 1 − 6 − 1 − 2 = **25**.
+
+Two points that catch people out:
+- A patient **admitted and discharged the same day** never appears in the midnight census, so the ward's work on them is invisible unless these cases are counted separately. Count them.
+- **Inpatient days** for the month are the sum of the daily midnight censuses. That is the number that feeds occupancy, ALOS and everything in Unit 1.
+
+## 3. The registers
+Exact names vary; the functions do not.
+
+| Register | Holds |
+|---|---|
+| **Admission and discharge** | Every movement, with times |
+| **Census / daily statistics** | The midnight count and the month's totals |
+| **Birth and death** | Statutory reporting, with the legally required particulars |
+| **Narcotics / controlled drugs** | Running balance, dose by dose, two signatures |
+| **Treatment and procedure** | What was done, by whom, when |
+| **Transfusion** | Unit number, group, cross-match, start and end time, reactions |
+| **Specimen dispatch** | What was sent, when, by whom, result received |
+| **Equipment breakdown** | Reported, attended, returned |
+| **Linen** | Issued and returned, signed both sides |
+| **Indent and stock** | Consumption, balance, reorder |
+| **Duty roster and attendance** | Who was actually on duty — the first thing asked for after any incident |
+| **Biomedical waste handover** | Category, weight, to whom, when |
+| **Referral and transfer** | Reason, receiving unit, receiving person, time |
+| **Complaints** | Complaint, action, outcome, date closed |
+| **Visitors / attendants** | Where policy requires it |
+
+**Keep fewer registers, better.** A ward with twenty half-filled registers and no census that balances is worse off than one with eight that are complete. When you inherit a ward, audit which registers are actually required and actually used, and stop the rest in writing rather than letting them rot.
+
+## 4. Incident reports
+An incident is **any event that harmed a patient, visitor or staff member, or could have.** Near-misses count, and are the cheapest lessons available.
+
+Rules:
+1. **Factual.** What happened, when, who was present, what was done, who was informed. No blame, no opinion, no speculation about cause.
+2. **Prompt** — within the period your policy sets, normally the same shift.
+3. **Not in the patient's notes.** The clinical facts of what happened to the patient go in the clinical record, in the usual way. The incident form is a separate management record. **Do not write "incident form filed" in the clinical notes.**
+4. **Evidence preserved** — the vial, the ampoule, the giving set, the device, the packaging, the batch number.
+5. **Nothing already written is altered.**
+6. **Aggregated and analysed**, with a change made and fed back to the staff who reported.
+
+A manager who punishes the honest report of a slip will not hear about the next one until a patient is harmed. Distinguish **human error** (console, fix the system), **at-risk behaviour** (coach, and remove the reason for the drift) and **recklessness** (discipline) — and act differently on each, visibly.
+
+**The number to watch is the reporting rate.** A ward reporting nothing is not a safe ward; it is a silent one. A sudden rise in reports after you arrive is usually a success, not a decline.
+
+## 5. Handover
+Handover is the highest-risk five minutes in the shift. Structure it.
+
+**A structured format — SBAR or ISBAR — keeps it complete:**
+- **I**dentify: who you are, who the patient is (name, bed, identification number)
+- **S**ituation: why they are here, current status
+- **B**ackground: relevant history, allergies, significant events this shift
+- **A**ssessment: observations, trends, risk scores, your concern
+- **R**ecommendation: what needs doing, by when, by whom
+
+**What must be handed over for the ward, not just per patient:**
+- The **named at-risk patients** — falls risk, deteriorating, confused, suicide risk, absconding risk, isolation
+- **Pending results** and who is chasing them
+- **Pending procedures, consents and pre-operative preparation**
+- **Drugs due**, especially time-critical ones and anything delayed
+- **Equipment out of service** and the emergency trolley status
+- **Staffing for the next shift**, gaps included
+- **Expected admissions, discharges and transfers**
+- **Families needing to be spoken to**
+
+**Practical rules:**
+- Handover happens **in a protected slot** — not while answering the phone, not while a round is going on.
+- **Bedside handover** for at-risk patients lets you both see the patient, check the drip, the catheter and the identification band, and lets the patient correct you. Keep voices low and keep the detail that should not be said in front of the patient for the station.
+- The verbal handover is **supported by the written record**, never a substitute for it.
+- **Handover sheets carry patient data.** They are not left on trolleys, not taken home, not photographed, and are **disposed of in confidential waste** at the end of the shift.
+
+## 6. Audit records and retention
+- An **audit trail** is the evidence that a check happened: who checked, when, what they found, what was done. A check with no record did not happen as far as any auditor is concerned.
+- **Retention** follows your state rules, hospital policy and accreditation standard — commonly several years for adults and, for children, well past the age of majority.
+- **A record that is or may be in dispute is never destroyed**, whatever the retention period says.
+- **Electronic records**: never share a login, never leave a session open, never open a record you have no care reason to see. The audit log records every access, and browsing a colleague's or a well-known patient's record is a disciplinary matter everywhere.
+- **Confidentiality**: records are released only to those entitled. A patient's own request for a copy is a right, routed through the proper channel — not refused at the ward, and not handed over informally either.
+
+## Summary
+- Write contemporaneously, factually, signed and timed; correct with a single line, signed and dated.
+- The census must balance: beginning + admissions + transfers in − discharges − deaths − transfers out. Never adjust it; find the missing movement.
+- Count same-day admissions separately, or that work is invisible.
+- Keep fewer registers, complete, rather than many half-filled.
+- Incident reports are factual, prompt, aggregated — and **never part of the patient's clinical notes**.
+- Hand over with a structure, in a protected slot, covering at-risk patients, pending results, drugs due and equipment; destroy the sheet securely.
+- A low incident-reporting rate is a warning, not an achievement.
+
+=== Unit 5 – Safety & Quality in the Ward: Study Notes
+## What you will learn in this unit
+- The nurse manager's role in quality
+- Falls and pressure injuries: assessment, prevention, and the rates
+- Medication safety in the ward
+- Infection indicators and how to count device-days
+- Patient satisfaction and complaints
+- How to run a ward audit that actually changes something
+
+> Why this matters to you: quality on a ward is not a department's job. Every indicator in this unit is produced by what nurses do at the bedside and recorded by the nurse in charge. If you can measure four or five of them honestly and act on them, you are doing quality management, whatever it is called locally.
+
+## 1. The manager's quality role
+Use the classic three-part frame to know what you are looking at:
+
+| | Means | Ward example |
+|---|---|---|
+| **Structure** | What you have | Staff numbers, skill mix, equipment, layout, policies |
+| **Process** | What you do | Hand hygiene, risk assessment, drug administration, handover |
+| **Outcome** | What happens to patients | Falls, pressure injuries, infections, satisfaction, mortality |
+
+Outcomes are what matter, but they are slow, rare and confounded. **Process measures change first and are where a ward in-charge gets leverage** — hand-hygiene compliance will move in a month; the infection rate takes a year to prove it moved.
+
+## 2. Falls
+**Assess on admission, and again after any change** — a new sedative, a new catheter, a fall, post-operatively, after a transfer. A risk score done once on admission and never repeated is a box ticked, not a safety measure.
+
+**High risk includes:** previous fall, age, confusion or delirium, sedatives, antihypertensives and diuretics, postural drop, visual impairment, weakness and unsteady gait, urinary urgency or a catheter, unfamiliar surroundings, footwear.
+
+**Interventions are multifactorial — a single measure does little:**
+- **Bed at the lowest height**, brakes on, **call bell within reach and answered**
+- Essential items within reach: water, spectacles, walking aid, urinal
+- Floors dry, path clear, lighting adequate including at night
+- Assisted and scheduled toileting for those with urgency — most inpatient falls happen on the way to the toilet
+- Appropriate footwear, never loose slippers or bare wet feet
+- Review the medicines with the clinician
+- Close observation or relocation near the station for the highest risk
+- **Bed rails only after a documented decision** — they convert a fall from bed height into a fall from rail height and can cause entrapment
+
+**After a fall:** do not move the patient until injury is assessed; check vital signs and neurological status, especially in anyone on an anticoagulant; inform the clinician and the family; record factually; complete the incident form; **re-assess the risk and change the plan**. A fall that changes nothing in the care plan will be followed by another.
+
+- **Fall rate = (number of falls ÷ patient-days) × 1000**
+**Example:** 3 falls in a month with 765 patient-days → (3 ÷ 765) × 1000 = **3.9 falls per 1000 patient-days**.
+
+## 3. Pressure injuries
+**Assess risk on admission and regularly** with a recognised tool (Braden, Waterlow or the one your hospital uses), and **inspect the skin** — the tool does not replace looking.
+
+**The prevention bundle**, remembered as SSKIN:
+- **S**urface: the right mattress or cushion for the risk
+- **S**kin inspection: at every repositioning, at the pressure points
+- **K**eep moving: repositioning on a schedule the patient can tolerate, with the heels offloaded
+- **I**ncontinence and moisture: clean, dry, barrier protection
+- **N**utrition and hydration: protein and fluid, with a dietitian referral where needed
+
+Pressure injuries are **staged** by depth, from non-blanching erythema of intact skin through to full-thickness loss exposing bone, tendon or muscle, with additional categories for unstageable and deep-tissue injury. Learn your institution's classification and use it consistently — inconsistent staging makes the rate meaningless.
+
+- **Pressure injury incidence (%) = (new injuries developing in the ward ÷ patients at risk) × 100**
+
+**Distinguish incidence from prevalence, and present-on-admission from ward-acquired.** A ward receiving many injuries from elsewhere looks bad on prevalence and may be performing well. **Record the skin condition on admission** — it protects the patient, it protects the ward, and without it you cannot tell the two apart.
+
+## 4. Medication safety
+| Defence | Practice |
+|---|---|
+| **The rights** | Right patient, drug, dose, route, time — plus documentation, reason, response, education, and the right to refuse |
+| **Identification** | Two identifiers, checked against the band, **never the bed number** |
+| **High-alert medicines** | Insulin, heparin and anticoagulants, concentrated potassium, opioids, chemotherapy, neuromuscular blockers. Stored apart, labelled, **independent double-check** |
+| **Look-alike, sound-alike** | Separated on the shelf, tall-man lettering, a posted list of the pairs that exist in your own ward |
+| **Concentrated electrolytes** | Concentrated potassium chloride not held as loose ward stock |
+| **Verbal orders** | Only in genuine emergency where policy permits: **written down, read back, confirmed, countersigned** within the policy period |
+| **Reconciliation** | At admission, at every transfer, and at discharge — the three points where medicines are lost or duplicated |
+| **Allergy** | Recorded, on the chart and the band, checked before every administration |
+| **Labelling** | Every prepared syringe and infusion labelled — drug, strength, diluent, time, nurse |
+| **Reporting** | Errors and near-misses reported without blame; adverse reactions reported to pharmacovigilance |
+
+- **Medication error rate = (reported errors ÷ doses administered) × 1000**
+Use it **only as a trend for your own ward**, and never to compare wards or to judge a nurse. The figure measures reporting as much as it measures error, so a ward with a rising rate and a falling harm rate is usually improving. Comparing it between wards rewards silence.
+
+## 5. Infection indicators
+Hand hygiene first, because it is the cheapest and the most audited:
+
+- **Hand-hygiene compliance (%) = (hand-hygiene actions ÷ opportunities observed) × 100**
+Counted against the **five moments** — before touching a patient, before a clean or aseptic procedure, after body-fluid exposure risk, after touching a patient, after touching the patient's surroundings. Observe real opportunities; do not ask people whether they comply.
+
+Device-associated rates, which every accreditation system asks for:
+
+- **Device-associated rate = (infections ÷ device-days) × 1000**
+**Device-days** are counted by recording, once a day at a fixed hour, how many patients have that device in place, and summing across the month. This is a nursing count and it is the part most often done wrongly — a wrong denominator makes the rate meaningless in either direction.
+
+The ward's levers are the same three every time: **insert only when needed, maintain aseptically, and remove as early as possible.** A daily "does this patient still need this catheter or line?" question at the round removes more infections than any product.
+
+**Segregation of biomedical waste at the bedside is a nursing duty**, by the colour coding your rules prescribe, with the handover weighed and recorded. Sharps are never recapped and go into the puncture-proof container at the point of use.
+
+## 6. Patient satisfaction and complaints
+Satisfaction is driven far more by **communication, waiting and dignity** than by clinical outcome. Patients rarely judge your clinical decisions; they always judge whether anyone explained, whether the call bell was answered, and whether they were treated with respect.
+
+**What a ward in-charge can actually do:**
+- **Intentional rounding** — a nurse visits each patient on a schedule, asking about pain, position, toileting and personal needs, whether or not the bell has rung. It reduces bell calls and falls together.
+- **Answer the call bell fast, and measure how fast.** It is the single most cited complaint everywhere.
+- **Introduce yourself and say who is in charge.** Patients who do not know who is caring for them feel unsafe.
+- **Explain waits** before being asked. A wait explained is a fraction as long.
+- **Privacy** — curtains fully drawn, voices lowered, a female attendant present where required, nothing discussed in the corridor.
+- **Speak to the family once a day**, at a predictable time, rather than whenever they catch someone.
+
+**Complaints:** receive them without defensiveness, record them, acknowledge quickly, investigate factually, tell the complainant the outcome, and close the loop with a change. A complaint closed with an explanation and no change will come back. And take the pattern seriously — three complaints about the same night shift is data, not bad luck.
+
+## 7. Running a ward audit
+An audit is a cycle, not an inspection.
+
+| Step | What you do |
+|---|---|
+| **1. Choose** | One topic that matters and that you can change |
+| **2. Set the standard** | From a policy or guideline, stated as a measurable number |
+| **3. Build the tool** | A short checklist, unambiguous, same for every observer |
+| **4. Sample** | Enough to be fair, at varied times — including nights and Sundays |
+| **5. Observe** | What happens, not what the register says happened |
+| **6. Score and analyse** | Against the standard, by item, so you know which step fails |
+| **7. Feed back** | To the whole team, as numbers and not as names |
+| **8. Act** | One or two changes, with an owner and a date |
+| **9. Re-audit** | At a set interval — **this is the step that makes it an audit** |
+
+**Without step 9 it is not an audit, it is paperwork.** The commonest failure in ward quality work is a well-run first audit, an action plan, and no re-audit — after which nobody believes the next one.
+
+**Audits worth running on any ward:** nursing documentation, hand hygiene, medication administration and storage, the emergency trolley, the environment and safety walk, linen and stock, falls and pressure-injury risk assessment completion, patient identification band presence, and call-bell response time.
+
+### A compact ward dashboard
+| Indicator | Formula |
+|---|---|
+| Bed occupancy rate | (Inpatient days ÷ (beds × days)) × 100 |
+| Average length of stay | Inpatient days ÷ discharges |
+| Fall rate | (Falls ÷ patient-days) × 1000 |
+| Pressure injury incidence | (New ward-acquired injuries ÷ patients at risk) × 100 |
+| Hand-hygiene compliance | (Actions ÷ opportunities) × 100 |
+| Device-associated infection rate | (Infections ÷ device-days) × 1000 |
+| Medication error rate | (Reported errors ÷ doses) × 1000 |
+| Incident reporting rate | Reports ÷ patient-days (watch it rise) |
+| Nursing hours per patient day | Total nursing hours ÷ patient-days |
+| Staff absence rate | Days absent ÷ days rostered |
+
+Six of these, measured honestly every month and displayed where the staff can see them, will do more for a ward than twenty measured once for an inspection.
+
+## 8. Escalation
+When the ward cannot deliver safe care — staffing, equipment, crowding, a broken process — **escalate in writing, every time, and keep a copy.** "Informed the Nursing Superintendent in writing on 4 March that the night shift is running two nurses short for 38 patients" is a record that changes decisions and that protects the patient and you. A verbal complaint in a corridor does neither, and leaves no evidence that you raised it at all.
+
+## Summary
+- Structure, process, outcome — process measures move first and are your leverage.
+- Falls: reassess after every change, intervene on several fronts at once, bed rails only by documented decision; rate per 1000 patient-days.
+- Pressure injuries: SSKIN, consistent staging, and **record the skin on admission** so ward-acquired can be told from present-on-admission.
+- Medication: two identifiers and never the bed number, independent double-check for high-alert drugs, reconciliation at all three points, read-back for any verbal order.
+- Count device-days properly or the infection rate means nothing.
+- Satisfaction is communication, waiting and dignity; rounding and a fast call bell move it most.
+- An audit without a re-audit is paperwork.
+- Escalate in writing, and keep the copy.
+
+=== Practical Guide – Ward Management & Staffing
+Items marked ★ are the core competencies you must be able to perform and be assessed on. The rest you should be able to explain or demonstrate when asked.
+
+## 1. Duty roster preparation
+- ★ Classifies the ward's patients by acuity and converts the mix into **total nursing hours per day**.
+- ★ Calculates **nurses on duty per 24 hours**, distributes them across morning, evening and night, and shows the working.
+- ★ Applies a **relief / leave factor** from the actual available working days, and states the establishment that results.
+- ★ Prepares a **four-week cyclic roster** for the ward that gives every nurse a weekly off, adequate rest after a night block, a workable skill mix on every shift, and **a named person in charge of each shift**.
+- ★ Publishes the roster in advance and records every swap with written approval.
+- Plans annual leave for the year, caps concurrent leave, and handles a festival cluster fairly.
+- Orients a float or agency nurse, verifies registration and scope, allocates within competence, names the supervising nurse, and **does not place them in charge**.
+- Escalates a staffing shortfall in writing, with the calculation attached, and keeps a copy.
+- States whether a quoted staffing norm is per shift or per 24 hours before using it.
+
+## 2. Indent and stock audit
+- ★ Calculates **average monthly consumption** from at least three months and computes the **reorder level** = (AMC ÷ 30 × lead time) + safety stock.
+- ★ Raises an indent against consumption on a fixed day, not in response to a gap.
+- ★ Conducts a **physical stock verification** against the stock register and bin cards, and investigates rather than writes off a discrepancy.
+- ★ Applies **FEFO**, checks expiries monthly, and moves near-expiry stock forward.
+- ★ Classifies the ward's items by **ABC and VED**, and identifies the cheap-but-vital items that must never run out.
+- Sets and audits a **linen par level**, runs a two-person counted exchange, and processes condemnation in writing.
+- Identifies the ward's real sources of wastage and applies a countermeasure to each.
+- Makes unit costs visible to staff without turning it into rationing of what patients need.
+
+## 3. Emergency trolley check
+- ★ Performs a **full trolley check against the contents list**, recording the seal number, and signs the log.
+- ★ Checks the **defibrillator by operating it** — self-test, charge, pads present and in date, cables intact.
+- ★ Checks the **airway equipment by operating it** — laryngoscope lights, spare bulb and battery, full size range of tubes, bag-valve-mask, working suction.
+- ★ Verifies every drug is present and in date, and records the earliest expiry.
+- ★ Restocks and **re-seals immediately after any use**, and records it.
+- Keeps the trolley unblocked with a clear path, and confirms the layout matches other wards in the hospital.
+- States why an unchecked trolley is more dangerous than no trolley.
+
+## 4. Ward safety audit
+- ★ Builds a short, unambiguous **safety audit tool** from the hospital's own policy and uses it at varied times, nights included.
+- ★ Audits **hand-hygiene compliance** by observing the five moments and calculating the percentage from actions ÷ opportunities.
+- ★ Audits **patient identification bands, falls risk assessment completion and pressure-injury risk assessment completion**.
+- ★ Checks the environment: floors, lighting, clear paths, bed brakes and height, call bells within reach **and answered**, fire exits clear, waste segregation correct, sharps containers not overfilled.
+- ★ Feeds results back **as numbers, not names**, agrees one or two actions with an owner and a date, and **sets the re-audit date**.
+- Calculates the ward's fall rate, pressure-injury incidence and a device-associated infection rate with the correct denominator.
+- Runs a post-fall response correctly, including the anticoagulant check and the revised care plan.
+- Distinguishes human error, at-risk behaviour and recklessness in an incident, and responds to each differently.
+
+## 5. Ward organisation and bed management
+- ★ Calculates **occupancy, ALOS, turnover rate and turnover interval** for the ward and explains what they mean together.
+- ★ Identifies a long turnover interval as a cleaning and portering problem rather than a bed shortage.
+- Writes and displays a ward routine built around handover, drug rounds, meals, doctors' rounds and observations.
+- Maintains clean-to-dirty zoning, separate clean and soiled trolleys, and a one-way route for waste and soiled linen.
+- Runs an admission correctly: identification band, orientation, risk assessments, allergy and medicine history, belongings.
+- Runs a discharge that begins at admission and ends with the bed declared ready.
+- Removes and **labels** faulty equipment instead of leaving it in service with a note, and maintains the breakdown log.
+- Maintains the narcotics register with a two-nurse shift count and reports any discrepancy immediately.
+
+## 6. Records and handover
+- ★ Compiles the **daily census so that it balances**, and traces the missing movement when it does not.
+- ★ Gives and receives a **structured handover (SBAR/ISBAR)** in a protected slot, covering at-risk patients, pending results, drugs due, equipment status and next-shift staffing.
+- ★ Writes a factual **incident report**, keeps it out of the clinical record, and preserves the physical evidence.
+- ★ Corrects a record error with a single line, correction, signature and date.
+- Sums the daily censuses into inpatient days and counts same-day admissions separately.
+- Disposes of handover sheets in confidential waste, and never shares an electronic login.
+- Reviews which registers the ward genuinely needs and stops the rest in writing.
+
+## Self-check: am I ready?
+- I can turn my ward's patient mix into a staff number and show every step of the arithmetic, including the relief factor.
+- My roster names who is in charge of each shift, and nobody loses their weekly off when we are short.
+- I know my ward's reorder level for the five items we use most, and they are written where the staff can see them.
+- I check the emergency trolley by switching things on, not by looking at them.
+- My census balances, and when it does not I find the movement instead of adjusting the number.
+- I could show a month's figures for falls, hand hygiene and one more indicator, and say what I changed because of them.
+- When this ward cannot give safe care, I put it in writing and keep the copy.

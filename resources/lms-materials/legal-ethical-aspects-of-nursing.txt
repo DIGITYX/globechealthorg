@@ -1,0 +1,610 @@
+SUBJECT: Legal & Ethical Aspects of Nursing
+
+=== Unit 1 – Ethics in Nursing: Study Notes
+## What you will learn in this unit
+- The difference between ethics, law and professional etiquette
+- The four principles, and what they look like on a ward
+- Veracity, fidelity, confidentiality and advocacy
+- Professional codes of conduct
+- A usable method for working through an ethical dilemma
+- The dilemmas nurses actually meet
+
+> Why this matters to you: almost every legal case against a nurse begins as an ethical failure that nobody corrected – a consent not properly taken, a record not written, a concern not escalated, a patient not told the truth. Ethics is not the soft part of this subject. It is the early-warning system for the legal part.
+
+## 1. Ethics, law and etiquette
+| | What it is | If you breach it |
+|---|---|---|
+| **Ethics** | What is *right* – the moral standards of the profession | Professional and personal censure; may lead to disciplinary action |
+| **Law** | What is *required* – rules the state enforces | Civil liability, criminal prosecution, loss of registration |
+| **Etiquette** | Customary courtesy between professionals | Strained relationships; no formal penalty |
+
+The three usually agree. When they do not – and they sometimes do not – **the law sets the floor, not the ceiling**. Something can be perfectly legal and still wrong. A nurse who does only what the law strictly compels is not practising well.
+
+## 2. The four principles
+These four carry most of the weight in practical bioethics.
+
+| Principle | Meaning | On the ward |
+|---|---|---|
+| **Autonomy** | The patient's right to decide for themselves | Informed consent; the right to **refuse** treatment; privacy; truthful information |
+| **Beneficence** | Act for the patient's good | Relieve pain, prevent pressure sores, advocate for a treatment the patient needs |
+| **Non-maleficence** | *Primum non nocere* – first, do no harm | Safe drug administration, infection control, not attempting a skill you lack |
+| **Justice** | Fairness in the distribution of care | The same standard for the paying and the non-paying patient; fair allocation of a scarce bed or ventilator |
+
+**Autonomy is the one most often overridden in practice**, usually with good intentions. A competent adult may refuse treatment that you are certain will help them – and that refusal must be respected, recorded, and reported to the clinician, not quietly ignored or worked around. Telling a family and not the patient; getting a husband's signature for a competent woman's procedure; holding a patient down "for their own good" – all are autonomy failures, and all are common.
+
+**Non-maleficence has a clause nurses underestimate: do not attempt what you are not competent to do.** Accepting a task beyond your training because you were told to is not obedience; it is a breach.
+
+## 3. Four more that matter daily
+| Principle | Meaning |
+|---|---|
+| **Veracity** | Truthfulness. Do not lie to patients, and do not falsify records |
+| **Fidelity** | Keeping promises. If you say you will come back in ten minutes, come back |
+| **Confidentiality** | What you learn in care stays within the care team |
+| **Advocacy** | Speaking for the patient when they cannot speak for themselves |
+
+**Confidentiality is not absolute.** It yields where the law requires or clearly permits disclosure:
+- A court order or a statutory duty to report
+- **Notifiable diseases** under public health rules
+- **Mandatory reporting under POCSO** where a child has been sexually abused (Unit 4)
+- Serious risk of harm to the patient or an identifiable other person
+- Information shared with the treating team, which is not a breach
+
+Everyday breaches are rarely dramatic. They are **conversations in the lift, a handover sheet left on a trolley, a ward photograph on a phone, a WhatsApp group with a patient's report in it, a relative told "just the gist"**. Treat a patient's information as you would want your own treated.
+
+**Advocacy in practice** is mostly small and unglamorous: telephoning again about a patient whose pain has not been reviewed; saying "I don't think this patient understood what they signed"; asking for an interpreter; insisting a frightened patient be given five minutes.
+
+## 4. Professional codes
+- The **International Council of Nurses (ICN) Code of Ethics for Nurses** sets out the nurse's duties to patients, to practice, to the profession and to global health.
+- In India, the nursing regulator publishes a **Code of Ethics and a Code of Professional Conduct** for registered nurses and midwives, covering competence, accountability, relationships with patients and colleagues, and behaviour that brings the profession into disrepute.
+- Your **hospital's own policies** bind you as an employee, and tribunals will ask whether you followed them.
+
+A point worth fixing in your mind: **"I was following orders" is not a complete defence.** A registered nurse is an accountable professional. If an instruction is unsafe, unlawful, or beyond your competence, your duty is to question it, escalate it, and record that you did.
+
+## 5. Working through a dilemma
+A dilemma exists when two principles genuinely conflict and any choice gives something up. A usable method:
+
+1. **Get the facts.** Clinical facts, the patient's own wishes, who has legal authority, what the law and policy say. Many "dilemmas" dissolve once the facts are straight.
+2. **Name the conflict.** Which principles are pulling against each other? Usually autonomy against beneficence.
+3. **Identify who must decide.** Very often it is not you. Know whose decision it is.
+4. **List the options**, including doing nothing.
+5. **Weigh them** against the principles, the law, the code and the policy.
+6. **Consult** – senior nurse, clinician, ethics committee, the family where appropriate.
+7. **Act, and document** the reasoning, not just the action.
+8. **Review** what happened.
+
+Step 7 is what protects the patient and you. A decision with written reasoning can be defended; the same decision with nothing written looks arbitrary years later in a courtroom.
+
+## 6. Dilemmas nurses actually meet
+| Situation | The tension |
+|---|---|
+| The family asks you not to tell the patient they have cancer | Autonomy and veracity against the family's wish to protect |
+| A competent patient refuses surgery that would save their life | Autonomy against beneficence |
+| A patient cannot afford the treatment that is best for them | Justice against resources |
+| You are asked to witness a consent you believe was not understood | Veracity against hierarchy |
+| A colleague is practising unsafely | Loyalty against patient safety |
+| One ventilator, two patients | Justice |
+| A patient asks you to hide something from the doctor | Confidentiality against safety |
+| Staffing is so short that safe care is impossible | Beneficence against the system |
+
+On the first: in most settings the patient is the one with the right to know, and the family cannot lawfully require you to deceive a competent adult. The skill is not choosing between the patient and the family; it is finding how to tell the patient gently, at their pace, with the family present, and after asking the patient **how much they want to know**.
+
+On the last: a nurse who works a dangerously understaffed shift and says nothing carries some of the risk personally. **Report it in writing, every time.** A pattern of written reports changes staffing; verbal grumbling does not, and leaves no record that you raised it.
+
+## Summary
+- Law is the floor, not the ceiling.
+- Autonomy, beneficence, non-maleficence, justice – with autonomy the one most often quietly overridden.
+- Confidentiality yields to specific legal duties, but everyday breaches are casual, not dramatic.
+- "I was following orders" is not a defence for a registered professional.
+- Work dilemmas through a method, consult, and **document the reasoning**.
+
+=== Unit 2 – The Legal Framework for Nursing in India: Study Notes
+## What you will learn in this unit
+- How nursing is regulated, and what registration means
+- The Indian Nursing Council Act and the Commission Act that replaces it
+- Scope of practice, delegation and accountability
+- The branches of law that touch nursing
+- The renamed criminal statutes
+- Employment law a nurse manager must know
+
+> Why this matters to you: your registration is your licence to practise and your livelihood. Understanding what it permits, what it requires, and what can take it away is not optional knowledge for a nurse, and it is essential knowledge for anyone who supervises nurses.
+
+> **A standing caution for this whole unit:** Indian law in this area has changed substantially in recent years and continues to be implemented in stages. Treat every provision here as a teaching outline. **Before you rely on any of it in a real matter, check the current text of the Act and your State Council's and employer's current rules, and take proper advice.**
+
+## 1. Regulation of nursing
+| Body | Role |
+|---|---|
+| **State Nursing Councils** | **Register** nurses and midwives in that state; maintain the register; handle discipline; renew registration |
+| **The national regulator** | Sets minimum education standards, recognises qualifications, maintains a national register, prescribes codes of conduct |
+
+**Registration** is what makes you a *registered* nurse. Points that matter:
+- You may not practise as a registered nurse, or use the title, without it.
+- It must be **renewed** as your State Council requires; a lapsed registration means you are practising unregistered.
+- **Moving state** usually requires additional or reciprocal registration – check before you start work.
+- Registration can be **suspended or removed** for professional misconduct, criminal conviction, or obtaining registration by fraud. That is the profession's ultimate sanction and it is the reason conduct matters.
+
+## 2. The governing Acts
+- The **Indian Nursing Council Act, 1947** created the Indian Nursing Council and governed nursing education and registration for more than seventy years. Most of the machinery nurses deal with – State Councils, recognised qualifications, the register – grew under it.
+- The **National Nursing and Midwifery Commission Act, 2023** was enacted to replace it, creating a National Nursing and Midwifery Commission with autonomous boards for education, assessment, ethics and registration, a **national live register**, and provision for a common entry and licensing examination.
+- **The transition has been phased.** Depending on when and where you are reading this, the body you actually deal with may still be the Council machinery. **Check the position that applies to you rather than assuming.**
+
+Either way, the substance for a practising nurse is the same: a recognised qualification, a valid registration, practice within your competence, and adherence to the prescribed code of conduct.
+
+## 3. Scope of practice, delegation and accountability
+**Scope of practice** is what you are educated, competent and authorised to do. It has three parts and all three must be satisfied:
+1. **Educated** – you were taught it
+2. **Competent** – you can actually do it now, safely
+3. **Authorised** – your registration, your job description and your institution's policy permit it
+
+A procedure you learned five years ago and have never performed since is outside your scope today, whatever your certificate says.
+
+**Delegation** is a daily responsibility for anyone supervising. The rule: **you may delegate a task, but you cannot delegate accountability.** Before delegating, satisfy yourself of:
+
+| Check | Question |
+|---|---|
+| **Right task** | Is it delegable at all, or must a registered nurse do it? |
+| **Right person** | Is this person trained and competent for it? |
+| **Right circumstances** | Is the patient stable enough for this to be safe? |
+| **Right direction** | Have you given clear instructions and limits? |
+| **Right supervision** | Will you be available, and will you check? |
+
+If you delegate to someone you know is not competent, and the patient is harmed, **the failure is yours**. Equally, the person who accepts a task they know they cannot do safely is also at fault. Both can say no; both are accountable.
+
+**Four kinds of accountability** run at the same time:
+- To the **patient** – civil liability
+- To the **public** – criminal law
+- To the **profession** – your Council
+- To the **employer** – your contract and its disciplinary process
+
+One incident can trigger all four. They are separate processes with separate standards of proof and separate outcomes.
+
+## 4. Branches of law that touch nursing
+| Branch | What it does | Nursing example |
+|---|---|---|
+| **Civil / tort** | Compensates a wronged person | Negligence, battery, false imprisonment |
+| **Criminal** | Punishes offences against the state | Grossly negligent death, assault, theft of drugs, falsifying records |
+| **Contract** | Enforces agreements | Your employment terms, bond agreements |
+| **Constitutional** | Fundamental rights | **Article 21 – the right to life, which the Supreme Court has read to include the right to health and to emergency medical treatment** |
+| **Consumer** | Protects the recipient of a service | Deficiency in service claims |
+| **Statutory / regulatory** | Specific Acts and Rules | MTP, PCPNDT, POCSO, Mental Healthcare, bio-medical waste, and the rest of Unit 4 |
+
+A constitutional point that affects every casualty department: the Supreme Court has held that **a hospital – government or private – cannot refuse emergency treatment to save a life** for want of formalities, payment, or because the case is medico-legal. Police procedure follows treatment; it does not precede it.
+
+## 5. The renamed criminal statutes
+India replaced its three principal criminal statutes with effect from **1 July 2024**:
+
+| Old | New |
+|---|---|
+| Indian Penal Code, 1860 | **Bharatiya Nyaya Sanhita, 2023 (BNS)** |
+| Code of Criminal Procedure, 1973 | **Bharatiya Nagarik Suraksha Sanhita, 2023 (BNSS)** |
+| Indian Evidence Act, 1872 | **Bharatiya Sakshya Adhiniyam, 2023 (BSA)** |
+
+For nursing the practical points are:
+- Older textbooks, judgments, hospital policies and examination questions still cite **IPC section numbers**. Expect to meet both sets of references for years, and do not assume an old citation is an error.
+- The substance relevant to health workers is broadly carried forward: **causing death by a rash or negligent act**, grievous hurt, assault, wrongful restraint and confinement, and the duty to give information in certain cases.
+- **Acts already in force continue to apply** unless specifically amended.
+- **Always check the current section number before citing one** in a report, a statement or an examination answer.
+
+## 6. Employment law for the nurse manager
+| Area | Key point |
+|---|---|
+| **Contract of service** | Your appointment letter, job description, notice period and bond terms are legally enforceable both ways |
+| **Working hours and rest** | Governed by state rules and establishment legislation; persistent unsafe rostering is an institutional liability |
+| **Maternity benefit** | The Maternity Benefit Act provides paid leave (26 weeks for the first two children, subject to conditions) and other protections |
+| **Social security** | ESI and provident fund where applicable |
+| **POSH** | Every workplace with ten or more employees **must** have an Internal Committee – see Unit 4 |
+| **Disciplinary process** | Must follow natural justice: a clear charge, a chance to reply, an unbiased hearing, reasons given |
+| **Vicarious liability** | The employer is generally liable for an employee's negligence committed in the course of employment – **but the nurse remains personally liable too**, and the Council proceeds against the individual |
+
+**Vicarious liability is widely misunderstood by nurses**, who often believe the hospital "covers" them. The hospital may pay the compensation. It does not absorb your personal liability, it does not protect your registration, and it may itself proceed against you internally. **Professional indemnity insurance is worth having** and is inexpensive.
+
+## Summary
+- Registration is granted and removed by the State Council; renew it and never let it lapse.
+- The INC Act 1947 is being replaced by the National Nursing and Midwifery Commission Act, 2023, in stages – check the current position.
+- Scope of practice = educated **and** competent **and** authorised. All three.
+- You may delegate the task, never the accountability; five rights of delegation.
+- IPC, CrPC and the Evidence Act became the BNS, BNSS and BSA from 1 July 2024; both sets of citations will circulate for years.
+- Vicarious liability does not remove your personal liability or protect your registration.
+
+=== Unit 3 – Negligence, Liability and Consent: Study Notes
+## What you will learn in this unit
+- What negligence means in law, and its four elements
+- The standard a nurse is judged against
+- Civil, criminal and consumer routes
+- Consent: valid, informed, implied, and who may give it
+- Assault, battery and false imprisonment
+- The specific acts and omissions that generate nursing claims
+
+> Why this matters to you: most nurses who face a claim did not do something dramatic. They gave the wrong drug because they did not check, let a confused patient fall because the rails were down, or failed to report a deteriorating observation. These are ordinary lapses in ordinary shifts, and they are preventable by habit.
+
+## 1. Negligence – the four elements
+A claim in negligence must establish all four. If any one fails, the claim fails.
+
+| Element | Meaning | Example |
+|---|---|---|
+| **1. Duty of care** | A legal obligation to take care of this person | Established the moment you accept a patient into your care |
+| **2. Breach of duty** | You fell below the standard of a reasonably competent nurse | Gave a drug without checking the five rights |
+| **3. Causation** | The breach **caused** the harm | The wrong drug caused the reaction |
+| **4. Damage** | Actual harm resulted | Injury, extended stay, death, loss |
+
+**Causation is where many claims fail**, and it is worth understanding. If a patient would have suffered the same harm anyway, a breach does not create liability. That is a legal technicality, not a moral excuse – the breach was still wrong.
+
+## 2. The standard you are judged against
+You are judged against **the reasonably competent practitioner of your own profession and level**, not against a specialist and not against perfection. The **Bolam** standard – long used in India as well – asks whether you acted in accordance with a practice accepted as proper by a responsible body of professional opinion.
+
+Three consequences:
+- **A student or a new nurse is judged by the standard of the task**, not by their inexperience. If you are not competent for a task, the correct action is to say so and get help – not to attempt it and plead inexperience afterwards.
+- **Hospital protocols matter enormously.** Departing from your institution's written protocol without a recorded reason is difficult to defend. Following it is a strong defence.
+- The standard is that of the **time of the event**, not today's knowledge.
+
+For **criminal** negligence the bar is much higher. In *Jacob Mathew v. State of Punjab* (2005) the Supreme Court held that a health professional is criminally liable only for **gross negligence or recklessness** – not for a simple error of judgment – and laid down safeguards against casual prosecution of health workers. Simple negligence is a civil matter; gross negligence may become criminal.
+
+## 3. The three routes a patient may take
+| Route | Forum | Outcome |
+|---|---|---|
+| **Civil** | Civil court | Compensation |
+| **Consumer** | Consumer Commission (District, State, National) | Compensation, usually faster and cheaper |
+| **Criminal** | Criminal court | Punishment |
+| **Professional** | State Nursing Council | Warning, suspension, removal from the register |
+
+**The consumer route is the one most used.** In *Indian Medical Association v. V. P. Shantha* (1995) the Supreme Court held that medical services fall within "service" under consumer protection law, so a patient who pays may sue as a consumer. Free treatment in a wholly free facility was placed outside it, but a hospital that charges some patients is covered for all. The **Consumer Protection Act, 2019** now governs the machinery.
+
+## 4. Consent
+**Consent is what makes lawful an act that would otherwise be a battery.** Touching a person without consent – even to help them – is in principle unlawful.
+
+**For consent to be valid it must be:**
+1. Given by a person with **capacity**
+2. Given **voluntarily**, without pressure from staff or family
+3. **Informed** – the nature of the procedure, its purpose, the material risks, the alternatives, and what happens if nothing is done
+4. **Specific** to the procedure proposed
+
+| Type | When |
+|---|---|
+| **Implied** | Routine acts – the patient rolls up a sleeve for a blood pressure check |
+| **Express (oral)** | Minor procedures; record that it was given |
+| **Express (written)** | Surgery, anaesthesia, invasive procedures, research, blood transfusion, procedures with significant risk |
+
+**Key points for nurses:**
+- **Consent for a procedure must be taken by the person who will perform it** – typically the clinician, who alone can explain the risks. A nurse commonly **witnesses the signature**, which attests that the patient signed willingly, not that they understood the risks.
+- **Therefore: if the patient asks you what the operation is, they have not been consented.** Stop and call the clinician. Never fill that gap yourself.
+- **A competent adult may refuse**, including refusing life-saving treatment, and may **withdraw consent at any time**, including during a procedure. Record a refusal carefully, including that the consequences were explained and by whom.
+- In *Samira Kohli v. Dr Prabha Manchanda* (2008) the Supreme Court held that consent must be **real and valid** for the specific procedure, and that a surgeon could not extend an operation beyond what was consented to except to save life in an emergency.
+
+**Who may consent when the patient cannot:**
+
+| Situation | Position |
+|---|---|
+| **Minor** | Parent or legal guardian, subject to the specific Act involved |
+| **Emergency, patient unconscious, no one available** | Treatment to save life or prevent serious harm may proceed under the doctrine of **necessity**; record the circumstances fully |
+| **Mental illness** | Governed by the **Mental Healthcare Act, 2017**, including advance directives and the nominated representative – see Unit 4 |
+| **Competent adult** | **Only the patient.** A spouse, parent or adult child **cannot** consent for, or veto, a competent adult |
+
+That last row is breached constantly in practice. A husband's signature does not make a competent woman's procedure lawful; **hers does**.
+
+## 5. Assault, battery and false imprisonment
+| Wrong | Meaning | Nursing example |
+|---|---|---|
+| **Assault** | Causing a reasonable fear of immediate harmful contact | Threatening an injection to make a patient comply |
+| **Battery** | Actual contact without consent | Any procedure without valid consent |
+| **False imprisonment** | Unlawfully restricting someone's freedom of movement | Restraining, locking in, or **keeping a patient in hospital over an unpaid bill** |
+
+**Detaining a patient for non-payment is unlawful.** So is withholding a body, a newborn or medical records for the same reason. Billing is pursued as a debt; it is never pursued by holding a person.
+
+**Restraint** must be the last resort, for the shortest possible time, by the least restrictive means, on a clinician's order (except in a true emergency), with frequent checks of circulation, skin, position and comfort, and full documentation of the reason, what was tried first, and every review. Both physical and chemical restraint count. Restraint used for staff convenience is battery and false imprisonment.
+
+## 6. Where nursing claims actually come from
+| Area | Typical failure |
+|---|---|
+| **Medication** | Wrong patient, drug, dose, route or time; missed allergy; unchecked high-alert drug; transcription error |
+| **Falls** | No risk assessment; bed rails down; bed high; call bell out of reach; wet floor |
+| **Pressure injury** | No risk assessment; no turning; poor nutrition and hygiene |
+| **Failure to monitor or escalate** | Observations not done, or done and not acted on; deterioration not reported |
+| **Burns and equipment** | Hot water bottle on insensate skin; faulty or unchecked equipment; diathermy pad |
+| **Infection** | Hand hygiene, aseptic technique, sharps |
+| **Documentation** | Not recorded, recorded late, altered, or illegible |
+| **Communication** | Incomplete handover; verbal order not confirmed; result not passed on |
+| **Retained items** | Swab, instrument or pack count wrong |
+| **Wrong patient / wrong site** | Identification not checked |
+| **Consent** | Absent, invalid, or exceeded |
+| **Confidentiality** | Disclosure without authority |
+
+Notice how many are prevented by four habits: **check identity, check the five rights, record it, escalate it.**
+
+**Verbal and telephone orders** are a recurring source of harm. Where policy permits them at all, they should be used only in genuine urgency, **written down immediately, read back to the prescriber, confirmed, and countersigned within the period your policy sets.** An unrecorded verbal order is indefensible, because the only two people who heard it will remember it differently.
+
+## Summary
+- Negligence needs duty, breach, causation and damage – all four.
+- You are judged as a reasonably competent nurse at your level, at the time; protocols are a strong defence, departures need recorded reasons.
+- Criminal liability requires **gross** negligence (*Jacob Mathew*); consumer claims are the common route (*V. P. Shantha*).
+- Valid consent is capable, voluntary, informed and specific; the person performing the procedure takes it; **a witness attests the signature, not the understanding**.
+- A competent adult's relatives cannot consent for them or override them.
+- Detaining a patient for an unpaid bill is false imprisonment.
+
+=== Unit 4 – The Acts a Nurse Must Know: Study Notes
+## What you will learn in this unit
+- The statutes that create specific duties for nursing staff
+- Where a nurse has a **mandatory** reporting duty
+- Mental health, reproductive health, child protection, organ donation
+- Workplace and premises law
+- End-of-life decisions in Indian law
+
+> Why this matters to you: these are the Acts under which a nurse can personally face prosecution for **not** doing something. Ignorance of a mandatory duty is not a defence, and several of these duties fall on whoever first learns the information – which is often the nurse.
+
+> **Check the current text.** Each Act below has been amended, and rules under them change. This unit tells you what exists and why it matters; it is not legal advice.
+
+## 1. Reproductive health
+**Medical Termination of Pregnancy Act, 1971 (amended 2021)**
+- Termination is lawful only on the grounds, by the practitioners, and within the gestational limits the Act specifies.
+- The 2021 amendment raised the limit to **24 weeks** for certain categories of women (with two practitioners' opinions beyond 20 weeks), allowed termination on the failure of contraception for **any woman** rather than only married women, and provided for Medical Boards in cases of substantial foetal abnormality.
+- **Confidentiality is specifically protected**: the identity of a woman who undergoes termination must not be revealed except to a person authorised by law. Breaching this is an offence under the Act.
+- Termination may only be performed at an **approved place**.
+
+**Pre-Conception and Pre-Natal Diagnostic Techniques (PCPNDT) Act, 1994**
+- **Sex determination of a foetus is prohibited**, and so is communicating the sex to anyone, by any means – including a hint, a gesture, a colour of sweet, or a knowing phrase.
+- Advertising sex-selection services is an offence.
+- Registered facilities must display the statutory notice, maintain prescribed records (Form F) and submit returns.
+- **Penalties fall on any person who contravenes, not only the doctor.** A nurse or technician who reveals the sex commits the offence personally.
+- The Act exists because of a measurable, severe distortion of India's sex ratio. Treat it as a serious duty, not paperwork.
+
+## 2. Child protection
+**Protection of Children from Sexual Offences (POCSO) Act, 2012**
+- Protects all persons **under 18**, of any gender.
+- **Reporting is mandatory.** Any person who has knowledge or apprehension that a sexual offence against a child has been or is likely to be committed **must report** it to the Special Juvenile Police Unit or local police.
+- **Failure to report is itself a punishable offence**, with a specific provision for persons in charge of institutions.
+- The child's **identity must not be disclosed** in any form.
+- Medical examination has special protections: for a girl, examination by a woman doctor where possible; in the presence of a parent or a person the child trusts; **and such examination may be conducted without waiting for police or a court order** where emergency care is needed.
+- Consent for medical examination of a child is given by the child's parent or guardian, or another person in whom the child reposes trust.
+
+**This is the clearest mandatory duty a nurse carries.** If a child discloses abuse to you, you cannot keep it confidential, you cannot promise secrecy, and you cannot leave it to someone else. Report, and record that you did, with date, time and to whom.
+
+Related: the **Juvenile Justice (Care and Protection of Children) Act, 2015** covers children in need of care and protection, and the **Prohibition of Child Marriage Act, 2006**.
+
+## 3. Mental health
+**Mental Healthcare Act, 2017** changed the framework substantially:
+- **Every person has a right to access mental healthcare**, and to be treated with dignity, free from cruel or degrading treatment.
+- **Advance directive** – a person may state in advance how they wish to be treated, and how they do not, if they become unable to decide.
+- **Nominated representative** – a person appointed to take decisions with or for them.
+- **Attempted suicide is presumed to be the result of severe stress** and such a person shall not be tried or punished – effectively decriminalising it, and placing a duty on the government to provide care and rehabilitation. The older practice of treating these patients as offenders is over.
+- **Restraint and seclusion** are permitted only in narrow circumstances, and **prohibited as punishment or for staff convenience**; each use must be recorded and reported.
+- **Electro-convulsive therapy without anaesthesia and muscle relaxants is prohibited**, and is prohibited for minors except with specific safeguards.
+- Admission procedures distinguish independent admission from supported admission, with review mechanisms and Mental Health Review Boards.
+
+For a nurse: **a patient brought in after a suicide attempt is a patient, not a suspect.** Treat, protect, refer for mental health assessment, document, and do not let anyone treat them as a case for the police.
+
+## 4. Organ donation and transplantation
+**Transplantation of Human Organs and Tissues Act, 1994 (amended 2011)**
+- Regulates removal, storage and transplantation of human organs; **commercial dealing in organs is an offence**.
+- Defines **brain-stem death** and the procedure and panel required to certify it – the legal basis for deceased donation.
+- Donation from a living donor is restricted to near relatives, or requires Authorisation Committee approval, to prevent trafficking.
+- Hospitals must have registration and, where required, a transplant coordinator.
+- For nursing: the role is usually care of the donor family, maintaining the physiological state of a potential donor, meticulous documentation, and **never** being party to any payment discussion.
+
+## 5. Premises, waste and workplace
+| Act / Rules | Duty |
+|---|---|
+| **Clinical Establishments (Registration and Regulation) Act, 2010** | Registration of facilities, minimum standards; adopted by states progressively |
+| **Bio-Medical Waste Management Rules, 2016** | Segregation at source by colour-coded bin, training, records, annual reporting. **Segregation is the nurse's duty at the bedside** |
+| **Atomic Energy / radiation safety rules** | Radiation protection, dosimeters, shielded areas |
+| **Drugs and Cosmetics Act, 1940** | Prescription-only medicines, Schedules H, H1 and X |
+| **NDPS Act, 1985 (amended 2014)** | Narcotics: double-locked storage, registers, wastage witnessed and recorded |
+| **Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013 ("POSH")** | Every workplace with **10 or more employees must have an Internal Committee**, display the policy, run awareness, and submit an annual return. Complaints have a defined timeline |
+| **Rights of Persons with Disabilities Act, 2016** | Accessibility, non-discrimination, reasonable accommodation |
+| **Consumer Protection Act, 2019** | Deficiency in service |
+| **Epidemic Diseases Act / public health law** | Notifiable diseases, outbreak powers |
+| **State legislation protecting healthcare personnel** | Many states have enacted laws making violence against health workers a serious offence. Know what your state provides and how to invoke it |
+
+POSH is a nurse manager's direct responsibility: nursing is a largely female workforce frequently working nights, and an institution without a functioning Internal Committee is in breach whether or not a complaint has ever been made.
+
+## 6. End-of-life decisions
+- In *Common Cause v. Union of India* (2018) the Supreme Court held that the **right to die with dignity** is part of the right to life under Article 21. It permitted **withdrawal of life support in defined circumstances** and recognised **advance medical directives ("living wills")**, laying down a procedure with safeguards.
+- A 2023 order **simplified that procedure**, which had proved too cumbersome to use in practice.
+- **Active euthanasia and assisted suicide remain unlawful.** The distinction is between **withdrawing or withholding treatment that is merely prolonging dying**, which may be lawful under the prescribed procedure, and **an act intended to cause death**, which is not.
+- For nursing: a "do not attempt resuscitation" or treatment-limitation decision must be **properly made, clearly recorded in the notes, and communicated at every handover**. A decision that exists only in one doctor's memory will not be followed at 3 a.m. **Comfort care, pain relief, mouth care, dignity and family support are never withdrawn** – only treatments that no longer serve the patient.
+
+## 7. Where a nurse must report
+Memorise this short list; these are duties, not choices:
+
+- **Sexual offence against a child** – POCSO, mandatory, on anyone who knows
+- **Notifiable diseases** – as your state requires
+- **Births and deaths** – registration under the relevant Act
+- **Medico-legal cases** – assault, poisoning, burns, road traffic injury, unnatural death, suspected homicide or suicide, custodial injury
+- **Adverse drug reactions** – to the national pharmacovigilance programme
+- **Suspected violence against a woman or an elderly person** – under the applicable protection legislation and your institutional policy
+- **Incidents and near-misses** – internally, per policy
+
+**Treating a medico-legal case always comes first.** Emergency care is never delayed for police formalities; the intimation is made alongside treatment, and the record is made contemporaneously with great care, because it may be read in court years later.
+
+## Summary
+- MTP: approved place, specified grounds and limits, **identity protected by law**.
+- PCPNDT: revealing foetal sex by any means is an offence, **and it binds you personally**.
+- POCSO: **mandatory reporting**; failing to report is itself an offence; never promise a child secrecy.
+- Mental Healthcare Act 2017: advance directives, nominated representative, restraint tightly limited, **a suicide attempt is not a crime**.
+- Organ transplantation: no commercial dealing; brain-stem death has a defined legal procedure.
+- POSH: an Internal Committee is compulsory at ten or more employees.
+- End of life: withdrawal of futile treatment may be lawful under the Supreme Court's procedure; active euthanasia is not; comfort care never stops.
+
+=== Unit 5 – Records, Patients' Rights and the Nurse Manager: Study Notes
+## What you will learn in this unit
+- Documentation as a legal document
+- Correcting an error without creating a worse one
+- Patients' rights and the rights of the nurse
+- Incident reporting and a just culture
+- The nurse manager's specific legal responsibilities
+- Giving evidence, and protecting yourself professionally
+
+> Why this matters to you: when a case is heard, years later, nobody will remember the shift. The record will be the only witness. Nurses lose defensible cases because of what was never written, and win indefensible-looking ones because the notes were complete and honest.
+
+## 1. The record
+**The maxim:** *not recorded, not done.* It is harsh and not literally true, but it is how a court will approach it.
+
+| Principle | In practice |
+|---|---|
+| **Contemporaneous** | Write at the time, or as soon as possible afterwards. A late entry is labelled as such, with the time of writing **and** the time of the event |
+| **Accurate and factual** | Record what you observed and did. "Patient uncooperative" is an opinion; "patient declined the injection, saying it had hurt before" is a fact |
+| **Complete** | Assessment, action, the patient's response, who you informed and when they responded |
+| **Legible and signed** | Name, designation, signature, date, **time in 24-hour format** |
+| **No gaps** | Do not leave blank lines others could fill; rule through unused space |
+| **Objective** | No speculation, no blame, no comment about colleagues |
+| **Confidential** | Records are kept secure and released only to those entitled |
+
+**Correcting an error** has one correct method: **draw a single line through it so the original is still readable, write the correction, and sign and date it.** Never overwrite, never use correction fluid, never erase, never tear out a page, never backdate, and never add to an old entry without marking it as a later addition.
+
+**Altering a record after an incident is the single most damaging thing a nurse can do.** It converts a defensible clinical error into apparent dishonesty, it usually destroys the employer's ability to defend the case, and it is itself a serious offence and a registration matter. The same applies to electronic records, where the audit trail makes alteration obvious.
+
+**Retention.** Medical records must be kept for the period your state rules, institutional policy and any accreditation standard require – commonly several years for adults and, for children, well beyond majority. Records in a pending case are kept until it is concluded. **Never destroy a record that is or may be in dispute.**
+
+**Electronic records** bring specific duties: **never share your login**, never leave a session open, never look up a record you have no care reason to see – the audit log records every access, and "curiosity browsing" of a celebrity's or a colleague's record is a disciplinary matter everywhere.
+
+## 2. Patients' rights
+India's **Charter of Patients' Rights**, prepared by the National Human Rights Commission and commended to states by the health ministry, sets out rights a nurse should be able to list:
+
+| Right | Meaning |
+|---|---|
+| **Information** | About the illness, the treatment, the expected cost, in a language the patient understands |
+| **Records and reports** | Access to records; a copy on request, within a reasonable time |
+| **Emergency care** | Treatment in an emergency without prepayment |
+| **Informed consent** | Before any procedure carrying risk |
+| **Confidentiality, dignity and privacy** | Including the presence of a female attendant during the examination of a female patient |
+| **Second opinion** | The right to seek one, and to the records needed for it |
+| **Transparent rates** | Rates displayed; charges explained; essential medicines and devices at regulated prices |
+| **Non-discrimination** | Irrespective of illness, condition, gender, caste, religion or HIV status |
+| **Safety and quality** | Safe, clean care meeting required standards |
+| **Choice of source** | To buy medicines or get tests from a provider of the patient's choosing |
+| **Discharge and the body** | **A patient may not be detained, and a body may not be withheld, for non-payment** |
+| **Grievance redressal** | To complain and to be heard |
+
+**Rights the nurse also has**, and should know: a safe working environment; protection from violence (and, in many states, specific legal protection); protection from sexual harassment under POSH; fair terms and due process; the right to refuse a task outside your competence; and the right to raise a patient-safety concern without retaliation.
+
+## 3. Incidents, near-misses and a just culture
+- **Report every incident and near-miss** through the formal channel. Near-misses are free lessons.
+- An incident report is a **factual account**, not an admission of fault and not a place for blame or opinion.
+- **It does not go in the patient's notes.** The clinical facts of what happened to the patient go in the notes; the incident form is a separate management record. Do not write "incident form completed" in the clinical record.
+- **Just culture** distinguishes three things:
+  - **Human error** – a slip. Console and fix the system.
+  - **At-risk behaviour** – drifting from the rule because it seemed safe. Coach, and remove the reason for the drift.
+  - **Reckless behaviour** – conscious disregard of a substantial risk. Discipline.
+
+The distinction matters because a blame culture produces silence, and silence produces repetition. A manager who punishes honest reporting of a slip will not hear about the next one until a patient is harmed.
+
+**After an incident involving a patient: care for the patient first**, tell the clinician, then inform the senior nurse, make a factual clinical entry, complete the incident form, preserve the evidence (the vial, the giving set, the device, the packaging, the batch number), and do not alter anything already written.
+
+**Disclosure.** Where a patient has been harmed, the modern standard – and the Charter's – is that the patient and family are told honestly what happened. That conversation is led by the clinician or management, not by the individual nurse acting alone.
+
+## 4. The nurse manager's legal responsibilities
+If you supervise, these are yours:
+
+| Responsibility | What it means |
+|---|---|
+| **Safe staffing** | Roster to a defensible standard; **escalate shortfalls in writing, every time** |
+| **Competence** | Verify registration at appointment and at renewal; maintain training records; do not permit practice beyond competence |
+| **Orientation and supervision** | New, agency and student staff are supervised until assessed; students are never counted as staff |
+| **Policies** | Current, accessible, and actually followed; review after incidents |
+| **Delegation** | The five rights, applied and documented |
+| **Equipment** | Maintained, calibrated, checked; faulty equipment **removed from service and labelled**, not left with a note |
+| **Drugs** | Controlled drug registers, double-lock, counts, witnessed wastage |
+| **Records** | Audit quality and completeness, not just existence |
+| **Incidents** | A functioning reporting system, analysed, with changes made and fed back |
+| **POSH and grievance** | A constituted Internal Committee, a displayed policy, accessible grievance channels |
+| **Consent processes** | Correct forms, correct signatory, interpreter available |
+| **Duty of candour** | Support honest disclosure when something goes wrong |
+
+**Documenting escalation is the manager's protection and the patient's.** "Informed the Nursing Superintendent in writing on 4 March that the night shift is running two nurses short for 38 patients" is a record that changes decisions. A verbal complaint in a corridor is not.
+
+## 5. If you are called to give evidence
+- You may be asked for a **statement**, to attend an **internal inquiry**, a **Council hearing**, a **consumer commission** or a **court**.
+- **Inform your employer immediately** and follow their process; do not respond to a legal notice alone.
+- **Refresh your memory from the record before you write or speak**, and say that you have.
+- **Write only what you actually remember and what the record shows.** Do not fill gaps with what "would normally" have happened unless you say plainly that is what you are describing.
+- Be factual, be brief, stay within your own knowledge, and **never guess**. "I do not recall" and "that was not within my duties" are complete and proper answers.
+- Do not discuss the case on social media, in a staff group, or with the family.
+- **Never alter a record** once an inquiry is in prospect.
+
+## 6. Protecting yourself professionally
+1. Keep your **registration current**, and keep the certificate.
+2. Work **within your competence**, and say so clearly when a task is outside it.
+3. **Document** contemporaneously, factually, legibly, signed and timed.
+4. **Follow policy**; where you must depart from it, record why.
+5. **Escalate in writing** and record the response.
+6. **Never sign for something you did not do**, did not witness, or did not check.
+7. Keep learning, and keep a record of your training.
+8. Consider **professional indemnity insurance**.
+9. **Do not practise under the influence**, and do not cover for a colleague who does – report it.
+10. **Treat every patient as though the record will be read aloud in court.** Occasionally it is.
+
+## Summary
+- Not recorded, not done – and never alter a record after the event.
+- Correct an error with a single line, a correction, a signature and a date.
+- Know the Charter of Patients' Rights, including that **no patient or body may be detained for non-payment**.
+- Report incidents and near-misses factually; the incident form is not part of the clinical record.
+- A manager's duties are staffing, competence, supervision, policy, equipment, drugs, records, incidents and POSH – with **written escalation** the protection for everyone.
+- Giving evidence: prepare from the record, state only what you know, never guess, never alter.
+
+=== Practical Guide – Legal & Ethical Aspects of Nursing
+Items marked ★ are the core competencies you must be able to perform and be assessed on. The rest you should be able to explain or demonstrate when asked.
+
+## 1. Ethics in practice
+- ★ Names the four principles and gives a ward example of each.
+- ★ Works a real dilemma through a structured method and **documents the reasoning**, not just the decision.
+- ★ Protects confidentiality in the routine situations where it is usually lost: corridors, lifts, handover sheets, phones, messaging groups, relatives.
+- ★ Respects a competent patient's refusal, records it accurately, and escalates rather than working around it.
+- Advocates for a patient in a concrete situation – pain unreviewed, interpreter needed, consent not understood.
+- Explains why "I was following orders" is not a defence for a registered nurse.
+- States the situations in which confidentiality must or may be broken.
+
+## 2. Registration and scope
+- ★ Holds current registration, knows its renewal date, and knows what is required to practise in another state.
+- ★ States the three-part test of scope of practice – educated, competent, authorised – and **declines a task that fails it**, in writing where necessary.
+- ★ Applies the **five rights of delegation** and states that accountability cannot be delegated.
+- Names the four lines of accountability – patient, public, profession, employer.
+- States the current regulatory position (INC Act 1947 / NNMC Act 2023) and **verifies it rather than assuming**.
+- States that IPC, CrPC and the Evidence Act are now the BNS, BNSS and BSA, and checks a section number before citing it.
+
+## 3. Negligence and consent
+- ★ Lists the four elements of negligence and applies them to a ward scenario.
+- ★ Identifies valid consent and **recognises when a patient has not been properly consented** – and stops to call the clinician.
+- ★ States precisely what witnessing a consent signature does and does not attest.
+- ★ States that the relatives of a competent adult cannot consent for them or override them.
+- ★ Documents a refusal of treatment correctly.
+- ★ Applies restraint only as a last resort, on proper authority, with monitoring and full documentation – and recognises restraint for convenience as battery.
+- Takes, writes down, reads back and gets countersigned a telephone order, where policy permits one.
+- States why detaining a patient or withholding a body for non-payment is unlawful.
+- Explains the standard of criminal liability (gross negligence) and the consumer route.
+
+## 4. Statutory duties
+- ★ **Reports a suspected sexual offence against a child under POCSO immediately**, never promises a child confidentiality, and records the report.
+- ★ States that revealing the sex of a foetus by any means is a personal offence under PCPNDT.
+- ★ Treats a patient after a suicide attempt as a patient requiring care, not as an offender.
+- ★ Segregates bio-medical waste correctly at the bedside.
+- ★ Lists the situations requiring mandatory reporting, and states that **emergency treatment is never delayed for police formalities**.
+- States the key protections of the Mental Healthcare Act 2017: advance directive, nominated representative, limits on restraint and ECT.
+- States the confidentiality protection in the MTP Act and the approved-place requirement.
+- States that commercial dealing in organs is an offence and describes the nurse's role with a donor family.
+- Knows whether their workplace has a constituted POSH Internal Committee and how a complaint is made.
+- Describes how a treatment-limitation decision must be recorded and handed over.
+
+## 5. Records and incidents
+- ★ Writes a contemporaneous, factual, legible, signed and timed entry distinguishing observation from opinion.
+- ★ **Corrects an error with a single line, correction, signature and date** – never fluid, erasure or overwriting.
+- ★ Completes an incident report factually, keeps it out of the clinical record, and preserves the physical evidence.
+- ★ Never shares a login and never accesses a record without a care reason.
+- States the retention requirement that applies locally and that disputed records are never destroyed.
+- Distinguishes human error, at-risk behaviour and recklessness, and responds to each appropriately.
+
+## 6. Managing
+- ★ Verifies the registration and competence of every nurse before allocating work.
+- ★ **Escalates unsafe staffing in writing** and keeps a copy.
+- ★ Removes and labels faulty equipment rather than leaving it in service with a note.
+- ★ Maintains the controlled drug register, double-lock and witnessed wastage.
+- ★ Audits record quality, not merely whether records exist.
+- Runs an incident review that changes something and feeds the change back to staff.
+- Conducts a disciplinary process that follows natural justice.
+- Supports honest disclosure to a patient after harm, led at the right level.
+- Prepares a factual statement for an inquiry after refreshing memory from the record, and states what is recollection and what is the record.
+
+## Self-check: am I ready?
+- I can explain valid consent, and I will stop a procedure when the patient clearly does not know what they signed.
+- I know that a competent adult's family cannot decide for them, and I will not accept the wrong signature.
+- I would report a child's disclosure of abuse today, to the right place, and record that I did.
+- I write my notes so that a stranger could read them in five years and know exactly what I saw, did and reported.
+- I have never altered a record after the event, and I never will.
+- I say no to tasks outside my competence, in writing when it matters, and I escalate unsafe staffing the same way.
+- I know which of my duties are mandatory by law, and I do not treat any of them as paperwork.

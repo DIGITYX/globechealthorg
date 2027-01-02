@@ -1939,6 +1939,9 @@ Route::middleware("auth:center")->group(function () {
 Route::get("institute-logout", [InstituteController::class, "logout"])->name("center-logout");
 // Search engines: list of public pages.
 Route::get("sitemap.xml", [\App\Http\Controllers\SitemapController::class, "index"])->name("sitemap");
+// /llms.txt - the sitemap's job written for a reading agent. Must be a real
+// route: a catch-all that answers with the 404 page counts as not served.
+Route::get("llms.txt", [\App\Http\Controllers\SitemapController::class, "llms"])->name("llms-txt");
 
 // Private uploads (Aadhaar, marksheets, payment proofs): nginx hands these folders to Laravel,
 // which opens them only for signed-in admins / centres / staff (profile photos stay public).

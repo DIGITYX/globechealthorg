@@ -78,25 +78,73 @@
     <meta name="robots" content="noindex, nofollow">
     @endunless
     @if(request()->is('/'))
+    {{--
+        The whole graph is built inside @php ... @endphp ON PURPOSE. Written in a
+        {!! !!} echo, the literal '@context' was eaten by Laravel's own @context
+        Blade directive - the quote before @ satisfies Blade's \B@ - and the key
+        came out as compiled PHP source:
+            "<?php $__contextArgs = []; if (context()->has(...)) ... ?>": "https://schema.org"
+        Valid JSON, but with no @context at all, so every schema.org reader saw
+        no Organization on this site. @php blocks are stored uncompiled before
+        directives run, which is why the literal is safe in here.
+        See the blade-traps note.
+    --}}
+    @php
+        $ldSocial = array_values(array_filter([
+            $adminInfo->facebook ?? null, $adminInfo->twitter ?? null,
+            $adminInfo->instagram ?? null, $adminInfo->linkedin ?? null,
+            $adminInfo->youtube ?? null, $adminInfo->thread ?? null,
+        ], fn ($u) => is_string($u) && str_starts_with($u, 'http')));
+
+        $ldGraph = [
+            '@context' => 'https://schema.org',
+            '@graph' => [
+                [
+                    '@type' => 'EducationalOrganization',
+                    '@id' => url('/') . '#organization',
+                    'name' => config('organization.name.en'),
+                    'alternateName' => [config('organization.name.hi'), config('organization.name.bn'), config('organization.short')],
+                    'url' => url('/'),
+                    'logo' => $seoImage,
+                    'image' => $seoImage,
+                    'email' => org_contact('email', 'globechealth@gmail.com'),
+                    'telephone' => org_contact('phone', '+91 9432 719 713'),
+                    'address' => [
+                        '@type' => 'PostalAddress',
+                        'streetAddress' => org_contact('address', 'Ground Flr Right Side Blk, 4 No Debinibas Road, Motijheel, Telipukur, Dumdum'),
+                        'addressLocality' => brand_tenant() ? '' : 'Kolkata',
+                        'postalCode' => brand_tenant() ? '' : '700074',
+                        'addressRegion' => brand_tenant() ? '' : 'West Bengal',
+                        'addressCountry' => 'IN',
+                    ],
+                    'areaServed' => ['@type' => 'Country', 'name' => 'India'],
+                    // Only profiles the office actually filled in under
+                    // Home -> Admin Info. An invented profile is worse than none:
+                    // sameAs is how an agent decides two accounts are one body.
+                    'sameAs' => $ldSocial,
+                ],
+                [
+                    '@type' => 'WebSite',
+                    '@id' => url('/') . '#website',
+                    'url' => url('/'),
+                    'name' => config('organization.name.en'),
+                    'inLanguage' => 'en-IN',
+                    'publisher' => ['@id' => url('/') . '#organization'],
+                    // A real search: /courses?q= is the course finder.
+                    'potentialAction' => [
+                        '@type' => 'SearchAction',
+                        'target' => ['@type' => 'EntryPoint', 'urlTemplate' => route('all-courses') . '?q={search_term_string}'],
+                        'query-input' => 'required name=search_term_string',
+                    ],
+                ],
+            ],
+        ];
+        if ($ldSocial === []) {
+            unset($ldGraph['@graph'][0]['sameAs']);
+        }
+    @endphp
     <script type="application/ld+json">
-    {!! json_encode([
-        '@context' => 'https://schema.org',
-        '@type' => 'EducationalOrganization',
-        'name' => config('organization.name.en'),
-        'alternateName' => [config('organization.name.hi'), config('organization.name.bn'), config('organization.short')],
-        'url' => url('/'),
-        'logo' => $seoImage,
-        'email' => org_contact('email', 'globechealth@gmail.com'),
-        'telephone' => org_contact('phone', '+91 9432 719 713'),
-        'address' => [
-            '@type' => 'PostalAddress',
-            'streetAddress' => org_contact('address', 'Ground Flr Right Side Blk, 4 No Debinibas Road, Motijheel, Telipukur, Dumdum'),
-            'addressLocality' => brand_tenant() ? '' : 'Kolkata',
-            'postalCode' => brand_tenant() ? '' : '700074',
-            'addressRegion' => brand_tenant() ? '' : 'West Bengal',
-            'addressCountry' => 'IN',
-        ],
-    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) !!}
+    {!! json_encode($ldGraph, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) !!}
     </script>
     @endif
     {{--page meta tags--}}

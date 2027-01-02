@@ -43,6 +43,15 @@ class SecurityHeaders
             }
         }
 
+        // Point reading agents at /llms.txt (RFC 8288). Only on public HTML
+        // pages: an asset, a JSON endpoint or a panel page has no use for it,
+        // and a header on every response is noise on the wire.
+        if (!$response->headers->has('Link')
+            && str_contains((string) $response->headers->get('Content-Type'), 'text/html')
+            && !$request->is('admin', 'admin/*', 'institute', 'institute/*', 'panel/*', 'platform', 'platform/*', 'api/*')) {
+            $response->headers->set('Link', '<' . url('llms.txt') . '>; rel="alternate"; type="text/plain"; title="llms.txt"');
+        }
+
         return $response;
     }
 }

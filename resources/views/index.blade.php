@@ -952,7 +952,11 @@
             </style>
 
             <div class="aha-header">
-                <h1 class="aha-main-title">THE {{ org_short('GAHSC') }} EDGE</h1>
+                {{-- h2, not h1: one h1 per page. The page's h1 is the hero
+                     headline above; this is a section heading. The CSS selects
+                     on #aha-edge .aha-main-title, never on the tag, so nothing
+                     about the look changes. --}}
+                <h2 class="aha-main-title">THE {{ org_short('GAHSC') }} EDGE</h2>
                 <p class="aha-subtitle">Why We Are The Gold Standard In Allied Health</p>
             </div>
 
@@ -1088,7 +1092,8 @@
             </style>
 
             <div class="cah-header">
-                <h1 class="cah-main-title">Careers After Allied Health</h1>
+                {{-- h2 for the same reason as the GAHSC EDGE heading above. --}}
+                <h2 class="cah-main-title">Careers After Allied Health</h2>
                 <p class="cah-subtitle">Explore diverse career opportunities across the healthcare ecosystem.</p>
             </div>
 

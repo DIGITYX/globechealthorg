@@ -11,7 +11,11 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ $canonical }}">
     <link rel="canonical" href="{{ $canonical }}">
-    <script type="application/ld+json">{!! json_encode([
+    {{-- Built in @php, not in the echo: Laravel's own @context directive eats a
+         literal '@context' written inside {!! !!} and the key comes out as
+         compiled PHP. See the blade-traps note. --}}
+    @php
+        $ld = [
         '@context' => 'https://schema.org',
         '@graph' => [
             [
@@ -37,7 +41,9 @@
                 ],
             ],
         ],
-    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
+    ];
+    @endphp
+    <script type="application/ld+json">{!! json_encode($ld, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
 @endsection
 <x-DefaultLayout :subheading="$subject->title . ' – Study Notes'">
     <x-Navbar />

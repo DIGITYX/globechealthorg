@@ -5,10 +5,16 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ $canonical }}">
     <link rel="canonical" href="{{ $canonical }}">
-    <script type="application/ld+json">{!! json_encode([
-        '@context' => 'https://schema.org', '@type' => 'ItemList', 'name' => 'Study notes',
-        'itemListElement' => $subjects->values()->map(fn ($s, $i) => ['@type' => 'ListItem', 'position' => $i + 1, 'url' => route('study-notes.show', $s->slug), 'name' => $s->title])->all(),
-    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
+    {{-- Built in @php, not in the echo: Laravel's own @context directive eats a
+         literal '@context' written inside {!! !!} and the key comes out as
+         compiled PHP. See the blade-traps note. --}}
+    @php
+        $ld = [
+            '@context' => 'https://schema.org', '@type' => 'ItemList', 'name' => 'Study notes',
+            'itemListElement' => $subjects->values()->map(fn ($s, $i) => ['@type' => 'ListItem', 'position' => $i + 1, 'url' => route('study-notes.show', $s->slug), 'name' => $s->title])->all(),
+        ];
+    @endphp
+    <script type="application/ld+json">{!! json_encode($ld, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
 @endsection
 <x-DefaultLayout subheading="Study Notes">
     <x-Navbar />

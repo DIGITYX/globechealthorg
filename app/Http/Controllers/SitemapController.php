@@ -75,4 +75,90 @@ class SitemapController extends Controller
 
         return response($xml, 200, ['Content-Type' => 'application/xml; charset=UTF-8']);
     }
+
+    /**
+     * /llms.txt - the same job as the sitemap, written for a reading agent
+     * rather than a crawler: a short statement of what this body is, then the
+     * handful of pages worth fetching, grouped.
+     *
+     * Deliberately NOT the sitemap in another coat. The sitemap lists every URL;
+     * this lists the few that answer the questions people actually arrive with,
+     * so an agent does not have to pull 500 KB of homepage to learn the fees.
+     * Everything in it is read from the Council's own records - no claim of
+     * recognition, approval or accreditation is made here that the site does not
+     * already make on the page itself.
+     */
+    public function llms()
+    {
+        $body = Cache::remember('llms.txt', now()->addHours(6), function () {
+            $name = config('organization.name.en', 'Globe Allied Healthcare Skill Council');
+            $short = config('organization.short', 'GAHSC');
+            $departments = CreateDepartment::pluck('academic_department_name');
+            $courseCount = \App\Models\CreateCourse::count();
+
+            $l = [];
+            $l[] = '# ' . $name . ' (' . $short . ')';
+            $l[] = '';
+            $l[] = '> A healthcare and allied-health skill education council in Kolkata, West Bengal, India. '
+                . 'It runs ' . $courseCount . ' vocational courses through affiliated study centres, admits students online, '
+                . 'issues mark sheets and certificates, and publishes a public page for verifying any document it has issued.';
+            $l[] = '';
+            $l[] = 'Fees on this site are in Indian rupees. Applicants outside India pay twice the Indian fee, quoted in US dollars; '
+                . 'NIOS Vocational courses are the exception and carry one fee only.';
+            $l[] = '';
+
+            $l[] = '## Start here';
+            $l[] = '- [Home](' . url('/') . '): what the Council is and does.';
+            $l[] = '- [All courses](' . route('all-courses') . '): every course with duration, eligibility and total fees. Searchable with ?q=';
+            $l[] = '- [Apply online](' . route('online-application') . '): the admission form.';
+            $l[] = '- [Contact](' . route('contact-us') . '): address, phone and email of the office.';
+            $l[] = '';
+
+            if ($departments->isNotEmpty()) {
+                $l[] = '## Courses by department';
+                foreach ($departments as $d) {
+                    $l[] = '- [' . $d . '](' . route('department-courses', $d) . ')';
+                }
+                $l[] = '';
+            }
+
+            $l[] = '## Checking a document is genuine';
+            $l[] = '- [Verify](' . route('verify-landing') . '): the single starting point for every kind of check.';
+            $l[] = '- [Enrollment verification](' . route('enrollment-verification') . '): confirm a student is enrolled.';
+            $l[] = '- [Result](' . route('public-result') . '): published results by enrollment number.';
+            $l[] = '- [Affiliated institutes](' . route('affiliated-institutes') . '): the study centres the Council recognises. A centre not on this list is not affiliated.';
+            $l[] = '- [Report fraud](' . route('report-fraud') . '): report a fake centre, document or demand for money.';
+            $l[] = '';
+
+            $l[] = '## Paying';
+            $l[] = '- [Pay online and bank details](' . route('pay-online') . '): the Council\'s own bank account and UPI. Pay nowhere else.';
+            $l[] = '';
+
+            $notes = \App\Support\LmsMaterials::subjects();
+            if ($notes->isNotEmpty()) {
+                $l[] = '## Study material';
+                $l[] = '- [Study notes](' . route('study-notes') . '): ' . $notes->count() . ' subject outlines, free to read.';
+                $l[] = '';
+            }
+
+            $l[] = '## Also here';
+            $l[] = '- [Downloads](' . route('downloads') . '): forms and documents the office publishes.';
+            $l[] = '- [Blog](' . route('blogs-listing') . ')';
+            $l[] = '- [Sitemap](' . route('sitemap') . '): every public URL.';
+            $l[] = '';
+
+            $l[] = '## Not here';
+            $l[] = '- Student records, marks and personal details are behind a login and are not public.';
+            $l[] = '- The admin and study-centre panels are not public; robots.txt disallows them.';
+            $l[] = '- Anything this site does not state about recognition or approval, it does not claim. Ask the office.';
+            $l[] = '';
+
+            return implode("\n", $l);
+        });
+
+        return response($body, 200, [
+            'Content-Type' => 'text/plain; charset=UTF-8',
+            'X-Robots-Tag' => 'noindex',
+        ]);
+    }
 }

@@ -672,8 +672,8 @@
      attendance record) is split across A4 pages instead of being squashed.
      This binds #downloadPdfBtn here in the shared partial, so every wrapper
      (admin + institute, 22-26 + new) gets the same button with no extra code. --}}
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="/lib/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="/lib/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 (function () {
     var btn   = document.getElementById('downloadPdfBtn');

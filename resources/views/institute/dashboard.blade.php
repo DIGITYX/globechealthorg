@@ -7903,7 +7903,7 @@
 
 
 
-    <script src="https://cdn.datatables.net/2.3.2/js/dataTables.min.js"></script>
+    <script src="/lib/datatables/2.3.2/dataTables.min.js"></script>
 
 
 
@@ -7915,7 +7915,7 @@
 
 
 
-    <link rel="stylesheet" href="https://cdn.datatables.net/2.3.2/css/dataTables.dataTables.min.css">
+    <link rel="stylesheet" href="/lib/datatables/2.3.2/dataTables.dataTables.min.css">
 
 
 

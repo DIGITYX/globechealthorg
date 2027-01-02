@@ -712,7 +712,7 @@ $emergency = $useInfo && $useInfo->emergency_contact ? $useInfo->emergency_conta
     <button onclick="window.close()" style="background:#6c757d;">Close</button>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="/lib/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
     function saveImage(btn) {
         var card = document.querySelector('.card');

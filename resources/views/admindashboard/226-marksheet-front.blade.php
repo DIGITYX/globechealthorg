@@ -572,7 +572,7 @@
         <a href="{{ url()->previous() }}" class="btn-outline btn-outline-dark">← back</a>
     </div>
 
-    <script src="https://html2canvas.hertzen.com/dist/html2canvas.js"></script>
+    <script src="/lib/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script>
     // Make the sheet ALWAYS fill the full A4 width (no white strips on the sides)
     // AND keep everything — including the footer — on one page, however many

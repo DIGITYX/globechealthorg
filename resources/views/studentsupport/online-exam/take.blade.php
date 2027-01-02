@@ -236,8 +236,8 @@
                 if (pendingTab) { pendingTab = false; upload('after_tab'); }
             }
             function loadDetector() {
-                import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs').then(function (m) {
-                    return m.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm').then(function (fs) {
+                import('/lib/mediapipe/tasks-vision/0.10.14/vision_bundle.js').then(function (m) {
+                    return m.FilesetResolver.forVisionTasks('/lib/mediapipe/tasks-vision/0.10.14/wasm').then(function (fs) {
                         return m.FaceDetector.createFromOptions(fs, { baseOptions: { modelAssetPath: @json(asset('assets/models/blaze_face_short_range.tflite')), delegate: 'CPU' }, runningMode: 'IMAGE', minDetectionConfidence: 0.5 });
                     });
                 }).then(function (d) { detector = d; check(); }).catch(function () { /* face count unavailable on this device: camera state is still reported */ });

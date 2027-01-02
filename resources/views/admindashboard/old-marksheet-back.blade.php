@@ -333,7 +333,7 @@
         <a href="{{ url()->previous() }}" class="btn-outline btn-outline-dark">← back</a>
     </div>
 
-    <script src="https://html2canvas.hertzen.com/dist/html2canvas.js"></script>
+    <script src="/lib/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script>
     function printCertificate() {
         // @media print scales the sheet to one A4 page and hides the buttons.

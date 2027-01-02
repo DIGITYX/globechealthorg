@@ -185,7 +185,7 @@
     </style>
     @endsection
     @section('extrajscdns')
-    <script src="https://html2canvas.hertzen.com/dist/html2canvas.js"></script>
+    <script src="/lib/html2canvas/1.4.1/html2canvas.min.js"></script>
     @endsection
     @section('extrajs')
     <script>

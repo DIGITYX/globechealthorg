@@ -409,8 +409,8 @@ window.fitTranscriptSheets = function () {
 window.addEventListener('load', window.fitTranscriptSheets);
 window.addEventListener('beforeprint', window.fitTranscriptSheets);
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="/lib/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="/lib/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 (function () {
     var btn    = document.getElementById('downloadPdfBtn');

@@ -25,6 +25,11 @@ return Application::configure(basePath: dirname(__DIR__))
         // Browser security headers on every response (see App\Http\Middleware\SecurityHeaders).
         $middleware->append(\App\Http\Middleware\SecurityHeaders::class);
 
+        // A reading agent that sends "Accept: text/markdown" gets the public page
+        // as Markdown instead of 278 KB of markup. Web group only, and the
+        // middleware itself leaves every panel and API path alone.
+        $middleware->web(append: [\App\Http\Middleware\MarkdownRepresentation::class]);
+
         // Students: one signed-in device at a time (needs the session, so it runs in the web group).
         $middleware->web(append: [\App\Http\Middleware\EnforceStudentSingleDevice::class]);
 

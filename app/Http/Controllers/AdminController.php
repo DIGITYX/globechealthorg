@@ -6291,7 +6291,8 @@ class AdminController extends Controller
             "institute_date" => $request["institute-date"] ? date("Y-m-d", strtotime(str_replace("/", "-", $request["institute-date"]))) : null,
             "institute_end_date" => $endDate ? date("Y-m-d", strtotime(str_replace("/", "-", $endDate))) : null,
             "password" => Hash::make($plainPassword),
-            "password_show" => $plainPassword,
+            // Not the password itself: see AddInstitute::$hidden.
+            "password_show" => '',
             "institute_code" => $this->generateInstituteCode(),
             "institute_logo" => $logoPath,
             "institute_phone" => $request["institute-phone"] ?? null,
@@ -6433,8 +6434,10 @@ class AdminController extends Controller
         ];
 
         if ($request->filled('password')) {
+            // The hash only. The admin typed the password, so they already have
+            // it; keeping a second copy in clear buys nothing and risks the lot.
             $matchData['password'] = Hash::make($request['password']);
-            $matchData['password_show'] = $request['password'];
+            $matchData['password_show'] = '';
         }
 
         $institute->update($matchData);
@@ -22204,7 +22207,9 @@ class AdminController extends Controller
                 'status' => 200,
                 'message' => 'Application approved. Institute ' . $institute->institute_name
                     . ' was added — centre code ' . $institute->institute_code
-                    . ', password ' . $institute->password_show . '.',
+                    . ($institute->plainPassword
+                        ? ', password ' . $institute->plainPassword . '. Write it down - it is not stored anywhere and cannot be looked up again.'
+                        : '. Set a password for it from Edit Institute.'),
                 'institute_id' => $institute->id,
             ]);
         }

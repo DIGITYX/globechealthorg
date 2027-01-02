@@ -19,10 +19,26 @@ class AddInstitute extends Authenticatable
         'head_name', 'head_aadhaar', 'head_pan', 'head_document', 'head_pic', 'head_position',
     ];
     
+    /**
+     * Never sent out in JSON or an array.
+     *
+     * GetInstitute returns the whole model, so every Edit Institute click was
+     * handing the browser the centre's bcrypt hash AND, in password_show, its
+     * password in clear. No JavaScript on the page ever read either one.
+     */
+    protected $hidden = ['password', 'password_show', 'remember_token'];
+
     protected $casts = [
         'institute_date' => 'date',
         'institute_end_date' => 'date',
     ];
+
+    /**
+     * The password just generated for a brand-new centre, so the admin can be
+     * shown it once. A declared property, not an attribute, so Eloquent never
+     * writes it to the table.
+     */
+    public ?string $plainPassword = null;
 
     /**
      * Next free centre code (SDI + 5 digits). One implementation for every

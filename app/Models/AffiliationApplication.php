@@ -310,8 +310,9 @@ class AffiliationApplication extends Model
      *
      * Validity is the affiliation renewal cycle — five years from the approval
      * date — and the login is a generated centre code plus a generated
-     * password, both visible to the admin afterwards. The admin can edit any of
-     * it from the institute's own edit form.
+     * password. The password is shown to the admin once, on the approval
+     * response, and is never stored in clear; if it is lost the admin sets a new
+     * one from the institute's own edit form.
      *
      * @throws \RuntimeException when the institute cannot be created.
      */
@@ -337,7 +338,8 @@ class AffiliationApplication extends Model
             'institute_end_date' => now()->addYears(5)->subDay()->toDateString(),
             'institute_years' => 5,
             'password' => Hash::make($password),
-            'password_show' => $password,
+            // Not the password itself: see AddInstitute::$plainPassword.
+            'password_show' => '',
             'institute_code' => AddInstitute::nextInstituteCode(),
             'institute_phone' => $this->phone ?: $this->value('head_mobile'),
             'institute_address' => $this->value('address'),
@@ -351,6 +353,8 @@ class AffiliationApplication extends Model
             // logo, which View Institute and the institute panel already show.
             'institute_logo' => $this->filesFor('logo')[0] ?? null,
         ]);
+
+        $institute->plainPassword = $password;
 
         $this->markApproved($institute, $note);
 

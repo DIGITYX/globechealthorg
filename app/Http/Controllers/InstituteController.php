@@ -4584,7 +4584,9 @@ class InstituteController extends Controller
 
         $institute->update([
             'password' => Hash::make($validated['new_password']),
-            'password_show' => $validated['new_password'],
+            // The centre chose this one itself. Storing it in clear would put
+            // every centre's own password in the table for nobody's benefit.
+            'password_show' => '',
         ]);
 
         return response()->json([
